@@ -16,6 +16,7 @@
     {
       "type": "explain",
       "fen": "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1",
+      "orientation": "w",
       "squares": [
         "b8",
         "a7",
@@ -33,6 +34,14 @@
         "Qd8#"
       ],
       "verify": "mate",
+      "text": {
+        "pt": "Dê mate. Cuidado: um lance de dama que não dá xeque pode afogar.",
+        "en": "Give mate. Careful: a queen move without check can be stalemate."
+      },
+      "hint": {
+        "pt": "Procure o xeque na última fileira.",
+        "en": "Look for the check on the last rank."
+      },
       "wrong": {
         "Qc2": {
           "pt": "Não afoga, mas também não termina. Procure o xeque na última fileira.",
@@ -42,10 +51,6 @@
           "pt": "O rei ainda escapa para b8. Há mate direto.",
           "en": "The king still slips to b8. There is a direct mate."
         }
-      },
-      "text": {
-        "pt": "Dê mate. Cuidado: um lance de dama que não dá xeque pode afogar.",
-        "en": "Give mate. Careful: a queen move without check can be stalemate."
       },
       "explain": {
         "pt": "A dama dá xeque pela última fileira, e o seu rei cobre a7 e b7.",
@@ -113,6 +118,10 @@
         "pt": "Agora o outro lado. Você está perdido, mas o seu rei não tem nenhum lance. Se a torre sumir, é empate. Dê xeque e ofereça a torre em g8.",
         "en": "Now the other side. You are lost, but your king has no moves. If the rook disappears, it is a draw. Give check and offer the rook on g8."
       },
+      "hint": {
+        "pt": "A torre vai primeiro a a8. Depois ela persegue o rei com xeque.",
+        "en": "The rook goes to a8 first. Then it chases the king with check."
+      },
       "explain": {
         "pt": "Se o rei captura, as brancas não têm lance e não estão em xeque: empate. Se ele foge, você continua oferecendo a torre com xeque.",
         "en": "If the king captures, White has no move and is not in check: a draw. If it runs, you keep offering the rook with check."
@@ -138,9 +147,10 @@
     },
     {
       "type": "choice",
-      "fen": "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1",
+      "fen": "8/8/8/8/8/1Q6/3K4/k7 b - - 0 1",
+      "orientation": "w",
       "text": {
-        "pt": "Pretas jogam. Qual é o resultado?",
+        "pt": "As pretas jogam. Qual é o resultado?",
         "en": "Black to move. What is the result?"
       },
       "options": [
@@ -149,8 +159,8 @@
           "en": "Draw by stalemate"
         },
         {
-          "pt": "Vitória das brancas",
-          "en": "White wins"
+          "pt": "As brancas ganham, porque têm a dama",
+          "en": "White wins, because of the queen"
         },
         {
           "pt": "As pretas passam a vez",
@@ -159,35 +169,35 @@
       ],
       "answer": 0,
       "explain": {
-        "pt": "Não há xeque nem lance legal.",
-        "en": "There is no check and no legal move."
+        "pt": "A dama em b3 cobre a2, b1 e b2 sem dar xeque. Sem lance legal e sem xeque é empate.",
+        "en": "The queen on b3 covers a2, b1 and b2 without giving check. No legal move and no check is a draw."
       }
     },
     {
       "type": "choice",
-      "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+      "fen": "k7/8/1K6/8/8/8/8/5Q2 w - - 0 1",
       "text": {
         "pt": "Qual lance estraga a vitória?",
-        "en": "Which move throws away the win?"
+        "en": "Which move spoils the win?"
       },
       "options": [
         {
-          "pt": "[Qh1+]",
-          "en": "[Qh1+]"
+          "pt": "[Qf8#]",
+          "en": "[Qf8#]"
         },
         {
-          "pt": "[Qg6]",
-          "en": "[Qg6]"
+          "pt": "[Qa6+]",
+          "en": "[Qa6+]"
         },
         {
-          "pt": "[Qg7#]",
-          "en": "[Qg7#]"
+          "pt": "[Qf4]",
+          "en": "[Qf4]"
         }
       ],
-      "answer": 1,
+      "answer": 2,
       "explain": {
-        "pt": "A dama em g6 cobre g7, g8 e h7 sem dar xeque.",
-        "en": "The queen on g6 covers g7, g8 and h7 without giving check."
+        "pt": "De f4 a dama cobre b8, a última casa do rei, sem dar xeque: afogamento. Em f8 era mate.",
+        "en": "From f4 the queen covers b8, the king's last square, without giving check: stalemate. On f8 it was mate."
       }
     },
     {
@@ -214,22 +224,22 @@
       },
       "options": [
         {
-          "pt": "Promover todos os peões",
-          "en": "Promote all the pawns"
+          "pt": "Promover todos os peões antes de dar mate",
+          "en": "Promote all the pawns before giving mate"
         },
         {
           "pt": "Capturar tempo dando xeques sem plano",
           "en": "Give checks with no plan"
         },
         {
-          "pt": "Trazer o rei e dar mate com a dama, conferindo se ele tem lance",
-          "en": "Bring the king and mate with the queen, checking that they always have a move"
+          "pt": "Trazer o rei e dar mate com a dama",
+          "en": "Bring the king and mate with the queen"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Mais damas cobrem mais casas e aumentam o risco de afogar.",
-        "en": "More queens cover more squares and raise the risk of stalemate."
+        "pt": "Mais damas cobrem mais casas e aumentam o risco de afogar. Com uma dama só, confira a cada lance se o rei dele ainda tem para onde ir.",
+        "en": "More queens cover more squares and raise the risk of stalemate. With just one queen, check on every move that their king still has somewhere to go."
       }
     }
   ]

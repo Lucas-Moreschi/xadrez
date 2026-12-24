@@ -1,7 +1,7 @@
 {
   "id": "n0-23-salvar-peca-atacada",
   "level": 0,
-  "order": 23,
+  "order": 16,
   "title": {
     "pt": "Quatro jeitos de salvar uma peça",
     "en": "Four ways to save a piece"
@@ -30,6 +30,10 @@
         "pt": "O bispo preto ataca o seu cavalo. Qual das quatro respostas é a melhor aqui?",
         "en": "The black bishop attacks your knight. Which of the four answers is best here?"
       },
+      "hint": {
+        "pt": "O bispo está em c3. Veja o que o seu peão de b2 captura na diagonal.",
+        "en": "The bishop is on c3. See what your b2 pawn captures diagonally."
+      },
       "explain": {
         "pt": "O peão captura o atacante de graça. O problema sumiu e você ganhou uma peça.",
         "en": "The pawn captures the attacker for free. The problem is gone and you won a piece."
@@ -46,6 +50,10 @@
         "pt": "A torre preta ataca o cavalo de e4. Defenda o cavalo com um peão.",
         "en": "The black rook attacks the e4 knight. Defend the knight with a pawn."
       },
+      "hint": {
+        "pt": "Procure um peão que, andando uma casa, passe a proteger e4 na diagonal.",
+        "en": "Look for a pawn that, by moving one square, starts protecting e4 diagonally."
+      },
       "explain": {
         "pt": "Agora, se a torre capturar o cavalo, o peão captura a torre. As pretas dariam 5 por 3.",
         "en": "Now if the rook takes the knight, the pawn takes the rook. Black would give 5 for 3."
@@ -61,6 +69,10 @@
       "text": {
         "pt": "O bispo de g7 ataca a sua torre de a1 pela diagonal. Bloqueie com um peão.",
         "en": "The g7 bishop attacks your a1 rook along the diagonal. Block with a pawn."
+      },
+      "hint": {
+        "pt": "A diagonal vai de g7 até a1. Ponha um peão no meio dela, numa casa defendida.",
+        "en": "The diagonal runs from g7 to a1. Put a pawn in the middle of it, on a defended square."
       },
       "explain": {
         "pt": "O peão fecha a diagonal, e o bispo de d2 o defende.",

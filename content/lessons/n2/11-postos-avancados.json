@@ -29,9 +29,15 @@
         "en": "The white knight is on e5, in Black's camp and protected by a pawn. Is that square an outpost?"
       },
       "options": [
-        { "pt": "Sim: o cavalo está defendido pelo peão de d4", "en": "Yes: the knight is protected by the d4 pawn" },
+        {
+          "pt": "Sim: o cavalo está defendido pelo peão de d4 e não perde nada",
+          "en": "Yes: the knight is defended by the pawn on d4 and loses nothing"
+        },
         { "pt": "Sim: está na quinta fileira", "en": "Yes: it is on the fifth rank" },
-        { "pt": "Não: o peão de f7 pode avançar para f6 e expulsar o cavalo", "en": "No: the f7 pawn can advance to f6 and chase the knight away" }
+        {
+          "pt": "Não: o peão de f7 pode avançar e expulsar o cavalo",
+          "en": "No: the pawn on f7 can advance and chase the knight"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -61,14 +67,17 @@
         "en": "The d5 square is an outpost, but the knight on f6 guards it. How does White win the square?"
       },
       "options": [
-        { "pt": "[Nd5] já, deixando o cavalo ser trocado", "en": "[Nd5] at once, letting the knight be traded" },
-        { "pt": "[Bxf6] e depois [Nd5]: primeiro se troca o defensor da casa", "en": "[Bxf6] and then [Nd5]: first trade off the square's defender" },
+        {
+          "pt": "[Nd5] já: se as pretas trocarem os cavalos, o peão ocupa a casa",
+          "en": "[Nd5] at once: if Black trades knights, the pawn takes over the square"
+        },
+        { "pt": "[Bxf6] primeiro, e [Nd5] depois", "en": "[Bxf6] first, and [Nd5] after that" },
         { "pt": "[Bh4], mantendo a cravada", "en": "[Bh4], keeping the pin" }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Depois de [Bxf6] e [Nd5] o cavalo fica em d5 para sempre. O bispo que sobrou para as pretas anda nas casas escuras e nunca poderá trocá-lo. Essa é a primeira receita para criar um posto avançado: trocar as peças que defendem a casa.",
-        "en": "After [Bxf6] and [Nd5] the knight stays on d5 for good. The bishop Black has left lives on the dark squares and can never trade it off. This is the first recipe for creating an outpost: trade the pieces that defend the square."
+        "pt": "Depois de [Bxf6] e [Nd5] o cavalo fica em d5 para sempre. O bispo que sobrou para as pretas anda nas casas escuras e nunca poderá trocá-lo. Se o peão branco parasse em d5, taparia o posto avançado. Primeiro se trocam as peças que defendem a casa, depois se ocupa.",
+        "en": "After [Bxf6] and [Nd5] the knight stays on d5 for good. Black's remaining bishop travels on dark squares and can never trade it off. A white pawn on d5 would plug the outpost. First trade the pieces that guard the square, then occupy it."
       }
     },
     {
@@ -118,8 +127,14 @@
         "en": "Which piece makes the best use of an outpost in the centre?"
       },
       "options": [
-        { "pt": "O cavalo: tem alcance curto e precisa de uma casa avançada e segura", "en": "The knight: it has short range and needs a safe advanced square" },
-        { "pt": "A dama: quanto mais forte a peça, melhor", "en": "The queen: the stronger the piece, the better" },
+        {
+          "pt": "O cavalo: tem alcance curto e precisa chegar perto",
+          "en": "The knight: its reach is short and it needs to get close"
+        },
+        {
+          "pt": "A dama: quanto mais forte a peça, mais ela domina o centro",
+          "en": "The queen: the stronger the piece, the more it rules the center"
+        },
         { "pt": "O bispo: de lá ele vê as duas cores", "en": "The bishop: from there it sees both colours" }
       ],
       "answer": 0,
@@ -135,9 +150,12 @@
         "en": "Your opponent has planted a knight on an outpost in your camp. What is the best reaction?"
       },
       "options": [
-        { "pt": "Atacá-lo com um peão", "en": "Attack it with a pawn" },
+        {
+          "pt": "Atacá-lo com um peão, para que ele tenha de sair dali",
+          "en": "Attack it with a pawn, so that it has to leave"
+        },
         { "pt": "Trocá-lo por um cavalo ou bispo seu", "en": "Trade it for a knight or bishop of yours" },
-        { "pt": "Ignorar: um cavalo sozinho não faz nada", "en": "Ignore it: a lone knight does nothing" }
+        { "pt": "Ignorar: um cavalo sozinho não faz nada", "en": "Ignore it: one knight alone does nothing" }
       ],
       "answer": 1,
       "explain": {
@@ -152,12 +170,12 @@
       "fen": "r2q1rk1/1b1nbppp/p3pn2/1p1p4/3P4/P1N1PN2/1P2BPPP/R1BQ1RK1 w - - 0 1",
       "answer": ["c5"],
       "text": {
-        "pt": "Os peões pretos da ala da dama avançaram. Toque na casa da coluna c que nenhum peão preto pode mais atacar.",
-        "en": "Black's queenside pawns have advanced. Tap the square on the c-file that no black pawn can attack any more."
+        "pt": "Os peões pretos da ala da dama avançaram. Um cavalo branco procura um posto avançado defendido pelo peão de d4. Toque na casa que nenhum peão preto pode mais atacar.",
+        "en": "Black's queenside pawns have advanced. A white knight is looking for an outpost protected by the pawn on d4. Tap the square no black pawn can attack any more."
       },
       "explain": {
-        "pt": "Os peões de b5 e d5 já passaram de c5. Um cavalo branco quer chegar lá, por exemplo via a4.",
-        "en": "The pawns on b5 and d5 have gone past c5. A white knight wants to get there, for example via a4."
+        "pt": "O peão de d4 defende c5 e e5. Os peões de b5 e d5 já passaram de c5 e não voltam; já e5 pode ser atacada por f6. Um cavalo branco chega a c5 por d2 e b3.",
+        "en": "The pawn on d4 protects c5 and e5. The pawns on b5 and d5 have already gone past c5 and cannot come back, while e5 can still be hit by f6. A white knight reaches c5 via d2 and b3."
       }
     },
     {
@@ -169,11 +187,21 @@
         "en": "The white knight has reached d5. Is that square an outpost?"
       },
       "options": [
-        { "pt": "Não: o peão de c7 pode jogar c6 e expulsar o cavalo", "en": "No: the c7 pawn can play c6 and chase the knight away" },
+        {
+          "pt": "Não: o peão de c7 pode avançar e expulsar o cavalo",
+          "en": "No: the pawn on c7 can advance and chase the knight"
+        },
         { "pt": "Sim: o peão de e4 defende o cavalo", "en": "Yes: the e4 pawn protects the knight" },
-        { "pt": "Sim: o peão de e5 não pode mais atacar a casa", "en": "Yes: the e5 pawn can no longer attack the square" }
+        {
+          "pt": "Sim: o peão de e5 já passou e não pode mais atacar a casa",
+          "en": "Yes: the pawn on e5 has gone past and can no longer attack the square"
+        }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Falta olhar a outra coluna vizinha. O peão de e5 já passou, mas o de c7 ainda pode jogar [c6] e atacar d5.",
+        "en": "You also have to look at the other neighbouring file. The e5 pawn has gone past, but the one on c7 can still play [c6] and attack d5."
+      }
     },
     {
       "type": "move",
@@ -198,10 +226,17 @@
       },
       "options": [
         { "pt": "[Bd7], guardando o bispo", "en": "[Bd7], keeping the bishop" },
-        { "pt": "[Nd4] já, aceitando a troca de cavalos", "en": "[Nd4] at once, accepting the knight trade" },
-        { "pt": "[Bxf3] e depois [Nd4]: trocar o defensor da casa", "en": "[Bxf3] and then [Nd4]: trade off the square's defender" }
+        {
+          "pt": "[Nd4] já, contando com a recaptura do peão se houver troca",
+          "en": "[Nd4] at once, planning to recapture with the pawn after a trade"
+        },
+        { "pt": "[Bxf3] e depois [Nd4]", "en": "[Bxf3] and then [Nd4]" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "O cavalo de f3 é a única peça branca que vigia d4. Sem ele, o cavalo preto se instala ali e nenhum peão branco pode expulsá-lo. Se um peão preto parasse em d4, ele taparia a casa do cavalo.",
+        "en": "The knight on f3 is the only white piece guarding d4. Without it, the black knight settles there and no white pawn can drive it away. A black pawn landing on d4 would only plug the knight's square."
+      }
     },
     {
       "type": "squares",
@@ -224,10 +259,20 @@
       },
       "options": [
         { "pt": "Trocar damas e fazer o roque", "en": "Trade queens and castle" },
-        { "pt": "Trocar as peças que defendem a casa e provocar avanços de peões", "en": "Trade the pieces that defend the square and provoke pawn advances" },
-        { "pt": "Avançar todos os seus peões e abrir colunas", "en": "Push all your pawns and open files" }
+        {
+          "pt": "Trocar os defensores da casa e provocar avanços de peões",
+          "en": "Trade the defenders of the square and provoke pawn advances"
+        },
+        {
+          "pt": "Avançar os próprios peões e abrir colunas no lado em que você tem mais peças",
+          "en": "Advance your own pawns and open files on the side where you have more pieces"
+        }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "A casa precisa ficar livre de peões inimigos, que só saem dali avançando ou sendo trocados, e livre de peças que possam capturar o seu cavalo.",
+        "en": "The square must be free of enemy pawns, which only lose control of it by advancing or being traded, and free of pieces that could capture your knight."
+      }
     }
   ]
 }

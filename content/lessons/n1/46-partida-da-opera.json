@@ -1,7 +1,7 @@
 {
   "id": "n1-46-partida-da-opera",
   "level": 1,
-  "order": 46,
+  "order": 47,
   "title": {
     "pt": "A Partida da Ópera, lance a lance",
     "en": "The Opera Game, move by move"
@@ -38,6 +38,10 @@
         "pt": "Capture no centro, recapture com a dama e ponha bispo e dama contra f7.",
         "en": "Capture in the center, recapture with the queen and aim bishop and queen at f7."
       },
+      "hint": {
+        "pt": "Capture em e5, recapture com a dama, depois bispo em c4 e dama em b3.",
+        "en": "Capture on e5, recapture with the queen, then bishop to c4 and queen to b3."
+      },
       "explain": {
         "pt": "A dama em b3 ataca f7 e b7 ao mesmo tempo. As pretas não defendem tudo com conforto.",
         "en": "The queen on b3 attacks f7 and b7 at once. Black cannot defend everything comfortably."
@@ -57,6 +61,10 @@
       "text": {
         "pt": "Morphy não pegou o peão de b7. Desenvolva cavalo e bispo e, quando o peão atacar, entregue o cavalo.",
         "en": "Morphy did not take on b7. Develop knight and bishop and, when the pawn attacks, give up the knight."
+      },
+      "hint": {
+        "pt": "O cavalo de b1 e o bispo de c1 ainda estão em casa. No fim, o cavalo captura em b5.",
+        "en": "The b1 knight and the c1 bishop are still at home. At the end, the knight captures on b5."
       },
       "explain": {
         "pt": "O rei preto está no centro e as peças dele, em casa. O sacrifício abre linhas até ele.",
@@ -80,6 +88,10 @@
         "pt": "Xeque, roque grande e tudo na coluna d. A segunda torre entra no lugar da primeira.",
         "en": "Check, castle long and everything on the d-file. The second rook replaces the first."
       },
+      "hint": {
+        "pt": "Bispo com xeque, roque grande, torre captura em d7 e a outra torre vem para d1.",
+        "en": "Bishop with check, castle long, rook captures on d7 and the other rook comes to d1."
+      },
       "explain": {
         "pt": "O roque pôs a torre em jogo com um só lance. Todas as peças brancas atacam.",
         "en": "Castling put the rook into play in a single move. Every white piece attacks."
@@ -98,9 +110,13 @@
         "pt": "Você joga de pretas. Um instante do lado das pretas: ofereça a troca de damas e recapture em d7 com o cavalo.",
         "en": "You play Black. A moment on Black's side: offer the queen trade and recapture on d7 with the knight."
       },
+      "hint": {
+        "pt": "A dama vai para e6, na frente da dama branca de b3.",
+        "en": "The queen goes to e6, facing the white queen on b3."
+      },
       "explain": {
-        "pt": "Parece defendido. Mas o cavalo saiu de f6 e agora só ele guarda b8 e d8 fica fraca.",
-        "en": "It looks defended. But only that knight now guards b8, and d8 is weak."
+        "pt": "Parece defendido. Mas o cavalo saiu de f6, e agora ele é a única peça que guarda b8. Se ele for puxado para lá, a casa d8 fica aberta.",
+        "en": "It looks defended. But the knight has left f6, and now it is the only piece guarding b8. If it is dragged there, the d8 square opens up."
       }
     },
     {
@@ -116,6 +132,10 @@
         "pt": "O final famoso. Entregue a dama e dê mate.",
         "en": "The famous finish. Give up the queen and mate."
       },
+      "hint": {
+        "pt": "A dama dá xeque em b8. Só o cavalo pode capturar.",
+        "en": "The queen gives check on b8. Only the knight can capture."
+      },
       "explain": {
         "pt": "O cavalo teve que sair da coluna d. O bispo de g5 defende a torre em d8.",
         "en": "The knight had to leave the d-file. The g5 bishop defends the rook on d8."
@@ -129,12 +149,12 @@
       },
       "options": [
         {
-          "pt": "Perderam a dama",
-          "en": "They lost the queen"
+          "pt": "Perderam a dama cedo demais na partida",
+          "en": "They lost the queen too early in the game"
         },
         {
-          "pt": "O bispo de f8 e a torre de h8 nunca jogaram",
-          "en": "The f8 bishop and the h8 rook never played"
+          "pt": "Duas peças nunca saíram de casa",
+          "en": "Two pieces never left home"
         },
         {
           "pt": "Rocaram cedo demais",
@@ -143,8 +163,8 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "Na posição final, as duas ainda estão na casa inicial.",
-        "en": "In the final position, both are still on their starting squares."
+        "pt": "O bispo de f8 e a torre de h8 terminaram a partida na casa inicial. É como jogar com duas peças a menos.",
+        "en": "The bishop on f8 and the rook on h8 finished the game on their starting squares. It is like playing two pieces down."
       }
     }
   ],
@@ -159,8 +179,8 @@
       ],
       "verify": "mate",
       "text": {
-        "pt": "A mesma dupla, torre e bispo. Mate em dois.",
-        "en": "The same pair, rook and bishop. Mate in two."
+        "pt": "Torre e bispo trabalham juntos, como na partida de Morphy. Mate em dois.",
+        "en": "Rook and bishop work together, as in Morphy's game. Mate in two."
       },
       "explain": {
         "pt": "O bispo de h6 defende f8 e cobre g7.",
@@ -217,14 +237,32 @@
           "en": "Attacking on move 3"
         },
         {
-          "pt": "Trazer uma peça nova a cada lance antes de atacar",
-          "en": "Bringing a new piece every move before attacking"
+          "pt": "Trazer todas as peças para o jogo",
+          "en": "Bringing every piece into play"
         }
       ],
       "answer": 2,
       "explain": {
         "pt": "O sacrifício só funcionou porque todas as peças já estavam prontas.",
         "en": "The sacrifice only worked because all the pieces were ready."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r2k1/1p3ppp/5b1q/5P2/4R3/8/4B1P1/3Q2K1 w - - 1 34",
+      "moves": [
+        "Qxd8+",
+        "Bxd8",
+        "Re8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Entregue a dama como Morphy. Mate em dois.",
+        "en": "Give up the queen like Morphy. Mate in two."
+      },
+      "explain": {
+        "pt": "O bispo capturou em d8 e largou a última fileira. A torre deu mate em e8.",
+        "en": "The bishop captured on d8 and left the last rank. The rook gave mate on e8."
       }
     }
   ]

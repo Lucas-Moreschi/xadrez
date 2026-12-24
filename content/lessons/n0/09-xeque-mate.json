@@ -66,9 +66,9 @@
         "en": "Another check on the 8th rank, and this time the black king has no square. Is it checkmate?"
       },
       "options": [
-        { "pt": "Sim, o rei não tem para onde ir", "en": "Yes, the king has nowhere to go" },
+        { "pt": "Sim, o rei não tem nenhuma casa para onde ir", "en": "Yes, the king has no square where it can go" },
         { "pt": "Não, as pretas bloqueiam o xeque", "en": "No, Black blocks the check" },
-        { "pt": "Não, a torre preta de a2 captura a torre branca", "en": "No, the black rook on a2 captures the white rook" }
+        { "pt": "Não, a torre preta captura a branca", "en": "No, the black rook captures the white one" }
       ],
       "answer": 2,
       "explain": {
@@ -128,7 +128,7 @@
       },
       "options": [
         { "pt": "Sim, o rei não tem casa livre", "en": "Yes, the king has no free square" },
-        { "pt": "Não, o rei captura a dama: ninguém a protege", "en": "No, the king captures the queen: nobody protects her" }
+        { "pt": "Não, o rei pode capturar a dama", "en": "No, the king can capture the queen" }
       ],
       "answer": 1,
       "explain": {
@@ -246,7 +246,7 @@
         "en": "The white rook gives check on the 8th rank. Is it checkmate?"
       },
       "options": [
-        { "pt": "Sim, é mate", "en": "Yes, it is mate" },
+        { "pt": "Sim, o rei está preso atrás dos peões", "en": "Yes, the king is trapped behind the pawns" },
         { "pt": "Não, a torre preta bloqueia em d8", "en": "No, the black rook blocks on d8" },
         { "pt": "Não, o rei foge para h8", "en": "No, the king escapes to h8" }
       ],
@@ -266,7 +266,7 @@
       },
       "options": [
         { "pt": "Não, o rei foge para f7", "en": "No, the king escapes to f7" },
-        { "pt": "Sim, é mate", "en": "Yes, it is mate" }
+        { "pt": "Sim, a dama ataca toda a fileira 8", "en": "Yes, the queen attacks the whole 8th rank" }
       ],
       "answer": 0,
       "explain": {
@@ -296,7 +296,7 @@
       },
       "options": [
         { "pt": "Qualquer xeque dado pela dama", "en": "Any check given by the queen" },
-        { "pt": "Um xeque sem saída: não dá para fugir, capturar nem bloquear", "en": "A check with no way out: no escape, no capture and no block" },
+        { "pt": "Um xeque do qual não há saída", "en": "A check with no way out" },
         { "pt": "Quando o rei não tem lances, mesmo sem estar em xeque", "en": "When the king has no moves, even without being in check" }
       ],
       "answer": 1,

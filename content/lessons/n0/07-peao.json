@@ -129,7 +129,7 @@
         "en": "You pushed this pawn to d4 and now regret it. Can it go back to d3?"
       },
       "options": [
-        { "pt": "Sim, uma casa por vez", "en": "Yes, one square at a time" },
+        { "pt": "Sim, desde que volte só uma casa por vez", "en": "Yes, as long as it goes back one square at a time" },
         { "pt": "Não, o peão nunca anda para trás", "en": "No, the pawn never moves backward" }
       ],
       "answer": 1,
@@ -217,10 +217,14 @@
       },
       "options": [
         { "pt": "Ele para ali e não se move mais", "en": "It stops there and never moves again" },
-        { "pt": "Ele volta para a casa inicial", "en": "It goes back to its starting square" },
-        { "pt": "Ele é promovido: vira dama, torre, bispo ou cavalo", "en": "It is promoted: it becomes a queen, rook, bishop or knight" }
+        { "pt": "Ele volta para a casa inicial e recomeça", "en": "It goes back to its starting square and begins again" },
+        { "pt": "Ele é promovido e vira outra peça", "en": "It is promoted to another piece" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "Você troca o peão por uma dama, uma torre, um bispo ou um cavalo, na mesma casa. Quase sempre se escolhe a dama.",
+        "en": "You swap the pawn for a queen, a rook, a bishop or a knight, on the same square. Almost always you choose the queen."
+      }
     },
     {
       "type": "choice",

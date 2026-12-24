@@ -1,0 +1,229 @@
+{
+  "id": "n2-53-contra-a-escandinava",
+  "level": 2,
+  "order": 53,
+  "title": {
+    "pt": "Contra a Escandinava",
+    "en": "Against the Scandinavian"
+  },
+  "summary": {
+    "pt": "As pretas trazem a dama cedo ao centro. Ganhe tempo com ela e saia na frente.",
+    "en": "Black brings the queen out early. Gain time against it and get ahead in development."
+  },
+  "minutes": 10,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "arrows": [
+        "b1c3",
+        "c3d5"
+      ],
+      "squares": [
+        "d5"
+      ],
+      "text": {
+        "pt": "Na Escandinava, as pretas respondem ao peão de e4 com o peão a d5. Você toma, e a dama retoma em d5. Ela fica no centro no segundo lance, e isso tem um preço: cada peça sua que a ataca entra em jogo de graça.",
+        "en": "In the Scandinavian, Black answers the pawn on e4 with the pawn to d5. You take, and the queen recaptures on d5. It stands in the center on move two, and that has a price: every piece of yours that attacks it develops for free."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+      "moves": [
+        "Nc3",
+        "Qa5",
+        "d4",
+        "Nf6",
+        "Nf3",
+        "c6",
+        "Bc4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Ataque a dama com o cavalo, ocupe o centro e desenvolva. São quatro lances seus: cavalo a c3, peão a d4, cavalo a f3 e bispo a c4.",
+        "en": "Hit the queen with the knight, take the center and develop. Four moves for you: knight to c3, pawn to d4, knight to f3 and bishop to c4."
+      },
+      "hint": {
+        "pt": "Comece pelo lance que ataca a dama.",
+        "en": "Start with the move that attacks the queen."
+      },
+      "explain": {
+        "pt": "Conte as peças: você tem três em jogo e um peão no centro. As pretas têm a dama e um cavalo. O peão em c6 prepara uma casa de fuga para ela.",
+        "en": "Count the pieces: you have three out and a pawn in the center. Black has the queen and one knight. The pawn on c6 prepares an escape square for the queen."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnb1kbnr/ppp1pppp/2q5/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+      "solutions": [
+        "Bb5"
+      ],
+      "text": {
+        "pt": "Aqui a dama recuou para c6, em vez de a5. É um erro grave. Castigue.",
+        "en": "Here the queen dropped back to c6 instead of a5. It is a serious mistake. Punish it."
+      },
+      "hint": {
+        "pt": "A dama e o rei estão na mesma diagonal.",
+        "en": "The queen and the king are on the same diagonal."
+      },
+      "explain": {
+        "pt": "O bispo crava a dama contra o rei: ela não pode sair da diagonal. Se tomar o bispo, o cavalo de c3 a captura.",
+        "en": "The bishop pins the queen to the king: it cannot leave the diagonal. If it takes the bishop, the knight on c3 captures it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn2kb1r/pp2pppp/2p2n2/q4b2/2BP4/2N2N2/PPP2PPP/R1BQK2R w KQkq - 2 7",
+      "moves": [
+        "Bd2",
+        "e6",
+        "Nd5",
+        "Qd8",
+        "Nxf6+"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "O bispo vai a d2, atrás do cavalo. Prepare a descoberta e use-a: três lances seus.",
+        "en": "The bishop goes to d2, behind the knight. Prepare the discovered attack and use it: three moves for you."
+      },
+      "hint": {
+        "pt": "Que peça tapa o bispo de d2?",
+        "en": "Which piece is blocking the bishop on d2?"
+      },
+      "explain": {
+        "pt": "Quando o cavalo salta a d5, o bispo de d2 passa a atacar a dama de a5. Ela precisa recuar, e o cavalo troca o defensor de f6. Se as pretas retomam com o peão g, o roque pequeno delas fica fraco.",
+        "en": "When the knight jumps to d5, the bishop on d2 attacks the queen on a5. It has to retreat, and the knight trades off the defender on f6. If Black recaptures with the g-pawn, their kingside is weakened."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn2kb1r/ppp1pppp/5n2/q7/3P2b1/2N2N2/PPP2PPP/R1BQKB1R w KQkq - 3 6",
+      "moves": [
+        "h3",
+        "Bh5",
+        "g4",
+        "Bg6",
+        "Ne5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Outra ideia preta: cravar o seu cavalo em g4. Expulse o bispo com os peões e ocupe e5.",
+        "en": "Another idea for Black: pinning your knight from g4. Chase the bishop with your pawns and occupy e5."
+      },
+      "explain": {
+        "pt": "A cravada acabou, e o cavalo em e5 domina o centro. Você avançou peões da ala do rei, então o roque grande costuma ser a melhor escolha.",
+        "en": "The pin is over, and the knight on e5 rules the center. You pushed kingside pawns, so castling queenside is usually the better choice."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkb1r/ppp1pppp/5n2/3P4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 1 3",
+      "text": {
+        "pt": "Às vezes elas não retomam logo e jogam o cavalo a f6, para tomar com ele. O que é mais simples?",
+        "en": "Sometimes Black does not recapture at once and plays the knight to f6, planning to take with it. What is simplest?"
+      },
+      "options": [
+        {
+          "pt": "Defender o peão de d5 a qualquer custo, com c4 e depois dama a b3",
+          "en": "Defend the d5 pawn at any cost, with c4 and then the queen to b3"
+        },
+        {
+          "pt": "Jogar d4 e desenvolver",
+          "en": "Play d4 and develop"
+        },
+        {
+          "pt": "Devolver o peão avançando a d6",
+          "en": "Give the pawn back by pushing to d6"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Com d4 você tem o centro. Se o cavalo toma em d5, o peão c o ataca de c4 e você ganha mais um tempo.",
+        "en": "With d4 you have the center. If the knight takes on d5, your c-pawn hits it from c4 and you gain another tempo."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "d5",
+        "exd5",
+        "Qxd5",
+        "Nc3",
+        "Qa5",
+        "d4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue a linha desde o começo, até ocupar o centro.",
+        "en": "Play the line from the start, until you take the center."
+      },
+      "explain": {
+        "pt": "Um lance de cavalo com ataque à dama e um peão no centro: é tudo de que você precisa para sair melhor da abertura.",
+        "en": "A knight move hitting the queen and a pawn in the center: that is all you need to come out of the opening better."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "rn2kb1r/pp3ppp/2p1pn2/q4b2/2BP4/2N2N2/PPPB1PPP/R2QK2R w KQkq - 0 8",
+      "text": {
+        "pt": "As brancas acabaram de pôr o bispo em d2. Toque na peça branca que, ao sair, descobre um ataque à dama preta.",
+        "en": "White has just put the bishop on d2. Tap the white piece that uncovers an attack on the black queen when it moves."
+      },
+      "answer": [
+        "c3"
+      ],
+      "explain": {
+        "pt": "O cavalo de c3 está entre o bispo de d2 e a dama de a5. Saindo para d5, ele ainda ameaça f6.",
+        "en": "The knight on c3 stands between the bishop on d2 and the queen on a5. By going to d5 it also hits f6."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkb1r/ppp1pppp/8/3n4/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
+      "solutions": [
+        "c4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "As pretas retomaram com o cavalo. Expulse-o com um lance de peão que também ganha espaço.",
+        "en": "Black recaptured with the knight. Kick it away with a pawn move that also gains space."
+      },
+      "explain": {
+        "pt": "O peão em c4 ataca o cavalo e controla d5. Ele recua, e você já tem dois peões no centro para desenvolver atrás deles.",
+        "en": "The pawn on c4 attacks the knight and controls d5. It retreats, and you already have two pawns in the center to develop behind."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o problema da dama em d5 no segundo lance?",
+        "en": "What is the problem with the queen on d5 on move two?"
+      },
+      "options": [
+        {
+          "pt": "Ela bloqueia o bispo de c8 e o cavalo de b8 ao mesmo tempo",
+          "en": "It blocks the bishop on c8 and the knight on b8 at the same time"
+        },
+        {
+          "pt": "Ela é atacada e perde tempo",
+          "en": "It gets attacked and loses time"
+        },
+        {
+          "pt": "Ela já não pode voltar para d8",
+          "en": "It can no longer return to d8"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cada vez que ela foge, você desenvolve mais uma peça. É por isso que as brancas saem na frente.",
+        "en": "Each time it runs, you develop another piece. That is why White gets ahead."
+      }
+    }
+  ]
+}

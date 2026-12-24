@@ -32,6 +32,10 @@
         "pt": "Corrida. O rei preto está perto do seu peão: abra caminho.",
         "en": "A race. The black king is near your pawn: clear the way."
       },
+      "hint": {
+        "pt": "O peão b precisa de um caminho até b8. Que casa o seu rei ocupa para abri-lo?",
+        "en": "The b-pawn needs a path to b8. Which square should your king take to clear it?"
+      },
       "explain": {
         "pt": "O rei escolta o peão até b8. Avançar já deixaria o rei preto chegar a b8.",
         "en": "The king escorts the pawn to b8. Pushing at once lets the black king reach b8."
@@ -124,8 +128,8 @@
         "en": "Take the pawn and win the opposition battle."
       },
       "explain": {
-        "pt": "O peão em f4 controla g5 e e5, e o peão de f6 vai cair.",
-        "en": "The pawn on f4 controls g5 and e5, and the f6 pawn will fall."
+        "pt": "O peão em f4 controla g5 e e5. O rei preto fica sem casas para defender f6, que cai em seguida.",
+        "en": "The pawn on f4 controls g5 and e5. The black king has no squares from which to defend f6, which falls next."
       }
     },
     {
@@ -178,6 +182,10 @@
         "pt": "Você joga de pretas. Coma dois peões e volte a tempo.",
         "en": "You play Black. Eat two pawns and return in time."
       },
+      "hint": {
+        "pt": "Depois das capturas, o peão f corre. Seu rei precisa entrar no quadrado dele a tempo.",
+        "en": "After the captures the f-pawn runs. Your king must enter its square in time."
+      },
       "explain": {
         "pt": "De c6 o rei entra no quadrado do peão f.",
         "en": "From c6 the king enters the square of the f-pawn."
@@ -198,8 +206,8 @@
         "en": "You play Black. Choose the moment to push."
       },
       "explain": {
-        "pt": "Seu rei ficou mais perto da ala da dama.",
-        "en": "Your king ended up closer to the queenside."
+        "pt": "O rei preto não captura logo em f4: primeiro ele força a troca com o avanço. No fim ele ficou mais perto dos peões da ala da dama do que o rei branco.",
+        "en": "The black king first forces the trade with the advance. In the end it stands closer to the queenside pawns than the white king."
       }
     },
     {
@@ -210,22 +218,22 @@
       },
       "options": [
         {
-          "pt": "Quem tem mais peões",
-          "en": "Who has more pawns"
+          "pt": "Quem tem mais peões na ala da dama",
+          "en": "Who has more pawns on the queenside"
         },
         {
-          "pt": "Quem tem lances de peão de reserva",
-          "en": "Who has spare pawn moves"
+          "pt": "Quem tem um lance de peão guardado",
+          "en": "Who has a pawn move in reserve"
         },
         {
-          "pt": "Quem deu o último xeque",
-          "en": "Who gave the last check"
+          "pt": "Quem deu o último xeque antes de os reis travarem",
+          "en": "Who gave the last check before the kings locked"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Por isso não gaste lances de peão à toa.",
-        "en": "That is why you should not waste pawn moves."
+        "pt": "Quem gasta o último lance de peão precisa mover o rei e ceder a passagem. Por isso não gaste lances de peão à toa.",
+        "en": "Whoever runs out of pawn moves has to move the king and give way. That is why you should not waste pawn moves."
       }
     }
   ]

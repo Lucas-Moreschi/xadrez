@@ -14,6 +14,14 @@
   "skill": "openings",
   "steps": [
     {
+      "type": "explain",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+      "text": {
+        "pt": "A montagem das pretas, em ordem: cavalo a f6, peão a g6, bispo a g7, peão a d6 e roque pequeno. Só então o peão vai a e5 e bate no centro. O cavalo da dama sai para c6 e, quando as brancas avançam a d5, recua para e7, perto do ataque.",
+        "en": "Black's setup, in order: knight to f6, pawn to g6, bishop to g7, pawn to d6 and castling. Only then does the pawn go to e5 and hit the center. The queen's knight comes to c6 and, when White pushes d5, drops back to e7, close to the attack."
+      }
+    },
+    {
       "type": "line",
       "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
       "moves": [
@@ -79,7 +87,7 @@
     },
     {
       "type": "choice",
-      "fen": "r1b2rk1/pppnn1bp/3p4/3Pp1p1/2P1Pp2/2N2P2/PP2BBPP/R2QNRK1 w - - 0 13",
+      "fen": "r1bq1rk1/pppnn1bp/3p4/3Pp1p1/2P1Pp2/2N2P2/PP2BBPP/R2QNRK1 w - - 0 13",
       "text": {
         "pt": "É a vez das brancas. Qual é o plano natural?",
         "en": "It is White's move. What is the natural plan?"
@@ -90,12 +98,12 @@
           "en": "Defend the king with every piece"
         },
         {
-          "pt": "Preparar e jogar c5 na ala da dama",
-          "en": "Prepare and play c5 on the queenside"
+          "pt": "Avançar c5 na ala da dama",
+          "en": "Push c5 on the queenside"
         },
         {
-          "pt": "Rocar de novo",
-          "en": "Castle again"
+          "pt": "Trocar as damas e esperar o ataque acabar",
+          "en": "Trade queens and wait for the attack to end"
         }
       ],
       "answer": 1,
@@ -173,16 +181,16 @@
       },
       "options": [
         {
-          "pt": "Na ala da dama",
-          "en": "On the queenside"
+          "pt": "Na ala da dama, com o avanço do peão a",
+          "en": "On the queenside, with the a-pawn's advance"
         },
         {
           "pt": "Na ala do rei, com f5",
           "en": "On the kingside, with f5"
         },
         {
-          "pt": "No centro",
-          "en": "In the center"
+          "pt": "No centro, trocando os peões em d5",
+          "en": "In the center, trading pawns on d5"
         }
       ],
       "answer": 1,
@@ -203,12 +211,12 @@
           "en": "Move the knight from f6"
         },
         {
-          "pt": "Trocar as damas",
-          "en": "Trade queens"
+          "pt": "Trocar as damas para aliviar o centro",
+          "en": "Trade queens to ease the center"
         },
         {
-          "pt": "Jogar a5 e a4",
-          "en": "Play a5 and a4"
+          "pt": "Jogar a5 e a4 para segurar a ala da dama",
+          "en": "Play a5 and a4 to hold the queenside"
         }
       ],
       "answer": 0,
@@ -251,12 +259,12 @@
           "en": "If the attack does not arrive, White wins on the queenside"
         },
         {
-          "pt": "O rei preto fica no centro",
-          "en": "The black king stays in the center"
+          "pt": "O rei preto fica preso no centro e sem roque",
+          "en": "The black king is stuck in the center without castling"
         },
         {
-          "pt": "As pretas ficam sem bispos",
-          "en": "Black runs out of bishops"
+          "pt": "As pretas ficam sem bispos para o final de partida",
+          "en": "Black is left without bishops for the endgame"
         }
       ],
       "answer": 0,

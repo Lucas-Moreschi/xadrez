@@ -26,6 +26,10 @@
         "pt": "Mate em um. A dama e o bispo miram a mesma casa.",
         "en": "Mate in one. The queen and the bishop aim at the same square."
       },
+      "hint": {
+        "pt": "O bispo de b2 aponta para g7, e a dama também.",
+        "en": "The bishop on b2 points at g7, and so does the queen."
+      },
       "wrong": {
         "Qc8+": {
           "pt": "A torre de a8 captura a dama. Antes de dar o xeque, faça as três perguntas.",
@@ -45,6 +49,10 @@
       "text": {
         "pt": "Há quatro xeques nesta posição. Só um é mate. Olhe todos antes de jogar.",
         "en": "There are four checks in this position. Only one is mate. Look at all of them before you move."
+      },
+      "hint": {
+        "pt": "Escolha a casa em que o seu bispo de d3 protege a dama.",
+        "en": "Choose the square where your bishop on d3 protects the queen."
       },
       "wrong": {
         "Qh8+": {
@@ -92,8 +100,12 @@
         "pt": "Mate em um com o cavalo.",
         "en": "Mate in one with the knight."
       },
+      "hint": {
+        "pt": "De g5 o cavalo tem um salto que ataca h8.",
+        "en": "From g5 the knight has a jump that attacks h8."
+      },
       "explain": {
-        "pt": "O rei está cercado pelas próprias peças e não tem casa. Xeque de cavalo não pode ser tapado, e ninguém captura em f7. Esse desenho se chama mate sufocado.",
+        "pt": "O rei está cercado pelas próprias peças e não tem casa. Xeque de cavalo não pode ser tapado, e ninguém captura em f7. Esse desenho se chama mate abafado.",
         "en": "The king is surrounded by its own pieces and has no square. A knight check cannot be blocked, and nothing captures on f7. This picture is called a smothered mate."
       }
     },
@@ -105,6 +117,10 @@
       "text": {
         "pt": "Pretas jogam. Mate em um.",
         "en": "Black to move. Mate in one."
+      },
+      "hint": {
+        "pt": "O seu cavalo de g4 protege duas casas perto do rei. Só uma dá mate.",
+        "en": "Your knight on g4 protects two squares near the king. Only one of them is mate."
       },
       "wrong": {
         "Qxf2+": {
@@ -174,7 +190,7 @@
         "en": "The king cannot capture on g8, because the knight on h6 watches that square. So who captures?"
       },
       "explain": {
-        "pt": "A torre foi obrigada a capturar a dama e tirou a última casa do próprio rei. O cavalo dá o mate sufocado.",
+        "pt": "A torre foi obrigada a capturar a dama e tirou a última casa do próprio rei. O cavalo dá o mate abafado.",
         "en": "The rook was forced to capture the queen and took the last square from its own king. The knight delivers the smothered mate."
       }
     },
@@ -186,13 +202,13 @@
       },
       "options": [
         { "pt": "Jogar logo: xeque é sempre bom", "en": "Play it at once: a check is always good" },
-        { "pt": "Conferir as três respostas: fuga do rei, peça no meio, captura", "en": "Check the three answers: king escape, block, capture" },
+        { "pt": "Conferir as três perguntas", "en": "Go through the three questions" },
         { "pt": "Procurar um lance sem xeque", "en": "Look for a move without check" }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Um xeque que não é mate pode simplesmente perder a peça que o deu. As três perguntas levam poucos segundos.",
-        "en": "A check that is not mate can simply lose the piece that gave it. The three questions take only a few seconds."
+        "pt": "O rei foge? Alguém entra no meio? Alguém captura? Um xeque que não é mate pode simplesmente perder a peça que o deu, e as três perguntas levam poucos segundos.",
+        "en": "Can the king escape? Can something block? Can something capture? A check that is not mate may simply lose the piece that gave it, and the three questions take a few seconds."
       }
     },
     {

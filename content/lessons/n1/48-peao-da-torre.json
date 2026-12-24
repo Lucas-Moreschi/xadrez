@@ -1,7 +1,7 @@
 {
   "id": "n1-48-peao-da-torre",
   "level": 1,
-  "order": 48,
+  "order": 49,
   "title": {
     "pt": "O peão da torre: ganha ou empata?",
     "en": "The rook pawn: win or draw?"
@@ -35,6 +35,10 @@
         "pt": "Você joga de pretas. Corra na direção do canto. Um passo errado e o peão escapa.",
         "en": "You play Black. Head for the corner. One wrong step and the pawn gets away."
       },
+      "hint": {
+        "pt": "Ande na diagonal, na direção de a8.",
+        "en": "Move diagonally, toward a8."
+      },
       "explain": {
         "pt": "De d7 ou d6 você chega a c7 e depois a b8. O empate está garantido.",
         "en": "From d7 or d6 you reach c7 and then b8. The draw is safe."
@@ -51,6 +55,10 @@
         "pt": "Você joga de pretas. O rei branco entrou no canto antes. Ainda há um truque: prenda-o ali.",
         "en": "You play Black. The white king got to the corner first. There is still a trick: lock it in."
       },
+      "hint": {
+        "pt": "Fique perto de b7 e b8, para o rei branco não sair do canto.",
+        "en": "Stay close to b7 and b8, so the white king cannot leave the corner."
+      },
       "explain": {
         "pt": "Se o rei branco não sai da coluna a, ele tapa o próprio peão. Se sai, o seu rei ocupa o canto.",
         "en": "If the white king stays on the a-file, it blocks its own pawn. If it leaves, your king takes the corner."
@@ -62,8 +70,8 @@
       "goal": "draw",
       "maxMoves": 25,
       "text": {
-        "pt": "Segure o empate contra o computador. O destino é o canto a8.",
-        "en": "Hold the draw against the computer. The destination is the a8 corner."
+        "pt": "Você joga de pretas. Segure o empate contra o computador. O destino é o canto a8.",
+        "en": "You play Black. Hold the draw against the computer. The destination is the a8 corner."
       },
       "explain": {
         "pt": "Com o rei no canto ou preso ao lado do rei branco, o peão não passa.",
@@ -139,8 +147,8 @@
       },
       "options": [
         {
-          "pt": "Sim, o rei branco controla o canto e o preto está longe",
-          "en": "Yes, the white king controls the corner and the black one is far away"
+          "pt": "Sim, o rei preto está longe do canto",
+          "en": "Yes, the black king is far from the corner"
         },
         {
           "pt": "Não, peão da torre sempre empata",
@@ -182,6 +190,21 @@
       "explain": {
         "pt": "O rei de a8 não está em xeque: o peão de a7 ataca só b8. E as casas b7 e b8 estão cobertas.",
         "en": "The a8 king is not in check: the a7 pawn only attacks b8. And b7 and b8 are covered."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/4k3/8/P7/1K6/8/8 w - - 0 1",
+      "answer": [
+        "a8"
+      ],
+      "text": {
+        "pt": "Só sobrou um peão, o de a4. Toque na casa que o rei preto precisa alcançar para garantir o empate.",
+        "en": "Only one pawn is left, the one on a4. Tap the square the black king has to reach to be sure of a draw."
+      },
+      "explain": {
+        "pt": "É o canto onde o peão promove. Com o rei ali, as brancas só conseguem afogá-lo.",
+        "en": "It is the corner where the pawn promotes. With the king there, all White can do is stalemate it."
       }
     }
   ]

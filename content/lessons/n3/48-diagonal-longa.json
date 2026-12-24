@@ -89,16 +89,16 @@
       },
       "options": [
         {
-          "pt": "O cavalo da ala da dama",
-          "en": "The queenside knight"
+          "pt": "O cavalo da ala da dama, que ainda não saiu",
+          "en": "The queenside knight, which has not come out yet"
         },
         {
-          "pt": "O bispo que anda nas casas claras",
-          "en": "The bishop that moves on light squares"
+          "pt": "O bispo das casas claras",
+          "en": "The light-squared bishop"
         },
         {
-          "pt": "A torre de a1",
-          "en": "The a1 rook"
+          "pt": "A torre de a1, que ainda vai defender o rei",
+          "en": "The rook on a1, which will still defend the king"
         }
       ],
       "answer": 1,
@@ -178,22 +178,22 @@
       },
       "options": [
         {
-          "pt": "Avançar o peão h",
-          "en": "Push the h-pawn"
+          "pt": "Avançar o peão h e dar espaço ao rei",
+          "en": "Push the h-pawn and give the king room"
         },
         {
-          "pt": "Deixar a dama em d1",
-          "en": "Leave the queen on d1"
+          "pt": "Deixar a dama em d1 vigiando f3",
+          "en": "Leave the queen on d1 watching f3"
         },
         {
-          "pt": "Oferecer a troca com o seu bispo em g2",
-          "en": "Offer a trade with your bishop on g2"
+          "pt": "Pôr o seu bispo em g2",
+          "en": "Put your bishop on g2"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "O bispo em g2 fecha a diagonal e protege o rei.",
-        "en": "The bishop on g2 closes the diagonal and protects the king."
+        "pt": "O bispo em g2 fecha a diagonal, protege o rei e ainda oferece a troca.",
+        "en": "The bishop on g2 closes the diagonal, protects the king and offers the trade as well."
       }
     }
   ]

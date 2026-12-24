@@ -56,22 +56,22 @@
       },
       "options": [
         {
-          "pt": "Trocar sempre",
-          "en": "Always trade"
+          "pt": "Trocar sempre: sem damas o Londres não ataca",
+          "en": "Always trade: without queens the London does not attack"
         },
         {
-          "pt": "Voltar com a dama para d8",
-          "en": "Bring the queen back to d8"
+          "pt": "Voltar com a dama para d8 e recomeçar",
+          "en": "Return the queen to d8 and start again"
         },
         {
-          "pt": "Avançar o peão para c4, atacando a dama",
-          "en": "Push the pawn to c4, attacking the queen"
+          "pt": "Avançar o peão para c4",
+          "en": "Advance the pawn to c4"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Você ganha espaço na ala da dama com tempo.",
-        "en": "You gain queenside space with tempo."
+        "pt": "O avanço ataca a dama de b3 e ganha espaço na ala da dama com tempo. Se ela recuar, b2 volta a ser um problema.",
+        "en": "The advance attacks the queen on b3 and gains space on the queenside with tempo. If it retreats, b2 becomes a problem again."
       }
     },
     {
@@ -103,16 +103,16 @@
       },
       "options": [
         {
-          "pt": "Sim, peão é peão",
-          "en": "Yes, a pawn is a pawn"
+          "pt": "Sim: um peão central a mais vale o risco",
+          "en": "Yes: an extra pawn is worth the risk"
         },
         {
-          "pt": "Não, o cavalo captura em d5 com ameaça em c7",
-          "en": "No, the knight takes on d5 threatening c7"
+          "pt": "Não: o cavalo salta para o centro",
+          "en": "No: the knight jumps into the game"
         },
         {
-          "pt": "Sim, porque ataca a torre",
-          "en": "Yes, because it attacks the rook"
+          "pt": "Sim: a dama ataca a torre e o cavalo",
+          "en": "Yes: the queen attacks the rook and the knight"
         }
       ],
       "answer": 1,
@@ -167,15 +167,15 @@
       "options": [
         {
           "pt": "Pressionar d4 e abrir b6 para a dama",
-          "en": "Press d4 and make b6 useful for the queen"
+          "en": "Pressure d4 and open b6 for the queen"
         },
         {
-          "pt": "Atacar o bispo de f4",
-          "en": "Attack the f4 bishop"
+          "pt": "Atacar o bispo de f4 e obrigá-lo a recuar logo",
+          "en": "Attack the bishop on f4 and make it retreat at once"
         },
         {
-          "pt": "Preparar o roque grande",
-          "en": "Prepare long castling"
+          "pt": "Preparar o roque grande com a coluna c aberta",
+          "en": "Prepare queenside castling with an open c-file"
         }
       ],
       "answer": 0,
@@ -192,22 +192,22 @@
       },
       "options": [
         {
-          "pt": "Trocar as torres",
-          "en": "Trade rooks"
+          "pt": "Trocar as torres pela primeira coluna que abrir",
+          "en": "Trade rooks on the first file that opens"
         },
         {
           "pt": "Trocar os peões da ala da dama",
-          "en": "Trade queenside pawns"
+          "en": "Trade the queenside pawns"
         },
         {
-          "pt": "Trocar as peças que atacam, como o cavalo de e5",
-          "en": "Trade the attackers, such as the e5 knight"
+          "pt": "Trocar uma peça que ataca",
+          "en": "Trade an attacking piece"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Cada atacante a menos é uma ameaça a menos.",
-        "en": "Each attacker gone is one threat less."
+        "pt": "O cavalo de e5 e o bispo de d3 fazem o ataque. Cada um que sai do tabuleiro é uma ameaça a menos; torres e peões da outra ala não mudam nada ali.",
+        "en": "The knight on e5 and the bishop on d3 carry the attack. Each one that leaves the board is one threat less; rooks and pawns on the other wing change nothing there."
       }
     }
   ]

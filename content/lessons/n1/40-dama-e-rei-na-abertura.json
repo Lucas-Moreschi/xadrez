@@ -32,6 +32,10 @@
         "pt": "Você joga de pretas. A dama branca está em f4 e o rei em c1. Que diagonal é essa?",
         "en": "You play Black. The white queen is on f4 and the king on c1. Which diagonal is that?"
       },
+      "hint": {
+        "pt": "O seu bispo de e7 pode entrar na diagonal que liga f4 e c1.",
+        "en": "Your bishop on e7 can enter the diagonal that joins f4 and c1."
+      },
       "explain": {
         "pt": "O bispo crava a dama, e a sua dama o defende. Uma peça por uma dama.",
         "en": "The bishop pins the queen, and your queen defends it. A piece for a queen."
@@ -48,6 +52,10 @@
       "text": {
         "pt": "Você joga de pretas. O peão f saiu de f2. Dama em g3, rei em e1.",
         "en": "You play Black. The f-pawn left f2. Queen on g3, king on e1."
+      },
+      "hint": {
+        "pt": "O bispo de e7 vai até h4.",
+        "en": "The bishop on e7 goes to h4."
       },
       "explain": {
         "pt": "Sem o peão em f2, a diagonal h4-e1 está aberta.",
@@ -66,6 +74,10 @@
         "pt": "Você joga de pretas. O seu bispo de c5 está entre as duas damas. Tire-o com xeque.",
         "en": "You play Black. Your c5 bishop stands between the two queens. Move it with check."
       },
+      "hint": {
+        "pt": "O bispo captura em f2 com xeque.",
+        "en": "The bishop captures on f2 with check."
+      },
       "explain": {
         "pt": "O rei teve que cuidar do xeque, e a sua dama capturou a outra.",
         "en": "The king had to deal with the check, and your queen took the other one."
@@ -83,8 +95,8 @@
           "en": "Bring yours out too"
         },
         {
-          "pt": "Desenvolver peças que a ataquem, sem inventar",
-          "en": "Develop pieces that attack her, nothing fancy"
+          "pt": "Desenvolver peças que a ataquem",
+          "en": "Develop pieces that attack her"
         },
         {
           "pt": "Correr atrás dela com os peões",
@@ -163,17 +175,32 @@
         },
         {
           "pt": "Se dá para capturar um peão da torre",
-          "en": "Whether she can take a rook pawn"
+          "en": "Whether she can go and take a rook pawn"
         },
         {
-          "pt": "Se alguma peça dele a ataca ou a crava no rei",
-          "en": "Whether an enemy piece can attack her or pin her to the king"
+          "pt": "Se alguma peça dele a ataca",
+          "en": "Whether an enemy piece attacks her"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Um minuto de cuidado aqui vale uma partida.",
-        "en": "A moment of care here is worth a game."
+        "pt": "Veja também se alguma peça dele a crava no rei. Um minuto de cuidado aqui vale uma partida.",
+        "en": "Also check whether an enemy piece can pin her to the king. A minute of care here is worth a game."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1b1kbnr/pppp1ppp/2n1q3/1B6/8/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 6",
+      "solutions": [
+        "Re1"
+      ],
+      "text": {
+        "pt": "A dama preta parou em e6, na frente do próprio rei. Ganhe a dama.",
+        "en": "The black queen stopped on e6, in front of its own king. Win the queen."
+      },
+      "explain": {
+        "pt": "A torre em e1 crava a dama no rei. Ela só pode capturar a torre, e você captura a dama.",
+        "en": "The rook on e1 pins the queen to the king. She can only take the rook, and you take the queen."
       }
     }
   ]

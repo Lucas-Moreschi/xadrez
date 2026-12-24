@@ -33,8 +33,8 @@
         "en": "You play Black. A rook offered on g7. Should you accept? Where does the king go next?"
       },
       "explain": {
-        "pt": "Em g8 o rei está seguro: a dama preta defende g6.",
-        "en": "On g8 the king is safe: the black queen defends g6."
+        "pt": "A torre pode ser tomada: em g8 o rei fica fora dos xeques fortes, e a dama de e4 defende g6. Recusar com o rei a h8 perdia para a captura em g6.",
+        "en": "The rook can be taken: on g8 the king is out of reach of the strong checks, and the queen on e4 defends g6. Declining with the king to h8 lost to the capture on g6."
       }
     },
     {
@@ -88,8 +88,8 @@
         "en": "Your king is in danger in the center. Capture with check, and then?"
       },
       "explain": {
-        "pt": "O roque é um lance de defesa como outro qualquer: tirou o rei e ligou a torre.",
-        "en": "Castling is a defensive move like any other: it moved the king and brought in the rook."
+        "pt": "O roque tira o rei do centro e liga a torre num só lance. A dama preta pode comer em d2, mas agora é o rei preto, em e6, quem está exposto às suas peças pesadas.",
+        "en": "Castling takes the king out of the center and connects the rook in one move. The black queen can take on d2, but now it is the black king, on e6, that is exposed to your heavy pieces."
       }
     },
     {
@@ -164,8 +164,8 @@
         "en": "You play Black. A rook check. Which king square hits back?"
       },
       "explain": {
-        "pt": "De d8 o rei ataca a torre e ganha o tempo de que você precisava.",
-        "en": "From d8 the king attacks the rook and gains the time you needed."
+        "pt": "Em d8 o rei ataca a torre de e7 e obriga as brancas a gastar um lance. Com esse tempo, a torre preta entra em g6 e a dama abre o rei branco. Em c8 o rei não atacava nada, e o ataque era das brancas.",
+        "en": "On d8 the king attacks the rook on e7 and forces White to spend a move. With that tempo, the black rook comes to g6 and the queen opens up the white king. On c8 the king attacked nothing, and the attack belonged to White."
       }
     },
     {
@@ -176,8 +176,8 @@
       },
       "options": [
         {
-          "pt": "Recusar por segurança",
-          "en": "Decline to be safe"
+          "pt": "Recusar por segurança, porque ninguém dá uma torre sem motivo",
+          "en": "Decline to be safe, because nobody gives up a rook for no reason"
         },
         {
           "pt": "Aceitar e calcular a melhor casa do rei",
@@ -196,19 +196,19 @@
     },
     {
       "type": "line",
-      "fen": "6r1/1kpR2pp/1pp2pn1/8/r2N4/4PB2/6PP/2K2R2 b - - 0 1",
-      "moves": [
-        "Ra1+",
-        "Kd2",
-        "Rxf1"
-      ],
+      "fen": "q4rk1/1b4Rp/p5p1/1p1Np3/4N3/1P6/PB3PpP/3R2K1 b - - 0 28",
       "text": {
-        "pt": "Você joga de pretas. Contra-ataque.",
-        "en": "You play Black. Counterattack."
+        "pt": "Você joga de pretas. A torre branca entrou em g7 com xeque. Aceite e, no xeque seguinte, escolha a casa certa do rei.",
+        "en": "You play Black. The white rook has landed on g7 with check. Accept, and on the next check pick the right square for the king."
       },
+      "moves": [
+        "Kxg7",
+        "Bxe5+",
+        "Kh6"
+      ],
       "explain": {
-        "pt": "Rei e torre na mesma fileira.",
-        "en": "King and rook on the same rank."
+        "pt": "Em h6 o rei fica longe dos cavalos e as pretas guardam a vantagem de material. Em g8 vem [Ndf6+] e as brancas recuperam o material com xeque na oitava fileira. Em f7 os dois cavalos entram com xeque.",
+        "en": "On h6 the king is away from the knights and Black keeps the extra material. On g8, [Ndf6+] comes and White wins the material back with a check along the eighth rank. On f7 both knights come in with check."
       }
     },
     {
@@ -219,15 +219,15 @@
       },
       "options": [
         {
-          "pt": "Quando isso encerra o ataque e deixa um final bom",
-          "en": "When it ends the attack and leaves a good ending"
+          "pt": "Quando isso encerra o ataque",
+          "en": "When it ends the attack"
         },
         {
           "pt": "Nunca",
           "en": "Never"
         },
         {
-          "pt": "Assim que ganhar algo",
+          "pt": "Assim que você ganhar alguma coisa",
           "en": "As soon as you win something"
         }
       ],

@@ -40,8 +40,8 @@
           "en": "Recapturing with the only possible move"
         },
         {
-          "pt": "Decidir se troca as damas e entra num final",
-          "en": "Deciding whether to trade queens and enter an ending"
+          "pt": "Decidir se troca as damas",
+          "en": "Deciding whether to trade queens"
         },
         {
           "pt": "No segundo lance da abertura",
@@ -50,8 +50,8 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "Troca de damas não tem volta. Vale avaliar o final antes.",
-        "en": "A queen trade cannot be undone. It is worth judging the ending first."
+        "pt": "Troca de damas não tem volta: o final que sobra pode estar ganho ou perdido. Vale parar e avaliar antes. Os outros dois lances saem quase sozinhos.",
+        "en": "A queen trade cannot be undone: the endgame that is left may be won or lost. It is worth stopping to judge it first. The other two moves almost play themselves."
       }
     },
     {
@@ -63,22 +63,22 @@
       },
       "options": [
         {
-          "pt": "Responder na hora, para não perder tempo",
-          "en": "Answer at once, to save time"
+          "pt": "Responder na hora, porque pensar na abertura é perder tempo",
+          "en": "Reply at once, because thinking in the opening is a waste of time"
         },
         {
           "pt": "Pensar vinte segundos: o que ameaça e o que deixou de proteger?",
           "en": "Think for twenty seconds: what does it threaten and what did it stop protecting?"
         },
         {
-          "pt": "Gastar metade do relógio",
-          "en": "Spend half the clock"
+          "pt": "Gastar metade do relógio procurando o castigo perfeito",
+          "en": "Spend half your clock looking for the perfect punishment"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Um pouco de tempo aqui evita perder a partida em dez lances. Muito tempo aqui estraga o resto.",
-        "en": "A little time here avoids losing in ten moves. Too much time here ruins the rest."
+        "pt": "Duas perguntas bastam: o que esse lance ameaça e o que ele deixou de proteger? Um pouco de tempo aqui evita perder a partida em dez lances. Muito tempo aqui estraga o resto.",
+        "en": "Two questions are enough: what does this move threaten, and what did it stop protecting? A little time here avoids losing the game in ten moves. Too much time here ruins the rest."
       }
     },
     {
@@ -96,22 +96,48 @@
       },
       "options": [
         {
-          "pt": "Procurar o mate mais bonito",
-          "en": "Look for the prettiest mate"
+          "pt": "Procurar o mate mais rápido, mesmo que precise calcular",
+          "en": "Look for the fastest mate, even if it takes calculation"
         },
         {
-          "pt": "Trocar peças e evitar qualquer ameaça ao seu rei",
-          "en": "Trade pieces and avoid any threat to your king"
+          "pt": "Trocar peças e proteger o rei",
+          "en": "Trade pieces and keep the king safe"
         },
         {
-          "pt": "Dar xeques sem parar",
-          "en": "Give checks nonstop"
+          "pt": "Dar xeques sem parar para ganhar tempo no relógio",
+          "en": "Keep giving checks to gain time on the clock"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Posição simples se joga rápido. Xeque sem plano gasta o seu relógio também.",
-        "en": "A simple position can be played fast. Checks with no plan burn your clock too."
+        "pt": "Posição simples se joga rápido e quase sem risco. Xeque sem plano gasta o seu relógio também, e às vezes leva o rei dele para um lugar melhor.",
+        "en": "A simple position can be played fast and almost without risk. Checks without a plan burn your clock too, and sometimes walk their king to a better place."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que quer dizer 3|2 na hora de escolher uma partida?",
+        "en": "What does 3|2 mean when you pick a game?"
+      },
+      "options": [
+        {
+          "pt": "Três minutos, e mais 2 segundos a cada lance seu",
+          "en": "Three minutes, plus 2 seconds for each move you make"
+        },
+        {
+          "pt": "Três minutos para um jogador e dois para o outro, por sorteio",
+          "en": "Three minutes for one player and two for the other, drawn at random"
+        },
+        {
+          "pt": "Melhor de três partidas de dois minutos cada uma",
+          "en": "Best of three games of two minutes each"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O segundo número é o incremento. Com ele, sempre há tempo para o próximo lance, e um final ganho não se perde só por causa do relógio.",
+        "en": "The second number is the increment. With it there is always time for the next move, and a won endgame is not lost just because of the clock."
       }
     },
     {
@@ -155,7 +181,7 @@
       "answer": 1,
       "explain": {
         "pt": "Você só aprende a pensar jogando com tempo para pensar. O blitz serve para praticar o que já sabe.",
-        "en": "You only learn to think by playing with time to think. Blitz is for practicing what you already know."
+        "en": "You only learn to think by playing with time to think. Blitz is for practising what you already know."
       }
     },
     {
@@ -166,12 +192,12 @@
       },
       "options": [
         {
-          "pt": "Jogar mais rápido todos os lances",
-          "en": "Play every move faster"
+          "pt": "Jogar todos os lances mais rápido, também os difíceis",
+          "en": "Play every move faster, including the hard ones"
         },
         {
-          "pt": "Economizar nos lances óbvios e na abertura",
-          "en": "Save time on obvious moves and the opening"
+          "pt": "Economizar na abertura e nos lances óbvios",
+          "en": "Save time in the opening and on obvious moves"
         },
         {
           "pt": "Jogar sem olhar o relógio",
@@ -180,60 +206,70 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "O corte certo é nos lances que não precisam de cálculo, não nos críticos.",
-        "en": "Cut time on the moves that need no calculation, not on the critical ones."
+        "pt": "O corte certo é nos lances que não pedem cálculo. Nos críticos, pensar é o que segura a vantagem.",
+        "en": "The right place to cut is on moves that need no calculation. On the critical ones, thinking is what keeps your advantage."
       }
     },
     {
-      "type": "choice",
-      "text": {
-        "pt": "O que é um incremento de 2 segundos, como em 3|2?",
-        "en": "What is a 2 second increment, as in 3|2?"
-      },
-      "options": [
-        {
-          "pt": "Você ganha 2 segundos a cada lance feito",
-          "en": "You gain 2 seconds for each move you make"
-        },
-        {
-          "pt": "A partida dura 2 minutos a mais",
-          "en": "The game lasts 2 minutes longer"
-        },
-        {
-          "pt": "Você pode voltar 2 lances",
-          "en": "You can take back 2 moves"
-        }
+      "type": "move",
+      "fen": "r1b2rk1/p1p2ppp/2pqpn2/4N3/1b2N3/8/PPPPQPPP/R1B2RK1 b - - 5 10",
+      "solutions": [
+        "Qxe5"
       ],
-      "answer": 0,
+      "text": {
+        "pt": "Você joga de pretas. O adversário fez um lance inesperado na abertura: o cavalo foi para e4 e ataca a sua dama. Momento de parar. O que esse lance deixou sem defesa?",
+        "en": "You play Black. Your opponent made an unexpected opening move: the knight went to e4 and attacks your queen. Time to stop. What did that move leave undefended?"
+      },
       "explain": {
-        "pt": "Com incremento, finais ganhos continuam ganhos: sempre há tempo para o lance seguinte.",
-        "en": "With an increment, won endings stay won: there is always time for the next move."
+        "pt": "O cavalo de e4 tapou a coluna e, e a dama branca parou de defender o cavalo de e5. Quem responde no automático só foge com a dama. Vinte segundos aqui valem uma peça.",
+        "en": "The knight on e4 blocked the e-file, so the white queen stopped defending the knight on e5. Playing on autopilot, you would just run with the queen. Twenty seconds here are worth a piece."
+      },
+      "wrong": {
+        "Nxe4": {
+          "pt": "A dama branca recaptura em e4 e a chance passou. Antes de trocar, veja o que ficou solto.",
+          "en": "The white queen recaptures on e4 and the chance is gone. Before trading, look at what was left loose."
+        }
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r3k2r/pp1n1pp1/2p1p1p1/3n4/1P1P4/2PB2q1/P2B2PP/R2QK2R w KQkq - 0 15",
+      "solutions": [
+        "hxg3"
+      ],
+      "text": {
+        "pt": "As pretas tomaram em g3 com a dama, com xeque. É momento de gastar tempo ou de jogar rápido? Faça o lance.",
+        "en": "Black has captured on g3 with the queen, giving check. Is this a moment to spend time or to move fast? Play the move."
+      },
+      "explain": {
+        "pt": "Lance rápido: só o peão de h2 pode tomar a dama, e fugir com o rei perde a partida. Depois de [Rxh1+] o seu bispo cobre em f1 e você fica com material a mais. Guarde o relógio para as decisões de verdade.",
+        "en": "A fast move: only the h2 pawn can take the queen, and running with the king loses. After [Rxh1+] your bishop covers on f1 and you are ahead in material. Save your clock for real decisions."
       }
     },
     {
       "type": "choice",
       "text": {
-        "pt": "É a vez do adversário. Em que pensar?",
-        "en": "It is your opponent's turn. What should you think about?"
+        "pt": "É a vez do adversário e a partida ainda está no meio. Em que você pensa?",
+        "en": "It is your opponent's turn in the middle of the game. What do you think about?"
       },
       "options": [
         {
-          "pt": "Em nada, descansar",
-          "en": "Nothing, just rest"
+          "pt": "Em nada: aproveito para descansar até ele jogar",
+          "en": "Nothing: I use the time to rest until they move"
         },
         {
-          "pt": "Em todas as variantes, até o fim",
-          "en": "Every variation, to the end"
+          "pt": "Em todas as variantes possíveis, calculando até o fim",
+          "en": "Every possible variation, calculated to the end"
         },
         {
-          "pt": "Em ideias gerais: pior peça, alvos, ameaças dele",
-          "en": "General ideas: worst piece, targets, their threats"
+          "pt": "Em ideias gerais: pior peça, alvos, ameaças",
+          "en": "General ideas: worst piece, targets, threats"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Cálculo exato só faz sentido depois que ele joga.",
-        "en": "Exact calculation only makes sense after they move."
+        "pt": "Cálculo exato só faz sentido depois que ele joga, porque a posição vai mudar. As ideias gerais continuam valendo.",
+        "en": "Exact calculation only makes sense after they move, because the position will change. General ideas still hold."
       }
     }
   ]

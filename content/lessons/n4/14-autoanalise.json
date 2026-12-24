@@ -25,7 +25,7 @@
       },
       "options": [
         { "pt": "Logo de início, para não perder tempo com ideias erradas", "en": "Right at the start, so as not to waste time on wrong ideas" },
-        { "pt": "Depois de você analisar sozinho e escrever as suas conclusões", "en": "After you have analysed alone and written down your conclusions" },
+        { "pt": "Depois da sua análise, já escrita", "en": "After your own analysis, once written down" },
         { "pt": "Nunca: a análise com motor não ensina nada", "en": "Never: engine analysis teaches nothing" }
       ],
       "answer": 1,
@@ -119,7 +119,7 @@
       },
       "options": [
         { "pt": "Avaliação estratégica", "en": "Strategic misjudgement" },
-        { "pt": "Cálculo", "en": "Calculation" },
+        { "pt": "Cálculo: faltou ver um lance", "en": "Calculation: a move was missed" },
         { "pt": "Psicologia", "en": "Psychology" }
       ],
       "answer": 0,
@@ -144,7 +144,10 @@
       "options": [
         { "pt": "Aberturas, porque os erros começam cedo", "en": "Openings, because the mistakes start early" },
         { "pt": "Gestão do tempo: quase metade dos erros nasce no relógio", "en": "Time management: almost half the mistakes are born on the clock" },
-        { "pt": "Um pouco de cada categoria, em partes iguais", "en": "A little of each category, in equal parts" }
+        {
+          "pt": "Um pouco de cada categoria, em partes iguais",
+          "en": "A little of each category, in equal parts every week"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -166,9 +169,12 @@
         "en": "How do you know whether the training plan worked?"
       },
       "options": [
-        { "pt": "Pela sensação de estar jogando melhor", "en": "By the feeling of playing better" },
+        {
+          "pt": "Pela sensação de estar jogando melhor e com mais confiança",
+          "en": "By the feeling of playing better and with more confidence"
+        },
         { "pt": "Pelo rating da semana seguinte", "en": "By next week's rating" },
-        { "pt": "Contando de novo os erros da categoria treinada nas 20 partidas seguintes", "en": "By counting the mistakes of the trained category again over the next 20 games" }
+        { "pt": "Contando de novo os erros dessa categoria", "en": "By counting the mistakes of that category again" }
       ],
       "answer": 2,
       "explain": {
@@ -189,7 +195,11 @@
         { "pt": "A causa do erro: por que você jogou aquilo", "en": "The cause of the mistake: why you played what you played" },
         { "pt": "O rating do adversário", "en": "Your opponent's rating" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "A causa diz o que treinar. O número do motor só diz quanto custou, e o rating do adversário não explica nada sobre a sua decisão.",
+        "en": "The cause tells you what to train. The engine number only tells you what it cost, and your opponent's rating explains nothing about your decision."
+      }
     },
     {
       "type": "line",
@@ -241,11 +251,15 @@
         "en": "In a won position you started playing fast, allowed counterplay and drew. There was plenty of time on the clock. Which category is it?"
       },
       "options": [
-        { "pt": "Psicologia: relaxamento na posição ganha", "en": "Psychology: relaxing in a won position" },
-        { "pt": "Apuro de tempo", "en": "Time trouble" },
+        { "pt": "Psicologia: relaxar com a posição ganha", "en": "Psychology: relaxing when winning" },
+        { "pt": "Apuro de tempo: a pressa do fim da partida", "en": "Time trouble: the rush at the end of the game" },
         { "pt": "Abertura", "en": "Opening" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "O relógio estava folgado, então a pressa não veio dele: veio da sensação de que a partida já tinha acabado. O remédio é manter a mesma rotina de cada lance até o fim.",
+        "en": "There was plenty of time, so the rush did not come from the clock: it came from feeling the game was already over. The cure is to keep the same routine on every move until the end."
+      }
     },
     {
       "type": "choice",
@@ -256,9 +270,16 @@
       "options": [
         { "pt": "Um repertório de aberturas pronto", "en": "A ready-made opening repertoire" },
         { "pt": "As estatísticas dos seus próprios erros e problemas montados das suas partidas", "en": "The statistics of your own mistakes and puzzles built from your own games" },
-        { "pt": "A previsão do seu rating no próximo torneio", "en": "A forecast of your rating at the next tournament" }
+        {
+          "pt": "A previsão do seu rating no próximo torneio que você jogar",
+          "en": "A forecast of your rating at the next tournament you play"
+        }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "A página conta o que se repete nas suas partidas. A causa de cada erro continua com você, no diário.",
+        "en": "The page counts what keeps happening in your games. The cause of each mistake is still up to you, in the journal."
+      }
     },
     {
       "type": "choice",
@@ -267,11 +288,21 @@
         "en": "The diary shows two strong patterns and three weak ones. How do you build the plan for the coming weeks?"
       },
       "options": [
-        { "pt": "Treinar os cinco ao mesmo tempo", "en": "Train all five at once" },
+        {
+          "pt": "Treinar os cinco ao mesmo tempo, um pouco por dia, para não deixar nada para trás",
+          "en": "Train all five at once, a little each day, so nothing is left behind"
+        },
         { "pt": "Treinar o que você mais gosta", "en": "Train what you enjoy most" },
-        { "pt": "Uma ou duas prioridades, com exercício específico, e medir de novo depois", "en": "One or two priorities, each with a specific exercise, and measure again afterwards" }
+        {
+          "pt": "Uma ou duas prioridades, e medir de novo depois",
+          "en": "One or two priorities, and measure again afterwards"
+        }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "Treino espalhado muda pouco de tudo. Com um ou dois alvos, a contagem seguinte mostra se o exercício funcionou.",
+        "en": "Scattered training changes a little of everything. With one or two targets, the next count shows whether the exercise worked."
+      }
     }
   ]
 }

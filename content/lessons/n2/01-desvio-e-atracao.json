@@ -140,8 +140,14 @@
         "en": "You found a sacrifice that deflects a defender. What should you check before playing it?"
       },
       "options": [
-        { "pt": "Se a peça sacrificada vale menos que um peão", "en": "Whether the sacrificed piece is worth less than a pawn" },
-        { "pt": "Se o adversário é obrigado a aceitar e o que acontece se ele recusar", "en": "Whether the opponent is forced to accept, and what happens if he declines" },
+        {
+          "pt": "Se a peça sacrificada vale menos do que a peça que vai ser desviada",
+          "en": "Whether the sacrificed piece is worth less than the piece being deflected"
+        },
+        {
+          "pt": "Se ele é obrigado a aceitar e o que acontece se recusar",
+          "en": "Whether they must accept, and what happens if they decline"
+        },
         { "pt": "Se o seu rei já fez o roque", "en": "Whether your king has already castled" }
       ],
       "answer": 1,
@@ -225,9 +231,15 @@
         "en": "White mates by capturing on h7 with the queen, check, and after the king takes the queen, playing the rook to h5. Which idea is this?"
       },
       "options": [
-        { "pt": "Desvio: a dama tira um defensor da torre preta", "en": "Deflection: the queen removes a defender of the black rook" },
+        {
+          "pt": "Desvio: a dama tira de h7 o defensor da última fileira das pretas",
+          "en": "Deflection: the queen pulls the back-rank defender away from h7"
+        },
         { "pt": "Cravada: o rei fica cravado na coluna h", "en": "Pin: the king is pinned on the h-file" },
-        { "pt": "Atração: o rei é puxado para h7, onde a torre dá mate", "en": "Attraction: the king is dragged to h7, where the rook mates" }
+        {
+          "pt": "Atração: o rei é puxado para a casa do mate",
+          "en": "Attraction: the king is lured onto the mating square"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -256,11 +268,21 @@
         "en": "What is the difference between deflection and attraction?"
       },
       "options": [
-        { "pt": "No desvio a peça é tirada de onde é útil; na atração ela é levada para onde é vulnerável", "en": "Deflection takes a piece away from where it is useful; attraction brings it to where it is vulnerable" },
-        { "pt": "O desvio só vale contra o rei; a atração só contra a dama", "en": "Deflection only works against the king; attraction only against the queen" },
+        {
+          "pt": "No desvio a peça é tirada de onde é útil; na atração ela é levada para onde é vulnerável",
+          "en": "Deflection takes a piece away from where it is useful; attraction brings it to where it is vulnerable"
+        },
+        {
+          "pt": "O desvio se faz sempre com xeque ao rei; a atração se faz sempre entregando a dama",
+          "en": "A deflection is always a check to the king; an attraction always gives up the queen"
+        },
         { "pt": "Não há diferença, são dois nomes para o garfo", "en": "There is none, they are two names for the fork" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "A ideia é a mesma, um sacrifício que força uma peça a se mexer. Muda o motivo: no desvio importa a casa que ela larga; na atração, a casa aonde ela chega.",
+        "en": "Both use a sacrifice to force a piece to move. The reason differs: in a deflection what matters is the square it leaves; in an attraction, the square it lands on."
+      }
     }
   ]
 }

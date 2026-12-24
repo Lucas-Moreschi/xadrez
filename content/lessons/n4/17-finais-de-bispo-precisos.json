@@ -57,8 +57,8 @@
         "en": "Now divert the bishop."
       },
       "explain": {
-        "pt": "De e7 o bispo já não consegue parar o peão a tempo.",
-        "en": "From e7 the bishop can no longer stop the pawn in time."
+        "pt": "O bispo de f8 segura o peão g. Oferecido em e7, o seu bispo o tira da diagonal, e de e7 ele já não para o peão, que chega a g8 na jogada seguinte.",
+        "en": "The bishop on f8 holds the g-pawn. Offered on e7, your bishop pulls it off the diagonal, and from e7 it can no longer stop the pawn, which reaches g8 on the next move."
       }
     },
     {
@@ -74,8 +74,8 @@
         "en": "The bishop must watch f6. Bring the king."
       },
       "explain": {
-        "pt": "O seu rei corta o caminho do rei preto e vai apoiar o peão.",
-        "en": "Your king cuts off the black king and will support the pawn."
+        "pt": "O bispo preto não pode sair da vigia de f6, então a corrida é só de reis. Por d5 o seu chega a e6 e f7 e corta o caminho do rei preto. Avançar logo a f7 deixava o bispo parar tudo em g7.",
+        "en": "The black bishop cannot leave its watch over f6, so it is a race of kings only. Via d5 yours reaches e6 and f7 and cuts the black king off. Pushing to f7 at once let the bishop stop everything from g7."
       }
     },
     {
@@ -91,8 +91,8 @@
         "en": "You play Black. King and two pawns against a bishop. Stop the pawns and push yours."
       },
       "explain": {
-        "pt": "O bispo de a8 está tapado pelos próprios peões em d5 e e4.",
-        "en": "The bishop on a8 is shut in by its own pawns on d5 and e4."
+        "pt": "O rei em d6 segura os peões d e e, e o bispo de a8 está tapado por eles. Ninguém alcança o peão g. Avançar antes, sem o rei em d6, deixava as brancas romperem com [d6].",
+        "en": "The king on d6 holds the d- and e-pawns, and the bishop on a8 is shut in by them. Nobody catches the g-pawn. Advancing first, without the king on d6, let White break with [d6]."
       }
     },
     {
@@ -112,8 +112,8 @@
         "en": "You play Black. Give the bishop for the right pawn."
       },
       "explain": {
-        "pt": "O seu rei chegou a g2, e o peão h não pode mais ser parado.",
-        "en": "Your king reached g2, and the h-pawn can no longer be stopped."
+        "pt": "O rei preto vai a g2 e entrega o bispo pelo peão c no momento em que o branco precisa gastar um tempo para retomar. O peão h promove, e o bispo de g1 já não controla h2 a tempo.",
+        "en": "The black king heads for g2 and gives the bishop for the c-pawn just when White must spend a tempo recapturing. The h-pawn queens, and the g1 bishop can no longer guard h2 in time."
       }
     },
     {
@@ -148,8 +148,8 @@
         "en": "You play Black. Two passed pawns against the bishop."
       },
       "explain": {
-        "pt": "O bispo está preso à casa a2, e o peão c anda.",
-        "en": "The bishop is tied to a2, and the c-pawn walks."
+        "pt": "O bispo está preso à casa a2 pelo peão de a3. Assim o rei preto escolta o peão c sem oposição, e o bispo não segura os dois.",
+        "en": "The bishop is tied to a2 by the a3 pawn. So the black king escorts the c-pawn unopposed, and the bishop cannot hold both."
       }
     },
     {
@@ -167,8 +167,8 @@
         "en": "The black bishop holds g8. Open the second front."
       },
       "explain": {
-        "pt": "Com peões em a e g, o bispo não dá conta dos dois.",
-        "en": "With pawns on a and g, the bishop cannot handle both."
+        "pt": "O bispo de h7 cuida de g8 e não pode vigiar a8 ao mesmo tempo. O rei branco abre caminho para o peão a, e um dos dois promove.",
+        "en": "The bishop on h7 watches g8 and cannot guard a8 at the same time. The white king clears the way for the a-pawn, and one of the two queens."
       }
     },
     {

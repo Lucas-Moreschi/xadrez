@@ -47,21 +47,21 @@
       "options": [
         {
           "pt": "A que deixa bispos da mesma cor",
-          "en": "One that leaves same-colored bishops"
+          "en": "The one that leaves bishops of the same color"
         },
         {
           "pt": "A que deixa bispos de cores opostas",
-          "en": "One that leaves opposite-colored bishops"
+          "en": "The one that leaves opposite-colored bishops"
         },
         {
-          "pt": "Trocar todas as peças",
-          "en": "Trading all pieces"
+          "pt": "A que tira todas as peças e deixa só peões",
+          "en": "The one that removes all pieces and leaves only pawns"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "É um dos recursos de empate mais confiáveis.",
-        "en": "It is one of the most reliable drawing resources."
+        "pt": "Com cores opostas, o seu bispo e o seu rei bloqueiam numa cor que o bispo dele nunca alcança. No final só de peões, o peão a menos costuma perder.",
+        "en": "With opposite colors, your bishop and king block on a color their bishop can never reach. In a pure pawn ending, being a pawn down usually loses."
       }
     },
     {
@@ -98,22 +98,22 @@
       },
       "options": [
         {
-          "pt": "Quem defende",
-          "en": "The defender"
+          "pt": "Quem defende, porque as ameaças empatam sozinhas",
+          "en": "The defender, because the threats cancel out"
         },
         {
-          "pt": "Quem ataca: o bispo dele não defende as casas do seu",
-          "en": "The attacker: their bishop cannot defend the squares yours attacks"
+          "pt": "Quem ataca",
+          "en": "The attacker"
         },
         {
           "pt": "Quem tem mais peões",
-          "en": "The side with more pawns"
+          "en": "Whoever has more pawns"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Nas casas do seu bispo, você joga com uma peça a mais.",
-        "en": "On your bishop's color, you play with an extra piece."
+        "pt": "O bispo que defende não alcança as casas em que o seu bispo ataca. Nessas casas, você joga com uma peça a mais.",
+        "en": "The defending bishop cannot reach the squares your bishop attacks. On those squares, you play with an extra piece."
       }
     },
     {
@@ -173,17 +173,17 @@
     },
     {
       "type": "squares",
-      "fen": "8/8/8/8/3P4/2B5/8/8",
+      "fen": "8/8/8/3k4/8/2B5/4B3/8",
       "answer": [
         "c3"
       ],
       "text": {
-        "pt": "Marque a casa da peça que não consegue atacar um rei parado em d5.",
-        "en": "Mark the square of the piece that cannot attack a king standing on d5."
+        "pt": "Toque no bispo branco que nunca vai conseguir dar xeque a um rei preto parado em d5.",
+        "en": "Tap the white bishop that will never be able to check a black king standing on d5."
       },
       "explain": {
-        "pt": "O bispo de c3 anda pelas escuras, e d5 é clara.",
-        "en": "The bishop on c3 moves on dark squares, and d5 is a light square."
+        "pt": "O bispo de c3 anda pelas casas escuras, e d5 é clara. O de e2 anda pelas claras e pode dar xeque.",
+        "en": "The bishop on c3 moves on dark squares, and d5 is light. The one on e2 moves on light squares and can give check."
       }
     },
     {
@@ -194,12 +194,12 @@
       },
       "options": [
         {
-          "pt": "Peões ligados e já bloqueados",
-          "en": "Connected pawns, already blocked"
+          "pt": "Peões ligados e já bloqueados pelo rei",
+          "en": "Connected pawns already blocked by the king"
         },
         {
-          "pt": "Peões dobrados",
-          "en": "Doubled pawns"
+          "pt": "Peões dobrados na mesma coluna",
+          "en": "Doubled pawns on the same file"
         },
         {
           "pt": "Peões passados longe um do outro",
@@ -225,8 +225,8 @@
         "en": "Use the second passed pawn."
       },
       "explain": {
-        "pt": "O bispo preto segura d8, mas não consegue segurar também o peão a.",
-        "en": "The black bishop holds d8, but cannot also hold the a-pawn."
+        "pt": "O bispo preto segura d8 e não pode largar essa vigia. O peão a corre sozinho, e um bispo não cuida de dois peões afastados.",
+        "en": "The black bishop holds d8 and cannot drop that watch. The a-pawn runs alone, and one bishop cannot handle two distant pawns."
       }
     }
   ]

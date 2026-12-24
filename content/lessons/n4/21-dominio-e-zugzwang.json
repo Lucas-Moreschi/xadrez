@@ -42,8 +42,8 @@
         "en": "You play Black. The knight is on the edge. How many exits does it have?"
       },
       "explain": {
-        "pt": "O peão em f4 e o rei em g6 fecharam tudo.",
-        "en": "The pawn on f4 and the king on g6 closed everything."
+        "pt": "O peão em f4 tira g3 do cavalo, e o rei em g6 cuida de g7 e f6: não sobra saída. Atacar o cavalo antes de fechar g3 o deixava escapar.",
+        "en": "The pawn on f4 takes g3 from the knight, and the king on g6 covers g7 and f6: no exit is left. Attacking the knight before closing g3 let it escape."
       }
     },
     {
@@ -80,8 +80,8 @@
         "en": "Two pawns on the sixth. The knight needs time: do not give it."
       },
       "explain": {
-        "pt": "O rei preto está preso aos peões, e o seu os acompanha.",
-        "en": "The black king is tied to the pawns, and yours escorts them."
+        "pt": "Em d6 o rei escolta os dois peões, e o rei preto não consegue tomar nenhum deles. O cavalo só chega a f4 quando a ameaça de promover já não tem resposta.",
+        "en": "On d6 the king escorts both pawns, and the black king cannot take either. The knight only reaches f4 when the promotion threat has no answer left."
       }
     },
     {
@@ -155,8 +155,8 @@
         "en": "The knight holds both pawns. Give it a third problem."
       },
       "explain": {
-        "pt": "O cavalo não consegue estar nos dois lados.",
-        "en": "The knight cannot be on both sides."
+        "pt": "O cavalo sozinho cuida de b6 e c6. O peão f abre uma terceira frente do outro lado, e ele não chega às duas.",
+        "en": "The knight alone looks after b6 and c6. The f-pawn opens another front on the far side, and it cannot reach both."
       }
     },
     {
@@ -174,8 +174,8 @@
         "en": "Trade and use the zugzwang."
       },
       "explain": {
-        "pt": "No final de peões, o seu rei é o ativo.",
-        "en": "In the pawn ending, your king is the active one."
+        "pt": "Trocadas as torres, o rei branco em g5 está dentro da posição, e o preto precisa ceder f5 ou e5. O xeque em h8 em vez da troca só empatava.",
+        "en": "With the rooks gone, the white king on g5 is inside the position, and the black one must give up f5 or e5. The check on h8 instead of the trade only drew."
       }
     },
     {
@@ -193,8 +193,8 @@
         "en": "Close the kingside and make the black king choose."
       },
       "explain": {
-        "pt": "O seu rei tomou b4 e ainda alcança o peão d.",
-        "en": "Your king took b4 and still catches the d-pawn."
+        "pt": "Com g5 a ala do rei trava e ninguém ganha tempo ali. As pretas precisam mexer do outro lado, e o seu rei toma b4 sem perder de vista o peão d.",
+        "en": "With g5 the kingside locks and nobody can gain time there. Black has to move on the other side, and your king takes b4 without losing sight of the d-pawn."
       }
     },
     {
@@ -206,7 +206,7 @@
       "options": [
         {
           "pt": "Capturá-la imediatamente, a qualquer preço",
-          "en": "Capture it immediately, at any price"
+          "en": "Capture it immediately, whatever the price"
         },
         {
           "pt": "Dar xeques",

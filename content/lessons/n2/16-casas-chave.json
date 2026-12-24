@@ -105,8 +105,14 @@
         "en": "The white king is in front of the pawn, but not on a key square. White to move. What is the result?"
       },
       "options": [
-        { "pt": "Empate: o rei preto está em oposição e guarda d6, e6 e f6", "en": "Draw: the black king is in opposition and guards d6, e6 and f6" },
-        { "pt": "As brancas ganham: o rei está na frente do peão", "en": "White wins: the king is in front of the pawn" },
+        {
+          "pt": "Empate: o rei preto está em oposição e guarda d6, e6 e f6",
+          "en": "Draw: the black king is in opposition and guards d6, e6 and f6"
+        },
+        {
+          "pt": "As brancas ganham: o rei está na frente do peão",
+          "en": "White wins: the white king is in front of the pawn"
+        },
         { "pt": "As brancas ganham avançando o peão", "en": "White wins by pushing the pawn" }
       ],
       "answer": 0,
@@ -195,6 +201,10 @@
       "text": {
         "pt": "Toque nas casas-chave do peão de g3.",
         "en": "Tap the key squares of the pawn on g3."
+      },
+      "explain": {
+        "pt": "O peão está na terceira fileira: as casas-chave ficam duas fileiras à frente, em f5, g5 e h5.",
+        "en": "The pawn is on the third rank: the key squares are two ranks ahead, on f5, g5 and h5."
       }
     },
     {
@@ -204,6 +214,10 @@
       "text": {
         "pt": "O peão está na quinta fileira. Toque nas seis casas-chave.",
         "en": "The pawn is on the fifth rank. Tap the six key squares."
+      },
+      "explain": {
+        "pt": "Na quinta fileira são seis: as três logo à frente do peão e as três seguintes.",
+        "en": "On the fifth rank there are six: the three right in front of the pawn and the three beyond them."
       }
     },
     {
@@ -265,6 +279,10 @@
       "text": {
         "pt": "Peão na quinta fileira. Qual lance ganha?",
         "en": "A pawn on the fifth rank. Which move wins?"
+      },
+      "explain": {
+        "pt": "O rei entrou em f6, casa-chave do peão de e5, e vigia e7. O rei preto não consegue mais se instalar na frente do peão.",
+        "en": "The king has entered f6, a key square of the e5 pawn, and guards e7. The black king can no longer settle in front of the pawn."
       }
     },
     {
@@ -275,11 +293,18 @@
         "en": "Pawn on e5, white king on d6. Does it matter whose move it is?"
       },
       "options": [
-        { "pt": "Sim: só ganha se a vez for das pretas", "en": "Yes: it only wins if it is Black's move" },
-        { "pt": "Não: d6 é casa-chave e as brancas ganham de qualquer jeito", "en": "No: d6 is a key square and White wins either way" },
+        {
+          "pt": "Sim: com a vez das brancas o rei preto toma a oposição e empata",
+          "en": "Yes: with White to move, the black king takes the opposition and draws"
+        },
+        { "pt": "Não: as brancas ganham nos dois casos", "en": "No: White wins either way" },
         { "pt": "Sim: só ganha se a vez for das brancas", "en": "Yes: it only wins if it is White's move" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Com o peão na quinta fileira, d6 já é casa-chave. Pisou nela, ganhou, não importa quem joga.",
+        "en": "With the pawn on the fifth rank, d6 is already a key square. Step on it and you win, whoever is to move."
+      }
     }
   ]
 }

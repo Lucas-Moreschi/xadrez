@@ -145,7 +145,7 @@
         "en": "Can the bishop on c3 capture the knight on f6 this move?"
       },
       "options": [
-        { "pt": "Sim, ele está na mesma diagonal", "en": "Yes, it is on the same diagonal" },
+        { "pt": "Sim, porque ele está na mesma diagonal que o bispo", "en": "Yes, because it is on the same diagonal as the bishop" },
         { "pt": "Não, o peão de e5 está no caminho", "en": "No, the pawn on e5 is in the way" }
       ],
       "answer": 1,
@@ -162,8 +162,8 @@
         "en": "The black pawn on e5 stays where it is. Can the bishop on f1 ever capture it?"
       },
       "options": [
-        { "pt": "Não: o bispo anda nas casas claras e o peão está numa casa escura", "en": "No: the bishop moves on light squares and the pawn is on a dark square" },
-        { "pt": "Sim, basta dar a volta", "en": "Yes, it just has to go around" }
+        { "pt": "Não, o peão está numa casa escura", "en": "No, the pawn is on a dark square" },
+        { "pt": "Sim, basta dar a volta por outras diagonais", "en": "Yes, it just has to go around by other diagonals" }
       ],
       "answer": 0,
       "explain": {

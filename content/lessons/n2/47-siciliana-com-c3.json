@@ -69,22 +69,22 @@
       },
       "options": [
         {
-          "pt": "O rei não pode rocar",
-          "en": "The king cannot castle"
+          "pt": "O rei demora mais para poder rocar",
+          "en": "The king takes longer to be able to castle"
         },
         {
-          "pt": "A dama fica presa",
-          "en": "The queen is stuck"
+          "pt": "A dama fica presa atrás dos peões",
+          "en": "The queen gets stuck behind the pawns"
         },
         {
-          "pt": "O cavalo de b1 perde a melhor casa",
-          "en": "The b1 knight loses its best square"
+          "pt": "O cavalo de b1 perde a casa c3",
+          "en": "The knight on b1 loses the c3 square"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Por isso ele costuma sair por d2 ou a3.",
-        "en": "That is why it usually comes out via d2 or a3."
+        "pt": "c3 é a melhor casa desse cavalo, e o peão a ocupou. Por isso ele costuma sair por d2 ou a3, ou esperar a troca em d4.",
+        "en": "c3 is that knight's best square, and the pawn took it. That is why it usually goes to d2 or a3, or waits for the trade on d4."
       }
     },
     {
@@ -132,28 +132,23 @@
         "en": "Play the line against the d-pawn push."
       },
       "explain": {
-        "pt": "O centro é seu, e a dama preta saiu cedo.",
-        "en": "The center is yours, and the black queen came out early."
+        "pt": "O centro é seu. A dama preta saiu cedo e, quando os peões se trocarem em d4, a casa c3 fica livre para o cavalo atacá-la.",
+        "en": "The center is yours. The black queen came out early and, once pawns are traded on d4, c3 is free for the knight to attack it."
       }
     },
     {
-      "type": "line",
-      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1",
-      "moves": [
-        "c3",
-        "Nf6",
-        "e5",
-        "Nd5",
-        "d4"
+      "type": "move",
+      "fen": "rnbqkb1r/pp1ppppp/8/3nP3/8/2p2N2/PP3PPP/RNBQKB1R w KQkq - 0 6",
+      "solutions": [
+        "Qxd5"
       ],
-      "verify": "none",
       "text": {
-        "pt": "Agora contra o cavalo em f6.",
-        "en": "Now against the knight on f6."
+        "pt": "Na linha contra o cavalo, as pretas foram gulosas e tomaram também em c3. Qual é o melhor lance?",
+        "en": "In the line against the knight, Black got greedy and also took on c3. What is the best move?"
       },
       "explain": {
-        "pt": "O avanço ganhou espaço com tempo.",
-        "en": "The push gained space with tempo."
+        "pt": "A captura em c3 abriu a coluna d, e o cavalo de d5 estava sem defesa. Se o peão toma em b2, o bispo de c1 retoma. Você fica com uma peça por dois peões.",
+        "en": "The capture on c3 opened the d-file, and the knight on d5 had no defender. If the pawn takes on b2, the bishop on c1 recaptures. You have a piece for two pawns."
       }
     },
     {
@@ -164,16 +159,16 @@
       },
       "options": [
         {
-          "pt": "Atacar o roque logo",
-          "en": "Attack the castle at once"
+          "pt": "Atacar o roque das pretas antes que elas se desenvolvam",
+          "en": "Attack Black's castled king before they develop"
         },
         {
-          "pt": "Ter um peão em d4 apoiado por outro peão",
-          "en": "Have a pawn on d4 supported by another pawn"
+          "pt": "Ter um peão em d4 apoiado por outro",
+          "en": "Have a pawn on d4 supported by another"
         },
         {
-          "pt": "Trocar as damas",
-          "en": "Trade queens"
+          "pt": "Trocar as damas cedo e jogar o final",
+          "en": "Trade queens early and play the endgame"
         }
       ],
       "answer": 1,
@@ -190,12 +185,12 @@
       },
       "options": [
         {
-          "pt": "Tirar a dama para h5",
-          "en": "Queen out to h5"
+          "pt": "Tirar a dama para h5, para ver como elas respondem",
+          "en": "Bring the queen to h5, to see how they respond"
         },
         {
-          "pt": "Avançar o peão da torre",
-          "en": "Push a rook pawn"
+          "pt": "Avançar o peão da torre e esperar o lance seguinte",
+          "en": "Push the rook pawn and wait for the next move"
         },
         {
           "pt": "Ocupar o centro com o peão d ou desenvolver o cavalo do rei",
@@ -204,8 +199,8 @@
       ],
       "answer": 2,
       "explain": {
-        "pt": "São os dois lances que o plano já pedia.",
-        "en": "Those are the two moves the plan already called for."
+        "pt": "É o lance que o plano já pedia: c3 existe para isso. Se d4 não for possível, desenvolva o cavalo do rei.",
+        "en": "It is the move the plan already asked for: that is why c3 is there. If d4 is not possible, develop the king's knight."
       }
     }
   ]

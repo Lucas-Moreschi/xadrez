@@ -16,6 +16,7 @@
     {
       "type": "explain",
       "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "orientation": "w",
       "arrows": [
         "c7c5",
         "e7e6",
@@ -43,6 +44,10 @@
         "pt": "Contra a Siciliana: desenvolva o cavalo, abra o centro com o peão d e retome com o cavalo.",
         "en": "Against the Sicilian: develop the knight, open the center with the d-pawn and take back with the knight."
       },
+      "hint": {
+        "pt": "Peão do rei, cavalo do rei, peão da dama, e o cavalo captura de volta.",
+        "en": "King's pawn, king's knight, queen's pawn, and the knight captures back."
+      },
       "explain": {
         "pt": "Você trocou um peão lateral dele por mais espaço e desenvolvimento. O próximo passo é o cavalo em c3, para proteger e4.",
         "en": "You got more space and faster development. The next step is the knight to c3, to protect e4."
@@ -64,6 +69,10 @@
       "text": {
         "pt": "Contra a Francesa, avance o peão e e segure o centro. As pretas vão atacar d4: apoie-o.",
         "en": "Against the French, push the e-pawn and hold the center. Black will attack d4: support it."
+      },
+      "hint": {
+        "pt": "Os lances são [e4], [d4], [e5] e [c3].",
+        "en": "The moves are [e4], [d4], [e5] and [c3]."
       },
       "explain": {
         "pt": "A corrente de peões c3, d4 e e5 dá espaço na ala do rei e tranca o bispo de c8. A base é d4, e é nela que as pretas batem.",
@@ -108,6 +117,10 @@
         "pt": "Contra a Caro-Kann, o mesmo avanço funciona. A diferença é que aqui o bispo preto sai antes de ficar preso.",
         "en": "Against the Caro-Kann the same advance works. The difference is that here the black bishop gets out before being locked in."
       },
+      "hint": {
+        "pt": "Os lances são [e4], [d4], [e5] e [Nf3].",
+        "en": "The moves are [e4], [d4], [e5] and [Nf3]."
+      },
       "explain": {
         "pt": "Desenvolva, roque e use o espaço da ala do rei. Não tenha pressa de atacar.",
         "en": "Develop, castle and use your kingside space. There is no rush to attack."
@@ -123,6 +136,10 @@
       "text": {
         "pt": "Na outra linha da Caro-Kann existe um golpe rápido. O peão de e7 está cravado pela sua dama.",
         "en": "The other line of the Caro-Kann has a quick knockout. The e7 pawn is pinned by your queen."
+      },
+      "hint": {
+        "pt": "Um salto do cavalo de e4 dá xeque, e o peão de e7 não pode capturá-lo.",
+        "en": "One jump of the e4 knight gives check, and the e7 pawn cannot capture it."
       },
       "explain": {
         "pt": "O rei está cercado pelas próprias peças, e o peão não pode capturar o cavalo. Mate abafado no lance 6.",
@@ -143,8 +160,8 @@
           "en": "[d4], taking the center"
         },
         {
-          "pt": "[Bc4], mirando f7",
-          "en": "[Bc4], aiming at f7"
+          "pt": "[Bc4], mirando o ponto fraco f7",
+          "en": "[Bc4], aiming at the weak point f7"
         },
         {
           "pt": "[Qh5]",
@@ -158,25 +175,25 @@
       }
     },
     {
-      "type": "line",
-      "fen": "r1b1kbnr/pp3ppp/4p3/3pP3/3q4/3B4/PP3PPP/RNBQK2R w KQkq - 0 9",
-      "moves": [
-        "Bb5+",
-        "Bd7",
-        "Qxd4|Bxd7+"
+      "type": "move",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5",
+      "solutions": [
+        "Nc3"
       ],
+      "verify": "none",
       "text": {
-        "pt": "A dama preta entrou em d4. Ganhe-a.",
-        "en": "The black queen came to d4. Win it."
+        "pt": "Na Siciliana, o cavalo preto ataca o seu peão de e4. Defenda o peão tirando uma peça de casa.",
+        "en": "In the Sicilian, the black knight attacks your e4 pawn. Defend the pawn by bringing out a piece."
       },
       "explain": {
-        "pt": "Xeque descobrindo o ataque da dama.",
-        "en": "A check that uncovers the queen's attack."
+        "pt": "O cavalo em c3 defende e4 e olha para d5. É o passo natural depois de abrir o centro.",
+        "en": "The knight on c3 defends e4 and eyes d5. It is the natural step after opening the center."
       }
     },
     {
       "type": "choice",
-      "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+      "fen": "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 2 5",
+      "orientation": "w",
       "text": {
         "pt": "Na Francesa com o centro fechado, qual peça preta costuma ficar ruim?",
         "en": "In the French with a closed center, which black piece is usually bad?"
@@ -220,19 +237,30 @@
       }
     },
     {
-      "type": "move",
-      "fen": "r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 4 6",
-      "solutions": [
-        "Nd6#"
-      ],
-      "verify": "mate",
+      "type": "choice",
+      "fen": "r1bqkbnr/pp1npppp/2p5/8/3PN3/8/PPP1QPPP/R1B1KBNR b KQkq - 3 5",
       "text": {
-        "pt": "Brancas jogam e ganham na hora.",
-        "en": "White plays and wins at once."
+        "pt": "Você joga de pretas na Caro-Kann, e a dama branca está em e2. Qual destes lances leva mate em um?",
+        "en": "You play Black in the Caro-Kann, and the white queen is on e2. Which of these moves gets mated in one?"
       },
+      "options": [
+        {
+          "pt": "[e6]",
+          "en": "[e6]"
+        },
+        {
+          "pt": "[Ngf6]",
+          "en": "[Ngf6]"
+        },
+        {
+          "pt": "[Ndf6]",
+          "en": "[Ndf6]"
+        }
+      ],
+      "answer": 1,
       "explain": {
-        "pt": "A dama em e2 crava o peão de e7.",
-        "en": "The queen on e2 pins the e7 pawn."
+        "pt": "Com os cavalos em d7 e f6, o rei não tem casa, e [Nd6#] é mate: o peão de e7 está cravado pela dama. Veja sempre para que serve a dama de e2.",
+        "en": "With the knights on d7 and f6 the king has no square, and [Nd6#] is mate: the e7 pawn is pinned by the queen. Always ask what the queen on e2 is for."
       }
     }
   ]

@@ -36,6 +36,10 @@
         "pt": "Dê o mate com apoio do bispo.",
         "en": "Give mate with the bishop's support."
       },
+      "hint": {
+        "pt": "A dama de d3 e o bispo de c2 estão na mesma diagonal.",
+        "en": "The queen on d3 and the bishop on c2 are on the same diagonal."
+      },
       "explain": {
         "pt": "A dama na frente e o bispo atrás formam uma bateria. A torre em f8 tira a única fuga do rei.",
         "en": "The queen in front and the bishop behind form a battery. The rook on f8 takes away the king's only escape."
@@ -51,6 +55,10 @@
       "text": {
         "pt": "Agora o apoio é do cavalo. Em f5 ele mira g7.",
         "en": "Now the support comes from the knight. On f5 it aims at g7."
+      },
+      "hint": {
+        "pt": "A dama desce ou sobe pela coluna g? Olhe a casa que o cavalo protege.",
+        "en": "Look at the g-file, and at the square the knight protects."
       },
       "explain": {
         "pt": "Cavalo em f5 e dama na coluna g: quando vir isso, olhe para g7.",
@@ -68,6 +76,10 @@
         "pt": "Um peão também serve. O de f6 vigia g7.",
         "en": "A pawn works too. The one on f6 guards g7."
       },
+      "hint": {
+        "pt": "De h6, a dama chega à casa que o peão de f6 protege.",
+        "en": "From h6 the queen reaches the square the f6 pawn protects."
+      },
       "explain": {
         "pt": "Um peão branco em f6 perto do rei preto é um perigo constante. Se a dama chegar a h6, acabou.",
         "en": "A white pawn on f6 near the black king is a constant danger. Once the queen reaches h6, it is over."
@@ -83,6 +95,10 @@
       "text": {
         "pt": "Dama e torre na mesma coluna.",
         "en": "Queen and rook on the same file."
+      },
+      "hint": {
+        "pt": "A torre está atrás da dama, na coluna h.",
+        "en": "The rook is behind the queen, on the h-file."
       },
       "explain": {
         "pt": "A torre de h1 protege a dama em h7.",

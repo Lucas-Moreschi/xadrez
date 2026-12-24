@@ -33,6 +33,10 @@
         "pt": "O seu rei em g6 já cobre f7 e h7.",
         "en": "Your king on g6 already covers f7 and h7."
       },
+      "hint": {
+        "pt": "O rei preto está na última fileira. Leve a torre até lá.",
+        "en": "The black king is on the last rank. Take the rook there."
+      },
       "explain": {
         "pt": "A torre preta só conseguiu adiar por um lance.",
         "en": "The black rook could only delay it by one move."
@@ -50,6 +54,10 @@
       "text": {
         "pt": "Você joga de pretas. Uma torre sua já domina a segunda fileira.",
         "en": "You play Black. One of your rooks already controls the second rank."
+      },
+      "hint": {
+        "pt": "A torre de b7 desce até a primeira fileira.",
+        "en": "The rook on b7 comes down to the first rank."
       },
       "explain": {
         "pt": "A torre de d2 prende o rei na borda e a outra dá mate na primeira fileira.",
@@ -69,6 +77,10 @@
         "pt": "Aqui os peões ajudam. Comece com um deles.",
         "en": "Here the pawns help. Start with one of them."
       },
+      "hint": {
+        "pt": "O peão de g avança com xeque.",
+        "en": "The g-pawn advances with check."
+      },
       "explain": {
         "pt": "O peão de h4 defende g5, o rei cobre g4 e a torre fecha a coluna h.",
         "en": "The h4 pawn defends g5, the king covers g4 and the rook closes the h-file."
@@ -82,12 +94,12 @@
       },
       "options": [
         {
-          "pt": "Ele tem metade das saídas",
-          "en": "It has far fewer exits"
+          "pt": "Ele tem menos casas para fugir",
+          "en": "It has fewer squares to run to"
         },
         {
-          "pt": "Ele não pode capturar",
-          "en": "It cannot capture"
+          "pt": "Ele não pode capturar peças na borda",
+          "en": "It cannot capture pieces on the edge"
         },
         {
           "pt": "Ele perde o roque",
@@ -177,22 +189,40 @@
       },
       "options": [
         {
-          "pt": "As duas dão xeque juntas",
-          "en": "Both give check together"
+          "pt": "As duas dão xeque juntas, na mesma fileira",
+          "en": "Both of them give check together, on the same rank"
         },
         {
           "pt": "Uma protege o seu rei",
           "en": "One protects your king"
         },
         {
-          "pt": "Uma fecha a fileira vizinha e a outra dá xeque",
-          "en": "One closes the neighboring rank and the other gives check"
+          "pt": "Uma fecha a fileira, a outra dá xeque",
+          "en": "One closes the rank, the other gives check"
         }
       ],
       "answer": 2,
       "explain": {
         "pt": "É a escadinha, que também funciona nas colunas.",
         "en": "It is the ladder, which also works on files."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/5ppp/4p3/3r4/R6P/6P1/p3KP2/8 w - - 4 39",
+      "moves": [
+        "Ra8+",
+        "Rd8",
+        "Rxd8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O peão de a2 quer promover, mas é a sua vez. Mate em dois.",
+        "en": "The a2 pawn wants to promote, but it is your move. Mate in two."
+      },
+      "explain": {
+        "pt": "Os peões de f7, g7 e h7 prendem o rei. A torre preta só adiou o mate por um lance.",
+        "en": "The pawns on f7, g7 and h7 lock the king in. The black rook only delayed the mate by one move."
       }
     }
   ]

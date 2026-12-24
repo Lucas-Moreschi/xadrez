@@ -34,22 +34,22 @@
       },
       "options": [
         {
-          "pt": "Recuar para e8",
-          "en": "Retreat to e8"
+          "pt": "Recuar para e8 e defender o rei com calma",
+          "en": "Drop back to e8 and calmly defend the king"
         },
         {
-          "pt": "Ir para g4, criando ameaças contra h2",
-          "en": "Go to g4, creating threats against h2"
+          "pt": "Ir para g4, contra h2",
+          "en": "Go to g4, against h2"
         },
         {
-          "pt": "Trocar as damas",
-          "en": "Trade queens"
+          "pt": "Trocar as damas antes de mover o cavalo",
+          "en": "Trade queens before moving the knight"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "A dama preta de e7 pode chegar a h4 no lance seguinte.",
-        "en": "The black queen on e7 can reach h4 on the next move."
+        "pt": "De g4 o cavalo ameaça h2, e a dama de e7 chega a h4 no lance seguinte. Recuar deixaria as brancas respirar.",
+        "en": "From g4 the knight threatens h2, and the queen on e7 reaches h4 next move. Retreating would let White breathe."
       }
     },
     {
@@ -93,7 +93,7 @@
         "Qxd2",
         "Bxe4+",
         "Qg2",
-        "Rh3"
+        "Rh3|Rc2"
       ],
       "text": {
         "pt": "Você joga de pretas. Desvie a dama, capture em e4 com xeque e termine com um lance calmo.",
@@ -119,12 +119,12 @@
           "en": "To pull the white queen away from defending e4"
         },
         {
-          "pt": "Para trocar as torres",
-          "en": "To trade rooks"
+          "pt": "Para trocar as torres e aliviar a posição",
+          "en": "To trade rooks and ease the position"
         },
         {
-          "pt": "Para atacar b2",
-          "en": "To attack b2"
+          "pt": "Para atacar o bispo de b2 e ganhar uma peça",
+          "en": "To attack the bishop on b2 and win a piece"
         }
       ],
       "answer": 0,
@@ -137,15 +137,16 @@
       "type": "move",
       "fen": "6k1/5ppp/pb2p3/1p2P3/1P2bPnP/P1r5/1B4QP/R4R1K b - - 0 1",
       "solutions": [
-        "Rh3"
+        "Rh3",
+        "Rc2"
       ],
       "text": {
-        "pt": "Você joga de pretas. O lance final de Rubinstein: quieto e sem defesa. Ache-o.",
-        "en": "You play Black. Rubinstein's final move: quiet and unanswerable. Find it."
+        "pt": "Você joga de pretas. Rubinstein terminou com um lance quieto da torre, sem xeque e sem defesa. Ache um.",
+        "en": "You play Black. Rubinstein finished with a quiet rook move, no check and no defence. Find one."
       },
       "explain": {
-        "pt": "A torre não pode ser capturada pela dama cravada, e a ameaça é mate em h2.",
-        "en": "The rook cannot be captured by the pinned queen, and the threat is mate on h2."
+        "pt": "Rubinstein foi para h3: a dama cravada não pode capturar a torre, e a ameaça é mate em h2. A torre em c2 também ganha, só que demora mais.",
+        "en": "Rubinstein went to h3: the pinned queen cannot take the rook, and mate on h2 is threatened. The rook to c2 also wins, it just takes longer."
       }
     },
     {
@@ -157,8 +158,8 @@
       },
       "options": [
         {
-          "pt": "Porque o cavalo defende h3",
-          "en": "Because the knight defends h3"
+          "pt": "Porque o cavalo preto já defende a casa h3",
+          "en": "Because the black knight already defends the h3 square"
         },
         {
           "pt": "Porque seria empate",
@@ -183,22 +184,22 @@
       },
       "options": [
         {
-          "pt": "Um peão a mais",
-          "en": "An extra pawn"
+          "pt": "Um peão a mais na ala da dama",
+          "en": "An extra pawn on the queenside"
         },
         {
-          "pt": "Todas as peças pretas ativas, com as torres já centralizadas",
-          "en": "All Black's pieces active, with the rooks already centralized"
+          "pt": "Todas as peças ativas",
+          "en": "All the pieces active"
         },
         {
-          "pt": "O roque grande",
-          "en": "Long castling"
+          "pt": "O roque grande, que trouxe a torre mais cedo",
+          "en": "Queenside castling, which brought the rook sooner"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Combinações assim nascem de boas casas, não do acaso.",
-        "en": "Combinations like this come from good squares, not from luck."
+        "pt": "As torres já estavam nas colunas abertas e os dois bispos miravam o rei. Combinações assim nascem de boas casas, não do acaso.",
+        "en": "The rooks were already on the open files and both bishops aimed at the king. Combinations like this come from good squares, not from luck."
       }
     }
   ]

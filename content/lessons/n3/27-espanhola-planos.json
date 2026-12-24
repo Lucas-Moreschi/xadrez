@@ -14,6 +14,14 @@
   "skill": "openings",
   "steps": [
     {
+      "type": "explain",
+      "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",
+      "text": {
+        "pt": "A linha principal, lance a lance. As brancas jogam o peão a e4, o cavalo a f3 e o bispo a b5. Atacado pelo peão a, o bispo recua a a4. Vem o roque pequeno e a torre em e1. Atacado de novo, o bispo vai a b3. Por fim, dois lances de peão: c3 prepara d4, e h3 impede a cravada em g4.",
+        "en": "The main line, move by move. White plays the pawn to e4, the knight to f3 and the bishop to b5. Hit by the a-pawn, the bishop drops back to a4. Then comes castling and the rook to e1. Hit again, the bishop goes to b3. Finally, two pawn moves: c3 prepares d4, and h3 stops the pin on g4."
+      }
+    },
+    {
       "type": "line",
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
       "moves": [
@@ -37,8 +45,8 @@
       ],
       "verify": "none",
       "text": {
-        "pt": "Jogue de brancas a linha principal da Espanhola Fechada.",
-        "en": "Play White in the main line of the Closed Ruy Lopez."
+        "pt": "Sua vez: jogue de brancas essa mesma linha, a Espanhola Fechada.",
+        "en": "Your turn: play that same line with White, the Closed Ruy Lopez."
       },
       "explain": {
         "pt": "c3 prepara d4, e h3 evita a cravada em g4. As brancas constroem antes de abrir.",
@@ -113,6 +121,10 @@
         "pt": "A manobra clássica: leve o cavalo de b1 até g3.",
         "en": "The classic maneuver: bring the knight from b1 to g3."
       },
+      "hint": {
+        "pt": "Cavalo a d2, bispo abre espaço em c2, e o cavalo passa por f1.",
+        "en": "Knight to d2, the bishop makes room on c2, and the knight goes through f1."
+      },
       "explain": {
         "pt": "De g3 o cavalo olha para f5 e apoia e4. A torre em e1 já tinha liberado a casa f1.",
         "en": "From g3 the knight eyes f5 and supports e4. The rook on e1 had already freed the f1 square."
@@ -130,12 +142,12 @@
           "en": "To support d4 and give the bishop the c2 square"
         },
         {
-          "pt": "Para rocar grande",
-          "en": "To castle queenside"
+          "pt": "Para rocar grande com mais segurança",
+          "en": "To castle queenside more safely"
         },
         {
-          "pt": "Para atacar b5",
-          "en": "To attack b5"
+          "pt": "Para atacar o peão de b5 com a dama",
+          "en": "To attack the b5 pawn with the queen"
         }
       ],
       "answer": 0,
@@ -221,22 +233,22 @@
       },
       "options": [
         {
-          "pt": "A dama preta em d4 ataca o cavalo e e4",
-          "en": "The black queen on d4 attacks the knight and e4"
+          "pt": "A dama preta vai a d4 e recupera o peão",
+          "en": "The black queen goes to d4 and wins the pawn back"
         },
         {
-          "pt": "O cavalo fica preso em e5",
-          "en": "The knight is trapped on e5"
+          "pt": "O cavalo fica preso em e5 e acaba capturado",
+          "en": "The knight is trapped on e5 and gets captured"
         },
         {
-          "pt": "As pretas dão mate",
-          "en": "Black gives mate"
+          "pt": "As pretas dão mate pela coluna e que se abriu",
+          "en": "Black mates along the e-file that opened"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "E as pretas ainda ficam com o par de bispos.",
-        "en": "And Black also keeps the bishop pair."
+        "pt": "De d4 a dama ataca o cavalo de e5 e o peão de e4 ao mesmo tempo. E as pretas ainda ficam com o par de bispos.",
+        "en": "From d4 the queen attacks the knight on e5 and the pawn on e4 at the same time. And Black keeps the bishop pair as well."
       }
     }
   ]

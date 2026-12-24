@@ -37,8 +37,8 @@
         "en": "Squeeze the king with a pawn."
       },
       "explain": {
-        "pt": "O peão de g6 tirou f7 e h7. A dama entrou pela coluna h.",
-        "en": "The g6 pawn took away f7 and h7. The queen came in along the h-file."
+        "pt": "O peão de g6 tira f7 e h7 do rei, e a dama entra pela coluna h sem pressa. Não havia xeque bom no primeiro lance: a força veio de fechar as saídas antes.",
+        "en": "The g6 pawn takes f7 and h7 from the king, and the queen enters down the h-file at leisure. There was no good check on the first move: the strength came from closing the exits first."
       }
     },
     {
@@ -60,21 +60,19 @@
     },
     {
       "type": "line",
-      "fen": "r1b4k/pp2qBp1/4P1Qp/2pn4/3n4/8/P5PP/3R1R1K w - - 0 1",
+      "fen": "r2qk2r/pp3pp1/3bpn2/3pN3/5Bp1/3B4/PPPQ1PP1/R4RK1 b kq - 3 13",
       "moves": [
-        "Bg8",
-        "Kxg8",
-        "Rf7",
-        "Qf6",
-        "Rxf6"
+        "Ne4",
+        "Bxe4",
+        "Qh4"
       ],
       "text": {
-        "pt": "O bispo atrapalha a sua torre. Desocupe a coluna com ameaça.",
-        "en": "Your bishop is in your rook's way. Vacate the file with a threat."
+        "pt": "Você joga de pretas. A coluna h já está aberta, mas o seu cavalo tapa a dama. Tire-o dali com ganho de tempo.",
+        "en": "You play Black. The h-file is already open, but your knight blocks the queen. Move it away with gain of tempo."
       },
       "explain": {
-        "pt": "O bispo saiu ameaçando mate em h7, e a torre ocupou f7.",
-        "en": "The bishop left threatening mate on h7, and the rook took over f7."
+        "pt": "O cavalo atacou a dama branca e liberou a diagonal de d8 a h4. O último lance não dá xeque, mas ameaça mate pela coluna h, com o apoio da torre de h8.",
+        "en": "The knight hit the white queen and cleared the diagonal from d8 to h4. The last move is not check, but it threatens mate down the h-file, backed by the rook on h8."
       }
     },
     {
@@ -92,8 +90,8 @@
         "en": "You play Black. The white king is on f3. Your rook is attacked: keep attacking."
       },
       "explain": {
-        "pt": "O avanço ameaçava abrir a posição do rei, e a captura en passant fez isso.",
-        "en": "The push threatened to open up the king, and the en passant capture did just that."
+        "pt": "O avanço do peão g não dá xeque, mas a torre não podia ser tomada sem o rei branco ficar exposto. A captura en passant abriu a coluna f e a dama entrou em f2.",
+        "en": "The g-pawn push is not a check, but the rook could not be taken without exposing the white king. The en passant capture opened the f-file and the queen entered on f2."
       }
     },
     {
@@ -190,8 +188,8 @@
         "en": "Open the g-file and use it."
       },
       "explain": {
-        "pt": "O xeque preto não salvou o bispo cravado em g7.",
-        "en": "Black's check did not save the bishop pinned on g7."
+        "pt": "A captura abre a coluna g sobre o rei, e o bispo de g7 fica cravado pela torre. O xeque das pretas em d2 só entrega uma torre, porque a dama a toma e a ameaça em g7 continua.",
+        "en": "The capture opens the g-file to the king, and the bishop on g7 is pinned by the rook. Black's check on d2 just gives up a rook, because the queen takes it and the threat on g7 remains."
       }
     },
     {
@@ -225,8 +223,8 @@
           "en": "An opponent's check that gains time"
         },
         {
-          "pt": "Um avanço de peão na outra ala",
-          "en": "A pawn push on the other wing"
+          "pt": "Um avanço de peão do adversário na outra ala",
+          "en": "A pawn push by your opponent on the other wing"
         },
         {
           "pt": "O roque",

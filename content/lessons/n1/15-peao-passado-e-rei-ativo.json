@@ -17,7 +17,7 @@
       "squares": ["a4"],
       "text": {
         "pt": "Peão passado é um peão que não tem nenhum peão adversário pela frente: nem na própria coluna, nem nas duas colunas vizinhas. Nenhum peão pode bloqueá-lo ou capturá-lo. Aqui o peão de a4 é passado. O peão de e4 não é, porque o peão preto de e5 está na frente dele. No final, com poucas peças, um peão passado é um candidato a dama.",
-        "en": "A passed pawn is a pawn with no enemy pawn ahead of it: not on its own file and not on the two neighbouring files. No pawn can block it or capture it. Here the pawn on a4 is passed. The pawn on e4 is not, because the black pawn on e5 stands in front of it. In the endgame, with few pieces left, a passed pawn is a candidate queen."
+        "en": "A passed pawn is a pawn with no enemy pawn ahead of it: not on its own file and not on the two neighboring files. No pawn can block it or capture it. Here the pawn on a4 is passed. The pawn on e4 is not, because the black pawn on e5 stands in front of it. In the endgame, with few pieces left, a passed pawn is a candidate queen."
       }
     },
     {
@@ -43,12 +43,12 @@
       },
       "options": [
         { "pt": "Sim, a coluna d está livre", "en": "Yes, the d-file is clear" },
-        { "pt": "Não, o peão preto de c6 vigia a casa d5", "en": "No, the black pawn on c6 guards the d5 square" }
+        { "pt": "Não, o peão de c6 vigia a casa d5", "en": "No, the c6 pawn guards d5" }
       ],
       "answer": 1,
       "explain": {
         "pt": "Um peão adversário numa coluna vizinha, mais à frente, pode capturar o seu peão quando ele passar. Olhe sempre três colunas: a do peão e as duas ao lado.",
-        "en": "An enemy pawn on a neighbouring file, further ahead, can capture your pawn as it goes by. Always look at three files: the pawn's own and the two beside it."
+        "en": "An enemy pawn on a neighboring file, further ahead, can capture your pawn as it goes by. Always look at three files: the pawn's own and the two beside it."
       }
     },
     {
@@ -118,7 +118,7 @@
       "options": [
         { "pt": "Ficar com o rei ao lado do peão de a5 até ele promover", "en": "Keep the king beside the a5 pawn until it promotes" },
         { "pt": "Trocar todos os peões da ala do rei e depois promover o peão de a5", "en": "Trade all the kingside pawns and then promote the a5 pawn" },
-        { "pt": "Largar o peão de a5 e levar o rei até os peões pretos de g6 e h6", "en": "Abandon the a5 pawn and take the king to the black pawns on g6 and h6" }
+        { "pt": "Levar o rei até os peões pretos de g6 e h6", "en": "Take the king to the black pawns on g6 and h6" }
       ],
       "answer": 2,
       "explain": {
@@ -145,7 +145,7 @@
       "arrows": ["d5c6", "c6b6"],
       "text": {
         "pt": "No meio-jogo o rei se esconde. No final, sem damas no tabuleiro, ninguém mais dá mate nele, e ele vira uma peça de ataque. Aqui o material é igual, mas as brancas ganham. O rei branco está no centro e vai capturar os peões da ala da dama. O rei preto, parado na última fileira, não defende nada.",
-        "en": "In the middlegame the king hides. In the endgame, with no queens on the board, nobody is going to mate it, and it becomes an attacking piece. Here material is level, but White wins. The white king is in the centre and will capture the queenside pawns. The black king, sitting on the back rank, defends nothing."
+        "en": "In the middlegame the king hides. In the endgame, with no queens on the board, nobody is going to mate it, and it becomes an attacking piece. Here material is level, but White wins. The white king is in the center and will capture the queenside pawns. The black king, sitting on the back rank, defends nothing."
       }
     },
     {
@@ -156,14 +156,14 @@
         "en": "The last pieces have been traded and only kings and pawns are left. What should White do first?"
       },
       "options": [
-        { "pt": "Trazer o rei para o centro, por f1 e e2", "en": "Bring the king to the centre, via f1 and e2" },
+        { "pt": "Trazer o rei para o centro, por f1 e e2", "en": "Bring the king to the center, via f1 and e2" },
         { "pt": "Deixar o rei em g1, onde está seguro, e avançar o peão da torre", "en": "Leave the king on g1, where it is safe, and push the rook pawn" },
         { "pt": "Levar o rei para o canto, em h1", "en": "Take the king to the corner, on h1" }
       ],
       "answer": 0,
       "explain": {
         "pt": "O rei que chega primeiro ao centro manda no final. De lá ele ataca os peões adversários e protege os seus. Assim que as damas saírem do tabuleiro, ponha o rei para andar.",
-        "en": "The king that reaches the centre first runs the endgame. From there it attacks the enemy pawns and protects its own. As soon as the queens leave the board, get the king moving."
+        "en": "The king that reaches the center first runs the endgame. From there it attacks the enemy pawns and protects its own. As soon as the queens leave the board, get the king moving."
       }
     },
     {
@@ -231,7 +231,7 @@
       },
       "options": [
         { "pt": "Para nada, ele já está perdido", "en": "For nothing, it is already lost" },
-        { "pt": "Para afastar o rei preto enquanto o seu rei captura os peões da ala do rei", "en": "To lure the black king away while your king captures the kingside pawns" },
+        { "pt": "Para afastar o rei preto dos outros peões", "en": "To lure the black king away from the other pawns" },
         { "pt": "Para promover: o rei branco deve ir defendê-lo e esquecer o outro lado", "en": "To promote: the white king should go and defend it and forget the other side" }
       ],
       "answer": 1,
@@ -249,7 +249,7 @@
       },
       "options": [
         { "pt": "Sim, não há peão preto na coluna f", "en": "Yes, there is no black pawn on the f-file" },
-        { "pt": "Não, o peão preto de e5 está numa coluna vizinha, mais à frente", "en": "No, the black pawn on e5 is on a neighbouring file, further ahead" }
+        { "pt": "Não, o peão de e5 está na coluna ao lado", "en": "No, the e5 pawn is on the next file over" }
       ],
       "answer": 1,
       "explain": {
@@ -266,12 +266,12 @@
       "options": [
         { "pt": "Atrás dos peões do roque, como no meio-jogo", "en": "Behind the castled pawns, as in the middlegame" },
         { "pt": "No canto, o mais longe possível das peças adversárias", "en": "In the corner, as far as possible from the enemy pieces" },
-        { "pt": "A caminho do centro, pronto para atacar peões e apoiar os seus", "en": "On its way to the centre, ready to attack pawns and support its own" }
+        { "pt": "A caminho do centro, para ajudar os peões", "en": "On its way to the center, to help the pawns" }
       ],
       "answer": 2,
       "explain": {
         "pt": "No final o rei é uma peça de luta. Rei ativo no centro costuma valer mais do que um peão.",
-        "en": "In the endgame the king is a fighting piece. An active king in the centre is often worth more than a pawn."
+        "en": "In the endgame the king is a fighting piece. An active king in the center is often worth more than a pawn."
       }
     }
   ]

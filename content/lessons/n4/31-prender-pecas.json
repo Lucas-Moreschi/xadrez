@@ -69,8 +69,8 @@
         "en": "The rook on g3 is surrounded by your pawns."
       },
       "explain": {
-        "pt": "O cavalo atacou a torre, e ela não tinha casa.",
-        "en": "The knight attacked the rook, and it had no square."
+        "pt": "O cavalo ataca a torre de g3, que não tem casa: os seus peões e as suas peças cobrem todas. Ela só pode se vender por um peão.",
+        "en": "The knight attacks the rook on g3, which has no square: your pawns and pieces cover them all. It can only sell itself for a pawn."
       }
     },
     {
@@ -204,12 +204,12 @@
       },
       "options": [
         {
-          "pt": "Se há um peão para comer",
-          "en": "Whether there is a pawn to eat"
+          "pt": "Se há um peão sem defesa para comer no caminho",
+          "en": "Whether there is an undefended pawn to eat on the way"
         },
         {
-          "pt": "Se ela terá pelo menos duas saídas seguras",
-          "en": "Whether she will have at least two safe exits"
+          "pt": "Se ela terá duas saídas seguras",
+          "en": "Whether she will have two safe exits"
         },
         {
           "pt": "Se o adversário está sem tempo",

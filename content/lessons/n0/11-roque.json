@@ -16,7 +16,7 @@
       "arrows": ["e1g1", "h1f1"],
       "text": {
         "pt": "O roque é um lance especial: o rei anda duas casas na direção de uma torre, e a torre pula para o outro lado dele. Tudo isso conta como um lance só. Ele serve para duas coisas: o rei sai do centro e fica protegido atrás dos peões, e a torre sai do canto e entra no jogo.",
-        "en": "Castling is a special move: the king goes two squares toward a rook, and the rook jumps to the other side of it. All of this counts as a single move. It does two jobs: the king leaves the centre and hides behind its pawns, and the rook leaves the corner and comes into play."
+        "en": "Castling is a special move: the king goes two squares toward a rook, and the rook jumps to the other side of it. All of this counts as a single move. It does two jobs: the king leaves the center and hides behind its pawns, and the rook leaves the corner and comes into play."
       }
     },
     {
@@ -34,7 +34,7 @@
       },
       "explain": {
         "pt": "O rei ficou em g1, atrás dos três peões, e a torre foi para f1, mais perto do centro.",
-        "en": "The king is on g1, behind three pawns, and the rook went to f1, closer to the centre."
+        "en": "The king is on g1, behind three pawns, and the rook went to f1, closer to the center."
       }
     },
     {
@@ -132,7 +132,7 @@
       },
       "options": [
         { "pt": "Não, a torre está atacada", "en": "No, the rook is attacked" },
-        { "pt": "Sim, as regras de ataque valem só para o rei", "en": "Yes, the attack rules are only about the king" }
+        { "pt": "Sim, a torre pode estar atacada", "en": "Yes, the rook may be under attack" }
       ],
       "answer": 1,
       "explain": {
@@ -159,13 +159,31 @@
       }
     },
     {
+      "type": "move",
+      "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 b kq - 1 6",
+      "solutions": ["O-O"],
+      "verify": "none",
+      "text": {
+        "pt": "Agora você joga com as pretas. Quando isso acontece, o tabuleiro vira e as suas peças ficam embaixo. As letras e os números da borda viram junto, mas o nome de cada casa não muda. Faça o roque pequeno.",
+        "en": "Now you are Black. When that happens the board turns, so your pieces are at the bottom. The letters and numbers on the edge turn too, but the name of each square stays the same. Castle short."
+      },
+      "hint": {
+        "pt": "O rei preto está em e8. Leve-o duas casas na direção da torre mais próxima, até g8.",
+        "en": "The black king is on e8. Take it two squares toward the nearer rook, to g8."
+      },
+      "explain": {
+        "pt": "O rei foi para g8 e a torre para f8. A regra é a mesma para os dois lados: o rei anda duas casas e a torre pula por cima dele.",
+        "en": "The king went to g8 and the rook to f8. The rule is the same for both sides: the king moves two squares and the rook jumps over it."
+      }
+    },
+    {
       "type": "choice",
       "text": {
         "pt": "No começo da partida o seu rei foi de e1 para e2 e depois voltou para e1. As torres não se moveram. Você ainda pode rocar?",
         "en": "Early in the game your king went from e1 to e2 and later came back to e1. The rooks have not moved. Can you still castle?"
       },
       "options": [
-        { "pt": "Sim, o rei está na casa inicial", "en": "Yes, the king is on its starting square" },
+        { "pt": "Sim, porque o rei está de volta à casa inicial", "en": "Yes, because the king is back on its starting square" },
         { "pt": "Só o roque grande", "en": "Only long" },
         { "pt": "Não, rei que já andou nunca mais faz roque", "en": "No, a king that has moved can never castle again" }
       ],
@@ -183,8 +201,8 @@
       "solutions": ["O-O"],
       "verify": "none",
       "text": {
-        "pt": "Você joga com as pretas. Faça o roque pequeno.",
-        "en": "You are Black. Castle short."
+        "pt": "Você joga com as pretas, que agora estão embaixo. Faça o roque pequeno.",
+        "en": "You are Black, now at the bottom of the board. Castle short."
       },
       "explain": {
         "pt": "Para as pretas é igual: o rei vai de e8 para g8 e a torre de h8 para f8.",
@@ -199,6 +217,10 @@
       "text": {
         "pt": "Faça o roque grande com as brancas.",
         "en": "Castle long with White."
+      },
+      "explain": {
+        "pt": "O rei anda duas casas até c1 e a torre de a1 vai para d1.",
+        "en": "The king moves two squares to c1 and the a1 rook goes to d1."
       }
     },
     {
@@ -209,7 +231,7 @@
         "en": "The king and rooks have not moved. Can White castle long now?"
       },
       "options": [
-        { "pt": "Não, o cavalo em b1 está entre o rei e a torre", "en": "No, the knight on b1 is between the king and the rook" },
+        { "pt": "Não, o cavalo de b1 está no caminho", "en": "No, the knight on b1 is in the way" },
         { "pt": "Sim, o rei não passa por b1", "en": "Yes, the king does not pass over b1" }
       ],
       "answer": 0,
@@ -279,7 +301,7 @@
         { "pt": "O rei está em xeque", "en": "The king is in check" },
         { "pt": "O rei já se moveu antes", "en": "The king has moved before" },
         { "pt": "O rei já levou xeque antes, mas nunca se moveu", "en": "The king was in check earlier but has never moved" },
-        { "pt": "Há uma peça entre o rei e a torre", "en": "There is a piece between the king and the rook" }
+        { "pt": "Há um cavalo ou um bispo entre o rei e a torre do roque", "en": "There is a knight or a bishop between the king and that rook" }
       ],
       "answer": 2,
       "explain": {

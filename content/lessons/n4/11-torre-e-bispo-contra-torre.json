@@ -35,9 +35,15 @@
         "en": "What makes the Philidor position lost for the defender?"
       },
       "options": [
-        { "pt": "O bispo ser de casas claras", "en": "The bishop being light-squared" },
+        {
+          "pt": "O bispo ser de casas claras e controlar a casa f7",
+          "en": "The bishop being light-squared and controlling the f7 square"
+        },
         { "pt": "A torre defensora estar longe do rei", "en": "The defending rook being far from its king" },
-        { "pt": "Rei na borda, rei atacante em oposição e o bispo cobrindo os xeques", "en": "King on the edge, attacking king in opposition and the bishop blocking the checks" }
+        {
+          "pt": "Rei na borda diante do outro, com o bispo ao lado",
+          "en": "King on the edge facing the other, bishop beside it"
+        }
       ],
       "answer": 2,
       "explain": {

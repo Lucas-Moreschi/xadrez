@@ -69,8 +69,8 @@
       "solutions": ["fxe3"],
       "verify": "none",
       "text": {
-        "pt": "Agora você joga com as pretas. O peão branco acabou de ir de e2 para e4, ao lado do seu peão de f4. Capture en passant.",
-        "en": "Now you are Black. The white pawn has just gone from e2 to e4, next to your pawn on f4. Capture en passant."
+        "pt": "Agora você joga com as pretas, e o tabuleiro virou. O peão branco acabou de ir de e2 para e4, ao lado do seu peão de f4. Capture en passant.",
+        "en": "Now you are Black, and the board has turned. The white pawn has just gone from e2 to e4, next to your pawn on f4. Capture en passant."
       },
       "hint": {
         "pt": "O seu peão desce na diagonal para e3, a casa que o peão branco pulou.",
@@ -98,6 +98,10 @@
       "text": {
         "pt": "Leve o peão até e8 e escolha a dama.",
         "en": "Take the pawn to e8 and choose the queen."
+      },
+      "hint": {
+        "pt": "Mova o peão uma casa para a frente. Vai aparecer uma janela com as quatro peças: toque na dama.",
+        "en": "Move the pawn one square forward. A window with the four pieces will appear: tap the queen."
       },
       "explain": {
         "pt": "Um peão que valia pouco virou a peça mais forte do tabuleiro. Por isso um peão perto da última fileira é tão perigoso.",
@@ -168,8 +172,8 @@
         "en": "You still have your queen and one of your pawns reaches the last rank. Can you promote to a second queen?"
       },
       "options": [
-        { "pt": "Não, só se a primeira dama já foi capturada", "en": "No, only if the first queen has been captured" },
-        { "pt": "Sim, a promoção não depende das peças que você tem", "en": "Yes, promotion does not depend on the pieces you have" }
+        { "pt": "Não, só quando a primeira dama já tiver sido capturada", "en": "No, only if the first queen has already been captured" },
+        { "pt": "Sim, você sempre pode escolher a dama", "en": "Yes, you may always pick a queen" }
       ],
       "answer": 1,
       "explain": {
@@ -203,7 +207,11 @@
         { "pt": "Sim, ele parou ao lado do peão branco", "en": "Yes, it stopped next to the white pawn" },
         { "pt": "Não, só vale depois de um avanço de duas casas", "en": "No, it only works after a two-square advance" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "O en passant só vale quando o peão anda duas casas de uma vez e para ao lado do seu. Andando uma casa só, ele não pode ser capturado assim.",
+        "en": "En passant only works when the pawn moves two squares at once and stops next to yours. After a one-square move it cannot be captured this way."
+      }
     },
     {
       "type": "move",
@@ -213,6 +221,10 @@
       "text": {
         "pt": "Você joga com as pretas. O peão branco acabou de ir de d2 para d4. Capture en passant.",
         "en": "You are Black. The white pawn has just gone from d2 to d4. Capture en passant."
+      },
+      "explain": {
+        "pt": "O seu peão desce na diagonal até d3, a casa que o peão branco pulou, e o peão de d4 sai do tabuleiro.",
+        "en": "Your pawn goes down diagonally to d3, the square the white pawn skipped, and the d4 pawn leaves the board."
       }
     },
     {
@@ -236,6 +248,10 @@
       "text": {
         "pt": "Promova o peão e dê mate em um lance.",
         "en": "Promote the pawn and checkmate in one move."
+      },
+      "explain": {
+        "pt": "A dama nova dá xeque colada no rei, e o seu rei a protege. Ela também ataca a8, o seu rei tira b6, e em a6 há um peão preto. Mate.",
+        "en": "The new queen gives check right next to the king, and your king protects her. She also attacks a8, your king takes b6, and there is a black pawn on a6. Mate."
       }
     },
     {

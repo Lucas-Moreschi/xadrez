@@ -197,8 +197,8 @@
           "en": "A move that closes the file or deflects the rook"
         },
         {
-          "pt": "A troca de um peão distante",
-          "en": "Trading a distant pawn"
+          "pt": "A troca de um peão distante do rei",
+          "en": "Trading a pawn far away from the king"
         },
         {
           "pt": "Um lance de espera",

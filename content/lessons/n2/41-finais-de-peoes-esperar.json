@@ -36,8 +36,8 @@
         "en": "Use the passed pawn to drag the black king away."
       },
       "explain": {
-        "pt": "O rei foi atrás do peão f, e c4 ficou sem defesa.",
-        "en": "The king went after the f-pawn, and c4 was left undefended."
+        "pt": "O rei preto precisou perseguir o peão f, e c4 ficou sem defesa. O peão f cai no fim, mas o seu rei já está do lado certo do tabuleiro para ganhar os outros.",
+        "en": "The black king had to chase the f-pawn, and c4 was left undefended. The f-pawn falls in the end, but your king is already on the right side of the board to win the others."
       }
     },
     {
@@ -52,9 +52,13 @@
         "pt": "Não capture nada. Que avanço tira as casas do rei preto?",
         "en": "Do not capture anything. Which push takes squares from the black king?"
       },
+      "hint": {
+        "pt": "Seu rei quer entrar em e5. Que casas o rei preto usa para impedir?",
+        "en": "Your king wants to enter e5. Which squares does the black king use to stop it?"
+      },
       "explain": {
-        "pt": "O peão em c4 cobre d5 e b5. O rei preto recuou, e o seu entrou em e5.",
-        "en": "The pawn on c4 covers d5 and b5. The black king stepped back, and yours entered on e5."
+        "pt": "O peão em c4 cobre d5 e b5. O rei preto teve de recuar e o seu entrou em e5, a caminho dos peões da ala do rei.",
+        "en": "The pawn on c4 covers d5 and b5. The black king had to step back and yours entered e5, heading for the kingside pawns."
       }
     },
     {
@@ -70,8 +74,8 @@
         "en": "You play Black. Your passed pawn pushes the white king away."
       },
       "explain": {
-        "pt": "Com o peão em e4, o rei branco teve que voltar, e o seu ocupou e5.",
-        "en": "With the pawn on e4, the white king had to come back, and yours took e5."
+        "pt": "Com o peão em e4, o rei branco precisou voltar para vigiá-lo. O seu ocupou e5 e agora entra pelo lado que ficou sem dono.",
+        "en": "With the pawn on e4, the white king had to come back to watch it. Yours took e5 and now enters on the side left unguarded."
       }
     },
     {
@@ -82,22 +86,22 @@
       },
       "options": [
         {
-          "pt": "Porque peão parado vale mais",
-          "en": "Because an unmoved pawn is worth more"
+          "pt": "Porque um peão parado não pode ser atacado pelo rei",
+          "en": "Because an unmoved pawn cannot be attacked by the king"
         },
         {
-          "pt": "Porque ele promove mais rápido",
-          "en": "Because it promotes faster"
+          "pt": "Porque assim ele promove mais rápido no fim",
+          "en": "Because that way it promotes faster at the end"
         },
         {
-          "pt": "Porque ele pode passar a vez quando os reis estiverem travados",
-          "en": "Because it can pass the turn when the kings are locked"
+          "pt": "Porque ele pode passar a vez",
+          "en": "Because it can pass the move"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Esses lances se chamam tempos de reserva.",
-        "en": "These moves are called reserve tempi."
+        "pt": "Quando os reis estão travados, quem precisa jogar perde terreno. Um avanço guardado passa essa obrigação para o outro. Chama-se tempo de reserva.",
+        "en": "When the kings are locked, whoever must move loses ground. A saved pawn move hands that duty to the other side. It is called a spare tempo."
       }
     },
     {
@@ -132,8 +136,8 @@
         "en": "The black h-pawn advanced. Lock it and stop the other one."
       },
       "explain": {
-        "pt": "O rei alcançou o peão f, e os seus peões seguem vivos.",
-        "en": "The king caught the f-pawn, and your pawns are still alive."
+        "pt": "O avanço h4 travou o peão de h5. Aí o rei teve tempo de buscar o peão f, e os seus peões de a5 e d5 seguem vivos.",
+        "en": "The h4 advance froze the pawn on h5. Then the king had time to fetch the f-pawn, and your pawns on a5 and d5 are still alive."
       }
     },
     {
@@ -151,8 +155,8 @@
         "en": "Push in the right order to create a passed pawn."
       },
       "explain": {
-        "pt": "A troca em f6 deixou um peão que o rei preto não alcança.",
-        "en": "The trade on f6 left a pawn the black king cannot catch."
+        "pt": "Primeiro o peão g, para tirar h6 e f6 das pretas; depois a troca em f6. Sobrou um peão que o rei preto não alcança.",
+        "en": "First the g-pawn, to take h6 and f6 from Black; then the trade on f6. What is left is a pawn the black king cannot catch."
       }
     },
     {
@@ -168,18 +172,18 @@
           "en": "The black king would have to move, because there is no pawn move"
         },
         {
-          "pt": "As pretas ganhariam",
-          "en": "Black would win"
+          "pt": "As pretas jogariam um lance de peão e passariam a vez",
+          "en": "Black would make a pawn move and pass the turn"
         },
         {
-          "pt": "Seria afogamento",
-          "en": "It would be stalemate"
+          "pt": "Seria empate por afogamento",
+          "en": "It would be a draw by stalemate"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "As pretas não têm lance de peão: a4, c4 e h5 estão bloqueados. Só o rei anda.",
-        "en": "Black has no pawn moves: a4, c4 and h5 are blocked. Only the king can move."
+        "pt": "As pretas não têm lance de peão: a4, c4 e h5 estão bloqueados. O rei precisa sair e larga o peão de c4 ou a passagem.",
+        "en": "Black has no pawn moves: a4, c4 and h5 are blocked. The king must move and gives up the c4 pawn or the way in."
       }
     },
     {
@@ -190,22 +194,22 @@
       },
       "options": [
         {
-          "pt": "O adversário",
-          "en": "The opponent"
+          "pt": "O adversário, porque ele responde ao seu lance",
+          "en": "The opponent, because they answer your move"
         },
         {
-          "pt": "Você, depois que cada um gastar o seu",
-          "en": "You, after each spends theirs"
+          "pt": "Você",
+          "en": "You"
         },
         {
-          "pt": "Ninguém",
-          "en": "Nobody"
+          "pt": "Ninguém: os lances de sobra se repetem",
+          "en": "Nobody: the spare moves repeat"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Lances de sobra iguais se anulam. Continua valendo quem tinha a vez.",
-        "en": "Equal spare moves cancel out. What matters is still whose turn it was."
+        "pt": "Você gasta o seu, ele gasta o dele, e a vez volta para você. Lances de sobra iguais se anulam: continua valendo quem tinha a vez.",
+        "en": "You spend yours, they spend theirs, and it is your turn again. Equal spare moves cancel out: what matters is still who was to move."
       }
     }
   ]

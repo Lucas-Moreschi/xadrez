@@ -83,8 +83,14 @@
         "en": "Black has just captured on e5 with the queen. What happens if White recaptures at once with the f4 pawn?"
       },
       "options": [
-        { "pt": "Nada, as brancas ficam com a dama a mais", "en": "Nothing, White is simply a queen up" },
-        { "pt": "O peão sai da frente e o bispo de h6 captura a dama em c1", "en": "The pawn steps out of the way and the bishop on h6 captures the queen on c1" },
+        {
+          "pt": "Nada: as brancas ficam com a dama a mais e sem problemas",
+          "en": "Nothing: White is simply a queen up and has no problems at all"
+        },
+        {
+          "pt": "O peão sai da frente e o bispo de h6 captura a dama em c1",
+          "en": "The pawn steps out of the way and the bishop on h6 captures the queen on c1"
+        },
         { "pt": "As pretas dão mate na última fileira", "en": "Black mates on the back rank" }
       ],
       "answer": 1,
@@ -136,8 +142,14 @@
         "en": "The in-between move is also the opponent's weapon. Before you start an exchange, what should you check?"
       },
       "options": [
-        { "pt": "Se o adversário é obrigado a recapturar ou se ele tem um xeque ou uma ameaça maior antes", "en": "Whether the opponent must recapture or has a check or a bigger threat first" },
-        { "pt": "Se a troca deixa você com mais peões no centro", "en": "Whether the exchange leaves you with more central pawns" },
+        {
+          "pt": "Se o adversário é obrigado a recapturar ou se ele tem um xeque ou uma ameaça maior antes",
+          "en": "Whether the opponent must recapture or has a check or a bigger threat first"
+        },
+        {
+          "pt": "Se a troca deixa você com mais peões no centro do que o adversário",
+          "en": "Whether the trade leaves you with more central pawns than your opponent"
+        },
         { "pt": "Nada: toda captura tem de ser recapturada na hora", "en": "Nothing: every capture has to be recaptured at once" }
       ],
       "answer": 0,
@@ -243,11 +255,18 @@
         "en": "Which of these works as an in-between move?"
       },
       "options": [
-        { "pt": "Um lance de espera, para ver o que o adversário faz", "en": "A waiting move, to see what the opponent does" },
+        {
+          "pt": "Um lance de espera, para ver primeiro o que o adversário pretende",
+          "en": "A waiting move, to see first what the opponent is up to"
+        },
         { "pt": "Um avanço de peão na ala oposta", "en": "A pawn advance on the other wing" },
-        { "pt": "Um xeque ou uma ameaça maior do que a ameaça do adversário", "en": "A check or a threat bigger than the opponent's threat" }
+        { "pt": "Um xeque ou uma ameaça maior do que a dele", "en": "A check, or a threat bigger than theirs" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "O lance intermediário só funciona se o adversário não puder ignorá-lo. Se ele puder, usa esse tempo para salvar a peça que você ia recapturar.",
+        "en": "An in-between move only works if the opponent cannot ignore it. If they can, they use that time to save the piece you were about to recapture."
+      }
     }
   ]
 }

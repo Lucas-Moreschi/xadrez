@@ -33,8 +33,8 @@
         "en": "You play Black. King on e4, bishop on c2. Which diagonal is that?"
       },
       "explain": {
-        "pt": "É a diagonal g6-c2. O rei saiu e o bispo caiu.",
-        "en": "It is the g6-c2 diagonal. The king moved and the bishop fell."
+        "pt": "O xeque em g6 pegou o rei em e4 e, atrás dele na mesma diagonal, o bispo em c2. O rei saiu e o bispo caiu.",
+        "en": "The check on g6 caught the king on e4 and, behind it on the same diagonal, the bishop on c2. The king left and the bishop fell."
       }
     },
     {
@@ -50,8 +50,8 @@
         "en": "You play Black. The h6 bishop will not make it if your king helps."
       },
       "explain": {
-        "pt": "De g2 o rei cobre f1, a casa de promoção.",
-        "en": "From g2 the king covers f1, the promotion square."
+        "pt": "De g2 o seu rei cobre f1, a casa de promoção. O bispo de h6 anda nas casas escuras e f1 é clara: ele não consegue ajudar.",
+        "en": "From g2 your king covers f1, the promotion square. The bishop on h6 travels on dark squares and f1 is light: it cannot help."
       }
     },
     {
@@ -67,8 +67,8 @@
         "en": "The black bishop holds a8. Hit it by surprise."
       },
       "explain": {
-        "pt": "Trocado o bispo, os peões a7 e b6 se defendem e um deles promove.",
-        "en": "With the bishop gone, the a7 and b6 pawns support each other and one will promote."
+        "pt": "Depois da troca, os peões de a7 e b6 se protegem: se o rei tomar em b6, o outro promove. O rei preto fica preso ali, e o seu está livre para comer os peões da ala do rei.",
+        "en": "After the trade, the pawns on a7 and b6 protect each other: if the king takes on b6, the other promotes. The black king is stuck there, and yours is free to eat the kingside pawns."
       }
     },
     {
@@ -79,16 +79,16 @@
       },
       "options": [
         {
-          "pt": "Escuras, para não tapar o bispo",
-          "en": "Dark, so they do not block the bishop"
+          "pt": "Escuras, a outra cor",
+          "en": "Dark, the other color"
         },
         {
           "pt": "Claras, para o bispo defendê-los",
-          "en": "Light, so the bishop defends them"
+          "en": "Light, so that the bishop can defend them"
         },
         {
-          "pt": "Tanto faz",
-          "en": "It does not matter"
+          "pt": "Tanto faz: o rei é quem os defende",
+          "en": "Either: it is the king that defends them"
         }
       ],
       "answer": 0,
@@ -129,8 +129,8 @@
         "en": "You play Black. Capture the bishop and count the race."
       },
       "explain": {
-        "pt": "O rei branco parou para recapturar, e o seu peão b promoveu.",
-        "en": "The white king stopped to recapture, and your b-pawn queened."
+        "pt": "O rei branco gastou o lance dele recapturando em e6. Nesse tempo o peão b andou sozinho e promoveu, longe do rei e sem bispo para vigiá-lo.",
+        "en": "The white king spent its move recapturing on e6. Meanwhile the b-pawn ran alone and promoted, far from the king and with no bishop to watch it."
       }
     },
     {
@@ -146,8 +146,8 @@
         "en": "The black bishop on d3 is defended only by its king."
       },
       "explain": {
-        "pt": "O avanço ameaçava promover. O rei capturou e largou o bispo.",
-        "en": "The push threatened to promote. The king captured and let go of the bishop."
+        "pt": "O peão de b5, apoiado pelo de a4, ameaçava correr até b8, que o seu bispo já cobre. O rei preto precisou tomá-lo e largou o bispo de d3.",
+        "en": "The pawn on b5, supported by a4, threatened to run to b8, which your bishop already covers. The black king had to take it and let go of the bishop on d3."
       }
     },
     {
@@ -177,12 +177,12 @@
       },
       "options": [
         {
-          "pt": "Vitória fácil",
-          "en": "An easy win"
+          "pt": "Vitória fácil, porque o peão a mais decide",
+          "en": "An easy win, because the extra pawn decides"
         },
         {
-          "pt": "Derrota",
-          "en": "A loss"
+          "pt": "Derrota de quem tem o peão a mais",
+          "en": "A loss for the side with the extra pawn"
         },
         {
           "pt": "Boa chance de empate",

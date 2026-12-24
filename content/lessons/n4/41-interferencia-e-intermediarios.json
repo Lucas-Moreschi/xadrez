@@ -91,8 +91,8 @@
           "en": "None"
         },
         {
-          "pt": "O desvio é sempre xeque",
-          "en": "Deflection is always a check"
+          "pt": "O desvio é sempre xeque; a interferência é sempre uma captura",
+          "en": "Deflection is always a check; interference is always a capture"
         },
         {
           "pt": "No desvio a peça sai do lugar; na interferência ela fica, mas perde a linha",
@@ -208,8 +208,8 @@
       },
       "options": [
         {
-          "pt": "Se você tem mais tempo",
-          "en": "Whether you have more time"
+          "pt": "Se você tem mais tempo no relógio que ele",
+          "en": "Whether you have more time on the clock"
         },
         {
           "pt": "Se existe um xeque ou uma ameaça maior para inserir",

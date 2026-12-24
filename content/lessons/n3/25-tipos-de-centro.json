@@ -15,7 +15,7 @@
   "steps": [
     {
       "type": "explain",
-      "fen": "r1bq1rk1/pp3ppp/2n2n2/2b5/8/2N2N2/PPP1BPPP/R1BQ1RK1",
+      "fen": "r1bq1rk1/pp3ppp/2n2n2/2b5/8/2N2N2/PP2BPPP/R1BQ1RK1",
       "text": {
         "pt": "Centro aberto: sem peões em d e e. As peças mandam: desenvolvimento, colunas, bispos e segurança do rei valem mais do que qualquer avanço de peão na ala. Cada tempo perdido custa caro.",
         "en": "Open center: no pawns on d and e. Pieces rule: development, files, bishops and king safety are worth more than any pawn advance on the wing. Every lost tempo is expensive."
@@ -23,29 +23,29 @@
     },
     {
       "type": "choice",
-      "fen": "r1bq1rk1/pp3ppp/2n2n2/2b5/8/2N2N2/PPP1BPPP/R1BQ1RK1 w - - 0 1",
+      "fen": "r1bq1rk1/pp3ppp/2n2n2/2b5/8/2N2N2/PP2BPPP/R1BQ1RK1 w - - 0 1",
       "text": {
         "pt": "Centro aberto. Qual ideia combina com ele?",
         "en": "Open center. Which idea fits it?"
       },
       "options": [
         {
-          "pt": "Avançar g4 e h4 contra o rei",
-          "en": "Pushing g4 and h4 at the king"
+          "pt": "Avançar g4 e h4 contra o rei preto",
+          "en": "Push g4 and h4 against the black king"
         },
         {
-          "pt": "Terminar o desenvolvimento e pôr torres nas colunas d e e",
-          "en": "Finishing development and putting rooks on the d and e files"
+          "pt": "Pôr as torres nas colunas d e e",
+          "en": "Put the rooks on the d- and e-files"
         },
         {
-          "pt": "Levar o cavalo de c3 para b1 e d2",
-          "en": "Rerouting the c3 knight via b1 to d2"
+          "pt": "Levar o cavalo de c3 para b1 e depois d2",
+          "en": "Bring the knight from c3 to b1 and then d2"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Ataque de ala com centro aberto costuma ser punido no centro.",
-        "en": "A wing attack with an open center is usually punished in the center."
+        "pt": "Com linhas abertas, quem tem mais peças trabalhando manda. Ataque de peões na ala costuma ser punido por um golpe no centro.",
+        "en": "With open lines, the side with more working pieces rules. A pawn attack on the wing is often punished by a blow in the center."
       }
     },
     {
@@ -68,16 +68,16 @@
       },
       "options": [
         {
-          "pt": "Arriscado demais, sempre",
-          "en": "Always too risky"
+          "pt": "Arriscado demais, porque o seu rei fica aberto",
+          "en": "Too risky, because your own king is left open"
         },
         {
           "pt": "Natural: o adversário não consegue responder pelo meio",
           "en": "Natural: the opponent cannot respond through the middle"
         },
         {
-          "pt": "Ilegal depois do roque",
-          "en": "Illegal after castling"
+          "pt": "Inútil, porque os peões não conseguem passar",
+          "en": "Useless, because the pawns cannot get through"
         }
       ],
       "answer": 1,
@@ -88,7 +88,7 @@
     },
     {
       "type": "explain",
-      "fen": "rnbq1rk1/ppp1ppbp/5np1/3n4/2BPP3/5N2/PP3PPP/RNBQK2R",
+      "fen": "rnbq1rk1/ppp1ppbp/5np1/8/2BPP3/5N2/PP3PPP/RNBQK2R",
       "squares": [
         "d4",
         "e4"
@@ -106,16 +106,16 @@
       },
       "options": [
         {
-          "pt": "Trocar imediatamente",
-          "en": "Trade immediately"
+          "pt": "Trocar logo, para simplificar a posição",
+          "en": "Trade at once, to simplify the position"
         },
         {
           "pt": "Manter a tensão até a troca favorecer você",
           "en": "Keep the tension until the trade favors you"
         },
         {
-          "pt": "Avançar sempre",
-          "en": "Always push"
+          "pt": "Avançar sempre, para ganhar espaço no meio",
+          "en": "Always push, to gain space in the middle"
         }
       ],
       "answer": 1,
@@ -144,23 +144,23 @@
   "test": [
     {
       "type": "choice",
-      "fen": "r1bq1rk1/pp1nbppp/4pn2/2ppP3/3P1P2/2N1BN2/PPP3PP/R2QKB1R w KQ - 0 1",
+      "fen": "r1bq1rk1/pp1nbppp/2n1p3/2ppP3/3P1P2/2N1BN2/PPP3PP/R2QKB1R w KQ - 0 1",
       "text": {
         "pt": "Que centro é este?",
         "en": "What kind of center is this?"
       },
       "options": [
         {
-          "pt": "Aberto",
-          "en": "Open"
+          "pt": "Aberto, com colunas para as torres",
+          "en": "Open, with files for the rooks"
         },
         {
-          "pt": "Fechado, com uma cadeia de peões atacada",
-          "en": "Closed, with a pawn chain under attack"
+          "pt": "Fechado, com uma cadeia atacada",
+          "en": "Closed, with a chain under attack"
         },
         {
-          "pt": "Sem peões",
-          "en": "Without pawns"
+          "pt": "Móvel: as brancas podem avançar os dois peões",
+          "en": "Mobile: White can push both pawns"
         }
       ],
       "answer": 1,
@@ -170,56 +170,38 @@
       }
     },
     {
-      "type": "choice",
+      "fen": "r1b1k1nr/1ppp1ppp/p1n2q2/2b1p3/2B1P1Q1/P2P1N2/1PP2PPP/RNB1K2R b KQkq - 4 6",
       "text": {
-        "pt": "O adversário ataca com g4 e h4, e o centro ainda pode ser aberto. Qual é a reação clássica?",
-        "en": "Your opponent attacks with g4 and h4, and the center can still be opened. What is the classic reaction?"
+        "pt": "Você joga de pretas. As brancas saíram cedo com a dama para g4. Que avanço no centro ataca duas peças de uma vez?",
+        "en": "You play Black. White brought the queen out early to g4. Which advance in the center attacks two pieces at once?"
       },
-      "options": [
-        {
-          "pt": "Responder na mesma ala",
-          "en": "Respond on the same wing"
-        },
-        {
-          "pt": "Contragolpe no centro",
-          "en": "A counterblow in the center"
-        },
-        {
-          "pt": "Trocar todos os peões da ala da dama",
-          "en": "Trade all queenside pawns"
-        }
-      ],
-      "answer": 1,
+      "hint": {
+        "pt": "Que peão, ao avançar, abre a diagonal do bispo de c8?",
+        "en": "Which pawn opens the diagonal of the bishop on c8 when it advances?"
+      },
       "explain": {
-        "pt": "Com o centro aberto, o rei dele também fica exposto.",
-        "en": "With the center open, their king is exposed too."
-      }
+        "pt": "O peão ataca o bispo de c4 e abre a diagonal do bispo de c8 contra a dama. Quem ataca cedo pela ala costuma levar o troco no centro.",
+        "en": "The pawn attacks the bishop on c4 and opens the c8 bishop's diagonal against the queen. Early wing attacks are usually answered in the center."
+      },
+      "type": "move",
+      "solutions": [
+        "d5"
+      ]
     },
     {
-      "type": "choice",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
       "text": {
-        "pt": "Em posição fechada, qual peça ganha valor?",
-        "en": "In a closed position, which piece gains value?"
+        "pt": "Centro fechado. Você joga de brancas. Toque na casa para onde o seu peão c deve avançar para bater na base da cadeia preta.",
+        "en": "Closed center. You play White. Tap the square your c-pawn should reach to hit the base of the black chain."
       },
-      "options": [
-        {
-          "pt": "O cavalo",
-          "en": "The knight"
-        },
-        {
-          "pt": "O bispo",
-          "en": "The bishop"
-        },
-        {
-          "pt": "A torre",
-          "en": "The rook"
-        }
-      ],
-      "answer": 0,
       "explain": {
-        "pt": "Ele não precisa de linhas abertas.",
-        "en": "It does not need open lines."
-      }
+        "pt": "De c5 o peão ataca d6, a base da cadeia. Com o centro travado, o jogo vai para a ala em que a sua cadeia aponta.",
+        "en": "From c5 the pawn attacks d6, the base of the chain. With the center locked, play goes to the wing your chain points at."
+      },
+      "type": "squares",
+      "answer": [
+        "c5"
+      ]
     },
     {
       "type": "choice",
@@ -229,16 +211,16 @@
       },
       "options": [
         {
-          "pt": "Assim que puder, sem apoio",
-          "en": "As soon as possible, without support"
+          "pt": "Assim que puder, antes de desenvolver as peças",
+          "en": "As soon as possible, before developing the pieces"
         },
         {
-          "pt": "Quando as peças apoiam, e o avanço ganha tempo ou espaço",
-          "en": "When pieces support it, and the push gains time or space"
+          "pt": "Quando as peças apoiam o avanço",
+          "en": "When the pieces support the advance"
         },
         {
-          "pt": "Nunca",
-          "en": "Never"
+          "pt": "Nunca: eles só servem parados, para controlar casas",
+          "en": "Never: they only serve standing still, to control squares"
         }
       ],
       "answer": 1,

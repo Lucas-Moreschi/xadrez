@@ -96,7 +96,10 @@
       "options": [
         { "pt": "No centro a dama fica protegida pelos peões", "en": "In the centre the queen is protected by pawns" },
         { "pt": "Do centro ela cobre as casas de xeque, apoia o peão passado e limita a dama rival", "en": "From the centre it covers the checking squares, supports the passed pawn and limits the enemy queen" },
-        { "pt": "Porque peões da ala não têm valor no final de dama", "en": "Because wing pawns have no value in a queen ending" }
+        {
+          "pt": "Porque os peões da ala quase não têm valor no final de dama",
+          "en": "Because wing pawns have almost no value in a queen ending, however many"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -235,9 +238,12 @@
         "en": "In a queen ending you have a passed pawn on the sixth and a sheltered king. Your opponent has two extra pawns, all on their starting squares, and an exposed king. Who is better?"
       },
       "options": [
-        { "pt": "O adversário: dois peões a mais decidem", "en": "Your opponent: two extra pawns decide" },
+        {
+          "pt": "O adversário: dois peões a mais decidem qualquer final",
+          "en": "Your opponent: two extra pawns decide any ending"
+        },
         { "pt": "Está igual: uma coisa compensa a outra", "en": "It is level: one thing balances the other" },
-        { "pt": "Você: peão passado avançado e abrigo do rei pesam mais que a contagem", "en": "You: the advanced passed pawn and king shelter outweigh the count" }
+        { "pt": "Você: o peão avançado vale mais aqui", "en": "You: the advanced pawn is worth more here" }
       ],
       "answer": 2,
       "explain": {
@@ -292,7 +298,10 @@
       },
       "options": [
         { "pt": "Em casas escuras: livres do bispo rival e sem atrapalhar o seu", "en": "On dark squares: safe from the enemy bishop and out of your own bishop's way" },
-        { "pt": "Em casas claras: assim o seu bispo defende todos", "en": "On light squares: then your bishop defends them all" },
+        {
+          "pt": "Em casas claras: assim o seu bispo defende todos",
+          "en": "On light squares: that way your own bishop defends them all"
+        },
         { "pt": "Tanto faz, o que conta é o número de peões", "en": "It does not matter, only the number of pawns counts" }
       ],
       "answer": 0,

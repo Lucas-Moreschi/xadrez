@@ -36,6 +36,10 @@
         "pt": "O cavalo preto ataca a sua dama. Mas quantas peças suas atacam f7?",
         "en": "The black knight attacks your queen. But how many of your pieces attack f7?"
       },
+      "hint": {
+        "pt": "Dama e bispo apontam para f7. A dama captura com o apoio do bispo.",
+        "en": "The queen and the bishop point at f7. The queen captures with the bishop behind her."
+      },
       "explain": {
         "pt": "Dama e bispo contra o rei sozinho: a dama captura protegida pelo bispo, e é mate.",
         "en": "Queen and bishop against the king alone: the queen captures protected by the bishop, and it is mate."
@@ -54,6 +58,10 @@
         "pt": "Aqui o apoio vem do cavalo de e5. Ataque f7 e termine.",
         "en": "Here the support comes from the knight on e5. Attack f7 and finish."
       },
+      "hint": {
+        "pt": "A dama vai duas vezes: primeiro a f7, depois a uma casa que o cavalo de e5 também protege.",
+        "en": "The queen moves twice: first to f7, then to another square the knight on e5 protects."
+      },
       "explain": {
         "pt": "O cavalo protege a dama em f7 e depois em d7.",
         "en": "The knight protects the queen on f7 and then on d7."
@@ -61,29 +69,29 @@
     },
     {
       "type": "choice",
-      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "fen": "r1bqkbnr/ppp2ppp/2np4/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
       "text": {
-        "pt": "Você joga de pretas, e as brancas ameaçam mate em f7. Qual lance NÃO defende?",
-        "en": "You play Black, and White threatens mate on f7. Which move does NOT defend?"
+        "pt": "As pretas responderam ao ataque com o peão para d6. O que acontece agora?",
+        "en": "Black answered the attack with the pawn to d6. What happens now?"
       },
       "options": [
         {
-          "pt": "[g6]",
-          "en": "[g6]"
+          "pt": "A dama captura em f7 e é mate",
+          "en": "The queen captures on f7 and it is mate"
         },
         {
-          "pt": "[Qe7]",
-          "en": "[Qe7]"
+          "pt": "Nada: o peão de d6 defendeu a casa f7",
+          "en": "Nothing: the pawn on d6 defended the f7 square"
         },
         {
-          "pt": "[Nf6]",
-          "en": "[Nf6]"
+          "pt": "A dama precisa fugir do cavalo de c6",
+          "en": "The queen has to run from the knight on c6"
         }
       ],
-      "answer": 2,
+      "answer": 0,
       "explain": {
-        "pt": "[Nf6] ataca a dama, mas ela captura em f7 e dá mate. Atacar não é defender. Com [g6] ou [Qe7] a ameaça acaba.",
-        "en": "[Nf6] attacks the queen, but it captures on f7 with mate. Attacking is not defending. With [g6] or [Qe7] the threat is over."
+        "pt": "O peão de d6 defende e5, não f7. Em f7 só o rei defende, e o bispo de c4 protege a dama. Antes de responder, veja qual é a ameaça maior.",
+        "en": "The pawn on d6 defends e5, not f7. Only the king defends f7, and the bishop on c4 protects the queen. Before you reply, see which threat is bigger."
       }
     },
     {
@@ -94,8 +102,12 @@
       ],
       "verify": "none",
       "text": {
-        "pt": "As brancas recuaram a dama e ameaçam f7 de novo. Bloqueie desenvolvendo uma peça.",
-        "en": "White pulled the queen back and threatens f7 again. Block it while developing a piece."
+        "pt": "Você joga de pretas. As brancas recuaram a dama e ameaçam f7 de novo. Bloqueie desenvolvendo uma peça.",
+        "en": "You play Black. White pulled the queen back and threatens f7 again. Block it while developing a piece."
+      },
+      "hint": {
+        "pt": "Um cavalo pode ficar entre a dama de f3 e o peão de f7.",
+        "en": "A knight can stand between the queen on f3 and the f7 pawn."
       },
       "explain": {
         "pt": "O cavalo tapa a coluna f e entra no jogo. A dama branca saiu cedo e agora só perde tempo.",
@@ -114,6 +126,10 @@
       "text": {
         "pt": "Este é o ataque Fegatello, muito comum entre iniciantes. Sacrifique o cavalo em f7 e traga a dama para f3 com xeque.",
         "en": "This is the Fried Liver attack, very common among beginners. Sacrifice the knight on f7 and bring the queen to f3 with check."
+      },
+      "hint": {
+        "pt": "O cavalo captura em f7, o rei captura o cavalo, e a dama dá xeque na coluna f.",
+        "en": "The knight takes on f7, the king takes the knight, and the queen gives check on the f-file."
       },
       "explain": {
         "pt": "O rei preto precisa ir para o centro para segurar o cavalo de d5, e as brancas têm um ataque forte. De pretas, evite a posição: em vez de capturar em d5 com o cavalo, jogue o outro cavalo para a5.",

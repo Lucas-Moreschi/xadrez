@@ -37,8 +37,8 @@
         "en": "Enter the c-file from above."
       },
       "explain": {
-        "pt": "O rei saiu, e a dama de c1 ficou sem defesa.",
-        "en": "The king left, and the queen on c1 had no defender."
+        "pt": "O xeque em c8 pegou o rei na mesma coluna da dama. O rei saiu, e a dama de c1 ficou sem defesa.",
+        "en": "The check on c8 caught the king on the same file as the queen. The king left, and the queen on c1 had no defender."
       }
     },
     {
@@ -54,8 +54,8 @@
         "en": "King on e4, rook on e7. What does your rook do?"
       },
       "explain": {
-        "pt": "O peão de f2 defende a torre em e3.",
-        "en": "The f2 pawn defends the rook on e3."
+        "pt": "A torre em e3 é defendida pelo peão de f2, então o rei não pode capturá-la. Ele sai da coluna e a torre de e7 cai.",
+        "en": "The rook on e3 is defended by the f2 pawn, so the king cannot take it. The king leaves the file and the rook on e7 falls."
       }
     },
     {
@@ -71,8 +71,8 @@
         "en": "Now on a diagonal."
       },
       "explain": {
-        "pt": "De c8 a dama vê f5 e, atrás dele, g4.",
-        "en": "From c8 the queen sees f5 and, behind it, g4."
+        "pt": "De c8 a dama vê o rei em f5 e, atrás dele, a dama em g4. A diagonal passa por d7 e e6, que estão livres.",
+        "en": "From c8 the queen sees the king on f5 and, behind it, the queen on g4. The diagonal runs through d7 and e6, both empty."
       }
     },
     {
@@ -90,8 +90,8 @@
         "en": "You play Black. The white king is between the two queens. Trade and count the race."
       },
       "explain": {
-        "pt": "O espeto forçou a troca, e o peão g corre sem ninguém por perto.",
-        "en": "The skewer forced the trade, and the g-pawn runs with nobody nearby."
+        "pt": "O espeto forçou a troca. O rei branco terminou em a4, do outro lado do tabuleiro, e o peão g corre sozinho.",
+        "en": "The skewer forced the trade. The white king ended up on a4, on the far side of the board, and the g-pawn runs alone."
       }
     },
     {
@@ -102,22 +102,22 @@
       },
       "options": [
         {
-          "pt": "Tirando rei e peça valiosa da mesma linha",
-          "en": "Keeping king and valuable piece off the same line"
+          "pt": "Tirando rei e dama da mesma linha",
+          "en": "Keeping king and queen off the same line"
         },
         {
-          "pt": "Dando xeque sempre",
-          "en": "Always giving check"
+          "pt": "Dando xeque sempre que houver uma casa livre para isso",
+          "en": "Giving check whenever there is a free square for it"
         },
         {
-          "pt": "Deixando o rei parado",
-          "en": "Keeping the king still"
+          "pt": "Deixando o rei parado na borda até o fim",
+          "en": "Leaving the king on the edge until the end"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Antes de mover o rei, trace a linha até a sua dama ou torre.",
-        "en": "Before moving your king, trace the line to your queen or rook."
+        "pt": "Antes de mover o rei, trace a linha dele até a sua dama ou torre. Coluna, fileira e diagonal: se estiver aberta, escolha outra casa.",
+        "en": "Before moving the king, trace the line from it to your queen or rook. File, rank and diagonal: if it is open, choose another square."
       }
     }
   ],
@@ -135,8 +135,8 @@
         "en": "You play Black. Win the queen."
       },
       "explain": {
-        "pt": "A coluna a tem o rei em a6 e a dama em a8.",
-        "en": "The a-file holds the king on a6 and the queen on a8."
+        "pt": "A coluna a tem o rei em a6 e a dama em a8. O xeque por baixo empurra o rei para o lado e a dama cai.",
+        "en": "The a-file has the king on a6 and the queen on a8. The check from below pushes the king aside and the queen falls."
       }
     },
     {
@@ -152,8 +152,8 @@
         "en": "You play Black. Win the rook."
       },
       "explain": {
-        "pt": "Na fileira 6 estão o rei em f6 e a torre em b6.",
-        "en": "On the 6th rank are the king on f6 and the rook on b6."
+        "pt": "Na sexta fileira estão o rei em f6 e a torre em b6, sem nada no meio. O rei sai do xeque e a torre cai.",
+        "en": "On the sixth rank stand the king on f6 and the rook on b6, with nothing between them. The king leaves the check and the rook falls."
       }
     },
     {
@@ -183,22 +183,22 @@
       },
       "options": [
         {
-          "pt": "No espeto só a dama ataca",
-          "en": "In a skewer only the queen attacks"
+          "pt": "No espeto só a dama e a torre conseguem atacar",
+          "en": "In a skewer only a queen or rook can attack"
         },
         {
-          "pt": "No espeto a peça mais valiosa está na frente",
+          "pt": "No espeto a peça mais valiosa fica na frente",
           "en": "In a skewer the more valuable piece is in front"
         },
         {
-          "pt": "Não há diferença",
-          "en": "There is none"
+          "pt": "Nenhuma: os dois nomes servem para qualquer ataque em linha",
+          "en": "None: both names fit any attack along a line"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Na cravada a mais valiosa está atrás, e a da frente não pode sair.",
-        "en": "In a pin the more valuable one is behind, and the front one cannot leave."
+        "pt": "No espeto a de maior valor sai e a de trás cai. Na cravada é o contrário: a mais valiosa está atrás, e a da frente não pode sair.",
+        "en": "In a skewer the more valuable one leaves and the one behind falls. A pin is the reverse: the more valuable one is behind, and the front one cannot move."
       }
     }
   ]

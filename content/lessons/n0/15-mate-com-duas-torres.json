@@ -1,7 +1,7 @@
 {
   "id": "n0-15-mate-com-duas-torres",
   "level": 0,
-  "order": 15,
+  "order": 20,
   "title": { "pt": "Mate com duas torres", "en": "Checkmate with two rooks" },
   "summary": {
     "pt": "A escadinha: uma torre fecha a fileira, a outra dá xeque na seguinte, até o rei ficar sem casas.",
@@ -76,16 +76,24 @@
     {
       "type": "move",
       "fen": "8/8/2k5/1R6/R7/8/8/7K w - - 0 1",
-      "solutions": ["Rh5", "Rg5"],
+      "solutions": ["Rh5", "Rg5", "Rf5"],
       "verify": "none",
       "text": {
         "pt": "O rei ataca a torre de b5. Leve a torre para longe sem sair da fileira 5.",
         "en": "The king attacks the rook on b5. Move the rook far away without leaving the 5th rank."
       },
+      "hint": {
+        "pt": "A torre anda para o lado, para longe do rei: três ou mais colunas de distância.",
+        "en": "Move the rook sideways, away from the king: three or more files away."
+      },
       "wrong": {
         "Ra6+": {
           "pt": "O xeque parece bom, mas o rei simplesmente captura a torre de b5.",
           "en": "The check looks good, but the king simply captures the rook on b5."
+        },
+        "Re5": {
+          "pt": "Ainda está perto. O rei vai para d6 e ataca a torre de novo. Leve-a para mais longe.",
+          "en": "Still too close. The king goes to d6 and attacks the rook again. Take it farther away."
         }
       },
       "explain": {
@@ -104,7 +112,11 @@
         { "pt": "Porque a torre só captura de longe", "en": "Because a rook only captures from far away" },
         { "pt": "Porque o xeque de longe vale mais", "en": "Because a check from far away is worth more" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "O rei só captura o que está encostado nele. De longe, a torre fecha a fileira do mesmo jeito e não corre perigo.",
+        "en": "The king only captures what is right next to it. From far away, the rook closes the rank just as well and is in no danger."
+      }
     },
     {
       "type": "play",
@@ -127,31 +139,39 @@
       "fen": "6k1/1R6/8/8/8/8/8/R6K w - - 0 1",
       "solutions": ["Ra8#"],
       "verify": "mate",
-      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." }
+      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." },
+      "explain": {
+        "pt": "A torre de b7 fecha a fileira 7 e a de a8 dá xeque na fileira 8. O rei não tem para onde subir.",
+        "en": "The rook on b7 closes the 7th rank and the one on a8 gives check on the 8th. The king has nowhere left to go."
+      }
     },
     {
       "type": "line",
       "fen": "8/1k6/7R/6R1/8/8/8/K7 w - - 0 1",
       "moves": ["Rg7+", "Kb8", "Rh8#"],
       "verify": "mate",
-      "text": { "pt": "Dê mate em dois lances com a escadinha.", "en": "Checkmate in two moves with the ladder." }
+      "text": { "pt": "Dê mate em dois lances com a escadinha.", "en": "Checkmate in two moves with the ladder." },
+      "explain": {
+        "pt": "Xeque na fileira 7, o rei sobe, e a outra torre dá xeque na fileira 8. Mate.",
+        "en": "Check on the 7th rank, the king goes up, and the other rook gives check on the 8th. Mate."
+      }
     },
     {
       "type": "choice",
-      "fen": "8/8/2k5/1R6/R7/8/8/7K w - - 0 1",
+      "fen": "K7/8/8/7R/6R1/5k2/8/8 w - - 0 1",
       "text": {
-        "pt": "O rei preto ataca a torre de b5. O que fazer?",
-        "en": "The black king attacks the rook on b5. What should White do?"
+        "pt": "O rei preto ataca a torre de g4. O que fazer?",
+        "en": "The black king attacks the rook on g4. What should you do?"
       },
       "options": [
-        { "pt": "Levar a torre para h5, longe do rei", "en": "Take the rook to h5, far from the king" },
-        { "pt": "Dar xeque com a outra torre em a6", "en": "Give check with the other rook on a6" },
-        { "pt": "Mover o rei branco para perto", "en": "Bring the white king closer" }
+        { "pt": "Levar a torre para a4, longe do rei", "en": "Take the rook to a4, far from the king" },
+        { "pt": "Dar xeque com a outra torre em h3", "en": "Give check with the other rook on h3" },
+        { "pt": "Trazer o rei branco para defender as torres", "en": "Bring the white king to defend the rooks" }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Primeiro a segurança da torre. O xeque em a6 perde a torre de b5 para o rei.",
-        "en": "The rook's safety comes first. The check on a6 loses the b5 rook to the king."
+        "pt": "Primeiro, a segurança da torre. Em a4 ela continua fechando a fileira 4. O xeque em h3 não ajuda: o rei preto captura a torre de g4.",
+        "en": "The rook comes first. On a4 it still closes the 4th rank. The check on h3 does not help: the black king captures the rook on g4."
       }
     },
     {
@@ -162,6 +182,10 @@
       "text": {
         "pt": "A escada também funciona de lado. Dê mate em um lance.",
         "en": "The ladder works sideways too. Checkmate in one move."
+      },
+      "explain": {
+        "pt": "A torre de g1 fecha a coluna g e a de h2 dá xeque na coluna h. É a mesma escada, deitada.",
+        "en": "The rook on g1 closes the g-file and the one on h2 gives check on the h-file. It is the same ladder, lying down."
       }
     },
     {
@@ -171,6 +195,10 @@
       "text": {
         "pt": "Toque na casa para onde a torre de a4 deve ir para continuar a escada.",
         "en": "Tap the square the rook on a4 should go to in order to continue the ladder."
+      },
+      "explain": {
+        "pt": "Em a6 ela dá xeque na fileira 6, e a torre de b5 segura a fileira 5. O rei é obrigado a subir.",
+        "en": "On a6 it gives check on the 6th rank, and the rook on b5 holds the 5th. The king has to go up."
       }
     }
   ]

@@ -204,12 +204,12 @@
       },
       "options": [
         {
-          "pt": "Mais aberturas",
-          "en": "More openings"
+          "pt": "Mais aberturas, para chegar a posições conhecidas",
+          "en": "More openings, to reach familiar positions"
         },
         {
-          "pt": "Listar os xeques dele em cada posição da linha",
-          "en": "Listing their checks at every position in the line"
+          "pt": "Listar os xeques dele em cada posição",
+          "en": "Listing their checks at every position"
         },
         {
           "pt": "Jogar mais rápido",

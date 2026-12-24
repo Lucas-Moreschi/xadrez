@@ -210,8 +210,8 @@
         "en": "Can the knight on g1 move to f3, where the white pawn is?"
       },
       "options": [
-        { "pt": "Sim, o cavalo pula qualquer peça", "en": "Yes, the knight jumps over any piece" },
-        { "pt": "Não: ele pula peças, mas não pode pousar numa casa com uma peça sua", "en": "No: it jumps over pieces, but it cannot land on a square holding one of your own pieces" }
+        { "pt": "Sim, o cavalo pula por cima de qualquer peça", "en": "Yes, the knight jumps over any piece in its way" },
+        { "pt": "Não, a casa de chegada tem uma peça sua", "en": "No, that square holds one of your pieces" }
       ],
       "answer": 1,
       "explain": {

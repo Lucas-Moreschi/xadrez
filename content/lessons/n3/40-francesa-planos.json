@@ -14,6 +14,14 @@
   "skill": "openings",
   "steps": [
     {
+      "type": "explain",
+      "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 3 6",
+      "text": {
+        "pt": "Na Francesa, as pretas respondem ao peão de e4 com o peão a e6 e, no lance seguinte, avançam o peão d a d5. Se as brancas jogam e5, a Variante do Avanço, o centro trava. Aí as pretas atacam d4 em três lances: peão c a c5, cavalo a c6 e dama a b6.",
+        "en": "In the French, Black answers the pawn on e4 with the pawn to e6 and, next move, pushes the d-pawn to d5. If White plays e5, the Advance Variation, the center locks. Then Black attacks d4 in three moves: c-pawn to c5, knight to c6 and queen to b6."
+      }
+    },
+    {
       "type": "line",
       "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
       "moves": [
@@ -29,8 +37,8 @@
       ],
       "verify": "none",
       "text": {
-        "pt": "Você joga de pretas. Você joga a Variante do Avanço pelo lado das pretas. Ataque d4 com tudo.",
-        "en": "You play Black. Play the Advance Variation from Black's side. Attack d4 with everything."
+        "pt": "Sua vez, de pretas: jogue a Variante do Avanço e ataque d4 com tudo.",
+        "en": "Your turn, with Black: play the Advance Variation and attack d4 with everything."
       },
       "explain": {
         "pt": "Peão, cavalo e dama miram d4. Esse é o plano inteiro nos primeiros lances.",
@@ -45,7 +53,7 @@
         "c8"
       ],
       "text": {
-        "pt": "As brancas têm mais espaço no lado do rei e jogam ali. As pretas jogam contra d4 e na ala da dama. O problema das pretas é o bispo de c8, preso atrás de e6. Trocar esse bispo por d7 e b5, ou abrir com o peão a f6, são os remédios.",
+        "pt": "As brancas têm mais espaço no lado do rei e jogam ali. As pretas jogam contra d4 e na ala da dama. O problema das pretas é o bispo de c8, preso atrás de e6. Há dois remédios: trocar esse bispo, levando-o por d7 até b5, ou abrir o jogo com o peão em f6.",
         "en": "White has more space on the kingside and plays there. Black plays against d4 and on the queenside. Black's problem is the c8 bishop, stuck behind e6. Trading it via d7 and b5, or opening up with the pawn to f6, are the cures."
       }
     },
@@ -75,22 +83,22 @@
       },
       "options": [
         {
-          "pt": "O roque preto",
-          "en": "Black's castling"
+          "pt": "O roque preto, que pode sair a qualquer momento",
+          "en": "Black's castling, which can come at any moment"
         },
         {
-          "pt": "O peão de d4, porque a dama de d1 deixa de defendê-lo",
-          "en": "The d4 pawn, because the d1 queen no longer defends it"
+          "pt": "O peão de d4",
+          "en": "The pawn on d4"
         },
         {
-          "pt": "O peão de a2",
-          "en": "The a2 pawn"
+          "pt": "O peão de a2, atacado pela dama de b6 depois da troca",
+          "en": "The pawn on a2, attacked by the queen on b6 after the trade"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "O bispo em d3 tapa a coluna d. Existe um gambito assim, mas é preciso saber que o peão pode cair.",
-        "en": "The bishop on d3 blocks the d-file. There is a gambit like this, but you must know the pawn may fall."
+        "pt": "O bispo em d3 tapa a coluna d, e a dama de d1 deixa de defender o peão. Existe um gambito assim, mas é preciso saber que d4 pode cair.",
+        "en": "The bishop on d3 blocks the d-file, and the queen on d1 stops defending the pawn. There is a gambit like that, but you must know that d4 can fall."
       }
     },
     {
@@ -102,12 +110,12 @@
       },
       "options": [
         {
-          "pt": "O peão de d5",
-          "en": "The d5 pawn"
+          "pt": "O peão de d5, que fica sem apoio",
+          "en": "The d5 pawn, which loses its support"
         },
         {
-          "pt": "O roque",
-          "en": "Castling"
+          "pt": "O roque, porque o rei fica no centro",
+          "en": "Castling, because the king stays in the center"
         },
         {
           "pt": "O bispo de casas escuras",
@@ -176,16 +184,16 @@
       },
       "options": [
         {
-          "pt": "Proteger o rei",
-          "en": "Protect the king"
+          "pt": "Proteger o rei com mais um peão na frente",
+          "en": "Protect the king with one more pawn in front"
         },
         {
-          "pt": "Preparar o avanço do peão g",
-          "en": "Prepare the g-pawn push"
+          "pt": "Preparar o avanço do peão g na ala do rei",
+          "en": "Prepare the g-pawn's advance on the kingside"
         },
         {
-          "pt": "Atacar e5, a cabeça da cadeia, e abrir linhas",
-          "en": "Attack e5, the head of the chain, and open lines"
+          "pt": "Atacar e5, a cabeça da cadeia",
+          "en": "Attack e5, the head of the chain"
         }
       ],
       "answer": 2,
@@ -202,8 +210,8 @@
       },
       "options": [
         {
-          "pt": "Na ala da dama",
-          "en": "On the queenside"
+          "pt": "Na ala da dama, com os peões a e b",
+          "en": "On the queenside, with the a- and b-pawns"
         },
         {
           "pt": "Na ala do rei, para onde a cadeia aponta",

@@ -36,9 +36,13 @@
         "pt": "A sua torre está na frente do peão, presa. Mas o rei preto está em f7. Encontre o truque.",
         "en": "Your rook is in front of the pawn, stuck. But the black king is on f7. Find the trick."
       },
+      "hint": {
+        "pt": "Saia da frente do peão ameaçando promover. O que acontece se a torre o capturar?",
+        "en": "Step out of the pawn's way, threatening to promote. What happens if the rook captures it?"
+      },
       "explain": {
-        "pt": "Se a torre toma em a7, o xeque em h7 é um espeto: o rei sai e a torre cai. Por isso, defendendo, o rei fica em g7 ou h7.",
-        "en": "If the rook takes on a7, the check on h7 is a skewer: the king moves and the rook falls. That is why the defending king stays on g7 or h7."
+        "pt": "Se a torre preta toma em a7, o xeque em h7 é um espeto: o rei sai da sétima fileira e a torre cai. Se ela não toma, o peão vira dama. Por isso, quem defende deixa o rei em g7 ou h7.",
+        "en": "If the black rook takes on a7, the check on h7 is a skewer: the king leaves the seventh rank and the rook falls. If it does not take, the pawn queens. That is why the defender keeps the king on g7 or h7."
       }
     },
     {
@@ -50,12 +54,12 @@
       },
       "options": [
         {
-          "pt": "Sim, do mesmo jeito",
-          "en": "Yes, just the same"
+          "pt": "Sim, do mesmo jeito: a torre toma em a7 e leva o espeto",
+          "en": "Yes, in the same way: the rook takes on a7 and gets skewered"
         },
         {
-          "pt": "Não: o rei captura a torre em h8",
-          "en": "No: the king takes the rook on h8"
+          "pt": "Não: o rei captura a torre",
+          "en": "No: the king captures the rook"
         }
       ],
       "answer": 1,
@@ -76,9 +80,13 @@
         "pt": "Você joga de pretas. O peão avança, a torre branca crava. E agora?",
         "en": "You play Black. The pawn advances, the white rook pins it. Now what?"
       },
+      "hint": {
+        "pt": "Procure um xeque que também capture.",
+        "en": "Look for a check that also captures."
+      },
       "explain": {
-        "pt": "O xeque tira o rei branco de perto, e o peão promove.",
-        "en": "The check drives the white king away, and the pawn promotes."
+        "pt": "Capturar o peão de d5 deu xeque, e com o rei branco afastado o peão de c2 promove. A cravada na segunda fileira não valia, porque o xeque veio antes.",
+        "en": "Taking the d5 pawn came with check, and with the white king driven off, the c2 pawn promotes. The pin along the second rank did not matter, because the check came first."
       }
     },
     {
@@ -94,8 +102,8 @@
         "en": "Push the pawn with the king's support."
       },
       "explain": {
-        "pt": "O rei cobre g8, e a torre preta vai ter que se entregar pelo peão.",
-        "en": "The king covers g8, and the black rook will have to give itself up for the pawn."
+        "pt": "O rei em f7 cobre g8 e não tem xeques incômodos à vista. A torre preta vai ter de se entregar pelo peão, e o seu peão de b5 ainda está vivo.",
+        "en": "The king on f7 covers g8 and faces no annoying checks. The black rook will have to give itself up for the pawn, and your b5 pawn is still alive."
       }
     },
     {
@@ -111,8 +119,8 @@
         "en": "You play Black. The two rooks and the white king are too close together. Find the check."
       },
       "explain": {
-        "pt": "A torre em g3 é protegida pelo peão de h4 e ataca o rei e a torre na mesma fileira. É um espeto.",
-        "en": "The rook on g3 is protected by the h4 pawn and attacks the king and the rook on the same rank. It is a skewer."
+        "pt": "A torre em g3 é protegida pelo peão de h4, então o rei não pode capturá-la. Ela ataca o rei e a torre na mesma fileira: o rei sai e a torre de c3 cai. É um espeto.",
+        "en": "The rook on g3 is protected by the h4 pawn, so the king cannot take it. It attacks the king and the rook on the same rank: the king leaves and the rook on c3 falls. It is a skewer."
       }
     },
     {
@@ -134,19 +142,19 @@
   "test": [
     {
       "type": "line",
-      "fen": "R7/P4k2/8/8/8/8/r7/6K1 w - - 0 1",
+      "fen": "7R/2k4P/8/8/8/8/7r/1K6 w - - 0 1",
       "moves": [
-        "Rh8",
-        "Rxa7",
-        "Rh7+"
+        "Ra8",
+        "Rxh7",
+        "Ra7+"
       ],
       "text": {
-        "pt": "O rei preto está mal colocado. Ganhe.",
-        "en": "The black king is badly placed. Win."
+        "pt": "O seu peão está a um passo de promover, mas a torre tapa a casa. O rei preto está mal colocado. Ganhe.",
+        "en": "Your pawn is one step from promoting, but the rook blocks the square. The black king is badly placed. Win."
       },
       "explain": {
-        "pt": "Espeto pela sétima fileira.",
-        "en": "A skewer along the seventh rank."
+        "pt": "A torre saiu ameaçando promover. Se as pretas tomam em h7, o xeque em a7 atravessa a sétima fileira e ganha a torre. O rei preto precisava estar em a7 ou b7.",
+        "en": "The rook moved away threatening to promote. If Black takes on h7, the check on a7 runs through the seventh rank and wins the rook. The black king needed to be on a7 or b7."
       }
     },
     {
@@ -162,8 +170,8 @@
         "en": "The black rook guards the promotion along the back rank. Challenge it."
       },
       "explain": {
-        "pt": "A torre preta não consegue segurar f8, e o peão está garantido.",
-        "en": "The black rook cannot hold f8, and the pawn is safe."
+        "pt": "A torre preta não consegue ficar em f8: se trocar, o rei preto está longe e o peão promove; se sair, o peão promove do mesmo jeito. Capture com a torre e o peão continua garantido.",
+        "en": "The black rook cannot hold f8: if it trades, the black king is far away and the pawn promotes; if it leaves, the pawn promotes anyway. Capture with the rook and the pawn is still safe."
       }
     },
     {
@@ -182,14 +190,14 @@
           "en": "Behind it"
         },
         {
-          "pt": "Ao lado do seu rei",
-          "en": "Next to your king"
+          "pt": "Ao lado dele",
+          "en": "Beside it"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Atrás, ela ataca o peão e continua ativa. Na frente, só espera.",
-        "en": "Behind it, the rook attacks the pawn and stays active. In front, it only waits."
+        "pt": "Atrás, ela ataca o peão e ganha espaço a cada avanço. Na frente, só espera, com menos casas a cada passo.",
+        "en": "From behind, it attacks the pawn and gains room with every advance. In front, it only waits, with fewer squares each step."
       }
     },
     {
@@ -205,8 +213,8 @@
         "en": "You play Black. The white rook is on the same rank as its king."
       },
       "explain": {
-        "pt": "Espeto: o rei sai, a torre cai.",
-        "en": "Skewer: the king moves, the rook falls."
+        "pt": "Outro espeto: o rei e a torre brancos estão na mesma fileira, com o rei na frente. O rei sai do xeque e a torre de c2 cai. Com as duas torres no tabuleiro, os três peões ganhariam para as brancas.",
+        "en": "Another skewer: the white king and rook are on the same rank, with the king in front. The king leaves the check and the rook on c2 falls. With both rooks on the board, the three pawns would win for White."
       }
     },
     {
@@ -218,22 +226,22 @@
       },
       "options": [
         {
-          "pt": "Correr com o rei para o peão, por f7",
-          "en": "Run with the king toward the pawn, via f7"
+          "pt": "Correr com o rei por f7 até capturar o peão de a7",
+          "en": "Run with the king via f7 until it captures the a7 pawn"
         },
         {
-          "pt": "Manter o rei em g7 ou h7 e a torre atrás do peão",
-          "en": "Keep the king on g7 or h7 and the rook behind the pawn"
+          "pt": "Manter o rei em g7 ou h7",
+          "en": "Keep the king on g7 or h7"
         },
         {
-          "pt": "Trocar as torres",
-          "en": "Trade rooks"
+          "pt": "Tirar a torre da coluna a para dar xeques de lado",
+          "en": "Take the rook off the a-file to check from the side"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Em f7 o rei cai no espeto.",
-        "en": "On f7 the king falls into the skewer."
+        "pt": "Em g7 ou h7 o truque da torre em h8 não funciona, e a torre preta fica atrás do peão. Em f7 o rei cai no espeto, e longe da coluna a a torre larga a promoção.",
+        "en": "On g7 or h7 the rook trick on h8 does not work, and the black rook stays behind the pawn. On f7 the king walks into the skewer, and off the a-file the rook lets the pawn promote."
       }
     }
   ]

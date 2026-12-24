@@ -36,9 +36,13 @@
         "pt": "Siga a receita até o fim.",
         "en": "Follow the recipe to the end."
       },
+      "hint": {
+        "pt": "O cavalo sai de f7 e a dama também passa a dar xeque pela diagonal.",
+        "en": "The knight leaves f7 and the queen gives check too, along the diagonal."
+      },
       "explain": {
-        "pt": "A torre foi obrigada a tapar g8, a última saída do rei.",
-        "en": "The rook was forced to block g8, the king's last exit."
+        "pt": "O xeque em h6 foi duplo, então o rei teve de ir para o canto. A dama em g8 obrigou a torre a tapar a última saída, e o cavalo voltou a f7: nenhuma peça preta o captura.",
+        "en": "The check on h6 was double, so the king had to go to the corner. The queen on g8 forced the rook to block the last exit, and the knight returned to f7: no black piece can capture it."
       }
     },
     {
@@ -57,8 +61,8 @@
         "en": "You play Black. The same recipe, on the other side of the board."
       },
       "explain": {
-        "pt": "O xeque é duplo: cavalo em h3 e dama na diagonal. Por isso o rei teve que andar.",
-        "en": "It is a double check: knight on h3 and queen on the diagonal. That is why the king had to move."
+        "pt": "O xeque em h3 é duplo: do cavalo e da dama pela diagonal. O rei foi para h1, a dama em g1 obrigou a torre a tapar a saída, e o cavalo voltou a f2.",
+        "en": "The check on h3 is double: from the knight and from the queen along the diagonal. The king went to h1, the queen on g1 forced the rook to block the exit, and the knight returned to f2."
       }
     },
     {
@@ -69,16 +73,16 @@
       },
       "options": [
         {
-          "pt": "Porque em g8 ela não pode ser capturada",
-          "en": "Because on g8 she cannot be captured"
+          "pt": "Porque em g8 nenhuma peça preta pode capturá-la",
+          "en": "Because on g8 no black piece can capture it"
         },
         {
-          "pt": "Para obrigar a torre a ocupar a fuga do rei",
-          "en": "To force the rook to occupy the king's escape square"
+          "pt": "Para a torre tapar a fuga do rei",
+          "en": "So the rook blocks the king's escape"
         },
         {
-          "pt": "Para ganhar a torre",
-          "en": "To win the rook"
+          "pt": "Para ganhar a torre de f8 sem perder a dama",
+          "en": "To win the rook on f8 without losing the queen"
         }
       ],
       "answer": 1,
@@ -101,8 +105,8 @@
         "en": "You play Black. A variation: here the bishop guards f2. Pull it away."
       },
       "explain": {
-        "pt": "O bispo capturou em h2, tapou a saída do rei e largou f2.",
-        "en": "The bishop captured on h2, blocked its king's exit and let go of f2."
+        "pt": "O bispo tomou em h2, tapou a saída do próprio rei e largou a casa f2. A torre em g1 já ocupava a outra casa, e o cavalo deu mate.",
+        "en": "The bishop took on h2, blocked its own king's exit and let go of f2. The rook on g1 already filled the other square, and the knight gave mate."
       }
     },
     {
@@ -138,8 +142,8 @@
         "en": "Knight on f7, queen on the diagonal. Mate in three."
       },
       "explain": {
-        "pt": "A torre tapou g8, e o cavalo voltou a f7 com mate.",
-        "en": "The rook blocked g8, and the knight returned to f7 with mate."
+        "pt": "A mesma receita: xeque duplo em h6, dama em g8 para a torre tapar a saída, e o cavalo volta a f7. O bispo de g7 e o peão de h7 fecham o resto.",
+        "en": "The same recipe: double check on h6, queen to g8 so the rook blocks the exit, and the knight returns to f7. The bishop on g7 and the pawn on h7 close the rest."
       }
     },
     {
@@ -156,8 +160,8 @@
         "en": "You play Black. The white f3 knight can be lured away. Mate in two."
       },
       "explain": {
-        "pt": "O cavalo capturou em g1 e tapou a própria casa de fuga.",
-        "en": "The knight captured on g1 and blocked its own king's escape."
+        "pt": "O cavalo capturou em g1 e tapou a casa de fuga do próprio rei. O rei branco ficou cercado pelas próprias peças, e o seu cavalo deu mate em f2, a casa que a dama acabou de deixar.",
+        "en": "The knight captured on g1 and blocked its own king's escape square. White's king is surrounded by its own pieces, and your knight mates from f2, the square the queen just left."
       }
     },
     {
@@ -172,18 +176,18 @@
           "en": "Move the king off the queen's diagonal earlier"
         },
         {
-          "pt": "Trocar o bispo de casas escuras",
-          "en": "Trade the dark-squared bishop"
+          "pt": "Trocar o bispo que protege o rei",
+          "en": "Trade the bishop that protects the king"
         },
         {
-          "pt": "Avançar os peões da outra ala",
-          "en": "Push the pawns on the other side"
+          "pt": "Avançar os peões da ala da dama",
+          "en": "Advance the queenside pawns"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Sem o xeque descoberto na diagonal, a combinação não começa.",
-        "en": "Without the discovered check on the diagonal, the combination does not start."
+        "pt": "A combinação começa com o xeque da dama na diagonal que chega a g8. Com o rei fora dela, ou com uma peça no caminho, não há xeque duplo.",
+        "en": "The combination starts with the queen's check on the diagonal that leads to g8. With the king off it, or a piece in the way, there is no double check."
       }
     },
     {

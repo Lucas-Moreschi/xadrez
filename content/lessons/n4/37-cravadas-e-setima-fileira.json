@@ -56,8 +56,8 @@
         "en": "The a7 rook sees g7 through f7. Calculate the whole line."
       },
       "explain": {
-        "pt": "A torre recapturou em g7, o cavalo tirou f6, e o garfo final levou a dama de e8.",
-        "en": "The rook recaptured on g7, the knight took f6, and the final jump won the queen on e8."
+        "pt": "A torre recapturou em g7 através de f7, o cavalo tomou em f6 e ficou atacando e8. Mesmo perdendo a torre, as brancas levam a dama com xeque.",
+        "en": "The rook recaptured on g7 through f7, and the knight took on f6 and hit e8. Even losing the rook, White picks up the queen with check."
       }
     },
     {
@@ -91,8 +91,8 @@
           "en": "Bring another attacker"
         },
         {
-          "pt": "Capturar já",
-          "en": "Capture now"
+          "pt": "Capturar já, antes que a cravada acabe",
+          "en": "Capture now, before the pin ends"
         },
         {
           "pt": "Desfazer a cravada",
@@ -139,8 +139,8 @@
         "en": "Your rooks own the seventh, but your king faces checks. Solve both problems."
       },
       "explain": {
-        "pt": "O peão atacou o bispo de h4 e abriu f3 para o rei. As ameaças na sétima continuaram.",
-        "en": "The pawn attacked the h4 bishop and opened f3 for the king. The threats on the seventh remained."
+        "pt": "O peão tapou o xeque do bispo de h4 e ainda o atacou. O rei subiu a f3 para fugir da torre, e as ameaças na sétima continuaram.",
+        "en": "The pawn blocked the check from the h4 bishop and attacked it too. The king stepped up to f3 away from the rook, and the threats on the seventh remained."
       }
     },
     {
@@ -193,12 +193,12 @@
       },
       "options": [
         {
-          "pt": "Perder o roque",
-          "en": "Losing castling"
+          "pt": "Perder o direito ao roque mais tarde na partida",
+          "en": "Losing the right to castle later in the game"
         },
         {
-          "pt": "Dar ao adversário uma série de xeques",
-          "en": "Giving the opponent a series of checks"
+          "pt": "Dar ao adversário xeques em série",
+          "en": "Giving the opponent a run of checks"
         },
         {
           "pt": "Gastar um peão",

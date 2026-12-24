@@ -37,8 +37,8 @@
         "en": "Three attackers against two defenders. Execute."
       },
       "explain": {
-        "pt": "Cada captura removeu um guarda, e a última torre ficou sozinha na fileira.",
-        "en": "Each capture removed a guard, and the last rook was left alone on the rank."
+        "pt": "A dama foi a primeira a entrar porque o mate vem no fim. Cada captura em e8 e f8 removeu um guarda, e a última torre ficou sozinha na fileira.",
+        "en": "The queen went in first because the mate comes at the end. Each capture on e8 and f8 removed a guard, and the last rook was left alone on the rank."
       }
     },
     {
@@ -54,9 +54,13 @@
         "pt": "Você joga de pretas. Do lado branco, uma torre guarda a primeira fileira. Atraia-a.",
         "en": "You play Black. On White's side, one rook guards the first rank. Lure it."
       },
+      "hint": {
+        "pt": "Sua torre de c1 já olha para a primeira fileira. Que casa a dama pode atacar com xeque?",
+        "en": "Your rook on c1 already looks along the first rank. Which square can the queen hit with check?"
+      },
       "explain": {
-        "pt": "A dama puxou a torre para f1, e a sua torre de c1 capturou com mate.",
-        "en": "The queen pulled the rook to f1, and your c1 rook captured with mate."
+        "pt": "A torre branca de e2 guardava e1, mas foi puxada para f1. A sua torre de c1 capturou ali com mate: g2 e h2 estão ocupadas pelos próprios peões.",
+        "en": "The white rook could reach the first rank, but it was dragged to f1. Your rook on c1 captured there with mate: g2 and h2 are taken by White's own pawns."
       }
     },
     {
@@ -74,9 +78,13 @@
         "pt": "A torre preta vai bloquear. Que xeque aproveita isso?",
         "en": "The black rook will block. Which check exploits that?"
       },
+      "hint": {
+        "pt": "Depois do bloqueio em f8, só o rei defende a torre. Afaste-o com xeque.",
+        "en": "After the block on f8, only the king defends the rook. Push it away with check."
+      },
       "explain": {
-        "pt": "O bispo cobriu g8 com xeque, e a torre de f8 ficou sem o apoio do rei.",
-        "en": "The bishop covered g8 with check, and the f8 rook lost its king's support."
+        "pt": "A torre preta bloqueou em f8, defendida só pelo rei. O xeque do bispo empurrou o rei para h8, longe dela, e a sua torre a capturou com mate.",
+        "en": "The black rook blocked on f8, defended only by the king. The bishop check pushed the king to h8, away from it, and your rook captured it with mate."
       }
     },
     {
@@ -87,16 +95,16 @@
       },
       "options": [
         {
-          "pt": "Deixar a dama na última fileira",
-          "en": "Keep the queen on the back rank"
+          "pt": "Deixar uma torre e a dama sempre na última fileira",
+          "en": "Always keep a rook and the queen on the back rank"
         },
         {
-          "pt": "Abrir uma casa de fuga para o rei, com um peão da frente dele",
-          "en": "Give the king an escape square by moving a pawn in front of it"
+          "pt": "Abrir uma casa de fuga para o rei",
+          "en": "Open an escape square for the king"
         },
         {
-          "pt": "Trocar os peões do roque",
-          "en": "Trade the castled pawns"
+          "pt": "Trocar os peões da frente do roque",
+          "en": "Trade the pawns in front of the castled king"
         }
       ],
       "answer": 1,
@@ -138,8 +146,8 @@
         "en": "Mate in three. The black f7 rook will block on f8."
       },
       "explain": {
-        "pt": "A dama deu xeque na diagonal e cobriu g8 no fim.",
-        "en": "The queen checked on the diagonal and covered g8 at the end."
+        "pt": "A torre preta bloqueou em f8. O xeque da dama em e6 tirou o rei do lado dela, e a sua torre capturou em f8 com mate.",
+        "en": "The black rook blocked on f8. The queen check on e6 took the king away from it, and your rook captured on f8 with mate."
       }
     },
     {
@@ -176,8 +184,8 @@
         "en": "The black king is on a8, with its pawns at home."
       },
       "explain": {
-        "pt": "A dama atraiu a torre para c8, e a sua torre capturou com mate.",
-        "en": "The queen lured the rook to c8, and your rook captured with mate."
+        "pt": "A torre de d8 foi puxada para c8. A sua torre de e8 capturou ali com mate, porque os peões de a7 e b7 prendem o próprio rei.",
+        "en": "The rook on d8 was dragged to c8. Your rook on e8 captured there with mate, because the pawns on a7 and b7 cage their own king."
       }
     },
     {
@@ -188,22 +196,22 @@
       },
       "options": [
         {
-          "pt": "A que deixa o mate no fim, mesmo que seja a dama",
-          "en": "Whichever leaves mate at the end, even the queen"
+          "pt": "A dama, se for a torre que dá o mate",
+          "en": "The queen, if it is the rook that gives mate"
         },
         {
-          "pt": "Sempre a torre",
-          "en": "Always the rook"
+          "pt": "Sempre a torre, porque ela vale menos do que a dama",
+          "en": "Always the rook, because it is worth less than the queen"
         },
         {
-          "pt": "Nenhuma, é arriscado",
-          "en": "Neither, it is risky"
+          "pt": "Nenhuma: com um defensor na fileira o mate não existe",
+          "en": "Neither: with a defender on the rank there is no mate"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Se a última captura é mate, o valor das peças não conta.",
-        "en": "If the last capture is mate, piece values do not count."
+        "pt": "Se a última captura é mate, o valor das peças não conta. O que importa é quantas peças suas chegam a f8 e quem sobra por último.",
+        "en": "If the last capture is mate, the value of the pieces does not matter. What counts is how many of your pieces reach f8 and who is left at the end."
       }
     }
   ]

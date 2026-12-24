@@ -59,8 +59,8 @@
         "en": "Two bishops side by side also give mate. You need to open the diagonal to g8."
       },
       "explain": {
-        "pt": "O bispo de d4 controla g7 e h8. Com a diagonal aberta, o outro dá o golpe.",
-        "en": "The bishop on d4 controls g7 and h8. Once the diagonal opens, the other one delivers the blow."
+        "pt": "A dama arrancou o peão de c6 e abriu a diagonal do bispo de g2 até g8. O bispo de d4 já controlava g7 e h8, então o rei não teve saída.",
+        "en": "The queen tore the pawn off c6 and opened the g2 bishop's diagonal to g8. The bishop on d4 already controlled g7 and h8, so the king had no way out."
       }
     },
     {
@@ -79,8 +79,8 @@
         "en": "Epaulette mate: the pieces beside the king become its prison."
       },
       "explain": {
-        "pt": "Cada xeque deixou o rei com um lance só.",
-        "en": "Each check left the king with a single move."
+        "pt": "As peças pretas em f7 e e7 tiram as casas do próprio rei: são as dragonas nos ombros dele. Cada xeque deixou só uma resposta.",
+        "en": "The black pieces on f7 and e7 take squares from their own king: they are the epaulettes on its shoulders. Each check left only one reply."
       }
     },
     {
@@ -117,8 +117,8 @@
         "en": "The bishop on h6 controls f8 and g7. What is missing on the back rank?"
       },
       "explain": {
-        "pt": "A dama saiu da coluna d com ameaça de mate, e a torre entrou.",
-        "en": "The queen left the d-file threatening mate, and the rook came in."
+        "pt": "A dama saiu da coluna d criando uma ameaça de mate. A torre preta teve de capturá-la e largou a última fileira, onde a sua entrou.",
+        "en": "The queen left the d-file creating a threat of mate. The black rook had to capture her and let go of the back rank, where yours came in."
       }
     },
     {
@@ -135,8 +135,8 @@
         "en": "You play Black. Arabian mate: knight on f3 and rook on h2. Remove what is in the way."
       },
       "explain": {
-        "pt": "O cavalo protege a torre e ainda controla g1.",
-        "en": "The knight protects the rook and also controls g1."
+        "pt": "A captura em f1 tirou a torre branca da defesa e obrigou o bispo a sair de g2. O cavalo de f3 protege a torre em h2 e controla g1.",
+        "en": "The capture on f1 removed the white rook and forced the bishop away from g2. The knight on f3 protects the rook on h2 and controls g1."
       }
     },
     {
@@ -170,8 +170,8 @@
         "en": "Mate in two."
       },
       "explain": {
-        "pt": "Os dois bispos fecham todas as casas.",
-        "en": "The two bishops close every square."
+        "pt": "O xeque obrigou o bispo preto a se colocar em f8. O bispo de h4 deu mate pela diagonal, e o de f7 tira g8 do rei.",
+        "en": "The check forced the black bishop to f8. The bishop on h4 mated along the diagonal, and the one on f7 takes g8 from the king."
       }
     },
     {
@@ -188,8 +188,8 @@
         "en": "You play Black. Find Boden's mate."
       },
       "explain": {
-        "pt": "O bispo de f5 cobre b1 e c2.",
-        "en": "The bishop on f5 covers b1 and c2."
+        "pt": "A dama abriu a ala com a captura em c3. O bispo de f5 cobre b1 e c2, e o de c5 deu mate em a3.",
+        "en": "The queen opened up the wing by capturing on c3. The bishop on f5 covers b1 and c2, and the one on c5 mated on a3."
       }
     },
     {
@@ -206,8 +206,8 @@
         "en": "You play Black. Mate in two."
       },
       "explain": {
-        "pt": "O bispo de f3 protege a torre.",
-        "en": "The bishop on f3 protects the rook."
+        "pt": "O bispo de f3 protege a torre em g4, e o de f6 vigia as casas pretas. O rei branco foi atraído para o meio deles.",
+        "en": "The bishop on f3 protects the rook on g4, and the one on f6 watches the dark squares. The white king was drawn in between them."
       }
     },
     {
@@ -236,22 +236,22 @@
       },
       "options": [
         {
-          "pt": "Um peão em h6",
-          "en": "A pawn on h6"
+          "pt": "Um peão em h6, contra o roque pequeno",
+          "en": "A pawn on h6, against the kingside castled king"
         },
         {
-          "pt": "A dama, na coluna c, contra o roque grande",
-          "en": "The queen, on the c-file, against queenside castling"
+          "pt": "A dama, contra o roque grande",
+          "en": "The queen, against the queenside castled king"
         },
         {
-          "pt": "Um bispo em f7",
-          "en": "A bishop on f7"
+          "pt": "Um bispo em f7, contra o rei que ainda não rocou",
+          "en": "A bishop on f7, against a king that has not castled"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "A dama captura em c3 ou c6 e abre a diagonal do segundo bispo.",
-        "en": "The queen captures on c3 or c6 and opens the diagonal for the second bishop."
+        "pt": "A dama captura em c3 ou c6, o peão b recaptura, e a diagonal do segundo bispo até o rei fica aberta.",
+        "en": "The queen captures on c3 or c6, the b-pawn recaptures, and the second bishop's diagonal to the king is open."
       }
     }
   ]

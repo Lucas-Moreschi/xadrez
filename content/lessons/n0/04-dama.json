@@ -185,7 +185,7 @@
         "en": "Can the queen on h1 capture the knight on a8?"
       },
       "options": [
-        { "pt": "Não, está longe demais", "en": "No, it is too far away" },
+        { "pt": "Não, ele está longe demais para um lance só", "en": "No, it is too far away for a single move" },
         { "pt": "Sim, a diagonal está livre", "en": "Yes, the diagonal is clear" }
       ],
       "answer": 1,

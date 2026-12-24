@@ -48,8 +48,11 @@
         "en": "Black to move. The bishop on d7 is Black's bad bishop. Which move deals with the problem?"
       },
       "options": [
-        { "pt": "[Bb5], oferecendo a troca pelo bispo bom das brancas", "en": "[Bb5], offering a trade for White's good bishop" },
-        { "pt": "[Nc6], deixando o bispo onde está", "en": "[Nc6], leaving the bishop where it is" },
+        { "pt": "[Bb5], oferecendo a troca de bispos", "en": "[Bb5], offering a trade of bishops" },
+        {
+          "pt": "[Nc6], desenvolvendo e deixando o bispo onde está",
+          "en": "[Nc6], developing and leaving the bishop where it is"
+        },
         { "pt": "[c4], fechando ainda mais a posição", "en": "[c4], closing the position even more" }
       ],
       "answer": 0,
@@ -66,9 +69,15 @@
         "en": "Black to move. Black will need to play e6 to develop the f8 bishop. What should come first?"
       },
       "options": [
-        { "pt": "[e6] já: o bispo de c8 sai depois", "en": "[e6] at once: the c8 bishop comes out later" },
+        {
+          "pt": "[e6] já: o bispo de c8 pode sair com calma depois",
+          "en": "[e6] at once: the bishop on c8 can come out calmly later"
+        },
         { "pt": "[Nbd7], desenvolvendo o cavalo", "en": "[Nbd7], developing the knight" },
-        { "pt": "[Bf5]: o bispo sai da cadeia antes de ela se fechar", "en": "[Bf5]: the bishop gets outside the chain before it closes" }
+        {
+          "pt": "[Bf5]: o bispo sai da cadeia antes de ela se fechar",
+          "en": "[Bf5]: the bishop gets outside the chain before it closes"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -84,9 +93,15 @@
         "en": "Black has put pawns on c6, d5, e6 and f5, all on light squares. Which plan is the most logical for White?"
       },
       "options": [
-        { "pt": "[c5], fechando a ala da dama", "en": "[c5], closing the queenside" },
-        { "pt": "[Ba3]: trocar o bispo bom das pretas e deixá-las com o ruim", "en": "[Ba3]: trade Black's good bishop and leave Black with the bad one" },
-        { "pt": "Trocar o bispo de g2 pelo cavalo de f6", "en": "Trade the g2 bishop for the f6 knight" }
+        {
+          "pt": "[c5], fechando a ala da dama e ganhando espaço",
+          "en": "[c5], closing the queenside and gaining space"
+        },
+        { "pt": "[Ba3], para trocar o bispo bom das pretas", "en": "[Ba3], to trade off Black's good bishop" },
+        {
+          "pt": "[Ne5] e trocar o bispo de g2 pelo cavalo de f6",
+          "en": "[Ne5] and trading the bishop on g2 for the knight on f6"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -127,9 +142,15 @@
         "en": "You have reached an endgame with a single bishop, which moves on the light squares. On which colour should your pawns stand?"
       },
       "options": [
-        { "pt": "Nas claras, para o bispo defendê-los", "en": "On light squares, so the bishop can defend them" },
+        {
+          "pt": "Nas claras, para que o bispo possa defender todos eles",
+          "en": "On light squares, so that the bishop can protect them all"
+        },
         { "pt": "Tanto faz", "en": "It does not matter" },
-        { "pt": "Nas escuras: os peões cobrem uma cor e o bispo cobre a outra", "en": "On dark squares: the pawns cover one colour and the bishop the other" }
+        {
+          "pt": "Nas escuras: os peões cobrem uma cor e o bispo cobre a outra",
+          "en": "On dark squares: the pawns cover one colour and the bishop the other"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -191,9 +212,15 @@
         "en": "Black has the bad bishop on c8. Which trade improves Black's position?"
       },
       "options": [
-        { "pt": "O bispo de e7 pelo bispo de c1", "en": "The e7 bishop for the c1 bishop" },
+        {
+          "pt": "O bispo de e7 pelo bispo de c1, que ainda não saiu de casa",
+          "en": "The bishop on e7 for the bishop on c1, which has not left home yet"
+        },
         { "pt": "O cavalo de c6 pelo cavalo de f3", "en": "The c6 knight for the f3 knight" },
-        { "pt": "O bispo de c8 pelo bispo de d3, por exemplo com b6 e bispo em a6", "en": "The c8 bishop for the d3 bishop, for example with b6 and the bishop to a6" }
+        {
+          "pt": "O bispo de c8 pelo bispo de d3, por exemplo com b6 e bispo em a6",
+          "en": "The c8 bishop for the d3 bishop, for example with b6 and the bishop to a6"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -209,10 +236,14 @@
       },
       "options": [
         { "pt": "Fechada, com postos avançados para os cavalos", "en": "Closed, with outposts for the knights" },
-        { "pt": "Aberta, com peões nas duas alas", "en": "Open, with pawns on both wings" },
+        { "pt": "Aberta, com peões brancos nas duas alas", "en": "Open, with white pawns on both wings" },
         { "pt": "Sem peões no centro", "en": "With no pawns in the centre" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "O cavalo pula por cima dos peões e o bispo não. Com as diagonais tapadas, os bispos perdem alcance e os cavalos têm tempo de chegar às boas casas.",
+        "en": "A knight hops over pawns and a bishop cannot. With the diagonals blocked, the bishops lose their range and the knights have time to reach good squares."
+      }
     },
     {
       "type": "choice",
@@ -225,7 +256,11 @@
         { "pt": "Em casas claras", "en": "On light squares" },
         { "pt": "Todos na mesma coluna", "en": "All on the same file" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Peões e bispo em cores diferentes se completam: os peões cobrem uma cor e o bispo a outra.",
+        "en": "Pawns and bishop on different colors complement each other: the pawns cover one color and the bishop the other."
+      }
     }
   ]
 }

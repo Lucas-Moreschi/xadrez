@@ -62,16 +62,16 @@
       },
       "options": [
         {
-          "pt": "Trocas que levam a um final",
-          "en": "Trades leading to an endgame"
+          "pt": "Trocas de peças que levam a um final com a mesma estrutura",
+          "en": "Piece trades leading to an endgame with the same structure"
         },
         {
           "pt": "Melhorar as peças com calma",
           "en": "Calmly improving your pieces"
         },
         {
-          "pt": "Complicações que trocam a vantagem fixa por jogo incerto",
-          "en": "Complications that swap a fixed advantage for unclear play"
+          "pt": "Complicações que deixam o jogo incerto",
+          "en": "Complications that make the game unclear"
         }
       ],
       "answer": 2,
@@ -96,8 +96,8 @@
           "en": "Try hypothetical trades and see what changes in the evaluation"
         },
         {
-          "pt": "Jogar o primeiro lance do motor",
-          "en": "Play the engine's first move"
+          "pt": "Jogar o primeiro lance do motor e seguir em frente",
+          "en": "Play the engine's first move and just carry on with the game"
         }
       ],
       "answer": 1,
@@ -114,12 +114,12 @@
       },
       "options": [
         {
-          "pt": "O que deixa o adversário com decisões mais difíceis",
-          "en": "The one that leaves your opponent with harder decisions"
+          "pt": "O que dá mais trabalho ao adversário",
+          "en": "The one that sets harder problems"
         },
         {
-          "pt": "O que troca mais peças",
-          "en": "The one that trades more pieces"
+          "pt": "O que troca mais peças, para diminuir o risco",
+          "en": "The one that trades more pieces, to reduce the risk"
         },
         {
           "pt": "Qualquer um",
@@ -166,8 +166,8 @@
           "en": "King safety"
         },
         {
-          "pt": "Peões dobrados",
-          "en": "Doubled pawns"
+          "pt": "Peões dobrados ou isolados",
+          "en": "Doubled or isolated pawns"
         }
       ],
       "answer": 1,
@@ -210,12 +210,12 @@
       },
       "options": [
         {
-          "pt": "Trocas que simplifiquem",
-          "en": "Simplifying trades"
+          "pt": "Trocas que simplifiquem e levem logo a um final",
+          "en": "Simplifying trades that lead quickly to an endgame"
         },
         {
-          "pt": "Manter a tensão e criar problemas",
-          "en": "Keep the tension and create problems"
+          "pt": "Tensão e problemas para o outro lado",
+          "en": "Tension and problems for the other side"
         },
         {
           "pt": "Repetir lances",
@@ -252,6 +252,46 @@
       "explain": {
         "pt": "Em posição tática, a avaliação só orienta: o cálculo continua obrigatório.",
         "en": "In tactical positions, evaluation only guides you: calculation is still mandatory."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2qk2r/bp3ppp/p1p2n2/4p1B1/1Q2P3/2P5/PP3PPP/RN2R1K1 b kq - 1 13",
+      "text": {
+        "pt": "Você joga de pretas e o seu rei ainda não rocou. Passe pelas perguntas: qual rei corre mais perigo e qual peça branca está sem defesa? Três lances seus.",
+        "en": "You play Black and your king has not castled yet. Go through the questions: which king is in more danger, and which white piece is undefended? Three moves for you."
+      },
+      "moves": [
+        "Bxf2+",
+        "Kxf2",
+        "Ng4+",
+        "Kg1",
+        "Qxg5"
+      ],
+      "hint": {
+        "pt": "O bispo de g5 não tem defesa. O cavalo de f6 está entre ele e a sua dama.",
+        "en": "The bishop on g5 is undefended. The knight on f6 stands between it and your queen."
+      },
+      "explain": {
+        "pt": "A avaliação apontou o alvo: rei branco com f2 frágil e bispo solto em g5. O bispo atrai o rei, o cavalo sai com xeque e descobre a dama sobre g5. Saldo: a peça voltou e o rei branco ficou aberto.",
+        "en": "The evaluation pointed at the target: a white king with a shaky f2 and a loose bishop on g5. The bishop draws the king out, and the knight leaves with check, uncovering the queen on g5. Balance: the piece is back and the white king is open."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "2r2rk1/p4ppp/p7/3p4/8/4P3/PP3PPP/2RR2K1 w - - 0 1",
+      "text": {
+        "pt": "Toque nos três peões pretos que são fraquezas permanentes.",
+        "en": "Tap the three black pawns that are permanent weaknesses."
+      },
+      "answer": [
+        "a6",
+        "a7",
+        "d5"
+      ],
+      "explain": {
+        "pt": "Nenhum outro peão preto pode defendê-los: são isolados, e os da coluna a ainda são dobrados. Essa vantagem não some com o tempo, então as brancas podem jogar com calma.",
+        "en": "No other black pawn can defend them: they are isolated, and the a-pawns are doubled as well. This advantage does not fade with time, so White can play calmly."
       }
     }
   ]

@@ -22,13 +22,16 @@
       "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9",
       "arrows": ["d2d4"],
       "text": {
-        "pt": "Ruy Lopez. As brancas prepararam o avanço do peão d até d4 para dominar o centro. Se ele for jogado já, qual é a resposta mais incômoda das pretas?",
+        "pt": "Espanhola, também chamada de Ruy Lopez. As brancas prepararam o avanço do peão d até d4 para dominar o centro. Se ele for jogado já, qual é a resposta mais incômoda das pretas?",
         "en": "Ruy Lopez. White has prepared the advance of the d-pawn to d4 to take over the centre. If it is played at once, what is Black's most annoying reply?"
       },
       "options": [
-        { "pt": "Trocar os peões em d4", "en": "Trading pawns on d4" },
-        { "pt": "Avançar o peão b até b4", "en": "Pushing the b-pawn to b4" },
-        { "pt": "Bispo em g4, cravando o cavalo que defende d4", "en": "Bishop to g4, pinning the knight that defends d4" }
+        {
+          "pt": "Trocar os peões em d4 assim que o peão chegar",
+          "en": "Trade the pawns on d4 as soon as the pawn gets there"
+        },
+        { "pt": "Avançar o peão b até b4, contra o peão de c3", "en": "Push the b-pawn to b4, against the c3 pawn" },
+        { "pt": "Bispo em g4, cravando o cavalo", "en": "Bishop to g4, pinning the knight" }
       ],
       "answer": 2,
       "explain": {
@@ -95,9 +98,12 @@
         "en": "Here White did not take the king off the diagonal, and the black queen has arrived on b6. What is Black threatening?"
       },
       "options": [
-        { "pt": "Avançar o peão e até e5, atacando o cavalo cravado", "en": "Pushing the e-pawn to e5, attacking the pinned knight" },
-        { "pt": "Dar mate em g1", "en": "Mate on g1" },
-        { "pt": "Trocar as damas em b2", "en": "Trading queens on b2" }
+        {
+          "pt": "Avançar o peão e até e5, atacando o cavalo cravado",
+          "en": "Pushing the e-pawn to e5, attacking the pinned knight"
+        },
+        { "pt": "Dar mate em g1 com a dama", "en": "Give mate on g1 with the queen" },
+        { "pt": "Capturar em b2 e ganhar a torre de a1", "en": "Capture on b2 and then win the rook on a1" }
       ],
       "answer": 0,
       "explain": {
@@ -136,14 +142,20 @@
         "en": "Which of these moves is real prophylaxis?"
       },
       "options": [
-        { "pt": "Jogar o peão h uma casa em toda partida, por hábito", "en": "Pushing the h-pawn one square in every game, out of habit" },
-        { "pt": "Um lance que impede uma ideia concreta do adversário e não atrapalha o seu plano", "en": "A move that stops a concrete idea of your opponent's and does not get in the way of your plan" },
-        { "pt": "Recuar as peças para defender tudo", "en": "Retreating the pieces to defend everything" }
+        {
+          "pt": "Jogar o peão h uma casa em toda partida, para evitar cravadas",
+          "en": "Push the h-pawn one square in every game, to avoid pins"
+        },
+        { "pt": "Um lance que impede uma ideia concreta", "en": "A move that stops a concrete idea" },
+        {
+          "pt": "Recuar as peças para defender todos os peões antes de atacar",
+          "en": "Pull the pieces back to defend every pawn before attacking"
+        }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Profilaxia não é passividade nem hábito. Se você não sabe dizer qual lance do adversário está impedindo, o lance é só perda de tempo.",
-        "en": "Prophylaxis is neither passivity nor habit. If you cannot say which move of your opponent's you are stopping, the move is just a waste of time."
+        "pt": "Profilaxia não é passividade nem hábito. Se você não sabe dizer qual lance do adversário está impedindo, o lance é só perda de tempo. O ideal é que ele também ajude o seu plano.",
+        "en": "Prophylaxis is not passivity or habit. If you cannot say which enemy move you are stopping, the move just wastes time. Ideally it also helps your own plan."
       }
     }
   ],
@@ -189,7 +201,7 @@
       "fen": "r2q1rk1/2p1bppp/p1np1n2/1p2p3/3PP1b1/1BP2N2/PP3PPP/RNBQR1K1 w - - 1 10",
       "answer": ["d4"],
       "text": {
-        "pt": "Ruy Lopez: as brancas avançaram o peão d sem o lance de preparação na coluna h, e o bispo preto cravou o cavalo. Toque no peão branco que ficou sob pressão.",
+        "pt": "Espanhola: as brancas avançaram o peão d sem o lance de preparação na coluna h, e o bispo preto cravou o cavalo. Toque no peão branco que ficou sob pressão.",
         "en": "Ruy Lopez: White pushed the d-pawn without the preparatory move on the h-file, and Black's bishop has pinned the knight. Tap the white pawn that has come under pressure."
       },
       "explain": {
@@ -208,7 +220,10 @@
       },
       "options": [
         { "pt": "Tirar o rei da diagonal que o avanço do peão f vai abrir", "en": "To take the king off the diagonal the f-pawn's advance will open" },
-        { "pt": "Liberar a casa g1 para a torre atacar", "en": "To free the g1 square for the rook to attack" },
+        {
+          "pt": "Liberar a casa g1 para a torre atacar pela coluna g mais tarde",
+          "en": "Free the g1 square so the rook can attack along the g-file later"
+        },
         { "pt": "Perder um tempo de propósito", "en": "To lose a tempo on purpose" }
       ],
       "answer": 0,
@@ -224,7 +239,10 @@
         "en": "You have an attacking plan that takes three moves. Your opponent has a pawn break that works in one move. What should you do?"
       },
       "options": [
-        { "pt": "Seguir o ataque: quem ataca primeiro ganha", "en": "Carry on with the attack: whoever attacks first wins" },
+        {
+          "pt": "Seguir o ataque, porque quem começa a atacar primeiro sempre ganha",
+          "en": "Carry on with the attack, because whoever starts attacking first always wins"
+        },
         { "pt": "Impedir ou esvaziar a ruptura primeiro, e depois retomar o plano", "en": "Stop or defuse the break first, then resume the plan" },
         { "pt": "Trocar todas as peças", "en": "Trade all the pieces" }
       ],

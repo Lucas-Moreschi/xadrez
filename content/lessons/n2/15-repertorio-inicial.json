@@ -76,12 +76,12 @@
           "en": "To open the way for the queen to b3"
         },
         {
-          "pt": "Para recapturar em d4 com um peão e manter dois peões no centro",
-          "en": "To recapture on d4 with a pawn and keep two pawns in the centre"
+          "pt": "Para recapturar em d4 com um peão",
+          "en": "To be able to recapture on d4 with a pawn"
         },
         {
-          "pt": "Para impedir o roque das pretas",
-          "en": "To stop Black from castling"
+          "pt": "Para impedir o roque das pretas nos próximos lances",
+          "en": "To stop Black from castling in the next few moves"
         }
       ],
       "answer": 1,
@@ -146,12 +146,12 @@
       },
       "options": [
         {
-          "pt": "O peão de e5; você o troca logo",
-          "en": "The e5 pawn; you trade it at once"
+          "pt": "O peão de e5; você o troca logo para não ter de defendê-lo",
+          "en": "The pawn on e5; you trade it at once so you need not defend it"
         },
         {
-          "pt": "O rei; você faz o roque grande",
-          "en": "The king; you castle queenside"
+          "pt": "O rei; você se protege fazendo o roque grande",
+          "en": "The king; you protect it by castling queenside"
         },
         {
           "pt": "O peão de d4; você o defende com o cavalo em f3 e mantém a cadeia",
@@ -282,8 +282,8 @@
           "en": "Yes: it is a free pawn"
         },
         {
-          "pt": "Sim, e depois defender com b5",
-          "en": "Yes, and then defend it with b5"
+          "pt": "Sim: depois você o defende com b5 e fica com um peão a mais",
+          "en": "Yes: you then defend it with b5 and stay a pawn up"
         }
       ],
       "answer": 0,
@@ -295,8 +295,8 @@
     {
       "type": "explain",
       "text": {
-        "pt": "Resumo. De brancas: Italiana com c3 e d4; contra a Siciliana, c3 e d4; contra a Francesa, avance o peão para e5 e sustente d4. De pretas: e5 contra e4, d5 e e6 contra d4. É pouco, e é o bastante para começar toda partida com um plano. Agora abra o treinador de aberturas do app e repita cada linha.",
-        "en": "Summary. As White: the Italian with c3 and d4; against the Sicilian, c3 and d4; against the French, push the pawn to e5 and support d4. As Black: e5 against e4, d5 and e6 against d4. It is little, and it is enough to start every game with a plan. Now open the app's opening trainer and drill each line."
+        "pt": "Resumo. De brancas: Italiana com c3 e d4; contra a Siciliana, c3 e d4; contra a Francesa, avance o peão para e5 e sustente d4. De pretas: e5 contra e4, d5 e e6 contra d4. É pouco, e é o bastante para começar toda partida com um plano. Agora abra Aberturas, no menu Treinar, e repita as linhas. Lá a Francesa aparece com a troca em d5, mais simples ainda: use a que preferir.",
+        "en": "Summary. As White: the Italian with c3 and d4; against the Sicilian, c3 and d4; against the French, push the pawn to e5 and support d4. As Black: e5 against e4, d5 and e6 against d4. It is little, and it is enough to start every game with a plan. Now open Openings, under Train, and drill the lines. There the French uses the trade on d5, which is even simpler: play whichever you prefer."
       }
     }
   ],
@@ -313,6 +313,10 @@
       "text": {
         "pt": "Complete a Italiana com o lance do bispo e depois comece o plano do centro.",
         "en": "Complete the Italian with the bishop move and then start the central plan."
+      },
+      "explain": {
+        "pt": "Peão, cavalo, bispo e o pequeno avanço que prepara d4. Essa ordem serve em quase toda partida que começa com dois peões no centro.",
+        "en": "Pawn, knight, bishop and the small advance that prepares d4. This order works in almost every game that starts with both king's pawns in the center."
       }
     },
     {
@@ -329,6 +333,10 @@
       "text": {
         "pt": "Siciliana. Jogue o lance do seu repertório; quando o cavalo atacar e4, avance o peão para e5 e depois ocupe d4.",
         "en": "Sicilian. Play your repertoire move; when the knight attacks e4, push the pawn to e5 and then occupy d4."
+      },
+      "explain": {
+        "pt": "O peão em e5 expulsou o cavalo, e d4 ganha espaço no centro. É a Alapin de novo: c3 existe para sustentar d4.",
+        "en": "The pawn on e5 chased the knight, and d4 gains space in the center. It is the Alapin again: c3 is there to support d4."
       }
     },
     {
@@ -343,6 +351,10 @@
       "text": {
         "pt": "Francesa. Ganhe espaço com o peão do rei e sustente d4 quando ele for atacado.",
         "en": "French. Gain space with the king's pawn and support d4 when it is attacked."
+      },
+      "explain": {
+        "pt": "A cadeia c3, d4, e5 está montada. O próximo lance natural é o cavalo em f3, mais um defensor de d4.",
+        "en": "The c3, d4, e5 chain is in place. The natural next move is the knight to f3, one more defender of d4."
       }
     },
     {
@@ -353,8 +365,8 @@
       },
       "options": [
         {
-          "pt": "Atacar f7 com a dama o quanto antes",
-          "en": "Attack f7 with the queen as early as possible"
+          "pt": "Atacar f7 com a dama e o bispo o quanto antes, sem roque",
+          "en": "Attack f7 with queen and bishop as soon as possible"
         },
         {
           "pt": "Trocar as damas cedo",
@@ -365,7 +377,11 @@
           "en": "Build a pawn centre on d4 and e4 (or e5), supported by c3"
         }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "Italiana, Alapin e Avanço da Francesa seguem o mesmo roteiro: c3 sustenta d4, e o centro dá espaço às peças.",
+        "en": "The Italian, the Alapin and the French Advance follow the same script: c3 supports d4, and the center gives the pieces room."
+      }
     },
     {
       "type": "line",
@@ -381,6 +397,10 @@
       "text": {
         "pt": "De pretas. As brancas ofereceram o Gambito da Dama. Recuse: sustente d5, desenvolva o cavalo do rei e desfaça a cravada com o bispo.",
         "en": "As Black. White has offered the Queen's Gambit. Decline it: support d5, develop the king's knight and break the pin with the bishop."
+      },
+      "explain": {
+        "pt": "O centro ficou com um peão em d5 sustentado por outro, e o bispo em e7 deixa o cavalo de f6 livre da cravada. Falta só o roque.",
+        "en": "The center has a pawn on d5 supported by another, and the bishop on e7 frees the knight on f6 from the pin. Only castling is left."
       }
     },
     {
@@ -411,15 +431,19 @@
           "en": "[Bb6], keeping the bishop on the diagonal"
         },
         {
-          "pt": "[Bb4+], ganhando um tempo com o xeque",
+          "pt": "[Bb4+], ganhando tempo com o xeque",
           "en": "[Bb4+], gaining a tempo with the check"
         },
         {
-          "pt": "[Be7], recuando para casa",
-          "en": "[Be7], retreating home"
+          "pt": "[Be7], recuando para perto do rei",
+          "en": "[Be7], going back next to the king"
         }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "O bispo sai do ataque sem perder tempo, porque as brancas precisam responder ao xeque. Os outros recuos deixam o centro branco avançar de graça.",
+        "en": "The bishop leaves the attack without losing time, because White must answer the check. The other retreats let White's center roll forward for free."
+      }
     }
   ]
 }

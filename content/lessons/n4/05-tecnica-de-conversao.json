@@ -235,7 +235,10 @@
       "options": [
         { "pt": "Avançar o peão passado o mais rápido possível, antes que o adversário se organize", "en": "Push the passed pawn as fast as possible, before the opponent gets organised" },
         { "pt": "Trocar as torres na primeira chance, sem calcular o final de peões", "en": "Trade rooks at the first chance, without calculating the pawn ending" },
-        { "pt": "Ativar o rei e pôr a torre no melhor lugar; avançar só quando cada peça estiver pronta", "en": "Activate the king and put the rook on its best square; advance only when every piece is ready" }
+        {
+          "pt": "Ativar o rei e a torre primeiro, e só depois avançar",
+          "en": "Activate the king and rook first, and only then advance"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -252,7 +255,10 @@
       },
       "options": [
         { "pt": "Decidir primeiro onde o rei, o cavalo e a ruptura de peão devem ficar, e só depois procurar os lances que levam até lá", "en": "Deciding first where the king, the knight and the pawn break belong, and only then looking for the moves that get there" },
-        { "pt": "Calcular todas as respostas do bispo, lance a lance, até o mate", "en": "Calculating every bishop reply, move by move, until mate" },
+        {
+          "pt": "Calcular todas as respostas do bispo, lance a lance, até o mate, sem deixar nenhuma de fora",
+          "en": "Calculating every bishop reply, move by move, until mate, without leaving any out"
+        },
         { "pt": "Decorar a sequência de lances da partida modelo", "en": "Memorising the move sequence from the model game" }
       ],
       "answer": 0,

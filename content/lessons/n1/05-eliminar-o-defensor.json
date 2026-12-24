@@ -67,6 +67,10 @@
         "pt": "O cavalo de c6 defende o bispo de e5. Expulse o cavalo com um peão.",
         "en": "The knight on c6 defends the bishop on e5. Chase the knight away with a pawn."
       },
+      "hint": {
+        "pt": "O peão de b4 anda uma casa e ataca c6.",
+        "en": "The b4 pawn moves one square and attacks c6."
+      },
       "wrong": {
         "Rxe5": {
           "pt": "O cavalo recaptura. Você daria uma torre por um bispo.",
@@ -157,6 +161,10 @@
       "text": {
         "pt": "A torre branca ataca a torre de d5. Toque na peça preta que a defende.",
         "en": "The white rook attacks the rook on d5. Tap the black piece that defends it."
+      },
+      "explain": {
+        "pt": "O bispo de e6 está na diagonal de d5. Sem ele, a torre de d5 ficaria solta.",
+        "en": "The bishop on e6 is on the diagonal of d5. Without it, the rook on d5 would be loose."
       }
     },
     {
@@ -211,10 +219,14 @@
       },
       "options": [
         { "pt": "Capturar, expulsar ou desviar", "en": "Capture, chase away or deflect" },
-        { "pt": "Cravar, espetar ou dar garfo", "en": "Pin, skewer or fork" },
+        { "pt": "Cravar, espetar ou dar um garfo", "en": "Pin, skewer or fork the defender" },
         { "pt": "Rocar, promover ou empatar", "en": "Castle, promote or draw" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Capturar o defensor, expulsá-lo com um ataque ou desviá-lo com um xeque ou um sacrifício. Teste nessa ordem.",
+        "en": "Capture the defender, chase it away with an attack, or deflect it with a check or a sacrifice. Try them in that order."
+      }
     }
   ]
 }

@@ -92,8 +92,8 @@
         "en": "Three pawns against the queen. Does the king go ahead of the pawns?"
       },
       "explain": {
-        "pt": "O rei achou abrigo ao lado dos próprios peões.",
-        "en": "The king found shelter beside its own pawns."
+        "pt": "O rei sai na frente e se abriga em c7, ao lado dos próprios peões, onde os xeques acabam. Avançar o peão b primeiro deixava o rei preto voltar a e6 e parar tudo.",
+        "en": "The king goes ahead and shelters on c7, next to its own pawns, where the checks run out. Pushing the b-pawn first let the black king back to e6 to stop everything."
       }
     },
     {
@@ -203,8 +203,8 @@
         "en": "You play Black. Win the pawn without allowing a bad trade."
       },
       "explain": {
-        "pt": "O xeque forçou a dama branca a cobrir, e d6 caiu.",
-        "en": "The check forced the white queen to block, and d6 fell."
+        "pt": "O xeque obriga a dama branca a cobrir em f7, e d6 cai. Agora as pretas têm o único peão e o rei junto dele, e uma troca de damas só ajuda quem tem o peão.",
+        "en": "The check forces the white queen to cover on f7, and d6 falls. Now Black has the only pawn with the king beside it, and a queen trade only helps the side with the pawn."
       }
     },
     {
@@ -215,8 +215,8 @@
       },
       "options": [
         {
-          "pt": "No canto, longe dos ataques",
-          "en": "In the corner, away from attacks"
+          "pt": "No canto, longe dos ataques, para não levar xeques",
+          "en": "In the corner, away from attacks, to avoid checks"
         },
         {
           "pt": "Ao lado do próprio rei",

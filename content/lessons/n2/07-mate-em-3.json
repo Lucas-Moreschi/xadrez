@@ -139,8 +139,14 @@
         "en": "What is the most common mistake when attacking the king?"
       },
       "options": [
-        { "pt": "Calcular os xeques antes dos outros lances", "en": "Calculating the checks before other moves" },
-        { "pt": "Dar xeques sem olhar para onde o rei vai, e acabar empurrando-o para um lugar seguro", "en": "Giving checks without looking where the king goes, and ending up driving it to safety" },
+        {
+          "pt": "Calcular os xeques antes de olhar os outros lances da posição",
+          "en": "Calculating the checks before looking at the other moves in the position"
+        },
+        {
+          "pt": "Dar xeques sem olhar para onde o rei vai, e acabar empurrando-o para um lugar seguro",
+          "en": "Giving checks without looking where the king goes, and ending up driving it to safety"
+        },
         { "pt": "Contar as casas de fuga do rei", "en": "Counting the king's flight squares" }
       ],
       "answer": 1,
@@ -243,11 +249,21 @@
         "en": "You are looking for a mate and no check works. What do you look for next?"
       },
       "options": [
-        { "pt": "Uma troca de damas", "en": "A queen trade" },
+        {
+          "pt": "Uma troca de damas, para diminuir o perigo contra o seu próprio rei",
+          "en": "A queen trade, to reduce the danger to your own king"
+        },
         { "pt": "Um peão para capturar", "en": "A pawn to capture" },
-        { "pt": "Um lance calmo que tire a última casa de fuga e ameace mate", "en": "A quiet move that takes away the last flight square and threatens mate" }
+        {
+          "pt": "Um lance calmo que tire a última casa de fuga",
+          "en": "A quiet move that takes away the last escape square"
+        }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "Quando o rei quase não tem casas, um lance sem xeque pode criar uma ameaça de mate que não tem defesa.",
+        "en": "When the king has almost no squares left, a move without check can create a mate threat that has no defence."
+      }
     }
   ]
 }

@@ -121,7 +121,10 @@
         "en": "White got to the d-file first, but the knight on f6 guards d7 and the black rooks can still contest the file. How do you add force on the file?"
       },
       "options": [
-        { "pt": "Entrar já em d7 com a torre", "en": "Go to d7 with the rook right away" },
+        {
+          "pt": "Entrar já em d7 com a torre, antes que as pretas se organizem",
+          "en": "Enter on d7 with the rook now, before Black gets organised"
+        },
         { "pt": "Subir a torre para d2 e trazer a outra para d1", "en": "Lift the rook to d2 and bring the other one to d1" },
         { "pt": "Levar a torre de a1 para b1", "en": "Move the a1 rook to b1" }
       ],
@@ -138,9 +141,12 @@
         "en": "In the middlegame there is no open file yet. What should you do with your rooks?"
       },
       "options": [
-        { "pt": "Deixá-las em casa até o final", "en": "Leave them at home until the endgame" },
+        {
+          "pt": "Deixá-las em casa até o final, quando as colunas já estiverem abertas",
+          "en": "Leave them at home until the endgame, when the files are already open"
+        },
         { "pt": "Trocá-las o quanto antes", "en": "Trade them as soon as possible" },
-        { "pt": "Colocá-las nas colunas que vão se abrir quando os peões forem trocados", "en": "Put them on the files that will open when pawns get traded" }
+        { "pt": "Colocá-las nas colunas que devem se abrir", "en": "Put them on the files that are likely to open" }
       ],
       "answer": 2,
       "explain": {
@@ -156,8 +162,14 @@
         "en": "A rook and five pawns each. Who is better?"
       },
       "options": [
-        { "pt": "As pretas: a torre delas está ativa na sétima e a branca só defende", "en": "Black: their rook is active on the seventh and White's only defends" },
-        { "pt": "As brancas: a torre delas protege tudo", "en": "White: their rook protects everything" },
+        {
+          "pt": "As pretas: a torre delas está ativa na sétima e a branca só defende",
+          "en": "Black: their rook is active on the seventh and White's only defends"
+        },
+        {
+          "pt": "As brancas: a torre delas protege tudo e nada cai",
+          "en": "White: their rook protects everything and nothing falls"
+        },
         { "pt": "Ninguém: o material é igual", "en": "Nobody: material is equal" }
       ],
       "answer": 0,
@@ -220,6 +232,10 @@
       "text": {
         "pt": "Jogam as pretas, com dama a menos. As duas torres já estão na fileira certa. Dê mate em dois lances.",
         "en": "Black to move, a queen down. Both rooks are already on the right rank. Checkmate in two."
+      },
+      "explain": {
+        "pt": "A torre captura em h2 com xeque e o rei só tem g1. A outra torre chega a g2, defendida pela primeira, e o rei fica sem casas: a própria torre em f1 tapa a fuga.",
+        "en": "The rook captures on h2 with check and the king only has g1. The other rook lands on g2, protected by the first, and the king has no squares: his own rook on f1 blocks the way out."
       }
     },
     {
@@ -229,11 +245,21 @@
         "en": "Why is a rook on the seventh rank so strong?"
       },
       "options": [
-        { "pt": "Porque ali ela não pode ser capturada", "en": "Because it cannot be captured there" },
-        { "pt": "Porque ataca os peões de lado e prende o rei na última fileira", "en": "Because it attacks the pawns from the side and keeps the king on the back rank" },
+        {
+          "pt": "Porque ali nenhuma peça adversária consegue chegar para capturá-la",
+          "en": "Because no enemy piece can get there to capture it"
+        },
+        {
+          "pt": "Porque ataca os peões de lado e prende o rei",
+          "en": "Because it attacks the pawns from the side and cages the king"
+        },
         { "pt": "Porque dali ela sempre dá xeque", "en": "Because it always gives check from there" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "De lado, um peão não defende o outro. E com a sétima fileira vigiada, o rei fica preso na última.",
+        "en": "From the side, one pawn does not protect the next. And with the seventh rank covered, the king is stuck on the back rank."
+      }
     },
     {
       "type": "choice",
@@ -243,9 +269,15 @@
         "en": "Black has doubled rooks on the c-file. White has the d-file. What is White's natural plan?"
       },
       "options": [
-        { "pt": "Dobrar as torres na coluna d e procurar a entrada na sétima fileira", "en": "Double rooks on the d-file and look for the entry on the seventh rank" },
+        {
+          "pt": "Dobrar as torres na coluna d e procurar a entrada na sétima fileira",
+          "en": "Double rooks on the d-file and look for the entry on the seventh rank"
+        },
         { "pt": "Avançar os peões da ala do rei", "en": "Push the kingside pawns" },
-        { "pt": "Levar as torres para a1 e b1 para defender os peões", "en": "Take the rooks to a1 and b1 to defend the pawns" }
+        {
+          "pt": "Levar as torres para a1 e b1 para defender os peões da ala da dama",
+          "en": "Bring the rooks to a1 and b1 to defend the queenside pawns"
+        }
       ],
       "answer": 0,
       "explain": {

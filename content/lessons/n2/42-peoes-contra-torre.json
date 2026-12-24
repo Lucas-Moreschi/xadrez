@@ -35,8 +35,8 @@
         "en": "You are in a race and your pawn is on a7. Start with a check."
       },
       "explain": {
-        "pt": "A torre deteve a promoção preta com xeques, e o seu peão promoveu primeiro.",
-        "en": "The rook dealt with the black promotion using checks, and your pawn queened."
+        "pt": "O xeque obrigou as pretas a cobrir com a promoção. A torre levou a dama nova, o rei recapturou, e o seu peão promoveu sem ninguém para impedir.",
+        "en": "The check forced Black to cover with the promotion. The rook took the new queen, the king recaptured, and your pawn promoted with nobody to stop it."
       }
     },
     {
@@ -54,8 +54,8 @@
         "en": "You play Black. Your d7 rook is behind the pawn. Remove the king from its path."
       },
       "explain": {
-        "pt": "O rei capturou a torre, e o peão promoveu defendido pela torre de d7.",
-        "en": "The king took the rook, and the pawn queened defended by the d7 rook."
+        "pt": "O xeque puxou o rei e o peão avançou com outro xeque. O rei capturou a torre, mas o peão promoveu em d1, defendido pela torre de d7.",
+        "en": "The check pulled the king and the pawn advanced with another check. The king captured the rook, but the pawn promoted on d1, protected by the rook on d7."
       }
     },
     {
@@ -73,8 +73,8 @@
         "en": "You play Black. Offer the rook trade. What is left after it?"
       },
       "explain": {
-        "pt": "O peão capturou em b3 e ficou a dois passos da promoção.",
-        "en": "The pawn captured on b3 and stood two steps from queening."
+        "pt": "A torre branca estava presa: se troca, o peão a passa para a coluna b e fica livre. O rei branco está longe e não chega a b1 a tempo.",
+        "en": "The white rook had no good choice: if it trades, the a-pawn moves to the b-file and runs free. The white king is far away and does not reach b1 in time."
       }
     },
     {
@@ -135,8 +135,8 @@
         "en": "You play Black. The white rook occupies e1. Bring the king."
       },
       "explain": {
-        "pt": "Você ganhou a torre pelo peão, e ainda sobraram outros dois.",
-        "en": "You won the rook for the pawn, and two others remain."
+        "pt": "O rei em d2 ataca a torre e apoia a promoção. A torre teve de se entregar pelo peão novo, e ainda sobraram outros dois.",
+        "en": "The king on d2 attacks the rook and supports the promotion. The rook had to give itself up for the new queen, and two more pawns are left."
       }
     },
     {
@@ -154,8 +154,8 @@
         "en": "You play Black. The white king is about to take your d3 rook. Let it."
       },
       "explain": {
-        "pt": "O rei gastou lances atrás da torre, e o peão c promoveu.",
-        "en": "The king spent moves chasing the rook, and the c-pawn queened."
+        "pt": "O rei branco gastou dois lances para comer a torre. Nesse tempo o peão c andou três casas e promoveu.",
+        "en": "The white king spent two moves eating the rook. In that time the c-pawn covered three squares and promoted."
       }
     },
     {
@@ -173,8 +173,8 @@
         "en": "Both pawns are close. What does yours gain on arrival?"
       },
       "explain": {
-        "pt": "A torre branca trocou-se pela dama nova das pretas, e o peão e promoveu logo depois.",
-        "en": "The white rook traded itself for Black's new queen, and the e-pawn queened right after."
+        "pt": "O peão preto promove primeiro, mas a sua torre toma a dama nova. Depois da recaptura, o peão e promove e as pretas não têm mais nada na oitava fileira.",
+        "en": "The black pawn promotes first, but your rook takes the new queen. After the recapture, the e-pawn promotes and Black has nothing left to stop it."
       }
     },
     {

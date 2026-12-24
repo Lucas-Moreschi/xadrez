@@ -61,12 +61,12 @@
       },
       "options": [
         {
-          "pt": "Ataca h7 e dá mate",
-          "en": "It attacks h7 and mates"
+          "pt": "Ataca h7 e prepara o mate com o bispo",
+          "en": "Attacks h7 and prepares mate with the bishop"
         },
         {
-          "pt": "Ganha o bispo",
-          "en": "It wins the bishop"
+          "pt": "Ataca o bispo de b4 e o obriga a recuar",
+          "en": "Attacks the bishop on b4 and makes it retreat"
         },
         {
           "pt": "Evita os peões dobrados e apoia e4",
@@ -91,18 +91,18 @@
           "en": "Fix c4 and attack it with a knight on a5 and bishop on a6"
         },
         {
-          "pt": "Abrir a posição para os bispos",
-          "en": "Open the position for the bishops"
+          "pt": "Abrir a posição para os bispos brancos",
+          "en": "Open the position for the white bishops"
         },
         {
-          "pt": "Trocar os peões do rei",
-          "en": "Trade the kingside pawns"
+          "pt": "Trocar os peões do rei e jogar o final",
+          "en": "Trade the king's pawns and play the endgame"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Peões dobrados não se defendem com outros peões. E posição fechada ajuda os cavalos.",
-        "en": "Doubled pawns cannot be defended by pawns. And closed positions help knights."
+        "pt": "Peões dobrados não se defendem um ao outro. O cavalo vai a a5, o bispo a a6, e os dois miram c4. Com a posição fechada, os cavalos agradecem.",
+        "en": "Doubled pawns do not defend each other. The knight goes to a5, the bishop to a6, and both aim at c4. With the position closed, the knights are happy."
       }
     },
     {
@@ -113,16 +113,16 @@
       },
       "options": [
         {
-          "pt": "Trocar as damas logo",
-          "en": "Trade queens at once"
+          "pt": "Trocar as damas logo, para o final chegar",
+          "en": "Trade queens soon, to reach the endgame"
         },
         {
-          "pt": "Abrir o centro aos poucos para os bispos",
-          "en": "Gradually open the center for the bishops"
+          "pt": "Abrir o centro aos poucos",
+          "en": "Open the center little by little"
         },
         {
-          "pt": "Travar tudo",
-          "en": "Lock everything"
+          "pt": "Travar todos os peões, para ninguém entrar",
+          "en": "Lock all the pawns, so nobody gets in"
         }
       ],
       "answer": 1,
@@ -189,12 +189,12 @@
       },
       "options": [
         {
-          "pt": "Peão para h5",
-          "en": "Pawn to h5"
+          "pt": "Peão para h5, para atacar na ala do rei",
+          "en": "Pawn to h5, to attack on the kingside"
         },
         {
-          "pt": "Dama para h4",
-          "en": "Queen to h4"
+          "pt": "Dama para h4, para pressionar f2",
+          "en": "Queen to h4, to put pressure on f2"
         },
         {
           "pt": "Peão para b6 ou para d5",
@@ -215,22 +215,22 @@
       },
       "options": [
         {
-          "pt": "A posição vai abrir",
-          "en": "The position will open"
+          "pt": "A posição vai abrir logo e haverá linhas para todos",
+          "en": "The position will open soon and there will be lines for all"
         },
         {
           "pt": "Você ganha algo concreto, como peões fracos e uma posição fechada",
           "en": "You get something concrete, like weak pawns and a closed position"
         },
         {
-          "pt": "Sempre",
-          "en": "Always"
+          "pt": "Você ainda não rocou e precisa ganhar tempo",
+          "en": "You have not castled yet and need to gain time"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Sem compensação, o par de bispos pesa a favor de quem o tem.",
-        "en": "Without compensation, the bishop pair favors its owner."
+        "pt": "Por exemplo, peões fracos do adversário e uma posição fechada. Sem compensação, o par de bispos pesa a favor de quem o tem.",
+        "en": "For example, weak enemy pawns and a closed position. Without compensation, the bishop pair favors whoever has it."
       }
     }
   ]

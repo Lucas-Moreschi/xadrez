@@ -32,6 +32,10 @@
         "pt": "Jogue de brancas a Siciliana Aberta.",
         "en": "Play White in the Open Sicilian."
       },
+      "hint": {
+        "pt": "Cavalo do rei, peão d no centro, o cavalo retoma, e o outro cavalo sai para defender e4.",
+        "en": "King's knight, d-pawn in the center, the knight recaptures, and the other knight comes out to defend e4."
+      },
       "explain": {
         "pt": "As pretas trocaram um peão de ala por um peão central. Em troca, as brancas têm desenvolvimento e espaço.",
         "en": "Black traded a wing pawn for a center pawn. In return, White has development and space."
@@ -57,16 +61,16 @@
       },
       "options": [
         {
-          "pt": "As brancas",
-          "en": "White"
+          "pt": "As brancas, porque desenvolveram mais rápido",
+          "en": "White, because they developed faster"
         },
         {
           "pt": "As pretas, pela maioria central",
-          "en": "Black, because of the central majority"
+          "en": "Black, thanks to the central majority"
         },
         {
-          "pt": "Ninguém",
-          "en": "Nobody"
+          "pt": "Ninguém: sem damas a estrutura não importa",
+          "en": "Nobody: without queens the structure does not matter"
         }
       ],
       "answer": 1,
@@ -102,16 +106,16 @@
       },
       "options": [
         {
-          "pt": "A coluna h",
-          "en": "The h-file"
+          "pt": "A coluna h, porque a torre já está perto dela",
+          "en": "The h-file, because the rook is already close to it"
         },
         {
-          "pt": "A coluna c, com torre em c8 e muitas vezes sacrifício em c3",
-          "en": "The c-file, with a rook on c8 and often a sacrifice on c3"
+          "pt": "A coluna c, com torre em c8",
+          "en": "The c-file, with a rook on c8"
         },
         {
-          "pt": "A coluna f",
-          "en": "The f-file"
+          "pt": "A coluna f, depois de avançar o peão do rei",
+          "en": "The f-file, after pushing the king's pawn"
         }
       ],
       "answer": 1,
@@ -133,8 +137,8 @@
         "en": "Black has just captured on e5. The d-file is open."
       },
       "explain": {
-        "pt": "Este golpe aparece quando as pretas tomam em e5 com a dama ainda em d8.",
-        "en": "This shot appears when Black captures on e5 with the queen still on d8."
+        "pt": "O bispo se entregou para tirar o rei de d8, a única defesa da dama. O golpe aparece quando as pretas tomam em e5 com a coluna d aberta.",
+        "en": "The bishop gave itself up to drag the king away from d8, the queen's only defence. The trick appears when Black takes on e5 with the d-file open."
       }
     },
     {
@@ -172,6 +176,10 @@
         "pt": "De brancas, abra o centro contra a Siciliana com o cavalo em c6.",
         "en": "As White, open the center against the Sicilian with the knight on c6."
       },
+      "hint": {
+        "pt": "Desenvolva o cavalo do rei, avance o peão d e retome com o cavalo.",
+        "en": "Develop the king's knight, push the d-pawn and recapture with the knight."
+      },
       "explain": {
         "pt": "Um peão de ala por um peão central, e o cavalo no meio.",
         "en": "A wing pawn for a center pawn, and the knight in the middle."
@@ -189,8 +197,8 @@
           "en": "The c-file and more pawns in the center"
         },
         {
-          "pt": "Desenvolvimento mais rápido",
-          "en": "Faster development"
+          "pt": "Desenvolvimento mais rápido das peças",
+          "en": "Faster development of the pieces"
         },
         {
           "pt": "O par de bispos",
@@ -211,16 +219,16 @@
       },
       "options": [
         {
-          "pt": "Quem tem mais peões",
-          "en": "Who has more pawns"
+          "pt": "O número de peões de cada lado",
+          "en": "The number of pawns on each side"
         },
         {
           "pt": "A velocidade do ataque",
           "en": "The speed of the attack"
         },
         {
-          "pt": "A cor dos bispos",
-          "en": "The color of the bishops"
+          "pt": "A cor dos bispos que sobraram",
+          "en": "The color of the remaining bishops"
         }
       ],
       "answer": 1,

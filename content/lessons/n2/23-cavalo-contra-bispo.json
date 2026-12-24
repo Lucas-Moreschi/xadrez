@@ -42,8 +42,8 @@
         "en": "Bring the knight to c5 through e1 and d3."
       },
       "explain": {
-        "pt": "De c5 ele ataca b7 e e6. O bispo de casas claras não pode expulsá-lo, porque c5 é casa escura.",
-        "en": "From c5 it attacks b7 and e6. The light-squared bishop cannot chase it away, because c5 is a dark square."
+        "pt": "De c5 o cavalo ataca b7 e e6. O bispo de casas claras nunca vai expulsá-lo, porque c5 é casa escura. As peças pretas ficam presas à defesa enquanto o rei branco entra no jogo.",
+        "en": "From c5 the knight attacks b7 and e6. The light-squared bishop can never drive it away, because c5 is a dark square. Black's pieces are tied to defence while the white king joins the game."
       }
     },
     {
@@ -76,9 +76,13 @@
         "pt": "O cavalo é lento contra peões na borda. Aproveite.",
         "en": "The knight is slow against pawns on the edge. Take advantage."
       },
+      "hint": {
+        "pt": "O peão de b6 já está longe. Quem pode vir ajudá-lo?",
+        "en": "The pawn on b6 is already far up the board. Who can come to help it?"
+      },
       "explain": {
-        "pt": "Os dois peões se apoiam. O cavalo não consegue parar os dois ao mesmo tempo, e capturar um solta o outro.",
-        "en": "The two pawns support each other. The knight cannot stop both at once, and taking one frees the other."
+        "pt": "Os dois peões se apoiam: se o cavalo capturar um, o outro promove. O cavalo leva muitos lances para dar a volta, e na borda ele tem ainda menos casas.",
+        "en": "The two pawns support each other: if the knight takes one, the other promotes. A knight needs many moves to go around, and on the edge it has even fewer squares."
       }
     },
     {
@@ -104,8 +108,8 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "O bispo atua nas duas alas ao mesmo tempo. O cavalo leva vários lances para atravessar.",
-        "en": "The bishop acts on both wings at once. The knight needs several moves to cross over."
+        "pt": "O bispo vigia as duas alas ao mesmo tempo, e o centro vazio deixa as diagonais livres. O cavalo leva três ou quatro lances para atravessar.",
+        "en": "The bishop watches both wings at once, and the empty center leaves its diagonals free. The knight needs three or four moves to cross."
       }
     },
     {
@@ -152,18 +156,22 @@
       },
       "options": [
         {
-          "pt": "Bispo",
-          "en": "Bishop"
+          "pt": "O bispo, porque atua de longe",
+          "en": "The bishop, because it works from afar"
         },
         {
-          "pt": "Cavalo",
-          "en": "Knight"
+          "pt": "O cavalo, porque pula os peões",
+          "en": "The knight, because it jumps over pawns"
+        },
+        {
+          "pt": "Tanto faz: as duas valem três pontos",
+          "en": "Either one: both are worth three points"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "O cavalo pula os peões. O bispo bate neles.",
-        "en": "The knight jumps over the pawns. The bishop runs into them."
+        "pt": "Com os peões travados, o bispo bate neles e o cavalo passa por cima. O valor em pontos é igual, mas a posição decide qual rende mais.",
+        "en": "With the pawns locked, the bishop runs into them and the knight hops over. The point value is the same, but the position decides which one does more."
       }
     },
     {
@@ -175,15 +183,15 @@
       "options": [
         {
           "pt": "Atacá-lo com um peão ou trocá-lo",
-          "en": "Attack it with a pawn or trade it"
+          "en": "Attack it with a pawn or trade it off"
         },
         {
-          "pt": "Ignorá-lo",
-          "en": "Ignore it"
+          "pt": "Ignorá-lo e jogar na ala em que ele não está",
+          "en": "Ignore it and play on the other wing"
         },
         {
-          "pt": "Cercá-lo com as torres",
-          "en": "Surround it with rooks"
+          "pt": "Cercá-lo com as duas torres",
+          "en": "Surround it with both rooks"
         }
       ],
       "answer": 0,
@@ -200,18 +208,22 @@
       },
       "options": [
         {
-          "pt": "Claras, para ele defender",
-          "en": "Light, so it can defend them"
+          "pt": "Nas claras, para que ele possa defendê-los",
+          "en": "On light squares, so that it can defend them"
         },
         {
-          "pt": "Escuras, para não tapar o caminho dele",
-          "en": "Dark, so they do not block it"
+          "pt": "Nas escuras, a outra cor",
+          "en": "On dark squares, the other color"
+        },
+        {
+          "pt": "Metade em cada cor, para equilibrar",
+          "en": "Half on each color, for balance"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Assim peões e bispo se completam: cada um cuida de uma cor.",
-        "en": "That way pawns and bishop complement each other: each takes care of one color."
+        "pt": "Assim os peões não tapam as diagonais do bispo, e cada um cuida de uma cor: os peões vigiam as escuras e o bispo as claras.",
+        "en": "That way the pawns do not block the bishop's diagonals, and each looks after one color: the pawns watch the dark squares and the bishop the light ones."
       }
     }
   ]

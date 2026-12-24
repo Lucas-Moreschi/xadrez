@@ -1,7 +1,7 @@
 {
   "id": "n0-17-mate-com-torre",
   "level": 0,
-  "order": 17,
+  "order": 26,
   "title": { "pt": "Mate com rei e torre", "en": "Checkmate with king and rook" },
   "summary": {
     "pt": "A torre corta o tabuleiro, o seu rei encara o rei adversário e a torre dá o xeque que o empurra até o mate na borda.",
@@ -13,6 +13,7 @@
     {
       "type": "explain",
       "fen": "R2k4/8/3K4/8/8/8/8/8 b - - 0 1",
+      "orientation": "w",
       "arrows": ["a8d8"],
       "squares": ["c7", "d7", "e7"],
       "text": {
@@ -84,6 +85,10 @@
         "pt": "Os reis estão em oposição. Dê xeque com a torre na fileira 7.",
         "en": "The kings are in opposition. Give check with the rook on the 7th rank."
       },
+      "hint": {
+        "pt": "A torre vai para o lado de cima: de h6 para h7.",
+        "en": "The rook goes one square up: from h6 to h7."
+      },
       "wrong": {
         "Re6+": {
           "pt": "Esse xeque é na coluna e. O rei foge para o lado e continua na fileira 7. Dê o xeque pela fileira.",
@@ -133,7 +138,7 @@
       },
       "options": [
         { "pt": "[Rd4+], dando xeque", "en": "[Rd4+], giving check" },
-        { "pt": "[Ra4], levando a torre para longe na mesma fileira", "en": "[Ra4], taking the rook far away on the same rank" },
+        { "pt": "[Ra4], levando a torre para longe", "en": "[Ra4], taking the rook far away" },
         { "pt": "[Ke2], chegando com o rei", "en": "[Ke2], coming closer with the king" }
       ],
       "answer": 1,
@@ -150,6 +155,10 @@
       "text": {
         "pt": "O mate também acontece na borda do lado. Os reis estão em oposição. Dê mate em um lance.",
         "en": "Mate also happens on a side edge. The kings are in opposition. Checkmate in one move."
+      },
+      "hint": {
+        "pt": "O rei preto está na coluna a. Leve a torre pela fileira 1 até essa coluna.",
+        "en": "The black king is on the a-file. Take the rook along the 1st rank to that file."
       },
       "explain": {
         "pt": "A torre dá xeque pela coluna a, e o seu rei tira b2, b3 e b4.",
@@ -188,14 +197,14 @@
         "en": "The black king attacks the rook. What is the right move?"
       },
       "options": [
-        { "pt": "[Rh5], longe do rei e ainda na fileira 5", "en": "[Rh5], far from the king and still on the 5th rank" },
+        { "pt": "[Rh5], longe do rei", "en": "[Rh5], far from the king" },
         { "pt": "[Rb6+], dando xeque", "en": "[Rb6+], giving check" },
         { "pt": "[Kc2], trazendo o rei", "en": "[Kc2], bringing the king" }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Nos outros dois lances o rei preto captura a torre e a partida empata.",
-        "en": "After the other two moves the black king captures the rook and the game is drawn."
+        "pt": "Em h5 a torre continua fechando a fileira 5, longe do rei. Nos outros dois lances o rei preto captura a torre e a partida empata.",
+        "en": "On h5 the rook still closes the 5th rank, far from the king. After the other two moves the black king captures the rook and the game is a draw."
       }
     },
     {
@@ -265,10 +274,14 @@
       },
       "options": [
         { "pt": "Sempre que a torre dá xeque", "en": "Whenever the rook gives check" },
-        { "pt": "Quando os reis estão em oposição, frente a frente", "en": "When the kings are in opposition, face to face" },
+        { "pt": "Quando os reis estão em oposição", "en": "When the kings are in opposition" },
         { "pt": "Quando a torre está colada no rei adversário", "en": "When the rook is right next to the enemy king" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Frente a frente, o seu rei tira as três casas da frente do rei adversário. O xeque da torre tira a fileira inteira, e só sobra recuar.",
+        "en": "Face to face, your king takes the three squares in front of the enemy king. The rook check takes the whole rank, so all it can do is step back."
+      }
     }
   ]
 }

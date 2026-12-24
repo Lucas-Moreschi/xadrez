@@ -37,6 +37,10 @@
         "pt": "O bispo de d4 está apontado para o rei, com a sua torre no meio do caminho. Mova a torre com xeque.",
         "en": "The bishop on d4 points at the king, with your own rook in the way. Move the rook with check."
       },
+      "hint": {
+        "pt": "A torre de f6 pode capturar uma peça na última fileira.",
+        "en": "The rook on f6 can capture a piece on the last rank."
+      },
       "explain": {
         "pt": "A torre dá xeque pela fileira e abre a diagonal do bispo. A dama preta até ataca a torre, mas capturar não adianta: o xeque do bispo continua. É mate.",
         "en": "The rook checks along the rank and opens the bishop's diagonal. The black queen does attack the rook, but capturing does not help: the bishop's check is still there. It is mate."
@@ -103,6 +107,10 @@
       "text": {
         "pt": "Você joga de pretas. A torre de e1 mira o rei em h1, mas o cavalo está no meio. Encontre o xeque duplo.",
         "en": "You play Black. The rook on e1 aims at the king on h1, but the knight is in the way. Find the double check."
+      },
+      "hint": {
+        "pt": "De f1 o cavalo tem um salto que ataca h1.",
+        "en": "From f1 the knight has a jump that attacks h1."
       },
       "explain": {
         "pt": "O cavalo dá xeque de g3 e a torre pela primeira fileira. O rei foge para h2, e a torre chega a h1 protegida pelo cavalo.",

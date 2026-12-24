@@ -73,6 +73,10 @@
       "fen": "2r3k1/pp3ppp/3b4/8/8/5N1P/PP3PP1/3R2K1 w - - 0 1",
       "solutions": ["Rxd6"],
       "text": { "pt": "Castigue o erro.", "en": "Punish the mistake." },
+      "hint": {
+        "pt": "O bispo de d6 ficou sem defesa, na coluna da sua torre.",
+        "en": "The bishop on d6 has lost its defender, on the same file as your rook."
+      },
       "explain": {
         "pt": "Um bispo de graça. O xeque da torre preta em c1 não assusta: o rei tem a casa h2.",
         "en": "A free bishop. The black rook's check on c1 is harmless: the king has the h2 square."
@@ -129,7 +133,7 @@
       },
       "explain": {
         "pt": "O cavalo estava pendurado. Capturá-lo acaba com a ameaça de mate e ganha uma peça. A melhor defesa muitas vezes é capturar a peça que ataca.",
-        "en": "The knight was hanging. Capturing it ends the mate threat and wins a piece. The best defence is often to capture the attacking piece."
+        "en": "The knight was hanging. Capturing it ends the mate threat and wins a piece. The best defense is often to capture the attacking piece."
       }
     },
     {
@@ -200,9 +204,9 @@
         "en": "Your opponent has just moved. What is the first thing to do?"
       },
       "options": [
-        { "pt": "Continuar o plano que eu já tinha", "en": "Carry on with the plan I already had" },
+        { "pt": "Continuar com o plano que eu já tinha", "en": "Carry on with the plan I already had" },
         { "pt": "Procurar um xeque para dar", "en": "Look for a check to give" },
-        { "pt": "Perguntar o que esse lance ameaça e o que ele deixou sem defesa", "en": "Ask what that move threatens and what it left undefended" }
+        { "pt": "Perguntar o que esse lance ameaça", "en": "Ask what that move threatens" }
       ],
       "answer": 2,
       "explain": {

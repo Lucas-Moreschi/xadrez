@@ -75,12 +75,12 @@
           "en": "Knight to e4"
         },
         {
-          "pt": "Peão para h6",
-          "en": "Pawn to h6"
+          "pt": "Peão para h6, para dar uma saída ao rei",
+          "en": "Pawn to h6, to give the king an exit"
         },
         {
-          "pt": "Peão para a5",
-          "en": "Pawn to a5"
+          "pt": "Peão para a5, para jogar na outra ala",
+          "en": "Pawn to a5, to play on the other wing"
         }
       ],
       "answer": 0,
@@ -97,22 +97,22 @@
       },
       "options": [
         {
-          "pt": "O peão a",
-          "en": "The a-pawn"
+          "pt": "O peão a, que fica longe da defesa",
+          "en": "The a-pawn, which is far from the defence"
         },
         {
-          "pt": "A coluna d",
-          "en": "The d-file"
+          "pt": "A coluna d, que se abre para as torres pretas",
+          "en": "The d-file, which opens for the black rooks"
         },
         {
-          "pt": "A casa e4, que nenhum peão mais controla",
-          "en": "The e4 square, which no pawn controls anymore"
+          "pt": "A casa e4",
+          "en": "The e4 square"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Com peões em d4, e3 e f4, e4 vira um posto para as pretas.",
-        "en": "With pawns on d4, e3 and f4, e4 becomes an outpost for Black."
+        "pt": "Com peões em d4, e3 e f4, nenhum peão branco pode mais expulsar uma peça de e4. As pretas vão querer um cavalo ali.",
+        "en": "With pawns on d4, e3 and f4, no white pawn can ever drive a piece away from e4. Black will want a knight there."
       }
     }
   ],
@@ -141,16 +141,16 @@
       },
       "options": [
         {
-          "pt": "O centro está aberto",
-          "en": "The center is open"
+          "pt": "O centro está aberto e as torres já entraram",
+          "en": "The center is open and the rooks are already in play"
         },
         {
           "pt": "O centro está firme e as pretas não controlam e4",
           "en": "The center is stable and Black does not control e4"
         },
         {
-          "pt": "As damas foram trocadas",
-          "en": "Queens are off"
+          "pt": "As damas já foram trocadas e o rei está exposto",
+          "en": "Queens have been traded and the king is exposed"
         }
       ],
       "answer": 1,

@@ -1,7 +1,7 @@
 {
   "id": "n0-14-notacao",
   "level": 0,
-  "order": 14,
+  "order": 13,
   "title": { "pt": "Como ler e escrever os lances", "en": "Reading and writing moves" },
   "summary": {
     "pt": "A notação é a escrita do xadrez: letra da peça, casa de chegada e alguns sinais. Com ela você lê qualquer partida.",
@@ -40,7 +40,7 @@
     },
     {
       "type": "explain",
-      "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPPPPPP/RNBQKBNR w KQkq d6 0 2",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
       "arrows": ["e4d5"],
       "text": {
         "pt": "O peão não tem letra. O lance de peão é só a casa de chegada: [e4]. A captura leva um x antes da casa: [Nxe5] é cavalo captura em e5. Quando um peão captura, escreva a coluna de onde ele saiu, o x e a casa: [exd5] é o peão da coluna e capturando em d5.",
@@ -49,7 +49,7 @@
     },
     {
       "type": "move",
-      "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPPPPPP/RNBQKBNR w KQkq d6 0 2",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 2",
       "solutions": ["exd5"],
       "verify": "none",
       "text": {
@@ -65,6 +65,10 @@
           "pt": "Esse lance se escreve [e5]: o peão avançou sem capturar. O x pede uma captura em d5.",
           "en": "That move is written [e5]: the pawn advanced without capturing. The x asks for a capture on d5."
         }
+      },
+      "explain": {
+        "pt": "A letra e diz de que coluna o peão saiu. O x diz que ele capturou, e d5 é a casa onde ele parou.",
+        "en": "The letter e says which file the pawn came from. The x says it captured, and d5 is the square where it stopped."
       }
     },
     {
@@ -84,6 +88,10 @@
       "text": {
         "pt": "Jogue [Qxf7#]. Leia por partes: a peça, o x, a casa e o sinal no fim.",
         "en": "Play [Qxf7#]. Read it in parts: the piece, the x, the square and the sign at the end."
+      },
+      "hint": {
+        "pt": "É a dama que captura. Leve-a de h5 até f7.",
+        "en": "It is the queen that captures. Take it from h5 to f7."
       },
       "wrong": {
         "Bxf7+": {
@@ -114,6 +122,10 @@
       "text": {
         "pt": "Jogue [Nbd2].",
         "en": "Play [Nbd2]."
+      },
+      "hint": {
+        "pt": "O b quer dizer coluna b. Mova o cavalo que está em b1.",
+        "en": "The b means the b-file. Move the knight on b1."
       },
       "wrong": {
         "Nfd2": {
@@ -158,6 +170,10 @@
       "hint": {
         "pt": "Dois círculos são o roque pequeno: o rei vai para g1.",
         "en": "Two circles mean castling short: the king goes to g1."
+      },
+      "explain": {
+        "pt": "O rei parou em g1 e a torre em f1. O roque é o único lance que não se escreve com letra de peça e casa.",
+        "en": "The king stopped on g1 and the rook on f1. Castling is the only move that is not written with a piece letter and a square."
       }
     },
     {
@@ -236,8 +252,8 @@
       "solutions": ["Nf6"],
       "verify": "none",
       "text": {
-        "pt": "Você joga com as pretas. Jogue [Nf6].",
-        "en": "You are Black. Play [Nf6]."
+        "pt": "Você joga com as pretas, que agora estão embaixo. Jogue [Nf6].",
+        "en": "You are Black, now at the bottom of the board. Play [Nf6]."
       },
       "wrong": {
         "Nc6": {
@@ -258,7 +274,11 @@
         { "pt": "Xeque-mate", "en": "Checkmate" },
         { "pt": "Promoção", "en": "Promotion" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "O # é xeque-mate. O sinal de um xeque simples é o +, e a captura é o x.",
+        "en": "The # is checkmate. A simple check is written +, and a capture is x."
+      }
     },
     {
       "type": "squares",
@@ -267,6 +287,10 @@
       "text": {
         "pt": "Toque na casa onde a dama branca para depois de [Qh5].",
         "en": "Tap the square where the white queen lands after [Qh5]."
+      },
+      "explain": {
+        "pt": "A letra é da dama, e h5 é a casa de chegada: coluna h, fileira 5. Ela vai pela diagonal, de d1 até h5.",
+        "en": "The letter is the queen, and h5 is where she lands: h-file, 5th rank. She goes along the diagonal, from d1 to h5."
       }
     },
     {
@@ -280,7 +304,11 @@
         { "pt": "Roque pequeno, do lado do rei", "en": "Castling short, on the king's side" },
         { "pt": "Empate", "en": "A draw" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Três círculos: roque grande, com a torre que está mais longe do rei. Dois círculos: roque pequeno.",
+        "en": "Three circles: castling long, with the rook that is farther from the king. Two circles: castling short."
+      }
     }
   ]
 }

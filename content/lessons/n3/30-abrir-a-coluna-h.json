@@ -36,8 +36,8 @@
         "en": "The f7 bishop already covers g8 and g6. Mate in three."
       },
       "explain": {
-        "pt": "A torre passou de d3 para h3, e o bloqueio em h4 só adiou.",
-        "en": "The rook swung from d3 to h3, and the block on h4 only delayed it."
+        "pt": "O bispo de f7 cobre g8 e g6. A torre passou de d3 para h3 com xeque, e o bloqueio em h4 só adiou o mate.",
+        "en": "The bishop on f7 covers g8 and g6. The rook went from d3 to h3 with check, and the block on h4 only delayed mate."
       }
     },
     {
@@ -90,12 +90,12 @@
           "en": "The king returns to g8 and the attack ends"
         },
         {
-          "pt": "É mate do mesmo jeito",
-          "en": "It is mate anyway"
+          "pt": "É mate do mesmo jeito, porque a torre dá xeque",
+          "en": "It is mate anyway, because the rook gives check"
         },
         {
-          "pt": "O rei não pode capturar",
-          "en": "The king cannot capture"
+          "pt": "O rei não pode capturar uma dama defendida",
+          "en": "The king cannot capture a defended queen"
         }
       ],
       "answer": 0,
@@ -189,16 +189,16 @@
       },
       "options": [
         {
-          "pt": "Avançar o peão g para g5",
-          "en": "Push the g-pawn to g5"
+          "pt": "Avançar o peão g para g5, para fechar a coluna",
+          "en": "Push the g-pawn to g5, to close the file"
         },
         {
-          "pt": "Levar o rei para a coluna f antes do sacrifício",
-          "en": "Move the king to the f-file before the sacrifice"
+          "pt": "Tirar o rei para f8 a tempo",
+          "en": "Move the king to f8 in time"
         },
         {
-          "pt": "Capturar um peão do outro lado",
-          "en": "Capture a pawn on the other side"
+          "pt": "Capturar um peão do outro lado, para ganhar o final",
+          "en": "Capture a pawn on the other side, to win the endgame"
         }
       ],
       "answer": 1,

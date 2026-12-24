@@ -1,7 +1,7 @@
 {
   "id": "n0-21-mate-com-cada-peca",
   "level": 0,
-  "order": 21,
+  "order": 27,
   "title": {
     "pt": "Mate com cada peça",
     "en": "Checkmate with every piece"
@@ -31,6 +31,10 @@
         "pt": "Mate com a dama. Ela precisa de um amigo por perto.",
         "en": "Mate with the queen. She needs a friend nearby."
       },
+      "hint": {
+        "pt": "O rei preto está em h4. Dê o xeque de uma casa defendida pelo seu peão de g4.",
+        "en": "The black king is on h4. Give the check from a square your g4 pawn defends."
+      },
       "explain": {
         "pt": "O peão de g4 defende a dama, então o rei não pode capturá-la. As casas g5 e h3 também são atacadas por ela.",
         "en": "The g4 pawn protects the queen, so the king cannot capture her. She also attacks g5 and h3."
@@ -46,6 +50,10 @@
       "text": {
         "pt": "Mate com a torre. O rei preto está na última fileira.",
         "en": "Mate with the rook. The black king is on the last rank."
+      },
+      "hint": {
+        "pt": "Leve a torre até a fileira do rei preto.",
+        "en": "Take the rook to the black king's rank."
       },
       "explain": {
         "pt": "A torre ataca a fileira 8 inteira. O peão de f6 cobre g7 e o bispo de f5 cobre h7.",
@@ -63,6 +71,10 @@
         "pt": "Mate com o bispo. A sua dama já fecha quase todas as saídas.",
         "en": "Mate with the bishop. Your queen already closes almost every exit."
       },
+      "hint": {
+        "pt": "O bispo de g3 está em duas diagonais. Uma delas chega perto do rei de f8.",
+        "en": "The bishop on g3 sits on two diagonals. One of them gets close to the king on f8."
+      },
       "explain": {
         "pt": "O bispo dá o xeque e cobre e7. A dama cobre e8, f7, g7 e g8.",
         "en": "The bishop gives check and covers e7. The queen covers e8, f7, g7 and g8."
@@ -76,8 +88,12 @@
       ],
       "verify": "mate",
       "text": {
-        "pt": "Você joga de pretas. Mate com o cavalo. O rei branco está preso no canto.",
-        "en": "You play Black. Mate with the knight. The white king is stuck in the corner."
+        "pt": "Você joga de pretas, e o tabuleiro virou. Mate com o cavalo. O rei branco está preso no canto.",
+        "en": "You play Black, and the board has turned. Mate with the knight. The white king is stuck in the corner."
+      },
+      "hint": {
+        "pt": "De g4 o cavalo tem um salto que ataca h1.",
+        "en": "From g4 the knight has a jump that attacks h1."
       },
       "explain": {
         "pt": "A torre de g1 e o peão de h2 ocupam as casas do próprio rei. A outra casa, g2, é atacada pela sua dama. Xeque de cavalo não se bloqueia.",
@@ -94,6 +110,10 @@
       "text": {
         "pt": "Você joga de pretas. Agora com o peão. Ele chega ao fim do tabuleiro e vira dama.",
         "en": "You play Black. Now with the pawn. It reaches the end of the board and becomes a queen."
+      },
+      "hint": {
+        "pt": "O peão de e2 está a uma casa do fim. Avance e escolha a dama.",
+        "en": "The e2 pawn is one square from the end. Push it and choose the queen."
       },
       "explain": {
         "pt": "A dama nova dá xeque pela fileira 1. O bispo cobre b1 e c2, e o seu rei cobre b2.",
@@ -190,7 +210,7 @@
       },
       "options": [
         {
-          "pt": "Se a peça do xeque é a dama",
+          "pt": "Se a peça que dá o xeque é a dama",
           "en": "Whether the checking piece is the queen"
         },
         {
@@ -198,14 +218,14 @@
           "en": "Whether the king is in the corner"
         },
         {
-          "pt": "Se o rei foge, se alguém captura a peça ou se dá para bloquear",
-          "en": "Whether the king can run, someone can capture the piece, or the check can be blocked"
+          "pt": "Se ainda existe alguma saída",
+          "en": "Whether any way out is left"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "São as três saídas do xeque. Se nenhuma funciona, é mate.",
-        "en": "Those are the three ways out of check. If none works, it is mate."
+        "pt": "As três saídas do xeque são fugir, capturar a peça e bloquear. Se nenhuma funciona, é mate.",
+        "en": "The three ways out of check are running, capturing the piece and blocking. If none of them works, it is mate."
       }
     }
   ]

@@ -68,16 +68,16 @@
       },
       "options": [
         {
-          "pt": "Quando o centro está travado",
-          "en": "When the center is locked"
+          "pt": "Quando o centro está travado e há muito espaço",
+          "en": "When the center is locked and there is plenty of space"
         },
         {
-          "pt": "Quando há luta tática aberta e cada lance conta",
-          "en": "When there is an open tactical fight and every move counts"
+          "pt": "Quando há ameaças no ar",
+          "en": "When there are threats in the air"
         },
         {
-          "pt": "Quando você tem espaço",
-          "en": "When you have space"
+          "pt": "Quando você tem espaço e ele não consegue atacar",
+          "en": "When you have space and they cannot attack"
         }
       ],
       "answer": 1,
@@ -94,16 +94,16 @@
       },
       "options": [
         {
-          "pt": "A pior colocada, se houver uma casa boa para ela",
-          "en": "The worst placed one, if there is a good square for it"
+          "pt": "A pior colocada, se tiver para onde ir",
+          "en": "The worst placed one, if it has somewhere to go"
         },
         {
-          "pt": "A mais valiosa",
-          "en": "The most valuable one"
+          "pt": "A mais valiosa, porque o ganho é sempre maior",
+          "en": "The most valuable one, because the gain is always bigger"
         },
         {
-          "pt": "A que já está ativa",
-          "en": "The one that is already active"
+          "pt": "A que já está ativa, para ficar melhor ainda",
+          "en": "The one already active, to make it even better"
         }
       ],
       "answer": 0,
@@ -138,22 +138,22 @@
       },
       "options": [
         {
-          "pt": "Porque é o centro exato",
-          "en": "Because it is the exact center"
+          "pt": "Porque é uma casa do centro do tabuleiro",
+          "en": "Because it is a square in the center of the board"
         },
         {
-          "pt": "Porque ataca o rei",
-          "en": "Because it attacks the king"
+          "pt": "Porque dali ele ataca o rei em g8",
+          "en": "Because from there it attacks the king on g8"
         },
         {
-          "pt": "Porque os peões pretos das colunas c e e já passaram e não podem expulsá-lo",
-          "en": "Because Black's c- and e-pawns have moved past and cannot chase it"
+          "pt": "Porque nenhum peão preto o expulsa",
+          "en": "Because no black pawn can drive it away"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Isso é um posto avançado de verdade.",
-        "en": "That is a true outpost."
+        "pt": "Os peões das colunas c e e já passaram por essa altura e não voltam. É um posto avançado de verdade.",
+        "en": "The pawns on the c- and e-files have already gone past and cannot come back. It is a true outpost."
       }
     },
     {
@@ -164,16 +164,16 @@
       },
       "options": [
         {
-          "pt": "Seguir a manobra",
-          "en": "Continue the maneuver"
+          "pt": "Seguir a manobra, porque um plano não se abandona",
+          "en": "Carry on with the manoeuvre, because plans are not abandoned"
         },
         {
-          "pt": "Resolver a ameaça e voltar à manobra depois",
-          "en": "Deal with the threat and return to the maneuver later"
+          "pt": "Resolver a ameaça primeiro",
+          "en": "Deal with the threat first"
         },
         {
-          "pt": "Trocar as damas",
-          "en": "Trade queens"
+          "pt": "Trocar as damas, para diminuir o ataque dele",
+          "en": "Trade queens, to reduce their attack"
         }
       ],
       "answer": 1,
@@ -194,8 +194,8 @@
           "en": "Destination, route, threats along the way"
         },
         {
-          "pt": "Rota, destino",
-          "en": "Route, destination"
+          "pt": "Rota, destino e só depois os riscos",
+          "en": "Route, destination and only then the risks"
         },
         {
           "pt": "Primeiro lance, depois ver",

@@ -49,6 +49,10 @@
         "pt": "Capture-a.",
         "en": "Take it."
       },
+      "hint": {
+        "pt": "O cavalo está em e4. O bispo de d3 já aponta para ele.",
+        "en": "The knight is on e4. The bishop on d3 already points at it."
+      },
       "explain": {
         "pt": "Uma peça de graça. Antes de capturar, confira se não é uma isca: depois do lance, alguma coisa sua fica pendurada?",
         "en": "A free piece. Before capturing, check it is not bait: after the move, is anything of yours left hanging?"
@@ -66,6 +70,10 @@
         "pt": "Você joga de pretas e está em xeque. Conte tudo o que pode ser capturado.",
         "en": "You play Black and you are in check. Count everything that can be captured."
       },
+      "hint": {
+        "pt": "O bispo de f6 dá xeque e está ao lado do seu rei.",
+        "en": "The bishop on f6 gives check and is right next to your king."
+      },
       "explain": {
         "pt": "O rei pode capturar o bispo que dá xeque, porque ele não tem defesa. Depois a troca em f3 deixa você com um bispo a mais.",
         "en": "The king can capture the checking bishop, because it has no defender. Then the exchange on f3 leaves you a bishop ahead."
@@ -75,17 +83,17 @@
       "type": "choice",
       "fen": "4r3/5kpp/pn3p2/1p6/1Pp2P2/P2bBPP1/3P1K1P/4R3 w - - 3 31",
       "text": {
-        "pt": "O cavalo de b6 está solto e o seu bispo o ataca. Mas a sua torre de e1 também está atacada. O que acontece depois de [Bxb6]?",
-        "en": "The knight on b6 is loose and your bishop attacks it. But your rook on e1 is under attack too. What happens after [Bxb6]?"
+        "pt": "O cavalo de b6 está solto e o seu bispo o ataca. Mas, quando o bispo sair de e3, a torre preta vai atacar a sua torre de e1. O que acontece depois de [Bxb6]?",
+        "en": "The knight on b6 is loose and your bishop attacks it. But when the bishop leaves e3, the black rook will attack your rook on e1. What happens after [Bxb6]?"
       },
       "options": [
         {
-          "pt": "Perco a torre de graça",
-          "en": "I lose the rook for free"
+          "pt": "Perco a torre de e1 de graça, porque ela fica atacada",
+          "en": "I lose the e1 rook for free, because it is attacked"
         },
         {
-          "pt": "As torres se trocam, porque o rei protege e1, e eu ganho o cavalo",
-          "en": "The rooks are traded, because the king protects e1, and I win the knight"
+          "pt": "As torres se trocam e eu ganho o cavalo",
+          "en": "The rooks are traded and I win the knight"
         },
         {
           "pt": "Levo mate",
@@ -94,8 +102,8 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "A torre de e1 é defendida pelo rei. Atacada não quer dizer pendurada: o que importa é ter defesa.",
-        "en": "The rook on e1 is defended by the king. Attacked does not mean hanging: what matters is having a defender."
+        "pt": "O rei defende a torre de e1. Se as pretas capturarem, você captura de volta, e o cavalo de b6 já é seu. Atacada não quer dizer pendurada: o que importa é ter defesa.",
+        "en": "The king defends the rook on e1. If Black captures, you capture back, and the knight on b6 is already yours. Attacked does not mean hanging: what matters is being defended."
       }
     },
     {
@@ -180,8 +188,8 @@
         "g4"
       ],
       "text": {
-        "pt": "Marque a única peça preta sem nenhuma defesa. Não conte os peões.",
-        "en": "Mark the only black piece with no defender at all. Do not count pawns."
+        "pt": "Você joga de pretas. Marque a única peça preta sem nenhuma defesa. Não conte os peões.",
+        "en": "You play Black. Mark the only black piece with no defender at all. Do not count pawns."
       },
       "explain": {
         "pt": "O bispo de g4 está sozinho. A dama, as torres e o cavalo se protegem.",
@@ -196,12 +204,12 @@
       },
       "options": [
         {
-          "pt": "Sim, sempre",
-          "en": "Yes, always"
+          "pt": "Sim, peça atacada sempre foge",
+          "en": "Yes, an attacked piece always runs"
         },
         {
-          "pt": "Não: se ele capturar, eu retomo e fica igual",
-          "en": "No: if they capture, I take back and it is even"
+          "pt": "Não: se capturarem, eu retomo",
+          "en": "No: if they capture, I take back"
         }
       ],
       "answer": 1,

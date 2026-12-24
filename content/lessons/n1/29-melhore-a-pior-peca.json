@@ -63,6 +63,10 @@
         "pt": "Coloque a torre de a1 na coluna aberta, atacando a dama.",
         "en": "Put the a1 rook on the open file, attacking the queen."
       },
+      "hint": {
+        "pt": "A torre de a1 pode ir para d1, na frente da dama preta.",
+        "en": "The a1 rook can go to d1, facing the black queen."
+      },
       "explain": {
         "pt": "Você melhorou a pior peça e ainda ganhou um tempo, porque a dama preta precisa sair.",
         "en": "You improved your worst piece and gained a tempo too, because the black queen has to move."
@@ -96,6 +100,10 @@
         "pt": "O cavalo de e2 não faz nada. Leve-o até e5 passando por f4 e d3.",
         "en": "The knight on e2 does nothing. Bring it to e5 through f4 and d3."
       },
+      "hint": {
+        "pt": "O caminho é e2, f4, d3, e5.",
+        "en": "The route is e2, f4, d3, e5."
+      },
       "explain": {
         "pt": "Em três lances o cavalo saiu de um posto passivo para uma casa central, apoiada pelo peão de d4. Planejar é isto: escolher a casa e achar o caminho.",
         "en": "In three moves the knight went from a passive spot to a central square, supported by the d4 pawn. That is planning: choose the square, then find the path."
@@ -110,8 +118,8 @@
       },
       "options": [
         {
-          "pt": "[Bg5], desenvolvendo o bispo e cravando o cavalo",
-          "en": "[Bg5], developing the bishop and pinning the knight"
+          "pt": "[Bg5], desenvolvendo e cravando o cavalo",
+          "en": "[Bg5], developing and pinning the knight"
         },
         {
           "pt": "[g4], atacando na ala do rei",
@@ -132,10 +140,10 @@
   "test": [
     {
       "type": "choice",
-      "fen": "r3r1k1/ppp2ppp/8/8/8/2P5/PP3PPP/R5K1 w - - 0 1",
+      "fen": "4r1k1/ppp2ppp/8/8/8/2P5/PP3PPP/R5K1 w - - 0 1",
       "text": {
-        "pt": "As pretas têm uma torre a mais e a coluna e. Mesmo assim, qual lance faz algum trabalho útil?",
-        "en": "Black has an extra rook and the e-file. Even so, which move does some useful work?"
+        "pt": "A torre preta já ocupa a coluna e. Qual lance faz a sua torre trabalhar?",
+        "en": "The black rook already holds the e-file. Which move puts your rook to work?"
       },
       "options": [
         {
@@ -143,12 +151,12 @@
           "en": "[a3]"
         },
         {
-          "pt": "[Rd1], ocupando a outra coluna aberta",
-          "en": "[Rd1], taking the other open file"
+          "pt": "[Rd1]",
+          "en": "[Rd1]"
         },
         {
-          "pt": "[h4]",
-          "en": "[h4]"
+          "pt": "[Kf1]",
+          "en": "[Kf1]"
         }
       ],
       "answer": 1,
@@ -165,12 +173,12 @@
       },
       "options": [
         {
-          "pt": "Olhar xeques, capturas e ameaças dos dois lados",
-          "en": "Look at checks, captures and threats for both sides"
+          "pt": "Olhar xeques, capturas e ameaças",
+          "en": "Look at checks, captures and threats"
         },
         {
-          "pt": "Contar os peões",
-          "en": "Count the pawns"
+          "pt": "Contar os peões dos dois lados do tabuleiro",
+          "en": "Count the pawns on both sides of the board"
         },
         {
           "pt": "Trocar as damas",
@@ -197,7 +205,7 @@
         },
         {
           "pt": "Está perto dos peões pretos",
-          "en": "It is near the black pawns"
+          "en": "It is close to the black pawns"
         },
         {
           "pt": "Tem a grande diagonal livre",
@@ -227,21 +235,18 @@
       }
     },
     {
-      "type": "line",
-      "fen": "6k1/pp3ppp/2p5/3p4/3P4/2P5/PP2NPPP/6K1 w - - 0 1",
-      "moves": [
-        "Nf4",
-        "Kf8",
-        "Nd3"
+      "type": "squares",
+      "fen": "6k1/pp3ppp/2p5/3p4/3P4/2P5/PP1N1PPP/6K1 w - - 0 1",
+      "answer": [
+        "f3"
       ],
-      "verify": "none",
       "text": {
-        "pt": "Comece a levar o cavalo para e5.",
-        "en": "Start bringing the knight to e5."
+        "pt": "O cavalo de d2 quer chegar a e5 em dois lances, sem ser capturado no caminho. Toque na casa por onde ele deve passar.",
+        "en": "The knight on d2 wants to reach e5 in two moves without being captured on the way. Tap the square it should go through."
       },
       "explain": {
-        "pt": "De d3 ele também alcança c5. Uma boa casa costuma dar mais de uma opção.",
-        "en": "From d3 it also reaches c5. A good square usually gives more than one option."
+        "pt": "De f3 ele pula para e5. Por c4 também daria, mas ali o peão de d5 o capturaria.",
+        "en": "From f3 it jumps to e5. Going by c4 would also reach it, but there the d5 pawn would capture it."
       }
     }
   ]

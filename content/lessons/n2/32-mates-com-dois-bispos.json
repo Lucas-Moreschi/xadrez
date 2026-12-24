@@ -38,9 +38,13 @@
         "pt": "Execute o mate de Boden.",
         "en": "Execute Boden's mate."
       },
+      "hint": {
+        "pt": "Tire o peão de b7 do caminho com um xeque em c6.",
+        "en": "Get the b7 pawn out of the way with a check on c6."
+      },
       "explain": {
-        "pt": "O peão b saiu de b7 e abriu a6 para o bispo. As peças pretas em d7 e d8 tapam a fuga.",
-        "en": "The b-pawn left b7 and opened a6 for the bishop. Black's pieces on d7 and d8 block the escape."
+        "pt": "O peão saiu de b7 e abriu a6 para o bispo. O bispo de g3 cobre b8 e c7, e as próprias peças pretas em d7 e d8 tapam o resto da fuga.",
+        "en": "The pawn left b7 and opened a6 for the bishop. The bishop on g3 covers b8 and c7, and Black's own pieces on d7 and d8 block the rest of the escape."
       }
     },
     {
@@ -72,9 +76,13 @@
         "pt": "O seu rei está sob ataque, mas você tem mate. Ache a casa de entrada.",
         "en": "Your king is under fire, but you have mate. Find the breakthrough square."
       },
+      "hint": {
+        "pt": "O bispo de d5 é a única peça que protege o rei na grande diagonal.",
+        "en": "The bishop on d5 is the only piece shielding the king on the long diagonal."
+      },
       "explain": {
-        "pt": "Depois das trocas em c6, os dois bispos cobrem b7 e b8, e o peão de a7 prende o rei.",
-        "en": "After the trades on c6, the two bishops cover b7 and b8, and the a7 pawn traps the king."
+        "pt": "Depois das trocas em c6, o bispo de c6 dá o xeque e cobre b7, o de f4 cobre b8, e o peão de a7 prende o próprio rei.",
+        "en": "After the trades on c6, the bishop on c6 gives the check and covers b7, the one on f4 covers b8, and the pawn on a7 cages its own king."
       }
     },
     {
@@ -85,22 +93,22 @@
       },
       "options": [
         {
-          "pt": "Nada, reforça o roque",
-          "en": "Nothing, it strengthens the castle"
+          "pt": "Nada: o peão em c6 só reforça a frente do rei",
+          "en": "Nothing: the pawn on c6 only strengthens the king's cover"
         },
         {
-          "pt": "A coluna c para as torres",
-          "en": "The c-file for the rooks"
+          "pt": "A coluna c, que fica livre para as torres brancas",
+          "en": "The c-file, which becomes free for the white rooks"
         },
         {
-          "pt": "A diagonal h2-b8 e o sacrifício em c6",
-          "en": "The h2-b8 diagonal and the sacrifice on c6"
+          "pt": "A diagonal de h2 até b8",
+          "en": "The diagonal from h2 to b8"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Se um bispo seu já está nessa diagonal, procure c6 na hora.",
-        "en": "If your bishop is already on that diagonal, look at c6 right away."
+        "pt": "O peão de c7 tapava essa diagonal. Se um bispo seu já está nela, procure o sacrifício em c6: a recaptura com o peão b abre a6 para o outro bispo.",
+        "en": "The pawn on c7 was blocking that diagonal. If a bishop of yours is already on it, look for the sacrifice on c6: the recapture with the b-pawn opens a6 for the other bishop."
       }
     }
   ],
@@ -115,12 +123,12 @@
       ],
       "verify": "mate",
       "text": {
-        "pt": "A mesma ideia, mas quem entra em c6 é a torre.",
-        "en": "The same idea, but the rook goes to c6."
+        "pt": "Um bispo em g3 e outro em b5 apontam para o roque grande. Mate em dois lances: qual peça se entrega em c6?",
+        "en": "A bishop on g3 and another on b5 aim at the king castled long. Mate in two: which piece gives itself up on c6?"
       },
       "explain": {
-        "pt": "O bispo de g3 cobre b8 e c7, e o outro dá mate em a6.",
-        "en": "The g3 bishop covers b8 and c7, and the other mates on a6."
+        "pt": "O peão de b7 recapturou e abriu a6. O bispo de g3 cobre b8 e c7, e o outro dá mate em a6.",
+        "en": "The b7 pawn recaptured and opened a6. The bishop on g3 covers b8 and c7, and the other one gives mate on a6."
       }
     },
     {
@@ -155,8 +163,8 @@
         "en": "You have mate in two. Find it."
       },
       "explain": {
-        "pt": "De novo c6 e a6, com o bispo de f4 cobrindo b8 e c7.",
-        "en": "Again c6 and a6, with the f4 bishop covering b8 and c7."
+        "pt": "De novo c6 e a6: a dama tira o peão de b7 do caminho, o bispo de d3 entra em a6 e o de f4 cobre b8 e c7.",
+        "en": "c6 and a6 again: the queen gets the b7 pawn out of the way, the bishop on d3 lands on a6 and the one on f4 covers b8 and c7."
       }
     },
     {

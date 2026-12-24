@@ -26,7 +26,7 @@
       },
       "options": [
         { "pt": "Sim, é um peão de graça", "en": "Yes, it is a free pawn" },
-        { "pt": "Não, o peão de e6 recaptura: torre por peão", "en": "No, the e6 pawn takes back: a rook for a pawn" }
+        { "pt": "Não, o peão de e6 captura a torre", "en": "No, the e6 pawn takes the rook" }
       ],
       "answer": 1,
       "explain": {
@@ -62,6 +62,10 @@
         "pt": "O cavalo preto de d5 é atacado duas vezes, pelo cavalo e pela torre, e defendido uma vez, pelo bispo de b7. Dois contra um: capture. Com qual peça primeiro?",
         "en": "The black knight on d5 is attacked twice, by the knight and the rook, and defended once, by the bishop on b7. Two against one: capture. With which piece first?"
       },
+      "hint": {
+        "pt": "O cavalo vale 3 e a torre vale 5.",
+        "en": "The knight is worth 3 and the rook 5."
+      },
       "wrong": {
         "Rxd5": {
           "pt": "O bispo toma a torre. Você acabaria dando uma torre por duas peças menores, em vez de ganhar uma peça limpa. Comece pela peça de menor valor.",
@@ -81,8 +85,8 @@
         "en": "The d5 pawn is attacked by the knight and the bishop, and defended by the e6 pawn and the f6 knight. Does White win the pawn by capturing?"
       },
       "options": [
-        { "pt": "Sim, dois atacantes bastam", "en": "Yes, two attackers are enough" },
-        { "pt": "Não: dois contra dois, e quem começa perde a última peça", "en": "No: two against two, and whoever starts loses the last piece" }
+        { "pt": "Sim, dois atacantes bastam para ganhar o peão", "en": "Yes, two attackers are enough to win the pawn" },
+        { "pt": "Não: quem começa perde a última peça", "en": "No: whoever starts loses the last piece" }
       ],
       "answer": 1,
       "explain": {
@@ -130,6 +134,10 @@
         "pt": "Pretas jogam. Conte os atacantes e os defensores do cavalo branco de e4 e capture com a peça certa.",
         "en": "Black to move. Count the attackers and defenders of the white knight on e4 and capture with the right piece."
       },
+      "hint": {
+        "pt": "O seu cavalo de f6 e a sua torre de e8 atacam e4. Qual vale menos?",
+        "en": "Your knight on f6 and your rook on e8 attack e4. Which is worth less?"
+      },
       "wrong": {
         "Rxe4": {
           "pt": "O bispo toma a torre. Comece pela peça de menor valor: o cavalo.",
@@ -151,7 +159,7 @@
       "options": [
         { "pt": "Nada, ele está defendido", "en": "Nothing, it is defended" },
         { "pt": "Defendê-lo mais uma vez ou tirá-lo de lá", "en": "Defend it once more or move it away" },
-        { "pt": "Avançar um peão do outro lado", "en": "Push a pawn on the other side" }
+        { "pt": "Avançar um peão do outro lado para contra-atacar", "en": "Push a pawn on the other side to counterattack" }
       ],
       "answer": 1,
       "explain": {
@@ -180,9 +188,13 @@
       },
       "options": [
         { "pt": "Sim, ganha um peão", "en": "Yes, it wins a pawn" },
-        { "pt": "Não, o peão de d6 recaptura: cavalo por peão", "en": "No, the d6 pawn takes back: a knight for a pawn" }
+        { "pt": "Não, o peão de d6 defende e5", "en": "No, the d6 pawn defends e5" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "O peão de d6 defende o de e5. Você daria 3 pontos por 1.",
+        "en": "The d6 pawn defends the e5 pawn. You would give 3 points for 1."
+      }
     },
     {
       "type": "move",
@@ -205,8 +217,8 @@
         "en": "The knight on d5 is attacked by the knight and the rook, and defended by the bishop and the rook. Does White win material by capturing on d5?"
       },
       "options": [
-        { "pt": "Não: dois atacantes contra dois defensores, não sobra nada", "en": "No: two attackers against two defenders, nothing is left over" },
-        { "pt": "Sim, ganham uma peça", "en": "Yes, White wins a piece" }
+        { "pt": "Não: a conta empata, dois contra dois", "en": "No: it is even, two against two" },
+        { "pt": "Sim, ganham uma peça, porque atacam primeiro", "en": "Yes, White wins a piece by attacking first" }
       ],
       "answer": 0,
       "explain": {
@@ -237,7 +249,7 @@
       "options": [
         { "pt": "Sim, são dois contra um", "en": "Yes, it is two against one" },
         { "pt": "Sim, mas só com a dama", "en": "Yes, but only with the queen" },
-        { "pt": "Não: a torre seria trocada por dois peões", "en": "No: the rook would be traded for two pawns" }
+        { "pt": "Não: dou uma torre por dois peões", "en": "No: I give a rook for two pawns" }
       ],
       "answer": 2,
       "explain": {

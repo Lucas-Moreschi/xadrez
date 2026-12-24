@@ -68,8 +68,11 @@
         "en": "Black to move. The white queen on d5 is defended by the rook on e5. How many black pieces attack d5, counting x-rays?"
       },
       "options": [
-        { "pt": "Uma: só a dama de d7", "en": "One: only the queen on d7" },
-        { "pt": "Duas: a dama de d7 e a torre de f5, através da torre branca", "en": "Two: the queen on d7 and the rook on f5, through the white rook" },
+        {
+          "pt": "Só uma: a dama de d7, porque a torre branca tapa a de f5",
+          "en": "Only one: the queen on d7, because the white rook blocks the one on f5"
+        },
+        { "pt": "Duas: a dama de d7 e a torre de f5", "en": "Two: the queen on d7 and the rook on f5" },
         { "pt": "Nenhuma, a dama branca está segura", "en": "None, the white queen is safe" }
       ],
       "answer": 1,
@@ -161,9 +164,15 @@
         "en": "An enemy piece defends two things at once. How do you take advantage?"
       },
       "options": [
-        { "pt": "Atacar essa peça com um peão e esperar", "en": "Attack that piece with a pawn and wait" },
+        {
+          "pt": "Atacar essa peça com um peão e esperar que ela escolha um lado",
+          "en": "Attack that piece with a pawn and wait for it to pick a side"
+        },
         { "pt": "Trocar todas as peças menores primeiro", "en": "Trade all the minor pieces first" },
-        { "pt": "Capturar ou dar xeque em um dos pontos: ao responder, ela abandona o outro", "en": "Capture or check on one of the points: when it answers, it abandons the other" }
+        {
+          "pt": "Capturar ou dar xeque em um dos pontos: ao responder, ela abandona o outro",
+          "en": "Capture or check on one of the points: when it answers, it abandons the other"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -270,11 +279,21 @@
         "en": "What is an x-ray attack?"
       },
       "options": [
-        { "pt": "Um ataque de cavalo que pula por cima de outras peças", "en": "A knight attack that jumps over other pieces" },
-        { "pt": "A ação de uma dama, torre ou bispo através de outra peça que está na mesma linha", "en": "The action of a queen, rook or bishop through another piece standing on the same line" },
+        {
+          "pt": "Um ataque de cavalo que pula por cima das peças que estão no caminho",
+          "en": "A knight attack that jumps over any pieces standing in its way"
+        },
+        {
+          "pt": "A ação de uma dama, torre ou bispo através de outra peça que está na mesma linha",
+          "en": "The action of a queen, rook or bishop through another piece standing on the same line"
+        },
         { "pt": "Um xeque dado por duas peças ao mesmo tempo", "en": "A check given by two pieces at once" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Dama, torre e bispo continuam contando atrás de outra peça da mesma linha. Quando ela sai ou é trocada, a de trás entra em ação.",
+        "en": "A queen, rook or bishop still counts behind another piece on the same line. When that piece leaves or is traded, the one behind takes over."
+      }
     }
   ]
 }

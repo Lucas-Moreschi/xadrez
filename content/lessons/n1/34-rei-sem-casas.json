@@ -32,6 +32,10 @@
         "pt": "O rei preto está em b7. Quem apoia a sua dama?",
         "en": "The black king is on b7. Who supports your queen?"
       },
+      "hint": {
+        "pt": "O bispo de e5 protege uma casa da última fileira, perto do rei.",
+        "en": "The bishop on e5 protects a square on the last rank, close to the king."
+      },
       "explain": {
         "pt": "O bispo de e5 defende b8 e cobre c7. A dama preta em c6 e o peão em a6 fecham o resto.",
         "en": "The e5 bishop defends b8 and covers c7. The black queen on c6 and the pawn on a6 close the rest."
@@ -48,6 +52,10 @@
         "pt": "Quatro peças pretas cercam o próprio rei. Aproveite.",
         "en": "Four black pieces surround their own king. Take advantage."
       },
+      "hint": {
+        "pt": "O xeque vem da última fileira, bem atrás do rei.",
+        "en": "The check comes from the last rank, right behind the king."
+      },
       "explain": {
         "pt": "A dama cobre g7 e h7, e o peão de g4 cobre f5 e h5.",
         "en": "The queen covers g7 and h7, and the g4 pawn covers f5 and h5."
@@ -63,6 +71,10 @@
       "text": {
         "pt": "O rei preto está em f7, entre a dama e o peão dele.",
         "en": "The black king is on f7, between its queen and its pawn."
+      },
+      "hint": {
+        "pt": "A torre de b8 protege a última fileira inteira.",
+        "en": "The rook on b8 protects the whole last rank."
       },
       "explain": {
         "pt": "A torre de b8 defende a dama em e8, e ela cobre todas as casas livres.",
@@ -104,18 +116,18 @@
   "test": [
     {
       "type": "move",
-      "fen": "2Q5/4r1k1/5q1p/p2B4/8/2P5/P5P1/6K1 w - - 2 49",
+      "fen": "Q7/8/6pk/4p2p/4Pp1P/5P2/5qPK/8 w - - 1 44",
       "solutions": [
-        "Qg8#"
+        "Qh8#"
       ],
       "verify": "mate",
       "text": {
-        "pt": "Agora dê o mate que a aula mostrou.",
-        "en": "Now give the mate from the lesson."
+        "pt": "O rei preto tem dois peões colados nele. Dê mate em um.",
+        "en": "The black king has two pawns right next to it. Give mate in one."
       },
       "explain": {
-        "pt": "O bispo de d5 defende a dama em g8.",
-        "en": "The d5 bishop defends the queen on g8."
+        "pt": "Os peões de g6 e h5 ocupam duas saídas do próprio rei. A dama cobre g7 e h7, e o peão de h4 cobre g5.",
+        "en": "The pawns on g6 and h5 take two of their own king's exits. The queen covers g7 and h7, and the h4 pawn covers g5."
       }
     },
     {
@@ -164,6 +176,23 @@
       "explain": {
         "pt": "A torre de e6 defende a dama em f6. A torre de g8 e o peão de h7 atrapalham o próprio rei.",
         "en": "The e6 rook defends the queen on f6. The g8 rook and the h7 pawn get in their own king's way."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/3k3p/8/1PQ5/3P4/3q4/2p2PPP/7K b - - 18 51",
+      "solutions": [
+        "Qf1#",
+        "Qd1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Os peões brancos prendem o próprio rei. Mate em um.",
+        "en": "You play Black. The white pawns lock in their own king. Mate in one."
+      },
+      "explain": {
+        "pt": "A dama dá xeque na primeira fileira, e os peões de g2 e h2 fecham as saídas do rei.",
+        "en": "The queen gives check on the first rank, and the pawns on g2 and h2 block the king's exits."
       }
     }
   ]

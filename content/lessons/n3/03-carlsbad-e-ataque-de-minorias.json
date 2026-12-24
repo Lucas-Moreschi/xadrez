@@ -109,16 +109,16 @@
       },
       "options": [
         {
-          "pt": "Travar o peão de b4 e levar um cavalo a c4, onde ele fecha a coluna c e esconde o peão de c6",
-          "en": "Fix the b4 pawn and bring a knight to c4, where it closes the c-file and hides the c6 pawn"
+          "pt": "Travar b4 e levar um cavalo a c4",
+          "en": "Freeze b4 and bring a knight to c4"
         },
         {
-          "pt": "Preparar o avanço do peão c até c5",
-          "en": "Prepare the advance of the c-pawn to c5"
+          "pt": "Preparar logo o avanço do peão c até c5",
+          "en": "Prepare the c-pawn's advance to c5 at once"
         },
         {
-          "pt": "Abrir a coluna b para as torres pretas",
-          "en": "Open the b-file for Black's rooks"
+          "pt": "Abrir a coluna b para as duas torres pretas",
+          "en": "Open the b-file for both black rooks"
         }
       ],
       "answer": 0,
@@ -191,8 +191,8 @@
       },
       "options": [
         {
-          "pt": "O ataque de minorias, agora com o apoio do peão f",
-          "en": "The minority attack, now supported by the f-pawn"
+          "pt": "O ataque de minorias, agora com o apoio do peão f no centro",
+          "en": "The minority attack, now with the f-pawn helping in the center"
         },
         {
           "pt": "O avanço do peão e até e4, usando o peão a mais que têm no centro",
@@ -217,16 +217,16 @@
       },
       "options": [
         {
-          "pt": "O peão cai sozinho em poucos lances",
-          "en": "The pawn drops by itself in a few moves"
+          "pt": "O peão fraco de c6, que cai sozinho em poucos lances",
+          "en": "The weak c6 pawn, which falls by itself in a few moves"
         },
         {
-          "pt": "Um peão passado na coluna a",
-          "en": "A passed pawn on the a-file"
+          "pt": "Um peão passado na coluna a, que decide o final",
+          "en": "A passed pawn on the a-file, which decides the endgame"
         },
         {
-          "pt": "Um alvo fixo: as peças pretas ficam presas à defesa e as brancas escolhem onde e quando atacar",
-          "en": "A fixed target: Black's pieces are tied to its defence and White chooses where and when to strike"
+          "pt": "Um alvo fixo, que prende as peças pretas",
+          "en": "A fixed target, which ties down the black pieces"
         }
       ],
       "answer": 2,
@@ -330,12 +330,12 @@
       },
       "options": [
         {
-          "pt": "Avançando o peão e até e4 para abrir o centro",
-          "en": "By pushing the e-pawn to e4 to open the centre"
+          "pt": "Avançando o peão e até e4 para abrir o centro de uma vez",
+          "en": "Pushing the e-pawn to e4 to open the center at once"
         },
         {
-          "pt": "Trocando as damas para ir logo ao final de reis",
-          "en": "By trading queens to reach a king endgame quickly"
+          "pt": "Trocando as damas e as torres para chegar logo a um final de reis",
+          "en": "Trading queens and rooks to reach a king and pawn ending quickly"
         },
         {
           "pt": "Com as torres nas colunas b e c e um cavalo indo para c5 ou e5, aumentando a pressão em c6",

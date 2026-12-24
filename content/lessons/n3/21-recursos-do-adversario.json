@@ -71,8 +71,8 @@
         "en": "The black queen gives check if you push at once. Prepare the push."
       },
       "explain": {
-        "pt": "Com a dama em c3, o xeque existe, mas não leva a nada.",
-        "en": "With the queen on c3 the check is still there, but it leads nowhere."
+        "pt": "A dama em c3 dá xeque e fica perto da defesa. O xeque em b1 existe, mas o rei vai a g2 e o peão está a um passo de promover.",
+        "en": "The queen on c3 gives check and stays close to the defence. The check on b1 exists, but the king goes to g2 and the pawn is one step from promoting."
       }
     },
     {
@@ -102,12 +102,12 @@
       },
       "options": [
         {
-          "pt": "Nada, jogar rápido",
-          "en": "Nothing, play fast"
+          "pt": "Nada: com uma torre a mais, o melhor é jogar rápido",
+          "en": "Nothing: a rook up, it is best to play fast"
         },
         {
-          "pt": "Procurar um lance ainda mais bonito",
-          "en": "Look for an even prettier move"
+          "pt": "Procurar um lance ainda mais forte no começo da linha",
+          "en": "Look for an even stronger move at the start of the line"
         },
         {
           "pt": "Procurar, na posição final, os xeques e as capturas dele",
@@ -116,8 +116,8 @@
       ],
       "answer": 2,
       "explain": {
-        "pt": "O erro mais comum é parar um lance antes.",
-        "en": "The most common mistake is stopping one move too early."
+        "pt": "O erro mais comum é parar um lance antes. Se a última resposta dele for um xeque ou uma captura forte, a torre pode custar a partida.",
+        "en": "The most common mistake is stopping one move too soon. If their last reply is a strong check or capture, that rook may cost you the game."
       }
     },
     {
@@ -153,8 +153,8 @@
         "en": "You play Black. Your rook is loose. Take the white rook without losing yours."
       },
       "explain": {
-        "pt": "O xeque levou a dama para a defesa da oitava fileira.",
-        "en": "The check brought the queen to defend the eighth rank."
+        "pt": "O xeque em b8 colocou a dama ao lado da torre de d8. Só depois você tomou a torre branca, e a troca em d8 já não custava nada.",
+        "en": "The check on b8 put the queen next to the rook on d8. Only then did you take the white rook, and the trade on d8 no longer cost anything."
       }
     },
     {
@@ -171,8 +171,8 @@
         "en": "You play Black. Before capturing, a check."
       },
       "explain": {
-        "pt": "O xeque levou o rei para uma casa sem saída.",
-        "en": "The check drove the king to a square with no escape."
+        "pt": "Capturar em c2 com a dama deixava o rei escapar por f3. O xeque em d3 o levou para e1, onde o cavalo dá mate em c2.",
+        "en": "Taking on c2 with the queen let the king escape via f3. The check on d3 sent it to e1, where the knight mates on c2."
       }
     },
     {
@@ -190,8 +190,8 @@
         "en": "The queens face each other. Do not trade yet."
       },
       "explain": {
-        "pt": "O cavalo desviou a dama e abriu a coluna f.",
-        "en": "The knight lured the queen away and opened the f-file."
+        "pt": "O cavalo deu xeque e puxou a dama preta para g6. Com a coluna f aberta, a troca de torres veio com xeque e a dama caiu.",
+        "en": "The knight gave check and pulled the black queen to g6. With the f-file open, the rook trade came with check and the queen fell."
       }
     },
     {
@@ -216,8 +216,8 @@
       ],
       "answer": 0,
       "explain": {
-        "pt": "Dos mais forçados para os menos forçados.",
-        "en": "From the most forcing to the least forcing."
+        "pt": "Comece pelos lances que mais obrigam: um xeque precisa ser respondido na hora, uma captura quase sempre, uma ameaça nem sempre.",
+        "en": "Start with the most forcing moves: a check must be answered at once, a capture almost always, a threat not always."
       }
     }
   ]

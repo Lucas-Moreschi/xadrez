@@ -1,7 +1,7 @@
 {
   "id": "n1-47-blitz-sem-susto",
   "level": 1,
-  "order": 47,
+  "order": 48,
   "title": {
     "pt": "Blitz sem entregar a partida",
     "en": "Blitz without giving the game away"
@@ -13,6 +13,13 @@
   "minutes": 8,
   "skill": "practical",
   "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Primeiro, um aviso. Enquanto você está aprendendo, jogue mais partidas de 10 a 15 minutos. Elas dão tempo de pensar, e é pensando que se melhora. O blitz, de 3 a 5 minutos, é diversão e treino de olho, não a base do estudo. Se for jogar blitz, use o método desta lição.",
+        "en": "First, a warning. While you are learning, play more games of 10 to 15 minutes. They give you time to think, and thinking is how you improve. Blitz, at 3 to 5 minutes, is fun and trains your eye, but it is not the core of your study. If you do play blitz, use the method in this lesson."
+      }
+    },
     {
       "type": "explain",
       "text": {
@@ -32,8 +39,8 @@
           "en": "Think 15 seconds for the perfect move"
         },
         {
-          "pt": "Fazer lances seguros e rápidos e trocar peças",
-          "en": "Make quick, safe moves and trade pieces"
+          "pt": "Jogar simples e trocar peças",
+          "en": "Play simply and trade pieces"
         },
         {
           "pt": "Atacar com um sacrifício",
@@ -91,12 +98,12 @@
       },
       "options": [
         {
-          "pt": "Nada: olhe a posição como sempre",
-          "en": "Nothing: look at the position as always"
+          "pt": "Nada: olhe a posição",
+          "en": "Nothing: look at the position"
         },
         {
-          "pt": "Ele blefou, jogue rápido",
-          "en": "They are bluffing, play fast"
+          "pt": "Ele está blefando, então jogue rápido",
+          "en": "They are bluffing, so play fast"
         },
         {
           "pt": "Ele vai abandonar",
@@ -159,8 +166,8 @@
           "en": "What is my plan?"
         },
         {
-          "pt": "Quanto tempo eu tenho?",
-          "en": "How much time do I have?"
+          "pt": "Quanto tempo eu ainda tenho?",
+          "en": "How much time do I still have?"
         },
         {
           "pt": "O que esse lance ameaça?",
@@ -181,8 +188,8 @@
       },
       "options": [
         {
-          "pt": "Jogar mais uma para recuperar",
-          "en": "Play one more to recover"
+          "pt": "Jogar mais uma para recuperar os pontos",
+          "en": "Play one more to win the points back"
         },
         {
           "pt": "Parar e rever uma das partidas",
@@ -197,6 +204,21 @@
       "explain": {
         "pt": "O rating volta. O hábito de jogar irritado custa bem mais.",
         "en": "The rating comes back. The habit of playing irritated costs far more."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/5pk1/6p1/8/1R4rp/K7/8/8 w - - 0 60",
+      "solutions": [
+        "Rxg4"
+      ],
+      "text": {
+        "pt": "Ache rápido: o que as pretas deixaram de graça?",
+        "en": "Find it fast: what did Black leave for free?"
+      },
+      "explain": {
+        "pt": "A torre de g4 estava na mesma fileira da sua, sem defesa.",
+        "en": "The rook on g4 was on the same rank as yours, with no defender."
       }
     }
   ]

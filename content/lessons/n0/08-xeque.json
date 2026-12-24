@@ -178,7 +178,7 @@
         "en": "You are in check, but you have spotted a great move elsewhere on the board. Can you play it now and deal with the check later?"
       },
       "options": [
-        { "pt": "Sim, se o lance for bom o bastante", "en": "Yes, if the move is good enough" },
+        { "pt": "Sim, se o lance for bom o bastante", "en": "Yes, as long as the move is good enough" },
         { "pt": "Não: sair do xeque é obrigatório", "en": "No: getting out of check is mandatory" },
         { "pt": "Sim, mas só uma vez por partida", "en": "Yes, but only once per game" }
       ],

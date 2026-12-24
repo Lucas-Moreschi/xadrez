@@ -87,8 +87,8 @@
       },
       "options": [
         {
-          "pt": "Dar todos os xeques e ver",
-          "en": "Give every check and see"
+          "pt": "Dar todos os xeques possíveis e ver onde a linha acaba",
+          "en": "Give every possible check and see where the line ends"
         },
         {
           "pt": "Partir da captura desejada e voltar",
@@ -194,8 +194,8 @@
           "en": "The deflection does not happen and the calculation restarts"
         },
         {
-          "pt": "Nada",
-          "en": "Nothing"
+          "pt": "Nada: a combinação funciona do mesmo jeito",
+          "en": "Nothing: the combination works just the same"
         },
         {
           "pt": "Fica ainda melhor",

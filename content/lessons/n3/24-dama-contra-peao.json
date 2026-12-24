@@ -38,8 +38,8 @@
       ],
       "verify": "none",
       "text": {
-        "pt": "Faça o método uma vez: aproxime a dama e ganhe um lance de rei.",
-        "en": "Run the method once: bring the queen closer and win one king move."
+        "pt": "Faça o método uma vez: comece com xeque em e4, aproxime a dama e ganhe um lance de rei.",
+        "en": "Run the method once: start with the check on e4, bring the queen closer and gain a king move."
       },
       "explain": {
         "pt": "O rei preto entrou em d1 e tapou o peão. O seu rei avançou de graça.",
@@ -56,7 +56,7 @@
         "en": "Now beat the engine all the way to mate."
       },
       "explain": {
-        "pt": "Dama aproxima, rei preto entope o peão, rei branco anda.",
+        "pt": "Dama aproxima, rei preto tapa o peão, rei branco anda.",
         "en": "The queen comes closer, the black king blocks the pawn, the white king walks."
       }
     },
@@ -80,22 +80,22 @@
       },
       "options": [
         {
-          "pt": "[Kc1], na frente do peão",
-          "en": "[Kc1], in front of the pawn"
+          "pt": "[Kc1], para ficar na frente do próprio peão",
+          "en": "[Kc1], to stand in front of its own pawn"
         },
         {
-          "pt": "[Ka1]: se a dama tomar o peão, é afogado",
-          "en": "[Ka1]: if the queen takes the pawn, it is stalemate"
+          "pt": "[Ka1], contando com o afogamento",
+          "en": "[Ka1], counting on stalemate"
         },
         {
-          "pt": "Não há defesa",
-          "en": "There is no defense"
+          "pt": "Não há defesa: a dama sempre ganha do peão",
+          "en": "There is no defence: the queen always beats the pawn"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "O peão do bispo também empata, por causa do afogado no canto.",
-        "en": "The bishop's pawn also draws, because of stalemate in the corner."
+        "pt": "Com o rei em a1, se a dama toma o peão em c2 as pretas ficam sem lances: afogamento. Em c1 o rei taparia o próprio peão e daria tempo ao rei branco.",
+        "en": "With the king on a1, if the queen takes on c2 Black has no moves: stalemate. On c1 the king would block its own pawn and give the white king time."
       }
     },
     {
@@ -136,8 +136,8 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "No centro, o rei preto é obrigado a tapar o próprio peão.",
-        "en": "In the center, the black king is forced to block its own pawn."
+        "pt": "No centro, o rei preto é obrigado a ficar na frente do próprio peão, e o seu rei ganha um passo de cada vez. Não há afogamento no canto para salvá-lo.",
+        "en": "In the center, the black king is forced in front of its own pawn, and your king gains one step at a time. There is no stalemate in the corner to save it."
       }
     },
     {
@@ -164,7 +164,7 @@
     },
     {
       "type": "line",
-      "fen": "8/1K6/8/8/7Q/8/4pk2/8 w - - 0 1",
+      "fen": "8/1K6/8/8/Q7/8/4pk2/8 w - - 0 1",
       "moves": [
         "Qf4+",
         "Kg2",
@@ -176,8 +176,8 @@
       ],
       "verify": "none",
       "text": {
-        "pt": "Faça o método contra o peão e.",
-        "en": "Run the method against the e-pawn."
+        "pt": "Faça o método contra o peão e. Comece com o xeque em f4.",
+        "en": "Run the method against the e-pawn. Start with the check on f4."
       },
       "explain": {
         "pt": "A dama se aproxima com xeque e cravada, e o rei branco ganha um passo.",
@@ -196,18 +196,18 @@
           "en": "Which file their pawn is on and where your king is"
         },
         {
-          "pt": "Quantos peões foram trocados",
-          "en": "How many pawns were traded"
+          "pt": "Quantos peões já foram trocados na partida",
+          "en": "How many pawns have been traded in the game"
         },
         {
-          "pt": "A cor da casa de promoção",
-          "en": "The color of the promotion square"
+          "pt": "Qual é a cor da casa de promoção do seu peão",
+          "en": "The color of your pawn's promotion square"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "A coluna diz se a dama ganha. A distância do rei diz se há exceção.",
-        "en": "The file tells you whether the queen wins. The king's distance tells you if there is an exception."
+        "pt": "Colunas a, c, f e h costumam empatar; b, d, e e g perdem. Veja também onde está o seu rei: se ele já está perto, a exceção não vale.",
+        "en": "The a-, c-, f- and h-files usually draw; b, d, e and g lose. Also see where your king is: if it is already close, the exception does not hold."
       }
     }
   ]

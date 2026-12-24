@@ -35,8 +35,8 @@
         "en": "The black queen ate on g2. What is the price?"
       },
       "explain": {
-        "pt": "O bispo atacou a dama e abriu caminho até b7 e a8.",
-        "en": "The bishop attacked the queen and opened the way to b7 and a8."
+        "pt": "O bispo ataca a dama e abre a diagonal até b7. As pretas gastaram lances com ela em vez de desenvolver, e por isso a torre de a8 caiu.",
+        "en": "The bishop attacks the queen and opens the diagonal to b7. Black spent moves on the queen instead of developing, and that is why the a8 rook fell."
       }
     },
     {
@@ -54,8 +54,8 @@
         "en": "The black queen came to the center. Discover the attack."
       },
       "explain": {
-        "pt": "O bispo saiu com xeque, e a coluna d fez o resto.",
-        "en": "The bishop left with check, and the d-file did the rest."
+        "pt": "O bispo sai da coluna d com xeque, e a dama preta de d4 fica sem defesa. Uma dama no centro cedo demais está sempre a um xeque de se perder.",
+        "en": "The bishop leaves the d-file with check, and the black queen on d4 is undefended. A queen in the center too early is always one check away from being lost."
       }
     },
     {
@@ -73,8 +73,8 @@
         "en": "Black attacks you in the center. Defend while winning material."
       },
       "explain": {
-        "pt": "O xeque levou a dama até e4, de onde ela defende e ataca.",
-        "en": "The check brought the queen to e4, where she defends and attacks."
+        "pt": "O xeque leva a dama até e4 e recolhe o cavalo. O contra-ataque em b2 não funciona, porque a torre em c1 defende o cavalo de c3, e as brancas ficam com uma peça a mais.",
+        "en": "The check brings the queen to e4 and collects the knight. The counterattack on b2 fails, because the rook on c1 defends the c3 knight, and White stays a piece up."
       }
     },
     {
@@ -219,7 +219,7 @@
         },
         {
           "pt": "Jogar rápido o lance do seu repertório",
-          "en": "Quickly play your repertoire move"
+          "en": "Quickly play the usual move from your repertoire"
         },
         {
           "pt": "Ver o que ele ameaça e o que deixou de defender",

@@ -44,7 +44,10 @@
         "en": "Kasparov against Shirov, 1994. White played [Rxb7], giving the rook for the bishop with nothing won back by force. What is the idea?"
       },
       "options": [
-        { "pt": "Ganhar o peão de a6 em seguida e ficar com dois peões pela qualidade", "en": "Winning the a6 pawn next and getting two pawns for the exchange" },
+        {
+          "pt": "Ganhar o peão de a6 em seguida e ficar com dois peões pela qualidade",
+          "en": "Winning the a6 pawn next and ending up with two pawns for the exchange"
+        },
         { "pt": "Eliminar a única peça que disputava d5 e, com o peão em b4, deixar o cavalo preto preso em b7", "en": "Removing the only piece that fought for d5 and, with the pawn on b4, leaving the black knight stuck on b7" },
         { "pt": "Abrir a coluna b para um ataque direto ao rei", "en": "Opening the b-file for a direct attack on the king" }
       ],
@@ -94,9 +97,15 @@
         "en": "Reshevsky against Petrosian, 1953. White threatens to roll the centre pawns with [e6] or [d5]. Petrosian played [Re6], putting the rook where the g4 bishop can take it. Why?"
       },
       "options": [
-        { "pt": "É um erro de cálculo: as pretas perdem a qualidade sem nada em troca", "en": "It is a miscalculation: Black loses the exchange for nothing" },
+        {
+          "pt": "É um erro de cálculo: as pretas perdem a qualidade e não recebem nada em troca",
+          "en": "It is a miscalculation: Black loses the exchange and gets nothing in return"
+        },
         { "pt": "Para atacar o peão de e5 e ganhá-lo em seguida", "en": "To attack the e5 pawn and win it next" },
-        { "pt": "Para bloquear os peões nas casas brancas e liberar e7 para o cavalo, que vai a d5", "en": "To blockade the pawns on the light squares and free e7 for the knight, which heads for d5" }
+        {
+          "pt": "Para bloquear os peões e abrir e7 ao cavalo, que vai a d5",
+          "en": "To blockade the pawns and free e7 for the knight, bound for d5"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -122,9 +131,15 @@
         "en": "The same line, eight moves later. White has a knight and a bishop against three pawns, with the king on c2. What should White aim for?"
       },
       "options": [
-        { "pt": "A troca das damas: sem elas o rei de c2 deixa de ser alvo e a peça a mais joga", "en": "A queen trade: without queens the c2 king stops being a target and the extra piece plays" },
+        {
+          "pt": "A troca das damas, para o rei de c2 deixar de ser alvo",
+          "en": "A queen trade, so the c2 king stops being a target"
+        },
         { "pt": "Um ataque rápido ao rei preto, antes que os peões avancem", "en": "A quick attack on the black king, before the pawns advance" },
-        { "pt": "Manter as damas e levar o rei de volta para o lado do rei", "en": "Keeping queens on and walking the king back to the kingside" }
+        {
+          "pt": "Manter as damas e levar o rei de volta, a pé, para a ala do rei",
+          "en": "Keeping the queens on and walking the king all the way back to the kingside"
+        }
       ],
       "answer": 0,
       "explain": {
@@ -152,8 +167,14 @@
         "en": "You sacrificed the exchange for a dominant knight and pressure. The opponent can return the exchange by taking that knight with a rook, and the position becomes equal. How does that enter your evaluation before you sacrifice?"
       },
       "options": [
-        { "pt": "Não entra: ninguém devolve material de propósito", "en": "It does not: nobody gives material back on purpose" },
-        { "pt": "É o limite do sacrifício: ele rende no máximo o que sobra depois da devolução", "en": "It is the ceiling of the sacrifice: it yields at most what remains after the return" },
+        {
+          "pt": "Não entra: ninguém devolve material de propósito quando está ganhando na contagem",
+          "en": "It does not: nobody gives material back on purpose while ahead on the count"
+        },
+        {
+          "pt": "É o limite: conte com o que sobra depois da devolução",
+          "en": "It is the ceiling: count on what remains after the return"
+        },
         { "pt": "Mostra que o sacrifício é incorreto e não deve ser jogado", "en": "It shows the sacrifice is unsound and should not be played" }
       ],
       "answer": 1,
@@ -175,7 +196,10 @@
       },
       "options": [
         { "pt": "As colunas b e c abertas e a grande diagonal preta, todas apontadas para o rei branco", "en": "The open b- and c-files and the long dark diagonal, all aimed at the white king" },
-        { "pt": "Uma estrutura de peões melhor para o final", "en": "A better pawn structure for the ending" },
+        {
+          "pt": "Uma estrutura de peões mais compacta e melhor para o final",
+          "en": "A more compact pawn structure that is better for the ending"
+        },
         { "pt": "O par de bispos contra dois cavalos", "en": "The bishop pair against two knights" }
       ],
       "answer": 0,
@@ -207,8 +231,14 @@
       },
       "options": [
         { "pt": "Porque o peão a mais das brancas é dobrado", "en": "Because White's extra pawn is doubled" },
-        { "pt": "Porque as torres nas colunas a e b e o bispo de g7 pressionam a2 e b2 por muito tempo, até no final", "en": "Because the rooks on the a- and b-files and the g7 bishop press on a2 and b2 for a long time, even in the ending" },
-        { "pt": "Porque as pretas recuperam o peão à força em poucos lances", "en": "Because Black wins the pawn back by force in a few moves" }
+        {
+          "pt": "Porque as torres e o bispo de g7 pressionam a2 e b2 até no final",
+          "en": "Because the rooks and the g7 bishop press on a2 and b2, even in the ending"
+        },
+        {
+          "pt": "Porque as pretas recuperam o peão à força em poucos lances e ficam com a estrutura melhor",
+          "en": "Because Black wins the pawn back by force in a few moves and keeps the better structure"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -238,9 +268,15 @@
         "en": "The Grunfeld. White gave the a1 rook for the g7 bishop. The engine says equal. Which factor holds the compensation up?"
       },
       "options": [
-        { "pt": "As brancas recuperam a qualidade à força", "en": "White wins the exchange back by force" },
+        {
+          "pt": "As brancas recuperam a qualidade à força e ficam com um peão a mais no final",
+          "en": "White wins the exchange back by force and comes out a pawn up in the ending"
+        },
         { "pt": "As pretas têm peões dobrados", "en": "Black has doubled pawns" },
-        { "pt": "Sem o bispo de g7, as casas pretas em volta do rei preto ficam fracas, e as brancas têm os dois bispos e o centro", "en": "Without the g7 bishop the dark squares around the black king are weak, and White has both bishops and the centre" }
+        {
+          "pt": "As casas pretas em volta do rei preto ficaram fracas",
+          "en": "The dark squares around the black king have become weak"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -255,8 +291,14 @@
         "en": "You are a pawn down, with more active pieces and the enemy king slightly exposed. The opponent offers a queen trade. In general, what should you do?"
       },
       "options": [
-        { "pt": "Aceitar: com menos peças é mais fácil empatar", "en": "Accept: with fewer pieces a draw is easier" },
-        { "pt": "Evitar a troca, se possível: a compensação por atividade e rei exposto precisa das damas", "en": "Avoid the trade if possible: compensation based on activity and an exposed king needs the queens" },
+        {
+          "pt": "Aceitar: com menos peças no tabuleiro é mais fácil empatar",
+          "en": "Accept: with fewer pieces on the board a draw is easier"
+        },
+        {
+          "pt": "Evitar a troca: a sua compensação precisa das damas",
+          "en": "Avoid the trade: your compensation needs the queens"
+        },
         { "pt": "Tanto faz: a compensação não depende das peças no tabuleiro", "en": "It makes no difference: compensation does not depend on the pieces on the board" }
       ],
       "answer": 1,

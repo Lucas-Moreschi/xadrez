@@ -73,9 +73,18 @@
         "en": "Black played the bishop to d7 before capturing. You are White. Is the d4 pawn in danger now?"
       },
       "options": [
-        { "pt": "Não: o truque do xeque em b5 continua funcionando", "en": "No: the check on b5 trick still works" },
-        { "pt": "Sim: dois atacantes contra um defensor útil, e o xeque em b5 não ganha mais a dama", "en": "Yes: two attackers against one useful defender, and the check on b5 no longer wins the queen" },
-        { "pt": "Não: a dama branca defende d4 atrás do bispo", "en": "No: the white queen defends d4 from behind the bishop" }
+        {
+          "pt": "Não: o truque do xeque em b5 continua funcionando",
+          "en": "No: the trick with the check on b5 still works"
+        },
+        {
+          "pt": "Sim: dois atacantes contra um defensor útil, e o xeque em b5 não ganha mais a dama",
+          "en": "Yes: two attackers against one useful defender, and the check on b5 no longer wins the queen"
+        },
+        {
+          "pt": "Não: a dama branca defende d4 por trás do bispo de d3, na mesma coluna",
+          "en": "No: the white queen defends d4 from behind the d3 bishop, on the same file"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -144,8 +153,11 @@
       },
       "options": [
         { "pt": "Defendendo a ala da dama com as peças, para segurar c5", "en": "Defending the queenside with pieces, to hold back c5" },
-        { "pt": "Trocando damas para aliviar a pressão", "en": "Trading queens to relieve the pressure" },
-        { "pt": "Avançando o peão g até g4 contra f3 e levando as peças para o rei branco", "en": "Pushing the g-pawn to g4 against f3 and bringing the pieces toward the white king" }
+        {
+          "pt": "Trocando as damas para aliviar a pressão na ala da dama",
+          "en": "Trading queens to ease the pressure on the queenside"
+        },
+        { "pt": "Peão g até g4, contra f3", "en": "The g-pawn to g4, against f3" }
       ],
       "answer": 2,
       "explain": {
@@ -178,7 +190,7 @@
       "options": [
         { "pt": "O peão h até h5", "en": "The h-pawn to h5" },
         { "pt": "O peão f até f6, contra a cabeça em e5", "en": "The f-pawn to f6, against the head on e5" },
-        { "pt": "O peão b até b5", "en": "The b-pawn to b5" },
+        { "pt": "O peão b até b5, na ala da dama", "en": "The b-pawn to b5, on the queenside" },
         { "pt": "O peão g até g5", "en": "The g-pawn to g5" }
       ],
       "answer": 1,
@@ -227,8 +239,8 @@
       },
       "options": [
         { "pt": "Na ala do rei, com o peão f até f4", "en": "On the kingside, with the f-pawn to f4" },
-        { "pt": "No centro, com a troca em e5", "en": "In the centre, with a trade on e5" },
-        { "pt": "Na ala da dama, com o peão c até c5 contra d6", "en": "On the queenside, with the c-pawn to c5 against d6" }
+        { "pt": "No centro, com a troca do peão d em e5", "en": "In the center, with the d-pawn trade on e5" },
+        { "pt": "Na ala da dama, com o peão c até c5", "en": "On the queenside, with the c-pawn to c5" }
       ],
       "answer": 2,
       "explain": {
@@ -243,9 +255,18 @@
         "en": "Why do you attack the base of the chain rather than the head?"
       },
       "options": [
-        { "pt": "Porque a base não tem peão que a defenda, e quando ela cai o resto perde o apoio", "en": "Because no pawn defends the base, and when it falls the rest loses its support" },
-        { "pt": "Porque a base está sempre mais perto do rei", "en": "Because the base is always closer to the king" },
-        { "pt": "Porque capturar a cabeça é ilegal enquanto a base existe", "en": "Because capturing the head is illegal while the base exists" }
+        {
+          "pt": "Porque a base não tem peão que a defenda, e quando ela cai o resto perde o apoio",
+          "en": "Because no pawn defends the base, and when it falls the rest loses its support"
+        },
+        {
+          "pt": "Porque a base está sempre mais perto do rei adversário",
+          "en": "Because the base is always closer to the enemy king"
+        },
+        {
+          "pt": "Porque a cabeça não pode ser capturada enquanto a base existe",
+          "en": "Because the head cannot be captured while the base exists"
+        }
       ],
       "answer": 0,
       "explain": {

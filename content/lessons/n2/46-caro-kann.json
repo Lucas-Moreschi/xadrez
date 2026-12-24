@@ -41,8 +41,8 @@
         "en": "You play Black. The classical line. Capture on e4, bring the bishop out attacking the knight, and step back."
       },
       "explain": {
-        "pt": "O bispo de g6 está fora da corrente de peões. Agora pode vir o peão a e6.",
-        "en": "The g6 bishop is outside the pawn chain. Now the pawn can go to e6."
+        "pt": "O bispo saiu para f5 atacando o cavalo e, expulso, recuou para g6. Ele está fora da corrente de peões. Agora o peão pode ir a e6 sem prendê-lo.",
+        "en": "The bishop came out to f5 attacking the knight and, when hit, stepped back to g6. It is outside the pawn chain. Now the pawn can go to e6 without locking it in."
       }
     },
     {
@@ -69,23 +69,23 @@
     },
     {
       "type": "choice",
-      "fen": "rnbqkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 1",
+      "fen": "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
       "text": {
         "pt": "Compare com a Francesa. Qual é a grande diferença a favor das pretas?",
         "en": "Compare with the French. What is the big difference in Black's favor?"
       },
       "options": [
         {
-          "pt": "O rei já está rocado",
-          "en": "The king is already castled"
+          "pt": "O rei já pode rocar no próximo lance",
+          "en": "The king can castle on the very next move"
         },
         {
-          "pt": "O bispo de casas claras está fora dos peões",
-          "en": "The light-squared bishop is outside the pawns"
+          "pt": "O bispo saiu antes de e6",
+          "en": "The bishop got out before e6"
         },
         {
-          "pt": "Há um peão a mais",
-          "en": "There is an extra pawn"
+          "pt": "As pretas ganharam um peão no centro",
+          "en": "Black has won a pawn in the center"
         }
       ],
       "answer": 1,
@@ -156,8 +156,8 @@
         "en": "You play Black. Exchange Variation: recapture with the pawn and develop your knights."
       },
       "explain": {
-        "pt": "Os seus cavalos atacam d4 e controlam e4.",
-        "en": "Your knights attack d4 and control e4."
+        "pt": "O peão c recapturou e manteve um peão em d5. Os seus cavalos atacam d4 e controlam e4, e o bispo de c8 ainda pode sair por g4.",
+        "en": "The c-pawn recaptured and kept a pawn on d5. Your knights attack d4 and control e4, and the bishop on c8 can still come out to g4."
       }
     },
     {
@@ -195,22 +195,22 @@
       },
       "options": [
         {
-          "pt": "Atacar d4",
-          "en": "To attack d4"
+          "pt": "Atacar o peão de d4 e trocá-lo",
+          "en": "Attack the pawn on d4 and trade it"
         },
         {
-          "pt": "Abrir a dama",
-          "en": "To open the queen"
+          "pt": "Abrir caminho para a dama sair cedo",
+          "en": "Open a path for the queen to come out early"
         },
         {
-          "pt": "Apoiar d5, para manter um peão no centro",
-          "en": "To support d5, keeping a pawn in the center"
+          "pt": "Apoiar o avanço para d5",
+          "en": "Support the advance to d5"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Se as brancas capturam em d5, o peão c recaptura e o centro continua ocupado.",
-        "en": "If White captures on d5, the c-pawn recaptures and the center stays occupied."
+        "pt": "Se as brancas capturam em d5, o peão c recaptura e o centro continua ocupado. A dama pode ficar em casa.",
+        "en": "If White captures on d5, the c-pawn recaptures and the center stays occupied. The queen can stay home."
       }
     }
   ]

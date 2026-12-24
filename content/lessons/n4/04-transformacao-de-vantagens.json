@@ -35,7 +35,10 @@
         "en": "What did Fischer play here?"
       },
       "options": [
-        { "pt": "Um lance de rei, mantendo o cavalo em c5 a qualquer custo", "en": "A king move, keeping the knight on c5 at any cost" },
+        {
+          "pt": "Um lance de rei, mantendo o cavalo em c5 a qualquer custo, porque ele domina o tabuleiro",
+          "en": "A king move, keeping the knight on c5 at any cost, because it dominates the board"
+        },
         { "pt": "[Nxd7+], trocando o cavalo forte para invadir com as torres pela coluna c", "en": "[Nxd7+], trading the strong knight to invade with the rooks down the c-file" },
         { "pt": "[Nxa6], ganhando um peão de imediato", "en": "[Nxa6], winning a pawn at once" }
       ],
@@ -64,7 +67,10 @@
       "options": [
         { "pt": "O peão de d5: sem o cavalo de f6, o cavalo de c3 o toma", "en": "The d5 pawn: without the f6 knight, the c3 knight takes it" },
         { "pt": "Um ataque ao rei pelas casas pretas", "en": "An attack on the king over the dark squares" },
-        { "pt": "Nada concreto: é só uma simplificação", "en": "Nothing concrete: it is just a simplification" }
+        {
+          "pt": "Nada concreto: é só uma simplificação para chegar a um final igual",
+          "en": "Nothing concrete: it is just a simplification into a level ending"
+        }
       ],
       "answer": 0,
       "explain": {
@@ -120,7 +126,10 @@
         "en": "You have an extra pawn and the bishop pair. The opponent offers a trade that leads to an opposite-coloured bishop ending, still with your extra pawn. What should you weigh?"
       },
       "options": [
-        { "pt": "Aceitar sempre: toda troca favorece quem tem material a mais", "en": "Always accept: every trade favours the side with more material" },
+        {
+          "pt": "Aceitar sempre: toda troca favorece quem tem material a mais, seja qual for o final",
+          "en": "Always accept: every trade favours the side with more material, whatever the ending"
+        },
         { "pt": "Recusar sempre: o par de bispos nunca deve ser desfeito", "en": "Always decline: the bishop pair must never be broken up" },
         { "pt": "Se a nova posição é mais fácil de ganhar que a atual; bispos de cores opostas costumam empatar com um peão a menos", "en": "Whether the new position is easier to win than the current one; opposite-coloured bishops often draw a pawn down" }
       ],
@@ -170,7 +179,10 @@
       "options": [
         { "pt": "Um peão a mais", "en": "An extra pawn" },
         { "pt": "A coluna c aberta para as torres, a sétima fileira ao alcance e bispo contra cavalo com peões nas duas alas", "en": "The open c-file for the rooks, the seventh rank within reach and bishop against knight with pawns on both wings" },
-        { "pt": "Um ataque de mate ao rei em f8", "en": "A mating attack on the king on f8" }
+        {
+          "pt": "Um ataque de mate ao rei em f8, com as torres e o bispo juntos e o peão b no apoio",
+          "en": "A mating attack on the king on f8, with rooks and bishop together and the b-pawn helping"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -199,8 +211,14 @@
       },
       "options": [
         { "pt": "Ser mantida até o final, onde ela decide", "en": "To be kept until the ending, where it decides" },
-        { "pt": "Ser transformada logo em material, estrutura ou ataque, porque o tempo é o desequilíbrio que some sozinho", "en": "To be turned quickly into material, structure or an attack, because time is the imbalance that vanishes by itself" },
-        { "pt": "Ser trocada por espaço com avanços de peão nas alas", "en": "To be traded for space with pawn advances on the wings" }
+        {
+          "pt": "Virar logo algo fixo: material, estrutura ou ataque",
+          "en": "To become something lasting soon: material, structure or an attack"
+        },
+        {
+          "pt": "Ser trocada por espaço, com avanços de peão nas duas alas ao mesmo tempo",
+          "en": "To be traded for space, with pawn advances on both wings at the same time"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -215,7 +233,7 @@
         "en": "You have bishop against knight, with pawns on both wings and an open centre. The opponent wants to close the position. Which advantage should you preserve when choosing pawn trades?"
       },
       "options": [
-        { "pt": "As linhas abertas e o jogo nas duas alas, onde o bispo vence o cavalo", "en": "Open lines and play on both wings, where the bishop beats the knight" },
+        { "pt": "As linhas abertas e o jogo nas duas alas", "en": "Open lines and play on both wings" },
         { "pt": "Um centro bloqueado, para o bispo ficar protegido", "en": "A blocked centre, so the bishop is protected" },
         { "pt": "Todos os peões numa ala só, para simplificar", "en": "All the pawns on one wing, to simplify" }
       ],

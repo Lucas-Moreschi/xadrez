@@ -52,9 +52,12 @@
         "en": "Now the rook has run to h7. Which sequence wins the rook?"
       },
       "options": [
-        { "pt": "Xeque em e5, xeque em a1 e xeque em b1, com garfo no rei e na torre", "en": "Check on e5, check on a1 and check on b1, forking king and rook" },
+        { "pt": "Xeques em e5, a1 e b1, com garfo no fim", "en": "Checks on e5, a1 and b1, with a fork at the end" },
         { "pt": "Xeque em a7, para tirar o rei da borda", "en": "Check on a7, to drive the king off the edge" },
-        { "pt": "Rei a b6, com ameaça de mate", "en": "King to b6, threatening mate" }
+        {
+          "pt": "Rei a b6, com ameaça de mate na última fileira",
+          "en": "King to b6, threatening mate on the back rank"
+        }
       ],
       "answer": 0,
       "explain": {
@@ -128,7 +131,10 @@
       },
       "options": [
         { "pt": "Dar xeques até a torre cair sozinha", "en": "Check until the rook drops by itself" },
-        { "pt": "Trocar a dama pela torre para simplificar", "en": "Trade the queen for the rook to simplify" },
+        {
+          "pt": "Trocar a dama pela torre para simplificar a posição",
+          "en": "Trade the queen for the rook to simplify the position"
+        },
         { "pt": "Achar lances calmos de dama que tirem os lances de espera do defensor", "en": "Find quiet queen moves that take away the defender's waiting moves" }
       ],
       "answer": 2,
@@ -161,8 +167,11 @@
         "en": "The enemy king is in the corner and its rook can still give check. What do you verify before every move?"
       },
       "options": [
-        { "pt": "Se a dama está o mais perto possível do rei adversário", "en": "Whether the queen is as close as possible to the enemy king" },
-        { "pt": "Se o rei adversário fica sem lances: um xeque de torre pode forçar o afogamento ou ganhar a dama", "en": "Whether the enemy king is left without moves: a rook check may force stalemate or win the queen" },
+        {
+          "pt": "Se a dama está o mais perto possível do rei adversário, para dar mate logo",
+          "en": "Whether the queen is as close as possible to the enemy king, to mate soon"
+        },
+        { "pt": "Se o rei adversário fica sem nenhum lance", "en": "Whether the enemy king is left without any move" },
         { "pt": "Se o seu rei está na mesma coluna da dama", "en": "Whether your king is on the same file as your queen" }
       ],
       "answer": 1,
@@ -208,6 +217,10 @@
       "text": {
         "pt": "Philidor do outro lado: a torre se afastou para b7. Mate em três lances.",
         "en": "Philidor on the other side: the rook has moved away to b7. Mate in three moves."
+      },
+      "explain": {
+        "pt": "Longe do rei, a torre cai num duplo: o xeque em d5 também ataca b7. Depois, o rei em f6 tira g5, g6 e g7, e a dama fecha a coluna h.",
+        "en": "Far from its king, the rook falls to a double attack: the check on d5 also hits b7. Then the king on f6 takes g5, g6 and g7, and the queen closes the h-file."
       }
     },
     {
@@ -219,7 +232,10 @@
       },
       "options": [
         { "pt": "Dar xeque em h7 imediatamente", "en": "To check on h7 at once" },
-        { "pt": "Aproximar o rei para g6", "en": "To bring the king closer, to g6" },
+        {
+          "pt": "Aproximar o rei para g6, com ameaça de mate na sétima",
+          "en": "To bring the king closer, to g6, threatening mate on the seventh"
+        },
         { "pt": "Chegar à mesma posição com as pretas a jogar, por um triângulo da dama", "en": "To reach the same position with Black to move, by a queen triangle" }
       ],
       "answer": 2,

@@ -160,6 +160,10 @@
       "text": {
         "pt": "Toque em todas as casas da coluna g.",
         "en": "Tap every square of the g-file."
+      },
+      "explain": {
+        "pt": "A coluna g é a sétima da esquerda para a direita, a penúltima. Ela vai de g1 até g8.",
+        "en": "The g-file is the seventh from left to right, the last but one. It runs from g1 to g8."
       }
     },
     {
@@ -169,6 +173,10 @@
       "text": {
         "pt": "Toque em todas as casas da fileira 2.",
         "en": "Tap every square of the 2nd rank."
+      },
+      "explain": {
+        "pt": "A fileira 2 é a segunda de baixo para cima. Ela vai de a2 até h2.",
+        "en": "The 2nd rank is the second one from the bottom. It runs from a2 to h2."
       }
     },
     {

@@ -93,9 +93,18 @@
         "en": "Black has just captured a rook on f1. Your hand wants to recapture with the king. What does discipline tell you to do first?"
       },
       "options": [
-        { "pt": "Recapturar logo: material vem primeiro", "en": "Recapture at once: material comes first" },
-        { "pt": "Listar os lances forçantes, como a captura em h6, e comparar com a recaptura", "en": "List the forcing moves, such as the capture on h6, and compare them with the recapture" },
-        { "pt": "Recuar a dama, que está exposta", "en": "Retreat the queen, which is exposed" }
+        {
+          "pt": "Recapturar logo a torre, porque o material vem sempre primeiro",
+          "en": "Recapture the rook at once, because material always comes first"
+        },
+        {
+          "pt": "Olhar os lances forçantes, como a captura em h6",
+          "en": "Look at the forcing moves, such as the capture on h6"
+        },
+        {
+          "pt": "Recuar a dama, que está exposta na ala do rei",
+          "en": "Pull back the queen, which is exposed on the kingside"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -168,9 +177,18 @@
         "en": "You calculated a four-move line that ends with you capturing a piece. The opponent still has a check in that final position. What do you do?"
       },
       "options": [
-        { "pt": "Avaliar já: ganhei uma peça", "en": "Evaluate now: I have won a piece" },
-        { "pt": "Descartar a linha: xeque é perigoso", "en": "Discard the line: a check is dangerous" },
-        { "pt": "Continuar a linha até não haver mais xeques nem capturas, e só então avaliar", "en": "Carry the line on until there are no more checks or captures, and only then evaluate" }
+        {
+          "pt": "Avaliar já, porque o ganho da peça decide a partida",
+          "en": "Evaluate now, because winning the piece decides the game"
+        },
+        {
+          "pt": "Descartar a linha, porque deixar um xeque é sempre perigoso",
+          "en": "Discard the line, because allowing a check is always too dangerous"
+        },
+        {
+          "pt": "Continuar a linha até não haver mais xeques nem capturas, e só então avaliar",
+          "en": "Carry the line on until there are no more checks or captures, and only then evaluate"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -263,10 +281,20 @@
       },
       "options": [
         { "pt": "Calcular o primeiro lance que vier à cabeça e jogar se parecer bom", "en": "Calculate the first move that comes to mind and play it if it looks good" },
-        { "pt": "Listar candidatos, calcular um de cada vez até a posição calma, comparar e jogar", "en": "List candidates, calculate one at a time down to a quiet position, compare and play" },
-        { "pt": "Calcular um pouco de cada linha e voltar várias vezes às mesmas", "en": "Calculate a bit of each line and keep returning to the same ones" }
+        {
+          "pt": "Listar candidatos, calcular um de cada vez e comparar",
+          "en": "List candidates, calculate one at a time and compare"
+        },
+        {
+          "pt": "Calcular um pouco de cada linha e voltar várias vezes às mesmas",
+          "en": "Calculate a little of each line and return to the same ones many times"
+        }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Um candidato de cada vez, até a posição ficar calma. Pular de uma linha para outra gasta relógio e deixa todas pela metade.",
+        "en": "One candidate at a time, until the position is calm. Jumping between lines burns clock time and leaves all of them half done."
+      }
     },
     {
       "type": "choice",
@@ -275,9 +303,12 @@
         "en": "You are in check and have three legal moves. Two lose the queen on the spot. What does the method of elimination allow?"
       },
       "options": [
-        { "pt": "Jogar o terceiro lance sem precisar calculá-lo até o fim", "en": "Playing the third move without having to calculate it to the end" },
-        { "pt": "Abandonar, porque a posição deve estar perdida", "en": "Resigning, because the position must be lost" },
-        { "pt": "Escolher qualquer um dos três", "en": "Choosing any of the three" }
+        { "pt": "Jogar o terceiro sem calculá-lo até o fim", "en": "Play the third without calculating it to the end" },
+        { "pt": "Abandonar, porque a posição deve estar perdida", "en": "Resign, because the position must be lost" },
+        {
+          "pt": "Escolher qualquer um dos três, já que todos são forçados",
+          "en": "Pick any of the three, since all of them are forced"
+        }
       ],
       "answer": 0,
       "explain": {

@@ -41,7 +41,7 @@
       "options": [
         { "pt": "Xeque-mate", "en": "Checkmate" },
         { "pt": "Afogamento", "en": "Stalemate" },
-        { "pt": "Nenhum dos dois: o jogo continua", "en": "Neither: the game goes on" }
+        { "pt": "O jogo continua", "en": "The game goes on" }
       ],
       "answer": 1,
       "explain": {
@@ -110,7 +110,7 @@
         "en": "It is Black's turn. The black king has no square and is not in check. Is it stalemate?"
       },
       "options": [
-        { "pt": "Não: as pretas ainda podem mover o peão de a3", "en": "No: Black can still move the pawn on a3" },
+        { "pt": "Não, o peão de a3 pode se mover", "en": "No, the pawn on a3 can move" },
         { "pt": "Sim, o rei não pode se mover", "en": "Yes, the king cannot move" }
       ],
       "answer": 0,
@@ -165,7 +165,7 @@
       "type": "explain",
       "fen": "8/8/4k3/8/8/3KB3/8/8",
       "text": {
-        "pt": "Material insuficiente: se ninguém tem peças bastantes para dar mate, é empate. Rei contra rei, rei e bispo contra rei, e rei e cavalo contra rei são sempre empate. Na posição ao lado, as brancas têm um bispo a mais e mesmo assim não conseguem dar mate. Acordo: os dois jogadores também podem combinar o empate a qualquer momento.",
+        "pt": "Material insuficiente: se ninguém tem peças bastantes para dar mate, é empate. Rei contra rei, rei e bispo contra rei, e rei e cavalo contra rei são sempre empate. Nesta posição, as brancas têm um bispo a mais e mesmo assim não conseguem dar mate. Acordo: os dois jogadores também podem combinar o empate a qualquer momento.",
         "en": "Insufficient material: if nobody has enough pieces to give mate, it is a draw. King against king, king and bishop against king, and king and knight against king are always drawn. In the position shown, White has an extra bishop and still cannot give mate. Agreement: the two players can also agree to a draw at any time."
       }
     },
@@ -177,8 +177,8 @@
         "en": "You have a king and a bishop. The opponent has only the king. What is the result?"
       },
       "options": [
-        { "pt": "Você ganha, é só ter paciência", "en": "You win, it just takes patience" },
-        { "pt": "Empate: um bispo sozinho não consegue dar mate", "en": "A draw: a lone bishop cannot give mate" }
+        { "pt": "Você ganha: basta levar o rei dele para o canto", "en": "You win: just drive the king into a corner" },
+        { "pt": "Empate, mesmo com uma peça a mais", "en": "A draw, even with an extra piece" }
       ],
       "answer": 1,
       "explain": {
@@ -223,7 +223,7 @@
       "options": [
         { "pt": "Xeque-mate", "en": "Checkmate" },
         { "pt": "Afogamento", "en": "Stalemate" },
-        { "pt": "Nenhum dos dois: o jogo continua", "en": "Neither: the game goes on" }
+        { "pt": "O jogo continua", "en": "The game goes on" }
       ],
       "answer": 1,
       "explain": {
@@ -242,7 +242,7 @@
       "options": [
         { "pt": "Xeque-mate", "en": "Checkmate" },
         { "pt": "Afogamento", "en": "Stalemate" },
-        { "pt": "Nenhum dos dois: o jogo continua", "en": "Neither: the game goes on" }
+        { "pt": "O jogo continua", "en": "The game goes on" }
       ],
       "answer": 0,
       "explain": {
@@ -261,7 +261,7 @@
       "options": [
         { "pt": "Xeque-mate", "en": "Checkmate" },
         { "pt": "Afogamento", "en": "Stalemate" },
-        { "pt": "Nenhum dos dois: o jogo continua", "en": "Neither: the game goes on" }
+        { "pt": "O jogo continua", "en": "The game goes on" }
       ],
       "answer": 2,
       "explain": {
@@ -292,8 +292,8 @@
     {
       "type": "choice",
       "text": {
-        "pt": "A mesma posição apareceu pela terceira vez na partida, com o mesmo jogador na vez. O que acontece?",
-        "en": "The same position has appeared for the third time in the game, with the same player to move. What happens?"
+        "pt": "Uma posição apareceu pela terceira vez na partida, com o mesmo jogador na vez. O que acontece?",
+        "en": "A position has appeared for the third time in the game, with the same player to move. What happens?"
       },
       "options": [
         { "pt": "Quem repetiu os lances perde", "en": "The player who repeated the moves loses" },

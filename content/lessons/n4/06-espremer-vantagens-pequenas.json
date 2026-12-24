@@ -27,8 +27,14 @@
       },
       "options": [
         { "pt": "Propor empate: 0.00 é 0.00", "en": "Offer a draw: 0.00 is 0.00" },
-        { "pt": "Lançar os peões da ala do rei ao ataque para desequilibrar", "en": "Throw the kingside pawns forward to unbalance the game" },
-        { "pt": "Jogar sem risco: rei ao centro, cavalo na melhor casa, peões que fixam os dele na cor do bispo, e perguntas a cada lance", "en": "Play on without risk: king to the centre, knight to its best square, pawns that fix his on the bishop's colour, and questions on every move" }
+        {
+          "pt": "Lançar os peões da ala do rei ao ataque, mesmo criando fraquezas, para desequilibrar",
+          "en": "Throw the kingside pawns forward, weaknesses and all, to unbalance the game"
+        },
+        {
+          "pt": "Jogar sem risco: melhorar rei e cavalo e fazer perguntas",
+          "en": "Play on without risk: improve king and knight and ask questions"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -50,7 +56,7 @@
         "en": "You have more space and slightly more active pieces, with nothing concrete. The cramped opponent offers to trade a pair of minor pieces. In general, what should you do?"
       },
       "options": [
-        { "pt": "Evitar a troca quando isso não custa nada: com menos peças, a posição apertada respira", "en": "Avoid the trade when that costs nothing: with fewer pieces, the cramped position breathes" },
+        { "pt": "Evitar a troca, se isso não custar nada", "en": "Avoid the trade, if that costs nothing" },
         { "pt": "Aceitar: trocas sempre favorecem quem está melhor", "en": "Accept: trades always favour the better side" },
         { "pt": "Aceitar e propor mais trocas, para chegar logo ao final", "en": "Accept and offer more trades, to reach the ending quickly" }
       ],
@@ -99,8 +105,8 @@
         "en": "Fischer against Petrosian, 1971. Equal material. Tap the two black pawns that are fixed weaknesses and tie the black pieces to their defence."
       },
       "explain": {
-        "pt": "Os peões de a6 e d5 estão isolados e em colunas abertas. As torres pretas ficam presas a eles, e as brancas usaram essa passividade para entrar na sétima fileira pela coluna c. Duas fraquezas distantes e uma terceira frente aberta.",
-        "en": "The a6 and d5 pawns are isolated and on open files. The black rooks are tied to them, and White used that passivity to enter the seventh rank down the c-file. Two distant weaknesses and a third front opened."
+        "pt": "Os peões de a6 e d5 estão isolados: nenhum outro peão pode defendê-los. As torres pretas ficam presas a eles, e as brancas usaram essa passividade para entrar na sétima fileira pela coluna c. Duas fraquezas distantes e uma terceira frente aberta.",
+        "en": "The a6 and d5 pawns are isolated: no other pawn can defend them. The black rooks are tied to them, and White used that passivity to enter the seventh rank down the c-file. Two distant weaknesses and a third front opened."
       }
     },
     {
@@ -152,8 +158,11 @@
       },
       "options": [
         { "pt": "Todas: quanto menos peças, mais fácil o empate", "en": "All of them: the fewer pieces, the easier the draw" },
-        { "pt": "Nenhuma: quem está pior não deve trocar nada", "en": "None: the worse side should not trade anything" },
-        { "pt": "Peões, e as damas e torres desde que os bispos de cores opostas fiquem: esse final costuma empatar com um peão a menos", "en": "Pawns, and queens and rooks as long as the opposite-coloured bishops stay: that ending often draws a pawn down" }
+        {
+          "pt": "Nenhuma: quem está pior precisa de todas as peças para complicar a partida",
+          "en": "None: the worse side needs every piece to complicate the game"
+        },
+        { "pt": "Peões e peças pesadas, mantendo os bispos", "en": "Pawns and heavy pieces, keeping the bishops" }
       ],
       "answer": 2,
       "explain": {
@@ -196,11 +205,18 @@
         "en": "What does the principle of two weaknesses say?"
       },
       "options": [
-        { "pt": "Que é preciso ganhar a primeira fraqueza antes de criar a segunda", "en": "That you must win the first weakness before creating the second" },
+        {
+          "pt": "Que é preciso ganhar a primeira fraqueza antes de criar a segunda, para não espalhar as peças",
+          "en": "That you must win the first weakness before creating the second, so as not to scatter your pieces"
+        },
         { "pt": "Que uma fraqueza costuma ser defensável, e por isso se cria uma segunda, longe da primeira, para sobrecarregar a defesa", "en": "That one weakness is usually defensible, so you create a second one, far from the first, to overload the defence" },
         { "pt": "Que duas fraquezas próprias se compensam", "en": "That two weaknesses of your own cancel each other out" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Uma peça ou o rei costuma bastar para cuidar de um ponto só. Com dois pontos distantes, o defensor chega atrasado a um deles. A primeira fraqueza não precisa cair: basta que ela prenda alguém.",
+        "en": "One piece, or the king, is usually enough to look after a single point. With two distant points, the defender reaches one of them too late. The first weakness does not have to fall: it only has to tie something down."
+      }
     },
     {
       "type": "choice",
@@ -211,7 +227,7 @@
         "en": "White is a pawn up with the rook behind it, and the black rook is passive on a8. What is the first step of the plan?"
       },
       "options": [
-        { "pt": "Trazer o rei para o centro, de onde ele pode ir para qualquer das duas alas", "en": "Bring the king to the centre, from where it can go to either wing" },
+        { "pt": "Trazer o rei para o centro", "en": "Bring the king to the centre" },
         { "pt": "Avançar os peões da ala do rei para abrir linhas", "en": "Advance the kingside pawns to open lines" },
         { "pt": "Tirar a torre de trás do peão para atacar f7", "en": "Take the rook from behind the pawn to attack f7" }
       ],
@@ -228,11 +244,18 @@
         "en": "The engine rates your position at +0.2 and the opponent needs exact moves to keep it there. What is the practical reading?"
       },
       "options": [
-        { "pt": "Empate certo: não vale o esforço de continuar", "en": "A certain draw: not worth the effort of playing on" },
+        {
+          "pt": "Empate certo: a avaliação é pequena e não vale o esforço de continuar",
+          "en": "A certain draw: the evaluation is small and playing on is not worth the effort"
+        },
         { "pt": "Vantagem decisiva: o ponto está garantido", "en": "A decisive advantage: the point is guaranteed" },
-        { "pt": "Boas chances práticas: a avaliação supõe defesa perfeita por muitos lances, e você não corre risco ao testar", "en": "Good practical chances: the evaluation assumes perfect defence for many moves, and you risk nothing by testing it" }
+        { "pt": "Boas chances práticas, sem risco para você", "en": "Good practical chances, at no risk to you" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "O número supõe defesa perfeita por muitos lances. Uma pessoa erra em algum deles, e você pode testar sem se expor.",
+        "en": "The number assumes perfect defence for many moves. A human will slip on one of them, and you can test that without exposing yourself."
+      }
     },
     {
       "type": "choice",
@@ -241,8 +264,11 @@
         "en": "In a rook ending you are a pawn down. Your rook can stay passive, defending the last weak pawn, or give it up and become active behind the enemy passed pawn. What is the rule of thumb?"
       },
       "options": [
-        { "pt": "Torre passiva: material é o que conta no final", "en": "Passive rook: material is what counts in the ending" },
-        { "pt": "Torre ativa: em finais de torres a atividade costuma valer mais que um peão", "en": "Active rook: in rook endings activity is usually worth more than a pawn" },
+        {
+          "pt": "Torre passiva: o material é o que decide os finais, e cada peão conta",
+          "en": "Passive rook: material is what decides endings, and every pawn counts"
+        },
+        { "pt": "Torre ativa, mesmo que isso custe o peão", "en": "Active rook, even if that costs the pawn" },
         { "pt": "Trocar as torres o quanto antes", "en": "Trade the rooks as soon as possible" }
       ],
       "answer": 1,

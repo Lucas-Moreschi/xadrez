@@ -73,7 +73,10 @@
       },
       "options": [
         { "pt": "Nada muda: os planos da Nimzo valem igual sem o cavalo em c3", "en": "Nothing changes: the Nimzo plans work the same without the knight on c3" },
-        { "pt": "Ele precisa de um segundo sistema para esta ordem, como a Índia da Dama ou o Gambito da Dama Recusado", "en": "It needs a second system for this move order, such as the Queen's Indian or the Queen's Gambit Declined" },
+        {
+          "pt": "Ele precisa de um segundo sistema para esta ordem de lances",
+          "en": "It needs a second system for this move order"
+        },
         { "pt": "A Nimzo deve sair do repertório, porque depende da ordem de lances das brancas", "en": "The Nimzo should leave the repertoire, because it depends on White's move order" }
       ],
       "answer": 1,
@@ -102,7 +105,10 @@
       },
       "options": [
         { "pt": "[Nc6], que desenvolve e controla d4", "en": "[Nc6], which develops and controls d4" },
-        { "pt": "[e6], que é o lance mais flexível", "en": "[e6], which is the most flexible move" },
+        {
+          "pt": "[e6], que é o lance mais flexível e abre o bispo de f8",
+          "en": "[e6], which is the most flexible move and opens the f8 bishop"
+        },
         { "pt": "[d6], o lance que a Najdorf joga de qualquer forma", "en": "[d6], the move the Najdorf plays anyway" }
       ],
       "answer": 2,
@@ -164,7 +170,10 @@
         "en": "Your file has two candidate moves for White. Move A: the engine says 0.00, but in 3000 master games White scores 58%. Move B: the engine says +0.4, with only 12 games in the database and 45% for White. What is the right reading?"
       },
       "options": [
-        { "pt": "B é melhor e pronto: a avaliação do motor decide", "en": "B is better, full stop: the engine evaluation decides" },
+        {
+          "pt": "B é melhor e pronto: a avaliação do motor decide, e o banco só mostra erros humanos",
+          "en": "B is better, full stop: the engine evaluation decides, and the database only shows human errors"
+        },
         { "pt": "Os dois são fracos: nenhum deles ganha por força", "en": "Both are weak: neither of them wins by force" },
         { "pt": "A cria problemas práticos comprovados; B pode ser bom, mas 12 partidas não provam nada e pedem análise própria", "en": "A creates proven practical problems; B may be good, but 12 games prove nothing and call for your own analysis" }
       ],
@@ -188,7 +197,10 @@
         "en": "What are model games for inside an opening file?"
       },
       "options": [
-        { "pt": "Para mostrar os planos de meio-jogo e os finais típicos da estrutura, que a teoria de abertura não mostra", "en": "To show the middlegame plans and typical endings of the structure, which opening theory does not show" },
+        {
+          "pt": "Para mostrar os planos e os finais da estrutura",
+          "en": "To show the plans and endings of the structure"
+        },
         { "pt": "Para ter mais lances decorados depois do fim da teoria", "en": "To have more memorised moves after theory ends" },
         { "pt": "Para provar que a sua linha ganha por força", "en": "To prove that your line wins by force" }
       ],
@@ -274,7 +286,10 @@
       },
       "options": [
         { "pt": "Da Siciliana, Dragão Acelerado, com a estrutura Maroczy", "en": "The Sicilian, Accelerated Dragon, with the Maroczy structure" },
-        { "pt": "Da Caro-Kann, Ataque Panov", "en": "The Caro-Kann, Panov Attack" },
+        {
+          "pt": "Da Caro-Kann, Ataque Panov, com o peão isolado",
+          "en": "The Caro-Kann, Panov Attack, with the isolated pawn"
+        },
         { "pt": "Da Defesa Pirc", "en": "The Pirc Defence" }
       ],
       "answer": 0,
@@ -290,8 +305,14 @@
         "en": "The round starts in two hours and you find out your opponent plays a rare line you have never studied. What pays off most in that time?"
       },
       "options": [
-        { "pt": "Decorar a primeira linha do motor até onde a memória aguentar", "en": "Memorising the engine's first line as far as your memory holds" },
-        { "pt": "Entender a estrutura, os planos dos dois lados e uma ou duas ideias concretas contra ela", "en": "Understanding the structure, both sides' plans and one or two concrete ideas against it" },
+        {
+          "pt": "Decorar a primeira linha do motor até onde a memória aguentar, sem parar nos porquês",
+          "en": "Memorising the engine's first line as far as your memory holds, without asking why"
+        },
+        {
+          "pt": "Entender a estrutura e uma ou duas ideias contra ela",
+          "en": "Understanding the structure and one or two ideas against it"
+        },
         { "pt": "Trocar de abertura por outra que você também não conhece", "en": "Switching to another opening you do not know either" }
       ],
       "answer": 1,
@@ -307,7 +328,10 @@
         "en": "A line scores 62% for White in the database. Before putting it in your repertoire, what do you check first?"
       },
       "options": [
-        { "pt": "Se algum campeão mundial já jogou a linha", "en": "Whether a world champion has ever played the line" },
+        {
+          "pt": "Se algum campeão mundial já jogou a linha em partida oficial e com que resultado",
+          "en": "Whether a world champion has ever played the line in an official game, and the result"
+        },
         { "pt": "Se a linha tem um nome conhecido", "en": "Whether the line has a well-known name" },
         { "pt": "Quantas partidas são, de que nível e de que época, e se o motor aponta uma melhora recente para as pretas", "en": "How many games there are, at what level and from what period, and whether the engine shows a recent improvement for Black" }
       ],
@@ -324,9 +348,15 @@
         "en": "You lost a game in your main opening. What do you do with the repertoire file?"
       },
       "options": [
-        { "pt": "Achar o ponto em que saiu do preparo ou do plano, corrigir esse ramo e anotar o motivo", "en": "Find the point where you left your preparation or the plan, fix that branch and write down why" },
+        {
+          "pt": "Achar onde saiu do preparo e corrigir esse ramo",
+          "en": "Find where you left your preparation and fix that branch"
+        },
         { "pt": "Apagar a abertura e começar outra do zero", "en": "Delete the opening and start another one from scratch" },
-        { "pt": "Nada: uma derrota não diz nada sobre a abertura", "en": "Nothing: one loss says nothing about the opening" }
+        {
+          "pt": "Nada: uma derrota sozinha não diz nada sobre a qualidade da abertura",
+          "en": "Nothing: a single loss says nothing about the quality of the opening"
+        }
       ],
       "answer": 0,
       "explain": {

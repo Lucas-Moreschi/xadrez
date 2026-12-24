@@ -33,8 +33,8 @@
         "en": "The e6 knight is defended only by the king."
       },
       "explain": {
-        "pt": "O xeque do peão obrigou o rei a escolher, e o cavalo ficou solto.",
-        "en": "The pawn check forced the king to choose, and the knight was left loose."
+        "pt": "O rei era o único defensor de e6. O xeque de peão o expulsou para longe, e o cavalo preto caiu.",
+        "en": "The king was the only defender of e6. The pawn check drove it away, and the black knight fell."
       }
     },
     {
@@ -50,8 +50,8 @@
         "en": "You play Black. The pawn reaches the second rank and the white knight blocks. Bring help."
       },
       "explain": {
-        "pt": "Em f2 o seu cavalo cobre d1. O bloqueio não segura mais.",
-        "en": "On f2 your knight covers d1. The blockade no longer holds."
+        "pt": "O cavalo branco bloqueia vigiando d1. Em f2 o seu cavalo também passa a cobrir d1: ele protege a promoção, e o bloqueio não segura mais.",
+        "en": "The white knight holds by watching d1. On f2 your knight covers d1 too: it protects the promotion, and the blockade no longer holds."
       }
     },
     {
@@ -67,8 +67,8 @@
         "en": "You play Black. Capture and check whether the b-pawn gets through."
       },
       "explain": {
-        "pt": "O rei em c6 estava ao lado e capturou o peão em b7.",
-        "en": "The king on c6 was next to it and took the pawn on b7."
+        "pt": "Antes de capturar, confira a corrida: o peão b chega a b7, mas o rei em c6 está ao lado e o captura. O cavalo de c4 ficou de graça.",
+        "en": "Before capturing, check the race: the b-pawn gets to b7, but the king on c6 is next to it and takes it. The knight on c4 came for free."
       }
     },
     {
@@ -79,16 +79,16 @@
       },
       "options": [
         {
-          "pt": "Ao lado do cavalo",
-          "en": "Next to the knight"
+          "pt": "Ao lado do cavalo, para limitá-lo",
+          "en": "Next to the knight, to restrict it"
         },
         {
-          "pt": "No centro",
-          "en": "In the center"
+          "pt": "No centro, perto dos dois reis",
+          "en": "In the center, close to both kings"
         },
         {
-          "pt": "Perto da borda e longe do cavalo",
-          "en": "Near the edge and far from the knight"
+          "pt": "Na borda, longe dele",
+          "en": "On the edge, far from it"
         }
       ],
       "answer": 2,
@@ -129,8 +129,8 @@
         "en": "You play Black. Your pawn is on e2 and the white king holds it. Clear the way."
       },
       "explain": {
-        "pt": "O seu rei chegou a d2 e cobriu e1.",
-        "en": "Your king reached d2 and covered e1."
+        "pt": "O seu rei chegou a d2 e cobriu e1. O rei branco comeu o peão f, mas já não havia como parar a promoção.",
+        "en": "Your king reached d2 and covered e1. White's king ate the f-pawn, but there was no defence left against the promotion."
       }
     },
     {
@@ -148,8 +148,8 @@
         "en": "You play Black. The white knight is on h6, far away. Create a passed pawn now."
       },
       "explain": {
-        "pt": "O peão a desviou o peão b, e o c passou.",
-        "en": "The a-pawn lured the b-pawn away, and the c-pawn got through."
+        "pt": "O sacrifício do peão a desviou o peão b e abriu a coluna c. O cavalo precisa de vários lances para voltar, e o peão c promove antes.",
+        "en": "The sacrifice of the a-pawn pulled the b-pawn aside and opened the c-file. The knight needs several moves to come back, and the c-pawn promotes first."
       }
     },
     {
@@ -167,8 +167,8 @@
         "en": "You play Black. Let the white king take c6. What do you get in return?"
       },
       "explain": {
-        "pt": "O seu rei entrou por b4 e ganhou c4. O cavalo branco ainda precisa vigiar h3.",
-        "en": "Your king entered via b4 and won c4. The white knight still has to watch h3."
+        "pt": "O seu rei entrou por b4 e tomou c4. Agora você tem um peão passado em c5 e outro em h3, e o cavalo não vigia os dois.",
+        "en": "Your king came in through b4 and took c4. Now you have a passed pawn on c5 and another on h3, and the knight cannot watch both."
       }
     },
     {
@@ -179,16 +179,16 @@
       },
       "options": [
         {
-          "pt": "Ruim, o cavalo defende o peão",
-          "en": "Bad, the knight defends the pawn"
+          "pt": "Ruim: sem o cavalo o seu peão fica indefeso",
+          "en": "Bad: without the knight your pawn is defenceless"
         },
         {
-          "pt": "Bom, se o final de peões estiver ganho",
-          "en": "Good, if the pawn ending is winning"
+          "pt": "Bom, se o final de peões ganha",
+          "en": "Good, if the pawn ending wins"
         },
         {
-          "pt": "Indiferente",
-          "en": "Irrelevant"
+          "pt": "Indiferente: o peão a mais ganha sempre",
+          "en": "Neutral: the extra pawn always wins"
         }
       ],
       "answer": 1,

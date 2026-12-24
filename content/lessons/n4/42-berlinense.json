@@ -14,6 +14,14 @@
   "skill": "openings",
   "steps": [
     {
+      "type": "explain",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1",
+      "text": {
+        "pt": "A linha, lance a lance. As brancas rocam e deixam o cavalo preto tomar em e4. O peão vai a d4, e o cavalo recua a d6 atacando o bispo de b5. O bispo troca-se em c6, o peão d preto retoma, e o peão branco toma em e5 atacando o cavalo, que vai a f5. Só então as damas saem em d8.",
+        "en": "The line, move by move. White castles and lets the black knight take on e4. The pawn goes to d4, and the knight drops back to d6, hitting the bishop on b5. The bishop trades itself on c6, Black's d-pawn recaptures, and White's pawn takes on e5, hitting the knight, which goes to f5. Only then do the queens come off on d8."
+      }
+    },
+    {
       "type": "line",
       "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1",
       "moves": [
@@ -63,8 +71,8 @@
           "en": "White, thanks to the healthy majority"
         },
         {
-          "pt": "As pretas",
-          "en": "Black"
+          "pt": "As pretas, porque o rei delas está mais perto do centro",
+          "en": "Black, because the black king is closer to the center"
         },
         {
           "pt": "Igualdade completa",
@@ -86,8 +94,8 @@
       },
       "options": [
         {
-          "pt": "O cavalo em f5 a todo custo",
-          "en": "The knight on f5 at all costs"
+          "pt": "O cavalo em f5 a todo custo, mesmo que perca o par de bispos",
+          "en": "The knight on f5 at all costs, even if the bishop pair is lost"
         },
         {
           "pt": "O peão de h7 parado",
@@ -140,8 +148,8 @@
       ],
       "verify": "none",
       "text": {
-        "pt": "Você joga de pretas. Agora de pretas: monte a Berlinense desde o primeiro lance.",
-        "en": "You play Black. Now as Black: set up the Berlin from the first move."
+        "pt": "Agora de pretas: monte a Berlinense desde o primeiro lance, até o cavalo recuar a d6.",
+        "en": "Now as Black: set up the Berlin from the first move, until the knight drops back to d6."
       },
       "explain": {
         "pt": "De d6 o cavalo ataca o bispo de b5 e segue depois para f5.",
@@ -156,12 +164,12 @@
       },
       "options": [
         {
-          "pt": "Porque o rei volta para e8 e roca",
-          "en": "Because the king returns to e8 and castles"
+          "pt": "Porque o rei volta para e8 e ainda pode rocar mais tarde",
+          "en": "Because the king returns to e8 and can still castle later"
         },
         {
-          "pt": "Porque sem damas o rei corre menos perigo no centro",
-          "en": "Because without queens the king is in less danger in the center"
+          "pt": "Porque sem damas o rei corre menos perigo",
+          "en": "Because without queens the king is in less danger"
         },
         {
           "pt": "Porque as torres já estão ligadas",
@@ -182,8 +190,8 @@
       },
       "options": [
         {
-          "pt": "Atacar o rei com sacrifícios",
-          "en": "Attack the king with sacrifices"
+          "pt": "Atacar o rei com sacrifícios de peça",
+          "en": "Attack the king with piece sacrifices"
         },
         {
           "pt": "Dobrar os peões da ala da dama",
@@ -212,8 +220,8 @@
           "en": "Keep queens on with the pawn to d3"
         },
         {
-          "pt": "Sempre ir para o final",
-          "en": "Always go into the ending"
+          "pt": "Ir sempre para o final sem damas",
+          "en": "Always go into the queenless ending"
         },
         {
           "pt": "Abandonar a Espanhola",

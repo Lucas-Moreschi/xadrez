@@ -89,8 +89,11 @@
       },
       "options": [
         { "pt": "[Nxd1]: a torre vale mais que o bispo", "en": "[Nxd1]: the rook is worth more than the bishop" },
-        { "pt": "[axb6]: a torre de a8 passa a atacar a dama, e a torre de d1 não foge", "en": "[axb6]: the a8 rook now attacks the queen, and the d1 rook is not going anywhere" },
-        { "pt": "Mais um xeque em e2, para manter a pressão", "en": "One more check on e2, to keep up the pressure" }
+        { "pt": "[axb6], que ataca a dama", "en": "[axb6], which hits the queen" },
+        {
+          "pt": "Mais um xeque em e2, para manter a pressão sobre o rei antes de tomar algo",
+          "en": "One more check on e2, to keep the pressure on the king before taking anything"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -115,9 +118,12 @@
         "en": "Botvinnik against Capablanca, eleven moves before the combination from the calculation lesson. The black queen attacks the a4 pawn, which can only be defended by a passive rook on a1. What does White do?"
       },
       "options": [
-        { "pt": "[Ra1]: material primeiro, o centro pode esperar", "en": "[Ra1]: material first, the centre can wait" },
+        {
+          "pt": "[Ra1]: material primeiro, porque o centro pode esperar mais um lance",
+          "en": "[Ra1]: material first, because the centre can wait one more move"
+        },
         { "pt": "[Ba3]: ativar o bispo ruim antes de tudo", "en": "[Ba3]: activate the bad bishop before anything else" },
-        { "pt": "[e4]: deixar o peão e avançar no centro, onde estão as peças brancas", "en": "[e4]: let the pawn go and advance in the centre, where the white pieces are" }
+        { "pt": "[e4]: deixar o peão e avançar no centro", "en": "[e4]: let the pawn go and advance in the centre" }
       ],
       "answer": 2,
       "explain": {
@@ -134,7 +140,10 @@
         "en": "The Marshall Attack in the Ruy Lopez. Black gave up the e5 pawn eight moves ago and the engine calls the position equal. What does Black have for the pawn?"
       },
       "options": [
-        { "pt": "Nada de concreto: precisam recuperar o peão logo ou perdem o final", "en": "Nothing concrete: they must win the pawn back soon or lose the ending" },
+        {
+          "pt": "Nada de concreto: precisam recuperar o peão logo ou perdem o final por um peão",
+          "en": "Nothing concrete: they must win the pawn back soon or lose the ending a pawn down"
+        },
         { "pt": "O par de bispos, que sozinho já vale um peão", "en": "The bishop pair, which alone is worth a pawn" },
         { "pt": "Todas as peças apontadas para o rei, casas brancas fracas em volta dele e a torre de a1 fora do jogo", "en": "Every piece aimed at the king, weak light squares around it and the a1 rook out of play" }
       ],
@@ -177,11 +186,18 @@
         "en": "Which sentence best describes the initiative?"
       },
       "options": [
-        { "pt": "Ter mais material que o adversário", "en": "Having more material than the opponent" },
-        { "pt": "Fazer ameaças que obrigam o adversário a responder, de modo que você decide o rumo da partida", "en": "Making threats the opponent has to answer, so that you decide where the game goes" },
+        {
+          "pt": "Ter mais material que o adversário e poder trocar peças sem medo de errar",
+          "en": "Having more material than the opponent and being able to trade without fear"
+        },
+        { "pt": "Fazer ameaças que o adversário precisa responder", "en": "Making threats the opponent has to answer" },
         { "pt": "Ter mais espaço no centro", "en": "Having more space in the centre" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Quem ameaça escolhe o rumo da partida, porque o outro lado só responde. Material e espaço são outras vantagens: podem existir sem iniciativa.",
+        "en": "Whoever makes the threats steers the game, because the other side can only respond. Material and space are different advantages: they can exist without the initiative."
+      }
     },
     {
       "type": "line",
@@ -255,7 +271,10 @@
         "en": "You gave a pawn for a lead in development. The opponent needs two calm moves to castle and complete development. What does the position call for?"
       },
       "options": [
-        { "pt": "Melhorar a posição do seu rei e esperar o erro", "en": "Improving your king's position and waiting for a mistake" },
+        {
+          "pt": "Melhorar a posição do seu rei e esperar que o adversário erre",
+          "en": "Improving your king's position and waiting for the opponent to slip"
+        },
         { "pt": "Trocar as damas para diminuir o risco", "en": "Trading queens to reduce the risk" },
         { "pt": "Ameaças imediatas ou a abertura de uma linha agora, mesmo ao custo de mais material", "en": "Immediate threats or opening a line now, even at the cost of more material" }
       ],

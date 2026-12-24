@@ -126,7 +126,7 @@
         "en": "White wants to play [Nc7+], forking king and rook. Does it work?"
       },
       "options": [
-        { "pt": "Sim, o cavalo ganha a torre", "en": "Yes, the knight wins the rook" },
+        { "pt": "Sim, porque o rei sai e o cavalo captura a torre", "en": "Yes, because the king moves and the knight takes the rook" },
         { "pt": "Não, o bispo de d6 captura o cavalo em c7", "en": "No, the bishop on d6 captures the knight on c7" },
         { "pt": "Não, o rei captura o cavalo", "en": "No, the king captures the knight" }
       ],
@@ -141,8 +141,8 @@
       "fen": "r5k1/5ppp/8/8/3n4/2Q5/5PPP/6K1 b - - 0 1",
       "moves": ["Ne2+", "Kf1", "Nxc3"],
       "text": {
-        "pt": "Agora você joga com as pretas. A dama branca ataca o seu cavalo, mas a vez é sua. Encontre o garfo real.",
-        "en": "Now you play Black. The white queen attacks your knight, but it is your move. Find the royal fork."
+        "pt": "Agora você joga com as pretas, e o tabuleiro virou: as suas peças estão embaixo. A dama branca ataca o seu cavalo, mas a vez é sua. Encontre o garfo real.",
+        "en": "Now you play Black, and the board has turned: your pieces are at the bottom. The white queen attacks your knight, but it is your move. Find the royal fork."
       },
       "hint": {
         "pt": "O cavalo precisa dar xeque no rei de g1 e atacar c3 ao mesmo tempo.",
@@ -231,7 +231,7 @@
       },
       "options": [
         { "pt": "Sim, as pretas só salvam uma das duas", "en": "Yes, Black can save only one of the two" },
-        { "pt": "Não, o peão fica sem defesa em d5 e o bispo o captura de graça", "en": "No, the pawn is undefended on d5 and the bishop takes it for free" }
+        { "pt": "Não, o bispo captura o peão de graça", "en": "No, the bishop takes the pawn for free" }
       ],
       "answer": 1,
       "explain": {

@@ -45,8 +45,8 @@
         "en": "Trade off everything that holds the a-pawn."
       },
       "explain": {
-        "pt": "Uma torre vigiava a8 e a outra atacava o peão. Sem elas, ele correu.",
-        "en": "One rook guarded a8 and the other attacked the pawn. Without them, it ran."
+        "pt": "Uma torre vigiava a8 e a outra atacava o peão. Você deu a dama pelas duas, e o peão correu sem ninguém para pará-lo.",
+        "en": "One rook guarded a8 and the other attacked the pawn. You gave the queen for both of them, and the pawn ran with nobody to stop it."
       }
     },
     {
@@ -64,8 +64,8 @@
         "en": "You play Black. Your pawn is on e2. Clear the first rank."
       },
       "explain": {
-        "pt": "Dama e torre se foram, e uma dama nova nasceu com xeque.",
-        "en": "Queen and rook are gone, and a new queen was born with check."
+        "pt": "A dama e a torre saíram para tirar as duas torres brancas da primeira fileira. Uma dama nova nasceu com xeque.",
+        "en": "The queen and the rook left to clear both white rooks off the first rank. A new queen was born with check."
       }
     },
     {
@@ -83,8 +83,8 @@
         "en": "Two pawns together on the sixth and seventh. Who is blocking?"
       },
       "explain": {
-        "pt": "O bispo saiu de c6 e deixou de vigiar d7.",
-        "en": "The bishop left c6 and stopped guarding d7."
+        "pt": "O bispo saiu de c6 para tomar a torre e deixou de vigiar d7. O peão d avançou com xeque, e a promoção também veio com xeque.",
+        "en": "The bishop left c6 to take the rook and stopped watching d7. The d-pawn advanced with check, and the promotion came with check too."
       }
     },
     {
@@ -152,8 +152,8 @@
         "en": "You play Black. Your own queen is blocking the pawn."
       },
       "explain": {
-        "pt": "A dama saiu com xeque, e o peão promoveu.",
-        "en": "The queen left with check, and the pawn promoted."
+        "pt": "A dama saiu de g1 com xeque, então as brancas não tiveram tempo de parar o peão. Agora são duas damas contra uma.",
+        "en": "The queen left g1 with check, so White had no time to stop the pawn. Now it is two queens against one."
       }
     },
     {
@@ -175,20 +175,18 @@
       }
     },
     {
-      "type": "line",
-      "fen": "8/8/8/2R2P2/6P1/7K/2pk3P/5r2 b - - 0 1",
-      "moves": [
-        "Rf3+",
-        "Kh4",
+      "type": "move",
+      "fen": "8/8/8/2R2P2/6PK/5r2/2pk3P/8 b - - 2 2",
+      "solutions": [
         "Rc3"
       ],
       "text": {
-        "pt": "Você joga de pretas. A torre branca segura o seu peão pela coluna c.",
-        "en": "You play Black. The white rook holds your pawn along the c-file."
+        "pt": "Você joga de pretas. A torre branca segura o seu peão pela coluna c. Como tirá-la do caminho?",
+        "en": "You play Black. The white rook holds your pawn along the c-file. How do you get it out of the way?"
       },
       "explain": {
-        "pt": "A sua torre corta a coluna, e o peão promove.",
-        "en": "Your rook cuts the file, and the pawn promotes."
+        "pt": "A torre entrou em c3, entre a torre branca e o peão. Se as brancas a tomam, o seu rei toma de volta e o peão promove. Promover logo joga a vitória fora, porque a torre branca captura em c1.",
+        "en": "The rook stepped onto c3, between the white rook and the pawn. If White takes it, your king takes back and the pawn promotes. Promoting at once throws the win away, because the white rook captures on c1."
       }
     },
     {
@@ -199,16 +197,16 @@
       },
       "options": [
         {
-          "pt": "Cinco pontos, como sempre",
-          "en": "Five points, as always"
+          "pt": "Cinco pontos, porque o valor de uma peça nunca muda",
+          "en": "Five points, because a piece's value never changes"
         },
         {
-          "pt": "Menos: ela não pode sair dali sem perder a partida",
-          "en": "Less: it cannot leave without losing the game"
+          "pt": "Menos, porque ela está presa ali",
+          "en": "Less, because it is stuck there"
         },
         {
-          "pt": "Mais do que uma dama",
-          "en": "More than a queen"
+          "pt": "Mais do que uma dama, porque segura a promoção",
+          "en": "More than a queen, because it holds the promotion"
         }
       ],
       "answer": 1,

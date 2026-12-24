@@ -1,7 +1,7 @@
 {
   "id": "n0-24-com-que-peca-capturar",
   "level": 0,
-  "order": 24,
+  "order": 17,
   "title": {
     "pt": "Com qual peça capturar?",
     "en": "Which piece should capture?"
@@ -33,15 +33,19 @@
         "cxd5"
       ],
       "verify": "none",
+      "text": {
+        "pt": "Capture o cavalo com a peça certa.",
+        "en": "Capture the knight with the right piece."
+      },
+      "hint": {
+        "pt": "Peão ou dama? Use a peça mais barata.",
+        "en": "Pawn or queen? Use the cheaper piece."
+      },
       "wrong": {
         "Qxd5": {
           "pt": "A torre de d8 captura a dama. Você daria 9 para ganhar 3 e mais 5.",
           "en": "The d8 rook captures the queen. You would give 9 to win 3 plus 5."
         }
-      },
-      "text": {
-        "pt": "Capture o cavalo com a peça certa.",
-        "en": "Capture the knight with the right piece."
       },
       "explain": {
         "pt": "No pior caso você perde um peão por um cavalo.",
@@ -59,6 +63,10 @@
         "pt": "O cavalo de c3 está defendido pelo bispo. Quem captura?",
         "en": "The c3 knight is defended by the bishop. Who captures?"
       },
+      "hint": {
+        "pt": "O cavalo está em c3. O peão de b2 e a dama chegam lá.",
+        "en": "The knight is on c3. The b2 pawn and the queen can both get there."
+      },
       "explain": {
         "pt": "O peão captura e ainda ataca o bispo de b4.",
         "en": "The pawn captures and also attacks the b4 bishop."
@@ -75,6 +83,10 @@
         "pt": "Bispo e dama atacam o cavalo de f6, e um peão o defende. Quem entra primeiro?",
         "en": "Bishop and queen attack the f6 knight, and a pawn defends it. Who goes in first?"
       },
+      "hint": {
+        "pt": "O bispo vale 3 e a dama vale 9.",
+        "en": "The bishop is worth 3 and the queen 9."
+      },
       "explain": {
         "pt": "Se o peão capturar o bispo, a dama captura o peão. Três por três, e você fica com um peão a mais.",
         "en": "If the pawn takes the bishop, the queen takes the pawn. Three for three, and you end up a pawn ahead."
@@ -83,8 +95,8 @@
     {
       "type": "choice",
       "text": {
-        "pt": "Dois dos seus peões podem recapturar no mesmo lugar: um vem da coluna b, outro da coluna d, ambos para a coluna c. Qual costuma ser melhor?",
-        "en": "Two of your pawns can recapture on the same square: one from the b-file, one from the d-file, both onto the c-file. Which is usually better?"
+        "pt": "Dois dos seus peões podem capturar de volta na mesma casa da coluna c: um vem da coluna b, o outro da coluna d. Qual costuma ser melhor?",
+        "en": "Two of your pawns can capture back on the same square of the c-file: one comes from the b-file, the other from the d-file. Which is usually better?"
       },
       "options": [
         {
@@ -115,6 +127,10 @@
       "text": {
         "pt": "Antes de contar, veja se há mesmo um defensor. O rei preto tapa o caminho da própria dama. O que você captura?",
         "en": "Before counting, see if there really is a defender. The black king blocks its own queen. What do you capture?"
+      },
+      "hint": {
+        "pt": "A sua torre de c3 olha para a coluna c inteira. O que está no fim dela?",
+        "en": "Your rook on c3 looks down the whole c-file. What is at the end of it?"
       },
       "explain": {
         "pt": "Ninguém defende o bispo de c8. A captura dá xeque e, quando o rei sair, a dama de f8 fica na linha da torre.",
@@ -204,6 +220,32 @@
       "explain": {
         "pt": "Do mais barato para o mais caro. Assim cada captura de volta custa pouco.",
         "en": "From cheapest to most expensive. That way each recapture costs you little."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3r2k1/5ppp/2p5/3b4/2P5/5B2/3R1PPP/6K1 w - - 0 1",
+      "solutions": [
+        "cxd5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Peão, bispo e torre podem capturar o bispo de d5, que está defendido. Comece pela peça certa.",
+        "en": "Pawn, bishop and rook can all capture the bishop on d5, which is defended. Start with the right piece."
+      },
+      "wrong": {
+        "Bxd5": {
+          "pt": "O peão de c6 captura de volta: 3 por 3. Com o peão você ganharia mais.",
+          "en": "The c6 pawn captures back: 3 for 3. With the pawn you would win more."
+        },
+        "Rxd5": {
+          "pt": "O peão de c6 captura a torre. Você daria 5 pontos por 3.",
+          "en": "The c6 pawn captures the rook. You would give 5 points for 3."
+        }
+      },
+      "explain": {
+        "pt": "O peão vale 1 e o bispo vale 3. Mesmo que capturem o peão de volta, você saiu ganhando.",
+        "en": "The pawn is worth 1 and the bishop 3. Even if they capture the pawn back, you come out ahead."
       }
     }
   ]

@@ -1,0 +1,226 @@
+{
+  "id": "n2-55-contra-a-pirc",
+  "level": 2,
+  "order": 55,
+  "title": {
+    "pt": "Contra a Pirc e a Moderna",
+    "en": "Against the Pirc and the Modern"
+  },
+  "summary": {
+    "pt": "As pretas deixam o centro para você e depois o atacam. Ocupe, desenvolva e avance na hora certa.",
+    "en": "Black hands you the center and attacks it later. Take it, develop and push at the right time."
+  },
+  "minutes": 10,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+      "arrows": [
+        "f8g7"
+      ],
+      "squares": [
+        "d4",
+        "e4"
+      ],
+      "text": {
+        "pt": "Na Pirc, as pretas deixam você ocupar e4 e d4 e montam o bispo em g7. A ideia delas é atacar esse centro depois, com o peão a e5 ou a c5. Você não precisa correr: apoie os peões com peças e roque.",
+        "en": "In the Pirc, Black lets you occupy e4 and d4 and sets up the bishop on g7. The idea is to attack that center later, with the pawn to e5 or c5. No need to rush: support the pawns with pieces and castle."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkb1r/ppp1pppp/3p1n2/8/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+      "moves": [
+        "Nc3",
+        "g6",
+        "Nf3",
+        "Bg7",
+        "Be2",
+        "O-O",
+        "O-O"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Defenda e4 com o cavalo e desenvolva o lado do rei. São quatro lances seus, com o roque no fim.",
+        "en": "Defend e4 with the knight and develop the kingside. Four moves for you, castling at the end."
+      },
+      "hint": {
+        "pt": "O cavalo de f6 ataca e4. Cuide disso primeiro.",
+        "en": "The knight on f6 attacks e4. Deal with that first."
+      },
+      "explain": {
+        "pt": "Dois peões no centro, dois cavalos em jogo e o rei seguro. Esta formação serve também contra a Moderna, em que as pretas jogam o peão a g6 primeiro.",
+        "en": "Two pawns in the center, two knights out and a safe king. This set-up also works against the Modern, where Black plays the pawn to g6 first."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP1BPPP/R1BQ1RK1 b - - 5 6",
+      "text": {
+        "pt": "Toque na casa para onde um peão branco pode avançar e atacar o cavalo de f6.",
+        "en": "Tap the square a white pawn can push to, attacking the knight on f6."
+      },
+      "answer": [
+        "e5"
+      ],
+      "explain": {
+        "pt": "O avanço a e5 expulsa o cavalo. Ele é a sua principal arma nesta abertura, mas só depois que as peças estiverem prontas para apoiar o peão.",
+        "en": "The push to e5 chases the knight away. It is your main weapon in this opening, but only once your pieces are ready to support the pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbq1rk1/p3ppbp/2pp1np1/1p6/3PP3/2N2N1P/PPP1BPP1/R1BQ1RK1 w - - 0 8",
+      "moves": [
+        "e5",
+        "Nfd7",
+        "exd6",
+        "exd6",
+        "Bg5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "As pretas gastaram dois lances na ala da dama. Avance no centro e desenvolva com ataque: três lances seus.",
+        "en": "Black spent two moves on the queenside. Push in the center and develop with an attack: three moves for you."
+      },
+      "hint": {
+        "pt": "O primeiro lance ataca o cavalo. O último ataca a dama.",
+        "en": "The first move attacks the knight. The last one attacks the queen."
+      },
+      "explain": {
+        "pt": "O avanço tirou o cavalo de f6, a troca deixou d6 fraco, e o bispo saiu atacando a dama. O peão em h3 já impedia a cravada em g4.",
+        "en": "The push removed the knight from f6, the trade left d6 weak, and the bishop came out hitting the queen. The pawn on h3 had already ruled out the pin from g4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqk1nr/pppnppbp/3p2p1/8/2BPP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5",
+      "moves": [
+        "Bxf7+",
+        "Kxf7",
+        "Ng5+"
+      ],
+      "text": {
+        "pt": "Na Moderna, as pretas puseram o cavalo em d7 e taparam o bispo de c8. Agora ninguém defende e6. Dois lances seus.",
+        "en": "In the Modern, Black put the knight on d7 and blocked the bishop on c8. Now nobody defends e6. Two moves for you."
+      },
+      "hint": {
+        "pt": "Traga o rei para f7 e dê xeque com o cavalo.",
+        "en": "Bring the king to f7 and check with the knight."
+      },
+      "explain": {
+        "pt": "O bispo atrai o rei e o cavalo entra com xeque. Se o rei vai a f6, a dama dá mate em f3. Se ele recua, o cavalo salta a e6 e ataca a dama de d8.",
+        "en": "The bishop draws the king out and the knight comes in with check. If the king goes to f6, the queen mates on f3. If it retreats, the knight jumps to e6 and attacks the queen on d8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As pretas não ocuparam o centro. Qual é o plano mais seguro para você?",
+        "en": "Black did not occupy the center. What is the safest plan for you?"
+      },
+      "options": [
+        {
+          "pt": "Avançar todos os peões centrais o quanto antes, para esmagar as pretas",
+          "en": "Push all the central pawns as soon as possible, to crush Black"
+        },
+        {
+          "pt": "Desenvolver, rocar e só então avançar",
+          "en": "Develop, castle and only then push"
+        },
+        {
+          "pt": "Copiar as pretas e também deixar o centro vazio",
+          "en": "Copy Black and leave the center empty too"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Peões avançados sem apoio viram alvos, e é isso que as pretas esperam nesta abertura.",
+        "en": "Pawns pushed without support become targets, and that is what Black is hoping for in this opening."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "d6",
+        "d4",
+        "Nf6",
+        "Nc3",
+        "g6",
+        "Nf3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Monte a formação contra a Pirc desde o primeiro lance.",
+        "en": "Set up against the Pirc from the first move."
+      },
+      "explain": {
+        "pt": "Primeiro os dois peões, depois o cavalo que defende e4, depois o outro cavalo.",
+        "en": "First the two pawns, then the knight that defends e4, then the other knight."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bq2nr/pppnp1bp/3p1kp1/6N1/3PP3/8/PPP2PPP/RNBQK2R w KQ - 2 7",
+      "solutions": [
+        "Qf3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto saiu para f6. Mate em um.",
+        "en": "The black king stepped out to f6. Mate in one."
+      },
+      "explain": {
+        "pt": "A dama dá xeque pela coluna f. O cavalo de g5 tira e6 e f7, e o peão de d4 tira e5.",
+        "en": "The queen checks along the f-file. The knight on g5 takes e6 and f7, and the d4 pawn takes e5."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqk1nr/pppnp1bp/3p2p1/6N1/3PP3/8/PPP2PPP/RNBQK2R w KQ - 2 7",
+      "solutions": [
+        "Ne6"
+      ],
+      "text": {
+        "pt": "Agora o rei recuou para e8. Aproveite a casa e6.",
+        "en": "Now the king went back to e8. Use the e6 square."
+      },
+      "explain": {
+        "pt": "O cavalo em e6 ataca a dama, e ela não tem para onde ir: as próprias peças pretas a cercam.",
+        "en": "The knight on e6 attacks the queen, and it has nowhere to go: Black's own pieces surround it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/3PP3/2N2N2/PPP1BPPP/R1BQ1RK1 b - - 5 6",
+      "text": {
+        "pt": "Quando o avanço do peão a e5 costuma funcionar?",
+        "en": "When does the pawn push to e5 usually work?"
+      },
+      "options": [
+        {
+          "pt": "Antes do roque, para surpreender as pretas enquanto o seu rei está no centro",
+          "en": "Before castling, to surprise Black while your king is in the center"
+        },
+        {
+          "pt": "Com as peças prontas para apoiá-lo",
+          "en": "With pieces ready to support it"
+        },
+        {
+          "pt": "Só depois da troca das damas",
+          "en": "Only after the queens are traded"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Apoiado, o peão tira o cavalo de f6 e ganha espaço. Sem apoio, ele cai ou abre o centro para o bispo de g7.",
+        "en": "Supported, the pawn drives the knight from f6 and gains space. Unsupported, it falls or opens the center for the bishop on g7."
+      }
+    }
+  ]
+}

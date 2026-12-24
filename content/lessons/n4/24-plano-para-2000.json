@@ -16,7 +16,7 @@
     {
       "type": "explain",
       "text": {
-        "pt": "Uma divisão que funciona para muita gente: um terço do tempo em tática e cálculo, um terço em partidas longas com análise, e um terço em finais, estratégia e abertura, revezando. A proporção muda conforme os seus erros: o relatório em Evoluir mostra onde você perde mais pontos.",
+        "pt": "Uma divisão que funciona para muita gente: um terço do tempo em tática e cálculo, um terço em partidas longas com análise, e um terço em finais, estratégia e abertura, revezando. A proporção muda conforme os seus erros: a página Progresso mostra onde você perde mais pontos.",
         "en": "A split that works for many people: a third of the time on tactics and calculation, a third on long games with analysis, and a third on endgames, strategy and openings, taking turns. The ratio changes with your mistakes: the report under Progress shows where you lose the most points."
       }
     },
@@ -32,12 +32,12 @@
           "en": "Four hours of bullet"
         },
         {
-          "pt": "Quatro horas de vídeos de abertura",
-          "en": "Four hours of opening videos"
+          "pt": "Quatro horas de vídeos de abertura, com anotações de todas as linhas",
+          "en": "Four hours of opening videos, taking notes on every line"
         },
         {
-          "pt": "Duas partidas longas analisadas e tática quase todo dia",
-          "en": "Two long games with analysis, and tactics almost every day"
+          "pt": "Duas partidas longas analisadas e tática diária",
+          "en": "Two long games with analysis, and daily tactics"
         }
       ],
       "answer": 2,
@@ -61,12 +61,12 @@
       },
       "options": [
         {
-          "pt": "Trocar todo o repertório",
-          "en": "Change your whole repertoire"
+          "pt": "Trocar todo o repertório de aberturas por linhas mais agressivas",
+          "en": "Change your whole opening repertoire for more aggressive lines"
         },
         {
-          "pt": "Classificar os erros das últimas vinte partidas",
-          "en": "Classify the mistakes from your last twenty games"
+          "pt": "Classificar os erros das últimas partidas",
+          "en": "Classify the mistakes from your recent games"
         },
         {
           "pt": "Jogar o dobro",
@@ -89,8 +89,8 @@
     {
       "type": "choice",
       "text": {
-        "pt": "Depois de três derrotas seguidas numa noite, o melhor é:",
-        "en": "After three losses in a row in one evening, the best thing is:"
+        "pt": "Depois de duas derrotas seguidas numa noite, o melhor é:",
+        "en": "After two losses in a row in one evening, the best thing is:"
       },
       "options": [
         {
@@ -98,8 +98,8 @@
           "en": "Stop playing and analyze one of them"
         },
         {
-          "pt": "Jogar até recuperar os pontos",
-          "en": "Play until you win the points back"
+          "pt": "Jogar até recuperar os pontos perdidos",
+          "en": "Play until you win the lost points back"
         },
         {
           "pt": "Mudar para bullet",
@@ -146,8 +146,8 @@
           "en": "Understand which reply you missed, and redo it days later"
         },
         {
-          "pt": "Decorar o primeiro lance",
-          "en": "Memorize the first move"
+          "pt": "Decorar o primeiro lance da solução e seguir adiante",
+          "en": "Memorize the first move of the solution and carry on"
         }
       ],
       "answer": 1,
@@ -190,16 +190,16 @@
       },
       "options": [
         {
-          "pt": "Quando as suas análises mostram problemas repetidos na atual",
-          "en": "When your analysis shows repeated problems in your current one"
+          "pt": "Quando a atual dá problemas repetidos",
+          "en": "When your current one keeps causing problems"
         },
         {
           "pt": "Todo mês",
           "en": "Every month"
         },
         {
-          "pt": "Depois de cada derrota",
-          "en": "After every loss"
+          "pt": "Depois de cada derrota, para não repetir a mesma posição",
+          "en": "After every loss, so as not to reach the same position again"
         }
       ],
       "answer": 0,
@@ -216,22 +216,64 @@
       },
       "options": [
         {
+          "pt": "3 minutos, porque dá para jogar muito mais partidas por dia",
+          "en": "3 minutes, because you can play many more games a day"
+        },
+        {
           "pt": "1 minuto",
           "en": "1 minute"
         },
         {
-          "pt": "3 minutos",
-          "en": "3 minutes"
-        },
-        {
-          "pt": "15 minutos ou mais, de preferência com incremento",
-          "en": "15 minutes or more, preferably with increment"
+          "pt": "15 minutos ou mais, com incremento",
+          "en": "15 minutes or more, with increment"
         }
       ],
       "answer": 2,
       "explain": {
         "pt": "É preciso tempo para aplicar o método de cálculo.",
         "en": "You need time to apply the calculation method."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/1k1P1p2/5pp1/3K4/1P6/8/8 w - - 0 50",
+      "text": {
+        "pt": "Problema da semana. Resolva até o fim na cabeça antes de mover: três lances seus.",
+        "en": "Problem of the week. Solve it to the end in your head before moving: three moves for you."
+      },
+      "moves": [
+        "Kd5",
+        "f4",
+        "Ke6",
+        "f3",
+        "d7"
+      ],
+      "hint": {
+        "pt": "Se o peão avança já, o rei preto o toma. Quem precisa chegar primeiro?",
+        "en": "If the pawn advances now, the black king takes it. Who has to get there first?"
+      },
+      "explain": {
+        "pt": "O rei branco vai a e6 para apoiar d7 e chega a tempo: o peão branco promove antes do preto. Avançar logo a d7 perdia o peão para [Kc7].",
+        "en": "The white king goes to e6 to support d7 and gets there in time: the white pawn queens before the black one. Pushing to d7 at once lost the pawn to [Kc7]."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2k4r/nppr1p2/p3q2p/3p4/P5p1/3QN3/5PPP/1R1R2K1 w - - 2 26",
+      "text": {
+        "pt": "Outro problema de treino. Um lance calmo ganha uma peça. Qual?",
+        "en": "Another training puzzle. A quiet move wins a piece. Which one?"
+      },
+      "solutions": [
+        "Qd4"
+      ],
+      "hint": {
+        "pt": "Procure uma casa de onde a dama olhe para os dois lados do tabuleiro.",
+        "en": "Look for a square from which the queen sees both sides of the board."
+      },
+      "explain": {
+        "pt": "De d4 a dama ataca o cavalo de a7 e a torre de h8, e as pretas só salvam um dos dois. Se você errou, anote qual das duas linhas não viu e refaça daqui a alguns dias.",
+        "en": "From d4 the queen attacks the knight on a7 and the rook on h8, and Black can only save one. If you missed it, note which of the two lines you did not see and try again in a few days."
       }
     }
   ]

@@ -35,9 +35,15 @@
         "en": "After a check on e1 the black king has stepped away to d7. Why not come out to f7 with the king right away?"
       },
       "options": [
-        { "pt": "Porque o peão ficaria sem defesa", "en": "Because the pawn would be left undefended" },
+        {
+          "pt": "Porque o peão ficaria sem defesa e a torre preta iria capturá-lo",
+          "en": "Because the pawn would lose its defender and the black rook would take it"
+        },
         { "pt": "Porque seria afogamento", "en": "Because it would be stalemate" },
-        { "pt": "Porque a torre preta dá xeques por trás e o rei só escapa voltando para g8", "en": "Because the black rook checks from behind and the king only escapes by going back to g8" }
+        {
+          "pt": "Porque a torre preta dá xeques por trás sem parar",
+          "en": "Because the black rook keeps checking from behind"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -127,9 +133,15 @@
         "en": "Why does the rook only drop to the first rank after the pawn advances to e6?"
       },
       "options": [
-        { "pt": "Porque com o peão em e6 o rei branco perdeu o abrigo: a casa e6 era o esconderijo dele contra os xeques por trás", "en": "Because with the pawn on e6 the white king has lost its shelter: e6 was its hiding place from checks from behind" },
+        {
+          "pt": "Porque com o peão em e6 o rei branco perdeu o abrigo: a casa e6 era o esconderijo dele contra os xeques por trás",
+          "en": "Because with the pawn on e6 the white king has lost its shelter: e6 was its hiding place from checks from behind"
+        },
         { "pt": "Porque antes disso a torre não pode se mover", "en": "Because before that the rook cannot move" },
-        { "pt": "Porque o peão em e6 pode ser capturado pela torre", "en": "Because the pawn on e6 can be captured by the rook" }
+        {
+          "pt": "Porque só com o peão em e6 a torre preta consegue atacá-lo por trás e capturá-lo em seguida",
+          "en": "Because only with the pawn on e6 can the black rook attack it from behind and then capture it"
+        }
       ],
       "answer": 0,
       "explain": {
@@ -145,9 +157,12 @@
         "en": "Black to move, defending. The pawn is on d5 and the white king wants to advance. Where does the rook go?"
       },
       "options": [
-        { "pt": "Para g8, ao lado do rei", "en": "To g8, next to the king" },
-        { "pt": "Para g6: a sexta fileira, cortando o rei branco", "en": "To g6: the sixth rank, cutting off the white king" },
-        { "pt": "Para d1, atrás do peão", "en": "To d1, behind the pawn" }
+        {
+          "pt": "Para g8, ao lado do rei, protegendo a última fileira",
+          "en": "To g8, next to the king, guarding the back rank"
+        },
+        { "pt": "Para g6, na sexta fileira", "en": "To g6, on the sixth rank" },
+        { "pt": "Para d1, atrás do peão, para atacá-lo já", "en": "To d1, behind the pawn, to attack it at once" }
       ],
       "answer": 1,
       "explain": {
@@ -176,8 +191,14 @@
         "en": "You have rook and pawn against rook. What do you need in order to reach the Lucena position?"
       },
       "options": [
-        { "pt": "A sua torre atrás do peão", "en": "Your rook behind the pawn" },
-        { "pt": "O seu rei na frente do peão e o rei adversário cortado pela sua torre", "en": "Your king in front of the pawn and the enemy king cut off by your rook" },
+        {
+          "pt": "A sua torre atrás do peão e o seu rei protegendo os outros peões",
+          "en": "Your rook behind the pawn and your king protecting your other pawns"
+        },
+        {
+          "pt": "O seu rei na frente do peão e o rei adversário cortado pela sua torre",
+          "en": "Your king in front of the pawn and the enemy king cut off by your rook"
+        },
         { "pt": "O rei adversário na casa de promoção", "en": "The enemy king on the queening square" }
       ],
       "answer": 1,
@@ -196,11 +217,21 @@
         "en": "White to move. What is the winning plan?"
       },
       "options": [
-        { "pt": "Sair com o rei para a7 imediatamente", "en": "Step out with the king to a7 immediately" },
+        {
+          "pt": "Sair já com o rei por a7 e responder a cada xeque quando ele vier",
+          "en": "Step out with the king to a7 right now and answer each check as it comes"
+        },
         { "pt": "Trocar as torres", "en": "Trade the rooks" },
-        { "pt": "Afastar o rei preto com xeque, pôr a torre na quarta fileira e sair com o rei: a ponte", "en": "Drive the black king away with a check, put the rook on the fourth rank and come out with the king: the bridge" }
+        {
+          "pt": "Afastar o rei preto com xeque, pôr a torre na quarta fileira e sair com o rei: a ponte",
+          "en": "Drive the black king away with a check, put the rook on the fourth rank and come out with the king: the bridge"
+        }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "Sair direto não funciona, porque os xeques por trás não acabam. A torre na quarta fileira é o escudo que cobre o último xeque.",
+        "en": "Walking straight out does not work, because the checks from behind never end. The rook on the fourth rank is the shield that covers the last one."
+      }
     },
     {
       "type": "line",
@@ -210,6 +241,10 @@
       "text": {
         "pt": "Construa a ponte. Xeque em d1, torre para d4, rei saindo por c7 e descendo por b6, c6 e b5, e a torre cobre o último xeque em b4.",
         "en": "Build the bridge. Check on d1, rook to d4, king out via c7 and down via b6, c6 and b5, and the rook blocks the last check on b4."
+      },
+      "explain": {
+        "pt": "O rei desceu até b5 e a torre, que já esperava na quarta fileira, cobriu o xeque em b4. As pretas não têm mais xeques e o peão promove.",
+        "en": "The king walked down to b5 and the rook, already waiting on the fourth rank, covered the check on b4. Black has no checks left and the pawn promotes."
       }
     },
     {
@@ -219,6 +254,10 @@
       "text": {
         "pt": "O rei branco está em xeque. Toque na casa para onde a torre vai para acabar com os xeques.",
         "en": "The white king is in check. Tap the square the rook goes to in order to end the checks."
+      },
+      "explain": {
+        "pt": "Em g4 a torre bloqueia o xeque protegida pelo rei de g5. Se as torres forem trocadas, o peão promove. Essa é a ponte.",
+        "en": "On g4 the rook blocks the check, protected by the king on g5. If the rooks are traded, the pawn promotes. That is the bridge."
       }
     },
     {
@@ -229,6 +268,10 @@
       "text": {
         "pt": "Jogam as pretas. Defenda como Philidor: torre na sexta fileira; quando o peão avançar, torre na primeira fileira e xeques por trás.",
         "en": "Black to move. Defend like Philidor: rook on the sixth rank; when the pawn advances, rook to the first rank and checks from behind."
+      },
+      "explain": {
+        "pt": "Enquanto o peão estava em d5, a torre segurou a sexta fileira. Quando ele foi a d6, o rei branco perdeu essa casa como abrigo e os xeques por trás não têm mais fim.",
+        "en": "While the pawn stood on d5, the rook held the sixth rank. Once it went to d6, the white king lost that square as shelter and the checks from behind never end."
       }
     },
     {
@@ -238,11 +281,18 @@
         "en": "In the Philidor defence, when does the rook leave the sixth rank?"
       },
       "options": [
-        { "pt": "Assim que o peão avança para a sexta fileira", "en": "As soon as the pawn advances to the sixth rank" },
-        { "pt": "Logo no primeiro lance", "en": "On the very first move" },
-        { "pt": "Nunca", "en": "Never" }
+        { "pt": "Quando o peão avança para a sexta fileira", "en": "When the pawn advances to the sixth rank" },
+        {
+          "pt": "Logo no primeiro lance, para atacar o peão por trás",
+          "en": "On the very first move, to attack the pawn from behind"
+        },
+        { "pt": "Nunca: ela precisa ficar ali até o fim", "en": "Never: it has to stay there to the end" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Antes disso o rei branco ainda pode se esconder dos xeques na frente do peão. Quando o peão ocupa essa casa, o esconderijo acaba.",
+        "en": "Before that, the white king can still hide from checks in front of the pawn. Once the pawn takes that square, the hiding place is gone."
+      }
     },
     {
       "type": "choice",
@@ -251,11 +301,21 @@
         "en": "You are defending rook against rook and pawn. Where should your king be?"
       },
       "options": [
-        { "pt": "Longe, atacando a torre adversária", "en": "Far away, attacking the enemy rook" },
-        { "pt": "Atrás do peão", "en": "Behind the pawn" },
-        { "pt": "Na frente do peão, na casa de promoção", "en": "In front of the pawn, on the queening square" }
+        {
+          "pt": "Longe do peão, para poder atacar a torre adversária",
+          "en": "Far from the pawn, so that it can attack the enemy rook"
+        },
+        {
+          "pt": "Atrás do peão, para atacá-lo junto com a torre",
+          "en": "Behind the pawn, to attack it together with the rook"
+        },
+        { "pt": "Na frente do peão", "en": "In front of the pawn" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "Com o rei na casa de promoção, a defesa de Philidor segura o empate. Se o rei for cortado, quem ataca chega à posição de Lucena.",
+        "en": "With the king on the promotion square, the Philidor defence holds the draw. If the king is cut off, the attacker reaches the Lucena position."
+      }
     }
   ]
 }

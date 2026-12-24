@@ -151,22 +151,22 @@
       },
       "options": [
         {
-          "pt": "Evitar todas as trocas para manter a tensão",
-          "en": "Avoid all trades to keep the tension"
+          "pt": "Evitar todas as trocas para manter a tensão no centro",
+          "en": "Avoid all trades to keep the tension in the center"
         },
         {
           "pt": "Trocar peças menores, porque cada troca reduz a atividade das pretas e deixa o peão mais fraco",
           "en": "Trade minor pieces, because each trade reduces Black's activity and leaves the pawn weaker"
         },
         {
-          "pt": "Trocar o peão de e2 pelo de d5 o quanto antes",
-          "en": "Trade the e2 pawn for the d5 pawn as soon as possible"
+          "pt": "Oferecer o peão de e2 em troca do peão de d5 o quanto antes, antes dos roques",
+          "en": "Offer the e2 pawn for the d5 pawn as soon as possible, before castling"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "A atividade das peças é a compensação pelo peão isolado. Com menos peças menores, sobra só a fraqueza. Trocar o próprio peão isolado seria fazer um favor às pretas.",
-        "en": "Piece activity is the compensation for the isolated pawn. With fewer minor pieces, only the weakness remains. Trading off the isolated pawn itself would be doing Black a favour."
+        "pt": "A atividade das peças é a compensação pelo peão isolado. Com menos peças menores, sobra só a fraqueza. Trocar o peão isolado por um dos seus livraria as pretas do problema.",
+        "en": "Piece activity is the compensation for the isolated pawn. With fewer minor pieces, only the weakness is left. Trading the isolated pawn for one of yours would free Black from the problem."
       }
     },
     {
@@ -200,8 +200,8 @@
           "en": "Accept: with fewer pieces the pawn is easier to defend"
         },
         {
-          "pt": "Aceitar só se der para trocar as torres também",
-          "en": "Accept only if you can trade the rooks too"
+          "pt": "Aceitar, desde que as torres também saiam do tabuleiro logo depois",
+          "en": "Accept, as long as the rooks also leave the board right afterwards"
         },
         {
           "pt": "Recusar, se for possível: cada troca aproxima o final, onde o peão é só uma fraqueza",
@@ -263,12 +263,12 @@
       },
       "options": [
         {
-          "pt": "Trocar damas e levar o rei ao centro",
-          "en": "Trade queens and bring the king to the centre"
+          "pt": "Trocar as damas e levar o rei ao centro para defender d4",
+          "en": "Trade queens and bring the king to the center to defend d4"
         },
         {
-          "pt": "Avançar os peões da ala da dama com b4 e a4",
-          "en": "Push the queenside pawns with b4 and a4"
+          "pt": "Avançar os peões da ala da dama com b4 e a4, longe do centro",
+          "en": "Push the queenside pawns with b4 and a4, well away from the center"
         },
         {
           "pt": "Bispo em d3, cavalo em e5 e peças pesadas para a ala do rei, de olho na ruptura em d5",
@@ -307,8 +307,8 @@
       },
       "options": [
         {
-          "pt": "As pretas: o cavalo bloqueia em d5 e o bispo branco fica passivo, defendendo d4",
-          "en": "Black: the knight blockades on d5 and White's bishop is passive, defending d4"
+          "pt": "As pretas: o cavalo bloqueia o peão isolado",
+          "en": "Black: the knight blocks the isolated pawn"
         },
         {
           "pt": "As brancas: bispo vale mais que cavalo em posição aberta",
@@ -333,8 +333,8 @@
       },
       "options": [
         {
-          "pt": "Sempre que o peão estiver defendido",
-          "en": "Whenever the pawn is defended"
+          "pt": "Sempre que o peão estiver bem defendido por outras peças, sem exceção",
+          "en": "Whenever the pawn is well defended by other pieces, without exception"
         },
         {
           "pt": "Quando as peças estão mais ativas que as do adversário e ele não controla d5 o bastante",

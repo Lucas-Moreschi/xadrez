@@ -117,8 +117,8 @@
         "en": "You play Black. Your queen hunts and eats pawns at the same time."
       },
       "explain": {
-        "pt": "Com o rei em e4, o xeque em f3 o afasta do peão d.",
-        "en": "With the king on e4, the check on f3 drives it away from the d-pawn."
+        "pt": "Cada xeque leva um peão ou piora o rei branco. No fim, o xeque em f3 o afasta do peão d, que passa a ser o próximo perigo.",
+        "en": "Each check picks up a pawn or worsens the white king. At the end, the check on f3 drives it away from the d-pawn, which becomes the next danger."
       }
     },
     {
@@ -226,12 +226,12 @@
       },
       "options": [
         {
-          "pt": "O xeque, sempre",
-          "en": "The check, always"
+          "pt": "O xeque, sempre: ele obriga o rei a andar",
+          "en": "The check, always: it forces the king to move"
         },
         {
-          "pt": "Tirar a fuga, se ele não tiver defesa nem xeques",
-          "en": "Taking the escape, if they have no defense or checks"
+          "pt": "Tirar a fuga, se ele não tem defesa",
+          "en": "Taking the escape, if there is no defense"
         },
         {
           "pt": "Tanto faz",
@@ -240,8 +240,8 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "Xeque que empurra o rei para o abrigo ajuda o defensor.",
-        "en": "A check that pushes the king into shelter helps the defender."
+        "pt": "Um xeque que empurra o rei para o abrigo ajuda o defensor. Tirar a última casa costuma ser melhor, desde que ele não tenha xeques nem uma defesa simples.",
+        "en": "A check that pushes the king into shelter helps the defender. Taking the last square is usually better, as long as they have no checks and no simple defense."
       }
     }
   ]

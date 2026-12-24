@@ -85,22 +85,22 @@
       },
       "options": [
         {
-          "pt": "Dar todos os xeques",
-          "en": "Give all the checks"
+          "pt": "Dar todos os xeques, para ganhar tempo no relógio",
+          "en": "Give all the checks, to gain time on the clock"
         },
         {
-          "pt": "Trocar as damas",
-          "en": "Trade queens"
+          "pt": "Trocar as damas e procurar um final melhor",
+          "en": "Trade queens and look for a better endgame"
         },
         {
-          "pt": "Trazer mais uma peça para o ataque",
-          "en": "Bring another piece into the attack"
+          "pt": "Trazer mais uma peça",
+          "en": "Bring one more piece"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Xeque sem objetivo só ajuda o rei a achar abrigo.",
-        "en": "Aimless checks only help the king find shelter."
+        "pt": "Xeque sem objetivo só ajuda o rei a achar abrigo. Com mais uma peça perto dele, os mesmos xeques começam a funcionar.",
+        "en": "A pointless check only helps the king find shelter. With one more piece nearby, the same checks start to work."
       }
     },
     {
@@ -135,8 +135,8 @@
         "en": "You play Black. Capture in the center and use the exposed king on e1."
       },
       "explain": {
-        "pt": "O xeque em b4 forçou as coisas, e você saiu ganhando.",
-        "en": "The check on b4 forced matters, and you came out ahead."
+        "pt": "O xeque em b4 obrigou as brancas a cobrir com a dama, e as damas saíram do tabuleiro. O bispo de f4 ficou sem defesa, e em seguida ele cai.",
+        "en": "The check on b4 forced White to block with the queen, and the queens came off. The bishop on f4 was left undefended, and it falls next."
       }
     },
     {
@@ -185,16 +185,16 @@
       },
       "options": [
         {
-          "pt": "Dar o xeque mais longe",
-          "en": "Give the farthest check"
+          "pt": "Dar o xeque que vier de mais longe",
+          "en": "Give the check from furthest away"
         },
         {
           "pt": "Listar peças soltas e casas de fuga",
           "en": "List loose pieces and escape squares"
         },
         {
-          "pt": "Oferecer empate",
-          "en": "Offer a draw"
+          "pt": "Contar os peões e pensar no final de partida",
+          "en": "Count the pawns and think about the endgame"
         }
       ],
       "answer": 1,

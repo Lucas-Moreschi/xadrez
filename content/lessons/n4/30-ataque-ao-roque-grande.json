@@ -229,12 +229,12 @@
       },
       "options": [
         {
-          "pt": "Para defender a2 e sair da coluna c e da diagonal c1-h6",
-          "en": "To defend a2 and leave the c-file and the c1-h6 diagonal"
+          "pt": "Para defender a2 e sair da coluna c",
+          "en": "To defend a2 and leave the c-file"
         },
         {
-          "pt": "Para ativar o rei no final",
-          "en": "To activate the king for the endgame"
+          "pt": "Para aproximar o rei do centro antes do final",
+          "en": "To bring the king closer to the center for the endgame"
         },
         {
           "pt": "Para liberar a torre de h1",

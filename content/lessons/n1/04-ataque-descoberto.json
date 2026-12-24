@@ -45,8 +45,8 @@
         "en": "In the same position, what if the bishop stepped aside without check, going to c4?"
       },
       "options": [
-        { "pt": "Dá no mesmo: a dama preta cai", "en": "Same thing: the black queen falls" },
-        { "pt": "As pretas capturam a torre de d1 com a dama, com xeque", "en": "Black captures the rook on d1 with the queen, with check" },
+        { "pt": "Dá no mesmo: a dama preta cai de qualquer jeito", "en": "Same thing: the black queen falls anyway" },
+        { "pt": "As pretas capturam a sua torre", "en": "Black captures your rook" },
         { "pt": "As pretas capturam o bispo", "en": "Black captures the bishop" }
       ],
       "answer": 1,
@@ -231,11 +231,15 @@
         "en": "Why is a discovered check so strong?"
       },
       "options": [
-        { "pt": "O adversário precisa responder ao xeque, e a peça que saiu da frente fica livre para capturar ou ameaçar", "en": "The opponent must answer the check, so the piece that stepped aside is free to capture or threaten" },
+        { "pt": "Porque o adversário só cuida do xeque", "en": "Because the opponent must deal with the check" },
         { "pt": "Porque o rei não pode se mover", "en": "Because the king cannot move" },
-        { "pt": "Porque vale como dois lances seguidos", "en": "Because it counts as two moves in a row" }
+        { "pt": "Porque vale como dois lances seguidos sem resposta", "en": "Because it counts as two moves in a row with no reply" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "O adversário gasta o lance dele com o xeque. Enquanto isso, a peça que saiu da frente fica livre para capturar ou ameaçar outra coisa.",
+        "en": "The opponent spends the move on the check. Meanwhile the piece that stepped aside is free to capture or threaten something else."
+      }
     }
   ]
 }

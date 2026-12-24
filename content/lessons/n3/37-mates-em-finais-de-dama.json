@@ -82,22 +82,22 @@
       },
       "options": [
         {
-          "pt": "O que ganha um peão",
-          "en": "The one that wins a pawn"
+          "pt": "O que ganha um peão no caminho",
+          "en": "The one that wins a pawn on the way"
         },
         {
-          "pt": "O que tira mais casas do rei e mantém o próximo xeque",
-          "en": "The one that removes the most squares and keeps the next check"
+          "pt": "O que tira mais casas do rei",
+          "en": "The one that takes most squares from the king"
         },
         {
-          "pt": "O mais distante",
-          "en": "The farthest one"
+          "pt": "O que é dado de mais longe, para a dama ficar segura",
+          "en": "The one given from furthest away, to keep the queen safe"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Xeque que empurra o rei para a segurança só ajuda o adversário.",
-        "en": "A check that pushes the king to safety only helps the opponent."
+        "pt": "De preferência, um que deixe outro xeque pronto. Xeque que empurra o rei para a segurança só ajuda o adversário.",
+        "en": "Ideally one that leaves another check ready. A check that pushes the king to safety only helps the opponent."
       }
     },
     {

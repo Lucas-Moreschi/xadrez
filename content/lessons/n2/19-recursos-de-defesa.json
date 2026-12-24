@@ -41,8 +41,8 @@
         "en": "Save the game with checks."
       },
       "explain": {
-        "pt": "O rei só alterna entre g8 e h7. Repetindo a posição três vezes, é empate.",
-        "en": "The king can only switch between g8 and h7. When the position repeats three times, it is a draw."
+        "pt": "O rei só alterna entre g8 e h7, e as pretas nunca ganham um tempo para o mate delas. Quando a posição se repete três vezes, é empate. Uma torre a mais não vale nada se o rei não consegue escapar.",
+        "en": "The king just goes back and forth between g8 and h7, and Black never gets a free move for the mate. When the position repeats three times, it is a draw. An extra rook is worth nothing if the king cannot escape."
       }
     },
     {
@@ -58,8 +58,8 @@
         "en": "It is your move and everything looks blocked. Find the move that forces the black king to let go of the pawns."
       },
       "explain": {
-        "pt": "O rei branco defende por dentro: as pretas ficam sem lance bom e perdem f6.",
-        "en": "The white king defends from the inside: Black runs out of good moves and loses f6."
+        "pt": "Com o rei em e6, o peão de f6 está atacado e só o rei preto o defende. Como as pretas são obrigadas a jogar, o rei larga a defesa e o peão cai. Depois disso o seu peão de f5 corre para promover.",
+        "en": "With the king on e6, the pawn on f6 is attacked and only the black king defends it. Black has to move, so the king lets go and the pawn falls. After that your f5 pawn runs to promote."
       }
     },
     {
@@ -74,9 +74,13 @@
         "pt": "A torre preta dá xeque. Fugir com o rei perde tempo. Bloqueie criando uma ameaça.",
         "en": "The black rook gives check. Running with the king loses time. Block while creating a threat."
       },
+      "hint": {
+        "pt": "Um cavalo entre a torre e o rei também tira casas do rei preto.",
+        "en": "A knight between the rook and your king also takes squares from the black king."
+      },
       "explain": {
-        "pt": "O cavalo bloqueia e ameaça mate junto com a torre. As pretas precisam entregar a torre.",
-        "en": "The knight blocks and threatens mate together with the rook. Black has to give up the rook."
+        "pt": "O cavalo bloqueia o xeque e, protegendo e8 e g8, deixa a torre pronta para dar mate na última fileira ou em f7. As pretas só escapam entregando a torre pelo cavalo.",
+        "en": "The knight blocks the check and, by covering e8 and g8, leaves the rook ready to mate on the back rank or on f7. Black only escapes by giving the rook for the knight."
       }
     },
     {
@@ -99,8 +103,8 @@
         "en": "Another check along the rank. Where does the king go so that defense turns into attack?"
       },
       "explain": {
-        "pt": "O rei se protege e ao mesmo tempo cobre c8 e c7. O contra-ataque decide.",
-        "en": "The king finds shelter and at the same time covers c8 and c7. The counterattack decides."
+        "pt": "Em d7 o rei saiu da fileira da torre e ainda vigia c8 e c7, as casas de fuga do rei preto. Seu lance de defesa preparou o mate na última fileira.",
+        "en": "On d7 the king left the rook's rank and also guards c8 and c7, the black king's escape squares. Your defensive move prepared the mate on the back rank."
       }
     },
     {
@@ -111,12 +115,12 @@
       },
       "options": [
         {
-          "pt": "Segurar todo o material",
-          "en": "Hold on to all the material"
+          "pt": "Segurar todo o material, porque a vantagem ganha sozinha no final",
+          "en": "Hold on to all the material, because the edge wins by itself in the endgame"
         },
         {
-          "pt": "Devolver parte do material para trocar damas ou parar o ataque",
-          "en": "Give some material back to trade queens or stop the attack"
+          "pt": "Devolver parte do material para parar o ataque",
+          "en": "Give back some material to stop the attack"
         },
         {
           "pt": "Ignorar o ataque e pegar mais um peão",
@@ -159,8 +163,8 @@
         "en": "You play Black and you are in check. Step out attacking two pieces."
       },
       "explain": {
-        "pt": "O rei em c6 ataca a torre e o bispo. Rei também dá garfo.",
-        "en": "The king on c6 attacks the rook and the bishop. Kings can fork too."
+        "pt": "O rei em c6 saiu do xeque atacando a torre e o bispo ao mesmo tempo. A torre foge e o bispo cai. Rei também dá garfo.",
+        "en": "On c6 the king leaves the check and attacks the rook and the bishop at the same time. The rook runs and the bishop falls. Kings can fork too."
       }
     },
     {
@@ -176,26 +180,32 @@
         "en": "Black has a runner too. Who gets there first?"
       },
       "explain": {
-        "pt": "O peão em e7 obriga o rei preto a reagir, e o seu rei garante a promoção.",
-        "en": "The pawn on e7 forces the black king to react, and your king secures the promotion."
+        "pt": "O peão em e7 obriga o rei preto a vigiar e8. Com o rei em d7 você cobre essa casa, e o peão promove antes do peão preto.",
+        "en": "The pawn on e7 forces the black king to watch e8. With your king on d7 you cover that square, and the pawn promotes before the black one does."
       }
     },
     {
       "type": "line",
-      "fen": "6k1/6p1/5p2/7Q/8/1q6/r5PP/6K1 w - - 0 1",
+      "fen": "5rk1/5p2/8/3Q4/8/qp6/6PP/7K w - - 0 1",
       "moves": [
-        "Qe8+",
+        "Qg5+",
         "Kh7",
-        "Qh5+"
+        "Qh5+",
+        "Kg7",
+        "Qg5+"
       ],
       "verify": "none",
       "text": {
-        "pt": "Você está uma torre atrás. Force o empate.",
-        "en": "You are a rook down. Force the draw."
+        "pt": "Você está uma torre atrás e o peão de b3 vai promover. Force o empate.",
+        "en": "You are a rook down and the pawn on b3 is about to promote. Force the draw."
+      },
+      "hint": {
+        "pt": "O rei preto não tem mais peões nas colunas g e h.",
+        "en": "The black king has no pawns left on the g- and h-files."
       },
       "explain": {
-        "pt": "O perpétuo começa em e8 e continua em h5.",
-        "en": "The perpetual starts on e8 and continues on h5."
+        "pt": "A dama alterna entre g5 e h5, e o rei preto não tem peão nem peça para se esconder atrás. Parar de dar xeque perderia na hora.",
+        "en": "The queen switches between g5 and h5, and the black king has no pawn or piece to hide behind. Stopping the checks would lose at once."
       }
     },
     {
@@ -237,8 +247,8 @@
         "en": "The black king wants to come in. Gain ground with a pawn move."
       },
       "explain": {
-        "pt": "O xeque empurra o rei, e o seu ocupa a melhor casa.",
-        "en": "The check pushes the king back, and yours takes the best square."
+        "pt": "O xeque empurra o rei preto para trás e o seu ocupa e5, na frente dele. De lá ele caminha até o peão de b5, que não tem defensor.",
+        "en": "The check pushes the black king back and yours takes e5, in front of it. From there it walks to the pawn on b5, which has no defender."
       }
     }
   ]

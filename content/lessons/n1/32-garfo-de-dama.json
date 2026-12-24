@@ -32,6 +32,10 @@
         "pt": "A torre de e6 está solta. Dê xeque mirando nela.",
         "en": "The e6 rook is loose. Give check while aiming at it."
       },
+      "hint": {
+        "pt": "Procure uma casa que veja h7 pela fileira e e6 pela diagonal.",
+        "en": "Look for a square that sees h7 along the rank and e6 along the diagonal."
+      },
       "explain": {
         "pt": "De d7 a dama vê h7 pela fileira e e6 pela diagonal.",
         "en": "From d7 the queen sees h7 along the rank and e6 along the diagonal."
@@ -49,6 +53,10 @@
         "pt": "Uma captura com xeque também mira a torre lá longe. Ache.",
         "en": "A capture with check also aims at the rook far away. Find it."
       },
+      "hint": {
+        "pt": "O peão de e6 está na diagonal do rei de g8.",
+        "en": "The e6 pawn is on the diagonal of the king on g8."
+      },
       "explain": {
         "pt": "A diagonal que passa por e6 vai de g8 até a2. Um lance, três alvos.",
         "en": "The diagonal through e6 runs from g8 to a2. One move, three targets."
@@ -65,6 +73,10 @@
       "text": {
         "pt": "Dois alvos na mesma diagonal, um de cada lado.",
         "en": "Two targets, one on each side of the square."
+      },
+      "hint": {
+        "pt": "O rei está em b8 e a torre em f8. A casa fica entre os dois, mais embaixo.",
+        "en": "The king is on b8 and the rook on f8. The square lies between them, lower down."
       },
       "explain": {
         "pt": "De d6 a dama ataca o rei em b8 e a torre em f8.",
@@ -84,7 +96,7 @@
         },
         {
           "pt": "Uma troca de damas",
-          "en": "A queen trade"
+          "en": "A chance to trade queens"
         },
         {
           "pt": "Peças sem defesa",
@@ -180,6 +192,23 @@
       "explain": {
         "pt": "Em d2 a dama dá xeque no rei e já ataca a torre de e1.",
         "en": "On d2 the queen checks the king and already attacks the e1 rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/ppp5/2pq4/6R1/4k3/2P2R1P/1P4K1/8 b - - 6 49",
+      "moves": [
+        "Qd2+",
+        "Rf2",
+        "Qxg5+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Uma das torres brancas está solta. Dê o xeque que mira nela.",
+        "en": "You play Black. One of the white rooks is loose. Give the check that aims at it."
+      },
+      "explain": {
+        "pt": "De d2 a dama dá xeque pela fileira e ataca g5 pela diagonal.",
+        "en": "From d2 the queen gives check along the rank and attacks g5 along the diagonal."
       }
     }
   ]

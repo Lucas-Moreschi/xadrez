@@ -37,8 +37,8 @@
         "en": "Mark the two squares where a black pawn attacks the white chain."
       },
       "explain": {
-        "pt": "A base costuma ser o melhor alvo: sem ela, a corrente inteira cai.",
-        "en": "The base is usually the best target: without it, the whole chain falls."
+        "pt": "c5 bate em d4, a base, e f6 bate em e5, a ponta. A base costuma ser o melhor alvo: sem ela, a corrente inteira cai.",
+        "en": "c5 hits d4, the base, and f6 hits e5, the head. The base is usually the better target: without it, the whole chain falls."
       }
     },
     {
@@ -60,8 +60,8 @@
         "en": "The most famous break in endings: three pawns against three. Sacrifice two to promote the third."
       },
       "explain": {
-        "pt": "Se as pretas tomassem com o peão c, você avançaria o peão a. Sempre sobra um peão livre, e o rei preto está longe.",
-        "en": "If Black captured with the c-pawn, you would push the a-pawn. One pawn always gets free, and the black king is far away."
+        "pt": "Se as pretas tomassem com o peão c, você avançaria o peão a. Sempre sobra um peão branco livre a três passos da promoção, e o rei preto está longe demais para alcançá-lo.",
+        "en": "If Black took with the c-pawn, you would advance the a-pawn. One white pawn is always left free, three steps from promotion, and the black king is too far away to catch it."
       }
     },
     {
@@ -73,22 +73,22 @@
       },
       "options": [
         {
-          "pt": "[f4], só isso",
-          "en": "[f4], and only that"
+          "pt": "[f4], atacando o peão de e5",
+          "en": "[f4], attacking the pawn on e5"
         },
         {
-          "pt": "Avançar o peão c até c5",
-          "en": "Pushing the c-pawn to c5"
+          "pt": "O avanço [c5]",
+          "en": "The advance [c5]"
         },
         {
-          "pt": "[h4]",
-          "en": "[h4]"
+          "pt": "[h4], para abrir a coluna h contra o roque",
+          "en": "[h4], to open the h-file against the castled king"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Peão em c5 ataca d6, a base da corrente preta. Jogue na ala para onde os seus peões apontam.",
-        "en": "A pawn on c5 attacks d6, the base of the black chain. Play on the side your pawns point to."
+        "pt": "Peão em c5 ataca d6, a base da corrente preta. E a ala da dama é onde as brancas têm mais espaço. Regra prática: jogue na ala para onde os seus peões apontam.",
+        "en": "A pawn on c5 attacks d6, the base of the black chain. And the queenside is where White has more space. Rule of thumb: play on the wing your pawns point to."
       }
     },
     {
@@ -100,12 +100,12 @@
       },
       "options": [
         {
-          "pt": "[a5]",
-          "en": "[a5]"
+          "pt": "[a5], para segurar a ala da dama",
+          "en": "[a5], to hold the queenside"
         },
         {
-          "pt": "[h6]",
-          "en": "[h6]"
+          "pt": "[h6], para tirar g5 das peças brancas",
+          "en": "[h6], to take g5 away from White's pieces"
         },
         {
           "pt": "Mover o cavalo de f6 e avançar o peão f até f5",
@@ -114,8 +114,8 @@
       ],
       "answer": 2,
       "explain": {
-        "pt": "f5 ataca e4, a base da corrente branca. Cada lado corre na sua ala.",
-        "en": "f5 attacks e4, the base of the white chain. Each side races on its own wing."
+        "pt": "O cavalo de f6 sai da frente e o peão vai a f5, atacando e4, a base da corrente branca. Cada lado corre na sua ala, e as pretas correm para o lado do rei branco.",
+        "en": "The knight on f6 steps aside and the pawn goes to f5, attacking e4, the base of the white chain. Each side runs on its own wing, and Black runs towards the white king."
       }
     },
     {
@@ -142,8 +142,8 @@
         "en": "You play Black. Make the break."
       },
       "explain": {
-        "pt": "O mesmo golpe, do outro lado.",
-        "en": "The same blow, from the other side."
+        "pt": "O mesmo golpe, do outro lado: o peão do meio avança primeiro, e cada captura abre caminho para um dos outros. O rei branco não chega a tempo.",
+        "en": "The same strike from the other side: the middle pawn goes first, and each capture opens the way for one of the others. The white king does not get there in time."
       }
     },
     {
@@ -168,8 +168,8 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "A base não tem peão que a defenda.",
-        "en": "The base has no pawn defending it."
+        "pt": "A base não tem peão que a defenda, só peças. Se ela cai, os peões da frente perdem o apoio um a um.",
+        "en": "The base has no pawn to defend it, only pieces. If it falls, the pawns in front lose their support one by one."
       }
     },
     {
@@ -197,18 +197,18 @@
       },
       "options": [
         {
-          "pt": "Sim, quanto antes",
-          "en": "Yes, as soon as possible"
+          "pt": "Sim, porque quem ataca primeiro no centro costuma ficar com a iniciativa",
+          "en": "Yes, because whoever strikes first in the center usually keeps the initiative"
         },
         {
-          "pt": "Não: linhas abertas favorecem quem está mais desenvolvido",
-          "en": "No: open lines favor the better developed side"
+          "pt": "Não: desenvolva as peças antes",
+          "en": "No: develop your pieces first"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Desenvolva primeiro. Romper é bom quando você está pronto e ele não.",
-        "en": "Develop first. Breaking is good when you are ready and they are not."
+        "pt": "Linhas abertas favorecem quem tem mais peças prontas, e agora é ele. Desenvolva primeiro e rompa quando a conta mudar.",
+        "en": "Open lines favor the side with more pieces ready, and right now that is them. Develop first and break when the count changes."
       }
     }
   ]

@@ -41,6 +41,10 @@
         "pt": "O bispo de g6 está cercado pelos próprios peões. Ataque-o com um peão.",
         "en": "The bishop on g6 is hemmed in by its own pawns. Attack it with a pawn."
       },
+      "hint": {
+        "pt": "O peão de g4 defende a casa f5.",
+        "en": "The g4 pawn defends the f5 square."
+      },
       "explain": {
         "pt": "O bispo não tinha para onde ir. Ele levou um peão antes de cair, e você ficou com uma peça a mais.",
         "en": "The bishop had nowhere to go. It grabbed a pawn before falling, and you ended up a piece ahead."
@@ -73,6 +77,10 @@
         "pt": "Você joga de pretas. Cavalo na borda tem poucas casas. Ataque-o com o rei.",
         "en": "You play Black. A knight on the edge has few squares. Attack it with the king."
       },
+      "hint": {
+        "pt": "O cavalo está em b7. Ponha o rei ao lado dele.",
+        "en": "The knight is on b7. Put your king next to it."
+      },
       "explain": {
         "pt": "O peão de b6 vigia a5 e c5, e o rei cobre d6 e d8. Todas as saídas do cavalo estão tomadas.",
         "en": "The pawn on b6 guards a5 and c5, and the king covers d6 and d8. All the knight's exits are taken."
@@ -91,13 +99,13 @@
         "c4"
       ],
       "verify": "none",
-      "hint": {
-        "pt": "Primeiro ataque a dama com o peão c. O avanço para c4 vem no fim.",
-        "en": "First attack the queen with the c-pawn. The push to c4 comes last."
-      },
       "text": {
-        "pt": "Uma armadilha antiga da Ruy Lopez, com você de pretas. Os seus peões vão prender o bispo de b3: ganhe tempo atacando a dama e feche a porta.",
-        "en": "An old trap in the Ruy Lopez, with you as Black. Your pawns will trap the bishop on b3: gain time by attacking the queen, then shut the door."
+        "pt": "Uma armadilha antiga da Abertura Espanhola, também chamada de Ruy Lopez, em que o bispo branco sai cedo para b5. Você joga de pretas. Siga o caminho: [c5] ataca a dama, [Be6] a ataca de novo, [Bd7] bloqueia o xeque e [c4] prende o bispo de b3.",
+        "en": "An old trap from the Ruy Lopez, also called the Spanish Opening, where the white bishop comes out early to b5. You play Black. Follow the path: [c5] attacks the queen, [Be6] attacks it again, [Bd7] blocks the check and [c4] traps the bishop on b3."
+      },
+      "hint": {
+        "pt": "A ordem é [c5], [Be6], [Bd7] e, por fim, [c4].",
+        "en": "The order is [c5], [Be6], [Bd7] and finally [c4]."
       },
       "explain": {
         "pt": "O bispo de b3 ficou cercado pelos próprios peões e pelos seus. Quando os peões pretos avançam em a6, b5 e c5, olhe sempre para o bispo de b3.",
@@ -113,15 +121,15 @@
       "options": [
         {
           "pt": "Nunca passar da metade do tabuleiro",
-          "en": "Never cross the middle of the board"
+          "en": "Never cross the middle of the board at all"
         },
         {
           "pt": "Capturar todo peão que aparecer",
           "en": "Take every pawn on offer"
         },
         {
-          "pt": "Antes de entrar no campo inimigo, ver por onde a peça volta",
-          "en": "Before entering enemy territory, check how the piece gets back"
+          "pt": "Ver antes por onde a peça volta",
+          "en": "Check first how the piece gets back"
         }
       ],
       "answer": 2,
@@ -137,7 +145,7 @@
       ],
       "rating": [
         700,
-        1200
+        1100
       ],
       "count": 4,
       "text": {
@@ -211,8 +219,8 @@
         "en": "The knight gave check on e3. Leave the check while attacking the knight."
       },
       "explain": {
-        "pt": "O cavalo só tinha c4, d1, f1 e casas que você controla. A torre de c1 vigiava as saídas.",
-        "en": "The knight only had squares you control. The rook on c1 was watching its exits."
+        "pt": "O cavalo não tinha casa segura. A torre de c1 cobre c2, c4, d1 e f1, o peão de e4 cobre d5 e f5, e o seu rei cobre g2 e g4.",
+        "en": "The knight had no safe square. The rook on c1 covers c2, c4, d1 and f1, the e4 pawn covers d5 and f5, and your king covers g2 and g4."
       }
     },
     {

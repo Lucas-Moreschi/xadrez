@@ -1,7 +1,7 @@
 {
   "id": "n0-20-relogio-e-etiqueta",
   "level": 0,
-  "order": 20,
+  "order": 23,
   "title": { "pt": "Relógio e etiqueta", "en": "The clock and etiquette" },
   "summary": {
     "pt": "Como funciona o relógio, os ritmos de jogo, a regra da peça tocada, como abandonar ou propor empate e como se comportar.",
@@ -53,7 +53,11 @@
         { "pt": "Rápido", "en": "Rapid" },
         { "pt": "Clássico", "en": "Classical" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Blitz vai de 3 a menos de 10 minutos. Com menos de 3 é bullet, e a partir de 10 é rápido.",
+        "en": "Blitz is from 3 to under 10 minutes. Under 3 is bullet, and from 10 up it is rapid."
+      }
     },
     {
       "type": "choice",
@@ -137,7 +141,7 @@
       "options": [
         { "pt": "Continuar jogando a sério ou abandonar", "en": "Keep playing seriously or resign" },
         { "pt": "Fechar o aplicativo sem dizer nada", "en": "Close the app without a word" },
-        { "pt": "Deixar o tempo correr até acabar", "en": "Let the time run until it is gone" }
+        { "pt": "Deixar o relógio correr até o tempo acabar", "en": "Let the clock run until the time is gone" }
       ],
       "answer": 0,
       "explain": {
@@ -158,21 +162,24 @@
         { "pt": "3 minutos para um jogador e 2 para o outro", "en": "3 minutes for one player and 2 for the other" },
         { "pt": "3 partidas de 2 minutos", "en": "3 games of 2 minutes" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Primeiro os minutos de cada jogador, depois os segundos ganhos a cada lance.",
+        "en": "First the minutes for each player, then the seconds gained with every move."
+      }
     },
     {
-      "type": "choice",
+      "type": "squares",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "answer": ["a3", "c3"],
       "text": {
-        "pt": "Cada jogador tem 1 minuto para a partida inteira. Qual é o nome desse ritmo?",
-        "en": "Each player has 1 minute for the whole game. What is this time control called?"
+        "pt": "Num torneio, no primeiro lance, você pegou de propósito o cavalo de b1. Toque em todas as casas onde pode soltá-lo.",
+        "en": "In a tournament, on move one, you picked up the knight on b1 on purpose. Tap every square where you may put it down."
       },
-      "options": [
-        { "pt": "Clássico", "en": "Classical" },
-        { "pt": "Rápido", "en": "Rapid" },
-        { "pt": "Blitz", "en": "Blitz" },
-        { "pt": "Bullet", "en": "Bullet" }
-      ],
-      "answer": 3
+      "explain": {
+        "pt": "Peça tocada, peça jogada: tem que ser esse cavalo. Ele só pode ir para a3 ou c3, porque em d2 há um peão seu.",
+        "en": "Touch a piece, move it: it has to be that knight. It can only go to a3 or c3, because your own pawn is on d2."
+      }
     },
     {
       "type": "choice",
@@ -201,7 +208,7 @@
       },
       "options": [
         { "pt": "As pretas ganham no tempo", "en": "Black wins on time" },
-        { "pt": "Empate, porque um rei sozinho não dá mate", "en": "A draw, because a lone king cannot checkmate" },
+        { "pt": "Empate: rei sozinho não dá mate", "en": "A draw: a lone king cannot mate" },
         { "pt": "As brancas ganham", "en": "White wins" }
       ],
       "answer": 1,
@@ -211,17 +218,18 @@
       }
     },
     {
-      "type": "choice",
+      "type": "move",
+      "fen": "6k1/5ppp/8/4b3/8/5N2/5PPP/6K1 w - - 0 1",
+      "solutions": ["Nxe5"],
+      "verify": "none",
       "text": {
-        "pt": "Num torneio, você toca de propósito numa peça do adversário que pode ser capturada. O que a regra manda?",
-        "en": "In a tournament, you deliberately touch one of your opponent's pieces that can be captured. What does the rule say?"
+        "pt": "Num torneio, você tocou de propósito no bispo preto de e5. Faça o lance que a regra da peça tocada obriga.",
+        "en": "In a tournament, you touched the black bishop on e5 on purpose. Play the move the touch-move rule demands."
       },
-      "options": [
-        { "pt": "Nada, só vale para as suas peças", "en": "Nothing, it only applies to your own pieces" },
-        { "pt": "Você tem que capturar essa peça", "en": "You must capture that piece" },
-        { "pt": "Você perde a vez", "en": "You lose your turn" }
-      ],
-      "answer": 1
+      "explain": {
+        "pt": "Quem toca numa peça do adversário tem que capturá-la, se for possível. O cavalo de f3 é a única peça que alcança e5.",
+        "en": "If you touch an enemy piece you must capture it, if you can. The knight on f3 is the only piece that reaches e5."
+      }
     },
     {
       "type": "choice",
@@ -234,7 +242,11 @@
         { "pt": "Dizer \"arrumo\" antes de tocar na peça", "en": "Say \"I adjust\" before touching the piece" },
         { "pt": "Pedir para o adversário ajeitar", "en": "Ask your opponent to straighten it" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Avisando antes, tocar na peça não obriga você a jogar com ela.",
+        "en": "If you say it first, touching the piece does not force you to move it."
+      }
     },
     {
       "type": "choice",
@@ -245,10 +257,14 @@
       "options": [
         { "pt": "Pensar bastante antes de jogar", "en": "Thinking for a long time before moving" },
         { "pt": "Abandonar uma posição perdida", "en": "Resigning a lost position" },
-        { "pt": "Recusar uma proposta de empate", "en": "Declining a draw offer" },
-        { "pt": "Consultar um programa de xadrez durante a partida", "en": "Consulting a chess program during the game" }
+        { "pt": "Recusar uma proposta de empate do adversário", "en": "Declining a draw offer from your opponent" },
+        { "pt": "Consultar um programa de xadrez", "en": "Consulting a chess program" }
       ],
-      "answer": 3
+      "answer": 3,
+      "explain": {
+        "pt": "Qualquer ajuda de fora durante a partida é trapaça. Depois que ela acaba, analisar com o programa é ótimo.",
+        "en": "Any outside help during the game is cheating. Once it is over, analyzing with a program is great."
+      }
     },
     {
       "type": "choice",
@@ -261,7 +277,11 @@
         { "pt": "Parar o relógio e chamar o árbitro", "en": "Stop the clock and call the arbiter" },
         { "pt": "Não dá para recusar", "en": "You cannot decline" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Jogar já é dizer não, e a partida segue normalmente.",
+        "en": "Playing on already means no, and the game continues as usual."
+      }
     }
   ]
 }

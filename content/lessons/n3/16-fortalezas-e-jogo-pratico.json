@@ -62,9 +62,18 @@
         "en": "You are defending this fortress as Black. What is the plan?"
       },
       "options": [
-        { "pt": "Avançar o peão g para ganhar espaço", "en": "Advance the g-pawn to gain space" },
-        { "pt": "Levar a torre para a primeira fileira e dar xeques", "en": "Take the rook to the first rank and give checks" },
-        { "pt": "Manter o peão em g7 e a torre entre f6 e h6, sem fazer mais nada", "en": "Keep the pawn on g7 and the rook between f6 and h6, doing nothing else" }
+        {
+          "pt": "Avançar o peão g para ganhar espaço e ativar o rei",
+          "en": "Push the g-pawn to gain space and activate the king"
+        },
+        {
+          "pt": "Levar a torre para a primeira fileira e dar xeques",
+          "en": "Bring the rook to the first rank and give checks"
+        },
+        {
+          "pt": "Manter o peão em g7 e a torre entre f6 e h6, sem fazer mais nada",
+          "en": "Keep the pawn on g7 and the rook between f6 and h6, doing nothing else"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -86,9 +95,15 @@
         "en": "You have two minutes left, no increment, in a level, quiet position. What is the best attitude?"
       },
       "options": [
-        { "pt": "Procurar uma combinação para decidir logo", "en": "Look for a combination to decide things at once" },
-        { "pt": "Fazer lances sólidos e rápidos, sem criar fraquezas, e guardar segundos para as ameaças", "en": "Play solid, quick moves, creating no weaknesses, and save seconds for the threats" },
-        { "pt": "Calcular cada lance até o fim, como antes", "en": "Calculate every move to the end, as before" }
+        {
+          "pt": "Procurar uma combinação para decidir a partida logo",
+          "en": "Look for a combination to decide the game right away"
+        },
+        { "pt": "Fazer lances sólidos e rápidos", "en": "Play solid, quick moves" },
+        {
+          "pt": "Calcular cada lance até o fim, como no começo da partida",
+          "en": "Calculate every move to the end, as at the start of the game"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -151,9 +166,15 @@
         "en": "You have lost two online games in a row, the second to a silly blunder, and you feel the urge to play another right away to win the points back. What do you do?"
       },
       "options": [
-        { "pt": "Jogar outra imediatamente, mais rápido e mais agressivo", "en": "Play another immediately, faster and more aggressively" },
-        { "pt": "Trocar para um ritmo mais rápido para recuperar logo", "en": "Switch to a faster time control to recover sooner" },
-        { "pt": "Parar a sessão. Voltar depois de um intervalo, ou no dia seguinte", "en": "Stop the session. Come back after a break, or the next day" }
+        {
+          "pt": "Jogar outra imediatamente, com um estilo mais agressivo",
+          "en": "Play another one immediately, in a more aggressive style"
+        },
+        {
+          "pt": "Trocar para um ritmo mais rápido e recuperar os pontos logo",
+          "en": "Switch to a faster time control and win the points back soon"
+        },
+        { "pt": "Parar e voltar depois de um intervalo", "en": "Stop and come back after a break" }
       ],
       "answer": 2,
       "explain": {
@@ -184,11 +205,24 @@
         "en": "Rook and pawn against queen. What keeps this fortress standing?"
       },
       "options": [
-        { "pt": "O peão em g7 defende a torre, e a torre fecha a sexta fileira para o rei branco", "en": "The pawn on g7 defends the rook, and the rook seals the sixth rank against the white king" },
-        { "pt": "A torre dá xeque perpétuo ao rei branco", "en": "The rook gives perpetual check to the white king" },
-        { "pt": "O peão g vai promover", "en": "The g-pawn is going to promote" }
+        {
+          "pt": "O peão defende a torre, e ela fecha a sexta fileira",
+          "en": "The pawn defends the rook, which closes the sixth rank"
+        },
+        {
+          "pt": "A torre dá xeque perpétuo ao rei branco pela coluna f",
+          "en": "The rook gives perpetual check to the white king along the f-file"
+        },
+        {
+          "pt": "O peão g vai promover antes que as brancas cheguem até ele",
+          "en": "The g-pawn will promote before White can reach it"
+        }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "O rei branco não atravessa a sexta fileira, e sem ele a dama não ganha nada. Se o peão avança, a torre perde o apoio e a fortaleza cai.",
+        "en": "The white king cannot cross the sixth rank, and without it the queen wins nothing. If the pawn advances, the rook loses its support and the fortress falls."
+      }
     },
     {
       "type": "line",
@@ -223,14 +257,20 @@
         "en": "You are a rook up and the opponent still has an attack on your king. What is the priority?"
       },
       "options": [
-        { "pt": "Ganhar mais material", "en": "Win more material" },
-        { "pt": "Trocar as peças atacantes, mesmo devolvendo um pouco de material", "en": "Trade off the attacking pieces, even at the cost of returning a little material" },
+        {
+          "pt": "Ganhar mais material enquanto ele está ocupado com o ataque",
+          "en": "Win more material while your opponent is busy with the attack"
+        },
+        {
+          "pt": "Trocar as peças atacantes, mesmo devolvendo um pouco de material",
+          "en": "Trade off the attacking pieces, even at the cost of returning a little material"
+        },
         { "pt": "Começar o seu próprio ataque do outro lado", "en": "Start your own attack on the other side" }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Converter é tirar as chances do adversário. Sem ataque, a torre a mais ganha sozinha.",
-        "en": "Converting means taking away the opponent's chances. With the attack gone, the extra rook wins by itself."
+        "pt": "Converter é tirar as chances do adversário, mesmo devolvendo um pouco de material. Sem ataque, a torre a mais ganha sozinha.",
+        "en": "Converting means taking away the opponent's chances, even at the cost of a little material. Without an attack, the extra rook wins by itself."
       }
     },
     {
@@ -240,11 +280,18 @@
         "en": "Where is clock time best spent?"
       },
       "options": [
-        { "pt": "Nas recapturas forçadas", "en": "On forced recaptures" },
-        { "pt": "Nos lances de abertura que você já conhece", "en": "On opening moves you already know" },
-        { "pt": "Nos momentos críticos: trocas, sacrifícios e mudanças de estrutura", "en": "At the critical moments: trades, sacrifices and changes of structure" }
+        {
+          "pt": "Nas recapturas forçadas, para não errar a conta",
+          "en": "On forced recaptures, to get the count right"
+        },
+        { "pt": "Nos lances de abertura que você já conhece bem", "en": "On opening moves you already know well" },
+        { "pt": "Nas trocas, sacrifícios e rupturas", "en": "On trades, sacrifices and pawn breaks" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "São esses lances que mudam a posição para o resto da partida. Os óbvios você joga rápido e guarda o tempo para eles.",
+        "en": "Those are the moves that change the position for the rest of the game. Play the obvious ones quickly and save your time for them."
+      }
     },
     {
       "type": "choice",
@@ -257,7 +304,11 @@
         { "pt": "Parar depois de duas derrotas seguidas", "en": "Stop after two losses in a row" },
         { "pt": "Jogar mais rápido depois de cada derrota", "en": "Play faster after each loss" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Duas derrotas seguidas pedem uma pausa. Quem continua irritado joga pior, e as derrotas se acumulam.",
+        "en": "Two losses in a row call for a break. If you go on while annoyed you play worse, and the losses pile up."
+      }
     }
   ]
 }

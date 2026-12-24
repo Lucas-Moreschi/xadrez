@@ -49,9 +49,13 @@
         "pt": "O peão está em d3 e o rei preto o apoia. Só um lance empata.",
         "en": "The pawn is on d3 and the black king supports it. Only one move draws."
       },
+      "hint": {
+        "pt": "Qual é a casa logo à frente do peão de d3?",
+        "en": "Which square is right in front of the d3 pawn?"
+      },
       "explain": {
-        "pt": "O rei bloqueia logo à frente do peão. Qualquer outro lance deixa o rei preto entrar.",
-        "en": "The king blocks right in front of the pawn. Any other move lets the black king in."
+        "pt": "O rei bloqueia na casa logo à frente do peão. Com o rei em e1 ou c1, o rei preto avança ao lado do peão e a promoção fica garantida.",
+        "en": "The king blocks on the square right in front of the pawn. With the king on e1 or c1, the black king advances beside the pawn and the promotion is assured."
       }
     },
     {
@@ -135,21 +139,21 @@
       "options": [
         {
           "pt": "Trocar ou expulsar o bloqueador",
-          "en": "Trade or chase away the blocker"
+          "en": "Trade or drive away the blocker"
         },
         {
-          "pt": "Avançar mesmo assim",
-          "en": "Push anyway"
+          "pt": "Avançar outro peão da mesma ala e esperar",
+          "en": "Push another pawn on the same wing and wait"
         },
         {
-          "pt": "Esquecer o peão",
-          "en": "Forget the pawn"
+          "pt": "Esquecer o peão e jogar na outra ala",
+          "en": "Forget the pawn and play on the other wing"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Um bispo da cor certa ou uma torre costuma resolver.",
-        "en": "A bishop of the right color or a rook usually does the job."
+        "pt": "Quem segura o peão é aquela peça. Um bispo da cor da casa bloqueada, ou uma torre, costuma resolver.",
+        "en": "That piece is what holds the pawn. A bishop on the color of the blocked square, or a rook, usually does the job."
       }
     },
     {
@@ -160,22 +164,22 @@
       },
       "options": [
         {
-          "pt": "Porque vale menos pontos",
-          "en": "Because it is worth fewer points"
+          "pt": "Porque vale menos pontos do que um peão comum",
+          "en": "Because it is worth fewer points than an ordinary pawn"
         },
         {
-          "pt": "Porque para de ameaçar e precisa ser defendido",
-          "en": "Because it stops threatening and needs defending"
+          "pt": "Porque precisa ser defendido",
+          "en": "Because it needs to be defended"
         },
         {
-          "pt": "Porque pode ser promovido",
-          "en": "Because it can be promoted"
+          "pt": "Porque tapa a coluna das torres dele",
+          "en": "Because it blocks the file for the enemy rooks"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Sem avançar, ele é só mais um alvo.",
-        "en": "If it cannot advance, it is just another target."
+        "pt": "Parado, ele deixa de ameaçar, e as suas peças ficam presas à defesa dele. O bloqueador do adversário ainda ganha uma casa segura.",
+        "en": "Once stopped, it threatens nothing, and your pieces are tied to its defence. The enemy blocker also gets a safe square."
       }
     }
   ]

@@ -32,9 +32,13 @@
         "pt": "As pretas oferecem a troca de torres. Conte os peões antes de decidir.",
         "en": "Black offers a rook trade. Count the pawns before deciding."
       },
+      "hint": {
+        "pt": "Imagine o tabuleiro sem as torres: qual rei chega primeiro aos peões do outro?",
+        "en": "Picture the board without the rooks: which king reaches the other side's pawns first?"
+      },
       "explain": {
-        "pt": "Sem as torres, o final de peões está ganho: o seu rei vai para o lado da dama e o peão b decide.",
-        "en": "Without the rooks the pawn ending is won: your king heads to the queenside and the b-pawn decides."
+        "pt": "Sem as torres, os reis decidem. O seu vai para a ala da dama, ganha o peão de a7 e o peão b corre para promover. Com as torres na mesa, a torre preta ainda teria chances de dar xeques e capturar peões.",
+        "en": "Without the rooks, the kings decide. Yours heads for the queenside, wins the a7 pawn, and the b-pawn runs to promote. With rooks on, the black rook would still have chances to give checks and pick up pawns."
       }
     },
     {
@@ -50,8 +54,8 @@
         "en": "You play Black. A simple trade leaves an easy ending. Which one?"
       },
       "explain": {
-        "pt": "Sobram rei e peão contra rei sozinho, com o seu rei na frente do peão. Trocar para um final que você sabe ganhar é técnica pura.",
-        "en": "What is left is king and pawn against a lone king, with your king in front of the pawn. Trading into an ending you know how to win is pure technique."
+        "pt": "A torre preta tomou o peão com xeque e, na recaptura, o seu rei tomou a outra torre. Sobram rei e peão contra rei sozinho, com o seu rei na frente do peão. Trocar para um final que você sabe ganhar é técnica pura.",
+        "en": "The black rook took the pawn with check and, after the recapture, your king took the other rook. What is left is king and pawn against a lone king, with your king in front of the pawn. Trading into an ending you know how to win is pure technique."
       }
     },
     {
@@ -107,22 +111,22 @@
       },
       "options": [
         {
-          "pt": "Para as brancas",
-          "en": "White"
+          "pt": "Para as brancas, que ficam com o cavalo contra a torre",
+          "en": "For White, who keeps the knight against the rook"
         },
         {
-          "pt": "Para as pretas, que se livram da peça ruim",
-          "en": "Black, who gets rid of the bad piece"
+          "pt": "Para as pretas",
+          "en": "For Black"
         },
         {
-          "pt": "Para ninguém",
-          "en": "Nobody"
+          "pt": "Para ninguém: são dois bispos do mesmo valor",
+          "en": "For nobody: the two bishops are worth the same"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Troque a sua peça ruim pela boa dele, nunca o contrário.",
-        "en": "Trade your bad piece for their good one, never the other way around."
+        "pt": "Os dois bispos valem três pontos, mas o de c8 não faz nada atrás de e6 e d5, e o de d3 mira o roque. Troque a sua peça ruim pela boa dele, nunca o contrário.",
+        "en": "Both bishops are worth three points, but the one on c8 does nothing behind e6 and d5, while the one on d3 aims at the castled king. Trade your bad piece for their good one, never the reverse."
       }
     }
   ],
@@ -135,22 +139,22 @@
       },
       "options": [
         {
-          "pt": "Trocar as peças",
-          "en": "Trading pieces"
+          "pt": "Trocar as peças que restam",
+          "en": "Trade the remaining pieces"
         },
         {
           "pt": "Trocar peões",
           "en": "Trading pawns"
         },
         {
-          "pt": "Trocar tudo",
-          "en": "Trading everything"
+          "pt": "Trocar tudo o que aparecer pela frente",
+          "en": "Trade everything that comes up"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Quanto menos peões, mais perto do empate.",
-        "en": "The fewer pawns, the closer to a draw."
+        "pt": "Quanto menos peões, mais perto do empate: se o último sair do tabuleiro, muitas vezes não há como ganhar. Trocar peças faz o contrário, porque deixa o peão a mais decidir.",
+        "en": "The fewer the pawns, the closer to a draw: if the last one leaves the board, there is often no way to win. Trading pieces does the opposite, because it lets the extra pawn decide."
       }
     },
     {
@@ -161,12 +165,12 @@
       },
       "options": [
         {
-          "pt": "Aceite, simplifica",
-          "en": "Accept, it simplifies"
+          "pt": "Aceite: a posição fica mais simples e o seu ataque continua com torre e bispo",
+          "en": "Accept: the position gets simpler and your attack goes on with rook and bishop"
         },
         {
           "pt": "Evite: sem dama o ataque morre",
-          "en": "Avoid it: without the queen the attack dies"
+          "en": "Avoid it: without queens the attack dies"
         },
         {
           "pt": "Tanto faz",
@@ -175,25 +179,29 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "A dama é a principal peça do ataque.",
-        "en": "The queen is the main attacking piece."
+        "pt": "A dama é a principal peça do ataque. Quem se defende é que quer trocá-la, por isso ele ofereceu.",
+        "en": "The queen is the main attacking piece. It is the defender who wants to trade her, which is why they offered."
       }
     },
     {
-      "type": "line",
-      "fen": "8/pR3r2/4k3/4p3/1P2P3/4K3/8/8 w - - 9 53",
-      "moves": [
-        "Rxf7",
-        "Kxf7",
-        "Kd3"
+      "type": "move",
+      "fen": "8/3rk3/8/8/4K3/4P3/8/3R4 w - - 0 1",
+      "solutions": [
+        "Rxd7+"
       ],
       "text": {
-        "pt": "Decida: trocar ou não?",
-        "en": "Decide: trade or not?"
+        "pt": "As torres estão frente a frente e você tem um peão a mais. Decida e jogue.",
+        "en": "The rooks face each other and you are a pawn up. Decide and play."
+      },
+      "wrong": {
+        "Rd5": {
+          "pt": "A torre preta fica viva e segura o empate com xeques. Sem as torres, veja onde o seu rei está em relação ao peão.",
+          "en": "The black rook stays alive and holds the draw with checks. Without the rooks, look at where your king stands relative to the pawn."
+        }
       },
       "explain": {
-        "pt": "O final de peões está ganho.",
-        "en": "The pawn ending is won."
+        "pt": "Sem as torres, o seu rei já está na frente do peão e pisa em d5, e5 ou f5, as casas-chave. O final está ganho. Com as torres no tabuleiro, as pretas empatam.",
+        "en": "Without the rooks, your king is already in front of the pawn and steps onto d5, e5 or f5, the key squares. The ending is won. With rooks on the board, Black draws."
       }
     },
     {
@@ -205,21 +213,21 @@
       "options": [
         {
           "pt": "Trocar uma ou duas peças",
-          "en": "Trade a piece or two"
+          "en": "Trade one or two pieces"
         },
         {
-          "pt": "Evitar qualquer troca",
-          "en": "Avoid all trades"
+          "pt": "Evitar trocas até ganhar espaço",
+          "en": "Avoid trades until you gain space"
         },
         {
-          "pt": "Avançar todos os peões",
-          "en": "Push all the pawns"
+          "pt": "Avançar todos os peões de uma vez",
+          "en": "Advance all the pawns at once"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Com menos peças, elas param de se atrapalhar.",
-        "en": "With fewer pieces, they stop getting in each other's way."
+        "pt": "Com menos peças para acomodar, elas param de se atrapalhar. Avançar tudo só deixa casas fracas atrás dos peões.",
+        "en": "With fewer pieces to house, they stop getting in each other's way. Pushing everything only leaves weak squares behind the pawns."
       }
     },
     {
@@ -235,8 +243,8 @@
         "en": "You play Black. Judge the pawn ending that comes from the trade."
       },
       "explain": {
-        "pt": "O seu rei chega ao peão de g3 primeiro.",
-        "en": "Your king reaches the g3 pawn first."
+        "pt": "Depois da troca, o seu rei chega a e4 e contorna até o peão de g3, que está fixo. O rei branco não consegue defendê-lo e segurar a passagem ao mesmo tempo.",
+        "en": "After the trade, your king reaches e4 and walks around to the g3 pawn, which is fixed. The white king cannot defend it and hold the entrance at the same time."
       }
     }
   ]

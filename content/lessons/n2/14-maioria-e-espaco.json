@@ -40,8 +40,14 @@
         "en": "Both kings are on the kingside. Which majority is worth more in the endgame?"
       },
       "options": [
-        { "pt": "A das pretas: tem mais peões", "en": "Black's: it has more pawns" },
-        { "pt": "A das brancas: o peão passado nasce longe do rei adversário", "en": "White's: the passed pawn is born far from the enemy king" },
+        {
+          "pt": "A das pretas: quatro peões contra três valem mais",
+          "en": "Black's: four pawns against three count for more"
+        },
+        {
+          "pt": "A das brancas: o peão passado nasce longe do rei adversário",
+          "en": "White's: the passed pawn is born far from the enemy king"
+        },
         { "pt": "São iguais", "en": "They are equal" }
       ],
       "answer": 1,
@@ -98,8 +104,11 @@
         "en": "White has more space. Which trading policy suits White?"
       },
       "options": [
-        { "pt": "Evitar trocas de peças: as peças pretas continuam apertadas", "en": "Avoid piece trades: Black's pieces stay cramped" },
-        { "pt": "Trocar tudo o que for possível", "en": "Trade everything possible" },
+        { "pt": "Evitar trocas de peças", "en": "Avoid piece trades" },
+        {
+          "pt": "Trocar tudo o que for possível para chegar logo ao final",
+          "en": "Trade everything possible to reach the endgame quickly"
+        },
         { "pt": "Tanto faz", "en": "It makes no difference" }
       ],
       "answer": 0,
@@ -116,9 +125,15 @@
         "en": "Black to move, with less space. What helps most?"
       },
       "options": [
-        { "pt": "Esperar com lances de peças na oitava fileira", "en": "Wait with piece moves on the eighth rank" },
-        { "pt": "Fechar a posição de vez com c4", "en": "Close the position for good with c4" },
-        { "pt": "Trocar peças e atacar a cadeia de peões, com cxd4 e f6", "en": "Trade pieces and attack the pawn chain, with cxd4 and f6" }
+        { "pt": "Esperar com lances de peças na oitava fileira", "en": "Wait with piece moves along the back rank" },
+        {
+          "pt": "Fechar a posição de vez com [c4] e se defender com calma",
+          "en": "Close the position for good with [c4] and defend calmly"
+        },
+        {
+          "pt": "Trocar peças e atacar a cadeia com [cxd4] e [f6]",
+          "en": "Trade pieces and hit the chain with [cxd4] and [f6]"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -133,8 +148,14 @@
         "en": "Pushing pawns gains space. What is the risk?"
       },
       "options": [
-        { "pt": "Nenhum: quanto mais avançados, melhor", "en": "None: the further advanced, the better" },
-        { "pt": "Peão não volta: as casas atrás dele ficam fracas e ele pode virar alvo", "en": "Pawns do not go back: the squares behind them become weak and the pawn can become a target" },
+        {
+          "pt": "Nenhum: quanto mais avançados os peões, melhor para as peças",
+          "en": "None: the further the pawns go, the better it is for the pieces behind them"
+        },
+        {
+          "pt": "Peão não volta: as casas atrás dele ficam fracas e ele pode virar alvo",
+          "en": "Pawns do not go back: the squares behind them become weak and the pawn can become a target"
+        },
         { "pt": "As peças ficam com casas demais", "en": "The pieces get too many squares" }
       ],
       "answer": 1,
@@ -154,7 +175,7 @@
       },
       "options": [
         { "pt": "Na ala do rei", "en": "On the kingside" },
-        { "pt": "No centro", "en": "In the centre" },
+        { "pt": "No centro", "en": "In the center" },
         { "pt": "Na ala da dama", "en": "On the queenside" }
       ],
       "answer": 2,
@@ -197,11 +218,18 @@
         "en": "Who has more space in the centre and on the queenside?"
       },
       "options": [
-        { "pt": "As brancas: os peões de c4, d5 e e4 estão mais avançados", "en": "White: the pawns on c4, d5 and e4 are further advanced" },
-        { "pt": "As pretas: têm um bispo em g7", "en": "Black: they have a bishop on g7" },
+        { "pt": "As brancas: os peões delas estão mais avançados", "en": "White: their pawns are further advanced" },
+        {
+          "pt": "As pretas: o bispo de g7 domina a grande diagonal inteira",
+          "en": "Black: the bishop on g7 rules the whole long diagonal"
+        },
         { "pt": "Ninguém", "en": "Nobody" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Conte as fileiras atrás dos peões. Os peões brancos chegaram a c4, d5 e e4; o peão preto de d6 mal saiu de casa. O bispo de g7 está tapado pelo próprio peão de e5.",
+        "en": "Count the ranks behind the pawns. White's pawns have reached c4, d5 and e4; the black pawn on d6 has barely left home. The bishop on g7 is blocked by its own pawn on e5."
+      }
     },
     {
       "type": "choice",
@@ -210,11 +238,18 @@
         "en": "You have more space and your opponent offers to trade a pair of knights. In general, what do you do?"
       },
       "options": [
-        { "pt": "Aceitar: toda troca simplifica", "en": "Accept: every trade simplifies" },
-        { "pt": "Evitar a troca e manter as peças dele apertadas", "en": "Avoid the trade and keep his pieces cramped" },
+        {
+          "pt": "Aceitar: toda troca simplifica e favorece quem tem mais espaço",
+          "en": "Accept: every trade simplifies and favors the side with more space"
+        },
+        { "pt": "Evitar a troca: as peças dele seguem apertadas", "en": "Avoid the trade: their pieces stay cramped" },
         { "pt": "Aceitar e oferecer também as damas", "en": "Accept and offer the queens too" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Quem está apertado respira a cada troca. Guarde as peças enquanto o seu espaço incomodar as dele.",
+        "en": "The cramped side breathes with every trade. Keep the pieces on while your space is bothering theirs."
+      }
     },
     {
       "type": "choice",
@@ -227,7 +262,11 @@
         { "pt": "Evitar todas as trocas", "en": "Avoiding all trades" },
         { "pt": "Recuar as peças para a última fileira", "en": "Retreating the pieces to the back rank" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Com menos peças para acomodar, as três fileiras que você tem bastam. Recuar só deixa tudo mais apertado.",
+        "en": "With fewer pieces to house, the three ranks you have are enough. Retreating only makes things tighter."
+      }
     },
     {
       "type": "choice",
@@ -237,11 +276,21 @@
         "en": "Two pawns against one on the queenside. Which white pawn should advance first?"
       },
       "options": [
-        { "pt": "O peão a", "en": "The a-pawn" },
+        {
+          "pt": "O peão a, para atacar logo o peão preto de a7",
+          "en": "The a-pawn, to attack the black pawn on a7 at once"
+        },
         { "pt": "Tanto faz", "en": "Either one" },
-        { "pt": "O peão b: é o candidato, sem peão preto na frente", "en": "The b-pawn: it is the candidate, with no black pawn in front" }
+        {
+          "pt": "O peão b: é o candidato, sem peão preto na frente",
+          "en": "The b-pawn: it is the candidate, with no black pawn in front"
+        }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "O candidato avança primeiro. Se o peão a avançar antes, o peão preto pode travar os dois.",
+        "en": "The candidate goes first. If the a-pawn advances first, the black pawn may hold up both."
+      }
     }
   ]
 }

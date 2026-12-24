@@ -195,7 +195,11 @@
         { "pt": "Uma casa, mas nunca na diagonal", "en": "One square, but never diagonally" },
         { "pt": "Uma casa, em qualquer direção", "en": "One square, in any direction" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "O rei anda para a frente, para trás, para os lados e na diagonal, sempre uma casa por vez.",
+        "en": "The king moves forward, backward, sideways and diagonally, always one square at a time."
+      }
     },
     {
       "type": "choice",

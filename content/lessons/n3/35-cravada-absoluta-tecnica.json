@@ -54,8 +54,8 @@
         "en": "Sacrifice to line up the black queen and king."
       },
       "explain": {
-        "pt": "Com o rei em h7, a dama de h6 ficou cravada na coluna h.",
-        "en": "With the king on h7, the queen on h6 was pinned on the h-file."
+        "pt": "Com o rei em h7, a dama de h6 ficou cravada na coluna h. A torre capturou em h5 atacando-a, e ela não podia sair da coluna.",
+        "en": "With the king on h7, the queen on h6 was pinned on the h-file. The rook captured on h5 attacking it, and it could not leave the file."
       }
     },
     {
@@ -83,22 +83,22 @@
       },
       "options": [
         {
-          "pt": "Capturar em g3 sem que ele recapture",
-          "en": "Capturing on g3 without it recapturing"
+          "pt": "Capturar em g3 de graça",
+          "en": "Capture on g3 for free"
         },
         {
-          "pt": "Capturar o rei",
-          "en": "Capturing the king"
+          "pt": "Atacar o rei diretamente em g1, que ficou sem saída",
+          "en": "Attack the king directly on g1, which has no way out"
         },
         {
-          "pt": "Nada, é só um peão",
-          "en": "Nothing, it is just a pawn"
+          "pt": "Nada: um peão cravado continua defendendo tudo",
+          "en": "Nothing: a pinned pawn still defends everything"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Peão cravado não captura fora da linha da cravada.",
-        "en": "A pinned pawn cannot capture off the line of the pin."
+        "pt": "O peão de f2 parece defender g3, mas não pode capturar ali: sairia da diagonal e abriria xeque no próprio rei.",
+        "en": "The f2 pawn seems to defend g3, but it cannot capture there: it would leave the diagonal and expose its own king to check."
       }
     },
     {
@@ -160,22 +160,22 @@
       },
       "options": [
         {
-          "pt": "Não, está defendida",
-          "en": "No, it is defended"
+          "pt": "Não: com a defesa do peão, a torre está segura",
+          "en": "No: with the pawn's defence, the rook is safe"
         },
         {
-          "pt": "Só se for xeque",
-          "en": "Only if it is check"
+          "pt": "Só se a captura vier com xeque ao rei",
+          "en": "Only if the capture comes with check"
         },
         {
-          "pt": "Sim, a qualidade, porque a torre vale mais que o bispo",
-          "en": "Yes, the exchange, because a rook is worth more than a bishop"
+          "pt": "Sim: bispo por torre é lucro",
+          "en": "Yes: bishop for rook is a profit"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Bispo por torre é lucro mesmo com a recaptura.",
-        "en": "Bishop for rook is a profit even after the recapture."
+        "pt": "A torre vale mais que o bispo. Mesmo que o peão recapture, você ganhou a qualidade.",
+        "en": "The rook is worth more than the bishop. Even if the pawn recaptures, you have won the exchange."
       }
     },
     {

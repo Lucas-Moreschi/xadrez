@@ -48,6 +48,10 @@
         "pt": "Dê o garfo e recolha a peça.",
         "en": "Give the fork and collect the piece."
       },
+      "hint": {
+        "pt": "O rei está em e4 e o bispo em a4. Que casa do cavalo ataca os dois?",
+        "en": "The king is on e4 and the bishop on a4. Which knight square attacks both?"
+      },
       "explain": {
         "pt": "O cavalo foi para c5 com xeque e atacou o bispo de a4. O rei levou um peão, você levou uma peça.",
         "en": "The knight went to c5 with check and hit the a4 bishop. The king took a pawn, you took a piece."
@@ -64,6 +68,10 @@
       "text": {
         "pt": "O peão de e6 parece vigiar d5. Vigia mesmo?",
         "en": "The e6 pawn seems to guard d5. Does it really?"
+      },
+      "hint": {
+        "pt": "O cavalo de c3 alcança d5, e o peão de e6 não pode capturar.",
+        "en": "The c3 knight reaches d5, and the e6 pawn cannot capture."
       },
       "explain": {
         "pt": "O peão está cravado: atrás dele está o rei e, na mesma coluna, a sua torre. Por isso o garfo funciona.",
@@ -82,6 +90,10 @@
         "pt": "Você joga de pretas. O cavalo está no centro. Procure a casa que ataca rei e torre.",
         "en": "You play Black. Your knight is in the center. Find the square that hits king and rook."
       },
+      "hint": {
+        "pt": "Os alvos são g1 e c1.",
+        "en": "The targets are g1 and c1."
+      },
       "explain": {
         "pt": "De e2 o cavalo ataca g1 e c1.",
         "en": "From e2 the knight attacks g1 and c1."
@@ -99,8 +111,8 @@
           "en": "Check is worth a point"
         },
         {
-          "pt": "O adversário tem que cuidar do rei e não salva a outra peça",
-          "en": "The opponent must deal with the king and cannot save the other piece"
+          "pt": "Primeiro ele tem que salvar o rei",
+          "en": "They have to save the king first"
         },
         {
           "pt": "O cavalo não pode ser capturado",
@@ -109,8 +121,8 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "Mas confira antes se a casa do garfo está mesmo segura.",
-        "en": "But first check that the forking square is really safe."
+        "pt": "Enquanto ele cuida do rei, você captura a outra peça. Mas confira antes se a casa do garfo está mesmo segura.",
+        "en": "While they look after the king, you capture the other piece. But first check that the forking square is really safe."
       }
     },
     {
@@ -196,6 +208,23 @@
       "explain": {
         "pt": "De c7 o cavalo alcança a8. A outra casa que ataca a8 é b6, mas de b5 ele não chega lá em um lance.",
         "en": "From c7 the knight reaches a8. The other square that hits a8 is b6, but from b5 it cannot get there in one move."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/2b5/8/p2p2kp/P2N4/2P2KP1/8/8 w - - 9 44",
+      "moves": [
+        "Ne6+",
+        "Kf6",
+        "Nxc7"
+      ],
+      "text": {
+        "pt": "O bispo de c7 está solto. Dê o garfo e capture-o.",
+        "en": "The bishop on c7 is loose. Give the fork and capture it."
+      },
+      "explain": {
+        "pt": "De e6 o cavalo ataca o rei em g5 e o bispo em c7.",
+        "en": "From e6 the knight attacks the king on g5 and the bishop on c7."
       }
     }
   ]

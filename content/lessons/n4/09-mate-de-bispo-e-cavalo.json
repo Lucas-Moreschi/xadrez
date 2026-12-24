@@ -19,7 +19,7 @@
     },
     {
       "type": "squares",
-      "fen": "8/8/8/3k4/8/2NBK3/8/8 w - - 0 1",
+      "fen": "8/8/8/4k3/8/2NBK3/8/8 w - - 0 1",
       "answer": ["a8", "h1"],
       "text": {
         "pt": "O bispo branco está em d3. Toque nos dois cantos onde o mate pode ser forçado.",
@@ -67,8 +67,11 @@
       },
       "options": [
         { "pt": "Xeque com o bispo em g6", "en": "Check with the bishop on g6" },
-        { "pt": "Rei para g6, para fechar o canto", "en": "King to g6, to close the corner" },
-        { "pt": "Cavalo a d7 com xeque: a segunda ponta do W", "en": "Knight to d7 with check: the second point of the W" }
+        {
+          "pt": "Rei para g6, para fechar de vez o caminho do canto h8",
+          "en": "King to g6, to shut the way to the h8 corner for good"
+        },
+        { "pt": "Cavalo a d7 com xeque, seguindo o W", "en": "Knight to d7 with check, following the W" }
       ],
       "answer": 2,
       "explain": {
@@ -148,7 +151,10 @@
       "options": [
         { "pt": "Perseguir o rei com xeques, em vez de tirar casas com lances calmos", "en": "Chasing the king with checks instead of taking squares away with quiet moves" },
         { "pt": "Usar o rei cedo demais", "en": "Using the king too early" },
-        { "pt": "Deixar o bispo longe do rei adversário", "en": "Keeping the bishop far from the enemy king" }
+        {
+          "pt": "Deixar o bispo longe do rei adversário, em vez de colado nele",
+          "en": "Keeping the bishop far from the enemy king instead of right next to it"
+        }
       ],
       "answer": 0,
       "explain": {
@@ -188,7 +194,7 @@
   "test": [
     {
       "type": "squares",
-      "fen": "8/8/8/4k3/8/2BNK3/8/8 w - - 0 1",
+      "fen": "8/8/8/3k4/8/2BNK3/8/8 w - - 0 1",
       "answer": ["a1", "h8"],
       "text": {
         "pt": "O bispo branco está em c3. Toque nos dois cantos onde o mate pode ser forçado.",
@@ -204,14 +210,22 @@
       "fen": "8/8/8/8/7N/8/5K2/5B1k w - - 0 1",
       "moves": ["Bg2+", "Kh2", "Nf3#"],
       "verify": "mate",
-      "text": { "pt": "Mate em dois lances.", "en": "Mate in two moves." }
+      "text": { "pt": "Mate em dois lances.", "en": "Mate in two moves." },
+      "explain": {
+        "pt": "O bispo expulsa o rei do canto e ainda guarda h1 e h3. O rei branco cobre g1 e g3, e o cavalo dá o mate em f3.",
+        "en": "The bishop drives the king out of the corner and still guards h1 and h3. The white king covers g1 and g3, and the knight mates on f3."
+      }
     },
     {
       "type": "line",
       "fen": "7k/4BK2/8/5N2/8/8/8/8 w - - 0 1",
       "moves": ["Kg6", "Kg8", "Nh6+", "Kh8", "Bf6#"],
       "verify": "mate",
-      "text": { "pt": "Mate em três lances.", "en": "Mate in three moves." }
+      "text": { "pt": "Mate em três lances.", "en": "Mate in three moves." },
+      "explain": {
+        "pt": "O canto h8 é da cor do bispo. O rei em g6 tira g7 e h7, o cavalo em h6 tira g8, e o bispo dá o mate na grande diagonal.",
+        "en": "The h8 corner is the bishop's color. The king on g6 takes g7 and h7, the knight on h6 takes g8, and the bishop mates on the long diagonal."
+      }
     },
     {
       "type": "choice",

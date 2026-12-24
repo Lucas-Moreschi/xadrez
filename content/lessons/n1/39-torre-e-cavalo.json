@@ -31,6 +31,10 @@
         "pt": "A torre já prende o rei na borda. Falta o cavalo.",
         "en": "The rook already locks the king on the edge. Only the knight is missing."
       },
+      "hint": {
+        "pt": "O cavalo de d6 tem um salto que ataca h6.",
+        "en": "The knight on d6 has a jump that attacks h6."
+      },
       "explain": {
         "pt": "O cavalo dá xeque e ainda defende a torre de g7, que cobre g5, g6 e h7.",
         "en": "The knight gives check and also defends the g7 rook, which covers g5, g6 and h7."
@@ -48,6 +52,10 @@
       "text": {
         "pt": "Você joga de pretas. Primeiro empurre o rei para o lado, depois salte.",
         "en": "You play Black. First push the king aside, then jump."
+      },
+      "hint": {
+        "pt": "A torre dá xeque ao lado do rei, protegida pelo bispo de b6.",
+        "en": "The rook gives check next to the king, protected by the bishop on b6."
       },
       "explain": {
         "pt": "A torre em g1 está defendida pelo bispo de b6 e pelo cavalo, e fecha a coluna g.",
@@ -67,6 +75,10 @@
         "pt": "Você joga de pretas. O peão de a3 é o terceiro ajudante.",
         "en": "You play Black. The a3 pawn is the third helper."
       },
+      "hint": {
+        "pt": "A torre dá xeque em b2, protegida pelo peão de a3.",
+        "en": "The rook gives check on b2, protected by the a3 pawn."
+      },
       "explain": {
         "pt": "O peão de a3 defende a torre em b2. O rei ficou no canto, sem casas.",
         "en": "The a3 pawn defends the rook on b2. The king was left in the corner with no squares."
@@ -84,8 +96,8 @@
           "en": "Because the knight is worth more in the endgame"
         },
         {
-          "pt": "Porque nada pode ficar no meio do caminho",
-          "en": "Because nothing can stand in the way"
+          "pt": "Porque ele não pode ser bloqueado",
+          "en": "Because it cannot be blocked"
         },
         {
           "pt": "Porque o rei não captura cavalos",
@@ -174,6 +186,24 @@
       "explain": {
         "pt": "Rei preso numa linha mais xeque nessa linha é o desenho de muitos mates.",
         "en": "A king locked on a line plus a check on that line is the pattern of many mates."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r5/8/8/1K2Nppk/5n2/8/8/4R3 w - - 2 59",
+      "moves": [
+        "Rh1+",
+        "Nh3",
+        "Rxh3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O seu cavalo já cobre casas em volta do rei preto. Mate em dois.",
+        "en": "Your knight already covers squares around the black king. Mate in two."
+      },
+      "explain": {
+        "pt": "A torre fecha a coluna h. O cavalo cobre g4 e g6, e o peão de g5 tapa a saída do próprio rei.",
+        "en": "The rook closes the h-file. The knight covers g4 and g6, and the g5 pawn blocks its own king's exit."
       }
     }
   ]

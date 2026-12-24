@@ -1,14 +1,14 @@
 {
   "id": "n0-25-primeira-partida-completa",
   "level": 0,
-  "order": 25,
+  "order": 21,
   "title": {
-    "pt": "Uma partida, do começo ao mate",
-    "en": "A whole game, from start to mate"
+    "pt": "Pronto para a primeira partida",
+    "en": "Ready for your first game"
   },
   "summary": {
-    "pt": "Abrir, ganhar material, simplificar e dar mate: o caminho de uma partida.",
-    "en": "Open, win material, simplify and mate: the path of a game."
+    "pt": "Abrir, ganhar material, trocar peças e dar mate. No fim, a sua primeira partida guiada.",
+    "en": "Open, win material, trade pieces and give mate. At the end, your guided first game."
   },
   "minutes": 12,
   "skill": "practical",
@@ -16,8 +16,8 @@
     {
       "type": "explain",
       "text": {
-        "pt": "Uma partida simples tem quatro etapas. Tire as peças de casa e faça o roque. Espere o erro e capture o que ficar de graça. Com mais material, troque peças. No fim, dê mate com o que sobrou. Vamos passar por todas.",
-        "en": "A simple game has four stages. Bring your pieces out and castle. Wait for the mistake and capture what is free. With more material, trade pieces. In the end, checkmate with what is left. Let us go through all of them."
+        "pt": "Você já sabe o bastante para jogar uma partida inteira. Ela tem quatro etapas. Tire as peças de casa e faça o roque. Espere o erro e capture o que ficar de graça. Com mais material, troque peças. No fim, dê mate com o que sobrou. Vamos passar por todas, e depois você joga a sua primeira partida guiada.",
+        "en": "You already know enough to play a whole game. It has four stages. Bring your pieces out and castle. Wait for the mistake and capture what is free. With more material, trade pieces. In the end, checkmate with what is left. We will go through all of them, and then you play your guided first game."
       }
     },
     {
@@ -39,9 +39,38 @@
         "pt": "Etapa 1. Peão do rei, cavalo, bispo, roque pequeno e depois o peão d uma casa.",
         "en": "Stage 1. King's pawn, knight, bishop, castle short and then the d-pawn one square."
       },
+      "hint": {
+        "pt": "Os seus lances são [e4], [Nf3], [Bc4], [O-O] e [d3], nessa ordem.",
+        "en": "Your moves are [e4], [Nf3], [Bc4], [O-O] and [d3], in that order."
+      },
       "explain": {
         "pt": "O rei está seguro, o centro está ocupado e o bispo de c1 ganhou uma diagonal.",
         "en": "The king is safe, the center is occupied and the c1 bishop has a diagonal."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Durante a partida, faça três perguntas antes de cada lance. Um: o que o último lance dele ataca? Dois: ele deixou alguma peça de graça? Três: a casa para onde eu vou está segura? Não precisa ver longe. Quem faz isso em todo lance já joga melhor que a maioria dos iniciantes.",
+        "en": "During the game, ask three questions before every move. One: what does their last move attack? Two: did they leave a piece for free? Three: is the square I am going to safe? You do not need to see far ahead. Anyone who does this on every move already plays better than most beginners."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "answer": [
+        "g5",
+        "h4",
+        "d4",
+        "e5"
+      ],
+      "text": {
+        "pt": "Treine a terceira pergunta. O cavalo de f3 pode ir para cinco casas, e em quatro delas ele seria capturado. Toque nessas quatro casas.",
+        "en": "Practice the third question. The knight on f3 can go to five squares, and on four of them it would be captured. Tap those four squares."
+      },
+      "explain": {
+        "pt": "A dama preta ataca g5 e h4. O peão de e5 ataca d4. O cavalo de c6 defende e5. Só g1 é segura, então o melhor é deixar esse cavalo onde está e tirar outra peça.",
+        "en": "The black queen attacks g5 and h4. The e5 pawn attacks d4. The c6 knight defends e5. Only g1 is safe, so the best thing is to leave this knight where it is and bring out another piece."
       }
     },
     {
@@ -53,6 +82,10 @@
       "text": {
         "pt": "Etapa 2. O cavalo preto ficou parado em g4, atacado pelo seu peão. Aproveite.",
         "en": "Stage 2. The black knight stayed on g4, attacked by your pawn. Take advantage."
+      },
+      "hint": {
+        "pt": "O seu peão de h3 captura na diagonal.",
+        "en": "Your h3 pawn captures diagonally."
       },
       "explain": {
         "pt": "O bispo de c8 captura o peão de volta, mas você deu 1 e ganhou 3.",
@@ -67,8 +100,8 @@
       },
       "options": [
         {
-          "pt": "Trocar peças quando a troca for justa",
-          "en": "Trade pieces when the trade is even"
+          "pt": "Trocar peças do mesmo valor",
+          "en": "Trade pieces of the same value"
         },
         {
           "pt": "Evitar toda troca",
@@ -98,6 +131,13 @@
         "pt": "Uma peça fecha uma fileira e a outra dá xeque na seguinte. É a escadinha.",
         "en": "One piece closes a rank and the other checks on the next. It is the ladder."
       }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Agora é a sua vez de jogar. Passe na prova desta lição e toque em Jogar minha primeira partida. Você também a encontra no menu Jogar, no botão Primeira partida guiada. Você joga com as brancas contra o Tico, um bot iniciante, sem relógio e com uma orientação de cada vez. Se perder, tudo bem: todo jogador forte perdeu as primeiras partidas.",
+        "en": "Now it is your turn to play. Pass the test for this lesson and tap Play my first game. You can also find it in the Play menu, on the Guided first game button. You play White against Tico, a beginner bot, with no clock and one tip at a time. If you lose, that is fine: every strong player lost their first games."
+      }
     }
   ],
   "test": [
@@ -109,12 +149,12 @@
       },
       "options": [
         {
-          "pt": "Atacar, desenvolver, rocar",
-          "en": "Attack, develop, castle"
+          "pt": "Atacar com a dama, desenvolver as peças, rocar",
+          "en": "Attack with the queen, develop the pieces, castle"
         },
         {
-          "pt": "Desenvolver e rocar, ganhar material, simplificar, dar mate",
-          "en": "Develop and castle, win material, simplify, mate"
+          "pt": "Desenvolver, ganhar material, dar mate",
+          "en": "Develop, win material, give mate"
         },
         {
           "pt": "Trocar tudo, desenvolver, dar mate",
@@ -173,21 +213,36 @@
       "options": [
         {
           "pt": "Jogar o mais rápido possível",
-          "en": "Play as fast as possible"
+          "en": "Play as fast as you possibly can"
         },
         {
           "pt": "Dar xeque em todo lance",
           "en": "Give check on every move"
         },
         {
-          "pt": "Não deixar o adversário sem lances fora do xeque",
-          "en": "Not leaving your opponent without moves when not in check"
+          "pt": "Não afogar o rei adversário",
+          "en": "Not stalemating the enemy king"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Isso seria afogamento, e a partida terminaria empatada.",
-        "en": "That would be stalemate, and the game would end in a draw."
+        "pt": "Afogar é deixar o rei sem lance e fora do xeque. A partida ganha vira empate.",
+        "en": "Stalemate means leaving the king with no move and not in check. A won game becomes a draw."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqkb1r/ppp2ppp/2np4/4p3/4n3/2N2N2/PPPPBPPP/R1BQ1RK1 w kq - 0 6",
+      "solutions": [
+        "Nxe4"
+      ],
+      "text": {
+        "pt": "O cavalo preto acabou de capturar um peão em e4. Faça a segunda pergunta: ele deixou alguma peça de graça?",
+        "en": "The black knight has just captured a pawn on e4. Ask the second question: did they leave a piece for free?"
+      },
+      "explain": {
+        "pt": "Ninguém defendia o cavalo de e4. Você deu um peão e ganhou um cavalo.",
+        "en": "Nobody defended the knight on e4. You gave up a pawn and won a knight."
       }
     }
   ]

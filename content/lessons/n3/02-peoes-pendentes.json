@@ -106,16 +106,16 @@
       },
       "options": [
         {
-          "pt": "Porque o peão de e3 retoma e fica com um peão passado",
-          "en": "Because the e3 pawn recaptures and becomes a passed pawn"
+          "pt": "Porque o peão de e3 retoma e vira um peão passado muito forte",
+          "en": "Because the e3 pawn recaptures and becomes a very strong passed pawn"
         },
         {
-          "pt": "Porque o peão de c5 está cravado: se ele sair, a dama de a3 captura a dama em e7",
-          "en": "Because the c5 pawn is pinned: if it leaves, the queen on a3 takes the queen on e7"
+          "pt": "Porque o peão de c5 está cravado: a dama de e7 cairia",
+          "en": "Because the c5 pawn is pinned: the queen on e7 would fall"
         },
         {
-          "pt": "Porque a torre de c1 daria xeque em c8",
-          "en": "Because the c1 rook would give check on c8"
+          "pt": "Porque a torre de c1 capturaria em c8 com xeque ao rei",
+          "en": "Because the rook on c1 would capture on c8 with check"
         }
       ],
       "answer": 1,
@@ -192,8 +192,8 @@
       },
       "options": [
         {
-          "pt": "Assim que ele for atacado, para sair da pressão",
-          "en": "As soon as it is attacked, to escape the pressure"
+          "pt": "Assim que um deles for atacado, para sair logo da pressão e ganhar espaço",
+          "en": "As soon as one of them is attacked, to escape the pressure and gain space"
         },
         {
           "pt": "Nunca: eles só servem lado a lado",
@@ -260,16 +260,16 @@
       },
       "options": [
         {
-          "pt": "Atacar na ala do rei com h4 e h5",
-          "en": "Attack on the kingside with h4 and h5"
+          "pt": "Atacar na ala do rei com os peões h4 e h5, sem olhar o centro",
+          "en": "Attack on the kingside with the pawns on h4 and h5, ignoring the center"
         },
         {
           "pt": "Pressionar c5 e d5 com torres e peças menores até provocar um avanço, e então bloquear",
           "en": "Press on c5 and d5 with rooks and minor pieces until one of them advances, then blockade"
         },
         {
-          "pt": "Fechar o centro com e3 e esperar",
-          "en": "Close the centre with e3 and wait"
+          "pt": "Fechar o centro com e3 e esperar o que as pretas vão fazer",
+          "en": "Close the center with e3 and wait to see what Black does"
         }
       ],
       "answer": 1,
@@ -291,12 +291,12 @@
           "en": "Yes: with fewer pieces the pawns are easier to defend"
         },
         {
-          "pt": "Não: as peças dão força à ruptura e ao ataque; sem elas os peões viram alvos",
-          "en": "No: the pieces give power to the break and the attack; without them the pawns become targets"
+          "pt": "Não: sem peças eles viram alvos",
+          "en": "No: without pieces they become targets"
         },
         {
-          "pt": "Tanto faz, a estrutura não muda",
-          "en": "It makes no difference, the structure stays the same"
+          "pt": "Tanto faz: a estrutura de peões continua a mesma",
+          "en": "Either way: the pawn structure stays the same"
         }
       ],
       "answer": 1,
@@ -317,8 +317,8 @@
         "en": "Black's c-pawn has already advanced. Tap the black pawn that was left backward and became White's target."
       },
       "explain": {
-        "pt": "O peão de d5 não pode mais ser defendido por outro peão nem avançar, porque d4 está bloqueada. Bispo, cavalo e torre já olham para ele.",
-        "en": "The d5 pawn can no longer be defended by another pawn or advance, because d4 is blockaded. Bishop, knight and rook are already looking at it."
+        "pt": "O peão de d5 não pode mais ser defendido por outro peão nem avançar, porque d4 está bloqueada. O bispo de g2 e o cavalo de c3 já o atacam, e a dama e a torre esperam na coluna d, atrás do cavalo.",
+        "en": "The d5 pawn can no longer be defended by another pawn, nor can it advance, because d4 is blocked. The bishop on g2 and the knight on c3 already attack it, and the queen and rook wait on the d-file behind the knight."
       }
     },
     {
@@ -337,8 +337,8 @@
           "en": "Because together they control four squares ahead and neither of them is backward"
         },
         {
-          "pt": "Porque assim não podem ser atacados por torres",
-          "en": "Because that way rooks cannot attack them"
+          "pt": "Porque assim as torres adversárias não conseguem atacá-los pela coluna",
+          "en": "Because then the enemy rooks cannot attack them along the file"
         }
       ],
       "answer": 1,

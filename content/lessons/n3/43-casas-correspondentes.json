@@ -48,8 +48,8 @@
       ],
       "answer": 2,
       "explain": {
-        "pt": "O rei branco precisa sair de f5 e larga e4.",
-        "en": "The white king must leave f5 and lets go of e4."
+        "pt": "O rei branco precisa sair de f5 e larga e4. Se a vez fosse das pretas, elas é que perderiam: ninguém quer jogar aqui.",
+        "en": "The white king has to leave f5 and gives up e4. If it were Black's move, Black would lose: nobody wants to move here."
       }
     },
     {
@@ -83,6 +83,10 @@
         "pt": "Agora o rei preto está mais longe, em b4. Qual casa ganha?",
         "en": "Now the black king is farther away, on b4. Which square wins?"
       },
+      "hint": {
+        "pt": "Conte quantos lances o rei preto precisa para chegar a d4.",
+        "en": "Count how many moves the black king needs to reach d4."
+      },
       "explain": {
         "pt": "Ele não consegue chegar a d4 em um lance, então f5 já é segura.",
         "en": "It cannot reach d4 in one move, so f5 is already safe."
@@ -96,16 +100,16 @@
       },
       "options": [
         {
-          "pt": "Contando os peões",
-          "en": "By counting pawns"
+          "pt": "Contando os peões de cada lado do tabuleiro",
+          "en": "Counting the pawns on each side of the board"
         },
         {
-          "pt": "Vendo se o outro rei chega à casa dele no lance seguinte",
-          "en": "By checking whether the other king reaches its square on the next move"
+          "pt": "Vendo se o outro rei alcança a casa dele",
+          "en": "Checking whether the other king reaches its own square"
         },
         {
-          "pt": "Pela cor da casa",
-          "en": "By the color of the square"
+          "pt": "Vendo se a casa tem a mesma cor do peão",
+          "en": "Checking whether the square has the same color as the pawn"
         }
       ],
       "answer": 1,
@@ -138,8 +142,8 @@
         "Kf3"
       ],
       "text": {
-        "pt": "Você joga de pretas. Agora você joga de pretas. A sua casa crítica é f4. Aproxime-se do jeito certo.",
-        "en": "You play Black. Now you play Black. Your critical square is f4. Approach it the right way."
+        "pt": "Agora você joga de pretas, e a sua casa crítica é f4. Aproxime-se do jeito certo.",
+        "en": "Now you play Black, and your critical square is f4. Approach it the right way."
       },
       "explain": {
         "pt": "De f3 você ataca e4. Se o rei branco for a d5, o seu entra em f4.",

@@ -84,7 +84,7 @@
         "en": "Karpov against Korchnoi, 1974. White's idea: [Nxf6+], Black recaptures with [exf6], and [Nh5] threatens mate on g7. Before playing it, falsify. What is Black's defence against [Nh5]?"
       },
       "options": [
-        { "pt": "Tomar o cavalo de h5 com o peão", "en": "Taking the h5 knight with the pawn" },
+        { "pt": "Tomar o cavalo de h5 com o peão de g6", "en": "Taking the h5 knight with the g6 pawn" },
         { "pt": "Recuar o rei para h8", "en": "Stepping back with the king to h8" },
         { "pt": "Xeque de dama em g5, forçando a troca das damas", "en": "A queen check on g5, forcing the queens off" }
       ],
@@ -155,8 +155,11 @@
       },
       "options": [
         { "pt": "A torre toma o cavalo em f7", "en": "The rook takes the knight on f7" },
-        { "pt": "Dama a g3, ameaçando mate em h2", "en": "Queen to g3, threatening mate on h2" },
-        { "pt": "Bispo a h2 com xeque", "en": "Bishop to h2 with check" }
+        { "pt": "Dama a g3, com ameaça em h2", "en": "Queen to g3, with a threat on h2" },
+        {
+          "pt": "Bispo a h2 com xeque, para tirar o rei do canto",
+          "en": "Bishop to h2 with check, to drive the king out"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -229,8 +232,11 @@
       },
       "options": [
         { "pt": "Trocam as damas em d8 e ficam um pouco melhor", "en": "They trade queens on d8 and stand a little better" },
-        { "pt": "Tomam em f7 com o peão, atacando a torre de e8 e deixando a dama onde está", "en": "They take on f7 with the pawn, attacking the e8 rook and leaving the queen where it is" },
-        { "pt": "Retomam em c3 com o peão e a posição fica igual", "en": "They recapture on c3 with the pawn and the position is equal" }
+        { "pt": "Tomam em f7, e a dama fica onde está", "en": "They take on f7, and the queen stays where it is" },
+        {
+          "pt": "Retomam em c3 com o peão, e a posição fica igual depois da troca das damas",
+          "en": "They recapture on c3 with the pawn, and the position is equal once the queens come off"
+        }
       ],
       "answer": 1,
       "explain": {

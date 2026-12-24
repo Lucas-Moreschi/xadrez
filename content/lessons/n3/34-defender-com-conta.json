@@ -81,16 +81,16 @@
       },
       "options": [
         {
-          "pt": "Ter mais peões",
-          "en": "Having more pawns"
+          "pt": "Ter pelo menos um peão a mais do que ele",
+          "en": "Have at least one more pawn than they do"
         },
         {
-          "pt": "Ter tempo no relógio",
-          "en": "Having time on the clock"
+          "pt": "Ter mais tempo no relógio do que o adversário",
+          "en": "Have more time on the clock than the opponent"
         },
         {
-          "pt": "Calcular o final de peões até um resultado claro",
-          "en": "Calculating the pawn ending to a clear result"
+          "pt": "Calcular o final até um resultado claro",
+          "en": "Calculate the ending to a clear result"
         }
       ],
       "answer": 2,
@@ -169,8 +169,8 @@
         "en": "Stay near the pawns. Which king square stops the advance?"
       },
       "explain": {
-        "pt": "De d4 o rei alcança o peão f e continua no centro.",
-        "en": "From d4 the king can reach the f-pawn and stays central."
+        "pt": "Em d4 o rei fica no meio do caminho: alcança o peão preto da coluna f e apoia o avanço do seu. Longe dali, um dos dois lados cairia.",
+        "en": "On d4 the king stands halfway: it reaches the black f-pawn and supports your own advance. Further away, one of the two sides would fall."
       }
     },
     {
@@ -181,16 +181,16 @@
       },
       "options": [
         {
-          "pt": "Quando a sua ameaça vale pelo menos tanto quanto a dele",
-          "en": "When your threat is worth at least as much as theirs"
+          "pt": "Quando a sua ameaça é igual ou maior",
+          "en": "When your threat is equal or bigger"
         },
         {
-          "pt": "Sempre",
-          "en": "Always"
+          "pt": "Sempre, porque atacar é melhor do que ficar defendendo",
+          "en": "Always, because attacking is better than sitting in defence"
         },
         {
-          "pt": "Quando você tem menos tempo",
-          "en": "When you have less time"
+          "pt": "Quando você tem menos tempo no relógio",
+          "en": "When you have less time on the clock"
         }
       ],
       "answer": 0,

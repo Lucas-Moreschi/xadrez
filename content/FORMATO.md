@@ -20,7 +20,7 @@ Modelos prontos e conferidos: `content/lessons/n0/02-torre.json` e `content/less
 {
   "id": "n1-03-espeto",          // n<nível>-<NN>-<assunto>, igual ao nome do arquivo
   "level": 1,
-  "order": 3,                    // o NN do nome do arquivo
+  "order": 3,                    // lugar no curso, sem repetir no nível; pode ser diferente do NN
   "title": { "pt": "O espeto", "en": "The skewer" },          // até 60 caracteres
   "summary": { "pt": "...", "en": "..." },                    // uma frase, até 200 caracteres
   "minutes": 8,                  // tempo estimado, 2 a 30
@@ -30,8 +30,10 @@ Modelos prontos e conferidos: `content/lessons/n0/02-torre.json` e `content/less
 }
 ```
 
-A prova decide se a lição conta como aprendida (80% de acerto de primeira) e é o que o aluno refaz nas revisões.
-Ela precisa cobrir o que a aula ensinou, com posições diferentes das da aula.
+A prova decide se a lição conta como aprendida (80% de acerto de primeira; com 4 ou 5 perguntas, um erro ainda passa) e é
+o que o aluno refaz nas revisões. Ela precisa cobrir o que a aula ensinou, com posições diferentes das da aula.
+O app sorteia a ordem das perguntas e das opções e, nas revisões, troca até duas por exercícios da aula. Por isso cada
+enunciado deve fazer sentido sozinho; o que começa com "A mesma posição" ou "Agora" anda junto com o anterior.
 
 ## Textos
 
@@ -82,6 +84,7 @@ Ela precisa cobrir o que a aula ensinou, com posições diferentes das da aula.
   - `"mate"`: as soluções precisam ser exatamente os lances que dão o mate mais rápido.
   - `"none"`: só confere a legalidade. Use apenas quando o enunciado manda fazer um lance específico
     ("faça o roque pequeno", "dê xeque com a torre de b3") e não quando pergunta "qual é o melhor lance".
+- `depth`: profundidade do motor neste passo, quando a padrão é curta para ver a ideia. Vale também em `line` e `play`.
 - `hint` (dica, aparece depois de um erro), `explain` (aparece depois do acerto) e `wrong` (resposta para um erro específico) são opcionais, mas `explain` é recomendado.
 
 ### line: o aluno joga uma sequência
@@ -117,7 +120,7 @@ Para "onde esta peça pode ir", "qual peça está pendurada" (marque a casa dela
 { "type": "choice", "fen": "...", "text": { ... }, "options": [{ "pt": "...", "en": "..." }, ...], "answer": 0, "explain": { ... } }
 ```
 
-2 a 5 opções de até 160 caracteres. `answer` é o índice da certa (0 é a primeira). `fen`, `arrows` e `squares` são opcionais.
+2 a 5 opções de até 160 caracteres e de tamanho parecido: se a certa é bem mais longa, dá para acertar sem saber. `answer` é o índice da certa (0 é a primeira). `fen`, `arrows` e `squares` são opcionais.
 Varie a posição da resposta certa; não deixe sempre na primeira.
 
 ### collect: uma peça sozinha captura peões parados (só nível 0)

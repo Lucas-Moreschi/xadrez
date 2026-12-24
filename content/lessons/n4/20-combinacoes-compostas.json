@@ -192,8 +192,8 @@
         "en": "Attraction and fork."
       },
       "explain": {
-        "pt": "O rei foi levado para uma casa de garfo.",
-        "en": "The king was led onto a forking square."
+        "pt": "A dama atrai o rei para g7, e o cavalo dá xeque em f5 atacando também a dama de d4. Saldo: uma peça a mais, porque o bispo de g7 já tinha caído.",
+        "en": "The queen draws the king to g7, and the knight checks on f5 while also attacking the queen on d4. Balance: a piece up, because the bishop on g7 had already fallen."
       }
     },
     {
@@ -211,8 +211,8 @@
         "en": "You play Black. Your queen is attacked. Give it up at a profit."
       },
       "explain": {
-        "pt": "O garfo em e2 recuperou a dama.",
-        "en": "The fork on e2 won the queen back."
+        "pt": "A dama saiu levando uma torre, e o cavalo dá xeque em e2 atacando também a dama de c3. Vender caro uma peça atacada só funciona quando o próximo golpe já está pronto.",
+        "en": "The queen left taking a rook with it, and the knight checks on e2 while also attacking the queen on c3. Selling an attacked piece dearly only works when the next blow is ready."
       }
     },
     {
@@ -223,12 +223,12 @@
       },
       "options": [
         {
-          "pt": "Depois de três lances",
-          "en": "After three moves"
+          "pt": "Depois de três lances, porque mais que isso ninguém consegue ver com segurança",
+          "en": "After three moves, because nobody can reliably see further than that"
         },
         {
-          "pt": "Quando a posição está calma: sem xeques, capturas ou ameaças imediatas",
-          "en": "When the position is quiet: no checks, captures or immediate threats"
+          "pt": "Quando não há mais xeques, capturas nem ameaças",
+          "en": "When there are no more checks, captures or threats"
         },
         {
           "pt": "Quando você ganhou uma peça",

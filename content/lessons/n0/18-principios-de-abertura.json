@@ -1,11 +1,11 @@
 {
   "id": "n0-18-principios-de-abertura",
   "level": 0,
-  "order": 18,
+  "order": 19,
   "title": { "pt": "Princípios de abertura", "en": "Opening principles" },
   "summary": {
     "pt": "Como começar bem qualquer partida: ocupe o centro, tire cavalos e bispos, faça o roque cedo e deixe a dama em casa.",
-    "en": "How to start any game well: take the centre, bring out knights and bishops, castle early and keep the queen at home."
+    "en": "How to start any game well: take the center, bring out knights and bishops, castle early and keep the queen at home."
   },
   "minutes": 10,
   "skill": "openings",
@@ -16,7 +16,7 @@
       "squares": ["d4", "e4", "d5", "e5"],
       "text": {
         "pt": "A abertura são os primeiros lances da partida, quando as peças ainda estão em casa. Você não precisa decorar nada. Bastam três tarefas: controlar o centro, colocar as peças em jogo e proteger o rei. O centro são as quatro casas marcadas: d4, e4, d5 e e5. Uma peça no centro alcança o tabuleiro todo. Por isso a partida começa com um peão central andando duas casas.",
-        "en": "The opening is the first moves of the game, while the pieces are still at home. You do not need to memorise anything. Three jobs are enough: control the centre, bring your pieces into play and protect your king. The centre is the four marked squares: d4, e4, d5 and e5. A piece in the centre reaches the whole board. That is why the game starts with a centre pawn moving two squares."
+        "en": "The opening is the first moves of the game, while the pieces are still at home. You do not need to memorise anything. Three jobs are enough: control the center, bring your pieces into play and protect your king. The center is the four marked squares: d4, e4, d5 and e5. A piece in the center reaches the whole board. That is why the game starts with a center pawn moving two squares."
       }
     },
     {
@@ -35,16 +35,17 @@
       "answer": 2,
       "explain": {
         "pt": "O peão em e4 ocupa uma casa do centro, ataca outra, d5, e abre caminho para o bispo de f1 e para a dama. Os lances na borda não fazem nada disso.",
-        "en": "The pawn on e4 takes one centre square, attacks another, d5, and opens the way for the f1 bishop and the queen. The moves on the edge do none of that."
+        "en": "The pawn on e4 takes one center square, attacks another, d5, and opens the way for the f1 bishop and the queen. The moves on the edge do none of that."
       }
     },
     {
       "type": "explain",
       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "orientation": "w",
       "arrows": ["g1f3", "f1c4"],
       "text": {
         "pt": "Desenvolver é tirar uma peça da casa inicial e colocá-la numa casa onde ela trabalha. Na abertura, desenvolva os cavalos e os bispos, de preferência olhando para o centro: cavalos em f3 e c3, bispos em c4 ou b5, por exemplo. A cada lance, uma peça nova. Aqui as brancas jogaram um peão central, um cavalo e um bispo em três lances.",
-        "en": "To develop is to take a piece off its starting square and put it where it does some work. In the opening, develop your knights and bishops, ideally looking at the centre: knights on f3 and c3, bishops on c4 or b5, for example. A new piece every move. Here White has played a centre pawn, a knight and a bishop in three moves."
+        "en": "To develop is to take a piece off its starting square and put it where it does some work. In the opening, develop your knights and bishops, ideally looking at the center: knights on f3 and c3, bishops on c4 or b5, for example. A new piece every move. Here White has played a center pawn, a knight and a bishop in three moves."
       }
     },
     {
@@ -72,11 +73,15 @@
       "verify": "none",
       "text": {
         "pt": "Terceira tarefa: o rei. No centro ele fica na linha de fogo quando as colunas se abrem. Os cavalos e um bispo já saíram. Faça o roque.",
-        "en": "Job three: the king. In the centre it stands in the line of fire once the files open. The knights and a bishop are already out. Castle."
+        "en": "Job three: the king. In the center it stands in the line of fire once the files open. The knights and a bishop are already out. Castle."
+      },
+      "hint": {
+        "pt": "Leve o rei duas casas para a direita, até g1.",
+        "en": "Take the king two squares to the right, to g1."
       },
       "explain": {
         "pt": "O rei ficou protegido atrás dos peões e a torre veio para perto do centro. Tente rocar nos primeiros dez lances.",
-        "en": "The king is safe behind its pawns and the rook has come toward the centre. Try to castle within the first ten moves."
+        "en": "The king is safe behind its pawns and the rook has come toward the center. Try to castle within the first ten moves."
       }
     },
     {
@@ -84,8 +89,8 @@
       "fen": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 2 5",
       "arrows": ["h5f3"],
       "text": {
-        "pt": "Dois erros comuns. O primeiro é mover a mesma peça duas vezes enquanto as outras estão em casa. O segundo é tirar a dama cedo. Ela vale muito, então qualquer peça menor que a ataca a obriga a fugir. Aqui a dama branca saiu no segundo lance e já andou duas vezes. As pretas a atacaram com um peão e, enquanto ela fugia, desenvolveram os dois cavalos. Cada lance perdido assim chama-se um tempo.",
-        "en": "Two common mistakes. The first is moving the same piece twice while the others are still at home. The second is bringing the queen out early. It is worth a lot, so any lesser piece that attacks it forces it to run. Here the white queen came out on move two and has already moved twice. Black attacked it with a pawn and, while it ran, developed both knights. Each move lost like this is called a tempo."
+        "pt": "Dois erros comuns. O primeiro é mover a mesma peça duas vezes enquanto as outras estão em casa. O segundo é tirar a dama cedo. Ela vale muito, então, quando uma peça que vale menos a ataca, ela tem que fugir. Aqui a dama branca saiu no segundo lance e já andou duas vezes. As pretas a atacaram com um peão e, enquanto ela fugia, desenvolveram os dois cavalos. Cada lance perdido assim chama-se um tempo.",
+        "en": "Two common mistakes. The first is moving the same piece twice while the others are still at home. The second is bringing the queen out early. It is worth a lot, so when a piece worth less attacks it, it has to run. Here the white queen came out on move two and has already moved twice. Black attacked it with a pawn and, while it ran, developed both knights. Each move lost like this is called a tempo."
       }
     },
     {
@@ -137,15 +142,15 @@
       ],
       "answer": 2,
       "explain": {
-        "pt": "O cavalo de b1 ainda estava em casa. Fazer o roque também seria um bom lance aqui.",
-        "en": "The knight on b1 was still at home. Castling would also be a good move here."
+        "pt": "O cavalo de b1 ainda estava em casa. O bispo já tinha saído, e movê-lo de novo gasta um lance. Fazer o roque também seria bom aqui.",
+        "en": "The knight on b1 was still at home. The bishop was already out, and moving it again wastes a move. Castling would also be good here."
       }
     },
     {
       "type": "explain",
       "text": {
         "pt": "Resumo para os primeiros lances de qualquer partida. Um: peão central duas casas. Dois: cavalos e bispos para fora, uma peça nova por lance. Três: roque. Quatro: só então a dama e as torres. Antes de cada lance de abertura, pergunte: este lance ajuda o centro, desenvolve uma peça ou protege o meu rei? Se a resposta for não, procure outro. A exceção é quando o adversário deixa uma peça para capturar de graça.",
-        "en": "A summary for the first moves of any game. One: a centre pawn two squares. Two: knights and bishops out, a new piece every move. Three: castle. Four: only then the queen and the rooks. Before every opening move, ask: does this move help the centre, develop a piece or protect my king? If the answer is no, look for another. The exception is when your opponent leaves a piece to be captured for free."
+        "en": "A summary for the first moves of any game. One: a center pawn two squares. Two: knights and bishops out, a new piece every move. Three: castle. Four: only then the queen and the rooks. Before every opening move, ask: does this move help the center, develop a piece or protect my king? If the answer is no, look for another. The exception is when your opponent leaves a piece to be captured for free."
       }
     }
   ],
@@ -154,8 +159,8 @@
       "type": "choice",
       "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
       "text": {
-        "pt": "Você joga com as pretas. Qual resposta segue os princípios?",
-        "en": "You are Black. Which reply follows the principles?"
+        "pt": "Você joga com as pretas, que agora estão embaixo. Qual resposta segue os princípios?",
+        "en": "You are Black, now at the bottom of the board. Which reply follows the principles?"
       },
       "options": [
         { "pt": "[e5]", "en": "[e5]" },
@@ -166,7 +171,7 @@
       "answer": 0,
       "explain": {
         "pt": "O peão em e5 ocupa o centro e abre caminho para o bispo e a dama.",
-        "en": "The pawn on e5 takes the centre and opens the way for the bishop and the queen."
+        "en": "The pawn on e5 takes the center and opens the way for the bishop and the queen."
       }
     },
     {
@@ -175,7 +180,11 @@
       "answer": ["d4", "e4", "d5", "e5"],
       "text": {
         "pt": "Toque nas quatro casas do centro.",
-        "en": "Tap the four centre squares."
+        "en": "Tap the four center squares."
+      },
+      "explain": {
+        "pt": "O centro são d4, e4, d5 e e5, as quatro casas do meio do tabuleiro.",
+        "en": "The center is d4, e4, d5 and e5, the four squares in the middle of the board."
       }
     },
     {
@@ -194,7 +203,7 @@
       "answer": 3,
       "explain": {
         "pt": "O cavalo em f3 olha para o centro e prepara o roque. A dama sai cedo demais em d3, e o rei em d2 perde o roque.",
-        "en": "The knight on f3 looks at the centre and prepares castling. The queen comes out too early on d3, and the king on d2 gives up castling."
+        "en": "The knight on f3 looks at the center and prepares castling. The queen comes out too early on d3, and the king on d2 gives up castling."
       }
     },
     {
@@ -243,10 +252,14 @@
       },
       "options": [
         { "pt": "Porque a regra proíbe mover a dama antes do roque", "en": "Because the rules forbid moving the queen before castling" },
-        { "pt": "Porque peças menores a atacam e você perde lances fugindo", "en": "Because lesser pieces attack it and you lose moves running away" },
+        { "pt": "Porque ela é atacada e você perde lances fugindo", "en": "Because it gets attacked and you lose moves running" },
         { "pt": "Porque a dama só anda bem no final", "en": "Because the queen only moves well in the endgame" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "A dama vale 9, então ela foge de quase tudo. Cada fuga é um lance em que o adversário tira mais uma peça de casa.",
+        "en": "The queen is worth 9, so it runs from almost everything. Each time it runs, your opponent brings out another piece."
+      }
     },
     {
       "type": "choice",
@@ -263,7 +276,7 @@
       "answer": 0,
       "explain": {
         "pt": "O roque protege o rei e põe a torre em jogo. [Ke2] deixa o rei no centro e acaba com o direito de rocar.",
-        "en": "Castling protects the king and brings the rook into play. [Ke2] leaves the king in the centre and ends the right to castle."
+        "en": "Castling protects the king and brings the rook into play. [Ke2] leaves the king in the center and ends the right to castle."
       }
     }
   ]

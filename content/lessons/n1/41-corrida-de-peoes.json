@@ -16,6 +16,7 @@
     {
       "type": "explain",
       "fen": "8/3k4/4p1K1/6P1/3p3P/8/8/8 b - - 0 1",
+      "orientation": "w",
       "arrows": [
         "d4d1",
         "g5g8"
@@ -39,6 +40,10 @@
         "pt": "Você joga de pretas. Conte e corra.",
         "en": "You play Black. Count and run."
       },
+      "hint": {
+        "pt": "O peão de d4 precisa de três lances. Não pare.",
+        "en": "The d4 pawn needs three moves. Do not stop."
+      },
       "explain": {
         "pt": "Você promoveu quando o peão branco ainda estava em g6.",
         "en": "You promoted while the white pawn was still on g6."
@@ -55,6 +60,10 @@
       "text": {
         "pt": "Você joga de pretas. O rei branco está em a8. O que isso faz com o peão dele?",
         "en": "You play Black. The white king is on a8. What does that do to its pawn?"
+      },
+      "hint": {
+        "pt": "O peão de b4 corre livre. Avance.",
+        "en": "The b4 pawn runs free. Push it."
       },
       "explain": {
         "pt": "O rei tapa a casa de promoção do próprio peão. O seu corre livre.",
@@ -75,6 +84,10 @@
         "pt": "Rei preto por perto. Abra caminho com os peões.",
         "en": "The black king is near. Open the way with your pawns."
       },
+      "hint": {
+        "pt": "Comece pelo peão de e5.",
+        "en": "Start with the e5 pawn."
+      },
       "explain": {
         "pt": "A troca em e6 criou um peão passado que o rei não alcança.",
         "en": "The trade on e6 created a passed pawn the king cannot catch."
@@ -88,8 +101,8 @@
       },
       "options": [
         {
-          "pt": "Se a sua promoção dá xeque ou cobre a casa de promoção dele",
-          "en": "Whether your promotion gives check or covers their queening square"
+          "pt": "Se a sua promoção dá xeque",
+          "en": "Whether your promotion gives check"
         },
         {
           "pt": "Quem tem mais peões na outra ala",
@@ -102,8 +115,8 @@
       ],
       "answer": 0,
       "explain": {
-        "pt": "Chegar um lance antes só ganha se a nova dama aproveitar esse lance.",
-        "en": "Arriving one move earlier only wins if the new queen can use that move."
+        "pt": "Promover com xeque, ou cobrindo a casa de promoção dele, aproveita o lance que você tem de vantagem. Sem isso, os dois fazem dama e a partida continua.",
+        "en": "Promoting with check, or covering their queening square, makes use of the move you are ahead. Without that, both sides get a queen and the game goes on."
       }
     },
     {
@@ -195,14 +208,33 @@
           "en": "No, the white king covers g1"
         },
         {
-          "pt": "Não, o peão está cravado",
-          "en": "No, the pawn is pinned"
+          "pt": "Não, porque o peão está cravado",
+          "en": "No, because the pawn is pinned"
         }
       ],
       "answer": 1,
       "explain": {
         "pt": "O rei de h2 captura em g1. Peão sem apoio na penúltima fileira costuma cair.",
         "en": "The h2 king captures on g1. An unsupported pawn on the second-to-last rank usually falls."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/P7/3pk1K1/8/1P6/8 b - - 0 53",
+      "moves": [
+        "d3",
+        "a6",
+        "d2",
+        "a7",
+        "d1=Q+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Os dois peões estão a três lances da promoção, e a vez é sua. Corra.",
+        "en": "You play Black. Both pawns are three moves from promotion, and it is your turn. Run."
+      },
+      "explain": {
+        "pt": "Você promoveu primeiro e com xeque. As brancas gastam o lance com o rei e não chegam a promover em paz.",
+        "en": "You promoted first and with check. White spends the move on the king and does not get to promote in peace."
       }
     }
   ]

@@ -230,8 +230,8 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "O peão é o atacante mais barato, e a peça não pode fugir.",
-        "en": "The pawn is the cheapest attacker, and the piece cannot run."
+        "pt": "O peão é o atacante mais barato: a peça cravada não pode fugir, e trocá-la por um peão é sempre lucro.",
+        "en": "A pawn is the cheapest attacker: the pinned piece cannot run, and trading it for a pawn is always a profit."
       }
     }
   ]

@@ -204,8 +204,8 @@
         "en": "Pawn against pawn. Who arrives with more force?"
       },
       "explain": {
-        "pt": "Com dois peões na sétima, o cavalo não segura os dois.",
-        "en": "With two pawns on the seventh, the knight cannot hold both."
+        "pt": "Com b7 e c7 lado a lado, o cavalo só segura um. O xeque em a7 não salva nada, porque o rei sai de lado e o peão promove.",
+        "en": "With b7 and c7 side by side, the knight can hold only one. The check on a7 saves nothing: the king steps away and the pawn queens."
       }
     },
     {
@@ -223,8 +223,8 @@
         "en": "You are in check. Find the right king square."
       },
       "explain": {
-        "pt": "O rei atacou o cavalo, e depois dele o peão promoveu.",
-        "en": "The king attacked the knight, and after it fell the pawn promoted."
+        "pt": "O rei sai do xeque atacando o cavalo, que está preso à defesa de b8. Com ele fora, o peão promove. Fugir para o canto deixava as pretas empatar.",
+        "en": "The king leaves the check while attacking the knight, which is tied to guarding b8. With it gone, the pawn queens. Running to the corner let Black escape."
       }
     },
     {

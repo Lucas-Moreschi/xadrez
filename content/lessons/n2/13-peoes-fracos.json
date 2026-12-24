@@ -91,8 +91,11 @@
         "en": "Black to move, against the isolated pawn on d4. What is the safest plan?"
       },
       "options": [
-        { "pt": "Capturar o peão já: [Nxd4]", "en": "Capture the pawn at once: [Nxd4]" },
-        { "pt": "Levar um cavalo a d5, na frente do peão, e depois trocar peças", "en": "Bring a knight to d5, in front of the pawn, and then trade pieces" },
+        {
+          "pt": "Capturar o peão já com [Nxd4], porque ele está atacado duas vezes",
+          "en": "Take the pawn now with [Nxd4], because it is attacked twice"
+        },
+        { "pt": "Pôr um cavalo em d5 e depois trocar peças", "en": "Put a knight on d5 and then trade pieces" },
         { "pt": "Avançar os peões da ala do rei", "en": "Push the kingside pawns" }
       ],
       "answer": 1,
@@ -108,8 +111,14 @@
         "en": "You are playing against an isolated pawn. Whom do piece trades help?"
       },
       "options": [
-        { "pt": "Você: com menos peças, a atividade que compensava a fraqueza desaparece", "en": "You: with fewer pieces, the activity that made up for the weakness disappears" },
-        { "pt": "O dono do peão: fica mais fácil defendê-lo", "en": "The pawn's owner: it becomes easier to defend" },
+        {
+          "pt": "Você: com menos peças, a atividade que compensava a fraqueza desaparece",
+          "en": "You: with fewer pieces, the activity that made up for the weakness disappears"
+        },
+        {
+          "pt": "O dono do peão: com menos peças, fica mais fácil defendê-lo",
+          "en": "The owner of the pawn: with fewer pieces it is easier to defend"
+        },
         { "pt": "Ninguém", "en": "Nobody" }
       ],
       "answer": 0,
@@ -128,8 +137,14 @@
       },
       "options": [
         { "pt": "Com um peão: avançar b4 e trocar", "en": "With a pawn: push b4 and trade" },
-        { "pt": "Não precisa: peão dobrado se perde sozinho", "en": "No need: doubled pawns fall by themselves" },
-        { "pt": "Com peças: o cavalo vai a a4 ou e4 e ataca c5", "en": "With pieces: the knight goes to a4 or e4 and hits c5" }
+        {
+          "pt": "Não precisa atacar: peão dobrado e isolado acaba caindo sozinho",
+          "en": "No need to attack: a doubled, isolated pawn ends up falling by itself"
+        },
+        {
+          "pt": "Com peças: o cavalo vai a a4 ou e4 e ataca c5",
+          "en": "With pieces: the knight goes to a4 or e4 and attacks c5"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -153,7 +168,11 @@
       "type": "squares",
       "fen": "r2q1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1P2/PPP2P1P/R1BQ1RK1 w - - 0 1",
       "answer": ["f2", "f3"],
-      "text": { "pt": "Toque nos peões dobrados.", "en": "Tap the doubled pawns." }
+      "text": { "pt": "Toque nos peões dobrados.", "en": "Tap the doubled pawns." },
+      "explain": {
+        "pt": "Os dois peões da coluna f. O de g foi parar em f3 depois de uma troca, e a coluna g ficou semiaberta na frente do rei.",
+        "en": "The two pawns on the f-file. The g-pawn ended up on f3 after a trade, leaving the g-file half-open in front of the king."
+      }
     },
     {
       "type": "squares",
@@ -189,7 +208,7 @@
       },
       "options": [
         { "pt": "A dama", "en": "The queen" },
-        { "pt": "A torre", "en": "The rook" },
+        { "pt": "A torre, porque defende na coluna", "en": "The rook, because it guards along the file" },
         { "pt": "O cavalo", "en": "The knight" }
       ],
       "answer": 2,
@@ -205,11 +224,21 @@
         "en": "Why is an isolated pawn considered weak?"
       },
       "options": [
-        { "pt": "Porque não pode avançar", "en": "Because it cannot advance" },
-        { "pt": "Porque nenhum peão o defende e a casa da frente vira posto avançado do adversário", "en": "Because no pawn defends it and the square in front becomes an enemy outpost" },
+        {
+          "pt": "Porque não pode avançar enquanto houver peças no tabuleiro",
+          "en": "Because it cannot advance while there are pieces on the board"
+        },
+        {
+          "pt": "Porque nenhum peão o defende e a casa da frente vira posto avançado do adversário",
+          "en": "Because no pawn defends it and the square in front becomes an enemy outpost"
+        },
         { "pt": "Porque vale menos pontos que os outros peões", "en": "Because it is worth fewer points than other pawns" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Sem peões vizinhos, o dono precisa gastar peças na defesa. E a casa da frente vira um posto avançado do adversário.",
+        "en": "With no neighbouring pawns, the owner has to spend pieces on defence. And the square in front becomes an outpost for the opponent."
+      }
     },
     {
       "type": "choice",
@@ -218,11 +247,21 @@
         "en": "Now the isolated pawn is yours, in the middlegame. What do you aim for?"
       },
       "options": [
-        { "pt": "Manter as peças no tabuleiro e usar as colunas abertas para atacar", "en": "Keep pieces on the board and use the open files to attack" },
+        {
+          "pt": "Manter as peças e atacar pelas colunas abertas",
+          "en": "Keep the pieces and attack along the open files"
+        },
         { "pt": "Trocar todas as peças e ir para o final", "en": "Trade all the pieces and head for the endgame" },
-        { "pt": "Colocar todas as peças na defesa do peão", "en": "Put every piece on the pawn's defence" }
+        {
+          "pt": "Colocar todas as peças na defesa do peão, para ele não cair",
+          "en": "Put all the pieces on the defence of the pawn, so it does not fall"
+        }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "O peão isolado dá espaço e linhas abertas. Isso vale enquanto há peças para usar; no final só resta a fraqueza.",
+        "en": "The isolated pawn gives you space and open lines. That counts while there are pieces to use them; in the endgame only the weakness remains."
+      }
     }
   ]
 }

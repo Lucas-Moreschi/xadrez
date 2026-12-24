@@ -122,12 +122,12 @@
         "Qxf2"
       ],
       "text": {
-        "pt": "Você joga de pretas. A dama branca bloqueia em f2 e é defendida pelo rei. E agora?",
-        "en": "You play Black. The white queen blocks on f2, defended by the king. What now?"
+        "pt": "Você joga de pretas. Dê xeque com a dama. As brancas vão cobrir com a dama em f2, defendida pelo rei: tire o rei dali.",
+        "en": "You play Black. Give check with the queen. White will cover with the queen on f2, defended by the king: drag the king away."
       },
       "explain": {
-        "pt": "A torre em h1 tirou o rei da defesa de f2.",
-        "en": "The rook on h1 pulled the king away from defending f2."
+        "pt": "A torre em h1 obrigou o rei a capturá-la e a largar a defesa de f2. Você deu a torre e ganhou a dama.",
+        "en": "The rook on h1 forced the king to capture it and let go of f2. You gave the rook and won the queen."
       }
     },
     {
@@ -157,16 +157,16 @@
       },
       "options": [
         {
-          "pt": "A mais bonita",
-          "en": "The prettiest"
+          "pt": "A mais bonita, porque costuma ser a mais forte",
+          "en": "The prettiest, because it is usually the strongest"
         },
         {
-          "pt": "A que deixa menos respostas ao adversário",
+          "pt": "A que deixa menos respostas",
           "en": "The one that leaves fewer replies"
         },
         {
-          "pt": "A que usa a dama",
-          "en": "The one using the queen"
+          "pt": "A que usa a dama, a peça que mais ataca",
+          "en": "The one that uses the queen, the piece that attacks most"
         }
       ],
       "answer": 1,
@@ -183,16 +183,16 @@
       },
       "options": [
         {
-          "pt": "Zugzwang",
-          "en": "Zugzwang"
+          "pt": "Zugzwang, a obrigação de jogar",
+          "en": "Zugzwang, the duty to move"
         },
         {
-          "pt": "Bloqueio",
-          "en": "Blockade"
+          "pt": "Bloqueio, a peça parada na frente",
+          "en": "Blockade, the piece standing in front"
         },
         {
           "pt": "Sobrecarga",
-          "en": "Overload"
+          "en": "Overloading"
         }
       ],
       "answer": 2,

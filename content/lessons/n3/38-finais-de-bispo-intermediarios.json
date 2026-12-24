@@ -85,12 +85,12 @@
           "en": "A second passed pawn far from the first"
         },
         {
-          "pt": "Um peão passado bloqueado",
-          "en": "A blocked passed pawn"
+          "pt": "Um peão passado, mesmo bloqueado pelo seu rei",
+          "en": "A passed pawn, even one blocked by your king"
         },
         {
-          "pt": "A troca de peões",
-          "en": "Pawn trades"
+          "pt": "A troca de alguns peões na mesma ala",
+          "en": "The trade of some pawns on the same wing"
         }
       ],
       "answer": 0,
@@ -148,8 +148,8 @@
         "en": "You play Black. You have pawns on both wings. Use both sides."
       },
       "explain": {
-        "pt": "O bispo branco correu de um lado para o outro e não deu conta.",
-        "en": "The white bishop ran from side to side and could not cope."
+        "pt": "O bispo branco precisa parar o peão e e o peão a, que correm em lados diferentes. Ele foi de um para o outro, e o peão f chegou para ajudar.",
+        "en": "The white bishop has to stop the e-pawn and the a-pawn, running on different sides. It went from one to the other, and the f-pawn arrived to help."
       }
     },
     {
@@ -177,22 +177,22 @@
       },
       "options": [
         {
-          "pt": "Atrás do peão",
-          "en": "Behind the pawn"
+          "pt": "Atrás do peão, seguindo o avanço dele",
+          "en": "Behind the pawn, following its advance"
         },
         {
           "pt": "Na frente do peão, numa casa que o seu bispo não ataca",
           "en": "In front of the pawn, on a square your bishop does not attack"
         },
         {
-          "pt": "Ao lado do próprio bispo",
-          "en": "Next to its own bishop"
+          "pt": "Ao lado do próprio bispo, para os dois se protegerem",
+          "en": "Next to its own bishop, so that they protect each other"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Dali ninguém o expulsa.",
-        "en": "Nobody can drive it away from there."
+        "pt": "Se a casa é da cor que o seu bispo não alcança, ninguém expulsa o rei dali, e o peão para.",
+        "en": "If the square is of the color your bishop cannot reach, nobody can drive the king away, and the pawn stops."
       }
     }
   ]

@@ -51,8 +51,14 @@
       },
       "options": [
         { "pt": "Jogar a3 e b4 para ganhar espaço na ala da dama", "en": "Play a3 and b4 to gain space on the queenside" },
-        { "pt": "Avançar g4 e g5, expulsar o cavalo de f6 e seguir com h4 e h5", "en": "Push g4 and g5, kick the knight from f6 and follow with h4 and h5" },
-        { "pt": "Trocar as damas em d6 e jogar o final", "en": "Trade queens on d6 and play the endgame" }
+        {
+          "pt": "Avançar g4 e g5, expulsar o cavalo de f6 e seguir com h4 e h5",
+          "en": "Push g4 and g5, kick the knight from f6 and follow with h4 and h5"
+        },
+        {
+          "pt": "Trocar as damas em d6 e jogar o final com mais espaço",
+          "en": "Trade queens on d6 and play the endgame with more space"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -127,8 +133,8 @@
         "en": "The rook is on the square the queen needs. Give the rook away with check."
       },
       "explain": {
-        "pt": "Coluna aberta mais um peão cravado em f6 é mate quase sempre. A torre valeu menos que o tempo: o rei foi atraído para h8 e a dama entrou em h6 com xeque.",
-        "en": "An open file plus a pawn wedged on f6 is nearly always mate. The rook was worth less than the tempo: the king was dragged to h8 and the queen came to h6 with check."
+        "pt": "Coluna h aberta com um peão branco firme em f6 costuma dar em mate, porque ele cobre g7 e tira a fuga do rei. A torre valeu menos que o tempo: o rei foi atraído para h8 e a dama entrou em h6 com xeque.",
+        "en": "An open h-file with a white pawn firmly on f6 often ends in mate, because the pawn covers g7 and takes away the king's escape. The rook was worth less than the tempo: the king was dragged to h8 and the queen came to h6 with check."
       }
     },
     {
@@ -140,9 +146,12 @@
         "en": "White has just played g4 and threatens g5. You are Black. What is the best attitude?"
       },
       "options": [
-        { "pt": "Jogar h6 para impedir g5", "en": "Play h6 to stop g5" },
-        { "pt": "Jogar g6 para fechar a diagonal", "en": "Play g6 to close the diagonal" },
-        { "pt": "Jogar b5 e seguir com o próprio ataque na ala da dama", "en": "Play b5 and get on with your own attack on the queenside" }
+        { "pt": "Jogar h6 para impedir que o peão chegue a g5", "en": "Play h6 to stop the pawn from reaching g5" },
+        {
+          "pt": "Jogar g6 para dar a casa g7 ao rei e fechar a diagonal",
+          "en": "Play g6 to give the king g7 and close the diagonal"
+        },
+        { "pt": "Jogar b5 e atacar na ala da dama", "en": "Play b5 and attack on the queenside" }
       ],
       "answer": 2,
       "explain": {
@@ -157,9 +166,15 @@
         "en": "Opposite-side castling, attacks on both wings. Your opponent leaves a pawn undefended on the wing where you are not attacking. Taking it costs two tempi. What do you ask first?"
       },
       "options": [
-        { "pt": "Quem abre linha contra o rei primeiro se eu gastar esses dois tempos?", "en": "Who opens a line against the king first if I spend those two tempi?" },
-        { "pt": "Com um peão a mais eu ganho o final?", "en": "Will I win the endgame a pawn up?" },
-        { "pt": "A peça que captura fica bem colocada?", "en": "Will the capturing piece be well placed?" }
+        { "pt": "Quem abre linha contra o rei primeiro?", "en": "Who opens a line against the king first?" },
+        {
+          "pt": "Com um peão a mais eu ganho o final de torres?",
+          "en": "With an extra pawn, do I win the rook ending?"
+        },
+        {
+          "pt": "A peça que captura fica bem colocada depois?",
+          "en": "Is the capturing piece well placed afterwards?"
+        }
       ],
       "answer": 0,
       "explain": {
@@ -260,11 +275,24 @@
         "en": "What is a hook in a pawn storm?"
       },
       "options": [
-        { "pt": "Um peão do defensor que avançou e pode ser tocado pelo peão atacante, abrindo uma coluna", "en": "A defender's pawn that has moved and can be hit by the attacking pawn, opening a file" },
-        { "pt": "Um peão atacante que chegou à sexta fileira", "en": "An attacking pawn that has reached the sixth rank" },
-        { "pt": "Uma peça sacrificada na frente do rei", "en": "A piece sacrificed in front of the king" }
+        {
+          "pt": "Um peão do defensor que avançou e pode ser tocado pelo peão atacante, abrindo uma coluna",
+          "en": "A defender's pawn that has moved and can be hit by the attacking pawn, opening a file"
+        },
+        {
+          "pt": "Um peão atacante que chegou à sexta fileira sem ser trocado antes",
+          "en": "An attacking pawn that reached the sixth rank without being traded"
+        },
+        {
+          "pt": "Uma peça sacrificada na frente do rei para abrir a coluna",
+          "en": "A piece sacrificed in front of the king to open the file"
+        }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "O gancho dá ao peão atacante algo para capturar, e a captura abre a coluna para as torres. Por isso não se avançam sem necessidade os peões do próprio roque.",
+        "en": "The hook gives the attacking pawn something to capture, and the capture opens the file for the rooks. That is why you do not push the pawns in front of your own king without need."
+      }
     },
     {
       "type": "line",
@@ -273,6 +301,10 @@
       "text": {
         "pt": "A coluna h já é das brancas e o peão de g5 está encostado. Ache a sequência que deixa o rei preto sem defesa.",
         "en": "The h-file already belongs to White and the g5 pawn has made contact. Find the sequence that leaves the black king defenceless."
+      },
+      "hint": {
+        "pt": "Quem defende as casas pretas em volta do rei? Tire essa peça com xeque.",
+        "en": "Who defends the dark squares around the king? Remove that piece with check."
       },
       "explain": {
         "pt": "O cavalo elimina o bispo de g7, o defensor das casas pretas. O peão em f6 ataca o cavalo de e7 e prepara a entrada da dama em h6.",

@@ -34,8 +34,8 @@
         "en": "Accept and choose the safe square."
       },
       "explain": {
-        "pt": "O rei voltou para g1. A dama e o cavalo ainda não têm um xeque forte.",
-        "en": "The king went back to g1. The queen and knight do not have a strong check yet."
+        "pt": "O rei voltou para g1 e não há xeque seguinte. As pretas ainda recuperam o bispo de e3 pelo cavalo, mas você fica com uma peça a mais.",
+        "en": "The king went back to g1 and there is no follow-up check. Black still trades the knight for the bishop on e3, but you stay a piece up."
       }
     },
     {
@@ -51,8 +51,8 @@
         "en": "You play Black. The white rook captured on d7 with check. Accept and find the escape."
       },
       "explain": {
-        "pt": "Em c6 o rei escapa do xeque. As brancas deram uma torre por um cavalo.",
-        "en": "On c6 the king escapes the check. White gave a rook for a knight."
+        "pt": "Em c6 o rei saiu do xeque e não há outro à vista. As pretas ficam com uma torre a mais. Recusar com o rei em c8 perderia a dama.",
+        "en": "On c6 the king left the check and there is no other in sight. Black is a rook up. Declining with the king to c8 would lose the queen."
       }
     },
     {
@@ -67,18 +67,18 @@
           "en": "When accepting leads to a mate or bigger loss that you can see"
         },
         {
-          "pt": "Sempre, por segurança",
-          "en": "Always, to be safe"
+          "pt": "Sempre, porque o adversário deve ter calculado",
+          "en": "Always, because the opponent must have calculated it"
         },
         {
-          "pt": "Quando o adversário tem mais rating",
-          "en": "When the opponent has a higher rating"
+          "pt": "Quando o adversário tem mais rating do que você",
+          "en": "When the opponent has a higher rating than you"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Decida pelo que você calculou, não pela cara do lance.",
-        "en": "Decide by what you calculated, not by how the move looks."
+        "pt": "Mate, ou uma perda maior que a peça oferecida: isso é motivo. A cara do lance e o rating dele não são. Decida pelo que você calculou.",
+        "en": "Mate, or a loss bigger than the piece on offer: that is a reason. The look of the move and their rating are not. Decide by what you calculated."
       }
     },
     {
@@ -107,8 +107,8 @@
         "Kh1"
       ],
       "text": {
-        "pt": "A dama preta vai dar um xeque. Capture antes e saiba para onde o rei vai.",
-        "en": "The black queen will give a check. Capture first and know where your king goes."
+        "pt": "A dama preta vai dar um xeque. Dá para capturar em e6 mesmo assim? Jogue e escolha a casa do rei.",
+        "en": "The black queen is going to give a check. Can you capture on e6 anyway? Play and choose the king's square."
       },
       "explain": {
         "pt": "O xeque em d4 não levou a nada: em h1 o rei está seguro.",
@@ -124,8 +124,8 @@
         "O-O"
       ],
       "text": {
-        "pt": "As trocas em a2 terminam com a sua torre e o seu rei em casa. O que fazer?",
-        "en": "The trades on a2 leave your king and rook at home. What now?"
+        "pt": "A torre preta está em a2 e as trocas ali vão desmontar a sua ala da dama. Troque e cuide do rei.",
+        "en": "The black rook is on a2 and the trades there will take your queenside apart. Trade and take care of your king."
       },
       "explain": {
         "pt": "O roque pôs o rei em segurança e a torre em jogo num lance só.",
@@ -140,12 +140,12 @@
       },
       "options": [
         {
-          "pt": "O ataque ganha",
-          "en": "The attack wins"
+          "pt": "O ataque ganha, porque o rei perdeu um peão da frente",
+          "en": "The attack wins, because the king has lost a front pawn"
         },
         {
-          "pt": "É empate",
-          "en": "It is a draw"
+          "pt": "É empate, porque a dama sozinha dá xeque perpétuo",
+          "en": "It is a draw, because the queen alone gives perpetual check"
         },
         {
           "pt": "Falta uma peça para o ataque, e você fica com material a mais",
@@ -154,8 +154,8 @@
       ],
       "answer": 2,
       "explain": {
-        "pt": "Regra prática: ataque ao roque pede pelo menos três peças.",
-        "en": "Rule of thumb: an attack on the castled king needs at least three pieces."
+        "pt": "Regra prática: um ataque ao roque pede pelo menos três peças. Com a dama sozinha, seu rei anda para uma casa segura e o bispo fica de lucro.",
+        "en": "Rule of thumb: an attack on the castled king needs at least three pieces. Against the queen alone, your king walks to a safe square and you keep the bishop."
       }
     },
     {
@@ -166,16 +166,16 @@
       },
       "options": [
         {
-          "pt": "Contra-atacar com tudo",
-          "en": "Counterattack with everything"
+          "pt": "Contra-atacar com tudo antes que ele se recupere",
+          "en": "Counterattack with everything before they recover"
         },
         {
-          "pt": "Trocar peças, principalmente as damas",
-          "en": "Trade pieces, especially queens"
+          "pt": "Trocar peças, começando pelas damas",
+          "en": "Trade pieces, starting with the queens"
         },
         {
-          "pt": "Devolver a peça",
-          "en": "Give the piece back"
+          "pt": "Devolver a peça para ficar em segurança",
+          "en": "Give the piece back to be safe"
         }
       ],
       "answer": 1,

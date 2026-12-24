@@ -72,8 +72,8 @@
         "en": "Trade one rook and use the b-file with the other."
       },
       "explain": {
-        "pt": "A torre em b8 cravou a dama no rei.",
-        "en": "The rook on b8 pinned the queen to the king."
+        "pt": "A troca em c8 tirou a dama preta de e8, e a torre em b8 a cravou no rei. As pretas só puderam entregá-la pela torre.",
+        "en": "The trade on c8 moved the black queen off e8, and the rook on b8 pinned her to the king. Black could only give her up for the rook."
       }
     },
     {
@@ -84,16 +84,16 @@
       },
       "options": [
         {
-          "pt": "Quem está pior?",
-          "en": "Who is worse?"
+          "pt": "Quem está pior nesta posição, e por quê?",
+          "en": "Who is worse in this position, and why?"
         },
         {
-          "pt": "Qual peça vale mais?",
-          "en": "Which piece is worth more?"
+          "pt": "Qual das minhas peças vale mais aqui?",
+          "en": "Which of my pieces is worth more here?"
         },
         {
-          "pt": "E se esta minha peça não estivesse aqui?",
-          "en": "What if this piece of mine were not here?"
+          "pt": "E se esta peça não existisse?",
+          "en": "What if this piece did not exist?"
         }
       ],
       "answer": 2,

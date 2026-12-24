@@ -162,22 +162,22 @@
       },
       "options": [
         {
-          "pt": "Sim",
-          "en": "Yes"
+          "pt": "Sim: as outras casas do rei estão tapadas",
+          "en": "Yes: the king's other squares are blocked"
         },
         {
-          "pt": "Não, o bispo bloqueou, mas ficou cravado",
-          "en": "No, the bishop blocked but is now pinned"
+          "pt": "Não: o bispo bloqueou o xeque",
+          "en": "No: the bishop blocked the check"
         },
         {
-          "pt": "Não, o rei fugiu por h7",
-          "en": "No, the king escaped to h7"
+          "pt": "Não: o rei fugiu para h8",
+          "en": "No: the king escaped to h8"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "As brancas têm uma torre inteira a mais, e o bispo de f8 não pode sair.",
-        "en": "White is a whole rook up, and the f8 bishop cannot move."
+        "pt": "O bispo voltou por f8 e ficou cravado: não pode sair dali. As brancas têm uma torre inteira a mais.",
+        "en": "The bishop came back to f8 and is pinned: it cannot leave. White is a whole rook up."
       }
     },
     {
@@ -188,22 +188,22 @@
       },
       "options": [
         {
-          "pt": "Recomeçar do início, dizendo o que muda a cada lance",
-          "en": "Start over, naming what changes on each move"
+          "pt": "Recomeçar do início, em voz baixa",
+          "en": "Start again from the beginning, under your breath"
         },
         {
-          "pt": "Jogar o que parece bom",
-          "en": "Play what looks good"
+          "pt": "Jogar o lance que parece bom e ver a posição real",
+          "en": "Play the move that looks good and see the real position"
         },
         {
-          "pt": "Calcular mais fundo",
-          "en": "Calculate deeper"
+          "pt": "Calcular dois lances mais fundo de uma vez",
+          "en": "Calculate two moves deeper in one go"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Uma linha curta e certa vale mais que uma longa e borrada.",
-        "en": "A short clear line is worth more than a long blurry one."
+        "pt": "Diga o que muda a cada lance: quem saiu, quem sumiu, que linha abriu. Uma linha curta e certa vale mais que uma longa e borrada.",
+        "en": "Say what changes with each move: who left, who disappeared, which line opened. A short, correct line is worth more than a long, blurry one."
       }
     }
   ]

@@ -34,6 +34,10 @@
       "solutions": ["Rh1#"],
       "verify": "mate",
       "text": { "pt": "Dê o mate de Anastasia em um lance.", "en": "Deliver Anastasia's mate in one move." },
+      "hint": {
+        "pt": "O rei preto está na coluna h. Leve a torre até lá.",
+        "en": "The black king is on the h-file. Take the rook there."
+      },
       "explain": {
         "pt": "A torre ataca a coluna h inteira, e o cavalo vigia g8 e g6. O rei não tem casa.",
         "en": "The rook attacks the whole h-file, and the knight watches g8 and g6. The king has no square."
@@ -103,6 +107,10 @@
       "solutions": ["Qxg7#"],
       "verify": "mate",
       "text": { "pt": "Dê o beijo da morte.", "en": "Deliver the kiss of death." },
+      "hint": {
+        "pt": "O bispo de b2 protege a casa g7.",
+        "en": "The bishop on b2 protects the g7 square."
+      },
       "explain": {
         "pt": "A dama captura em g7 com o apoio do bispo. O rei não pode capturá-la nem fugir.",
         "en": "The queen captures on g7 with the bishop's support. The king cannot take it or run away."
@@ -134,6 +142,10 @@
       "text": {
         "pt": "Agora o apoio vem de um peão. Dê mate em um lance.",
         "en": "Now the support comes from a pawn. Checkmate in one move."
+      },
+      "hint": {
+        "pt": "O peão de f6 protege duas casas. Uma delas fica colada no rei.",
+        "en": "The f6 pawn protects two squares. One of them is right next to the king."
       },
       "explain": {
         "pt": "O peão de f6 protege a casa g7. Um peão avançado perto do rei adversário vale muito num ataque.",
@@ -172,7 +184,7 @@
     {
       "type": "puzzles",
       "themes": ["anastasiaMate", "arabianMate", "bodenMate"],
-      "rating": [600, 1500],
+      "rating": [600, 1100],
       "count": 5,
       "text": {
         "pt": "Cinco problemas com os mates de Anastasia, árabe e de Boden. Antes de jogar, diga para si mesmo qual é o desenho.",
@@ -255,7 +267,7 @@
       "options": [
         { "pt": "É mate, a dama está colada no rei", "en": "It is mate, the queen is right next to the king" },
         { "pt": "O rei foge para a7", "en": "The king escapes to a7" },
-        { "pt": "O rei captura a dama, porque nada a protege", "en": "The king captures the queen, because nothing protects it" }
+        { "pt": "O rei captura a dama", "en": "The king captures the queen" }
       ],
       "answer": 2,
       "explain": {

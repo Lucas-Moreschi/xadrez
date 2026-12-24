@@ -33,12 +33,12 @@
       },
       "options": [
         {
-          "pt": "Fechada, com correntes de peões travadas",
-          "en": "Closed, with locked pawn chains"
+          "pt": "Fechada, com cadeias de peões travadas no centro e nas alas",
+          "en": "Closed, with locked pawn chains in the center and on the wings"
         },
         {
-          "pt": "Aberta, com linhas livres e peões dos dois lados",
-          "en": "Open, with free lines and pawns on both wings"
+          "pt": "Aberta, com peões dos dois lados",
+          "en": "Open, with pawns on both wings"
         },
         {
           "pt": "Tanto faz",
@@ -47,8 +47,8 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "Bispo quer distância e diagonais. Troque peões do centro e evite travar a posição.",
-        "en": "Bishops want distance and diagonals. Trade central pawns and avoid locking the position."
+        "pt": "O bispo precisa de distância e de diagonais livres. Troque peões do centro e evite travar a posição. Com peões nas duas alas, os dois vigiam tudo ao mesmo tempo.",
+        "en": "Bishops need distance and free diagonals. Trade central pawns and avoid locking the position. With pawns on both wings, the pair watches everything at once."
       }
     },
     {
@@ -64,9 +64,13 @@
         "pt": "O tema mais bonito da dupla é o mate de Boden: dois bispos cruzando diagonais contra o roque grande. Encontre-o.",
         "en": "The pair's most beautiful theme is Boden's mate: two bishops crossing diagonals against the king castled long. Find it."
       },
+      "hint": {
+        "pt": "O bispo de f1 quer dar xeque em a6. O que está no caminho?",
+        "en": "The bishop on f1 wants to give check on a6. What is in the way?"
+      },
       "explain": {
-        "pt": "O bispo de f4 cobre b8 e c7, e o de a6 dá o xeque. A dama abriu a porta.",
-        "en": "The bishop on f4 covers b8 and c7, and the one on a6 gives the check. The queen opened the door."
+        "pt": "A dama abriu a porta: ao recapturar, o peão deixou a casa a6 com vista para o rei. O bispo de f4 cobre b8 e c7, o de a6 dá o xeque e as próprias peças pretas tapam o resto.",
+        "en": "The queen opened the door: by recapturing, the pawn gave a6 a clear view of the king. The bishop on f4 covers b8 and c7, the one on a6 gives the check, and Black's own pieces block the rest."
       }
     },
     {
@@ -83,8 +87,8 @@
         "en": "The two bishops against a king in the center."
       },
       "explain": {
-        "pt": "O bispo de c7 tira d8, e o outro entra pela diagonal clara.",
-        "en": "The bishop on c7 takes away d8, and the other one comes in along the light diagonal."
+        "pt": "O bispo de c7 tira d8 do rei, e o peão de e7 e o bispo de f8 tapam as outras casas. O bispo das casas claras captura quem se interpôs e termina.",
+        "en": "The bishop on c7 takes d8 from the king, and Black's own pawn on e7 and bishop on f8 block the rest. The light-squared bishop takes the piece that interposed and finishes."
       }
     },
     {
@@ -96,16 +100,16 @@
       },
       "options": [
         {
-          "pt": "Sempre: cavalo vale mais",
-          "en": "Always: a knight is worth more"
+          "pt": "Sempre: em posição de roque feito, o cavalo vale mais que o bispo",
+          "en": "Always: once both sides have castled, a knight is worth more than a bishop"
         },
         {
           "pt": "Nunca",
           "en": "Never"
         },
         {
-          "pt": "Só com um motivo: dobrar peões, tirar um defensor ou fechar o jogo",
-          "en": "Only with a reason: doubling pawns, removing a defender or closing the game"
+          "pt": "Só com um motivo, como dobrar peões",
+          "en": "Only for a reason, such as doubling pawns"
         }
       ],
       "answer": 2,
@@ -158,8 +162,8 @@
         "en": "You play Black. The white king is stuck in the center, and your bishops aim close to it."
       },
       "explain": {
-        "pt": "Um bispo cobre d1 e e2, o outro dá mate de g3.",
-        "en": "One bishop covers d1 and e2, the other mates from g3."
+        "pt": "A dama arrancou o peão que protegia o rei. O bispo de h5 cobre d1 e e2, o de d6 chega a g3 com xeque, e o próprio bispo branco em f1 tapa a última saída.",
+        "en": "The queen tore away the pawn that shielded the king. The bishop on h5 covers d1 and e2, the one on d6 reaches g3 with check, and White's own bishop on f1 blocks the last exit."
       }
     },
     {
@@ -174,18 +178,18 @@
           "en": "About half a pawn"
         },
         {
-          "pt": "Uma torre",
-          "en": "A rook"
+          "pt": "Quase uma torre inteira",
+          "en": "Almost a whole rook"
         },
         {
-          "pt": "Nada",
-          "en": "Nothing"
+          "pt": "Nada: três pontos cada",
+          "en": "Nothing: three points each"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "É uma vantagem pequena e duradoura, que cresce quando os peões somem.",
-        "en": "It is a small, lasting advantage that grows as pawns disappear."
+        "pt": "É uma vantagem pequena e duradoura. Ela cresce quando os peões somem, porque as diagonais ficam livres.",
+        "en": "It is a small, lasting advantage. It grows as pawns disappear, because the diagonals open up."
       }
     },
     {
@@ -196,22 +200,22 @@
       },
       "options": [
         {
-          "pt": "Abrir o centro",
-          "en": "Opening the center"
+          "pt": "Abrir o centro para dar espaço às suas peças",
+          "en": "Open the center to give your pieces room"
         },
         {
-          "pt": "Trocar os peões",
-          "en": "Trading pawns"
+          "pt": "Trocar os peões das duas alas",
+          "en": "Trade pawns on both wings"
         },
         {
-          "pt": "Trocar um dos bispos ou fechar a posição",
-          "en": "Trading one of the bishops or closing the position"
+          "pt": "Trocar um dos bispos",
+          "en": "Trade off one of the bishops"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Sem o par, a vantagem desaparece.",
-        "en": "Without the pair, the advantage is gone."
+        "pt": "Sem o par, a vantagem desaparece. Se a troca não for possível, feche a posição. Abrir o centro ou limpar os peões é o que os bispos querem.",
+        "en": "Without the pair, the advantage disappears. If the trade is not possible, close the position. Opening the center or clearing the pawns is exactly what the bishops want."
       }
     },
     {

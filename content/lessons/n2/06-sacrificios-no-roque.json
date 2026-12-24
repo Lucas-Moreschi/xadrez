@@ -139,9 +139,15 @@
         "en": "You are thinking of sacrificing a piece in front of the enemy king. What decides whether the sacrifice is good?"
       },
       "options": [
-        { "pt": "Ter mais peças no ataque do que ele tem na defesa e uma continuação forçada que você calculou", "en": "Having more attackers than he has defenders, and a forced continuation you have calculated" },
+        {
+          "pt": "Ter mais peças no ataque do que ele tem na defesa e uma continuação forçada que você calculou",
+          "en": "Having more attackers than he has defenders, and a forced continuation you have calculated"
+        },
         { "pt": "O adversário ter menos tempo no relógio", "en": "The opponent having less time on the clock" },
-        { "pt": "O sacrifício dar xeque, não importa o que venha depois", "en": "The sacrifice giving check, no matter what comes next" }
+        {
+          "pt": "O sacrifício dar xeque, porque depois sempre aparece alguma continuação",
+          "en": "The sacrifice being a check, because some follow-up always turns up later"
+        }
       ],
       "answer": 0,
       "explain": {
@@ -252,11 +258,21 @@
         "en": "Why is the knight on f6 so important for the castled black king?"
       },
       "options": [
-        { "pt": "Porque ele impede o roque das brancas", "en": "Because it stops White from castling" },
-        { "pt": "Porque ele defende a casa h7 e mantém a dama branca longe de h5", "en": "Because it defends h7 and keeps the white queen away from h5" },
+        {
+          "pt": "Porque ele impede que as brancas façam o roque do outro lado",
+          "en": "Because it stops White from castling on the other side"
+        },
+        {
+          "pt": "Porque ele defende a casa h7 e mantém a dama branca longe de h5",
+          "en": "Because it defends h7 and keeps the white queen away from h5"
+        },
         { "pt": "Porque ele defende o peão de b7", "en": "Because it defends the b7 pawn" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Sem esse cavalo, a dama e o bispo brancos entram em h7. Por isso tantos ataques começam trocando ou expulsando o cavalo de f6.",
+        "en": "Without that knight, the white queen and bishop break in on h7. That is why so many attacks start by trading or chasing the knight on f6."
+      }
     }
   ]
 }

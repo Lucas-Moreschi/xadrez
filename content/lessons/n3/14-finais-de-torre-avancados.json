@@ -72,21 +72,21 @@
       },
       "options": [
         {
-          "pt": "Porque o peão está mais longe da promoção",
-          "en": "Because the pawn is further from promotion"
+          "pt": "Porque o peão branco está mais longe da promoção",
+          "en": "Because the white pawn is further from promotion"
         },
         {
           "pt": "Porque a torre preta ficou passiva: se ela sai de a6 o peão avança, e o rei branco entra pelo centro",
           "en": "Because the black rook is passive: if it leaves a6 the pawn advances, and the white king walks in through the centre"
         },
         {
-          "pt": "Porque as pretas têm um peão a menos",
-          "en": "Because Black is a pawn down"
+          "pt": "Porque as pretas têm um peão a menos do que tinham no outro caso, na ala do rei",
+          "en": "Because Black has one pawn fewer on the kingside than in the other case"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "O material é o mesmo nas duas posições. A diferença é qual torre trabalha. Por isso, com um peão a menos, vale entregar outro peão para ativar a torre: passividade perde devagar e com certeza.",
+        "pt": "O material é o mesmo nas duas posições. A diferença é qual torre trabalha: se a preta sai de a6, o peão avança, e o rei branco entra pelo centro. Por isso, com um peão a menos, vale entregar outro peão para ativar a torre: passividade perde devagar e com certeza.",
         "en": "The material is the same in both positions. The difference is which rook is working. That is why, a pawn down, it can be worth giving another pawn to activate the rook: passivity loses slowly and surely."
       }
     },
@@ -162,6 +162,10 @@
           "pt": "No lado longo o rei ocupa o espaço de que a torre precisa para os xeques laterais. As brancas dão xeque em a8 e ganham.",
           "en": "On the long side the king takes up the room the rook needs for side checks. White checks on a8 and wins."
         }
+      },
+      "hint": {
+        "pt": "O peão está na coluna f. De que lado dele há menos colunas?",
+        "en": "The pawn is on the f-file. Which side of it has fewer files?"
       },
       "explain": {
         "pt": "Depois do xeque em a8 o rei vai a h7. Quando a torre branca sair da coluna a, a sua torre vai para a1 e dá xeques pela lateral. Se o rei branco foge dos xeques indo para e7 ou e8, você ataca o peão por trás.",
@@ -262,6 +266,10 @@
         "pt": "As brancas ameaçam mate em h8. Para que lado vai o rei?",
         "en": "White threatens mate on h8. Which side does the king go to?"
       },
+      "hint": {
+        "pt": "O rei vai para o lado curto e deixa o lado longo para a torre.",
+        "en": "The king goes to the short side and leaves the long side to the rook."
+      },
       "explain": {
         "pt": "Com o peão na coluna c, o lado curto é o das colunas a e b. A torre fica com o lado longo para os xeques laterais.",
         "en": "With the pawn on the c-file, the short side is the a- and b-files. The rook keeps the long side for the side checks."
@@ -293,6 +301,10 @@
       "text": {
         "pt": "O rei preto quer chegar na frente do peão de f4. Só um lance ganha.",
         "en": "The black king wants to get in front of the f4 pawn. Only one move wins."
+      },
+      "hint": {
+        "pt": "Feche uma coluna para o rei preto não chegar na frente do peão.",
+        "en": "Close a file so the black king cannot get in front of the pawn."
       },
       "explain": {
         "pt": "A torre na coluna d corta o rei a duas colunas do peão. Peão na quarta fileira mais duas colunas de corte: seis, e as brancas ganham.",
@@ -347,12 +359,12 @@
           "en": "Keep the rook on the sixth rank, on the f-file"
         },
         {
-          "pt": "Aproximam o rei do peão",
-          "en": "Bring the king towards the pawn"
+          "pt": "Aproximam o rei do peão para capturá-lo",
+          "en": "Bring the king closer to capture the pawn"
         },
         {
-          "pt": "Colocam a torre em a6, atrás do peão, com o rei em g7 ou h7",
-          "en": "Put the rook on a6, behind the pawn, with the king on g7 or h7"
+          "pt": "Colocam a torre em a6, atrás do peão",
+          "en": "Put the rook on a6, behind the pawn"
         }
       ],
       "answer": 2,
@@ -369,16 +381,16 @@
       },
       "options": [
         {
-          "pt": "Procurar ativar a torre, mesmo que custe o peão fraco",
-          "en": "Look to activate the rook, even at the cost of the weak pawn"
+          "pt": "Ativar a torre, mesmo que custe o peão",
+          "en": "Activate the rook, even at the cost of the pawn"
         },
         {
-          "pt": "Manter a torre na defesa e esperar",
-          "en": "Keep the rook on defence and wait"
+          "pt": "Manter a torre na defesa do peão e esperar um erro",
+          "en": "Keep the rook defending the pawn and wait for a mistake"
         },
         {
-          "pt": "Trocar as torres assim que possível",
-          "en": "Trade rooks as soon as possible"
+          "pt": "Trocar as torres assim que possível, para simplificar o final",
+          "en": "Trade rooks as soon as possible, to simplify the endgame"
         }
       ],
       "answer": 0,

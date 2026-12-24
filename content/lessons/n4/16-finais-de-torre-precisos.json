@@ -35,8 +35,8 @@
         "en": "You have no rook, but you have pawns. Where does the king go?"
       },
       "explain": {
-        "pt": "O rei apoia o peão g e come h5 no caminho.",
-        "en": "The king supports the g-pawn and eats h5 on the way."
+        "pt": "Em g5 o rei apoia o peão g, come h5 no caminho e ainda se esconde dos xeques em h6. Dois peões ligados e avançados, com o rei ao lado, valem mais que a torre longe do próprio rei.",
+        "en": "On g5 the king supports the g-pawn, eats h5 on the way and even hides from the checks on h6. Two connected, advanced pawns with the king beside them are worth more than a rook far from its own king."
       }
     },
     {
@@ -52,8 +52,8 @@
         "en": "You play Black. Your pawn runs, and your king needs shelter."
       },
       "explain": {
-        "pt": "O rei se aproxima da torre branca e ela fica sem bons xeques.",
-        "en": "The king approaches the white rook, and it runs out of good checks."
+        "pt": "O peão avançado vale mais que tomar em b4, que só empata. Em f7 o rei preto se aproxima da torre branca, e ela fica sem xeques bons enquanto o peão chega a e2.",
+        "en": "The advanced pawn is worth more than taking on b4, which only draws. On f7 the black king gets close to the white rook, which runs out of good checks while the pawn reaches e2."
       }
     },
     {
@@ -107,8 +107,8 @@
         "en": "Cut the black king off and push."
       },
       "explain": {
-        "pt": "O rei preto ficou longe, e o seu ataca a torre ao sair do xeque.",
-        "en": "The black king is far away, and yours attacks the rook while leaving the check."
+        "pt": "O xeque leva o rei preto para c7, longe do peão f. Depois o seu rei sai do xeque em f5 atacando a torre, e o peão ganha mais um tempo. Avançar sem o xeque dava tempo ao peão a das pretas.",
+        "en": "The check drives the black king to c7, away from the f-pawn. Then your king steps out of check onto f5 with an attack on the rook, and the pawn gains another tempo. Pushing without the check gave Black's a-pawn time to run."
       }
     },
     {
@@ -126,8 +126,8 @@
         "en": "Three pawns against the rook. Which one moves?"
       },
       "explain": {
-        "pt": "A torre não consegue segurar a7 e b7 ao mesmo tempo.",
-        "en": "The rook cannot hold a7 and b7 at once."
+        "pt": "O peão b anda enquanto a7 prende a torre à última fileira. Com b7 e a7 lado a lado, ela só pode parar um. O seu peão promove quase junto com o das pretas, mas com xeque.",
+        "en": "The b-pawn runs while a7 ties the rook to the back rank. With b7 and a7 side by side, it can stop only one. Your pawn queens almost together with Black's, but with check."
       }
     },
     {
@@ -145,8 +145,8 @@
         "en": "The black king and rook are close to your king. One move defends and wins."
       },
       "explain": {
-        "pt": "A torre protege a primeira fileira por trás do peão.",
-        "en": "The rook protects the first rank from behind the pawn."
+        "pt": "Em b1 a torre cobre a primeira fileira e continua atrás do peão. Promover já permitia [Re1+] e xeques sem fim. Um lance de defesa, e só então a dama.",
+        "en": "On b1 the rook covers the first rank and stays behind the pawn. Queening at once allowed [Re1+] and endless checks. One defensive move, and only then the queen."
       }
     },
     {
@@ -198,8 +198,8 @@
         "en": "You play Black. Push with gain of tempo."
       },
       "explain": {
-        "pt": "O peão chegou a e2 com a torre controlando e1.",
-        "en": "The pawn reached e2 with the rook controlling e1."
+        "pt": "O xeque obriga o rei branco a subir, e só então o peão avança: com a torre em a1 cobrindo e1, nada o segura.",
+        "en": "The check forces the white king up, and only then does the pawn advance: with the rook on a1 covering e1, nothing stops it."
       }
     },
     {
@@ -215,8 +215,8 @@
         "en": "The black king wants f4. Drive it away."
       },
       "explain": {
-        "pt": "O seu rei protege f4 e deixa o rei preto preso na borda.",
-        "en": "Your king protects f4 and leaves the black king stuck on the edge."
+        "pt": "O xeque empurra o rei preto para a borda, e o seu fecha f3 e protege f4. Depois a torre volta à coluna a com calma. A torre preta, presa na frente do peão de a6, não pode ajudar.",
+        "en": "The check pushes the black king to the edge, and yours closes f3 and protects f4. Then the rook returns to the a-file at leisure. The black rook, stuck in front of the a6 pawn, cannot help."
       }
     },
     {

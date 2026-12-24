@@ -172,8 +172,8 @@
       },
       "options": [
         {
-          "pt": "Quem promove primeiro e se promove com xeque",
-          "en": "Who queens first and whether it comes with check"
+          "pt": "Quem promove primeiro",
+          "en": "Who queens first"
         },
         {
           "pt": "Quem tem mais tempo no relógio",
@@ -186,8 +186,8 @@
       ],
       "answer": 0,
       "explain": {
-        "pt": "A troca é definitiva. A contagem vem antes dela.",
-        "en": "The trade is final. The count comes before it."
+        "pt": "A troca é definitiva, então a contagem vem antes dela. E veja se a promoção sai com xeque: um tempo a mais pode inverter o resultado.",
+        "en": "The trade is final, so the count comes first. And check whether the promotion comes with check: one extra tempo can reverse the result."
       }
     },
     {
@@ -202,12 +202,12 @@
           "en": "Whoever has more pawns"
         },
         {
-          "pt": "O rei mais avançado",
-          "en": "The more advanced king"
+          "pt": "O rei mais avançado no tabuleiro",
+          "en": "The king further up the board"
         },
         {
-          "pt": "Quem não precisa jogar",
-          "en": "Whoever does not have to move"
+          "pt": "Quem não precisa jogar agora",
+          "en": "Whoever is not on move"
         }
       ],
       "answer": 2,

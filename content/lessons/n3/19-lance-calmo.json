@@ -59,8 +59,8 @@
         "en": "The bishop on h6 is waiting for company. Your knight is attacked, and it does not matter."
       },
       "explain": {
-        "pt": "A ameaça de mate vale mais do que o cavalo.",
-        "en": "The mate threat is worth more than the knight."
+        "pt": "A ameaça de mate em g7 vale mais do que o cavalo. Se as pretas capturam em e5, a dama dá mate do mesmo jeito.",
+        "en": "The threat of mate on g7 is worth more than the knight. If Black captures on e5, the queen mates all the same."
       }
     },
     {
@@ -111,22 +111,22 @@
       },
       "options": [
         {
-          "pt": "Quando o adversário tem um xeque forte",
-          "en": "When the opponent has a strong check"
+          "pt": "Quando o adversário tem um xeque forte a caminho",
+          "en": "When the opponent has a strong check coming"
         },
         {
-          "pt": "Quando os xeques acabam e o rei dele continua sem casas",
-          "en": "When the checks run out and their king still has no squares"
+          "pt": "Quando os xeques acabam e o rei segue preso",
+          "en": "When checks run out and the king is still trapped"
         },
         {
-          "pt": "Sempre, antes de qualquer xeque",
-          "en": "Always, before any check"
+          "pt": "Sempre, antes de olhar qualquer xeque ou captura da posição",
+          "en": "Always, before looking at any check or capture in the position"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Rei sem casas e adversário sem contrajogo: basta trazer mais uma peça.",
-        "en": "A king with no squares and an opponent with no counterplay: just bring one more piece."
+        "pt": "Rei sem casas e adversário sem contrajogo: há tempo para trazer mais uma peça. Se ele tiver um xeque forte, o lance calmo chega tarde.",
+        "en": "King without squares and opponent without counterplay: there is time to bring one more piece. If they have a strong check, the quiet move comes too late."
       }
     },
     {
@@ -181,8 +181,8 @@
         "en": "You play Black. Win the white rook."
       },
       "explain": {
-        "pt": "Com o rei preto na frente, a ameaça na oitava fileira não tem defesa.",
-        "en": "With the black king in front, the threat on the eighth rank cannot be met."
+        "pt": "A torre ameaça mate em a8, e o rei preto tira as saídas. O rei branco precisa fugir por c8 e b7, e a torre de e8 fica sem defesa.",
+        "en": "The rook threatens mate on a8, and the black king takes away the exits. The white king has to run via c8 and b7, leaving the rook on e8 undefended."
       }
     },
     {
@@ -193,16 +193,16 @@
       },
       "options": [
         {
-          "pt": "Uma ameaça que não possa ser parada a tempo",
-          "en": "A threat that cannot be stopped in time"
+          "pt": "Uma ameaça impossível de parar",
+          "en": "A threat that cannot be stopped"
         },
         {
-          "pt": "Um sacrifício",
-          "en": "A sacrifice"
+          "pt": "Um sacrifício que o adversário precise aceitar",
+          "en": "A sacrifice the opponent has to accept"
         },
         {
-          "pt": "Um xeque escondido",
-          "en": "A hidden check"
+          "pt": "Um xeque escondido atrás de outra peça sua",
+          "en": "A check hidden behind another of your pieces"
         }
       ],
       "answer": 0,
@@ -224,8 +224,8 @@
         "en": "Create a mate threat that costs the queen."
       },
       "explain": {
-        "pt": "A ameaça era [Qg7#].",
-        "en": "The threat was [Qg7#]."
+        "pt": "O cavalo em h5 ameaça mate em g7. A única defesa é a dama em f6, e lá o cavalo a captura com xeque.",
+        "en": "The knight on h5 threatens mate on g7. The only defence is the queen to f6, and there the knight captures her with check."
       }
     }
   ]

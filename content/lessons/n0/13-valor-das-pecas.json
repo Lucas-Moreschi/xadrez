@@ -1,7 +1,7 @@
 {
   "id": "n0-13-valor-das-pecas",
   "level": 0,
-  "order": 13,
+  "order": 14,
   "title": { "pt": "O valor das peças", "en": "The value of the pieces" },
   "summary": {
     "pt": "Peão 1, cavalo 3, bispo 3, torre 5, dama 9. Com esses números você sabe se uma troca é boa e quem está na frente.",
@@ -94,7 +94,7 @@
         "en": "The white queen can capture the pawn on d5 with [Qxd5]. Is it a good idea?"
       },
       "options": [
-        { "pt": "Sim, ganha um peão", "en": "Yes, it wins a pawn" },
+        { "pt": "Sim, porque ganha um peão de graça", "en": "Yes, because it wins a pawn for free" },
         { "pt": "Não, o peão de e6 captura a dama", "en": "No, the e6 pawn captures the queen" }
       ],
       "answer": 1,
@@ -175,7 +175,7 @@
       "options": [
         { "pt": "A dama", "en": "The queen" },
         { "pt": "As duas torres", "en": "The two rooks" },
-        { "pt": "Valem o mesmo", "en": "They are worth the same" }
+        { "pt": "Valem a mesma coisa", "en": "They are worth the same" }
       ],
       "answer": 1,
       "explain": {
@@ -242,10 +242,14 @@
         "en": "Should White play [Rxd5]?"
       },
       "options": [
-        { "pt": "Sim, ganha um bispo", "en": "Yes, it wins a bishop" },
-        { "pt": "Não, o peão captura de volta: 5 por 3", "en": "No, the pawn captures back: 5 for 3" }
+        { "pt": "Sim, porque a torre ganha um bispo inteiro", "en": "Yes, because the rook wins a whole bishop" },
+        { "pt": "Não, o peão captura de volta: 5 por 3", "en": "No, the pawn takes back: 5 for 3" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "A torre vale 5 e o bispo vale 3. O peão de e6 captura a torre, e você perde 2 pontos na troca.",
+        "en": "The rook is worth 5 and the bishop 3. The e6 pawn captures the rook, and you lose 2 points in the trade."
+      }
     },
     {
       "type": "choice",
@@ -254,11 +258,15 @@
         "en": "You give up a bishop and win a knight. How does the count stand?"
       },
       "options": [
-        { "pt": "Você ganhou 2 pontos", "en": "You won 2 points" },
-        { "pt": "Você perdeu 2 pontos", "en": "You lost 2 points" },
+        { "pt": "Você ganhou: o cavalo vale mais", "en": "You won: the knight is worth more" },
+        { "pt": "Você perdeu: o bispo vale mais", "en": "You lost: the bishop is worth more" },
         { "pt": "Ninguém ganhou: 3 por 3", "en": "Nobody won: 3 for 3" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "Cavalo e bispo valem 3 pontos cada um. Foi uma troca igual.",
+        "en": "A knight and a bishop are worth 3 points each. It was an even trade."
+      }
     },
     {
       "type": "choice",
@@ -267,11 +275,15 @@
         "en": "Why does the king have no point value?"
       },
       "options": [
-        { "pt": "Porque ele é a peça mais fraca", "en": "Because it is the weakest piece" },
-        { "pt": "Porque ele nunca é trocado: se leva mate, a partida acaba", "en": "Because it is never traded: if it is checkmated, the game is over" },
+        { "pt": "Porque ele é a peça mais fraca do tabuleiro", "en": "Because it is the weakest piece on the board" },
+        { "pt": "Porque ele nunca pode ser trocado", "en": "Because it can never be traded" },
         { "pt": "Porque ele vale o mesmo que um peão", "en": "Because it is worth the same as a pawn" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "O rei nunca é capturado nem trocado. Se ele leva mate, a partida acaba, então não faz sentido dar um preço a ele.",
+        "en": "The king is never captured or traded. If it is checkmated the game is over, so it makes no sense to give it a price."
+      }
     }
   ]
 }

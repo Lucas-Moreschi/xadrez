@@ -14,12 +14,12 @@
       "type": "explain",
       "text": {
         "pt": "Enquanto há damas no tabuleiro, o rei precisa de um abrigo. As regras são três. Faça o roque cedo, antes de o centro abrir. Deixe quietos os três peões na frente do rei rocado: eles são o muro. E desconfie de toda coluna ou diagonal aberta que aponta para o seu rei, porque é por ali que as peças adversárias chegam.",
-        "en": "While there are queens on the board, the king needs a shelter. There are three rules. Castle early, before the centre opens. Leave the three pawns in front of the castled king alone: they are the wall. And be wary of any open file or diagonal pointing at your king, because that is how the enemy pieces get in."
+        "en": "While there are queens on the board, the king needs a shelter. There are three rules. Castle early, before the center opens. Leave the three pawns in front of the castled king alone: they are the wall. And be wary of any open file or diagonal pointing at your king, because that is how the enemy pieces get in."
       }
     },
     {
       "type": "move",
-      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "fen": "rnbq1rk1/ppp1bppp/4pn2/3p4/2PP4/2N1PN2/PP2BPPP/R1BQK2R w KQ - 3 6",
       "solutions": ["O-O"],
       "verify": "none",
       "text": {
@@ -41,7 +41,7 @@
       "arrows": ["f1e1", "e1e8"],
       "text": {
         "pt": "O perigo do rei no centro. Os peões da coluna e foram trocados, e a coluna ficou aberta. Coluna aberta é uma coluna sem peões, por onde as torres passam. O rei branco já fez o roque. O rei preto ainda está em e8, com a dama na frente dele, bem na coluna aberta.",
-        "en": "The danger of a king in the centre. The e-pawns have been traded, and the file is open. An open file is a file with no pawns, where the rooks get through. The white king has already castled. The black king is still on e8, with the queen in front of it, right on the open file."
+        "en": "The danger of a king in the center. The e-pawns have been traded, and the file is open. An open file is a file with no pawns, where the rooks get through. The white king has already castled. The black king is still on e8, with the queen in front of it, right on the open file."
       }
     },
     {
@@ -50,7 +50,11 @@
       "solutions": ["Re1"],
       "text": {
         "pt": "Castigue o rei no centro: ponha a torre na coluna aberta.",
-        "en": "Punish the king in the centre: put the rook on the open file."
+        "en": "Punish the king in the center: put the rook on the open file."
+      },
+      "hint": {
+        "pt": "A sua torre está em f1. A coluna aberta é a do lado.",
+        "en": "Your rook is on f1. The open file is the one next to it."
       },
       "explain": {
         "pt": "A torre ataca a dama, e a dama não pode sair da coluna porque o rei está atrás dela. As pretas perdem a dama em troca de uma torre. Com o roque feito, isso não aconteceria.",
@@ -73,6 +77,10 @@
       "solutions": ["Qxh7#"],
       "verify": "mate",
       "text": { "pt": "Dê mate com a bateria.", "en": "Deliver mate with the battery." },
+      "hint": {
+        "pt": "O bispo de c2 protege a casa h7.",
+        "en": "The bishop on c2 protects the h7 square."
+      },
       "explain": {
         "pt": "O bispo protege a dama, e a torre de f8 tira a única casa de fuga do rei.",
         "en": "The bishop protects the queen, and the rook on f8 takes away the king's only escape square."
@@ -104,6 +112,10 @@
         "pt": "Outra dupla perigosa: dama e cavalo. O cavalo em g5 também aponta para h7. Dê mate em um lance.",
         "en": "Another dangerous pair: queen and knight. The knight on g5 aims at h7 too. Checkmate in one move."
       },
+      "hint": {
+        "pt": "O cavalo de g5 protege a casa h7.",
+        "en": "The knight on g5 protects the h7 square."
+      },
       "explain": {
         "pt": "O cavalo protege a dama em h7. Dama em h5 e cavalo em g5 contra um roque sem cavalo em f6: sinal de alerta.",
         "en": "The knight protects the queen on h7. Queen on h5 and knight on g5 against a castled king with no knight on f6: a warning sign."
@@ -114,8 +126,8 @@
       "fen": "5rk1/ppp2ppp/8/6NQ/8/8/PPP2PPP/6K1 b - - 0 1",
       "arrows": ["h5h7", "g5h7"],
       "text": {
-        "pt": "A mesma posição, mas a vez é das pretas. Qual é a melhor defesa contra a ameaça em h7?",
-        "en": "The same position, but it is Black's move. What is the best defence against the threat on h7?"
+        "pt": "A mesma posição, mas agora você joga de pretas. Qual é a melhor defesa contra a ameaça em h7?",
+        "en": "The same position, but now you play Black. What is the best defense against the threat on h7?"
       },
       "options": [
         { "pt": "Peão para g6, atacando a dama", "en": "Pawn to g6, attacking the queen" },
@@ -159,7 +171,7 @@
     {
       "type": "puzzles",
       "themes": ["kingsideAttack"],
-      "rating": [600, 1200],
+      "rating": [600, 1100],
       "count": 5,
       "text": {
         "pt": "Cinco ataques contra o rei rocado. Procure as baterias, os defensores que podem ser eliminados e as casas fracas.",
@@ -196,7 +208,7 @@
       "solutions": ["Re8"],
       "text": {
         "pt": "Você joga de pretas. O rei branco ficou no centro, atrás da dama, numa coluna aberta. Castigue.",
-        "en": "You are Black. The white king stayed in the centre, behind the queen, on an open file. Punish it."
+        "en": "You are Black. The white king stayed in the center, behind the queen, on an open file. Punish it."
       },
       "explain": {
         "pt": "A torre ataca a dama, que não pode sair da coluna porque o rei está atrás dela. As brancas perdem a dama por uma torre.",
@@ -218,7 +230,7 @@
       },
       "explain": {
         "pt": "A dama em f3 e o bispo de b7 miram g2 e h1. Sem o peão em g2, não há defesa.",
-        "en": "The queen on f3 and the bishop on b7 aim at g2 and h1. Without the pawn on g2, there is no defence."
+        "en": "The queen on f3 and the bishop on b7 aim at g2 and h1. Without the pawn on g2, there is no defense."
       }
     },
     {
@@ -249,7 +261,7 @@
       },
       "options": [
         { "pt": "Avançá-los para ganhar espaço", "en": "Push them to gain space" },
-        { "pt": "Deixá-los onde estão, eles são o abrigo do rei", "en": "Leave them where they are, they are the king's shelter" },
+        { "pt": "Deixá-los onde estão", "en": "Leave them where they are" },
         { "pt": "Trocá-los para abrir colunas para as torres", "en": "Trade them to open files for the rooks" }
       ],
       "answer": 1,
@@ -262,7 +274,7 @@
       "type": "choice",
       "text": {
         "pt": "Os peões do centro vão ser trocados e as colunas vão abrir. O seu rei ainda está em e1. Qual é a prioridade?",
-        "en": "The centre pawns are about to be traded and the files will open. Your king is still on e1. What is the priority?"
+        "en": "The center pawns are about to be traded and the files will open. Your king is still on e1. What is the priority?"
       },
       "options": [
         { "pt": "Fazer o roque", "en": "Castle" },
@@ -272,7 +284,7 @@
       "answer": 0,
       "explain": {
         "pt": "Rei no centro com colunas abertas é alvo das torres e da dama. Primeiro o roque, depois o resto.",
-        "en": "A king in the centre with open files is a target for the rooks and the queen. Castle first, then the rest."
+        "en": "A king in the center with open files is a target for the rooks and the queen. Castle first, then the rest."
       }
     }
   ]

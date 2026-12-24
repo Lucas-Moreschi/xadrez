@@ -36,6 +36,10 @@
         "pt": "A dama preta está na frente do rei, na coluna g. A sua torre entra nela com que apoio?",
         "en": "The black queen stands in front of her king on the g-file. Your rook enters it with what support?"
       },
+      "hint": {
+        "pt": "A torre entra na coluna g, ao lado do seu rei.",
+        "en": "The rook enters the g-file, next to your king."
+      },
       "explain": {
         "pt": "O seu rei defende a torre em g4. A dama não pode sair da coluna, e o melhor é se trocar pela torre.",
         "en": "Your king defends the rook on g4. The queen cannot leave the file, and the best she can do is take the rook."
@@ -52,6 +56,10 @@
       "text": {
         "pt": "Mesma ideia, agora na coluna e.",
         "en": "The same idea, now on the e-file."
+      },
+      "hint": {
+        "pt": "A torre entra na coluna e, numa casa que o seu rei protege.",
+        "en": "The rook enters the e-file, on a square your king protects."
       },
       "explain": {
         "pt": "A torre está defendida pelo rei em f1. A dama de e3 tem o rei em e6 logo atrás.",
@@ -70,6 +78,10 @@
         "pt": "Aqui a linha é uma diagonal. Rei em f8, torre em c5.",
         "en": "Here the line is a diagonal. King on f8, rook on c5."
       },
+      "hint": {
+        "pt": "Ponha o bispo na diagonal que liga f8 e c5.",
+        "en": "Put the bishop on the diagonal that joins f8 and c5."
+      },
       "explain": {
         "pt": "O bispo de b4 crava a torre, e o peão de a3 defende o bispo.",
         "en": "The b4 bishop pins the rook, and the a3 pawn defends the bishop."
@@ -83,8 +95,8 @@
       },
       "options": [
         {
-          "pt": "A dama estar no canto",
-          "en": "The queen being in the corner"
+          "pt": "A dama estar longe do próprio rei",
+          "en": "The queen being far from her own king"
         },
         {
           "pt": "A peça que crava estar defendida",
@@ -196,6 +208,23 @@
       "explain": {
         "pt": "O rei está na coluna h. Na fileira 5 não há nada atrás da dama, e ela ainda captura a torre.",
         "en": "The king is on the h-file. On the 5th rank there is nothing behind the queen, and she can even take the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3b4/8/4kp2/p1R3pp/3KP3/6P1/P6P/8 b - - 1 50",
+      "moves": [
+        "Bb6",
+        "Kc4",
+        "Bxc5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A torre branca de c5 está ao lado do rei dela. Crave e capture.",
+        "en": "You play Black. The white rook on c5 stands next to its king. Pin it and capture it."
+      },
+      "explain": {
+        "pt": "O bispo em b6 mira c5 e, atrás, o rei em d4. O rei defende a torre, mas trocar um bispo por uma torre já é lucro.",
+        "en": "The bishop on b6 aims at c5 and, behind it, the king on d4. The king defends the rook, but trading a bishop for a rook is already a profit."
       }
     }
   ]

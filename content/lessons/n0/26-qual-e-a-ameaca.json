@@ -1,7 +1,7 @@
 {
   "id": "n0-26-qual-e-a-ameaca",
   "level": 0,
-  "order": 26,
+  "order": 18,
   "title": {
     "pt": "Qual é a ameaça?",
     "en": "What is the threat?"
@@ -100,8 +100,8 @@
         "g4"
       ],
       "text": {
-        "pt": "Você joga de pretas. O peão branco avançou para f3. Toque na sua peça que ele ameaça capturar.",
-        "en": "You play Black. The white pawn moved to f3. Tap the piece of yours it threatens to capture."
+        "pt": "Você joga de pretas, e o tabuleiro virou. O peão branco avançou para f3. Toque na sua peça que ele ameaça capturar.",
+        "en": "You play Black, and the board has turned. The white pawn moved to f3. Tap the piece of yours it threatens to capture."
       },
       "explain": {
         "pt": "O peão de f3 captura na diagonal, em g4.",
@@ -149,12 +149,12 @@
       },
       "options": [
         {
-          "pt": "Ignoro e sigo o meu plano",
-          "en": "Ignore it and follow my plan"
+          "pt": "Ignoro e sigo com o meu plano",
+          "en": "Ignore it and carry on with my plan"
         },
         {
-          "pt": "Procuro de novo: que linha abriu, o que essa peça ataca agora?",
-          "en": "Look again: which line opened, what does that piece attack now?"
+          "pt": "Procuro o que mudou com ele",
+          "en": "Look for what it changed"
         },
         {
           "pt": "Copio o lance",
@@ -163,8 +163,8 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "Muitas ameaças vêm da linha que se abriu atrás da peça, não da peça que andou.",
-        "en": "Many threats come from the line that opened behind the piece, not from the piece that moved."
+        "pt": "Pergunte que linha abriu e o que essa peça ataca agora. Muitas ameaças vêm da linha que se abriu atrás da peça, não da peça que andou.",
+        "en": "Ask which line opened and what that piece attacks now. Many threats come from the line that opened behind the piece, not from the piece that moved."
       }
     },
     {
@@ -176,8 +176,8 @@
       },
       "options": [
         {
-          "pt": "Defendo o peão de b2",
-          "en": "Defend the b2 pawn"
+          "pt": "Defendo o peão de b2 com uma torre",
+          "en": "Defend the b2 pawn with one of the rooks"
         },
         {
           "pt": "Mudo a torre de lugar",
@@ -192,6 +192,21 @@
       "explain": {
         "pt": "Antes de defender, veja se você pode capturar o atacante. Aqui ele está de graça.",
         "en": "Before defending, see if you can capture the attacker. Here it is free."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r4rk1/ppp2ppp/3b4/8/7q/2N1B3/PPP2PPP/R2Q1RK1 w - - 0 1",
+      "answer": [
+        "h2"
+      ],
+      "text": {
+        "pt": "A dama preta acabou de chegar em h4, e o bispo de d6 aponta para o seu rei. Toque na casa onde a dama ameaça dar mate.",
+        "en": "The black queen has just arrived on h4, and the bishop on d6 points at your king. Tap the square where the queen threatens to give mate."
+      },
+      "explain": {
+        "pt": "Em h2 a dama captura o peão e dá xeque, defendida pelo bispo. O rei não pode capturá-la nem fugir.",
+        "en": "On h2 the queen captures the pawn and gives check, protected by the bishop. The king can neither capture it nor run."
       }
     }
   ]

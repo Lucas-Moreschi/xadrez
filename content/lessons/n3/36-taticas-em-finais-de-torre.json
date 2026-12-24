@@ -69,8 +69,8 @@
         "en": "Trade and count: who reaches the pawns first?"
       },
       "explain": {
-        "pt": "O rei preto foi para d7, e o seu entrou em h6 atacando h7.",
-        "en": "The black king went to d7, and yours entered on h6 attacking h7."
+        "pt": "Depois da troca, o rei preto foi para d7 e ficou longe. O seu entrou em h6, vai comer h7 e g6, e um dos seus peões passa.",
+        "en": "After the trade, the black king went to d7 and ended up far away. Yours came to h6, will eat h7 and g6, and one of your pawns gets through."
       }
     },
     {
@@ -84,6 +84,10 @@
       "text": {
         "pt": "Você joga de pretas. As torres estão frente a frente. A troca ganha?",
         "en": "You play Black. The rooks face each other. Does the trade win?"
+      },
+      "hint": {
+        "pt": "Troque e conte: quantos lances o rei branco gasta para comer f4?",
+        "en": "Trade and count: how many moves does the white king spend eating f4?"
       },
       "explain": {
         "pt": "As brancas ainda gastam um lance para pegar f4, e o seu rei chega antes aos peões da ala da dama.",
@@ -172,22 +176,22 @@
       },
       "options": [
         {
-          "pt": "O mais ativo, perto dos peões passados",
-          "en": "The more active one, near the passed pawns"
+          "pt": "O mais ativo",
+          "en": "The most active one"
         },
         {
-          "pt": "O que está no canto",
-          "en": "The one in the corner"
+          "pt": "O que está no canto, longe dos xeques da torre",
+          "en": "The one in the corner, far from the rook's checks"
         },
         {
-          "pt": "O que não se mexeu",
-          "en": "The one that has not moved"
+          "pt": "O que não se mexeu desde o roque",
+          "en": "The one that has not moved since castling"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Torre ativa e rei ativo valem mais que um peão extra.",
-        "en": "An active rook and an active king are worth more than an extra pawn."
+        "pt": "Rei perto dos peões passados apoia os seus e para os dele. Junto com uma torre ativa, costuma valer mais que um peão extra.",
+        "en": "A king near the passed pawns supports yours and stops theirs. Together with an active rook, it is usually worth more than an extra pawn."
       }
     }
   ]

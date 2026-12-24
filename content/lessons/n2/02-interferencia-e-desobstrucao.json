@@ -146,8 +146,14 @@
         "en": "One of your pieces is blocking your queen's line of attack. What is the best way to get it out of the way?"
       },
       "options": [
-        { "pt": "Recuar a peça para uma casa segura e atacar no lance seguinte", "en": "Retreat the piece to a safe square and attack next move" },
-        { "pt": "Movê-la com xeque, captura ou ameaça forte, mesmo que ela se perca", "en": "Move it with a check, a capture or a strong threat, even if it is lost" },
+        {
+          "pt": "Recuar a peça para uma casa segura e atacar com a dama no lance seguinte",
+          "en": "Retreat the piece to a safe square and attack with the queen on the next move"
+        },
+        {
+          "pt": "Movê-la com xeque ou ameaça forte, mesmo que ela se perca",
+          "en": "Move it with check or a strong threat, even if it is lost"
+        },
         { "pt": "Trocar as damas antes", "en": "Trade queens first" }
       ],
       "answer": 1,
@@ -256,11 +262,21 @@
         "en": "What is an interference?"
       },
       "options": [
-        { "pt": "Capturar a peça que defende outra", "en": "Capturing the piece that defends another" },
+        {
+          "pt": "Capturar a peça que defende outra e só depois tomar a que ficou solta",
+          "en": "Capturing the piece that defends another, then taking the one left loose"
+        },
         { "pt": "Atacar duas peças ao mesmo tempo", "en": "Attacking two pieces at once" },
-        { "pt": "Colocar uma peça na linha entre o defensor e o que ele defende", "en": "Placing a piece on the line between a defender and what it defends" }
+        {
+          "pt": "Pôr uma peça na linha entre o defensor e o que ele defende",
+          "en": "Putting a piece on the line between a defender and what it defends"
+        }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "O defensor continua no tabuleiro e no mesmo lugar, mas a linha foi cortada. Capturar o defensor é outro golpe: eliminar o defensor.",
+        "en": "The defender is still on the board and on the same square, but its line has been cut. Capturing it is a different tactic: removing the defender."
+      }
     }
   ]
 }

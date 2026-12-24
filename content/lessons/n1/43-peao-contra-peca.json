@@ -37,6 +37,10 @@
         "pt": "Corra com o peão. O bispo chega?",
         "en": "Run with the pawn. Does the bishop get there?"
       },
+      "hint": {
+        "pt": "O peão de a4 está livre. O bispo de f8 está tapado pelo peão de c5.",
+        "en": "The a4 pawn is free. The bishop on f8 is blocked by the c5 pawn."
+      },
       "explain": {
         "pt": "O bispo ficou preso atrás do próprio peão, e o peão a vai promover.",
         "en": "The bishop was stuck behind its own pawn, and the a-pawn will promote."
@@ -53,6 +57,10 @@
       "text": {
         "pt": "O rei preto está no caminho do próprio bispo.",
         "en": "The black king is in its own bishop's way."
+      },
+      "hint": {
+        "pt": "Avance o peão de c4, ao lado do rei preto.",
+        "en": "Push the c4 pawn, next to the black king."
       },
       "explain": {
         "pt": "Em g1 o bispo olha para c5 e a7, mas o rei em d4 tapa tudo.",
@@ -71,6 +79,10 @@
         "pt": "Veja o que o avanço do peão faz pelo seu cavalo.",
         "en": "Look at what the pawn push does for your knight."
       },
+      "hint": {
+        "pt": "O peão de a4 pode defender o cavalo de b6.",
+        "en": "The a4 pawn can defend the knight on b6."
+      },
       "explain": {
         "pt": "O peão em a5 passou a defender o cavalo. Quando o cavalo preto foi para c4, você simplesmente o capturou.",
         "en": "The pawn on a5 now defends the knight. When the black knight came to c4, you simply won it."
@@ -88,8 +100,8 @@
           "en": "Whether it is worth more than the pawn"
         },
         {
-          "pt": "Se a diagonal dele até o caminho do peão está livre",
-          "en": "Whether its diagonal to the pawn's path is clear"
+          "pt": "Se ele alcança o caminho do peão",
+          "en": "Whether it can reach the pawn's path"
         },
         {
           "pt": "Se ele está defendido",
@@ -194,6 +206,23 @@
       "explain": {
         "pt": "O cavalo anda pouco por lance. Dama, torre e bispo cruzam o tabuleiro, se o caminho estiver livre.",
         "en": "The knight covers little ground per move. Queen, rook and bishop cross the board, if the path is clear."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/1P6/K4p2/6k1/8/4b3/8 w - - 1 49",
+      "moves": [
+        "b7",
+        "f4",
+        "b8=Q"
+      ],
+      "text": {
+        "pt": "O bispo preto está em e2. Ele chega a tempo de parar o peão de b6? Corra e veja.",
+        "en": "The black bishop is on e2. Can it stop the b6 pawn in time? Run and see."
+      },
+      "explain": {
+        "pt": "O peão só precisava de dois lances, e a casa b8 é escura. O bispo anda pelas casas claras e não cobre a promoção.",
+        "en": "The pawn only needed two moves, and b8 is a dark square. The bishop moves on light squares and does not cover the promotion."
       }
     }
   ]

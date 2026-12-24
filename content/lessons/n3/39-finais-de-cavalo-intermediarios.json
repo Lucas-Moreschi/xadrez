@@ -35,8 +35,8 @@
         "en": "Both sides promote. Who arrives with check?"
       },
       "explain": {
-        "pt": "A sua promoção em d8 veio com xeque, e é a sua iniciativa.",
-        "en": "Your promotion on d8 came with check, and you have the initiative."
+        "pt": "As duas promoções acontecem, mas a sua veio com xeque. Você joga primeiro com a dama nova, e o cavalo de c7 cai na sequência.",
+        "en": "Both pawns promote, but yours came with check. You move first with the new queen, and the knight on c7 falls in the sequence."
       }
     },
     {
@@ -167,8 +167,8 @@
         "en": "You play Black. The c3 pawn is the target. Reach it with check."
       },
       "explain": {
-        "pt": "De b1 o cavalo atacou d2 e c3.",
-        "en": "From b1 the knight attacked d2 and c3."
+        "pt": "De b1 o cavalo atacou o rei em d2 e o peão em c3. O rei saiu, o peão caiu, e as brancas trocaram os peões para não perder mais.",
+        "en": "From b1 the knight attacked the king on d2 and the pawn on c3. The king left, the pawn fell, and White traded pawns to avoid losing more."
       }
     },
     {
@@ -179,22 +179,22 @@
       },
       "options": [
         {
-          "pt": "Porque dá mate",
-          "en": "Because it gives mate"
+          "pt": "Porque o garfo costuma terminar em mate",
+          "en": "Because the fork usually ends in mate"
         },
         {
-          "pt": "Porque ganha o tempo que falta para alcançar o peão",
-          "en": "Because it gains the tempo needed to catch the pawn"
+          "pt": "Porque um xeque vale um salto de graça",
+          "en": "Because a check is worth a free jump"
         },
         {
-          "pt": "Porque troca as peças",
-          "en": "Because it trades pieces"
+          "pt": "Porque troca as peças e simplifica o final de vez",
+          "en": "Because it trades pieces and simplifies the ending for good"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Um xeque no caminho equivale a um salto de graça.",
-        "en": "A check on the way is like a free jump."
+        "pt": "O cavalo é lento. O rei precisa responder ao xeque, e com esse tempo o cavalo alcança o peão que já estava fugindo.",
+        "en": "The knight is slow. The king must answer the check, and with that tempo the knight catches the pawn that was getting away."
       }
     }
   ]

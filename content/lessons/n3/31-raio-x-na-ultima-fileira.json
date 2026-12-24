@@ -77,8 +77,8 @@
         "en": "Here the bishop is on the other diagonal, on a3. Mate in two."
       },
       "explain": {
-        "pt": "O bispo de a3 apoia f8. Dama e torre entraram na mesma casa.",
-        "en": "The a3 bishop supports f8. Queen and rook entered on the same square."
+        "pt": "O bispo de a3 apoia f8. A dama capturou primeiro, a torre preta recapturou, e a sua torre entrou na mesma casa com mate.",
+        "en": "The bishop on a3 supports f8. The queen captured first, the black rook recaptured, and your rook landed on the same square with mate."
       }
     },
     {
@@ -148,8 +148,8 @@
       ],
       "verify": "mate",
       "text": {
-        "pt": "Você joga de pretas. Pretas. O bispo de g4 apoia d1. Mate em dois.",
-        "en": "You play Black. Black. The g4 bishop supports d1. Mate in two."
+        "pt": "Você joga de pretas. O bispo de g4 apoia d1. Mate em dois.",
+        "en": "You play Black. The bishop on g4 supports d1. Mate in two."
       },
       "explain": {
         "pt": "A torre branca capturou, e a dama recapturou com mate.",
@@ -164,16 +164,16 @@
       },
       "options": [
         {
-          "pt": "A torre preta está em f8",
-          "en": "The black rook is on f8"
+          "pt": "A torre preta está em f8, ao lado do rei",
+          "en": "The black rook is on f8, next to the king"
         },
         {
-          "pt": "O rei preto está em h8, fora da diagonal",
-          "en": "The black king is on h8, off the diagonal"
+          "pt": "O rei preto está em h8",
+          "en": "The black king is on h8"
         },
         {
-          "pt": "As pretas têm peões em g7 e h7",
-          "en": "Black has pawns on g7 and h7"
+          "pt": "As pretas ainda têm peões em g7 e h7",
+          "en": "Black still has pawns on g7 and h7"
         }
       ],
       "answer": 1,
@@ -194,12 +194,12 @@
           "en": "A piece acting through another on the same line"
         },
         {
-          "pt": "Um xeque duplo",
-          "en": "A double check"
+          "pt": "Um xeque duplo dado por duas peças na mesma linha",
+          "en": "A double check given by two pieces on the same line"
         },
         {
-          "pt": "Um mate do corredor",
-          "en": "A back-rank mate"
+          "pt": "Um mate na última fileira com a torre protegida",
+          "en": "A back-rank mate with a protected rook"
         }
       ],
       "answer": 0,

@@ -120,7 +120,7 @@
         "Rxe3"
       ],
       "text": {
-        "pt": "As brancas acabaram de tirar a dama de f2 para c2. Ela ficou na frente da torre de c8, e o bispo de e3 perdeu a única defensora. Jogue a ruptura e colha o resultado. São três lances seus.",
+        "pt": "As brancas acabaram de tirar a dama de f2 para c2. Ela ficou na mesma coluna da torre de c8, e o bispo de e3 perdeu a única defensora. Jogue a ruptura e colha o resultado. São três lances seus.",
         "en": "White has just moved the queen from f2 to c2. It now stands in front of the c8 rook, and the e3 bishop has lost its only defender. Play the break and collect. Three moves of yours."
       },
       "hint": {
@@ -140,8 +140,8 @@
       },
       "options": [
         {
-          "pt": "Se dá para trocar as damas",
-          "en": "Whether you can trade queens"
+          "pt": "Se dá para trocar as damas e chegar logo ao final",
+          "en": "Whether queens can be traded to reach an endgame soon"
         },
         {
           "pt": "Se o seu lance permite a ruptura em b5 ou em d5",
@@ -187,12 +187,12 @@
           "en": "White pushes the g- and h-pawns on the kingside; Black uses the c-file and the b-pawn against the white king"
         },
         {
-          "pt": "As brancas jogam na coluna c; as pretas avançam os peões da ala do rei",
-          "en": "White plays on the c-file; Black pushes the kingside pawns"
+          "pt": "Brancas dobram torres na coluna c; pretas avançam os peões g e h contra o rei branco",
+          "en": "White doubles rooks on the c-file; Black pushes the g- and h-pawns against the white king"
         },
         {
-          "pt": "Os dois lados devem trocar damas e jogar o final",
-          "en": "Both sides should trade queens and play the endgame"
+          "pt": "Os dois lados devem trocar as damas logo e jogar o final com calma",
+          "en": "Both sides should trade queens soon and play the endgame calmly"
         }
       ],
       "answer": 0,
@@ -232,12 +232,12 @@
           "en": "White, to reach the endgame with more space"
         },
         {
-          "pt": "As pretas, porque quem tem menos espaço sofre menos com menos peças",
-          "en": "Black, because the side with less space suffers less with fewer pieces"
+          "pt": "As pretas, porque têm menos espaço",
+          "en": "Black, because they have less space"
         },
         {
-          "pt": "Ninguém: trocas não mudam nada aqui",
-          "en": "Nobody: trades change nothing here"
+          "pt": "Ninguém: as trocas não mudam nada nesta estrutura",
+          "en": "Nobody: trades change nothing in this structure"
         }
       ],
       "answer": 1,
@@ -297,8 +297,8 @@
           "en": "White on the queenside, Black on the kingside"
         },
         {
-          "pt": "As brancas na coluna c, as pretas na coluna d",
-          "en": "White on the c-file, Black on the d-file"
+          "pt": "As brancas na coluna c e na ala da dama, as pretas na coluna d com as torres",
+          "en": "White on the c-file and the queenside, Black on the d-file with the rooks"
         },
         {
           "pt": "As brancas na ala do rei, com o peão f e a dama; as pretas na coluna c e na ala da dama",

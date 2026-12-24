@@ -1,0 +1,202 @@
+{
+  "id": "n1-49-pretas-contra-d4",
+  "level": 1,
+  "order": 45,
+  "title": {
+    "pt": "De pretas contra 1.d4",
+    "en": "Black against 1.d4"
+  },
+  "summary": {
+    "pt": "Um desenho só, firme e fácil de lembrar, para quando as brancas começam com o peão da dama.",
+    "en": "One solid setup, easy to remember, for when White starts with the queen's pawn."
+  },
+  "minutes": 9,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "arrows": ["d7d5", "e7e6", "g8f6"],
+      "text": {
+        "pt": "Nem toda partida começa com 1.e4. Contra o peão da dama, você pode usar sempre o mesmo desenho: peão em d5, peão em e6, cavalo em f6, bispo em e7 e roque. Você joga de pretas nesta lição, então o tabuleiro está virado: as suas peças ficam embaixo.",
+        "en": "Not every game starts with 1.e4. Against the queen's pawn you can always use the same setup: pawn on d5, pawn on e6, knight on f6, bishop on e7 and castle. You play Black in this lesson, so the board is turned: your pieces are at the bottom."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "moves": ["d5", "c4", "e6", "Nc3", "Nf6"],
+      "verify": "none",
+      "text": {
+        "pt": "Comece o desenho: [d5] ocupa o centro, [e6] defende d5 e [Nf6] desenvolve o cavalo.",
+        "en": "Start the setup: [d5] takes the center, [e6] defends d5 and [Nf6] develops the knight."
+      },
+      "hint": {
+        "pt": "A ordem é [d5], [e6] e [Nf6].",
+        "en": "The order is [d5], [e6] and [Nf6]."
+      },
+      "explain": {
+        "pt": "O peão de d5 está defendido duas vezes, pelo peão de e6 e pelo cavalo. O centro está firme.",
+        "en": "The d5 pawn is defended twice, by the e6 pawn and by the knight. The center is solid."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3P4/3P4/2N5/PP2PPPP/R1BQKBNR b KQkq - 0 4",
+      "text": {
+        "pt": "As brancas capturaram o seu peão em d5. Qual é a captura de volta mais simples?",
+        "en": "White captured your pawn on d5. What is the simplest way to capture back?"
+      },
+      "options": [
+        { "pt": "Com o peão de e6", "en": "With the e6 pawn" },
+        { "pt": "Com a dama, para ela entrar no jogo", "en": "With the queen, to bring her into play" },
+        { "pt": "Nenhuma: melhor deixar o peão lá", "en": "None: better to leave the pawn there" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O peão continua no centro, e o bispo de c8 ganha uma diagonal. A dama em d5 seria atacada pelo cavalo de c3.",
+        "en": "You keep a pawn in the center, and the c8 bishop gets a diagonal. A queen on d5 would be attacked by the c3 knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+      "moves": ["Be7", "e3", "O-O"],
+      "verify": "none",
+      "text": {
+        "pt": "O bispo branco cravou o seu cavalo na dama. Solte a cravada com o bispo e faça o roque.",
+        "en": "The white bishop pinned your knight to the queen. Break the pin with your bishop and castle."
+      },
+      "hint": {
+        "pt": "O bispo de f8 vai uma casa, para e7.",
+        "en": "The f8 bishop moves one square, to e7."
+      },
+      "explain": {
+        "pt": "Com o bispo em e7, o cavalo pode sair sem perder a dama. E o rei já está seguro.",
+        "en": "With the bishop on e7, the knight can move without losing the queen. And the king is already safe."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2NBPN2/PP3PPP/R2QK2R b KQ - 4 6",
+      "arrows": ["c7c5", "c5d4"],
+      "text": {
+        "pt": "O desenho está pronto, mas falta espaço: o bispo de c8 está atrás do peão de e6. O lance que abre o jogo é o peão de c7 para c5. Ele ataca d4 e dá casas às suas peças. Primeiro o roque, depois esse avanço.",
+        "en": "The setup is ready, but space is missing: the c8 bishop is behind the e6 pawn. The move that opens the game is the pawn from c7 to c5. It attacks d4 and gives your pieces squares. First castle, then this push."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2NBPN2/PP3PPP/R2QK2R b KQ - 4 6",
+      "solutions": ["c5"],
+      "verify": "none",
+      "text": {
+        "pt": "Ataque o centro das brancas com o peão c.",
+        "en": "Attack White's center with the c-pawn."
+      },
+      "hint": {
+        "pt": "O peão ainda está em casa, então pode andar duas casas.",
+        "en": "The pawn is still at home, so it can move two squares."
+      },
+      "explain": {
+        "pt": "Agora são dois peões seus brigando pelo centro. Se as brancas capturarem em c5, o bispo captura de volta e entra no jogo.",
+        "en": "Now two of your pawns fight for the center. If White captures on c5, the bishop captures back and comes into play."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 1 2",
+      "moves": ["Nf6", "e3", "e6", "Nf3", "Bd6"],
+      "verify": "none",
+      "text": {
+        "pt": "Às vezes as brancas põem o bispo em f4 logo no começo. É o Sistema Londres. O seu desenho quase não muda: cavalo, peão em e6 e bispo em d6, para oferecer a troca.",
+        "en": "Sometimes White puts the bishop on f4 right away. That is the London System. Your setup hardly changes: knight, pawn to e6 and bishop to d6, to offer the trade."
+      },
+      "hint": {
+        "pt": "Os lances são [Nf6], [e6] e [Bd6].",
+        "en": "The moves are [Nf6], [e6] and [Bd6]."
+      },
+      "explain": {
+        "pt": "O bispo de f4 é a melhor peça das brancas no Londres. Trocá-lo deixa a sua vida mais fácil.",
+        "en": "The f4 bishop is White's best piece in the London. Trading it makes your life easier."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "moves": ["d5", "Nf3", "Nf6", "c4", "e6"],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Ponha um peão no centro, tire o cavalo do rei e, quando atacarem d5, defenda com um peão.",
+        "en": "You play Black. Put a pawn in the center, bring out the king's knight and, when they attack d5, defend it with a pawn."
+      },
+      "explain": {
+        "pt": "Mesmo desenho, em outra ordem. O que importa é onde as peças terminam.",
+        "en": "The same setup in a different order. What matters is where the pieces end up."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "text": {
+        "pt": "As pretas capturaram em c4 e pretendem segurar o peão com b5. É uma boa ideia?",
+        "en": "Black captured on c4 and plans to hold the pawn with b5. Is it a good idea?"
+      },
+      "options": [
+        { "pt": "Sim, é um peão a mais para o resto da partida", "en": "Yes, it is an extra pawn for the rest of the game" },
+        { "pt": "Não, as brancas atacam e recuperam", "en": "No, White attacks it and wins it back" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O peão das brancas em a4 quebra a corrente, e a torre de a8 pode ficar em perigo. Capturar em c4 é possível, mas devolva o peão.",
+        "en": "White's pawn to a4 breaks the chain, and the a8 rook may be in danger. Capturing on c4 is possible, but give the pawn back."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4",
+      "answer": ["e7"],
+      "text": {
+        "pt": "Você joga de pretas. Toque na casa para onde o bispo de f8 vai, para soltar a cravada do cavalo.",
+        "en": "You play Black. Tap the square where the f8 bishop goes to break the pin on the knight."
+      },
+      "explain": {
+        "pt": "Em e7 o bispo fica entre o cavalo e a dama, e a sua dama deixa de correr perigo.",
+        "en": "On e7 the bishop stands between the knight and the queen, and your queen is no longer in danger."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbq1rk1/ppp1bppp/4pn2/3P2B1/3P4/2N1P3/PP3PPP/R2QKBNR b KQ - 0 6",
+      "solutions": ["exd5", "Nxd5"],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. As brancas capturaram em d5. Capture de volta sem tirar a dama de casa.",
+        "en": "You play Black. White captured on d5. Capture back without bringing out your queen."
+      },
+      "explain": {
+        "pt": "Com o peão você mantém o centro e abre a diagonal do bispo de c8. Com o cavalo você troca peças. Os dois lances servem.",
+        "en": "With the pawn you keep the center and open the c8 bishop's diagonal. With the knight you trade pieces. Both moves are fine."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As brancas começam com 1.d4 e depois jogam um lance que você nunca viu. O que fazer?",
+        "en": "White starts with 1.d4 and then plays a move you have never seen. What should you do?"
+      },
+      "options": [
+        { "pt": "Copiar os lances das brancas, um por um", "en": "Copy White's moves, one by one" },
+        { "pt": "Ver a ameaça e montar o seu desenho", "en": "Check the threat and build your setup" },
+        { "pt": "Atacar depressa com a dama e um cavalo", "en": "Attack quickly with the queen and a knight" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Primeiro a pergunta de sempre: o que esse lance ameaça? Se nada, siga com d5, e6, cavalo, bispo e roque.",
+        "en": "First the usual question: what does that move threaten? If nothing, carry on with d5, e6, knight, bishop and castling."
+      }
+    }
+  ]
+}

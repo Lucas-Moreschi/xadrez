@@ -54,6 +54,10 @@
         "pt": "Primeira fuga: o rei voltou para g8. Qual é o lance?",
         "en": "First retreat: the king went back to g8. What is the move?"
       },
+      "hint": {
+        "pt": "A dama tem um caminho livre de d1 até a ala do rei. De qual casa ela ameaça mate em h7?",
+        "en": "The queen has an open path from d1 to the kingside. From which square does she threaten mate on h7?"
+      },
       "explain": {
         "pt": "A dama ameaça mate em h7. As pretas só evitam o mate imediato com [Re8], abrindo f8 para o rei, e aí entra [Qxf7+] com ataque decisivo. Note que nenhuma peça preta consegue cobrir h7.",
         "en": "The queen threatens mate on h7. Black can only avoid immediate mate with [Re8], clearing f8 for the king, and then [Qxf7+] comes in with a decisive attack. Note that no black piece can cover h7."
@@ -126,9 +130,15 @@
         "en": "The structure looks similar and the sacrifice on h7 is tempting. Here it fails. Why?"
       },
       "options": [
-        { "pt": "O rei preto foge por g6 e fica seguro", "en": "The black king escapes via g6 and is safe" },
-        { "pt": "A dama branca não chega a h5", "en": "The white queen cannot reach h5" },
-        { "pt": "O bispo de e7 captura o cavalo quando ele chega a g5", "en": "The bishop on e7 captures the knight when it lands on g5" },
+        {
+          "pt": "O rei preto foge por g6 e fica seguro atrás dos peões",
+          "en": "The black king escapes through g6 and is safe behind its pawns"
+        },
+        {
+          "pt": "A dama branca não consegue chegar a h5 depois do xeque",
+          "en": "The white queen cannot reach h5 after the check"
+        },
+        { "pt": "O bispo de e7 captura o cavalo em g5", "en": "The bishop on e7 captures the knight on g5" },
         { "pt": "A torre de f8 defende h7", "en": "The rook on f8 defends h7" }
       ],
       "answer": 2,
@@ -189,6 +199,10 @@
         "pt": "Confira as condições e jogue os dois primeiros lances da combinação.",
         "en": "Check the conditions and play the first two moves of the combination."
       },
+      "hint": {
+        "pt": "Primeiro o bispo tira o peão de h7 com xeque. Que peça dá o próximo xeque?",
+        "en": "First the bishop removes the h7 pawn with check. Which piece gives the next check?"
+      },
       "explain": {
         "pt": "O cavalo chega a g5, a dama chega a h5, o peão de e5 controla f6 e nenhuma peça preta cobre h7.",
         "en": "The knight reaches g5, the queen reaches h5, the e5 pawn controls f6 and no black piece covers h7."
@@ -229,10 +243,16 @@
         "en": "White is thinking about sacrificing the bishop on h7. Which detail spoils the combination?"
       },
       "options": [
-        { "pt": "Com a dama branca em h5, o bispo de c8 vai a f5 e defende h7", "en": "With the white queen on h5, the c8 bishop goes to f5 and defends h7" },
-        { "pt": "O bispo de b4 captura o cavalo em g5", "en": "The b4 bishop captures the knight on g5" },
-        { "pt": "O rei branco ainda não rocou", "en": "The white king has not castled yet" },
-        { "pt": "Nada: o sacrifício ganha", "en": "Nothing: the sacrifice wins" }
+        { "pt": "O bispo de c8 vai a f5 e defende h7", "en": "The bishop on c8 goes to f5 and defends h7" },
+        {
+          "pt": "O bispo de b4 captura o cavalo assim que ele chega a g5",
+          "en": "The bishop on b4 captures the knight as soon as it reaches g5"
+        },
+        {
+          "pt": "O rei branco ainda não rocou e leva xeque",
+          "en": "The white king has not castled yet and gets checked"
+        },
+        { "pt": "Nenhum: o sacrifício ganha", "en": "None: the sacrifice wins" }
       ],
       "answer": 0,
       "explain": {
@@ -248,6 +268,10 @@
       "text": {
         "pt": "O peão de g6 já está encostado no rei. Sacrifique em g7 e dê mate em três lances.",
         "en": "The g6 pawn is already next to the king. Sacrifice on g7 and mate in three."
+      },
+      "explain": {
+        "pt": "A torre arranca o peão de g7 e a dama entra em h6 com xeque. O peão de g6 apoia a dama em h7, e o rei não tem para onde ir.",
+        "en": "The rook tears away the g7 pawn and the queen comes to h6 with check. The pawn on g6 supports the queen on h7, and the king has nowhere to go."
       }
     },
     {

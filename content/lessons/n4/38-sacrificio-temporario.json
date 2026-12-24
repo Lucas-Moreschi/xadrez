@@ -56,8 +56,8 @@
         "en": "You play Black. White's king and queen can fall into the same fork."
       },
       "explain": {
-        "pt": "O segundo xeque de torre levou o rei a d2, e o cavalo de f3 atacou d2 e d4.",
-        "en": "The second rook check drove the king to d2, and the knight on f3 attacked d2 and d4."
+        "pt": "A primeira torre se entrega para trazer o rei à coluna e, a segunda o empurra para d2 com xeque, e o cavalo de f3 ataca rei e dama ao mesmo tempo.",
+        "en": "The first rook gives itself up to bring the king to the e-file, the second pushes it to d2 with check, and the knight on f3 attacks king and queen at once."
       }
     },
     {
@@ -89,8 +89,8 @@
       },
       "options": [
         {
-          "pt": "Depois de três lances",
-          "en": "After three moves"
+          "pt": "Depois de três lances, para não gastar tempo",
+          "en": "After three moves, so as not to waste time"
         },
         {
           "pt": "Quando você recupera a peça",
@@ -197,8 +197,8 @@
           "en": "The strongest refusal"
         },
         {
-          "pt": "Só a aceitação",
-          "en": "Only the acceptance"
+          "pt": "Só a aceitação, que é o normal",
+          "en": "Only the acceptance, which is normal"
         },
         {
           "pt": "O tempo de relógio",

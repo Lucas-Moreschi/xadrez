@@ -85,12 +85,12 @@
       },
       "options": [
         {
-          "pt": "A troca de todas as peças",
-          "en": "Trading all the pieces"
+          "pt": "A troca de todas as peças, para o rei poder ajudar",
+          "en": "Trading all the pieces, so the king can help"
         },
         {
-          "pt": "Peças suas cobrindo a casa de promoção",
-          "en": "Your pieces covering the promotion square"
+          "pt": "Peças suas cobrindo a casa da frente",
+          "en": "Your pieces covering the square ahead"
         },
         {
           "pt": "Um peão dobrado atrás",
@@ -187,12 +187,12 @@
           "en": "When it is on the sixth"
         },
         {
-          "pt": "Quando há damas no tabuleiro",
-          "en": "When queens are on the board"
+          "pt": "Quando há damas e torres no tabuleiro",
+          "en": "When queens and rooks are on the board"
         },
         {
-          "pt": "Quando fica bloqueado e longe do apoio das suas peças",
-          "en": "When it is blocked and far from your pieces' support"
+          "pt": "Quando fica bloqueado e sem apoio",
+          "en": "When it is blocked and unsupported"
         }
       ],
       "answer": 2,

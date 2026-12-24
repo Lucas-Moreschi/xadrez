@@ -67,7 +67,7 @@
       },
       "explain": {
         "pt": "A dama bloqueia o xeque. Se as pretas trocarem as damas, você fica com uma torre contra nada. Se a dama preta capturar a torre, a sua dama dá mate em b8. Oferecer a troca é a defesa mais simples para quem está na frente.",
-        "en": "The queen blocks the check. If Black trades queens, you are left with a rook against nothing. If the black queen takes the rook, your queen mates on b8. Offering the trade is the simplest defence for the side that is ahead."
+        "en": "The queen blocks the check. If Black trades queens, you are left with a rook against nothing. If the black queen takes the rook, your queen mates on b8. Offering the trade is the simplest defense for the side that is ahead."
       }
     },
     {
@@ -107,7 +107,7 @@
       "options": [
         { "pt": "Capturar o peão de a7 com a torre", "en": "Capture the a7 pawn with the rook" },
         { "pt": "Capturar o peão de g7 com o bispo", "en": "Capture the g7 pawn with the bishop" },
-        { "pt": "Avançar o peão para g3, dando uma casa de fuga ao rei", "en": "Push the pawn to g3, giving the king an escape square" }
+        { "pt": "Avançar o peão para g3", "en": "Push the pawn to g3" }
       ],
       "answer": 2,
       "explain": {
@@ -202,7 +202,7 @@
         "en": "You are Black and a bishop up. The c2 pawn is undefended. What is the best move?"
       },
       "options": [
-        { "pt": "Avançar o peão para h6, dando uma casa de fuga ao rei", "en": "Push the pawn to h6, giving the king an escape square" },
+        { "pt": "Avançar o peão para h6", "en": "Push the pawn to h6" },
         { "pt": "Capturar o peão de c2 com a torre", "en": "Capture the c2 pawn with the rook" }
       ],
       "answer": 0,

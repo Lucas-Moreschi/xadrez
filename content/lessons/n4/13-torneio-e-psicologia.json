@@ -31,8 +31,11 @@
         "en": "The pairings come out one hour before the round. Your opponent plays a sharp line you know poorly. How do you use the hour?"
       },
       "options": [
-        { "pt": "Decorar a linha principal aguda até o lance 25", "en": "Memorise the sharp main line up to move 25" },
-        { "pt": "Escolher um desvio sólido que você já joga e rever os planos dele", "en": "Choose a solid sideline you already play and review its plans" },
+        {
+          "pt": "Decorar a linha principal aguda até o lance 25, com a ajuda do motor",
+          "en": "Memorise the sharp main line up to move 25, with the engine's help"
+        },
+        { "pt": "Escolher um desvio sólido que você já joga", "en": "Choose a solid sideline you already play" },
         { "pt": "Jogar blitz online para aquecer", "en": "Play online blitz to warm up" }
       ],
       "answer": 1,
@@ -55,9 +58,15 @@
         "en": "A double-round day. You lost a messy game in the morning and have 90 minutes until the next one. What do you do?"
       },
       "options": [
-        { "pt": "Passar a partida inteira no motor para achar todos os erros", "en": "Run the whole game through the engine to find every mistake" },
+        {
+          "pt": "Passar a partida inteira no motor para achar todos os erros e não repeti-los",
+          "en": "Run the whole game through the engine to find every mistake and avoid repeating it"
+        },
         { "pt": "Jogar blitz para recuperar a confiança", "en": "Play blitz to get your confidence back" },
-        { "pt": "Comer, caminhar e dar uma olhada rápida na abertura da próxima partida", "en": "Eat, walk and take a quick look at the opening for the next game" }
+        {
+          "pt": "Comer, caminhar e rever rápido a próxima abertura",
+          "en": "Eat, walk and quickly review the next opening"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -103,7 +112,10 @@
         "en": "Your opponent is rated 300 points lower and the position is level after the opening. How do you handle the game?"
       },
       "options": [
-        { "pt": "Sacrificar logo para complicar e ganhar rápido", "en": "Sacrifice at once to complicate and win quickly" },
+        {
+          "pt": "Sacrificar logo para complicar o jogo e ganhar rápido",
+          "en": "Sacrifice at once to complicate the game and win quickly"
+        },
         { "pt": "Manter as peças, melhorar a posição e criar problemas lance após lance", "en": "Keep the pieces on, improve the position and set problems move after move" },
         { "pt": "Propor empate para poupar energia", "en": "Offer a draw to save energy" }
       ],
@@ -135,9 +147,12 @@
         "en": "Flag fall. You, as White, have only king and knight; Black has king and pawn. Black's time runs out. What is the result?"
       },
       "options": [
-        { "pt": "Empate: um cavalo sozinho não dá mate", "en": "Draw: a lone knight cannot mate" },
+        {
+          "pt": "Empate: um cavalo sozinho não dá mate, então ninguém pode ganhar",
+          "en": "Draw: a lone knight cannot mate, so nobody can win"
+        },
         { "pt": "Vitória das pretas, que têm o peão", "en": "Black wins, having the pawn" },
-        { "pt": "Vitória das brancas: existe uma sequência legal de lances que leva ao mate", "en": "White wins: a legal series of moves leading to mate exists" }
+        { "pt": "Vitória das brancas: ainda existe um mate possível", "en": "White wins: a mate is still possible" }
       ],
       "answer": 2,
       "explain": {
@@ -159,8 +174,14 @@
         "en": "The move you are about to play repeats the position for the third time. How do you claim the draw?"
       },
       "options": [
-        { "pt": "Jogar o lance, apertar o relógio e então chamar o árbitro", "en": "Play the move, press the clock and then call the arbiter" },
-        { "pt": "Escrever o lance na planilha sem jogá-lo, parar o relógio e chamar o árbitro", "en": "Write the move on the scoresheet without playing it, stop the clock and call the arbiter" },
+        {
+          "pt": "Jogar o lance, apertar o relógio e então chamar o árbitro à mesa",
+          "en": "Play the move, press the clock and then call the arbiter to the board"
+        },
+        {
+          "pt": "Escrever o lance sem jogá-lo e chamar o árbitro",
+          "en": "Write the move without playing it and call the arbiter"
+        },
         { "pt": "Avisar o adversário que é empate e parar os relógios", "en": "Tell your opponent it is a draw and stop the clocks" }
       ],
       "answer": 1,
@@ -172,20 +193,17 @@
   ],
   "test": [
     {
-      "type": "choice",
+      "type": "move",
+      "fen": "4r1k1/8/8/3b4/4P3/1B6/8/4K3 w - - 0 1",
       "text": {
-        "pt": "Na sua vez, você pega o cavalo para jogar e percebe que o lance perde uma peça. O cavalo tem outros lances legais. O que a regra manda?",
-        "en": "On your move, you pick up your knight to play it and realise the move loses a piece. The knight has other legal moves. What does the rule say?"
+        "pt": "Você joga de brancas e tocou de propósito no bispo preto de d5. A regra manda capturá-lo, se houver captura legal. Faça a única que existe.",
+        "en": "You play White and deliberately touched the black bishop on d5. The rule says you must capture it if a legal capture exists. Play the only one there is."
       },
-      "options": [
-        { "pt": "Você pode soltar o cavalo e jogar outra peça", "en": "You may put the knight back and move another piece" },
-        { "pt": "Você tem de jogar o cavalo, para qualquer casa legal", "en": "You must move the knight, to any legal square" },
-        { "pt": "Você tem de jogar o cavalo para a casa em que pensou", "en": "You must move the knight to the square you had in mind" }
-      ],
-      "answer": 1,
+      "solutions": ["Bxd5+"],
+      "hint": { "pt": "O peão de e4 pode sair da coluna e?", "en": "Can the e4 pawn leave the e-file?" },
       "explain": {
-        "pt": "Peça tocada, peça jogada. A casa só fica definida quando você solta a peça nela.",
-        "en": "Touch-move. The square is only fixed once you release the piece on it."
+        "pt": "O peão de e4 está cravado pela torre de e8, então a captura com ele é ilegal. Sobra o bispo. Peça do adversário tocada é peça capturada, sempre que houver um lance legal para isso.",
+        "en": "The e4 pawn is pinned by the rook on e8, so capturing with it is illegal. That leaves the bishop. Touch an opponent's piece and you must capture it, whenever a legal move allows it."
       }
     },
     {
@@ -195,11 +213,18 @@
         "en": "The time control is 90 minutes with a 30-second increment per move. You have two minutes left. May you stop recording the moves?"
       },
       "options": [
-        { "pt": "Sim, com menos de cinco minutos ninguém anota", "en": "Yes, under five minutes nobody records" },
+        {
+          "pt": "Sim, com menos de cinco minutos ninguém precisa anotar",
+          "en": "Yes, with under five minutes left nobody has to record moves"
+        },
         { "pt": "Sim, se o adversário concordar", "en": "Yes, if your opponent agrees" },
         { "pt": "Não: com acréscimo de 30 segundos a anotação é sempre obrigatória", "en": "No: with a 30-second increment recording is always compulsory" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "O limite de cinco minutos só vale em ritmos sem o acréscimo de 30 segundos. Com ele, há sempre tempo para escrever o lance.",
+        "en": "The five-minute limit only applies to time controls without the 30-second increment. With it, there is always time to write the move down."
+      }
     },
     {
       "type": "choice",
@@ -225,11 +250,18 @@
         "en": "When is the correct moment to offer a draw?"
       },
       "options": [
-        { "pt": "Enquanto o adversário pensa", "en": "While your opponent is thinking" },
+        {
+          "pt": "Enquanto o adversário pensa, para não gastar o seu próprio tempo",
+          "en": "While your opponent is thinking, so as not to spend your own time"
+        },
         { "pt": "Antes de fazer o seu lance", "en": "Before making your move" },
         { "pt": "Depois de fazer o seu lance e antes de apertar o relógio", "en": "After making your move and before pressing the clock" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "O lance feito mostra a posição que você oferece como empate, e o adversário responde no tempo dele. Propor enquanto ele pensa atrapalha e pode render advertência.",
+        "en": "The move on the board shows the position you are offering as a draw, and your opponent decides on their own time. Offering while they think is a distraction and can earn you a warning."
+      }
     },
     {
       "type": "choice",
@@ -238,27 +270,31 @@
         "en": "Your time has run out. Your opponent has only a king. What is the result?"
       },
       "options": [
-        { "pt": "Empate: ele não pode dar mate por nenhuma sequência de lances", "en": "Draw: they cannot mate by any series of moves" },
+        { "pt": "Empate: o rei sozinho não dá mate", "en": "Draw: a lone king cannot mate" },
         { "pt": "Derrota: a seta caiu", "en": "Loss: the flag has fallen" },
-        { "pt": "Depende de quanto material você tem", "en": "It depends on how much material you have" }
+        {
+          "pt": "Depende de quanto material você ainda tem no tabuleiro",
+          "en": "It depends on how much material you still have on the board"
+        }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Quem estoura o tempo só perde se o adversário ainda puder dar mate por alguma sequência legal de lances. Com o rei sozinho, isso nunca acontece.",
+        "en": "Running out of time only loses if the opponent could still mate by some legal series of moves. With a lone king that can never happen."
+      }
     },
     {
-      "type": "choice",
+      "type": "move",
+      "verify": "none",
+      "fen": "8/8/4k3/8/6b1/7P/8/4K3 b - - 0 1",
       "text": {
-        "pt": "O que não se faz entre duas rodadas do mesmo dia?",
-        "en": "What should you not do between two rounds on the same day?"
+        "pt": "Você joga de pretas e a sua seta vai cair. Faça a captura que encerra a partida em empate na hora.",
+        "en": "You play Black and your flag is about to fall. Make the capture that ends the game as a draw at once."
       },
-      "options": [
-        { "pt": "Comer leve e caminhar", "en": "Eat light and take a walk" },
-        { "pt": "Analisar a fundo, com o motor, a partida que acabou", "en": "Analyse the finished game in depth with the engine" },
-        { "pt": "Rever em minutos a abertura da próxima partida", "en": "Spend a few minutes on the opening for the next game" }
-      ],
-      "answer": 1,
+      "solutions": ["Bxh3"],
       "explain": {
-        "pt": "A análise profunda gasta energia e mantém a cabeça na partida errada. Ela fica para depois do torneio.",
-        "en": "Deep analysis burns energy and keeps your head in the wrong game. It waits until after the tournament."
+        "pt": "Sem o peão, sobra rei e bispo contra rei: ninguém consegue dar mate, e a partida termina empatada antes de o tempo acabar. Com o peão no tabuleiro, a queda da seta seria derrota.",
+        "en": "Without the pawn it is king and bishop against king: nobody can mate, and the game ends drawn before the time runs out. With the pawn on the board, losing on time would mean losing the game."
       }
     },
     {
@@ -268,9 +304,12 @@
         "en": "You lost round 4. What is the best goal for round 5?"
       },
       "options": [
-        { "pt": "Ganhar de qualquer jeito para recuperar o ponto", "en": "Win at any cost to get the point back" },
+        {
+          "pt": "Ganhar de qualquer jeito, com um gambito, para recuperar o ponto",
+          "en": "Win at any cost, with a gambit, to get the point back"
+        },
         { "pt": "Empatar rápido para estancar a queda", "en": "Draw quickly to stop the slide" },
-        { "pt": "Jogar uma partida normal: abertura conhecida e lances sólidos", "en": "Play a normal game: a familiar opening and solid moves" }
+        { "pt": "Jogar uma partida normal, sem vingança", "en": "Play a normal game, with no thought of revenge" }
       ],
       "answer": 2,
       "explain": {
@@ -285,8 +324,11 @@
         "en": "The last capture was on move 40 and no pawn has moved since. When can the 50-move draw be claimed?"
       },
       "options": [
-        { "pt": "No lance 65: são 50 lances contando os dos dois lados", "en": "On move 65: 50 moves counting both sides" },
-        { "pt": "Quando cada lado tiver feito 50 lances sem captura nem lance de peão", "en": "Once each side has made 50 moves with no capture and no pawn move" },
+        {
+          "pt": "No lance 65: a regra conta 50 lances somando os dos dois lados, 25 de cada um",
+          "en": "On move 65: the rule counts 50 moves adding both sides together, 25 each"
+        },
+        { "pt": "Quando cada lado tiver feito 50 lances assim", "en": "Once each side has made 50 such moves" },
         { "pt": "Nunca: o árbitro declara sozinho", "en": "Never: the arbiter declares it unasked" }
       ],
       "answer": 1,

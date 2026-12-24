@@ -39,9 +39,13 @@
         "pt": "Construa o gancho.",
         "en": "Build the hook."
       },
+      "hint": {
+        "pt": "Leve o rei para e7, onde o cavalo e os peões já fecharam tudo.",
+        "en": "Drive the king to e7, where the knight and pawns have already closed everything."
+      },
       "explain": {
-        "pt": "O rei teve uma única casa, e ali o mate já estava pronto.",
-        "en": "The king had a single square, and there the mate was ready."
+        "pt": "O xeque em c8 deixou ao rei uma única casa, e7. Ali o mate já estava pronto: o cavalo defende a torre e cobre d7, e os peões cobrem d6 e f6.",
+        "en": "The check on c8 left the king a single square, e7. There the mate was already waiting: the knight defends the rook and covers d7, and the pawns cover d6 and f6."
       }
     },
     {
@@ -58,8 +62,8 @@
         "en": "Now the knight starts, with a discovered check."
       },
       "explain": {
-        "pt": "O cavalo saiu de e8, abriu a fileira para a torre e cobriu e8 e d7.",
-        "en": "The knight left e8, opened the rank for the rook and covered e8 and d7."
+        "pt": "O cavalo saiu de e8 abrindo a fileira para a torre: xeque descoberto. Em f6, defendido pelo peão de e5, ele cobre d7 e segura a torre em e8.",
+        "en": "The knight left e8 and opened the rank for the rook: a discovered check. On f6, defended by the pawn on e5, it covers d7 and holds the rook on e8."
       }
     },
     {
@@ -76,24 +80,24 @@
         "en": "You play Black. The hook sideways: pawn on b4, knight on a3."
       },
       "explain": {
-        "pt": "O cavalo de a3 defende a torre em b1 e cobre c2. O peão de b4 cobre c3.",
-        "en": "The a3 knight defends the rook on b1 and covers c2. The b4 pawn covers c3."
+        "pt": "O cavalo de a3, defendido pelo peão de b4, segura a torre em b1 e cobre c2. O peão de b4 cobre c3. É a mesma corrente, agora de lado.",
+        "en": "The knight on a3, defended by the pawn on b4, holds the rook on b1 and covers c2. The pawn on b4 covers c3. It is the same chain, turned sideways."
       }
     },
     {
       "type": "choice",
       "text": {
-        "pt": "No gancho, qual peça some se você tirar o peão?",
-        "en": "In the hook, which piece loses its support if you remove the pawn?"
+        "pt": "No gancho, se você tirar o peão que apoia, qual peça cai primeiro?",
+        "en": "In the hook, if you remove the supporting pawn, which piece falls first?"
       },
       "options": [
         {
-          "pt": "A torre",
-          "en": "The rook"
+          "pt": "A torre, que fica sem casas",
+          "en": "The rook, which runs out of squares"
         },
         {
-          "pt": "O rei",
-          "en": "The king"
+          "pt": "O peão ao lado, que cai junto",
+          "en": "The pawn next to it, which falls as well"
         },
         {
           "pt": "O cavalo",
@@ -102,8 +106,8 @@
       ],
       "answer": 2,
       "explain": {
-        "pt": "Sem o peão, o rei captura o cavalo e a corrente inteira cai.",
-        "en": "Without the pawn, the king takes the knight and the whole chain falls."
+        "pt": "Sem o peão, o rei captura o cavalo. Aí a torre perde o defensor e a corrente inteira se desfaz.",
+        "en": "Without the pawn, the king captures the knight. Then the rook loses its defender and the whole chain comes apart."
       }
     },
     {
@@ -173,8 +177,8 @@
         "en": "You play Black. No check on the first move. Bring the rook."
       },
       "explain": {
-        "pt": "A dama já cobria g2. A torre em h1 fechou a primeira fileira.",
-        "en": "The queen already covered g2. The rook on h1 closed the first rank."
+        "pt": "A dama em f3 já cobre g2 e o peão de h3 tira h2. Faltava só um xeque na primeira fileira, e a torre chega a h1 pela coluna h.",
+        "en": "The queen on f3 already covers g2 and the pawn on h3 takes h2. All that was missing was a check on the first rank, and the rook reaches h1 along the h-file."
       }
     },
     {

@@ -114,8 +114,14 @@
         "en": "A closed position. Which minor piece is better here?"
       },
       "options": [
-        { "pt": "O cavalo: tem um posto avançado em d4 e os peões pretos estão presos na cor do bispo", "en": "The knight: it has an outpost on d4 and the black pawns are stuck on the bishop's colour" },
-        { "pt": "O bispo: bispo sempre vale mais que cavalo", "en": "The bishop: a bishop is always worth more than a knight" },
+        {
+          "pt": "O cavalo: tem um posto avançado em d4 e os peões pretos estão presos na cor do bispo",
+          "en": "The knight: it has an outpost on d4 and the black pawns are stuck on the bishop's colour"
+        },
+        {
+          "pt": "O bispo: de longe ele alcança as duas alas do tabuleiro ao mesmo tempo",
+          "en": "The bishop: from afar it reaches both wings of the board at once"
+        },
         { "pt": "São iguais", "en": "They are equal" }
       ],
       "answer": 0,
@@ -158,8 +164,11 @@
         "en": "White has a pawn on a5 and also a bishop, not shown in the diagram. The queening square, a8, is light. With which bishop does White always win?"
       },
       "options": [
-        { "pt": "Com o de casas escuras", "en": "The dark-squared one" },
-        { "pt": "Com o de casas claras, que controla a8", "en": "The light-squared one, which controls a8" },
+        {
+          "pt": "Com o de casas escuras, a cor da casa do peão",
+          "en": "With the dark-squared one, the color of the pawn's square"
+        },
+        { "pt": "Com o de casas claras, que controla a8", "en": "With the light-squared one, which controls a8" },
         { "pt": "Com qualquer um", "en": "Either one" }
       ],
       "answer": 1,
@@ -201,10 +210,14 @@
       },
       "options": [
         { "pt": "Atrás do peão, atacando-o", "en": "Behind the pawn, attacking it" },
-        { "pt": "Ao lado do seu rei", "en": "Next to your king" },
+        { "pt": "Ao lado do seu rei, protegendo-o dos xeques", "en": "Next to your king, shielding it from checks" },
         { "pt": "Na frente do peão também", "en": "In front of the pawn as well" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Atrás do peão a sua torre ganha espaço e a dele fica presa na frente, com menos casas a cada avanço.",
+        "en": "Behind the pawn your rook gains room, while theirs is stuck in front with fewer squares after every advance."
+      }
     },
     {
       "type": "choice",
@@ -214,8 +227,14 @@
         "en": "Black is two pawns up. What is the likely result?"
       },
       "options": [
-        { "pt": "As pretas ganham com facilidade", "en": "Black wins easily" },
-        { "pt": "Empate: bispos de cores opostas, com o rei e o bispo brancos bloqueando d4 e f4", "en": "Draw: opposite-coloured bishops, with White's king and bishop blockading d4 and f4" },
+        {
+          "pt": "As pretas ganham: dois peões a mais no centro quase sempre decidem",
+          "en": "Black wins: two extra pawns in the center almost always decide"
+        },
+        {
+          "pt": "Empate: bispos de cores opostas, com o rei e o bispo brancos bloqueando d4 e f4",
+          "en": "Draw: opposite-coloured bishops, with White's king and bishop blockading d4 and f4"
+        },
         { "pt": "As brancas ganham", "en": "White wins" }
       ],
       "answer": 1,
@@ -232,11 +251,18 @@
         "en": "An open board, pawns on both wings. Which minor piece is better?"
       },
       "options": [
-        { "pt": "O cavalo: está centralizado", "en": "The knight: it is centralised" },
+        {
+          "pt": "O cavalo: está centralizado e alcança casas das duas cores",
+          "en": "The knight: it is centralized and reaches squares of both colors"
+        },
         { "pt": "São iguais", "en": "They are equal" },
-        { "pt": "O bispo: de longe ele vigia as duas alas ao mesmo tempo", "en": "The bishop: from a distance it watches both wings at once" }
+        { "pt": "O bispo: ele vigia as duas alas de longe", "en": "The bishop: it watches both wings from afar" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "Com peões dos dois lados, quem chega mais depressa ganha. O bispo atravessa o tabuleiro em um lance; o cavalo precisa de três ou quatro.",
+        "en": "With pawns on both sides, speed decides. The bishop crosses the board in one move; the knight needs three or four."
+      }
     },
     {
       "type": "move",
@@ -271,11 +297,15 @@
         "en": "A pawn on h5, queening on h8, which is a dark square. The defending king is already in the corner. With which bishop can the side with the pawn not win?"
       },
       "options": [
-        { "pt": "Com o de casas escuras", "en": "The dark-squared one" },
-        { "pt": "Com o de casas claras", "en": "The light-squared one" },
-        { "pt": "Ganha com os dois", "en": "It wins with both" }
+        { "pt": "Com o de casas escuras", "en": "With the dark-squared one" },
+        { "pt": "Com o de casas claras", "en": "With the light-squared one" },
+        { "pt": "Ganha com qualquer um dos dois", "en": "It wins with either of them" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "O bispo de casas claras nunca ataca h8. O rei fica no canto e só sai de lá por afogamento, que também é empate.",
+        "en": "The light-squared bishop never attacks h8. The king stays in the corner, and the only way to freeze it there is stalemate, which is also a draw."
+      }
     }
   ]
 }

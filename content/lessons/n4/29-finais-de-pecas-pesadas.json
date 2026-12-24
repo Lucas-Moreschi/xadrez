@@ -37,8 +37,8 @@
         "en": "Coordinated rooks against the queen. Push the king."
       },
       "explain": {
-        "pt": "Cada torre protege a outra ou fecha uma fileira.",
-        "en": "Each rook closes off a rank while the other checks."
+        "pt": "As torres dão xeque uma de cada vez, sempre com a outra fechando uma fileira. O rei preto acaba em f2, perto de levar mate, e a dama sozinha não cobre tudo.",
+        "en": "The rooks check one at a time, always with the other closing off a rank. The black king ends up on f2, close to being mated, and the queen alone cannot cover everything."
       }
     },
     {
@@ -227,7 +227,7 @@
         },
         {
           "pt": "Quando há muitos xeques possíveis",
-          "en": "When there are many possible checks"
+          "en": "When there are many possible checks for the queen"
         }
       ],
       "answer": 1,

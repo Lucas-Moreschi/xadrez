@@ -74,7 +74,7 @@
         "en": "The rook attacks the king, and the queen is behind it. Is this a pin or a skewer?"
       },
       "options": [
-        { "pt": "Cravada: a peça da frente fica presa", "en": "A pin: the piece in front is stuck" },
+        { "pt": "Cravada: a peça da frente fica presa e não pode sair dali", "en": "A pin: the piece in front is stuck and cannot leave the line" },
         { "pt": "Espeto: a peça da frente vale mais e tem de sair", "en": "A skewer: the piece in front is worth more and has to move" }
       ],
       "answer": 1,
@@ -135,13 +135,13 @@
         "en": "White is thinking of [Rc8+], skewering the king and the rook. Does this move win the rook?"
       },
       "options": [
-        { "pt": "Sim, o rei sai e a torre cai", "en": "Yes, the king moves and the rook falls" },
-        { "pt": "Não: o rei vai a f7 ou g7 e continua protegendo a torre", "en": "No: the king goes to f7 or g7 and still protects the rook" }
+        { "pt": "Sim, o rei sai do xeque e a torre fica sozinha", "en": "Yes, the king leaves the check and the rook is left alone" },
+        { "pt": "Não: o rei sai e continua protegendo a torre", "en": "No: the king moves and still protects the rook" }
       ],
       "answer": 1,
       "explain": {
-        "pt": "O rei sai do xeque para uma casa vizinha da torre e a protege. As brancas só conseguem trocar torres. O espeto ganha material quando a peça de trás fica sem defesa depois que a da frente sai.",
-        "en": "The king leaves the check to a square next to the rook and protects it. White only gets a rook trade. A skewer wins material when the piece behind is left undefended after the front one moves."
+        "pt": "O rei vai a f7 ou g7, ao lado da torre, e a protege. As brancas só conseguem trocar torres. O espeto ganha material quando a peça de trás fica sem defesa depois que a da frente sai.",
+        "en": "The king goes to f7 or g7, next to the rook, and protects it. White can only trade rooks. The skewer wins material when the piece behind is left undefended after the one in front moves."
       }
     },
     {
@@ -203,7 +203,11 @@
         { "pt": "Cravada: a peça menos valiosa está na frente e não pode sair", "en": "A pin: the less valuable piece is in front and cannot move" },
         { "pt": "Espeto: a peça mais valiosa está na frente e tem de sair", "en": "A skewer: the more valuable piece is in front and has to move" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "O cavalo vale menos que o rei e está na frente. Se ele sair, o rei fica em xeque: o cavalo está cravado.",
+        "en": "The knight is worth less than the king and it is in front. If it moves, the king is in check: the knight is pinned."
+      }
     },
     {
       "type": "line",

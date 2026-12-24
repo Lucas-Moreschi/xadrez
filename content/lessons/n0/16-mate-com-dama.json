@@ -1,7 +1,7 @@
 {
   "id": "n0-16-mate-com-dama",
   "level": 0,
-  "order": 16,
+  "order": 24,
   "title": { "pt": "Mate com rei e dama", "en": "Checkmate with king and queen" },
   "summary": {
     "pt": "Prenda o rei com a dama a um salto de cavalo, traga o seu rei e dê o mate na borda, sem cair no afogamento.",
@@ -13,6 +13,7 @@
     {
       "type": "explain",
       "fen": "k7/1Q6/2K5/8/8/8/8/8 b - - 0 1",
+      "orientation": "w",
       "arrows": ["c6b7"],
       "text": {
         "pt": "Rei e dama contra rei sozinho ganham sempre, mas a dama não dá mate sem ajuda. O mate acontece na borda do tabuleiro, com o seu rei por perto, como aqui: a dama dá xeque colada no rei preto e o rei branco a defende. O plano tem três partes: prender o rei com a dama, trazer o seu rei e dar o mate.",
@@ -38,6 +39,10 @@
         "pt": "Leve a dama para d3, a um salto de cavalo do rei preto.",
         "en": "Take the queen to d3, a knight's move away from the black king."
       },
+      "hint": {
+        "pt": "A dama sobe duas casas pela coluna d.",
+        "en": "The queen goes up two squares on the d-file."
+      },
       "explain": {
         "pt": "A dama fechou a coluna d e a fileira 3. O rei preto ficou preso num canto do tabuleiro.",
         "en": "The queen has closed the d-file and the 3rd rank. The black king is shut in one corner of the board."
@@ -46,6 +51,7 @@
     {
       "type": "squares",
       "fen": "8/8/8/4k3/8/3Q4/8/1K6 b - - 0 1",
+      "orientation": "w",
       "answer": ["e6", "f6", "f4"],
       "text": {
         "pt": "A dama está a um salto de cavalo do rei. Toque em todas as casas para onde o rei preto ainda pode ir.",
@@ -86,6 +92,7 @@
     {
       "type": "explain",
       "fen": "7k/5Q2/8/8/8/8/8/K7 b - - 0 1",
+      "orientation": "w",
       "squares": ["g8", "g7", "h7"],
       "text": {
         "pt": "A armadilha: o afogamento. Se o rei chega ao canto e a dama segue mais uma vez, ele fica sem nenhum lance e sem estar em xeque. Isso é empate. Aqui as pretas jogam e não têm lance: a dama em f7 tira g8, g7 e h7. Regra: quando o rei chegar à borda, pare de seguir. Deixe a dama onde está e traga o seu rei.",
@@ -131,6 +138,7 @@
     {
       "type": "choice",
       "fen": "7k/8/5KQ1/8/8/8/8/8 b - - 0 1",
+      "orientation": "w",
       "text": {
         "pt": "As pretas jogam. Qual é o resultado?",
         "en": "Black is to move. What is the result?"
@@ -167,7 +175,11 @@
       "fen": "5k2/8/5K2/8/8/8/8/Q7 w - - 0 1",
       "solutions": ["Qa8#"],
       "verify": "mate",
-      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." }
+      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." },
+      "explain": {
+        "pt": "A dama dá xeque na fileira 8, e o seu rei fecha a fileira 7.",
+        "en": "The queen gives check on the 8th rank, and your king closes the 7th."
+      }
     },
     {
       "type": "choice",
@@ -195,6 +207,10 @@
       "text": {
         "pt": "O rei preto está na borda e o seu rei está na frente dele. Dê mate em um lance.",
         "en": "The black king is on the edge and your king is in front of it. Checkmate in one move."
+      },
+      "explain": {
+        "pt": "Com os reis frente a frente, basta um xeque na coluna a. Pode ser colado ou de longe.",
+        "en": "With the kings face to face, one check on the a-file is enough. It can be from up close or from far away."
       }
     },
     {
@@ -219,6 +235,7 @@
     {
       "type": "choice",
       "fen": "k7/8/1QK5/8/8/8/8/8 b - - 0 1",
+      "orientation": "w",
       "text": {
         "pt": "As pretas jogam. Qual é o resultado?",
         "en": "Black is to move. What is the result?"
@@ -256,7 +273,11 @@
         { "pt": "Dar xeques com a dama até o mate", "en": "Give checks with the queen until it is mate" },
         { "pt": "Parar a dama e trazer o seu rei", "en": "Stop the queen and bring your king" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "Com o rei preso na borda, a dama já fez a parte dela. Se ela seguir mais uma vez, pode afogar o rei.",
+        "en": "With the king stuck on the edge, the queen has done her part. If she follows once more, she may stalemate the king."
+      }
     }
   ]
 }

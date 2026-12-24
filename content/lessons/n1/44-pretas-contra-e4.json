@@ -37,6 +37,10 @@
         "pt": "Você joga de pretas. Abertura Escocesa: as brancas jogam o peão d no lance 3. Capture e ataque o peão de e4.",
         "en": "You play Black. Scotch Game: White pushes the d-pawn on move 3. Capture and attack the e4 pawn."
       },
+      "hint": {
+        "pt": "Peão, cavalo, captura em d4 e o outro cavalo.",
+        "en": "Pawn, knight, capture on d4 and the other knight."
+      },
       "explain": {
         "pt": "O cavalo saiu atacando e4. As brancas precisam defender em vez de atacar.",
         "en": "The knight came out attacking e4. White has to defend instead of attacking."
@@ -58,6 +62,10 @@
       "text": {
         "pt": "Você joga de pretas. Gambito do Rei: as brancas oferecem o peão f. Aceite, bata no centro com o peão d e desenvolva.",
         "en": "You play Black. King's Gambit: White offers the f-pawn. Accept, hit the center with the d-pawn and develop."
+      },
+      "hint": {
+        "pt": "Os seus lances são [e5], [exf4], [d5] e [Nf6].",
+        "en": "Your moves are [e5], [exf4], [d5] and [Nf6]."
       },
       "explain": {
         "pt": "Você não precisa segurar o peão a qualquer custo. Abrir o centro com peças na rua vale mais.",
@@ -81,6 +89,10 @@
         "pt": "Você joga de pretas. Abertura do Centro: a dama branca captura cedo. Ataque-a com o cavalo.",
         "en": "You play Black. Center Game: the white queen captures early. Attack her with your knight."
       },
+      "hint": {
+        "pt": "Depois de capturar em d4, tire os dois cavalos.",
+        "en": "After capturing on d4, bring out both knights."
+      },
       "explain": {
         "pt": "Você desenvolveu dois cavalos enquanto a dama branca andou duas vezes.",
         "en": "You developed two knights while the white queen moved twice."
@@ -90,21 +102,21 @@
       "type": "choice",
       "fen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 1",
       "text": {
-        "pt": "No Gambito do Rei, por que o rei branco fica mais fraco?",
-        "en": "In the King's Gambit, why does the white king get weaker?"
+        "pt": "Você joga de pretas. No Gambito do Rei, por que o rei branco fica mais fraco?",
+        "en": "You play Black. In the King's Gambit, why does the white king get weaker?"
       },
       "options": [
         {
-          "pt": "O avanço do peão f abre a diagonal h4-e1",
-          "en": "Pushing the f-pawn opens the h4-e1 diagonal"
+          "pt": "A diagonal de h4 até e1 se abre",
+          "en": "The diagonal from h4 to e1 opens"
         },
         {
           "pt": "A dama branca ficou presa",
           "en": "The white queen is trapped"
         },
         {
-          "pt": "O rei não pode mais rocar",
-          "en": "The king can no longer castle"
+          "pt": "O rei perde para sempre o direito de rocar",
+          "en": "The king loses the right to castle for good"
         }
       ],
       "answer": 0,
@@ -162,8 +174,8 @@
           "en": "Defend the extra pawn with everything"
         },
         {
-          "pt": "Aceitar, desenvolver e devolver o peão se for preciso",
-          "en": "Accept, develop and give the pawn back if needed"
+          "pt": "Desenvolver e, se preciso, devolver o peão",
+          "en": "Develop and give the pawn back if needed"
         },
         {
           "pt": "Trocar as damas a qualquer preço",
@@ -185,8 +197,8 @@
       },
       "options": [
         {
-          "pt": "As brancas, com a dama em jogo",
-          "en": "White, with the queen in play"
+          "pt": "As brancas, com a dama no centro do tabuleiro",
+          "en": "White, with the queen in the middle of the board"
         },
         {
           "pt": "Está igual",
@@ -201,6 +213,22 @@
       "explain": {
         "pt": "A dama fora cedo não conta como desenvolvimento, ela vira alvo.",
         "en": "An early queen does not count as development, she becomes a target."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+      "solutions": [
+        "Nf6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. As brancas já puseram o bispo em c4. Tire um cavalo que ataque o peão de e4.",
+        "en": "You play Black. White has already put the bishop on c4. Bring out a knight that attacks the e4 pawn."
+      },
+      "explain": {
+        "pt": "A mesma receita: desenvolver atacando algo. Agora as brancas precisam cuidar de e4.",
+        "en": "The same recipe: develop while attacking something. Now White has to look after e4."
       }
     }
   ]

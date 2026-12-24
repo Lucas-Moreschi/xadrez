@@ -35,8 +35,8 @@
         "en": "Who wins the tempo battle? Choose when to spend your pawn moves."
       },
       "explain": {
-        "pt": "O peão em e5 tira f6 e d6 do rei preto, e o seu rei vai entrar.",
-        "en": "The pawn on e5 takes f6 and d6 from the black king, and your king will get in."
+        "pt": "O seu primeiro lance de rei só espera. O peão chega a e5 na hora em que o rei preto está em g7: ele tira f6 e d6, e o seu rei entra por g5 e h6. Se você gastasse o peão antes, faltaria o tempo no fim.",
+        "en": "Your first king move just waits. The pawn reaches e5 exactly when the black king is on g7: it takes away f6 and d6, and your king gets in via g5 and h6. If you had spent the pawn move earlier, you would be a tempo short at the end."
       }
     },
     {
@@ -54,8 +54,8 @@
         "en": "You play Black. The f4 pawn is not going anywhere. What is more urgent?"
       },
       "explain": {
-        "pt": "O seu peão fixou os dois peões brancos. Só depois veio a captura.",
-        "en": "Your pawn fixed both white pawns. Only then came the capture."
+        "pt": "O peão em b4 fixou os dois peões brancos: um não passa sem perder o outro. Se você tomasse em f4 antes, viria [a4] e as brancas trocariam os peões, com empate. Primeiro o que pode fugir, depois o que está parado.",
+        "en": "The pawn on b4 fixed both white pawns: neither can advance without losing the other. Taking on f4 first would allow [a4], trading the pawns with a draw. First what can escape, then what cannot."
       }
     },
     {
@@ -71,8 +71,8 @@
         "en": "Trade and choose the right square for the king."
       },
       "explain": {
-        "pt": "Oposição: o rei preto não consegue avançar.",
-        "en": "Opposition: the black king cannot advance."
+        "pt": "Em g3 o rei espera a entrada do rei preto: se ele vai a f5, o seu entra por h4, e se ele fica, os peões de e4 e a5 continuam alvos. Avançar com [f4+] em vez de trocar daria às pretas casas para o rei e o empate.",
+        "en": "On g3 the king waits for the black king to commit: if it goes to f5, yours enters via h4, and if it stays, the pawns on e4 and a5 remain targets. Pushing [f4+] instead of trading would give the black king squares and a draw."
       }
     },
     {
@@ -88,8 +88,8 @@
         "en": "Taking on e5 at once does not win. Spend the pawn move first."
       },
       "explain": {
-        "pt": "Com a ala da dama travada, o rei preto fica sem lances bons e cede e5.",
-        "en": "With the queenside locked, the black king has no good moves and gives up e5."
+        "pt": "Enquanto o seu rei está em e4, o preto não pode entrar em f3. Depois de b4 é a vez dele: precisa se afastar, e só então você toma e5. Se tomasse logo, viria [Kf3] e o seu peão de f2 cairia.",
+        "en": "While your king is on e4, the black king cannot enter f3. After b4 it is Black's turn: that king has to step back, and only then do you take on e5. Taking at once would allow [Kf3], and your f2 pawn would fall."
       }
     },
     {
@@ -111,8 +111,8 @@
         "en": "Cross the board. Count whether the black king arrives in time."
       },
       "explain": {
-        "pt": "Você ganhou o segundo peão, e o seu rei ainda está perto o bastante para voltar.",
-        "en": "You won the second pawn, and your king is still close enough to return."
+        "pt": "O seu rei ganhou os dois peões e ainda volta a tempo. Se o rei preto vai até a2, o seu toma b4 e o peão de b3 fica livre para promover.",
+        "en": "Your king won both pawns and still gets back in time. If the black king goes for a2, yours takes b4 and the b3 pawn is free to queen."
       }
     },
     {
@@ -130,8 +130,8 @@
         "en": "You play Black. White just played h4. You have a one-time chance."
       },
       "explain": {
-        "pt": "A captura en passant só vale neste lance.",
-        "en": "The en passant capture is only available on this move."
+        "pt": "A captura en passant só vale neste lance. Depois dela, o rei preto cerca o peão de g3, e o peão de h3 prende o rei branco ao canto. Qualquer outro lance deixava as brancas com dois peões ligados e a vantagem.",
+        "en": "The en passant capture is only possible on this move. After it, the black king goes for the g3 pawn while the h3 pawn ties the white king to the corner. Any other move left White with two connected pawns and the advantage."
       }
     },
     {
@@ -166,8 +166,8 @@
         "en": "You play Black. Win a pawn and get back in time."
       },
       "explain": {
-        "pt": "De f5 o rei ataca e5 e g5.",
-        "en": "From f5 the king attacks e5 and g5."
+        "pt": "O rei toma f4 no momento em que o branco se afasta, e volta a f5 a tempo de atacar e5 e g5. Dois alvos para um defensor.",
+        "en": "The king takes f4 just as the white king steps away, and is back on f5 in time to attack e5 and g5. Two targets for one defender."
       }
     },
     {
@@ -185,8 +185,8 @@
         "en": "You play Black. Take, and then maneuver."
       },
       "explain": {
-        "pt": "O rei preto volta atacando f3 e h4.",
-        "en": "The black king comes back attacking f3 and h4."
+        "pt": "O rei preto toma em g2 e volta por f2 e g3, atacando f3 e h4 por trás. Tomar em h4 primeiro deixava o rei branco entrar em f4 e empatar.",
+        "en": "The black king takes on g2 and returns via f2 and g3, attacking f3 and h4 from behind. Taking on h4 first let the white king into f4 with a draw."
       }
     },
     {
@@ -204,8 +204,8 @@
         "en": "Defend c3 and win c5."
       },
       "explain": {
-        "pt": "O rei preto teve que abandonar a oposição.",
-        "en": "The black king had to give up the opposition."
+        "pt": "O rei defende c3 e, com [Kc4], ataca c5. O rei preto perdeu a oposição e teve que dar a volta por c2, longe do seu peão. Correr atrás de g5 com [Kf5] entregava c3 e perdia.",
+        "en": "The king defends c3 and, with [Kc4], attacks c5. The black king lost the opposition and had to go around via c2, away from its pawn. Chasing g5 with [Kf5] would have given up c3 and lost."
       }
     },
     {
@@ -216,8 +216,8 @@
       },
       "options": [
         {
-          "pt": "Logo, para ganhar espaço",
-          "en": "Right away, to gain space"
+          "pt": "Logo, para ganhar espaço antes que o adversário o faça",
+          "en": "Right away, to gain space before your opponent does"
         },
         {
           "pt": "Quando ele põe o adversário em zugzwang",

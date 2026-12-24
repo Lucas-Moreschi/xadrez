@@ -39,9 +39,13 @@
         "pt": "Você joga de pretas. Dama em a5, cavalo em c4. Rei branco em c1.",
         "en": "You play Black. Queen on a5, knight on c4. White king on c1."
       },
+      "hint": {
+        "pt": "Que casa ao lado do rei branco o cavalo de c4 já defende?",
+        "en": "Which square next to the white king does the knight on c4 already protect?"
+      },
       "explain": {
-        "pt": "O cavalo de c4 defende a dama em b2.",
-        "en": "The c4 knight defends the queen on b2."
+        "pt": "A dama entrou em a3 com xeque, o rei só tinha b1, e ela deu mate em b2, defendida pelo cavalo de c4.",
+        "en": "The queen went to a3 with check, the king only had b1, and it gave mate on b2, protected by the knight on c4."
       }
     },
     {
@@ -60,8 +64,8 @@
         "en": "The a7 pawn can be dragged away with check."
       },
       "explain": {
-        "pt": "O peão saiu de a7, o rei ficou exposto e o bispo de d5 apoiou o mate em b7.",
-        "en": "The pawn left a7, the king was exposed and the d5 bishop supported the mate on b7."
+        "pt": "O peão saiu de a7 para tomar o cavalo, e a casa ficou livre só para o rei cair nela. Com o rei em a7, a dama entra em b7 apoiada pelo bispo de d5.",
+        "en": "The pawn left a7 to take the knight, and that square was free only for the king to walk into. With the king on a7, the queen lands on b7 supported by the bishop on d5."
       }
     },
     {
@@ -78,8 +82,8 @@
         "en": "The black queen on b8 blocks her king's escape. Use the c-file."
       },
       "explain": {
-        "pt": "O bispo de b5 cobre d7, e a torre fecha a coluna c.",
-        "en": "The b5 bishop covers d7, and the rook closes the c-file."
+        "pt": "A torre fecha a coluna c e o bispo de b5 cobre d7. O cavalo se colocou no caminho e foi capturado. A própria dama preta tapa b8.",
+        "en": "The rook closes the c-file and the bishop on b5 covers d7. The knight stepped in the way and was captured. Black's own queen blocks b8."
       }
     },
     {
@@ -90,16 +94,16 @@
       },
       "options": [
         {
-          "pt": "Para d2",
-          "en": "To d2"
+          "pt": "Para d2, mais perto do centro",
+          "en": "To d2, closer to the center"
         },
         {
-          "pt": "Para b1, defendendo o peão a",
-          "en": "To b1, defending the a-pawn"
+          "pt": "Para b1, defendendo a2",
+          "en": "To b1, defending a2"
         },
         {
-          "pt": "Para d1",
-          "en": "To d1"
+          "pt": "De volta para d1, no centro",
+          "en": "Back to d1, in the center"
         }
       ],
       "answer": 1,
@@ -197,14 +201,14 @@
           "en": "The queen does not reach the king"
         },
         {
-          "pt": "O peão b captura",
-          "en": "The b-pawn captures"
+          "pt": "O peão b pode capturar a dama",
+          "en": "The b-pawn can capture the queen"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Por isso você precisa de uma segunda peça mirando c2 ou b2.",
-        "en": "That is why you need a second piece aiming at c2 or b2."
+        "pt": "Por isso você precisa de uma segunda peça mirando c2 ou b2: com c1 livre, o rei foge do xeque e a dama fica sozinha.",
+        "en": "That is why you need a second piece aiming at c2 or b2: with c1 free, the king escapes the check and the queen is left alone."
       }
     }
   ]

@@ -33,6 +33,10 @@
         "pt": "Capture o peão e depois tome a oposição, com os reis frente a frente e uma casa entre eles.",
         "en": "Capture the pawn and then take the opposition, with the kings face to face and one square between them."
       },
+      "hint": {
+        "pt": "Primeiro capture em a4. Depois, fique de frente para o rei preto.",
+        "en": "First capture on a4. Then face the black king."
+      },
       "explain": {
         "pt": "Com o rei em b4, o preto precisa abrir passagem, e o peão de d5 fica sem dono.",
         "en": "With the king on b4, Black has to give way, and the d5 pawn is left alone."
@@ -50,6 +54,10 @@
         "pt": "Capture e escolha com cuidado a casa do rei.",
         "en": "Capture and choose your king's square carefully."
       },
+      "hint": {
+        "pt": "Capture em a6 e depois fique de frente para o rei de b8.",
+        "en": "Capture on a6 and then face the king on b8."
+      },
       "explain": {
         "pt": "Os reis ficam frente a frente em b6 e b8. O preto cede, e o seu rei caminha até os peões da coluna f.",
         "en": "The kings face each other on b6 and b8. Black gives way, and your king walks to the f-pawns."
@@ -66,6 +74,10 @@
       "text": {
         "pt": "O rei preto é o único defensor de d4. Ataque o peão sem largar o seu de c4.",
         "en": "The black king is the only defender of d4. Attack the pawn without dropping yours on c4."
+      },
+      "hint": {
+        "pt": "O rei em d3 ataca d4 e ainda defende c4.",
+        "en": "The king on d3 attacks d4 and still defends c4."
       },
       "explain": {
         "pt": "Quando o rei preto saiu de c5, o peão de d4 ficou sem defesa.",
@@ -86,6 +98,10 @@
         "pt": "Depois de capturar em a6, qual casa defende b4 e ataca b5 ao mesmo tempo?",
         "en": "After capturing on a6, which square defends b4 and attacks b5 at once?"
       },
+      "hint": {
+        "pt": "De a5 o rei toca em b4 e em b5.",
+        "en": "From a5 the king touches both b4 and b5."
+      },
       "explain": {
         "pt": "De a5 o rei faz as duas coisas.",
         "en": "From a5 the king does both."
@@ -103,12 +119,12 @@
           "en": "A kind of mate"
         },
         {
-          "pt": "Um empate por falta de lances",
-          "en": "A draw for lack of moves"
+          "pt": "Um empate por falta de lances possíveis",
+          "en": "A draw because there are no moves left"
         },
         {
-          "pt": "Ser obrigado a jogar quando qualquer lance piora a posição",
-          "en": "Being forced to move when any move makes things worse"
+          "pt": "A obrigação de fazer um lance ruim",
+          "en": "Having to make a bad move"
         }
       ],
       "answer": 2,
@@ -212,6 +228,23 @@
       "explain": {
         "pt": "De c3 o rei defende d4 e continua defendendo b4.",
         "en": "From c3 the king defends d4 and still defends b4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/2p3p1/k1p2pP1/2Pp1P2/1P1P4/1K6/8 b - - 10 47",
+      "moves": [
+        "Kb4",
+        "Ka2",
+        "Kc3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Todos os peões estão travados. Entre com o rei.",
+        "en": "You play Black. All the pawns are locked. Go in with the king."
+      },
+      "explain": {
+        "pt": "O rei branco teve que ceder, e o seu entrou em c3. Dali ele ataca b3 e d3.",
+        "en": "The white king had to give way, and yours got to c3. From there it attacks b3 and d3."
       }
     }
   ]

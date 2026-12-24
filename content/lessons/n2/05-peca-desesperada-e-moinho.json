@@ -139,8 +139,14 @@
         "en": "Why can Black not stop the windmill?"
       },
       "options": [
-        { "pt": "Porque a dama preta está cravada", "en": "Because the black queen is pinned" },
-        { "pt": "Porque todo lance branco é xeque e o rei só tem uma casa a cada vez", "en": "Because every white move is a check and the king has only one square each time" },
+        {
+          "pt": "Porque a dama preta está cravada e não pode capturar a torre",
+          "en": "Because the black queen is pinned and cannot capture the rook"
+        },
+        {
+          "pt": "Porque todo lance branco é xeque e o rei só tem uma casa",
+          "en": "Because every white move is check and the king has one square"
+        },
         { "pt": "Porque as pretas não têm mais peças para mover", "en": "Because Black has no pieces left to move" }
       ],
       "answer": 1,
@@ -174,8 +180,14 @@
         "en": "Your queen and the enemy queen are both attacked, and it is your move. What do you look for first?"
       },
       "options": [
-        { "pt": "Um lance da sua dama que capture algo com xeque ou ameaça, antes de você tomar a dama dele", "en": "A move by your queen that captures something with check or a threat, before you take his queen" },
-        { "pt": "Uma casa segura para recuar a sua dama", "en": "A safe square to retreat your queen to" },
+        {
+          "pt": "Um lance da sua dama que capture algo com xeque ou ameaça, antes de você tomar a dama dele",
+          "en": "A move by your queen that captures something with check or a threat, before you take his queen"
+        },
+        {
+          "pt": "Uma casa segura para recuar a sua dama sem perder material nem tempo",
+          "en": "A safe square to retreat your queen without losing material or time"
+        },
         { "pt": "A troca de damas imediata, para simplificar", "en": "The immediate queen trade, to simplify" }
       ],
       "answer": 0,
@@ -219,11 +231,21 @@
         "en": "What is a desperado?"
       },
       "options": [
-        { "pt": "Uma peça que dá xeque perpétuo", "en": "A piece that gives perpetual check" },
+        {
+          "pt": "Uma peça que dá xeque atrás de xeque para escapar da derrota",
+          "en": "A piece that keeps giving check after check to escape defeat"
+        },
         { "pt": "Uma peça sem lances legais", "en": "A piece with no legal moves" },
-        { "pt": "Uma peça que vai se perder de qualquer jeito e por isso captura o que puder antes", "en": "A piece that is going to be lost anyway and so captures whatever it can first" }
+        {
+          "pt": "Uma peça que vai se perder de qualquer jeito e por isso captura o que puder antes",
+          "en": "A piece that is going to be lost anyway and so captures whatever it can first"
+        }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "Como ela vai cair de qualquer jeito, tudo o que ela levar antes é lucro. Prefira a captura mais cara, de preferência com xeque.",
+        "en": "Since it will fall anyway, whatever it takes first is profit. Go for the most valuable capture, ideally with check."
+      }
     },
     {
       "type": "line",
@@ -259,11 +281,21 @@
         "en": "In a windmill, what does the moving piece do on each turn?"
       },
       "options": [
-        { "pt": "Sai com xeque descoberto capturando algo e volta com xeque", "en": "Leaves with a discovered check, capturing something, and returns with check" },
-        { "pt": "Troca de lugar com o rei", "en": "Swaps places with the king" },
+        {
+          "pt": "Sai com xeque descoberto e volta com xeque",
+          "en": "Leaves with a discovered check and returns with check"
+        },
+        {
+          "pt": "Troca de lugar com a peça que está atrás dela na mesma linha",
+          "en": "Swaps places with the piece behind it on the same line"
+        },
         { "pt": "Avança um peão para promover", "en": "Advances a pawn to promote" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Os dois lances são xeque, então o adversário nunca tem um lance livre. A cada saída a peça captura alguma coisa.",
+        "en": "Both moves are checks, so the opponent never gets a free move. Every time it leaves, the piece captures something."
+      }
     }
   ]
 }

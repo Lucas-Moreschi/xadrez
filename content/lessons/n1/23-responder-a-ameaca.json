@@ -20,8 +20,8 @@
         "f3d4"
       ],
       "text": {
-        "pt": "Quando o adversário ameaça algo, passe por esta lista: 1) capturar quem ataca; 2) fugir para uma casa boa; 3) defender a peça; 4) bloquear o caminho; 5) contra-atacar algo de valor igual ou maior. Aqui não há dúvida: o cavalo de f3 simplesmente captura a torre. Capturar vem sempre primeiro.",
-        "en": "When your opponent threatens something, go through this list: 1) capture the attacker; 2) move to a good square; 3) defend the piece; 4) block the path; 5) counterattack something of equal or greater value. Here there is no doubt: the knight on f3 simply takes the rook. Capturing always comes first."
+        "pt": "Quando o adversário ameaçar algo, passe por esta lista, nesta ordem: 1) capturar quem ataca; 2) contra-atacar, com um xeque ou com um ataque a algo de valor igual ou maior; 3) fugir para uma casa boa; 4) bloquear o caminho; 5) defender a peça. Aqui não há dúvida: o cavalo de f3 simplesmente captura a torre. Capturar vem sempre primeiro.",
+        "en": "When your opponent threatens something, go through this list, in this order: 1) capture the attacker; 2) counterattack, with a check or by attacking something worth as much or more; 3) run to a good square; 4) block the path; 5) defend the piece. Here there is no doubt: the knight on f3 simply captures the rook. Capturing always comes first."
       }
     },
     {
@@ -35,6 +35,10 @@
       "text": {
         "pt": "Você joga de pretas e está em xeque. Bloqueie de um jeito que ganhe a dama.",
         "en": "You play Black and you are in check. Block in a way that wins the queen."
+      },
+      "hint": {
+        "pt": "Ponha a torre entre a dama e o seu rei.",
+        "en": "Put the rook between the queen and your king."
       },
       "explain": {
         "pt": "A torre bloqueia e crava a dama no próprio rei. Um bloqueio que ataca é a melhor defesa.",
@@ -53,6 +57,10 @@
         "pt": "A torre preta dá xeque. Bloqueie sem perder o peão avançado.",
         "en": "The black rook gives check. Block without losing the advanced pawn."
       },
+      "hint": {
+        "pt": "Bloqueie numa casa que o seu peão de f7 defende.",
+        "en": "Block on a square your f7 pawn defends."
+      },
       "explain": {
         "pt": "A torre bloqueia apoiada pelo peão. Se as pretas trocam, o peão retoma e promove.",
         "en": "The rook blocks supported by the pawn. If Black trades, the pawn takes back and promotes."
@@ -67,22 +75,22 @@
       },
       "options": [
         {
-          "pt": "Defender de novo com a dama",
-          "en": "Defend it again with the queen"
+          "pt": "Defender de novo, com a dama em e7",
+          "en": "Defend it again, with the queen on e7"
         },
         {
           "pt": "Avançar o peão para fugir",
           "en": "Push the pawn to escape"
         },
         {
-          "pt": "Nada: já está defendido, então desenvolvo uma peça",
-          "en": "Nothing: it is already defended, so I develop a piece"
+          "pt": "Nada: ele já está defendido",
+          "en": "Nothing: it is already defended"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Um ataque a algo bem defendido não é ameaça. Não gaste lance com isso.",
-        "en": "An attack on something well defended is not a threat. Do not spend a move on it."
+        "pt": "Um ataque a algo bem defendido não é ameaça. Não gaste um lance com isso: desenvolva uma peça.",
+        "en": "An attack on something well defended is not a threat. Do not spend a move on it: develop a piece."
       }
     },
     {
@@ -96,6 +104,10 @@
       "text": {
         "pt": "As pretas têm uma dama forte e ameaças. Mas é a sua vez: comece pelos lances com xeque.",
         "en": "Black has a strong queen and threats. But it is your move: start with the checks."
+      },
+      "hint": {
+        "pt": "A torre de a8 pode capturar com xeque.",
+        "en": "The rook on a8 can capture with check."
       },
       "explain": {
         "pt": "A torre captura com xeque e, quando o rei sai, pega a outra torre. Xeque é o contra-ataque mais forte, porque o adversário não pode ignorá-lo.",
@@ -111,8 +123,8 @@
       },
       "options": [
         {
-          "pt": "Um atacante contra um defensor: o bispo está seguro por enquanto",
-          "en": "One attacker against one defender: the bishop is safe for now"
+          "pt": "Um contra um: por ora, está seguro",
+          "en": "One against one: for now, it is safe"
         },
         {
           "pt": "O bispo está perdido",
@@ -135,8 +147,8 @@
         "defensiveMove"
       ],
       "rating": [
-        800,
-        1200
+        700,
+        1100
       ],
       "count": 4,
       "text": {
@@ -192,12 +204,12 @@
       },
       "options": [
         {
-          "pt": "Resolve: estará defendida",
-          "en": "Yes: it will be defended"
+          "pt": "Sim: a torre estará bem defendida",
+          "en": "Yes: the rook will be well defended"
         },
         {
-          "pt": "Não resolve: ele troca um bispo por uma torre e lucra",
-          "en": "No: they trade a bishop for a rook and profit"
+          "pt": "Não: ele troca bispo por torre",
+          "en": "No: they trade a bishop for a rook"
         }
       ],
       "answer": 1,
@@ -231,12 +243,12 @@
       },
       "options": [
         {
-          "pt": "Fugir, defender, capturar",
-          "en": "Run, defend, capture"
+          "pt": "Fugir, defender, bloquear, capturar",
+          "en": "Run away, defend, block, capture"
         },
         {
-          "pt": "Capturar o atacante, depois xeques e contra-ataques, depois fugir, bloquear ou defender",
-          "en": "Capture the attacker, then checks and counterattacks, then run, block or defend"
+          "pt": "Capturar, contra-atacar, fugir",
+          "en": "Capture, counterattack, run"
         },
         {
           "pt": "Tanto faz",
@@ -245,8 +257,8 @@
       ],
       "answer": 1,
       "explain": {
-        "pt": "As respostas ativas vêm primeiro porque podem ganhar algo. Defender passivamente é o último recurso.",
-        "en": "Active answers come first because they may win something. Passive defense is the last resort."
+        "pt": "Bloquear e defender ficam para o fim. As respostas ativas vêm primeiro porque podem ganhar algo.",
+        "en": "Blocking and defending come last. The active replies come first because they may win something."
       }
     }
   ]

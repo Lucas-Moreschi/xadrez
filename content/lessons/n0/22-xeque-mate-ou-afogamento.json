@@ -1,7 +1,7 @@
 {
   "id": "n0-22-xeque-mate-ou-afogamento",
   "level": 0,
-  "order": 22,
+  "order": 25,
   "title": {
     "pt": "É xeque, mate ou afogamento?",
     "en": "Is it check, mate or stalemate?"
@@ -16,6 +16,7 @@
     {
       "type": "explain",
       "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+      "orientation": "w",
       "text": {
         "pt": "Duas perguntas resolvem tudo. O rei está atacado? Existe algum lance legal? Atacado e sem lance: mate. Atacado e com lance: xeque. Não atacado e sem lance: afogamento, que é empate. Aqui as pretas jogam, o rei não está atacado e não tem para onde ir. Empate.",
         "en": "Two questions settle everything. Is the king attacked? Is there any legal move? Attacked with no move: mate. Attacked with a move: check. Not attacked with no move: stalemate, which is a draw. Here it is Black to move, the king is not attacked and has nowhere to go. Draw."
@@ -84,15 +85,19 @@
         "Qc1#"
       ],
       "verify": "mate",
+      "text": {
+        "pt": "Uma casa dá mate e outra, bem perto, dá empate. Ache o mate.",
+        "en": "One square gives mate and another, very close, gives a draw. Find the mate."
+      },
+      "hint": {
+        "pt": "O seu lance precisa ser xeque. Procure uma casa ao lado do rei preto, na fileira 1.",
+        "en": "Your move has to be a check. Look for a square next to the black king, on the 1st rank."
+      },
       "wrong": {
         "Qc2": {
           "pt": "Afogamento: o rei preto não está atacado e não tem lance. Empate.",
           "en": "Stalemate: the black king is not attacked and has no move. Draw."
         }
-      },
-      "text": {
-        "pt": "Uma casa dá mate e outra, bem perto, dá empate. Ache o mate.",
-        "en": "One square gives mate and another, very close, gives a draw. Find the mate."
       },
       "explain": {
         "pt": "A dama ataca o rei pela fileira 1, e o seu rei cobre a2 e b2.",
@@ -121,8 +126,8 @@
           "en": "Stalemate"
         },
         {
-          "pt": "Nada disso, o jogo segue",
-          "en": "None of these, the game goes on"
+          "pt": "O jogo segue",
+          "en": "The game goes on"
         }
       ],
       "answer": 3,
@@ -162,8 +167,8 @@
           "en": "Stalemate"
         },
         {
-          "pt": "Nada disso, o jogo segue",
-          "en": "None of these, the game goes on"
+          "pt": "O jogo segue",
+          "en": "The game goes on"
         }
       ],
       "answer": 2,
@@ -194,8 +199,8 @@
           "en": "Stalemate"
         },
         {
-          "pt": "Nada disso, o jogo segue",
-          "en": "None of these, the game goes on"
+          "pt": "O jogo segue",
+          "en": "The game goes on"
         }
       ],
       "answer": 1,
@@ -205,31 +210,30 @@
       }
     },
     {
-      "type": "choice",
-      "fen": "R5k1/5ppp/8/8/8/8/2r5/6K1 b - - 0 1",
-      "orientation": "w",
-      "text": {
-        "pt": "Mudou um detalhe: a torre preta está em c2. É a vez das pretas. E agora?",
-        "en": "One detail changed: the black rook is on c2. It is Black to move. What now?"
-      },
-      "options": [
-        {
-          "pt": "Xeque-mate",
-          "en": "Checkmate"
-        },
-        {
-          "pt": "Só xeque",
-          "en": "Just check"
-        },
-        {
-          "pt": "Afogamento",
-          "en": "Stalemate"
-        }
+      "type": "move",
+      "fen": "k7/2K5/8/8/8/8/8/3Q4 w - - 0 1",
+      "solutions": [
+        "Qa1#",
+        "Qa4#"
       ],
-      "answer": 1,
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto só tem uma casa para ir, a7. Dê mate em um lance, sem afogar.",
+        "en": "The black king has only one square to go to, a7. Give mate in one, without stalemating."
+      },
+      "wrong": {
+        "Qd4": {
+          "pt": "Afogamento: a dama tirou a7, a última casa do rei, sem dar xeque. Empate.",
+          "en": "Stalemate: the queen took a7, the king's last square, without giving check. A draw."
+        },
+        "Qg1": {
+          "pt": "Afogamento: a dama tirou a7, a última casa do rei, sem dar xeque. Empate.",
+          "en": "Stalemate: the queen took a7, the king's last square, without giving check. A draw."
+        }
+      },
       "explain": {
-        "pt": "Ela bloqueia em c8. Sempre procure o bloqueio antes de comemorar.",
-        "en": "It blocks on c8. Always look for the block before celebrating."
+        "pt": "O xeque pela coluna a também tira a7, e o seu rei cobre b7 e b8. Mate.",
+        "en": "The check on the a-file also takes a7, and your king covers b7 and b8. Mate."
       }
     },
     {
@@ -284,6 +288,22 @@
       "explain": {
         "pt": "Nos dois não existe lance legal. O xeque é que decide entre vitória e empate.",
         "en": "In both there is no legal move. The check decides between a win and a draw."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "7k/8/6K1/8/8/8/8/3Q4 w - - 0 1",
+      "answer": [
+        "b3",
+        "d5"
+      ],
+      "text": {
+        "pt": "As brancas jogam, e o rei preto só tem a casa g8. Em duas casas a dama tira g8 sem dar xeque, e a partida empata. Toque nessas duas casas.",
+        "en": "White to move, and the black king only has g8. On two squares the queen takes g8 without giving check, and the game is a draw. Tap those two squares."
+      },
+      "explain": {
+        "pt": "De b3 e de d5 a dama ataca g8 pela diagonal, mas não ataca h8. É afogamento. O lance certo era dar xeque em d8: mate.",
+        "en": "From b3 and from d5 the queen attacks g8 along the diagonal, but not h8. That is stalemate. The right move was the check on d8: mate."
       }
     }
   ]

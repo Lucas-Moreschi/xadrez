@@ -43,7 +43,7 @@
       },
       "explain": {
         "pt": "Mate em quatro lances. Ele só funciona porque as pretas atacaram a dama com o cavalo em vez de defender f7. Contra quem se defende bem, a dama sai cedo demais e vira alvo.",
-        "en": "Mate in four moves. It only works because Black attacked the queen with the knight instead of defending f7. Against good defence the queen is out too early and becomes a target."
+        "en": "Mate in four moves. It only works because Black attacked the queen with the knight instead of defending f7. Against good defense the queen is out too early and becomes a target."
       }
     },
     {
@@ -55,7 +55,7 @@
         "en": "Now you are Black. White threatens mate on f7. Which move solves the problem?"
       },
       "options": [
-        { "pt": "Cavalo para f6, atacando a dama", "en": "Knight to f6, attacking the queen" },
+        { "pt": "Cavalo para f6, atacando a dama e tirando o cavalo de casa", "en": "Knight to f6, attacking the queen and developing a piece" },
         { "pt": "Cavalo para d4, atacando o peão de c2", "en": "Knight to d4, attacking the c2 pawn" },
         { "pt": "Peão para g6, fechando o caminho da dama", "en": "Pawn to g6, closing the queen's path" },
         { "pt": "Peão para d6, defendendo o peão de e5", "en": "Pawn to d6, defending the e5 pawn" }
@@ -71,8 +71,8 @@
       "fen": "rnbqk1nr/pppp1ppp/8/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
       "solutions": ["Qe7", "Qf6"],
       "text": {
-        "pt": "Outra versão do mesmo ataque. A dama branca ameaça mate em f7 e também ataca o peão de e5. Defenda as duas coisas com um lance só.",
-        "en": "Another version of the same attack. The white queen threatens mate on f7 and also attacks the e5 pawn. Defend both with a single move."
+        "pt": "Você joga de pretas. Outra versão do mesmo ataque. A dama branca ameaça mate em f7 e também ataca o peão de e5. Defenda as duas coisas com um lance só.",
+        "en": "You play Black. Another version of the same attack. The white queen threatens mate on f7 and also attacks the e5 pawn. Defend both with a single move."
       },
       "hint": {
         "pt": "A sua dama pode ir para uma casa de onde protege f7 e e5 ao mesmo tempo.",
@@ -109,6 +109,10 @@
       "solutions": ["Nf7#"],
       "verify": "mate",
       "text": { "pt": "Dê o mate abafado em um lance.", "en": "Deliver the smothered mate in one move." },
+      "hint": {
+        "pt": "O cavalo de g5 pula para uma casa que ataca h8.",
+        "en": "The knight on g5 jumps to a square that attacks h8."
+      },
       "explain": {
         "pt": "O rei não tem casa e nenhuma peça preta captura o cavalo em f7. Mate com uma peça só.",
         "en": "The king has no square and no black piece can capture the knight on f7. Mate with a single piece."
@@ -198,7 +202,7 @@
     {
       "type": "puzzles",
       "themes": ["smotheredMate"],
-      "rating": [600, 1400],
+      "rating": [600, 1100],
       "count": 5,
       "text": {
         "pt": "Cinco problemas de mate abafado. Procure o rei cercado pelas próprias peças e um cavalo por perto.",
@@ -213,8 +217,8 @@
       "solutions": ["Qxf2#"],
       "verify": "mate",
       "text": {
-        "pt": "O mate do pastor também existe para as pretas, contra a casa f2. Dê mate em um lance.",
-        "en": "Scholar's mate exists for Black too, against the f2 square. Checkmate in one move."
+        "pt": "Você joga de pretas. O mate do pastor também existe para as pretas, contra a casa f2. Dê mate em um lance.",
+        "en": "You play Black. Scholar's mate exists for Black too, against the f2 square. Checkmate in one move."
       },
       "explain": {
         "pt": "A dama captura em f2 protegida pelo bispo de c5. O rei não pode capturá-la e não tem para onde ir.",
@@ -226,8 +230,8 @@
       "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
       "arrows": ["f3f7", "c4f7"],
       "text": {
-        "pt": "Você expulsou a dama com o peão de g6, mas ela foi para f3 e ameaça mate em f7 de novo. O que jogar?",
-        "en": "You chased the queen away with the g6 pawn, but it went to f3 and threatens mate on f7 again. What do you play?"
+        "pt": "Você joga de pretas. Você expulsou a dama com o peão de g6, mas ela foi para f3 e ameaça mate em f7 de novo. O que jogar?",
+        "en": "You play Black. You chased the queen away with the g6 pawn, but it went to f3 and threatens mate on f7 again. What do you play?"
       },
       "options": [
         { "pt": "Bispo para g7", "en": "Bishop to g7" },
@@ -293,7 +297,7 @@
       },
       "options": [
         { "pt": "Sim, se o bispo pegar a dama é mate", "en": "Yes, if the bishop takes the queen it is mate" },
-        { "pt": "Não, o cavalo de c6 captura em e5 e as brancas perdem uma peça", "en": "No, the knight on c6 captures on e5 and White loses a piece" },
+        { "pt": "Não, o cavalo de c6 captura em e5", "en": "No, the knight on c6 captures on e5" },
         { "pt": "Sim, as brancas ganham um peão de qualquer jeito", "en": "Yes, White wins a pawn in any case" }
       ],
       "answer": 1,
@@ -312,7 +316,7 @@
       },
       "options": [
         { "pt": "Porque só o rei defende esses peões", "en": "Because only the king defends those pawns" },
-        { "pt": "Porque esses peões não podem andar", "en": "Because those pawns cannot move" },
+        { "pt": "Porque esses peões não podem andar no começo", "en": "Because those pawns cannot move at the start" },
         { "pt": "Porque ficam ao lado da dama", "en": "Because they stand next to the queen" }
       ],
       "answer": 0,

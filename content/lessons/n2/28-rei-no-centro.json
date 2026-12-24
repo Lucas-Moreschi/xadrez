@@ -40,9 +40,13 @@
         "pt": "O rei preto está cercado pelas próprias peças. Dois xeques bastam.",
         "en": "The black king is boxed in by its own pieces. Two checks are enough."
       },
+      "hint": {
+        "pt": "Comece com o cavalo. Depois procure a diagonal que chega a e7.",
+        "en": "Start with the knight. Then look for the diagonal that reaches e7."
+      },
       "explain": {
-        "pt": "A torre de d1 domina a coluna aberta, e as peças pretas tapam as saídas.",
-        "en": "The rook on d1 rules the open file, and Black's pieces block the exits."
+        "pt": "O cavalo deu xeque em c7 e o rei só tinha e7. De c5 o bispo dá mate: a torre de d1 domina a coluna d, e as próprias peças pretas tapam as saídas.",
+        "en": "The knight gave check on c7 and the king only had e7. From c5 the bishop gives mate: the rook on d1 controls the d-file, and Black's own pieces block the exits."
       }
     },
     {
@@ -58,8 +62,8 @@
         "en": "You play Black. A king in the center is also a target for double attacks."
       },
       "explain": {
-        "pt": "O xeque de a5 pega o rei e o bispo solto de b5. Este golpe aparece em muitas aberturas.",
-        "en": "The check from a5 hits the king and the loose bishop on b5. This shot appears in many openings."
+        "pt": "O xeque de a5 atacou o rei e o bispo solto de b5. As brancas cobriram o xeque e o bispo caiu. Rei sem roque e peça sem defesa na mesma linha: procure sempre esse xeque.",
+        "en": "The check from a5 hit the king and the loose bishop on b5. White covered the check and the bishop fell. An uncastled king and an undefended piece on the same lines: always look for this check."
       }
     },
     {
@@ -77,8 +81,8 @@
         "en": "You play Black. The white king has lost its shelter. Come in with checks."
       },
       "explain": {
-        "pt": "Dois xeques seguidos e a torre de h1 cai. Dama e rei exposto combinam bem.",
-        "en": "Two checks in a row and the rook on h1 falls. A queen loves an exposed king."
+        "pt": "Dois xeques seguidos levaram o rei para e3 e a dama capturou a torre de h1. Cada xeque tirou das brancas o tempo de se defender.",
+        "en": "Two checks in a row led the king to e3 and the queen captured the rook on h1. Each check took away White's time to defend."
       }
     },
     {
@@ -112,16 +116,16 @@
       },
       "options": [
         {
-          "pt": "Trocar as damas",
-          "en": "Trade queens"
+          "pt": "Trocar as damas, para entrar num final sem riscos",
+          "en": "Trade queens, to enter a risk-free endgame"
         },
         {
-          "pt": "Fechar o centro",
-          "en": "Close the center"
+          "pt": "Fechar o centro, para depois atacar por uma das alas",
+          "en": "Close the center, then attack on one of the wings"
         },
         {
-          "pt": "Abrir o centro, mesmo que custe um peão",
-          "en": "Open the center, even at the cost of a pawn"
+          "pt": "Abrir o centro, mesmo por um peão",
+          "en": "Open the center, even for a pawn"
         }
       ],
       "answer": 2,
@@ -160,26 +164,26 @@
         "en": "Black threatens mate on g2. But it is your move, and the black king is in the center."
       },
       "explain": {
-        "pt": "O bispo ataca rei e dama. As pretas têm que entregar a dama.",
-        "en": "The bishop attacks king and queen. Black must give up the queen."
+        "pt": "O bispo ataca o rei e a dama, e está protegido pela torre de f1. As pretas entregam a dama pelo bispo e pela torre, e a ameaça em g2 some.",
+        "en": "The bishop attacks the king and the queen, and the rook on f1 protects it. Black has to give the queen for the bishop and the rook, and the threat on g2 is gone."
       }
     },
     {
       "type": "line",
-      "fen": "r3kb1r/pbB1pppp/1p4n1/3n4/8/2N5/PP3PPP/R3KBNR w KQkq - 0 13",
+      "fen": "rnb1k2r/ppp1qppp/3p4/4P3/2P2P2/PQ2n2P/1P1NP1P1/R3KBNR b KQkq - 2 9",
       "moves": [
-        "Bb5+",
-        "Bc6",
-        "Bxc6#"
+        "Qh4+",
+        "g3",
+        "Qxg3#"
       ],
       "verify": "mate",
       "text": {
-        "pt": "Mate em dois.",
-        "en": "Mate in two."
+        "pt": "Você joga de pretas. O rei branco não rocou e o seu cavalo já está em e3. Mate em dois.",
+        "en": "You play Black. The white king has not castled and your knight is already on e3. Mate in two."
       },
       "explain": {
-        "pt": "Os peões e peças em volta do rei viram a prisão dele.",
-        "en": "The pawns and pieces around the king become its prison."
+        "pt": "O cavalo de e3 tira d1 do rei, e o peão de e2, o cavalo de d2 e o bispo de f1 tapam as outras casas. Só faltava um xeque na diagonal que leva a e1.",
+        "en": "The knight on e3 takes d1 from the king, and the pawn on e2, the knight on d2 and the bishop on f1 block the other squares. All that was missing was a check on the diagonal leading to e1."
       }
     },
     {
@@ -194,18 +198,18 @@
           "en": "Because it loses the right to castle"
         },
         {
-          "pt": "Porque ganha um peão",
-          "en": "Because it wins a pawn"
+          "pt": "Porque o xeque sempre ganha um peão ou uma peça depois",
+          "en": "Because the check always wins a pawn or a piece later"
         },
         {
-          "pt": "Porque repete a posição",
-          "en": "Because it repeats the position"
+          "pt": "Porque o adversário fica com um lance a menos no relógio",
+          "en": "Because the opponent loses time on the clock"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Depois de se mover, o rei não pode mais rocar.",
-        "en": "After moving, the king can no longer castle."
+        "pt": "Depois de se mover, o rei não pode mais rocar em toda a partida, e as torres demoram a entrar em jogo.",
+        "en": "Once it has moved, the king can no longer castle for the rest of the game, and the rooks take long to join in."
       }
     },
     {
@@ -217,7 +221,7 @@
       "options": [
         {
           "pt": "Capturar um peão",
-          "en": "Taking a pawn"
+          "en": "Grab a pawn"
         },
         {
           "pt": "Rocar",
@@ -225,13 +229,13 @@
         },
         {
           "pt": "Atacar na ala da dama",
-          "en": "Attacking on the queenside"
+          "en": "Attack on the queenside"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Um peão a mais não paga um rei preso no meio.",
-        "en": "An extra pawn does not pay for a king stuck in the middle."
+        "pt": "Um peão a mais não paga um rei preso no meio com a coluna aberta. Primeiro o rei em segurança, depois o resto.",
+        "en": "An extra pawn does not pay for a king stuck in the middle on an open file. First get the king safe, then the rest."
       }
     }
   ]

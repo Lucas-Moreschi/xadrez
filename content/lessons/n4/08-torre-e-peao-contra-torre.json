@@ -243,8 +243,11 @@
       },
       "options": [
         { "pt": "Empate, como contra o peão g", "en": "Draw, as against the g-pawn" },
-        { "pt": "As brancas ganham: a torre dá xeque em g7 e passa a h7", "en": "White wins: the rook checks on g7 and switches to h7" },
-        { "pt": "Empate, se a torre preta ficar em b8", "en": "Draw, if the black rook stays on b8" }
+        { "pt": "As brancas ganham: a torre passa à coluna h", "en": "White wins: the rook switches to the h-file" },
+        {
+          "pt": "Empate, desde que a torre preta não saia da última fileira",
+          "en": "Draw, as long as the black rook never leaves the back rank"
+        }
       ],
       "answer": 1,
       "explain": {
@@ -323,7 +326,10 @@
         "en": "Pawn on a7, white king on a8, black king cut off on the f-file. White is to move. What is the result?"
       },
       "options": [
-        { "pt": "Empate: o rei branco nunca sai de a8", "en": "Draw: the white king never gets out of a8" },
+        {
+          "pt": "Empate: o rei branco nunca consegue sair de a8 a tempo",
+          "en": "Draw: the white king never manages to get out of a8 in time"
+        },
         { "pt": "As brancas ganham: a torre chega a b8 antes de o rei preto chegar a c7", "en": "White wins: the rook reaches b8 before the black king reaches c7" },
         { "pt": "As pretas ganham o peão", "en": "Black wins the pawn" }
       ],

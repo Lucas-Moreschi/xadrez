@@ -84,8 +84,8 @@
       "fen": "8/5p2/5K2/4P2p/5k2/7P/8/8 b - - 1 64",
       "moves": ["h4", "Ke7", "Kxe5"],
       "text": {
-        "pt": "Agora de pretas. O rei branco defende e5 e ataca f7. Você ataca e5 e defende... nada ainda. Use o tempo de reserva.",
-        "en": "Now as Black. The white king defends e5 and attacks f7. You attack e5 and defend... nothing yet. Use the reserve tempo."
+        "pt": "Agora de pretas. O rei branco defende e5 e ataca f7. Você ataca e5, mas só captura se ele sair dali. Use o tempo de reserva.",
+        "en": "Now with Black. The white king defends e5 and attacks f7. You attack e5, but you can only capture if that king leaves. Use the spare tempo."
       },
       "hint": {
         "pt": "Um lance de peão na coluna h trava os peões e passa a vez.",
@@ -120,6 +120,10 @@
           "en": "The black king captures the c6 pawn and the game is drawn. First d5, which still defends the pawn."
         }
       },
+      "hint": {
+        "pt": "Escolha uma casa ao lado de c5 que ainda defenda o peão de c6.",
+        "en": "Choose a square next to c5 that still defends the c6 pawn."
+      },
       "explain": {
         "pt": "Com o rei branco em d5, o rei preto tem de ir a c8. Em d8 ou b8 ele deixaria o rei branco entrar em d6 com ganho imediato. Diz-se que c8 é a casa correspondente a d5, assim como c7 corresponde a c5.",
         "en": "With the white king on d5, the black king must go to c8. On d8 or b8 it would let the white king into d6 with an immediate win. We say c8 is the square corresponding to d5, just as c7 corresponds to c5."
@@ -134,9 +138,9 @@
         "en": "The black king went to c8. Which move completes the plan?"
       },
       "options": [
-        { "pt": "Rei em d6, entrando logo", "en": "King to d6, going in at once" },
-        { "pt": "Rei em c5, voltando", "en": "King to c5, going back" },
-        { "pt": "Rei em d4 ou c4, o terceiro canto do triângulo", "en": "King to d4 or c4, the third corner of the triangle" }
+        { "pt": "Rei em d6, entrando logo na posição", "en": "King to d6, entering the position at once" },
+        { "pt": "Rei em c5, voltando pelo mesmo caminho", "en": "King to c5, going back the same way" },
+        { "pt": "Rei em d4 ou c4, fechando o triângulo", "en": "King to d4 or c4, closing the triangle" }
       ],
       "answer": 2,
       "explain": {
@@ -165,9 +169,12 @@
         "en": "Kings in mutual zugzwang and it is your move. You have one free pawn move and the opponent has none. What happens?"
       },
       "options": [
-        { "pt": "Você joga o peão e o adversário fica em zugzwang", "en": "You play the pawn move and the opponent is in zugzwang" },
-        { "pt": "Você está em zugzwang do mesmo jeito", "en": "You are in zugzwang all the same" },
-        { "pt": "A partida empata por repetição", "en": "The game is drawn by repetition" }
+        { "pt": "Você joga o peão e passa a vez", "en": "You play the pawn move and pass the turn" },
+        { "pt": "Você continua em zugzwang do mesmo jeito", "en": "You are still in zugzwang all the same" },
+        {
+          "pt": "A partida empata, porque os reis só repetem os lances",
+          "en": "The game is drawn, because the kings just repeat moves"
+        }
       ],
       "answer": 0,
       "explain": {
@@ -221,6 +228,10 @@
         "pt": "Se a vez fosse das pretas, elas estariam em zugzwang. Comece a triangulação.",
         "en": "If it were Black's move, Black would be in zugzwang. Start the triangulation."
       },
+      "hint": {
+        "pt": "O rei precisa recuar sem largar o peão de f6.",
+        "en": "The king has to step back without letting go of the f6 pawn."
+      },
       "explain": {
         "pt": "O rei em e5 ainda defende o peão de f6. O rei preto vai a f8, você recua para e4 ou f4 e volta com a vez trocada.",
         "en": "The king on e5 still defends the f6 pawn. The black king goes to f8, you step back to e4 or f4 and return with the move switched."
@@ -233,6 +244,10 @@
       "text": {
         "pt": "As casas minadas são c3 para você e e4 para as brancas. Ataque o peão de d3 pela casa certa.",
         "en": "The mined squares are c3 for you and e4 for White. Attack the d3 pawn from the right square."
+      },
+      "hint": {
+        "pt": "Você pode atacar d3 por duas casas. Uma delas é a casa minada.",
+        "en": "You can attack d3 from two squares. One of them is the mined square."
       },
       "explain": {
         "pt": "De c2 você ataca o peão sem pisar em c3. As brancas têm de defender por e4, a casa minada delas, e só então o seu rei entra em c3.",
@@ -259,11 +274,24 @@
         "en": "What is mutual zugzwang?"
       },
       "options": [
-        { "pt": "Uma posição em que os dois lados estão em xeque", "en": "A position where both sides are in check" },
-        { "pt": "Uma posição em que quem tiver a vez sai prejudicado, seja quem for", "en": "A position where whoever is to move is worse off, whichever side it is" },
-        { "pt": "Uma posição em que nenhum lado tem lances legais", "en": "A position where neither side has legal moves" }
+        {
+          "pt": "Uma posição em que os dois reis ficam atacados ao mesmo tempo",
+          "en": "A position in which both kings are attacked at the same time"
+        },
+        {
+          "pt": "Uma posição em que quem tiver a vez sai prejudicado, seja quem for",
+          "en": "A position where whoever is to move is worse off, whichever side it is"
+        },
+        {
+          "pt": "Uma posição em que nenhum lado tem lances legais",
+          "en": "A position in which neither side has legal moves"
+        }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Quem tiver a vez sai prejudicado, seja quem for. Por isso a luta é para chegar à posição com a vez do adversário.",
+        "en": "Whoever is to move suffers, no matter which side. That is why the fight is about reaching the position with the opponent to move."
+      }
     },
     {
       "type": "choice",
@@ -272,11 +300,21 @@
         "en": "When does triangulation work?"
       },
       "options": [
-        { "pt": "Quando o seu rei tem três casas para circular e o rei adversário só tem duas para responder", "en": "When your king has three squares to circle through and the enemy king has only two to answer with" },
-        { "pt": "Sempre que os reis estão em oposição", "en": "Whenever the kings are in opposition" },
-        { "pt": "Só quando há peões nas colunas a ou h", "en": "Only when there are pawns on the a- or h-files" }
+        {
+          "pt": "Quando o seu rei tem três casas e o outro só duas",
+          "en": "When your king has three squares and the other only two"
+        },
+        {
+          "pt": "Sempre que os reis estão frente a frente em oposição",
+          "en": "Whenever the kings face each other in opposition"
+        },
+        { "pt": "Só quando há peões nas colunas a ou h", "en": "Only when there are pawns on the a- or h-file" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Com três casas você volta ao mesmo lugar gastando um lance a mais. Com duas, o rei dele só vai e vem, e a vez acaba caindo no colo dele.",
+        "en": "With three squares you return to the same place using one extra move. With two, their king can only go back and forth, and the turn ends up being theirs."
+      }
     }
   ]
 }

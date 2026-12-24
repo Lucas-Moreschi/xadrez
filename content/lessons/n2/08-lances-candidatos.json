@@ -26,14 +26,20 @@
         "en": "The black rook has just captured on g1. White has two candidates: recapture the rook, or give check with the queen by capturing on h5. Which comes first?"
       },
       "options": [
-        { "pt": "A recaptura: a torre de g1 pode fugir", "en": "The recapture: the g1 rook might get away" },
-        { "pt": "O xeque: a torre de g1 continua atacada e depois é capturada com xeque", "en": "The check: the g1 rook stays attacked and is then captured with check" },
+        {
+          "pt": "A recaptura: se as brancas esperarem, a torre de g1 foge e tudo se perde",
+          "en": "The recapture: if White waits, the rook on g1 escapes and all is lost"
+        },
+        {
+          "pt": "O xeque: depois dele a torre de g1 ainda pode ser capturada",
+          "en": "The check: after it, the rook on g1 can still be captured"
+        },
         { "pt": "Tanto faz, dá no mesmo", "en": "It makes no difference" }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Depois da recaptura simples, as pretas ficam com um cavalo a mais e o rei em segurança. Com o xeque primeiro, o rei vai para a coluna g e a torre recaptura com xeque: a dama preta terá de se entregar para evitar o mate.",
-        "en": "After the simple recapture, Black is a knight up with a safe king. With the check first, the king goes to the g-file and the rook recaptures with check: the black queen will have to give itself up to avoid mate."
+        "pt": "Depois da recaptura simples, as pretas ficam com dois peões a mais e o rei em segurança. Com o xeque primeiro, o rei vai para a coluna g e a torre recaptura com xeque: a dama preta terá de se entregar para evitar o mate.",
+        "en": "After the simple recapture, Black is two pawns up with a safe king. With the check first, the king goes to the g-file and the rook recaptures with check: the black queen will have to give itself up to avoid mate."
       }
     },
     {
@@ -66,8 +72,14 @@
         "en": "White sees a knight fork on f7. There are two move orders: trade queens on d5 and then capture on f7, or capture on f7 right away. What is the difference?"
       },
       "options": [
-        { "pt": "Nenhuma: nas duas o cavalo ganha a torre de h8", "en": "None: in both the knight wins the rook on h8" },
-        { "pt": "Trocando antes, a torre escapa do garfo com xeque em h1; capturando já, a dama preta não pode tomar o cavalo sem ser capturada", "en": "Trading first, the rook escapes the fork with a check on h1; capturing at once, the black queen cannot take the knight without being captured" },
+        {
+          "pt": "Nenhuma: nas duas ordens o cavalo dá o garfo em f7 e termina ganhando a torre de h8 de graça",
+          "en": "None: in both orders the knight forks on f7 and ends up winning the rook on h8 for free"
+        },
+        {
+          "pt": "Trocando antes, a torre escapa do garfo com xeque em h1; capturando já, a dama preta não pode tomar o cavalo sem ser capturada",
+          "en": "Trading first, the rook escapes the fork with a check on h1; capturing at once, the black queen cannot take the knight without being captured"
+        },
         { "pt": "Capturar em f7 já perde o cavalo para a dama", "en": "Capturing on f7 at once loses the knight to the queen" }
       ],
       "answer": 1,
@@ -104,7 +116,10 @@
       "options": [
         { "pt": "A dama preta recaptura em d7 com xeque", "en": "The black queen recaptures on d7 with check" },
         { "pt": "O rei preto recaptura em d7", "en": "The black king recaptures on d7" },
-        { "pt": "Não há problema, as brancas ganham uma torre", "en": "There is no problem, White wins a rook" }
+        {
+          "pt": "Não há problema: as brancas ganham uma torre inteira",
+          "en": "There is no problem: White wins a whole rook"
+        }
       ],
       "answer": 0,
       "explain": {
@@ -146,8 +161,11 @@
       },
       "options": [
         { "pt": "Sim, é mate na primeira fileira", "en": "Yes, it is mate on the back rank" },
-        { "pt": "Sim, a dama preta ganha o bispo de e4", "en": "Yes, the black queen wins the bishop on e4" },
-        { "pt": "Não: o rei vai a h2, os xeques acabam e as brancas ficam com uma peça a mais", "en": "No: the king goes to h2, the checks run out and White is a piece up" }
+        {
+          "pt": "Sim: a dama preta ataca o rei e o bispo de e4 e ganha uma peça de volta",
+          "en": "Yes: the black queen hits the king and the bishop on e4 and wins a piece back"
+        },
+        { "pt": "Não: o rei vai a h2 e os xeques acabam", "en": "No: the king goes to h2 and the checks run out" }
       ],
       "answer": 2,
       "explain": {
@@ -209,14 +227,20 @@
         "en": "The black knight on c5 is pinned by the bishop. White can capture it with check in two ways. Which is right?"
       },
       "options": [
-        { "pt": "Com a dama: ela fica mais ativa", "en": "With the queen: it becomes more active" },
+        {
+          "pt": "Com a dama: ela chega mais perto do rei e fica mais ativa no centro do tabuleiro",
+          "en": "With the queen: it gets closer to the king and is more active in the center"
+        },
         { "pt": "Tanto faz", "en": "Either" },
-        { "pt": "Com o bispo: depois da recaptura do peão, a dama captura em c5 com xeque e ainda ganha o cavalo de d4", "en": "With the bishop: after the pawn recaptures, the queen takes on c5 with check and also wins the knight on d4" }
+        {
+          "pt": "Com o bispo: depois da recaptura do peão, a dama captura em c5 com xeque e ainda ganha o cavalo de d4",
+          "en": "With the bishop: after the pawn recaptures, the queen takes on c5 with check and also wins the knight on d4"
+        }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Capturar primeiro com a dama entrega a dama por um cavalo e um peão. Capture primeiro com a peça que vale menos e deixe a mais forte para o fim.",
-        "en": "Capturing first with the queen gives up the queen for a knight and a pawn. Capture first with the less valuable piece and keep the stronger one for the end."
+        "pt": "Capturar primeiro com a dama entrega a dama por um cavalo e um peão. Com o bispo na frente, o peão recaptura e a dama toma em c5 com xeque, atacando também o cavalo de d4. Capture primeiro com a peça que vale menos.",
+        "en": "Taking with the queen first gives up the queen for a knight and a pawn. With the bishop first, the pawn recaptures and the queen takes on c5 with check, also hitting the knight on d4. Capture first with the piece worth less."
       }
     },
     {
@@ -280,9 +304,16 @@
       "options": [
         { "pt": "Lances de peão, lances de rei, lances de peça", "en": "Pawn moves, king moves, piece moves" },
         { "pt": "Xeques, capturas, ameaças", "en": "Checks, captures, threats" },
-        { "pt": "O primeiro lance que vier à cabeça, e só ele", "en": "The first move that comes to mind, and only that one" }
+        {
+          "pt": "O primeiro que vier à cabeça, e depois os outros se sobrar tempo",
+          "en": "The first one that comes to mind, then the others if there is time"
+        }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Xeques e capturas deixam poucas respostas ao adversário, então são os mais fáceis de calcular até o fim. Comece por eles.",
+        "en": "Checks and captures leave the opponent few replies, so they are the easiest to calculate to the end. Start there."
+      }
     }
   ]
 }

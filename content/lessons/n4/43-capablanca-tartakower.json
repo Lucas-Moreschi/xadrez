@@ -73,12 +73,12 @@
       },
       "options": [
         {
-          "pt": "Porque ele protege o rei branco de xeques na coluna f",
-          "en": "Because it shields the white king from checks on the f-file"
+          "pt": "Porque ele tapa os xeques na coluna f",
+          "en": "Because it blocks checks on the f-file"
         },
         {
-          "pt": "Porque seria afogamento",
-          "en": "Because it would be stalemate"
+          "pt": "Porque capturar ali deixaria as pretas afogadas",
+          "en": "Because capturing there would stalemate Black"
         },
         {
           "pt": "Porque o peão estava defendido pelo rei",
@@ -119,8 +119,8 @@
       },
       "options": [
         {
-          "pt": "Nunca perca peões",
-          "en": "Never lose pawns"
+          "pt": "Nunca perca peões num final de torres",
+          "en": "Never lose any pawns in a rook ending"
         },
         {
           "pt": "Atividade do rei e da torre pode valer mais que material",
@@ -139,17 +139,19 @@
     },
     {
       "type": "squares",
-      "fen": "5k2/p1p4R/1p3KP1/3p1p2/P2Pr3/8/8/8 b - - 1 5",
-      "answer": [
-        "h8"
-      ],
+      "fen": "5k2/p1p4R/1pr5/3p1pP1/P2P1P2/2P2K2/8/8 b - - 0 1",
       "text": {
-        "pt": "Se fosse a vez das brancas, em que casa a torre daria mate? Toque nela.",
-        "en": "If it were White's turn, on which square would the rook give mate? Tap it."
+        "pt": "Toque nas casas vizinhas do rei preto que a torre de h7 tira dele.",
+        "en": "Tap the squares next to the black king that the rook on h7 takes away."
       },
+      "answer": [
+        "e7",
+        "f7",
+        "g7"
+      ],
       "explain": {
-        "pt": "A fileira fica coberta pela torre, e o rei em f6 tira e7 e f7.",
-        "en": "The rook covers the rank, and the king on f6 takes away e7 and f7."
+        "pt": "Com a sétima fileira fechada, o rei preto só anda na última. Por isso ele não pôde sair ao encontro do rei branco, que marchou até f6.",
+        "en": "With the seventh rank closed, the black king can only move along the back rank. That is why it could not come out to meet the white king, which marched to f6."
       }
     },
     {
@@ -160,16 +162,16 @@
       },
       "options": [
         {
-          "pt": "Trocar a torre sempre",
-          "en": "Always trade the rook"
+          "pt": "Trocar a torre sempre, mesmo que o final de peões seja difícil",
+          "en": "Always trade the rook, even if the pawn ending is difficult"
         },
         {
           "pt": "Esperar",
           "en": "Wait"
         },
         {
-          "pt": "Entregar o peão para ativar a torre ou o rei",
-          "en": "Give up the pawn to activate the rook or king"
+          "pt": "Dar o peão para ativar a torre ou o rei",
+          "en": "Give up the pawn to activate rook or king"
         }
       ],
       "answer": 2,
@@ -186,12 +188,12 @@
       },
       "options": [
         {
-          "pt": "A torre em h7, que confinava o rei preto",
-          "en": "The rook on h7, which confined the black king"
+          "pt": "A torre em h7, que prendia o rei",
+          "en": "The rook on h7, which boxed in the king"
         },
         {
-          "pt": "O peão a mais",
-          "en": "The extra pawn"
+          "pt": "O peão a mais que as brancas tinham no início",
+          "en": "The extra pawn White had at the start"
         },
         {
           "pt": "A troca de torres",

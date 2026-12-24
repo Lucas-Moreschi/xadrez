@@ -73,16 +73,16 @@
       },
       "options": [
         {
-          "pt": "Porque g8 está ocupada",
-          "en": "Because g8 is occupied"
+          "pt": "Porque g8 fica vigiada pelo cavalo de g5",
+          "en": "Because g8 is watched by the knight on g5"
         },
         {
           "pt": "Porque senão o cavalo de d5 cai com xeque",
           "en": "Because otherwise the d5 knight falls with check"
         },
         {
-          "pt": "Porque em e6 ele fica seguro",
-          "en": "Because e6 is safe"
+          "pt": "Porque em e6 ele fica escondido atrás dos peões",
+          "en": "Because on e6 it is hidden behind its pawns"
         }
       ],
       "answer": 1,
@@ -99,22 +99,22 @@
       },
       "options": [
         {
-          "pt": "Nenhuma, é só para não levar mate",
-          "en": "None, it is only to avoid mate"
+          "pt": "Nenhuma: é o preço para não levar mate",
+          "en": "None: it is the price for not getting mated"
         },
         {
           "pt": "Peças ativas e lances de ataque ganhos sobre o cavalo e o bispo brancos",
           "en": "Active pieces and tempi gained on the white knight and bishop"
         },
         {
-          "pt": "A troca das damas",
-          "en": "The queen trade"
+          "pt": "A troca das damas, que alivia a posição do rei preto",
+          "en": "The trade of queens, which takes the pressure off the black king"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "As peças brancas andam várias vezes enquanto as suas se desenvolvem.",
-        "en": "The white pieces move several times while yours develop."
+        "pt": "O bispo e o cavalo brancos precisam andar várias vezes, e a cada lance deles você desenvolve ou avança com ameaça. Em troca do peão, você joga primeiro.",
+        "en": "The white bishop and knight have to move several times, and each time you develop or advance with a threat. In return for the pawn, you get to call the tune."
       }
     }
   ],
@@ -146,22 +146,22 @@
       },
       "options": [
         {
-          "pt": "Capturar em d5 com o cavalo",
-          "en": "Take on d5 with the knight"
+          "pt": "Capturar em d5 com o cavalo, recuperando logo o peão",
+          "en": "Capture on d5 with the knight, winning the pawn back at once"
         },
         {
-          "pt": "Cavalo de c6 para a5, atacando o bispo",
-          "en": "Knight from c6 to a5, hitting the bishop"
+          "pt": "Cavalo de c6 para a5",
+          "en": "Knight from c6 to a5"
         },
         {
-          "pt": "Rocar",
-          "en": "Castle"
+          "pt": "Rocar assim que o bispo de f8 sair do caminho",
+          "en": "Castle as soon as the bishop on f8 is out of the way"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Recapturar com o cavalo permite o sacrifício em f7.",
-        "en": "Recapturing with the knight allows the sacrifice on f7."
+        "pt": "O cavalo em a5 ataca o bispo que mira f7. Recapturar com o cavalo permite o sacrifício em f7, e o roque ainda não é possível.",
+        "en": "The knight on a5 attacks the bishop that aims at f7. Recapturing with the knight allows the sacrifice on f7, and castling is not possible yet."
       }
     },
     {
@@ -180,8 +180,8 @@
         "en": "You play Black. Recapture on c6 and gain time: first on the knight, then with the e-pawn."
       },
       "explain": {
-        "pt": "As peças brancas recuam enquanto os seus peões avançam.",
-        "en": "The white pieces retreat while your pawns advance."
+        "pt": "Dois tempos seguidos: h6 expulsou o cavalo de g5 e e4 atacou-o de novo em f3. As peças brancas recuam enquanto os seus peões ocupam o centro.",
+        "en": "Two tempi in a row: h6 chased the knight from g5 and e4 hit it again on f3. White's pieces retreat while your pawns take the center."
       }
     },
     {
@@ -196,12 +196,12 @@
           "en": "Bishop to c5 before the knight goes to f6"
         },
         {
-          "pt": "Peão para a6",
-          "en": "Pawn to a6"
+          "pt": "Peão para a6, para depois jogar b5",
+          "en": "Pawn to a6, planning to play b5 next"
         },
         {
-          "pt": "Cavalo para h6",
-          "en": "Knight to h6"
+          "pt": "Cavalo para h6, protegendo f7",
+          "en": "Knight to h6, protecting f7"
         }
       ],
       "answer": 0,

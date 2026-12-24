@@ -32,6 +32,10 @@
         "pt": "Você joga de pretas. Bloqueie o xeque e troque as damas.",
         "en": "You play Black. Block the check and trade queens."
       },
+      "hint": {
+        "pt": "Ponha a dama entre h7 e o seu rei.",
+        "en": "Put your queen between h7 and your king."
+      },
       "explain": {
         "pt": "Sem as damas, o seu peão a é passado e o rei branco está longe dele.",
         "en": "Without queens, your a-pawn is passed and the white king is far from it."
@@ -48,6 +52,10 @@
       "text": {
         "pt": "Você joga de pretas. Bloqueie de um jeito que a dama branca não possa ir embora.",
         "en": "You play Black. Block so that the white queen cannot walk away."
+      },
+      "hint": {
+        "pt": "Bloqueie na coluna g, na casa entre a dama branca e o seu rei.",
+        "en": "Block on the g-file, on the square between the white queen and your king."
       },
       "explain": {
         "pt": "A dama branca ficou cravada: o rei dela está na mesma coluna g.",
@@ -66,6 +74,10 @@
         "pt": "Você joga de pretas. Aqui o bloqueio é com a torre. O seu peão está quase promovendo.",
         "en": "You play Black. Here you block with the rook. Your pawn is about to promote."
       },
+      "hint": {
+        "pt": "A torre volta para a sétima fileira, ao lado do seu rei.",
+        "en": "The rook comes back to the seventh rank, next to your king."
+      },
       "explain": {
         "pt": "A dama se trocou pela torre, e o peão de d2 está a um passo de virar dama.",
         "en": "The queen was traded for the rook, and the d2 pawn is one step from queening."
@@ -83,8 +95,8 @@
           "en": "When you are a rook up"
         },
         {
-          "pt": "Quando você tem peões a menos e precisa de ataque",
-          "en": "When you are pawns down and need an attack"
+          "pt": "Quando está perdendo e precisa atacar",
+          "en": "When you are losing and need to attack"
         },
         {
           "pt": "Quando o seu rei está exposto",
@@ -174,6 +186,36 @@
       "explain": {
         "pt": "Uma troca justa quase sempre favorece quem tem mais material.",
         "en": "An even trade almost always favors the side with more material."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/1q6/8/8/8/3Q2PP/R5K1 w - - 0 1",
+      "solutions": [
+        "Qf2"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você tem uma torre a mais, e a dama preta dá xeque. Bloqueie oferecendo a troca, numa casa segura.",
+        "en": "You are a rook up, and the black queen gives check. Block by offering the trade, on a safe square."
+      },
+      "wrong": {
+        "Qe3": {
+          "pt": "Ninguém defende a dama nessa casa. Bloqueie onde o seu rei a protege.",
+          "en": "Nobody defends the queen on that square. Block where your king protects her."
+        },
+        "Qd4": {
+          "pt": "Ninguém defende a dama nessa casa. Bloqueie onde o seu rei a protege.",
+          "en": "Nobody defends the queen on that square. Block where your king protects her."
+        },
+        "Kh1": {
+          "pt": "Sai do xeque, mas as damas continuam no tabuleiro. Procure o bloqueio que oferece a troca.",
+          "en": "It gets out of check, but the queens stay on. Look for the block that offers the trade."
+        }
+      },
+      "explain": {
+        "pt": "Em f2 o rei defende a dama. Se as pretas trocarem, a sua torre a mais decide.",
+        "en": "On f2 the king defends the queen. If Black trades, your extra rook decides."
       }
     }
   ]

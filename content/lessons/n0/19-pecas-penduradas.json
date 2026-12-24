@@ -1,7 +1,7 @@
 {
   "id": "n0-19-pecas-penduradas",
   "level": 0,
-  "order": 19,
+  "order": 15,
   "title": { "pt": "Peças penduradas", "en": "Hanging pieces" },
   "summary": {
     "pt": "Peça pendurada é peça atacada e sem defesa. Antes de cada lance, procure as do adversário para capturar e as suas para salvar.",
@@ -16,7 +16,7 @@
       "arrows": ["f3d5"],
       "text": {
         "pt": "Uma peça está pendurada quando é atacada e nenhuma peça da mesma cor a defende. Quem captura uma peça pendurada ganha material de graça, porque ninguém captura de volta. Aqui o bispo ataca o cavalo de d5, e nada defende esse cavalo. Entre iniciantes, a maioria das partidas se decide assim: alguém deixa uma peça pendurada e o outro percebe.",
-        "en": "A piece is hanging when it is attacked and no piece of its own colour defends it. Whoever captures a hanging piece wins material for free, because nobody captures back. Here the bishop attacks the knight on d5, and nothing defends that knight. Among beginners, most games are decided this way: someone leaves a piece hanging and the other player notices."
+        "en": "A piece is hanging when it is attacked and no piece of its own color defends it. Whoever captures a hanging piece wins material for free, because nobody captures back. Here the bishop attacks the knight on d5, and nothing defends that knight. Among beginners, most games are decided this way: someone leaves a piece hanging and the other player notices."
       }
     },
     {
@@ -48,6 +48,10 @@
       "text": {
         "pt": "Capture a peça pendurada.",
         "en": "Capture the hanging piece."
+      },
+      "hint": {
+        "pt": "É a torre preta de b5. Siga a diagonal do bispo de e2.",
+        "en": "It is the black rook on b5. Follow the diagonal of the bishop on e2."
       },
       "wrong": {
         "Rxd5": {
@@ -140,13 +144,13 @@
       },
       "options": [
         { "pt": "O plano que eu tinha pensado antes", "en": "The plan I had thought of before" },
-        { "pt": "O que o lance dele ataca e se alguma peça ficou pendurada, dele ou minha", "en": "What the move attacks and whether any piece is now hanging, theirs or mine" },
+        { "pt": "O que o lance dele ataca agora", "en": "What that move attacks now" },
         { "pt": "Quanto tempo falta no relógio", "en": "How much time is left on the clock" }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Cada lance muda o que está atacado e o que está defendido. Olhar isso primeiro evita a maior parte das peças perdidas.",
-        "en": "Every move changes what is attacked and what is defended. Looking at this first prevents most lost pieces."
+        "pt": "Cada lance muda o que está atacado e o que está defendido. Veja se alguma peça ficou pendurada, dele ou sua. Só isso já evita a maior parte das peças perdidas.",
+        "en": "Every move changes what is attacked and what is defended. See whether any piece is now hanging, theirs or yours. That alone prevents most lost pieces."
       }
     },
     {
@@ -187,6 +191,10 @@
           "pt": "O peão de a7 está defendido pelo cavalo de c6, que captura a torre.",
           "en": "The a7 pawn is defended by the knight on c6, which captures the rook."
         }
+      },
+      "explain": {
+        "pt": "O bispo de h4 não tinha defesa: 3 pontos de graça.",
+        "en": "The bishop on h4 had no defender: 3 points for free."
       }
     },
     {
@@ -234,6 +242,10 @@
           "pt": "O peão de h6 captura o bispo. Você daria 3 pontos por 1.",
           "en": "The h6 pawn captures the bishop. You would give 3 points for 1."
         }
+      },
+      "explain": {
+        "pt": "Em g3 nenhum peão ataca o bispo, e ele ainda está protegido pelos seus peões.",
+        "en": "On g3 no pawn attacks the bishop, and your own pawns protect it."
       }
     },
     {
@@ -247,7 +259,11 @@
         { "pt": "Uma peça na borda do tabuleiro", "en": "A piece on the edge of the board" },
         { "pt": "Uma peça atacada e sem defesa", "en": "A piece that is attacked and not defended" }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "As duas coisas precisam ser verdade: alguém ataca a peça e nada a defende.",
+        "en": "Both things must be true: something attacks the piece and nothing defends it."
+      }
     },
     {
       "type": "choice",

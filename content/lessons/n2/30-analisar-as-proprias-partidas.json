@@ -28,16 +28,16 @@
       },
       "options": [
         {
-          "pt": "Porque o motor erra muito",
-          "en": "Because the engine is often wrong"
+          "pt": "Porque o motor erra bastante em partidas de iniciantes",
+          "en": "Because the engine is often wrong about beginners' games"
         },
         {
-          "pt": "Para treinar o seu julgamento e ver onde ele falha",
-          "en": "To train your judgment and see where it fails"
+          "pt": "Para treinar o seu próprio julgamento",
+          "en": "To train your own judgement"
         },
         {
-          "pt": "Para economizar bateria",
-          "en": "To save battery"
+          "pt": "Porque o motor só funciona direito no final da partida",
+          "en": "Because the engine only works properly in the endgame"
         }
       ],
       "answer": 1,
@@ -67,8 +67,8 @@
         "en": "A typical mistake: Black left the rook on d5 undefended. Capture it and go on."
       },
       "explain": {
-        "pt": "A causa aqui não é falta de teoria. É não ter conferido o que ficou solto antes de jogar.",
-        "en": "The cause here is not lack of theory. It is not checking what was left loose before moving."
+        "pt": "A torre de d5 não tinha nenhum defensor. A causa aqui não é falta de teoria: é não ter conferido o que ficou solto antes de jogar. O remédio é a rotina, não um livro.",
+        "en": "The rook on d5 had no defender. The cause here is not a lack of theory: it is not checking what was left loose before moving. The cure is the routine, not a book."
       }
     },
     {
@@ -98,10 +98,36 @@
       }
     },
     {
+      "type": "choice",
+      "text": {
+        "pt": "Você só tem tempo de analisar uma partida hoje. Qual escolher?",
+        "en": "You only have time to analyse one game today. Which one?"
+      },
+      "options": [
+        {
+          "pt": "Uma derrota",
+          "en": "A loss"
+        },
+        {
+          "pt": "A vitória mais rápida da semana, para lembrar o que deu certo",
+          "en": "The quickest win of the week, to remember what worked"
+        },
+        {
+          "pt": "Uma partida de bullet, porque tem mais erros para corrigir",
+          "en": "A bullet game, because it has more mistakes to fix"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A derrota mostra o que falta em você; a vitória rápida mostra o que faltou ao outro. No bullet, os erros vêm da pressa e ensinam pouco.",
+        "en": "A loss shows what is missing in you; a quick win shows what was missing in the opponent. In bullet, mistakes come from haste and teach little."
+      }
+    },
+    {
       "type": "explain",
       "text": {
-        "pt": "Neste app: importe as suas partidas em Analisar e deixe a análise terminar. Os seus erros viram exercícios em Treinar, em Seus erros, e voltam depois de alguns dias até você acertar. Em Evoluir você vê em que fase da partida erra mais. Escolha uma coisa por semana para melhorar.",
-        "en": "In this app: import your games in Analyze and let the analysis finish. Your mistakes become exercises under Train, in Your mistakes, and come back after a few days until you get them right. In Progress you see which phase of the game costs you most. Pick one thing per week to improve."
+        "pt": "Neste app: importe as suas partidas em Analisar e deixe a análise terminar. Os seus erros viram exercícios em Treinar, em Seus erros, e voltam depois de alguns dias até você acertar. Em Progresso você vê em que fase da partida erra mais. Escolha uma coisa por semana para melhorar.",
+        "en": "In this app: import your games in Analyze and let the analysis finish. Your mistakes become exercises under Train, in Your mistakes, and come back after a few days until you get them right. In Progress you can see in which phase of the game you go wrong most. Pick one thing per week to improve."
       }
     }
   ],
@@ -114,16 +140,16 @@
       },
       "options": [
         {
-          "pt": "Ligar o motor",
-          "en": "Turn on the engine"
+          "pt": "Ligar o motor e olhar o gráfico",
+          "en": "Turn on the engine and look at the graph"
         },
         {
-          "pt": "Dizer, sem ajuda, onde a partida virou",
-          "en": "Say, without help, where the game turned"
+          "pt": "Dizer sozinho onde a partida virou",
+          "en": "Say on your own where the game turned"
         },
         {
-          "pt": "Estudar a abertura inteira",
-          "en": "Study the whole opening"
+          "pt": "Estudar toda a abertura que foi jogada",
+          "en": "Study the whole opening that was played"
         }
       ],
       "answer": 1,
@@ -140,48 +166,54 @@
       },
       "options": [
         {
-          "pt": "Decorar mais aberturas",
-          "en": "Memorize more openings"
+          "pt": "Decorar mais aberturas, para não cair em posições difíceis",
+          "en": "Memorise more openings, to avoid difficult positions"
         },
         {
-          "pt": "Jogar mais rápido",
-          "en": "Play faster"
+          "pt": "Jogar só partidas longas até os garfos pararem de aparecer",
+          "en": "Play only long games until the forks stop appearing"
         },
         {
-          "pt": "Perguntar o que o último lance dele ameaça, a cada lance",
-          "en": "Ask what their last move threatens, every move"
+          "pt": "Perguntar, a cada lance, o que ele ameaça",
+          "en": "Ask, on every move, what they threaten"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "O erro foi de atenção à ameaça. A rotina resolve isso.",
-        "en": "The mistake was not noticing the threat. The routine fixes that."
+        "pt": "O erro foi de atenção à ameaça, e a rotina resolve isso. Tempo e teoria não ajudam quem não faz a pergunta.",
+        "en": "The mistake was missing a threat, and the routine fixes that. Time and theory do not help if you never ask the question."
       }
     },
     {
-      "type": "choice",
-      "text": {
-        "pt": "Quais partidas mais ensinam?",
-        "en": "Which games teach the most?"
-      },
-      "options": [
-        {
-          "pt": "As derrotas e as que quase escaparam",
-          "en": "The losses and the close calls"
-        },
-        {
-          "pt": "Só as vitórias rápidas",
-          "en": "Only the quick wins"
-        },
-        {
-          "pt": "As de bullet",
-          "en": "The bullet ones"
-        }
+      "type": "line",
+      "fen": "8/5pk1/p5pp/P3q3/6PP/5P2/Q4K2/8 b - - 3 43",
+      "moves": [
+        "Qh2+",
+        "Kf1",
+        "Qxa2|Qh1+"
       ],
-      "answer": 0,
+      "text": {
+        "pt": "Revendo a sua partida de pretas sem o motor, você marcou este momento: o rei branco acabou de ir para f2. O que você deixou passar?",
+        "en": "Going over your game as Black without the engine, you marked this moment: the white king has just gone to f2. What did you miss?"
+      },
       "explain": {
-        "pt": "As derrotas mostram o que falta. As vitórias rápidas mostram o que faltou ao outro.",
-        "en": "Losses show what you are missing. Quick wins show what the other player was missing."
+        "pt": "O rei e a dama brancos ficaram na mesma fileira. O xeque em h2 é um espeto e ganha a dama. Causa: não perguntar o que o último lance dele mudou.",
+        "en": "The white king and queen ended up on the same rank. The check on h2 is a skewer and wins the queen. Cause: not asking what their last move changed."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bqk2r/pppp1ppp/5n2/2b1p3/2BnP3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 6",
+      "text": {
+        "pt": "Na análise você quer saber por que o último lance das pretas foi um erro: o cavalo saiu de c6 e foi para d4. Toque na peça ou peão preto que ele deixou sem nenhuma defesa.",
+        "en": "In your analysis you want to know why Black's last move was a mistake: the knight left c6 for d4. Tap the black piece or pawn it left with no defence at all."
+      },
+      "answer": [
+        "e5"
+      ],
+      "explain": {
+        "pt": "Em c6 o cavalo defendia e5. Em d4 ele não defende mais, e o cavalo de f3 já ataca o peão. Descobrir o que o lance largou ensina mais do que copiar o lance do motor.",
+        "en": "On c6 the knight defended e5. On d4 it no longer does, and the knight on f3 already attacks the pawn. Finding out what the move let go of teaches more than copying the engine's move."
       }
     },
     {
@@ -193,21 +225,21 @@
       "options": [
         {
           "pt": "Todas as que o motor mostrar",
-          "en": "Every one the engine shows"
+          "en": "All the ones the engine shows"
         },
         {
           "pt": "Uma, a mais importante",
           "en": "One, the most important"
         },
         {
-          "pt": "Nenhuma",
-          "en": "None"
+          "pt": "Nenhuma, se você ganhou",
+          "en": "None, if you won"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Uma lição lembrada vale mais do que dez esquecidas.",
-        "en": "One lesson remembered is worth more than ten forgotten."
+        "pt": "Uma lição lembrada vale mais do que dez esquecidas. Se ela aparecer de novo na semana seguinte, é ali que você deve treinar.",
+        "en": "One lesson remembered is worth more than ten forgotten. If it shows up again next week, that is where to train."
       }
     }
   ]

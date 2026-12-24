@@ -29,6 +29,10 @@
         "pt": "O rei preto está preso atrás dos peões e a última fileira está vazia. Dê mate.",
         "en": "The black king is stuck behind its pawns and the back rank is empty. Deliver mate."
       },
+      "hint": {
+        "pt": "A torre sobe pela coluna d até a última fileira.",
+        "en": "The rook goes up the d-file to the last rank."
+      },
       "explain": {
         "pt": "A torre ataca toda a fileira 8. Os peões de f7, g7 e h7 ocupam as casas por onde o rei fugiria.",
         "en": "The rook attacks the whole 8th rank. The pawns on f7, g7 and h7 occupy the squares the king would escape to."
@@ -42,6 +46,10 @@
       "text": {
         "pt": "Pretas jogam. O rei preto tem uma saída, porque o peão de g já avançou. O rei branco não tem. Dê mate.",
         "en": "Black to move. The black king has a way out, because the g-pawn has already moved. The white king has none. Deliver mate."
+      },
+      "hint": {
+        "pt": "A sua torre desce pela coluna e até a primeira fileira.",
+        "en": "Your rook goes down the e-file to the first rank."
       },
       "explain": {
         "pt": "A torre branca foi passear na sétima fileira e deixou a primeira sem guarda.",
@@ -75,6 +83,10 @@
         "pt": "Agora você tem duas torres na coluna d contra uma defensora. Dê mate em dois lances.",
         "en": "Now you have two rooks on the d-file against one defender. Mate in two moves."
       },
+      "hint": {
+        "pt": "Entre com uma torre em d8. A outra captura de volta.",
+        "en": "Go in with one rook on d8. The other one captures back."
+      },
       "explain": {
         "pt": "A primeira torre troca o defensor, a segunda dá o mate. Dois atacantes contra um defensor.",
         "en": "The first rook trades off the defender, the second gives mate. Two attackers against one defender."
@@ -105,7 +117,7 @@
       "squares": ["h7"],
       "text": {
         "pt": "Como evitar? Dê uma casa de fuga ao seu rei. Avançar o peão de h, ou o de g, uma casa abre uma janelinha: se vier xeque na última fileira, o rei sobe. Aqui as pretas já jogaram o peão para h6, e um xeque em d8 não é mate, porque o rei vai a h7. Outra defesa é manter uma torre guardando a última fileira.",
-        "en": "How do you avoid it? Give your king an escape square. Pushing the h-pawn, or the g-pawn, one square opens a little window: if a check comes on the back rank, the king steps up. Here Black has already played the pawn to h6, and a check on d8 is not mate, because the king goes to h7. Another defence is to keep a rook guarding the back rank."
+        "en": "How do you avoid it? Give your king an escape square. Pushing the h-pawn, or the g-pawn, one square opens a little window: if a check comes on the back rank, the king steps up. Here Black has already played the pawn to h6, and a check on d8 is not mate, because the king goes to h7. Another defense is to keep a rook guarding the back rank."
       }
     },
     {
@@ -116,6 +128,10 @@
       "text": {
         "pt": "As pretas ameaçam mate com a torre em e1. Abra uma casa de fuga: avance o peão de h uma casa.",
         "en": "Black threatens mate with the rook on e1. Open an escape square: push the h-pawn one square."
+      },
+      "hint": {
+        "pt": "Se o peão de h andar, o rei ganha a casa h2.",
+        "en": "If the h-pawn moves, the king gets the h2 square."
       },
       "explain": {
         "pt": "Agora, se a torre der xeque em e1, o rei sobe para h2. Um lance de peão feito com calma, antes de o perigo chegar, evita muitas derrotas.",
@@ -130,14 +146,14 @@
         "en": "Which of the two kings is in danger of a back-rank mate?"
       },
       "options": [
-        { "pt": "O branco: os três peões estão em casa e o rei não tem saída", "en": "The white one: all three pawns are at home and the king has no way out" },
+        { "pt": "O branco: ele não tem saída", "en": "The white one: it has no way out" },
         { "pt": "O preto: o peão de h saiu do lugar", "en": "The black one: the h-pawn has left its square" },
         { "pt": "Nenhum dos dois", "en": "Neither" }
       ],
       "answer": 0,
       "explain": {
-        "pt": "O rei preto tem a casa h7. O rei branco não tem nenhuma: se a torre branca abandonar a primeira fileira, a torre preta dá mate em a1.",
-        "en": "The black king has the h7 square. The white king has none: if the white rook leaves the first rank, the black rook mates on a1."
+        "pt": "O rei preto tem a casa h7. O rei branco não tem nenhuma, porque os três peões estão em casa: se a torre branca abandonar a primeira fileira, a torre preta dá mate em a1.",
+        "en": "The black king has the h7 square. The white king has none, because all three pawns are at home: if the white rook leaves the first rank, the black rook mates on a1."
       }
     },
     {
@@ -203,7 +219,7 @@
       },
       "options": [
         { "pt": "Torre para b7, atacando", "en": "Rook to b7, attacking" },
-        { "pt": "Peão de h para h3, abrindo uma casa para o rei", "en": "Pawn to h3, opening a square for the king" },
+        { "pt": "Peão de h para h3", "en": "Pawn to h3" },
         { "pt": "Rei para h1", "en": "King to h1" }
       ],
       "answer": 1,

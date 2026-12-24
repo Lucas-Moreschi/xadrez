@@ -33,6 +33,10 @@
         "pt": "A torre preta de a8 é a única que guarda a última fileira. Tire-a de lá.",
         "en": "The black rook on a8 is the only guard of the back rank. Drag it away."
       },
+      "hint": {
+        "pt": "Entre com a dama na última fileira. A torre é obrigada a capturar.",
+        "en": "Go in with the queen on the last rank. The rook is forced to capture."
+      },
       "explain": {
         "pt": "A dama forçou a torre a capturar em e8, e a sua torre capturou de volta com mate.",
         "en": "The queen forced the rook to take on e8, and your rook recaptured with mate."
@@ -51,6 +55,10 @@
         "pt": "O cavalo de c7 tapa a coluna da sua torre. Saia com xeque.",
         "en": "The c7 knight blocks your rook's file. Leave with check."
       },
+      "hint": {
+        "pt": "O cavalo sai para e6, com xeque.",
+        "en": "The knight goes to e6, with check."
+      },
       "explain": {
         "pt": "O cavalo abriu a coluna c. O bispo de b7 defende a torre em c8.",
         "en": "The knight opened the c-file. The b7 bishop defends the rook on c8."
@@ -68,6 +76,10 @@
       "text": {
         "pt": "Você joga de pretas. Você tem duas torres atrás da dama na coluna g. Como usá-las?",
         "en": "You play Black. Two of your rooks stand on the g-file behind the queen. How do you use them?"
+      },
+      "hint": {
+        "pt": "A dama dá xeque em g1, e a torre branca é obrigada a capturar.",
+        "en": "The queen gives check on g1, and the white rook has to capture."
       },
       "explain": {
         "pt": "A dama puxou a torre branca para g1, e a sua torre capturou com mate, defendida pela outra.",
@@ -179,12 +191,12 @@
       },
       "options": [
         {
-          "pt": "Depois da captura, tenho mate ou ganho mais do que dei?",
-          "en": "After the capture, do I have mate or win more than I gave?"
+          "pt": "Tenho mate ou lucro depois da captura?",
+          "en": "Do I have mate or profit after the capture?"
         },
         {
-          "pt": "A peça vale muito?",
-          "en": "Is the piece worth a lot?"
+          "pt": "A peça que vou entregar vale muito para mim?",
+          "en": "Is the piece I am giving up worth a lot to me?"
         },
         {
           "pt": "O adversário vai se assustar?",
@@ -195,6 +207,24 @@
       "explain": {
         "pt": "Sacrifício é conta, não coragem.",
         "en": "A sacrifice is arithmetic, not courage."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r5k/5Qpp/p7/8/8/2q4P/P5P1/5R1K w - - 0 25",
+      "moves": [
+        "Qf8+",
+        "Rxf8",
+        "Rxf8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Só a torre de b8 guarda a última fileira. Mate em dois.",
+        "en": "Only the rook on b8 guards the last rank. Mate in two."
+      },
+      "explain": {
+        "pt": "A dama puxou a torre para f8, e a sua torre capturou com mate. Os peões de g7 e h7 prendem o rei.",
+        "en": "The queen pulled the rook to f8, and your rook captured with mate. The pawns on g7 and h7 lock the king in."
       }
     }
   ]

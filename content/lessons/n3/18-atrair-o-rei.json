@@ -42,8 +42,8 @@
         "en": "Now in the full position."
       },
       "explain": {
-        "pt": "Todos os lances pretos eram forçados.",
-        "en": "Every Black move was forced."
+        "pt": "Capturar em h7 era o único lance do rei. Depois do xeque em h3 ele só podia voltar para g8, e o bispo de f6 já cobria a fuga por g7.",
+        "en": "Taking on h7 was the king's only move. After the check on h3 it could only go back to g8, and the bishop on f6 already covered the escape on g7."
       }
     },
     {
@@ -82,8 +82,8 @@
         "en": "You play Black. The white king is on the a-file. You have two rooks."
       },
       "explain": {
-        "pt": "A primeira torre tirou o bispo da diagonal que defendia o rei.",
-        "en": "The first rook pulled the bishop off the diagonal that defended the king."
+        "pt": "A primeira torre desviou o bispo de e4, que cuidava de b1. A segunda deu xeque pela mesma coluna e entrou em a1, protegida pela dama de c3.",
+        "en": "The first rook dragged the bishop from e4, where it watched b1. The second gave check on the same file and landed on a1, protected by the queen on c3."
       }
     },
     {
@@ -136,22 +136,22 @@
       },
       "options": [
         {
-          "pt": "Se o sacrifício é bonito",
-          "en": "Whether the sacrifice is pretty"
+          "pt": "Se o sacrifício ganha pelo menos um peão em troca",
+          "en": "Whether the sacrifice wins at least a pawn in return"
         },
         {
           "pt": "O que acontece se ele não capturar, e se os lances seguintes são forçados",
           "en": "What happens if they do not capture, and whether the next moves are forced"
         },
         {
-          "pt": "Quantos peões você tem",
-          "en": "How many pawns you have"
+          "pt": "Se as suas torres já estão nas colunas abertas do centro",
+          "en": "Whether your rooks are already on the open central files"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Se em algum momento ele tem um lance livre, o cálculo precisa incluí-lo.",
-        "en": "If at any point they have a free move, your calculation has to include it."
+        "pt": "Veja também o que acontece se ele não capturar. Se em algum momento ele tem um lance livre, o cálculo precisa incluí-lo.",
+        "en": "Also check what happens if they do not capture. If at any point they have a free move, your calculation must include it."
       }
     },
     {
@@ -185,8 +185,8 @@
         "en": "Mate in two."
       },
       "explain": {
-        "pt": "O cavalo de e7 controla g8.",
-        "en": "The knight on e7 controls g8."
+        "pt": "O cavalo de e7 controla g8 e g6. Atraído para h7, o rei não tinha para onde sair do xeque em h5.",
+        "en": "The knight on e7 controls g8 and g6. Drawn to h7, the king had nowhere to go from the check on h5."
       }
     },
     {
@@ -203,8 +203,8 @@
         "en": "You play Black. Mate in two."
       },
       "explain": {
-        "pt": "O bispo de c7 protege a dama em h2.",
-        "en": "The bishop on c7 protects the queen on h2."
+        "pt": "A torre puxou o rei para h1, e a dama entrou em h2 protegida pelo bispo de c7.",
+        "en": "The rook pulled the king to h1, and the queen landed on h2 protected by the bishop on c7."
       }
     },
     {
@@ -241,8 +241,8 @@
         "en": "Mate in two."
       },
       "explain": {
-        "pt": "O bispo de c3 protege a torre em h8 pela grande diagonal.",
-        "en": "The bishop on c3 protects the rook on h8 along the long diagonal."
+        "pt": "A dama tirou o peão h da coluna. O bispo de c3 protege a torre em h8 pela grande diagonal e ainda tira g7 do rei.",
+        "en": "The queen removed the h-pawn from the file. The bishop on c3 protects the rook on h8 along the long diagonal and also takes g7 from the king."
       }
     }
   ]

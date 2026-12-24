@@ -4,6 +4,7 @@
 // Uso: node tools/check-content.mjs            confere tudo
 //      node tools/check-content.mjs n0 n1      só essas pastas
 //      node tools/check-content.mjs n0/03      só os arquivos cujo caminho contém o texto
+//      node tools/check-content.mjs --rapido   sem o motor: só formato, legalidade e repetições
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +14,8 @@ import { collectSolution } from '../src/learn/collect.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const base = path.join(root, 'content', 'lessons');
-const filters = process.argv.slice(2);
+const FAST = process.argv.includes('--rapido');
+const filters = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 
 const SKILLS = ['rules', 'tactics', 'mates', 'openings', 'endgames', 'strategy', 'calculation', 'practical'];
 const SQUARE = /^[a-h][1-8]$/;
@@ -38,10 +40,11 @@ for (const dir of existsSync(base) ? readdirSync(base).sort() : []) {
   }
 }
 
-const engine = await startEngine();
+const engine = FAST ? null : await startEngine();
 let errors = 0;
 let warnings = 0;
 const ids = new Map();
+const orders = new Map();
 
 function checkText(text, where, report, { max = 420 } = {}) {
   if (!text || typeof text !== 'object' || typeof text.pt !== 'string' || typeof text.en !== 'string') {
@@ -80,22 +83,54 @@ function checkDisplayFen(fen, where, report) {
 }
 
 function loadFen(fen, where, report) {
+  let chess;
   try {
-    return new Chess(fen);
+    chess = new Chess(fen);
   } catch (error) {
     report.error(`${where}: fen inválido (${error.message})`);
     return null;
   }
+  // O chess.js aceita posições que não acontecem numa partida.
+  const mover = chess.turn();
+  const other = mover === 'w' ? 'b' : 'w';
+  if (chess.isAttacked(chess.findPiece({ type: 'k', color: other })[0], mover)) report.error(`${where}: posição impossível: quem não tem a vez está em xeque`);
+  for (const color of ['w', 'b']) {
+    const has = (type) => chess.findPiece({ type, color }).length;
+    const spare = 8 - has('p');
+    // cada peça além das de origem custou um peão promovido
+    const extra = Math.max(0, has('q') - 1) + ['r', 'b', 'n'].reduce((sum, type) => sum + Math.max(0, has(type) - 2), 0);
+    if (spare < 0 || extra > spare) report.error(`${where}: posição impossível: ${color === 'w' ? 'as brancas' : 'as pretas'} têm peças demais`);
+  }
+  return chess;
+}
+
+/** O que torna dois exercícios o mesmo: a posição e a resposta (na escolha, a posição e a pergunta). */
+const sameKey = (step) => {
+  const fen = step?.fen?.split(' ').slice(0, 2).join(' ');
+  if (!fen) return null;
+  if (step.type === 'move') return `${fen} ${step.solutions}`;
+  if (step.type === 'line') return `${fen} ${step.moves}`;
+  if (step.type === 'squares') return `${fen} ${step.answer}`;
+  if (step.type === 'choice') return `${fen} ${step.text?.pt}`;
+  return null;
+};
+const seen = new Map();
+
+/** Quem não sabe chuta a opção mais longa: a certa não pode se destacar pelo tamanho. */
+function checkLength(step, where, report) {
+  const right = step.options[step.answer]?.pt?.length ?? 0;
+  const longest = Math.max(...step.options.filter((_, i) => i !== step.answer).map((option) => option.pt?.length ?? 0));
+  if (right > longest * 1.4 && right > longest + 12) report.warn(`${where}: a opção certa é bem mais longa que as outras (${right} contra ${longest}); encurte-a e leve o porquê para "explain"`);
 }
 
 const uci = (move) => move.from + move.to + (move.promotion ?? '');
 
-async function verifyMove(chess, solutions, mode, where, report) {
+async function verifyMove(chess, solutions, mode, where, report, depth = DEPTH) {
   const legal = chess.moves({ verbose: true });
   const bySan = new Map(legal.map((m) => [m.san, m]));
   const wanted = solutions.map((s) => uci(bySan.get(s)));
   const k = Math.min(legal.length, solutions.length + 2);
-  const { lines } = await engine.analyse(chess.fen(), { depth: DEPTH, multipv: k });
+  const { lines } = await engine.analyse(chess.fen(), { depth, multipv: k });
   if (lines.length === 0) return report.error(`${where}: o motor não avaliou a posição`);
   const best = lines[0];
   const sanOf = (u) => legal.find((m) => uci(m) === u)?.san ?? u;
@@ -104,7 +139,7 @@ async function verifyMove(chess, solutions, mode, where, report) {
     if (!(best.mate > 0)) return report.error(`${where}: verify "mate", mas o motor não vê mate (melhor: ${sanOf(best.move)})`);
     for (const [i, u] of wanted.entries()) {
       let line = lines.find((l) => l.move === u);
-      if (!line) line = (await engine.analyse(chess.fen(), { depth: DEPTH, searchmoves: [u] })).lines[0];
+      if (!line) line = (await engine.analyse(chess.fen(), { depth, searchmoves: [u] })).lines[0];
       if (!(line?.mate > 0) || line.mate !== best.mate) {
         report.error(`${where}: ${solutions[i]} não dá o mate mais rápido (mate em ${best.mate} com ${sanOf(best.move)})`);
       }
@@ -120,7 +155,7 @@ async function verifyMove(chess, solutions, mode, where, report) {
   const bestWin = winPercent(lineCp(best));
   for (const [i, u] of wanted.entries()) {
     let line = lines.find((l) => l.move === u);
-    if (!line) line = (await engine.analyse(chess.fen(), { depth: DEPTH, searchmoves: [u] })).lines[0];
+    if (!line) line = (await engine.analyse(chess.fen(), { depth, searchmoves: [u] })).lines[0];
     if (!line) {
       report.error(`${where}: o motor não avaliou ${solutions[i]}`);
       continue;
@@ -169,7 +204,7 @@ async function checkMoveStep(step, where, report) {
   }
   const mode = step.verify ?? 'best';
   if (!['best', 'mate', 'none'].includes(mode)) return report.error(`${where}: verify inválido`);
-  if (ok && mode !== 'none') await verifyMove(chess, step.solutions, mode, where, report);
+  if (ok && mode !== 'none' && engine) await verifyMove(chess, step.solutions, mode, where, report, step.depth);
 }
 
 async function checkLineStep(step, where, report) {
@@ -184,6 +219,7 @@ async function checkLineStep(step, where, report) {
   const mode = step.verify ?? 'best';
   if (!['best', 'mate', 'none'].includes(mode)) return report.error(`${where}: verify inválido`);
 
+  const depth = step.depth ?? DEPTH + 2;
   for (const [i, entry] of step.moves.entries()) {
     const options = String(entry).split('|');
     const last = i === step.moves.length - 1;
@@ -193,10 +229,10 @@ async function checkLineStep(step, where, report) {
     for (const san of options) {
       if (!legal.includes(san)) return report.error(`${where}: lance ${i + 1} "${san}" não é legal. Legais: ${legal.join(' ')}`);
     }
-    if (mine && mode !== 'none') {
+    if (mine && mode !== 'none' && engine) {
       const left = (step.moves.length - i + 1) / 2;
       if (mode === 'mate') {
-        const { lines } = await engine.analyse(chess.fen(), { depth: DEPTH + 2, multipv: Math.min(legal.length, options.length + 1) });
+        const { lines } = await engine.analyse(chess.fen(), { depth, multipv: Math.min(legal.length, options.length + 1) });
         const best = lines[0];
         const bySan = new Map(chess.moves({ verbose: true }).map((m) => [m.san, uci(m)]));
         if (!(best?.mate > 0)) report.error(`${where}: lance ${i + 1}: o motor não vê mate aqui`);
@@ -212,13 +248,13 @@ async function checkLineStep(step, where, report) {
           }
           for (const w of wanted) {
             if (!lines.some((l) => l.move === w && l.mate === best.mate)) {
-              const check = (await engine.analyse(chess.fen(), { depth: DEPTH + 2, searchmoves: [w] })).lines[0];
+              const check = (await engine.analyse(chess.fen(), { depth, searchmoves: [w] })).lines[0];
               if (check?.mate !== best.mate) report.error(`${where}: lance ${i + 1}: "${entry}" não mantém o mate mais rápido`);
             }
           }
         }
       } else {
-        await verifyMove(chess, options, 'best', `${where} lance ${i + 1}`, report);
+        await verifyMove(chess, options, 'best', `${where} lance ${i + 1}`, report, step.depth);
       }
     }
     chess.move(options[0]);
@@ -263,6 +299,7 @@ async function checkStep(step, where, report, inTest) {
       else {
         step.options.forEach((option, i) => checkText(option, `${where}.options[${i}]`, report, { max: 160 }));
         if (!Number.isInteger(step.answer) || step.answer < 0 || step.answer >= step.options.length) report.error(`${where}: "answer" fora das opções`);
+        else checkLength(step, where, report);
       }
       break;
     case 'collect': {
@@ -283,12 +320,15 @@ async function checkStep(step, where, report, inTest) {
       if (step.explain) checkText(step.explain, `${where}.explain`, report);
       const chess = loadFen(step.fen, where, report);
       if (!chess) break;
-      if (!['mate', 'draw', 'promote'].includes(step.goal)) return report.error(`${where}: goal inválido`);
+      if (!['mate', 'draw', 'promote', 'convert', 'hold'].includes(step.goal)) return report.error(`${where}: goal inválido`);
       if (chess.isGameOver()) return report.error(`${where}: a posição já terminou`);
-      const { lines } = await engine.analyse(chess.fen(), { depth: 18 });
+      if (!engine) break;
+      const { lines } = await engine.analyse(chess.fen(), { depth: step.depth ?? 18 });
       const cp = lineCp(lines[0]);
       if (step.goal === 'mate' && cp < 500) report.error(`${where}: para "mate" o aluno precisa estar ganhando com folga (motor: ${fmt(lines[0])})`);
       if (step.goal === 'promote' && cp < 200) report.error(`${where}: para "promote" o aluno precisa estar ganhando (motor: ${fmt(lines[0])})`);
+      if (step.goal === 'convert' && cp < 100) report.error(`${where}: para "convert" o aluno precisa estar melhor (motor: ${fmt(lines[0])})`);
+      if (step.goal === 'hold' && cp < -100) report.error(`${where}: para "hold" o aluno não pode começar pior (motor: ${fmt(lines[0])})`);
       if (step.goal === 'draw' && cp < -250) report.error(`${where}: para "draw" a posição precisa ser defensável (motor: ${fmt(lines[0])})`);
       if (step.goal === 'mate' && lines[0].mate === undefined) report.warn(`${where}: o motor ganha, mas não achou o mate na profundidade 18 (${fmt(lines[0])})`);
       if (step.goal === 'mate' && step.maxMoves && lines[0].mate > step.maxMoves) report.error(`${where}: maxMoves ${step.maxMoves}, mas o mate mais rápido leva ${lines[0].mate}`);
@@ -336,9 +376,13 @@ for (const file of files) {
     if (!nameMatch) report.error('nome do arquivo deve ser "NN-assunto.json"');
     else {
       if (lesson.id !== `n${level}-${nameMatch[1]}-${nameMatch[2]}`) report.error(`id deve ser "n${level}-${nameMatch[1]}-${nameMatch[2]}"`);
-      if (lesson.order !== Number(nameMatch[1])) report.error(`order deve ser ${Number(nameMatch[1])}`);
     }
     if (lesson.level !== level) report.error(`level deve ser ${level}`);
+    // A ordem do curso pode ser diferente do NN do arquivo: o id fica para sempre, a ordem pode mudar.
+    const place = `${level}:${lesson.order}`;
+    if (!Number.isInteger(lesson.order) || lesson.order < 1) report.error('order deve ser um número inteiro a partir de 1');
+    else if (orders.has(place)) report.error(`order ${lesson.order} repetido no nível (também em ${orders.get(place)})`);
+    orders.set(place, file.rel);
     if (ids.has(lesson.id)) report.error(`id repetido (também em ${ids.get(lesson.id)})`);
     ids.set(lesson.id, file.rel);
     checkText(lesson.title, 'title', report, { max: 60 });
@@ -351,11 +395,19 @@ for (const file of files) {
     if (interactive < 3) report.error('a lição precisa de pelo menos 3 passos em que o aluno faz alguma coisa');
     for (const [i, step] of (lesson.steps ?? []).entries()) await checkStep(step, `steps[${i}] (${step?.type})`, report, false);
     for (const [i, step] of (lesson.test ?? []).entries()) await checkStep(step, `test[${i}] (${step?.type})`, report, true);
+    for (const [part, list] of [['steps', lesson.steps ?? []], ['test', lesson.test ?? []]]) {
+      for (const [i, step] of list.entries()) {
+        const key = sameKey(step);
+        const before = key && seen.get(key);
+        if (before) report.warn(`${part}[${i}]: ${before.rel === file.rel && part === 'test' && before.part === 'steps' ? 'a prova repete a aula' : 'exercício repetido'} (igual a ${before.rel} ${before.part}[${before.i}])`);
+        else if (key) seen.set(key, { rel: file.rel, part, i });
+      }
+    }
   }
   console.log(`${messages.some((m) => m.startsWith('  ERRO')) ? 'x' : 'ok'} ${file.rel}${lesson ? `  (${lesson.steps?.length ?? 0} passos, ${lesson.test?.length ?? 0} no teste)` : ''}`);
   for (const message of messages) console.log(message);
 }
 
 console.log(`\n${files.length} lições conferidas: ${errors} erro(s), ${warnings} aviso(s).`);
-engine.quit();
+engine?.quit();
 process.exit(errors > 0 ? 1 : 0);

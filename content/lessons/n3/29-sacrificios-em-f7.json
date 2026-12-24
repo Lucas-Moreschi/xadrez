@@ -90,8 +90,8 @@
       ],
       "verify": "mate",
       "text": {
-        "pt": "Você joga de pretas. Agora com as pretas. Ignore a sua peça atacada e olhe o rei em e1. Mate em três.",
-        "en": "You play Black. Now with Black. Ignore your attacked rook and look at the king on e1. Mate in three."
+        "pt": "Agora com as pretas. Ignore a sua peça atacada e olhe o rei em e1. Mate em três.",
+        "en": "Now with Black. Ignore your attacked rook and look at the king on e1. Mate in three."
       },
       "explain": {
         "pt": "O cavalo de e4 defende o bispo em f2, o outro bispo cobre e2, e a torre dá mate em d1.",
@@ -106,22 +106,22 @@
       },
       "options": [
         {
-          "pt": "Rei em g8 e torre em f8",
-          "en": "King on g8 and rook on f8"
+          "pt": "Rei em g8, com a torre em f8 ao lado",
+          "en": "King on g8, with the rook next to it on f8"
         },
         {
           "pt": "Rei ainda em e8 e diagonal h5-e8 disponível para o seu bispo ou dama",
           "en": "King still on e8 and the h5-e8 diagonal available to your bishop or queen"
         },
         {
-          "pt": "Dama branca trocada",
-          "en": "White queen already traded"
+          "pt": "Damas já trocadas e o rei preto ainda parado no centro",
+          "en": "Queens already traded and the black king still sitting in the center"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Com o rei em e8, a peça em g6 crava a dama.",
-        "en": "With the king on e8, the piece on g6 pins the queen."
+        "pt": "Com o rei em e8 e a dama em f7, as duas peças ficam na mesma diagonal. O bispo em g6 crava a dama no rei.",
+        "en": "With the king on e8 and the queen on f7, both pieces stand on the same diagonal. The bishop on g6 pins the queen to the king."
       }
     },
     {
@@ -152,12 +152,16 @@
         "Bxf7+"
       ],
       "text": {
-        "pt": "O mesmo desenho da cravada em g6.",
-        "en": "The same g6 pin pattern."
+        "pt": "Você joga de brancas. O rei preto está em e8, e a dama preta defende f7. Que sacrifício ganha essa dama?",
+        "en": "You play White. The black king is on e8, and the black queen defends f7. Which sacrifice wins that queen?"
+      },
+      "hint": {
+        "pt": "Atraia a dama para f7 e use a diagonal que vai até e8.",
+        "en": "Lure the queen to f7 and use the diagonal that leads to e8."
       },
       "explain": {
-        "pt": "As pretas rocaram, mas o bispo capturou a dama em f7 com xeque.",
-        "en": "Black castled, but the bishop took the queen on f7 with check."
+        "pt": "O cavalo atraiu a dama para f7, e o bispo em g6 a cravou no rei. As pretas rocaram, mas o bispo a capturou com xeque.",
+        "en": "The knight lured the queen to f7, and the bishop on g6 pinned her to the king. Black castled, but the bishop captured her with check."
       }
     },
     {
@@ -172,8 +176,8 @@
       ],
       "verify": "mate",
       "text": {
-        "pt": "Você joga de pretas. Pretas, golpe em f2. A sua torre em a8 já se foi. Mate em três.",
-        "en": "You play Black. Black, blow on f2. Your a8 rook is already gone. Mate in three."
+        "pt": "Você joga de pretas, e o golpe é em f2. A sua torre em a8 já se foi. Mate em três.",
+        "en": "You play Black, and the blow lands on f2. Your rook on a8 is already gone. Mate in three."
       },
       "explain": {
         "pt": "A dama em f2 cobre e1, e2, d2 e c2, e o bispo dá mate em a4.",
@@ -192,12 +196,12 @@
           "en": "A second attacker with check on the next move"
         },
         {
-          "pt": "Mais peões",
-          "en": "More pawns"
+          "pt": "Um peão a mais para compensar a peça entregue",
+          "en": "An extra pawn to make up for the piece given"
         },
         {
-          "pt": "O seu roque",
-          "en": "Your castling"
+          "pt": "O seu roque, que deixaria a torre na coluna f",
+          "en": "Your castling, which would put the rook on the f-file"
         }
       ],
       "answer": 0,
@@ -214,16 +218,16 @@
       },
       "options": [
         {
-          "pt": "As pretas já rocaram",
-          "en": "Black has already castled"
+          "pt": "As pretas já rocaram, e a torre defende f7",
+          "en": "Black has castled, and the rook defends f7"
         },
         {
-          "pt": "As damas foram trocadas",
-          "en": "Queens are traded"
+          "pt": "As damas já saíram do tabuleiro",
+          "en": "The queens have already left the board"
         },
         {
-          "pt": "O rei preto em e8 ou d8 com peças em casa",
-          "en": "The black king on e8 or d8 with pieces at home"
+          "pt": "O rei preto no meio, com peças em casa",
+          "en": "The black king in the middle, with pieces at home"
         }
       ],
       "answer": 2,

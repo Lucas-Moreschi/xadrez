@@ -33,6 +33,10 @@
         "pt": "Salve a partida com xeques.",
         "en": "Save the game with checks."
       },
+      "hint": {
+        "pt": "A dama dá xeque na última fileira e depois volta para h5.",
+        "en": "The queen gives check on the last rank and then comes back to h5."
+      },
       "explain": {
         "pt": "O rei só vai de g8 para h7 e volta. O peão de g7 tapa a saída dele.",
         "en": "The king only goes from g8 to h7 and back. Its own g7 pawn blocks the exit."
@@ -50,6 +54,10 @@
         "pt": "Outro abrigo furado: falta o peão g. Dê os xeques certos.",
         "en": "Another leaky shelter: the g-pawn is missing. Give the right checks."
       },
+      "hint": {
+        "pt": "O primeiro xeque é na coluna g.",
+        "en": "The first check is on the g-file."
+      },
       "explain": {
         "pt": "As casas g5 e d8 se revezam. Um xeque em d4 seria bloqueado pelo peão f.",
         "en": "The squares g5 and d8 take turns. A check on d4 would be blocked by the f-pawn."
@@ -63,22 +71,22 @@
       },
       "options": [
         {
-          "pt": "Quando está ganhando",
-          "en": "When you are winning"
+          "pt": "Quando está ganhando por muito",
+          "en": "When you are winning by a lot"
         },
         {
           "pt": "Na abertura",
           "en": "In the opening"
         },
         {
-          "pt": "Quando está pior e o rei adversário está exposto",
-          "en": "When you are worse and the enemy king is exposed"
+          "pt": "Quando está pior na partida",
+          "en": "When you are worse"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "E, se é você quem está ganhando, cuide do seu rei para não dar essa chance.",
-        "en": "And if you are the one winning, look after your king so you do not allow it."
+        "pt": "E só funciona se o rei adversário estiver exposto. Se é você quem está ganhando, cuide do seu rei para não dar essa chance.",
+        "en": "And it only works if the enemy king is exposed. If you are the one winning, look after your king so you do not give that chance."
       }
     },
     {
@@ -93,8 +101,8 @@
           "en": "The tenth check"
         },
         {
-          "pt": "A mesma posição pela terceira vez, ou acordo",
-          "en": "The same position for the third time, or agreement"
+          "pt": "A mesma posição três vezes",
+          "en": "The same position three times"
         },
         {
           "pt": "O tempo do adversário",
@@ -135,8 +143,8 @@
         "Qe1+"
       ],
       "text": {
-        "pt": "Você joga de pretas. De novo atrás no material. Ache os dois xeques.",
-        "en": "You play Black. Behind in material again. Find the two checks."
+        "pt": "Você joga de pretas e está atrás no material. Ache os dois xeques.",
+        "en": "You play Black and you are behind in material. Find the two checks."
       },
       "explain": {
         "pt": "As casas b4 e e1 se revezam até a posição repetir.",
@@ -151,12 +159,12 @@
       },
       "options": [
         {
-          "pt": "Bloquear um xeque com uma peça, mesmo devolvendo material",
-          "en": "Block a check with a piece, even giving some material back"
+          "pt": "Bloquear um xeque com uma peça",
+          "en": "Block a check with a piece"
         },
         {
-          "pt": "Repetir para ganhar tempo",
-          "en": "Repeat to gain time"
+          "pt": "Repetir os lances para ganhar tempo",
+          "en": "Repeat the moves to gain time"
         },
         {
           "pt": "Oferecer empate",
@@ -165,8 +173,8 @@
       ],
       "answer": 0,
       "explain": {
-        "pt": "Devolver um pouco e seguir ganhando é melhor que empatar.",
-        "en": "Giving a little back and still winning beats a draw."
+        "pt": "Vale até devolver material. Devolver um pouco e seguir ganhando é melhor que empatar.",
+        "en": "Even giving some material back is fine. Giving back a little and still winning is better than a draw."
       }
     },
     {
@@ -193,6 +201,32 @@
       "explain": {
         "pt": "Ela dá xeque por linhas e diagonais, e quase sempre há o próximo.",
         "en": "She checks along lines and diagonals, and there is almost always a next one."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está ganhando por muito. Qual descuido dá ao adversário a chance de um xeque perpétuo?",
+        "en": "You are winning by a lot. Which slip gives your opponent the chance of a perpetual check?"
+      },
+      "options": [
+        {
+          "pt": "Trocar as damas assim que puder",
+          "en": "Trading the queens as soon as you can"
+        },
+        {
+          "pt": "Abrir o abrigo do seu rei",
+          "en": "Opening up your king's shelter"
+        },
+        {
+          "pt": "Guardar uma torre na primeira fileira",
+          "en": "Keeping a rook on the first rank"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Rei sem peões na frente e dama adversária por perto é a receita do perpétuo. Trocar as damas acaba com esse perigo.",
+        "en": "A king with no pawns in front and an enemy queen nearby is the recipe for a perpetual. Trading queens ends that danger."
       }
     }
   ]

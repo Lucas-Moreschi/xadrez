@@ -77,8 +77,11 @@
         "en": "Question four, the blunder check. White wants to trade queens by capturing on f5. Before playing it: what checks and captures does Black have after that?"
       },
       "options": [
-        { "pt": "Só a recaptura do bispo em f5; a troca é segura", "en": "Only the bishop's recapture on f5; the trade is safe" },
-        { "pt": "A torre de e8 captura a torre de e1 com xeque, e só depois o bispo toma a dama", "en": "The rook on e8 captures the rook on e1 with check, and only then does the bishop take the queen" },
+        {
+          "pt": "Só a recaptura do bispo em f5, então a troca de damas é segura",
+          "en": "Only the bishop recapturing on f5, so the queen trade is safe"
+        },
+        { "pt": "A torre de e8 toma a de e1 com xeque", "en": "The rook on e8 takes the one on e1 with check" },
         { "pt": "O rei preto captura o cavalo de f7", "en": "The black king captures the knight on f7" }
       ],
       "answer": 1,
@@ -120,8 +123,14 @@
         "en": "A 10-minute rapid game. On move 10, in an opening you know, you have already used 5 minutes. What is wrong?"
       },
       "options": [
-        { "pt": "Nada: a abertura é a fase mais importante", "en": "Nothing: the opening is the most important phase" },
-        { "pt": "Você gastou metade do tempo onde não havia decisão difícil, e vai faltar tempo no meio-jogo e no final", "en": "You spent half your time where there was no hard decision, and will be short in the middlegame and ending" },
+        {
+          "pt": "Nada: a abertura é a fase mais importante e merece metade do tempo da partida",
+          "en": "Nothing: the opening is the most important phase and deserves half the time"
+        },
+        {
+          "pt": "Você gastou metade do tempo onde não havia decisão difícil, e vai faltar tempo no meio-jogo e no final",
+          "en": "You spent half your time where there was no hard decision, and will be short in the middlegame and ending"
+        },
         { "pt": "Você deveria ter gasto mais ainda", "en": "You should have spent even more" }
       ],
       "answer": 1,
@@ -137,9 +146,15 @@
         "en": "Blitz, no increment. You are a rook up with 20 seconds left. How do you play?"
       },
       "options": [
-        { "pt": "Procurar o mate mais bonito, calculando com calma", "en": "Look for the prettiest mate, calculating calmly" },
+        {
+          "pt": "Procurar o mate mais bonito, calculando com calma cada linha até o último lance",
+          "en": "Look for the prettiest mate, calmly calculating every line to the last move"
+        },
         { "pt": "Parar de olhar as ameaças dele para ganhar tempo", "en": "Stop looking at his threats to save time" },
-        { "pt": "Lances simples e seguros, jogados depressa: proteger tudo, trocar peças, evitar xeques contra o seu rei", "en": "Simple, safe moves played fast: protect everything, trade pieces, avoid checks against your king" }
+        {
+          "pt": "Lances simples e seguros, jogados depressa: proteger tudo, trocar peças, evitar xeques contra o seu rei",
+          "en": "Simple, safe moves played fast: protect everything, trade pieces, avoid checks against your king"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -161,8 +176,14 @@
         "en": "Why analyse without the engine first?"
       },
       "options": [
-        { "pt": "Porque o esforço de achar o erro sozinho é o que treina o seu pensamento; o motor só dá a resposta", "en": "Because the effort of finding the mistake yourself is what trains your thinking; the engine only gives the answer" },
-        { "pt": "Porque o motor erra muito nesse nível", "en": "Because the engine makes many mistakes at this level" },
+        {
+          "pt": "Porque achar o erro sozinho é o que treina você",
+          "en": "Because finding the mistake yourself is what trains you"
+        },
+        {
+          "pt": "Porque o motor erra muito nas partidas de quem ainda está aprendendo",
+          "en": "Because the engine often gets the games of learners wrong"
+        },
         { "pt": "Porque é proibido usar motor depois da partida", "en": "Because using an engine after the game is forbidden" }
       ],
       "answer": 0,
@@ -179,8 +200,14 @@
       },
       "options": [
         { "pt": "\"Joguei mal.\"", "en": "\"I played badly.\"" },
-        { "pt": "\"O motor dava +1,3 no lance 17.\"", "en": "\"The engine gave +1.3 on move 17.\"" },
-        { "pt": "\"Capturei um peão sem olhar o xeque dele; antes de capturar, conferir os xeques do adversário.\"", "en": "\"I grabbed a pawn without seeing his check; before capturing, check the opponent's checks.\"" }
+        {
+          "pt": "\"O motor dava +1,3 para mim no lance 17 e no lance 18 já dava só +0,4.\"",
+          "en": "\"The engine said +1.3 for me on move 17 and only +0.4 on move 18.\""
+        },
+        {
+          "pt": "\"Capturei um peão sem olhar o xeque dele; antes de capturar, conferir os xeques do adversário.\"",
+          "en": "\"I grabbed a pawn without seeing his check; before capturing, check the opponent's checks.\""
+        }
       ],
       "answer": 2,
       "explain": {
@@ -197,11 +224,18 @@
         "en": "What is the first question of the routine, right after the opponent's move?"
       },
       "options": [
-        { "pt": "Qual é o meu plano para os próximos dez lances?", "en": "What is my plan for the next ten moves?" },
+        {
+          "pt": "Qual vai ser o meu plano para os próximos dez lances da partida?",
+          "en": "What will my plan be for the next ten moves of the game?"
+        },
         { "pt": "O que o lance dele mudou e o que ele ameaça?", "en": "What did his move change and what does he threaten?" },
         { "pt": "Quanto tempo ele tem no relógio?", "en": "How much time does he have on the clock?" }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Antes de pensar no seu plano, entenda o lance dele: o que ele largou e o que passou a atacar. É a pergunta que mais evita derrota.",
+        "en": "Before thinking about your plan, understand their move: what it gave up and what it now attacks. This question prevents more losses than any other."
+      }
     },
     {
       "type": "move",
@@ -263,8 +297,14 @@
         "en": "Black to move, thinking of trading queens by capturing on e3. What does the blunder check show?"
       },
       "options": [
-        { "pt": "A torre branca captura em d8 com xeque, e só depois o cavalo toma a dama em e3", "en": "The white rook captures on d8 with check, and only then does the knight take the queen on e3" },
-        { "pt": "Nada: o cavalo recaptura e a troca é igual", "en": "Nothing: the knight recaptures and the trade is equal" },
+        {
+          "pt": "A torre branca captura em d8 com xeque, e só depois o cavalo toma a dama em e3",
+          "en": "The white rook captures on d8 with check, and only then does the knight take the queen on e3"
+        },
+        {
+          "pt": "Nada: o cavalo recaptura a dama em e3 e a troca é igual",
+          "en": "Nothing: the knight recaptures the queen on e3 and the trade is even"
+        },
         { "pt": "As brancas dão mate em g7", "en": "White mates on g7" }
       ],
       "answer": 0,
@@ -284,7 +324,11 @@
         { "pt": "Nos momentos de tática no meio-jogo", "en": "At tactical moments in the middlegame" },
         { "pt": "Quando uma troca muda a estrutura de peões", "en": "When a trade changes the pawn structure" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Lances que você já conhece saem depressa. O tempo guardado vai para os momentos em que uma decisão muda a partida.",
+        "en": "Moves you already know can be played fast. The time you save goes to the moments when one decision changes the game."
+      }
     },
     {
       "type": "choice",
@@ -293,11 +337,21 @@
         "en": "What is the right order for analysing one of your games?"
       },
       "options": [
-        { "pt": "Motor primeiro, depois esquecer a partida", "en": "Engine first, then forget the game" },
+        {
+          "pt": "Ligar o motor primeiro, anotar todos os erros e só depois rever a partida",
+          "en": "Turn on the engine first, write down every mistake, then replay the game"
+        },
         { "pt": "Só olhar o resultado e jogar a próxima", "en": "Just look at the result and play the next one" },
-        { "pt": "Sozinho primeiro, achar os momentos de virada, conferir com o motor, anotar uma lição", "en": "By yourself first, find the turning points, check with the engine, write down one lesson" }
+        {
+          "pt": "Sozinho primeiro, achar os momentos de virada, conferir com o motor, anotar uma lição",
+          "en": "By yourself first, find the turning points, check with the engine, write down one lesson"
+        }
       ],
-      "answer": 2
+      "answer": 2,
+      "explain": {
+        "pt": "Se o motor fala primeiro, você só concorda com ele. Tentar achar a virada sozinho mostra como você pensou, e é isso que dá para corrigir.",
+        "en": "If the engine speaks first, you just agree with it. Looking for the turning point yourself shows how you were thinking, and that is what you can fix."
+      }
     }
   ]
 }

@@ -135,14 +135,20 @@
         "en": "You are thinking of pushing a pawn near your king. What should you ask first?"
       },
       "options": [
-        { "pt": "Quais casas esse peão deixa de defender, e se uma peça adversária pode chegar a elas", "en": "Which squares this pawn stops defending, and whether an enemy piece can reach them" },
-        { "pt": "Se o peão fica em casa da mesma cor do meu bispo", "en": "Whether the pawn ends up on a square of my bishop's colour" },
+        {
+          "pt": "Quais casas esse peão deixa de defender, e se uma peça adversária pode chegar a elas",
+          "en": "Which squares this pawn stops defending, and whether an enemy piece can reach them"
+        },
+        {
+          "pt": "Esse peão fica em casa da mesma cor do meu bispo e tapa a diagonal dele?",
+          "en": "Does that pawn end up on the same color as my bishop and block its diagonal?"
+        },
         { "pt": "Nada: lances de peão perto do rei sempre dão espaço", "en": "Nothing: pawn moves near the king always gain space" }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Todo lance de peão cria uma casa fraca atrás ou ao lado dele. Às vezes vale a pena, mas a conta precisa ser feita antes, porque o peão não volta.",
-        "en": "Every pawn move creates a weak square behind or beside it. Sometimes it is worth it, but the sum has to be done beforehand, because the pawn does not come back."
+        "pt": "Todo lance de peão deixa casas sem a proteção dele. Se uma peça adversária pode chegar a elas, pense duas vezes, porque o peão não volta.",
+        "en": "Every pawn move leaves squares without its protection. If an enemy piece can reach them, think twice, because the pawn cannot go back."
       }
     }
   ],
@@ -192,7 +198,7 @@
     },
     {
       "type": "choice",
-      "fen": "r2q1rk1/pp1bppbp/2np1npB/8/3NP3/2N2P2/PPPQ2PP/2KR1B1R b - - 6 10",
+      "fen": "2rq1rk1/pp1bppbp/3p1npB/4n3/3NP3/1BN2P2/PPPQ2PP/2KR3R b - - 0 12",
       "orientation": "w",
       "arrows": ["h6g7"],
       "text": {
@@ -200,9 +206,12 @@
         "en": "Dragon. White has put the bishop on h6. What is the aim?"
       },
       "options": [
-        { "pt": "Ganhar a torre de f8", "en": "To win the f8 rook" },
-        { "pt": "Impedir o roque das pretas", "en": "To stop Black from castling" },
-        { "pt": "Trocar o bispo de g7 e deixar fracas as casas pretas em volta do rei", "en": "To trade off the g7 bishop and leave the dark squares around the king weak" }
+        { "pt": "Ganhar a torre de f8, que não tem para onde ir", "en": "Win the rook on f8, which has nowhere to go" },
+        {
+          "pt": "Impedir que o rei preto saia pela casa h8 mais tarde",
+          "en": "Stop the black king from leaving through h8 later"
+        },
+        { "pt": "Trocar o bispo que protege o rei preto", "en": "Trade the bishop that protects the black king" }
       ],
       "answer": 2,
       "explain": {
@@ -218,9 +227,12 @@
         "en": "Winawer French. Black traded the dark-squared bishop and has the central pawns on light squares. Which white piece gains most from that?"
       },
       "options": [
-        { "pt": "O bispo de f1, que ataca os peões em casas brancas", "en": "The f1 bishop, which attacks the pawns on light squares" },
-        { "pt": "O bispo das casas pretas, que não tem rival nas casas que as pretas deixaram fracas", "en": "The dark-squared bishop, which has no rival on the squares Black left weak" },
-        { "pt": "A torre de a1", "en": "The a1 rook" }
+        {
+          "pt": "O bispo de f1, que ataca os peões em casas brancas",
+          "en": "The bishop on f1, which attacks the pawns on light squares"
+        },
+        { "pt": "O bispo de d2, que ficou sem rival", "en": "The bishop on d2, which has no rival" },
+        { "pt": "A torre de a1, que apoia o peão da coluna a", "en": "The rook on a1, which supports the a-pawn" }
       ],
       "answer": 1,
       "explain": {
@@ -235,9 +247,15 @@
         "en": "Why is the knight the ideal piece to occupy a hole in the centre?"
       },
       "options": [
-        { "pt": "Porque vale menos e pode ser sacrificado", "en": "Because it is worth less and can be sacrificed" },
-        { "pt": "Porque não precisa de linhas abertas e, sem peões para expulsá-lo, fica ali atacando casas dos dois lados", "en": "Because it needs no open lines and, with no pawns to drive it off, it stays there hitting squares on both sides" },
-        { "pt": "Porque o cavalo sempre vale mais que o bispo", "en": "Because a knight is always worth more than a bishop" }
+        {
+          "pt": "Porque vale menos que uma torre e pode ser sacrificado",
+          "en": "Because it is worth less than a rook and can be sacrificed"
+        },
+        { "pt": "Porque não precisa de linhas abertas para atacar", "en": "Because it needs no open lines to attack" },
+        {
+          "pt": "Porque no centro o cavalo sempre vale mais que um bispo",
+          "en": "Because in the center a knight is always worth more than a bishop"
+        }
       ],
       "answer": 1,
       "explain": {

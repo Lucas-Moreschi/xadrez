@@ -38,8 +38,8 @@
         "en": "You play Black. Move the bishop with check."
       },
       "explain": {
-        "pt": "Bispo por torre e peão, e a torre em e1 ficou ativa.",
-        "en": "Bishop for rook and pawn, and the rook on e1 is active."
+        "pt": "Com o xeque em h2, as brancas não tiveram tempo de salvar a torre de e1. Você deu um bispo e levou torre e peão.",
+        "en": "With the check on h2, White had no time to save the rook on e1. You gave a bishop and took a rook and a pawn."
       }
     },
     {
@@ -55,8 +55,8 @@
         "en": "The white queen is on d4 and the black bishop on g4. Who is in between?"
       },
       "explain": {
-        "pt": "O cavalo saiu de e4 com xeque e abriu a fileira 4.",
-        "en": "The knight left e4 with check and opened the 4th rank."
+        "pt": "O cavalo estava entre a dama e o bispo, na quarta fileira. Ele saiu com xeque, o peão recapturou, e a dama tomou em g4 também com xeque, com o rei preto já sem o peão da frente.",
+        "en": "The knight stood between the queen and the bishop on the fourth rank. It left with check, the pawn recaptured, and the queen took on g4, also with check, with the black king missing its front pawn."
       }
     },
     {
@@ -71,9 +71,13 @@
         "pt": "Você joga de pretas. Duas torres suas na coluna e, com um cavalo na frente.",
         "en": "You play Black. Two of your rooks on the e-file, with a knight in front."
       },
+      "hint": {
+        "pt": "O cavalo tapa a coluna das suas torres. Tire-o dali com xeque.",
+        "en": "The knight blocks your rooks' file. Move it away with check."
+      },
       "explain": {
-        "pt": "O cavalo deu xeque em g3, e a dama branca caiu em e1.",
-        "en": "The knight checked from g3, and the white queen fell on e1."
+        "pt": "O cavalo saiu com xeque e abriu a coluna e. A torre branca caiu em e1, e se a dama recapturar, a sua segunda torre a toma: duas torres na coluna contra uma defesa só.",
+        "en": "The knight left with check and opened the e-file. The white rook fell on e1, and if the queen recaptures, your second rook takes her: two rooks on the file against a single defender."
       }
     },
     {
@@ -88,8 +92,8 @@
         "en": "Tap the two squares from which the e4 knight would check the king on f1."
       },
       "explain": {
-        "pt": "De d2 e de g3 o cavalo ataca f1. Escolha a que ele não pode capturar de graça.",
-        "en": "From d2 and g3 the knight attacks f1. Choose the one where it cannot simply be captured."
+        "pt": "De d2 e de g3 o cavalo ataca f1. Em d2 a dama branca o captura de graça; em g3 o rei só foge.",
+        "en": "From d2 and g3 the knight attacks f1. On d2 the white queen takes it for free; on g3 the king can only run."
       }
     },
     {
@@ -122,8 +126,8 @@
         "en": "You play Black. Rook on g8, white rook on g1. Clear the file with check."
       },
       "explain": {
-        "pt": "O bispo foi para h3 com xeque, e a torre de g1 caiu.",
-        "en": "The bishop went to h3 with check, and the g1 rook fell."
+        "pt": "O bispo tapava a coluna g. Ele foi para h3 com xeque, e a torre de g8 capturou a de g1 enquanto o rei saía.",
+        "en": "The bishop was blocking the g-file. It went to h3 with check, and the rook on g8 captured the one on g1 while the king moved away."
       }
     },
     {
@@ -141,8 +145,8 @@
         "en": "First trade on d6. Then see what the d3 bishop is hiding."
       },
       "explain": {
-        "pt": "O bispo saiu com xeque em h7, e a dama de f3 capturou em b3 pela fileira.",
-        "en": "The bishop left with check on h7, and the f3 queen took on b3 along the rank."
+        "pt": "O bispo de d3 estava entre a sua dama e a dama preta de b3. Ele saiu com xeque em h7, o rei teve de responder, e a sua dama tomou em b3 pela terceira fileira.",
+        "en": "The bishop on d3 stood between your queen and the black queen on b3. It left with check on h7, the king had to respond, and your queen took on b3 along the third rank."
       }
     },
     {
@@ -160,8 +164,8 @@
         "en": "You play Black. Your e3 pawn blocks the c5 bishop. Capture with it."
       },
       "explain": {
-        "pt": "O peão capturou com xeque descoberto e ainda promoveu.",
-        "en": "The pawn captured with a discovered check and then promoted."
+        "pt": "O peão capturou em d2 abrindo a diagonal do bispo de c5 até g1. Era xeque, então as brancas não puderam parar a promoção.",
+        "en": "The pawn captured on d2 and opened the diagonal from the bishop on c5 to g1. It was check, so White could not stop the promotion."
       }
     },
     {
@@ -172,22 +176,22 @@
       },
       "options": [
         {
-          "pt": "Nada",
-          "en": "Nothing"
+          "pt": "Nada: a peça de trás captura do mesmo jeito",
+          "en": "Nothing: the piece behind captures all the same"
         },
         {
-          "pt": "A linha não abre",
-          "en": "The line does not open"
+          "pt": "A linha não abre, porque o rei não está nela",
+          "en": "The line does not open, because the king is not on it"
         },
         {
-          "pt": "O adversário tem um lance para salvar a peça atacada",
-          "en": "The opponent has a move to save the attacked piece"
+          "pt": "O adversário ganha um lance para se defender",
+          "en": "The opponent gets a move to defend"
         }
       ],
       "answer": 2,
       "explain": {
-        "pt": "Sem xeque, ela precisa criar outra ameaça tão grande quanto.",
-        "en": "Without check, it must create another threat just as big."
+        "pt": "Sem xeque, a peça que sai precisa criar uma ameaça tão grande quanto a outra. Aí ele só consegue responder a uma das duas.",
+        "en": "Without a check, the piece that leaves must create a threat as big as the other one. Then they can only answer one of the two."
       }
     }
   ]

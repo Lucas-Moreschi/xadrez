@@ -32,6 +32,10 @@
         "pt": "A dama preta pegou o peão de a2. Como ela volta?",
         "en": "The black queen took the a2 pawn. How does she get back?"
       },
+      "hint": {
+        "pt": "A dama preta só tem a coluna a para voltar.",
+        "en": "The black queen only has the a-file to go back."
+      },
       "explain": {
         "pt": "A torre em a1 fechou a coluna a, e a sua dama em c3 a defende. A dama preta só pôde se trocar pela torre.",
         "en": "The rook on a1 closed the a-file, and your queen on c3 defends it. The black queen could only trade herself for the rook."
@@ -49,9 +53,13 @@
         "pt": "Você joga de pretas. A dama branca está em h5, no meio das suas peças.",
         "en": "You play Black. The white queen is on h5, in the middle of your pieces."
       },
+      "hint": {
+        "pt": "Por onde a dama branca volta para casa? Ponha uma peça defendida ali.",
+        "en": "How does the white queen get back home? Put a protected piece there."
+      },
       "explain": {
-        "pt": "O bispo a atacou e fechou o caminho de volta por g4.",
-        "en": "The bishop attacked her and closed the way back through g4."
+        "pt": "O bispo atacou a dama e tapou a casa g4, que era a volta dela. Ela só pôde capturar o bispo, e o cavalo de e5 a tomou.",
+        "en": "The bishop attacked the queen and blocked g4, its way back. All it could do was capture the bishop, and the knight on e5 took it."
       }
     },
     {
@@ -81,8 +89,8 @@
       },
       "options": [
         {
-          "pt": "Quanto vale o peão?",
-          "en": "How much is the pawn worth?"
+          "pt": "Quanto tempo ela leva para defender o meu rei?",
+          "en": "How long does it take to defend my king?"
         },
         {
           "pt": "A dama dá xeque?",
@@ -95,8 +103,8 @@
       ],
       "answer": 2,
       "explain": {
-        "pt": "Se há só um caminho e ele pode ser fechado, deixe o peão.",
-        "en": "If there is only one way and it can be closed, leave the pawn."
+        "pt": "Se há só um caminho e ele pode ser fechado, deixe o peão. Um peão não paga uma dama presa.",
+        "en": "If there is only one way back and it can be closed, leave the pawn. A pawn does not pay for a trapped queen."
       }
     },
     {
@@ -129,8 +137,8 @@
         "en": "You play Black. The white queen captured on g7. Shut the door."
       },
       "explain": {
-        "pt": "A torre em g8 atacou a dama pela coluna g. Ela levou só uma torre em troca.",
-        "en": "The rook on g8 attacked the queen along the g-file. She got only a rook in return."
+        "pt": "A torre em g8 atacou a dama, e as peças pretas tapam todas as outras saídas dela. A dama levou só uma torre em troca.",
+        "en": "The rook on g8 attacked the queen, and Black's pieces block all its other exits. The queen got only a rook in return."
       }
     },
     {
@@ -146,8 +154,8 @@
         "en": "The black queen is on a5 with few squares. Who closes the net?"
       },
       "explain": {
-        "pt": "O bispo atacou a dama em b6, defendido pela sua dama.",
-        "en": "The bishop attacked the queen from b6, defended by your queen."
+        "pt": "O bispo entrou em b6 defendido pela sua dama e atacou a dama preta, que não tinha para onde ir. Ela capturou o bispo e foi capturada.",
+        "en": "The bishop landed on b6, defended by your queen, and attacked the black queen, which had nowhere to go. It took the bishop and was taken in return."
       }
     },
     {
@@ -177,22 +185,22 @@
       },
       "options": [
         {
-          "pt": "Capturar qualquer coisa",
-          "en": "Capture anything"
+          "pt": "Capturar logo outra peça, já que ela não foge",
+          "en": "Grab another piece right away, since it cannot run"
         },
         {
           "pt": "Trazer o atacante com calma, conferindo contragolpes",
           "en": "Bring the attacker calmly, checking for counterblows"
         },
         {
-          "pt": "Oferecer troca de damas",
-          "en": "Offer a queen trade"
+          "pt": "Oferecer a troca de damas para não complicar",
+          "en": "Offer a queen trade to keep things simple"
         }
       ],
       "answer": 1,
       "explain": {
-        "pt": "Ela não foge, mas pode se vender caro. Confira o que ela captura antes de cair.",
-        "en": "She cannot run, but she may sell herself dearly. Check what she captures before falling."
+        "pt": "Ela não foge, mas pode se vender caro. Antes de fechar a rede, confira o que ela captura ao cair.",
+        "en": "It cannot run, but it can sell itself dearly. Before closing the net, check what it can capture on the way out."
       }
     }
   ]

@@ -1,0 +1,191 @@
+{
+  "id": "n0-27-como-estudar",
+  "level": 0,
+  "order": 22,
+  "title": {
+    "pt": "Como aprender e lidar com a derrota",
+    "en": "How to learn and handle losing"
+  },
+  "summary": {
+    "pt": "Uma rotina curta, o que fazer depois de perder e a hora de dar uma pausa.",
+    "en": "A short routine, what to do after a loss, and when to take a break."
+  },
+  "minutes": 6,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Ninguém aprende xadrez num dia só. O que funciona é pouco e sempre. Uma rotina boa cabe em 15 minutos: uma lição curta, alguns problemas e, quando der, uma partida. A tela de início já monta essa lista para você.",
+        "en": "Nobody learns chess in a single day. What works is a little, often. A good routine fits in 15 minutes: a short lesson, a few puzzles and, when you can, a game. The home screen already builds that list for you."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem mais ou menos uma hora e meia por semana. O que ensina mais?",
+        "en": "You have about an hour and a half a week. What teaches you more?"
+      },
+      "options": [
+        { "pt": "Uma hora e meia seguida, só no domingo", "en": "An hour and a half in one go, only on Sunday" },
+        { "pt": "15 minutos em quase todos os dias", "en": "15 minutes on most days" },
+        { "pt": "Só jogar partidas, sem estudar nem revisar", "en": "Only playing games, without studying or reviewing" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O que você vê várias vezes, em dias diferentes, fica na memória. O que você vê uma vez só, some.",
+        "en": "What you see several times, on different days, stays in memory. What you see only once fades away."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Você vai perder partidas. Muitas. Isso acontece com todo mundo, inclusive com os campeões. Os bots e os adversários são escolhidos para ficar perto da sua força, então perder mais ou menos metade é normal. Uma derrota não diz que você é ruim. Ela mostra o que aprender agora.",
+        "en": "You are going to lose games. Many of them. It happens to everyone, champions included. Bots and opponents are chosen to be close to your strength, so losing about half is normal. A loss does not say you are bad. It shows what to learn next."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Depois de uma derrota, siga três passos. Um: respire e não comece outra partida na mesma hora. Dois: abra a revisão da partida e ache o primeiro lance em que você perdeu uma peça. Três: veja o que daria para jogar no lugar. Um erro entendido por partida já basta.",
+        "en": "After a loss, take three steps. One: breathe, and do not start another game right away. Two: open the game review and find the first move where you lost a piece. Three: see what you could have played instead. One mistake understood per game is enough."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 3 3",
+      "orientation": "w",
+      "answer": ["f6"],
+      "text": {
+        "pt": "Imagine que esta partida é sua, com as brancas. A sua dama foi para h5 e você perdeu a dama. Toque na peça preta que a captura.",
+        "en": "Imagine this game is yours, playing White. Your queen went to h5 and you lost it. Tap the black piece that captures it."
+      },
+      "explain": {
+        "pt": "O cavalo de f6 já atacava h5 antes do seu lance. A pergunta que faltou foi: a casa para onde eu vou está segura?",
+        "en": "The knight on f6 was already attacking h5 before your move. The question that was missing: is the square I am going to safe?"
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 2 3",
+      "solutions": ["Nf3", "Nc3"],
+      "verify": "none",
+      "text": {
+        "pt": "Agora volte um lance. Em vez da dama, tire um cavalo de casa, virado para o centro.",
+        "en": "Now go back one move. Instead of the queen, bring out a knight, facing the center."
+      },
+      "hint": {
+        "pt": "O cavalo de g1 vai bem em f3, e o de b1 vai bem em c3.",
+        "en": "The g1 knight goes well on f3, and the b1 knight on c3."
+      },
+      "explain": {
+        "pt": "Pronto: você achou o erro e viu um lance melhor. É isso que é revisar uma partida.",
+        "en": "Done: you found the mistake and saw a better move. That is what reviewing a game means."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O rating é um número que mede a sua força. Ele sobe quando você ganha e desce quando você perde, e balança o tempo todo. Não olhe para o número de hoje. Olhe para o mês. E quando perder duas partidas seguidas, faça uma pausa: com raiva todo mundo joga pior.",
+        "en": "Your rating is a number that measures your strength. It goes up when you win, down when you lose, and it swings all the time. Do not look at the number today. Look at the month. And when you lose two games in a row, take a break: everyone plays worse when angry."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você perdeu duas partidas seguidas e ficou com raiva. O que ajuda mais?",
+        "en": "You lost two games in a row and you are angry. What helps most?"
+      },
+      "options": [
+        { "pt": "Jogar mais uma logo, para recuperar os pontos", "en": "Play another one right away, to win the points back" },
+        { "pt": "Trocar de abertura, porque a culpa foi dela", "en": "Switch openings, because that was the problem" },
+        { "pt": "Parar por hoje ou fazer uma pausa", "en": "Stop for today or take a break" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Quem joga com raiva joga depressa e perde de novo. Os pontos voltam depois, com a cabeça fria.",
+        "en": "People who play angry play fast and lose again. The points come back later, with a cool head."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você acabou de perder uma partida. O que fazer com ela?",
+        "en": "You have just lost a game. What should you do with it?"
+      },
+      "options": [
+        { "pt": "Achar o primeiro erro grande e entender", "en": "Find the first big mistake and understand it" },
+        { "pt": "Esquecer dela e jogar outra bem depressa", "en": "Forget about it and quickly play another one" },
+        { "pt": "Decorar todos os lances, do começo ao fim", "en": "Memorize every move, from start to finish" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Um erro entendido por partida é o que faz você melhorar.",
+        "en": "One mistake understood per game is what makes you better."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p1N1/4P3/8/PPPP1PPP/RNBQKB1R b KQkq - 3 3",
+      "orientation": "w",
+      "answer": ["d8"],
+      "text": {
+        "pt": "Você jogou com as brancas e o seu cavalo foi para g5. Ele acabou perdido. Toque na peça preta que o captura.",
+        "en": "You played White and your knight went to g5. It ended up lost. Tap the black piece that captures it."
+      },
+      "explain": {
+        "pt": "A dama de d8 chega a g5 pela diagonal, porque o peão de e7 já tinha saído da frente.",
+        "en": "The queen on d8 reaches g5 along the diagonal, because the e7 pawn had already moved out of the way."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1b1kbnr/pppp1ppp/2n5/4p3/4P2q/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 4 4",
+      "solutions": ["Nxh4"],
+      "text": {
+        "pt": "Desta vez foi o adversário que não olhou se a casa era segura. Aproveite o erro.",
+        "en": "This time it was your opponent who did not check whether the square was safe. Punish the mistake."
+      },
+      "explain": {
+        "pt": "A dama preta foi para uma casa atacada pelo cavalo de f3, e nada a defendia. O erro dele é igual ao que você aprendeu a evitar.",
+        "en": "The black queen went to a square attacked by the f3 knight, and nothing defended it. It is the same mistake you learned to avoid."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O seu rating caiu 30 pontos nesta semana. O que isso quer dizer?",
+        "en": "Your rating dropped 30 points this week. What does that mean?"
+      },
+      "options": [
+        { "pt": "Que você desaprendeu e precisa recomeçar", "en": "That you forgot everything and must start over" },
+        { "pt": "Quase nada: ele sobe e desce", "en": "Almost nothing: it goes up and down" },
+        { "pt": "Que você deve jogar só contra bots fáceis", "en": "That you should only play easy bots" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O número balança o tempo todo. O que importa é o caminho de vários meses.",
+        "en": "The number swings all the time. What matters is the path over several months."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem só 10 minutos hoje. O que vale mais a pena?",
+        "en": "You only have 10 minutes today. What is most worth it?"
+      },
+      "options": [
+        { "pt": "Nada: com menos de uma hora não adianta", "en": "Nothing: less than an hour is pointless" },
+        { "pt": "Uma partida muito rápida, sem pensar", "en": "A very fast game, without thinking" },
+        { "pt": "Uma lição curta ou alguns problemas", "en": "A short lesson or a few puzzles" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Dez minutos com atenção ensinam mais que uma hora no automático.",
+        "en": "Ten focused minutes teach more than an hour on autopilot."
+      }
+    }
+  ]
+}

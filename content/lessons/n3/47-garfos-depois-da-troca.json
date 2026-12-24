@@ -40,8 +40,8 @@
         "en": "Trade the guard and fork."
       },
       "explain": {
-        "pt": "A recaptura em e8 deixou e7 sem guarda.",
-        "en": "The recapture on e8 left e7 unguarded."
+        "pt": "A recaptura em e8 tirou a torre e deixou e7 sem guarda. O cavalo saltou com xeque e levou a dama de f5.",
+        "en": "The recapture on e8 removed the rook and left e7 unguarded. The knight jumped in with check and took the queen on f5."
       }
     },
     {
@@ -90,16 +90,16 @@
       },
       "options": [
         {
-          "pt": "Fazer o peão capturar alguma coisa",
+          "pt": "Fazer o peão capturar algo",
           "en": "Make the pawn capture something"
         },
         {
-          "pt": "Dar o garfo mesmo assim",
-          "en": "Fork anyway"
+          "pt": "Dar o garfo mesmo assim e contar com o susto",
+          "en": "Play the fork anyway and hope for the best"
         },
         {
-          "pt": "Esperar o peão andar",
-          "en": "Wait for the pawn to move"
+          "pt": "Esperar que o peão avance por conta própria",
+          "en": "Wait for the pawn to advance by itself"
         }
       ],
       "answer": 0,
@@ -136,12 +136,12 @@
         "Nxh5"
       ],
       "text": {
-        "pt": "Entregue a dama e recupere com juros. O peão g preto está cravado.",
-        "en": "Give the queen and win back more. The black g-pawn is pinned."
+        "pt": "Entregue a dama e recupere com juros. O garfo vem em f6.",
+        "en": "Give up the queen and win it back with interest. The fork comes on f6."
       },
       "explain": {
-        "pt": "A torre de g3 crava o peão de g7, então o cavalo em f6 não pode ser capturado.",
-        "en": "The g3 rook pins the g7 pawn, so the knight on f6 cannot be captured."
+        "pt": "A dama saiu por uma torre e tirou o peão de f7. Aí o cavalo em f6 atacou o rei em g8 e a dama em h5 ao mesmo tempo.",
+        "en": "The queen went for a rook and dragged the pawn off f7. Then the knight on f6 attacked the king on g8 and the queen on h5 at the same time."
       }
     },
     {
@@ -188,16 +188,16 @@
       },
       "options": [
         {
-          "pt": "O cavalo pode ser cravado",
-          "en": "The knight may be pinned"
+          "pt": "O cavalo pode ser cravado antes de saltar de novo",
+          "en": "The knight can be pinned before jumping again"
         },
         {
-          "pt": "Ele vale menos",
-          "en": "It is worth less"
+          "pt": "Sem xeque, o cavalo vale menos do que as duas peças",
+          "en": "Without check, the knight is worth less than the two pieces"
         },
         {
-          "pt": "Uma das peças pode sair com ameaça maior",
-          "en": "One of the pieces may leave with a bigger threat"
+          "pt": "Uma das peças pode sair com ameaça",
+          "en": "One of the pieces can leave with a threat"
         }
       ],
       "answer": 2,

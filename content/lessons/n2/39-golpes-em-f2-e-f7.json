@@ -38,8 +38,8 @@
         "en": "The queens face each other on the d-file. Take advantage."
       },
       "explain": {
-        "pt": "O rei saiu da defesa de d8, e a dama caiu.",
-        "en": "The king stopped defending d8, and the queen fell."
+        "pt": "O rei era o único defensor de d8. Ao tomar em f7, ele largou a dama. Você deu um bispo por um peão e a dama.",
+        "en": "The king was the only defender of d8. By taking on f7, it let go of the queen. You gave a bishop for a pawn and the queen."
       }
     },
     {
@@ -51,12 +51,12 @@
         "Qxd1"
       ],
       "text": {
-        "pt": "Você joga de pretas. Agora com as pretas, em f2.",
-        "en": "You play Black. Now with Black, on f2."
+        "pt": "Agora você joga de pretas, e o mesmo golpe acontece em f2.",
+        "en": "Now you play Black, and the same trick happens on f2."
       },
       "explain": {
-        "pt": "A mesma ideia: o rei branco defendia d1.",
-        "en": "The same idea: the white king was defending d1."
+        "pt": "A mesma ideia: o rei branco era o único defensor de d1. O xeque em f2 o puxou para fora.",
+        "en": "The same idea: the white king was the only defender of d1. The check on f2 dragged it away."
       }
     },
     {
@@ -74,8 +74,8 @@
         "en": "Here the black queen is on c7. The sacrifice prepares a fork."
       },
       "explain": {
-        "pt": "O cavalo entrou em e6 com xeque e atacou c7.",
-        "en": "The knight went to e6 with check and attacked c7."
+        "pt": "O bispo arrancou o peão de f7, que cobria e6. Aí o cavalo entrou em e6 com xeque e atacou a dama de c7 ao mesmo tempo.",
+        "en": "The bishop tore away the pawn on f7, which covered e6. Then the knight landed on e6 with check, attacking the queen on c7 at the same time."
       }
     },
     {
@@ -86,22 +86,22 @@
       },
       "options": [
         {
-          "pt": "Defender a dama com outra peça ou rocar",
-          "en": "Defend the queen with another piece or castle"
+          "pt": "Defender a dama ou rocar",
+          "en": "Defend the queen or castle"
         },
         {
-          "pt": "Avançar o peão h",
-          "en": "Push the h-pawn"
+          "pt": "Avançar o peão h para abrir espaço ao rei",
+          "en": "Push the h-pawn to give the king room"
         },
         {
-          "pt": "Nada, ele não funciona",
-          "en": "Do nothing, it does not work"
+          "pt": "Nada: com o cavalo em f6 ele não funciona",
+          "en": "Nothing: with a knight on f6 it does not work"
         }
       ],
       "answer": 0,
       "explain": {
-        "pt": "Depois do roque, a torre de f8 defende d8.",
-        "en": "After castling, the f8 rook defends d8."
+        "pt": "Depois do roque, a torre de f8 defende d8. O rei pode tomar em f7 sem perder a dama.",
+        "en": "After castling, the rook on f8 defends d8. The king can take on f7 without losing the queen."
       }
     },
     {
@@ -134,8 +134,8 @@
         "en": "You play Black. A classic fork on f2."
       },
       "explain": {
-        "pt": "O cavalo atacou a dama em d1 e a torre em h1, com o bispo de c5 apoiando.",
-        "en": "The knight attacked the queen on d1 and the rook on h1, backed by the c5 bishop."
+        "pt": "O cavalo entrou em f2 defendido pelo bispo de c5 e atacou a dama em d1 e a torre em h1. A dama fugiu e a torre caiu.",
+        "en": "The knight landed on f2, protected by the bishop on c5, and attacked the queen on d1 and the rook on h1. The queen ran and the rook fell."
       }
     },
     {
@@ -151,8 +151,8 @@
         "en": "You play Black. A white piece is on e6. Before recapturing, do something better."
       },
       "explain": {
-        "pt": "O xeque em f2 tirou o rei do lugar, e o bispo recuperou a peça em seguida.",
-        "en": "The check on f2 displaced the king, and the bishop won the piece back next."
+        "pt": "O xeque em f2 ganhou um peão e tirou o rei do lugar. O cavalo de e6 não ia fugir: o bispo o capturou em seguida. É um lance intermediário.",
+        "en": "The check on f2 won a pawn and dislodged the king. The knight on e6 was not going anywhere: the bishop captured it next. It is an in-between move."
       }
     },
     {
@@ -168,8 +168,8 @@
         "en": "You play Black. White captured on f6 with check. Recapture the active way."
       },
       "explain": {
-        "pt": "A dama saiu para f6 mirando f2. O bispo de b6 apoia o xeque.",
-        "en": "The queen came to f6 aiming at f2. The b6 bishop supports the check."
+        "pt": "A dama tomou o cavalo mirando f2, com o apoio do bispo de b6. As brancas comeram o bispo de g4, mas o xeque em f2 expõe o rei e logo depois caem peças em g2 e h1.",
+        "en": "The queen took the knight while aiming at f2, with support from the bishop on b6. White grabbed the bishop on g4, but the check on f2 exposes the king, and pieces on g2 and h1 are next to fall."
       }
     },
     {
@@ -180,16 +180,16 @@
       },
       "options": [
         {
-          "pt": "Porque fica na borda",
-          "en": "Because it is on the edge"
+          "pt": "Porque fica perto da borda do tabuleiro",
+          "en": "Because it is close to the edge of the board"
         },
         {
           "pt": "Porque só o rei o defende",
           "en": "Because only the king defends it"
         },
         {
-          "pt": "Porque o cavalo o ataca",
-          "en": "Because the knight attacks it"
+          "pt": "Porque o cavalo de g8 tapa a defesa dele",
+          "en": "Because the knight on g8 blocks its defence"
         }
       ],
       "answer": 1,

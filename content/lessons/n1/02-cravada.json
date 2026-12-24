@@ -51,10 +51,14 @@
         "pt": "O cavalo de e5 está cravado e defendido pelo peão de d6. Ataque-o com um peão.",
         "en": "The knight on e5 is pinned and defended by the d6 pawn. Attack it with a pawn."
       },
+      "hint": {
+        "pt": "O peão de f ainda está em casa. Ele pode andar duas casas.",
+        "en": "The f-pawn is still at home. It can move two squares."
+      },
       "wrong": {
         "Rxe5+": {
-          "pt": "O peão de d6 recaptura. Você trocaria uma torre por um cavalo.",
-          "en": "The d6 pawn takes back. You would give a rook for a knight."
+          "pt": "O peão de d6 recaptura, ou seja, captura de volta. Você trocaria uma torre por um cavalo.",
+          "en": "The d6 pawn recaptures, meaning it captures back. You would trade a rook for a knight."
         }
       },
       "explain": {
@@ -117,6 +121,10 @@
         "pt": "O cavalo de f6 parece defendido pelo peão de g7. Olhe de novo: a torre de g1 crava esse peão no rei. Aproveite.",
         "en": "The knight on f6 looks defended by the g7 pawn. Look again: the rook on g1 pins that pawn to the king. Take advantage."
       },
+      "hint": {
+        "pt": "O seu bispo de b2 enxerga f6 pela diagonal.",
+        "en": "Your bishop on b2 sees f6 along the diagonal."
+      },
       "explain": {
         "pt": "O peão de g7 não pode capturar em f6, porque abriria a coluna g e deixaria o rei em xeque. Uma peça cravada não defende nada. As brancas ganham um cavalo de graça.",
         "en": "The g7 pawn cannot capture on f6, because that would open the g-file and leave the king in check. A pinned piece defends nothing. White wins a knight for free."
@@ -146,9 +154,9 @@
         "en": "Which pieces can pin?"
       },
       "options": [
-        { "pt": "Qualquer peça", "en": "Any piece" },
-        { "pt": "Só a dama", "en": "Only the queen" },
-        { "pt": "Bispo, torre e dama, que atacam em linha", "en": "Bishop, rook and queen, which attack along lines" }
+        { "pt": "Qualquer peça, menos o rei", "en": "Any piece at all, except the king" },
+        { "pt": "Só a dama e a torre", "en": "Only the queen and the rook" },
+        { "pt": "Bispo, torre e dama", "en": "Bishop, rook and queen" }
       ],
       "answer": 2,
       "explain": {

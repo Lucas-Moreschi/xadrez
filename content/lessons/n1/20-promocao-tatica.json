@@ -37,6 +37,10 @@
         "pt": "Promova da melhor maneira.",
         "en": "Promote in the best way."
       },
+      "hint": {
+        "pt": "O peão também captura na diagonal. O que está em d8?",
+        "en": "The pawn also captures diagonally. What is on d8?"
+      },
       "explain": {
         "pt": "O peão captura a torre, vira dama e dá mate na última fileira. Andar para c8 só entregaria o peão.",
         "en": "The pawn captures the rook, becomes a queen and mates on the back rank. Stepping to c8 would only give the pawn away."
@@ -53,6 +57,10 @@
       "text": {
         "pt": "Você joga de pretas. Dá para capturar o cavalo, mas há algo melhor.",
         "en": "You play Black. You can take the knight, but there is something better."
+      },
+      "hint": {
+        "pt": "O peão de a3 está a dois lances da promoção.",
+        "en": "The a3 pawn is two moves from promotion."
       },
       "explain": {
         "pt": "Contar resolve: o peão precisa de dois lances, e nem o rei nem o cavalo chegam a tempo.",
@@ -71,6 +79,10 @@
         "pt": "Você joga de pretas. O cavalo branco vigia g1. Desvie-o com um sacrifício.",
         "en": "You play Black. The white knight guards g1. Lure it away with a sacrifice."
       },
+      "hint": {
+        "pt": "Dê um xeque de cavalo que o cavalo branco seja obrigado a capturar.",
+        "en": "Give a knight check that the white knight is forced to capture."
+      },
       "explain": {
         "pt": "O xeque obriga o cavalo a capturar, e a casa g1 fica livre. Uma peça por uma dama é ótimo negócio.",
         "en": "The check forces the knight to capture, and g1 becomes free. A piece for a queen is a great deal."
@@ -87,6 +99,10 @@
       "text": {
         "pt": "Você joga de pretas. A sua própria torre tapa o peão. Tire-a do caminho com xeque.",
         "en": "You play Black. Your own rook blocks the pawn. Get it out of the way with check."
+      },
+      "hint": {
+        "pt": "A sua torre de c1 pode capturar em e1.",
+        "en": "Your rook on c1 can capture on e1."
       },
       "explain": {
         "pt": "A torre captura com xeque, o rei é obrigado a retomar, e o peão promove com outro xeque.",
@@ -122,12 +138,12 @@
       },
       "options": [
         {
-          "pt": "A dama, porque é a mais forte",
-          "en": "The queen, because it is the strongest"
+          "pt": "A dama, porque é a peça mais forte de todas",
+          "en": "The queen, because it is the strongest piece of all"
         },
         {
-          "pt": "O cavalo, que continua ativo mesmo parado ali",
-          "en": "The knight, which stays active even standing there"
+          "pt": "O cavalo, que continua ativo ali",
+          "en": "The knight, which stays active there"
         },
         {
           "pt": "Nenhuma: peão se ignora",

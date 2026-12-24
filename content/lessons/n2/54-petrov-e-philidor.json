@@ -1,0 +1,244 @@
+{
+  "id": "n2-54-petrov-e-philidor",
+  "level": 2,
+  "order": 54,
+  "title": {
+    "pt": "Contra a Petrov e a Philidor",
+    "en": "Against the Petrov and the Philidor"
+  },
+  "summary": {
+    "pt": "Quando as pretas não defendem e5 com o cavalo: contra-ataque em f6 ou peão a d6.",
+    "en": "When Black does not defend e5 with the knight: a counterattack on f6 or the pawn to d6."
+  },
+  "minutes": 12,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "arrows": [
+        "f3e5",
+        "f6e4"
+      ],
+      "squares": [
+        "e4",
+        "e5"
+      ],
+      "text": {
+        "pt": "Você atacou e5 com o cavalo e, em vez de defender, as pretas atacaram e4. É a Petrov. Tome em e5 sem medo, mas lembre uma regra: quando atacarem o seu cavalo, volte com ele a f3 antes de pensar em e4.",
+        "en": "You attacked e5 with the knight and, instead of defending, Black attacked e4. This is the Petrov. Take on e5 without fear, but remember one rule: when they hit your knight, bring it back to f3 before worrying about e4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "moves": [
+        "Nxe5",
+        "d6",
+        "Nf3",
+        "Nxe4",
+        "d4",
+        "d5",
+        "Bd3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "A linha principal. Tome, volte a f3, ocupe d4 e ponha o bispo em d3, olhando para o cavalo de e4.",
+        "en": "The main line. Take, go back to f3, occupy d4 and put the bishop on d3, eyeing the knight on e4."
+      },
+      "hint": {
+        "pt": "Depois de d6, o cavalo de e5 precisa sair.",
+        "en": "After d6, the knight on e5 has to leave."
+      },
+      "explain": {
+        "pt": "O material está igual e a posição é aberta. O cavalo de e4 está bonito, mas é um alvo: depois do roque você o ataca com a torre em e1 e o peão em c4.",
+        "en": "Material is level and the position is open. The knight on e4 looks nice, but it is a target: after castling you attack it with the rook on e1 and the pawn on c4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+      "moves": [
+        "Qe2",
+        "Nf6",
+        "Nc6+"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "A armadilha mais famosa: as pretas tomam em e4 cedo demais, sem expulsar o seu cavalo. Ataque com a dama e espere o cavalo fugir.",
+        "en": "The most famous trap: Black takes on e4 too early, without kicking your knight first. Attack with the queen and wait for the knight to run."
+      },
+      "hint": {
+        "pt": "A dama em e2 olha para o rei em e8 através do seu cavalo.",
+        "en": "The queen on e2 looks at the king on e8 through your knight."
+      },
+      "explain": {
+        "pt": "Quando o cavalo preto sai, a coluna e se abre: o seu cavalo sai com xeque da dama e ataca a dama preta em d8. Se as pretas cobrem, você a captura.",
+        "en": "When the black knight leaves, the e-file opens: your knight moves away with check from the queen and attacks the black queen on d8. If Black blocks, you capture it."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+      "arrows": [
+        "d2d4"
+      ],
+      "squares": [
+        "d6",
+        "f8"
+      ],
+      "text": {
+        "pt": "Agora a Philidor: as pretas defendem e5 com o peão a d6. É sólido, mas o bispo de f8 fica preso atrás desse peão. A resposta é abrir o centro logo, com o peão a d4.",
+        "en": "Now the Philidor: Black defends e5 with the pawn to d6. It is solid, but the bishop on f8 is stuck behind that pawn. The answer is to open the center at once, with the pawn to d4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3",
+      "moves": [
+        "d4",
+        "exd4",
+        "Nxd4",
+        "Nf6",
+        "Nc3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Abra o centro, retome com o cavalo e defenda e4.",
+        "en": "Open the center, recapture with the knight and defend e4."
+      },
+      "explain": {
+        "pt": "Você tem mais espaço: o seu peão está em e4, e o delas parou em d6. Siga com o bispo, o roque e as torres nas colunas do centro.",
+        "en": "You have more space: your pawn is on e4, while theirs stopped on d6. Follow up with the bishop, castling and rooks on the central files."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/3PP1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 1 4",
+      "moves": [
+        "dxe5",
+        "Bxf3",
+        "Qxf3",
+        "dxe5",
+        "Bc4",
+        "Nf6",
+        "Qb3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Cravar o seu cavalo em g4 parece natural, mas custa caro. Tome em e5, retome em f3 com a dama e aponte tudo para f7. Foi assim que Morphy jogou em Paris, em 1858.",
+        "en": "Pinning your knight from g4 looks natural, but it is costly. Take on e5, recapture on f3 with the queen and aim everything at f7. That is how Morphy played in Paris in 1858."
+      },
+      "hint": {
+        "pt": "O último lance da dama ataca dois peões.",
+        "en": "The last queen move attacks two pawns."
+      },
+      "explain": {
+        "pt": "A dama em b3 ataca f7 e b7 ao mesmo tempo, e as pretas não defendem os dois pontos.",
+        "en": "The queen on b3 attacks f7 and b7 at once, and Black cannot defend both points."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nf6",
+        "Nxe5",
+        "d6",
+        "Nf3",
+        "Nxe4",
+        "d4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue a Petrov de brancas desde o começo.",
+        "en": "Play the Petrov as White from the start."
+      },
+      "explain": {
+        "pt": "O cavalo volta a f3 antes de você cuidar de e4. As pretas recuperam o peão, e você ocupa o centro.",
+        "en": "The knight returns to f3 before you deal with e4. Black wins the pawn back, and you occupy the center."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkb1r/ppp2ppp/5n2/3pN3/8/3P4/PPP1QPPP/RNB1KB1R w KQkq - 1 6",
+      "solutions": [
+        "Nc6+"
+      ],
+      "text": {
+        "pt": "As pretas defenderam o cavalo com o peão, mas depois recuaram com ele a f6. Qual é o golpe?",
+        "en": "Black defended the knight with a pawn, but then retreated it to f6. What is the shot?"
+      },
+      "explain": {
+        "pt": "O cavalo sai da coluna e com xeque da dama e ataca a dama preta. Um xeque descoberto deixa a peça da frente capturar o que quiser.",
+        "en": "The knight leaves the e-file with check from the queen and attacks the black queen. A discovered check lets the front piece take whatever it wants."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2qkb1r/ppp2ppp/2n2n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R w KQkq - 4 8",
+      "moves": [
+        "Bxf7+",
+        "Ke7",
+        "Qe6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "As pretas esqueceram f7. Mate em dois lances.",
+        "en": "Black forgot about f7. Mate in two moves."
+      },
+      "explain": {
+        "pt": "O bispo toma com xeque, e a dama entra em e6 protegida por ele. O próprio bispo de f8 tapa a fuga do rei.",
+        "en": "The bishop takes with check, and the queen comes to e6 protected by it. Black's own bishop on f8 blocks the king's escape."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn1qkbnr/ppp2ppp/8/4p3/4P1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+      "moves": [
+        "Qxd8+",
+        "Kxd8",
+        "Nxe5"
+      ],
+      "text": {
+        "pt": "Desta vez as pretas retomaram em e5 e deixaram o bispo em g4. Ganhe um peão.",
+        "en": "This time Black recaptured on e5 and left the bishop on g4. Win a pawn."
+      },
+      "explain": {
+        "pt": "Com as damas fora, a cravada em g4 já não existe. O cavalo toma e5 e ataca f7 e o bispo ao mesmo tempo.",
+        "en": "With the queens off, the pin from g4 no longer exists. The knight takes on e5 and attacks f7 and the bishop at the same time."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o ponto fraco da Philidor?",
+        "en": "What is the drawback of the Philidor?"
+      },
+      "options": [
+        {
+          "pt": "O peão de e5 fica sem nenhuma defesa",
+          "en": "The e5 pawn is left without any defense"
+        },
+        {
+          "pt": "O bispo de f8 fica fechado pelo peão de d6",
+          "en": "The bishop on f8 is shut in by the d6 pawn"
+        },
+        {
+          "pt": "As pretas já não podem rocar para o lado do rei",
+          "en": "Black can no longer castle kingside"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O peão em d6 defende e5, mas tapa o bispo e deixa você com mais espaço.",
+        "en": "The pawn on d6 defends e5, but it blocks the bishop and leaves you with more space."
+      }
+    }
+  ]
+}

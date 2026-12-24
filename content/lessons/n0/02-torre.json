@@ -20,6 +20,15 @@
       }
     },
     {
+      "type": "explain",
+      "fen": "8/8/8/p7/8/8/8/R7 w - - 0 1",
+      "arrows": ["a1a5"],
+      "text": {
+        "pt": "Hora de mover. Toque na sua peça: a casa dela fica amarela e aparece uma bolinha em cada casa para onde ela pode ir. Uma peça que você pode capturar ganha um círculo em volta. Depois, toque na casa de destino. Se preferir, arraste a peça até lá. No computador é igual, com o mouse. Se errar, use o botão Recomeçar.",
+        "en": "Time to move. Tap your piece: its square turns yellow and a dot appears on every square it can go to. A piece you can capture gets a circle around it. Then tap the square where you want to go. If you prefer, drag the piece there. On a computer it works the same way, with the mouse. If you slip, use the Start over button."
+      }
+    },
+    {
       "type": "collect",
       "piece": "R",
       "at": "a1",
@@ -98,8 +107,8 @@
   "test": [
     {
       "type": "squares",
-      "fen": "8/8/8/8/8/P7/8/R1P5",
-      "answer": ["a2", "b1"],
+      "fen": "8/8/8/8/P7/8/R1P5/8",
+      "answer": ["a3", "a1", "b2"],
       "text": {
         "pt": "Toque em todas as casas para onde esta torre pode ir.",
         "en": "Tap every square this rook can move to."
@@ -117,7 +126,7 @@
         "en": "Can the rook on a4 capture the pawn on h4 this move?"
       },
       "options": [
-        { "pt": "Sim, ele está na mesma fileira", "en": "Yes, it is on the same rank" },
+        { "pt": "Sim, porque ele está na mesma fileira que a torre", "en": "Yes, because it is on the same rank as the rook" },
         { "pt": "Não, o peão de d4 está no caminho", "en": "No, the pawn on d4 is in the way" }
       ],
       "answer": 1,
@@ -137,7 +146,11 @@
         { "pt": "Ela pula a peça e para na casa seguinte", "en": "It jumps over the piece and lands on the next square" },
         { "pt": "Ela volta para a casa de onde saiu", "en": "It goes back to where it started" }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "A peça capturada sai do tabuleiro e a torre fica no lugar dela. Capturar é mover até a casa da peça adversária.",
+        "en": "The captured piece leaves the board and the rook takes its place. To capture is to move onto the enemy piece's square."
+      }
     },
     {
       "type": "squares",
@@ -146,6 +159,10 @@
       "text": {
         "pt": "Toque em todas as casas da coluna d para onde a torre pode ir.",
         "en": "Tap every square on the d-file the rook can move to."
+      },
+      "explain": {
+        "pt": "Com a coluna livre, a torre vai até as duas pontas: d1 embaixo e d8 em cima.",
+        "en": "With the file clear, the rook reaches both ends: d1 at the bottom and d8 at the top."
       }
     },
     {

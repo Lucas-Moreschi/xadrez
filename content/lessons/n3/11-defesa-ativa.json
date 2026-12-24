@@ -88,6 +88,10 @@
           "en": "This stops the mate, but costs the queen for the bishop. There is a much cheaper way."
         }
       },
+      "hint": {
+        "pt": "Qual peça branca apoia a dama no mate em g7? Você pode capturá-la.",
+        "en": "Which white piece supports the queen in the mate on g7? You can capture it."
+      },
       "explain": {
         "pt": "A torre elimina o bispo, a única peça que apoiava a dama. Você devolveu a qualidade, o ataque acabou e ainda sobrou um cavalo a mais.",
         "en": "The rook removes the bishop, the only piece supporting the queen. You returned the exchange, the attack is over and you are still a knight up."
@@ -143,14 +147,23 @@
         "en": "Opposite-coloured bishops. Black is two pawns up. Can Black win?"
       },
       "options": [
-        { "pt": "Sim, dois peões passados sempre ganham", "en": "Yes, two passed pawns always win" },
-        { "pt": "Não: o rei e o bispo brancos bloqueiam nas casas brancas, onde o bispo preto não alcança", "en": "No: White's king and bishop blockade on the light squares, which the black bishop cannot reach" },
-        { "pt": "Só se as pretas trocarem os bispos", "en": "Only if Black trades the bishops" }
+        {
+          "pt": "Sim: dois peões passados e ligados ganham sempre o final, com qualquer bispo",
+          "en": "Yes: two connected passed pawns always win the endgame, whatever the bishops"
+        },
+        {
+          "pt": "Não: o rei e o bispo brancos bloqueiam nas casas brancas, onde o bispo preto não alcança",
+          "en": "No: White's king and bishop blockade on the light squares, which the black bishop cannot reach"
+        },
+        {
+          "pt": "Sim, desde que o bispo preto ataque o bispo branco",
+          "en": "Yes, as long as the black bishop attacks the white one"
+        }
       ],
       "answer": 1,
       "explain": {
-        "pt": "É uma fortaleza. Os peões pretos só avançam passando por c4 e e4, casas brancas que o bispo e o rei brancos controlam. O bispo preto anda nas casas pretas e não ajuda. As brancas só movem o bispo pela diagonal a2-g8.",
-        "en": "It is a fortress. Black's pawns can only advance through c4 and e4, light squares that White's bishop and king control. The black bishop lives on dark squares and cannot help. White just moves the bishop along the a2-g8 diagonal."
+        "pt": "É uma fortaleza. Os peões pretos só avançam passando por c4 e e4, casas brancas que o bispo e o rei brancos controlam. O bispo preto anda nas casas pretas e nunca vai ajudar ali. As brancas só movem o bispo pela diagonal a2-g8.",
+        "en": "It is a fortress. The black pawns can only advance through c4 and e4, light squares controlled by the white bishop and king. The black bishop moves on dark squares and can never help there. White just moves the bishop along the a2-g8 diagonal."
       }
     },
     {
@@ -160,9 +173,18 @@
         "en": "Your opponent has just made a threat. What is the active defender's first question?"
       },
       "options": [
-        { "pt": "Qual peça minha pode recuar para proteger?", "en": "Which of my pieces can retreat to protect?" },
-        { "pt": "Como troco todas as peças o mais rápido possível?", "en": "How do I trade every piece as fast as possible?" },
-        { "pt": "A ameaça é real? E eu tenho uma ameaça igual ou maior?", "en": "Is the threat real? And do I have an equal or bigger threat?" }
+        {
+          "pt": "Qual peça minha pode recuar para proteger tudo?",
+          "en": "Which of my pieces can step back to protect everything?"
+        },
+        {
+          "pt": "Como troco todas as peças o mais rápido possível?",
+          "en": "How do I trade all the pieces as fast as possible?"
+        },
+        {
+          "pt": "A ameaça é real? E eu tenho uma ameaça igual ou maior?",
+          "en": "Is the threat real? And do I have an equal or bigger threat?"
+        }
       ],
       "answer": 2,
       "explain": {
@@ -216,6 +238,10 @@
         "pt": "Uma torre a menos e a dama e a torre pretas prontas para dar mate. Qual lance salva meio ponto?",
         "en": "A rook down, with Black's queen and rook ready to mate. Which move saves half a point?"
       },
+      "hint": {
+        "pt": "Procure um xeque da dama que você possa repetir para sempre.",
+        "en": "Look for a queen check that you can repeat forever."
+      },
       "explain": {
         "pt": "Xeque perpétuo: com o rei em g8 a dama volta a c8, e se o peão g avança a dama captura em f7 com mais xeques.",
         "en": "Perpetual check: with the king on g8 the queen returns to c8, and if the g-pawn advances the queen takes on f7 with more checks."
@@ -228,6 +254,10 @@
       "text": {
         "pt": "Dama contra peão do bispo na sétima. Você está em xeque. Para onde vai o rei?",
         "en": "Queen against a bishop's pawn on the seventh. You are in check. Where does the king go?"
+      },
+      "hint": {
+        "pt": "Pense no afogamento: em qual casa o rei fica sem lances se a dama comer o peão?",
+        "en": "Think of stalemate: on which square does the king have no moves if the queen takes the pawn?"
       },
       "explain": {
         "pt": "No canto, a captura do peão em c2 deixa as pretas afogadas. Indo para c1, o rei bloqueia o próprio peão e dá tempo para o rei branco chegar.",
@@ -254,11 +284,21 @@
         "en": "You accepted a piece sacrifice and are under heavy attack. Which idea should always be among your candidate moves?"
       },
       "options": [
-        { "pt": "Devolver parte do material para trocar peças ou eliminar o atacante principal", "en": "Returning part of the material to trade pieces or remove the main attacker" },
-        { "pt": "Capturar mais material enquanto dá", "en": "Grabbing more material while you can" },
-        { "pt": "Avançar os peões na frente do rei para ganhar espaço", "en": "Pushing the pawns in front of your king to gain space" }
+        {
+          "pt": "Devolver parte do material para trocar peças ou eliminar o atacante principal",
+          "en": "Returning part of the material to trade pieces or remove the main attacker"
+        },
+        { "pt": "Capturar mais material enquanto dá", "en": "Grab more material while you can" },
+        {
+          "pt": "Avançar os peões na frente do rei para ganhar espaço e tempo",
+          "en": "Push the pawns in front of the king to gain space and time"
+        }
       ],
-      "answer": 0
+      "answer": 0,
+      "explain": {
+        "pt": "Você tem material sobrando. Devolver uma parte para trocar peças ou tirar o atacante principal costuma acabar com o ataque, e ainda sobra vantagem.",
+        "en": "You have material to spare. Giving some back to trade pieces or remove the main attacker usually ends the attack, and you still keep an edge."
+      }
     },
     {
       "type": "choice",
@@ -267,10 +307,10 @@
         "en": "Which of these is NOT a drawing resource for the side that is worse?"
       },
       "options": [
-        { "pt": "Xeque perpétuo", "en": "Perpetual check" },
-        { "pt": "Afogamento", "en": "Stalemate" },
+        { "pt": "Dar xeques sem parar, o xeque perpétuo", "en": "Giving check without end, perpetual check" },
+        { "pt": "Ficar sem lances legais, o afogamento", "en": "Running out of legal moves, stalemate" },
         { "pt": "Evitar todas as trocas de peões", "en": "Avoiding every pawn trade" },
-        { "pt": "Fortaleza", "en": "Fortress" }
+        { "pt": "Montar uma posição fechada, a fortaleza", "en": "Setting up a closed position, a fortress" }
       ],
       "answer": 2,
       "explain": {

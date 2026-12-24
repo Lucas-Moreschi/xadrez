@@ -59,9 +59,12 @@
         "en": "The same game, three moves later. Black has a bishop for a rook. What is Black's compensation?"
       },
       "options": [
-        { "pt": "Nenhuma: as brancas estão ganhas", "en": "None: White is winning" },
-        { "pt": "As torres pretas dominam as colunas abertas", "en": "Black's rooks dominate the open files" },
-        { "pt": "Dois peões a mais, e o rei branco exposto atrás de peões isolados e dobrados", "en": "Two extra pawns, and the white king exposed behind isolated and doubled pawns" }
+        { "pt": "Nenhuma: a torre a mais dá a vitória às brancas", "en": "None: the extra rook wins for White" },
+        {
+          "pt": "As torres pretas dominam todas as colunas abertas",
+          "en": "The black rooks control all the open files"
+        },
+        { "pt": "Dois peões a mais e o rei branco exposto", "en": "Two extra pawns and an exposed white king" }
       ],
       "answer": 2,
       "explain": {
@@ -115,8 +118,8 @@
       "fen": "r1b2rk1/ppq3p1/2nbp1Bp/3p3n/3P3B/5N2/PPQ1NPPP/R4RK1 b - - 1 15",
       "arrows": ["f8f3", "g2f3", "d6h2"],
       "text": {
-        "pt": "Terceiro motivo: destruir o abrigo do rei. Nesta linha principal da Francesa, a teoria manda capturar o cavalo de f3 com a torre. O peão g recaptura, o bispo captura em h2 com xeque e o cavalo entra em f4. As pretas ficam com um peão pela qualidade, o par de bispos e um rei branco sem peões na frente. Nenhuma peça é recuperada à força: a compensação é a posição.",
-        "en": "Third reason: destroying the king's shelter. In this main line of the French, theory tells Black to capture the f3 knight with the rook. The g-pawn recaptures, the bishop takes on h2 with check and the knight comes in on f4. Black has a pawn for the exchange, the bishop pair and a white king with no pawns in front of it. No piece is won back by force: the compensation is the position."
+        "pt": "Terceiro motivo: destruir o abrigo do rei. Nesta linha principal da Francesa, a teoria manda capturar o cavalo de f3 com a torre. O peão g recaptura, o bispo captura em h2 com xeque e o cavalo entra em f4. As pretas ficam com um peão pela qualidade, peças ativas e um rei branco sem peões na frente. Nenhuma peça é recuperada à força: a compensação é a posição.",
+        "en": "Third reason: destroying the king's shelter. In this main line of the French, theory tells Black to capture the f3 knight with the rook. The g-pawn recaptures, the bishop takes on h2 with check and the knight comes in on f4. Black has a pawn for the exchange, active pieces and a white king with no pawns in front of it. No piece is won back by force: the compensation is the position."
       }
     },
     {
@@ -168,9 +171,15 @@
         "en": "You gave the exchange for a dominant knight on d5 and a pawn. Your opponent offers to trade their bad bishop for that knight. What now?"
       },
       "options": [
-        { "pt": "Evitar a troca se possível: o cavalo é a compensação", "en": "Avoid the trade if possible: the knight is the compensation" },
-        { "pt": "Trocar: menos peças, menos problemas", "en": "Trade: fewer pieces, fewer problems" },
-        { "pt": "Tanto faz", "en": "It makes no difference" }
+        { "pt": "Evitar a troca: o cavalo é a compensação", "en": "Avoid the trade: the knight is the compensation" },
+        {
+          "pt": "Trocar: com menos peças no tabuleiro há menos problemas",
+          "en": "Trade: with fewer pieces on the board there are fewer problems"
+        },
+        {
+          "pt": "Trocar, porque o bispo dele fica mais forte no final",
+          "en": "Trade, because their bishop gets stronger in the endgame"
+        }
       ],
       "answer": 0,
       "explain": {
@@ -270,11 +279,24 @@
         "en": "Why can a rook be worth less than a knight in certain positions?"
       },
       "options": [
-        { "pt": "Porque o cavalo pula peças", "en": "Because the knight jumps over pieces" },
-        { "pt": "Porque a torre precisa de colunas abertas, e numa posição fechada um cavalo em posto avançado faz mais", "en": "Because the rook needs open files, and in a closed position an outpost knight does more" },
-        { "pt": "Porque a tabela de valores está errada", "en": "Because the table of values is wrong" }
+        {
+          "pt": "Porque o cavalo pula por cima das peças, e a torre nunca consegue pular nada",
+          "en": "Because the knight jumps over other pieces, and the rook can never jump anything"
+        },
+        {
+          "pt": "Porque a torre precisa de colunas abertas, e numa posição fechada um cavalo em posto avançado faz mais",
+          "en": "Because the rook needs open files, and in a closed position an outpost knight does more"
+        },
+        {
+          "pt": "Porque a tabela de valores só vale na abertura",
+          "en": "Because the table of values only applies in the opening"
+        }
       ],
-      "answer": 1
+      "answer": 1,
+      "explain": {
+        "pt": "Numa posição fechada a torre não tem por onde entrar, e um cavalo num posto avançado trabalha mais que ela. O valor da peça depende da posição.",
+        "en": "In a closed position the rook has no way in, and a knight on an outpost does more work. A piece's value depends on the position."
+      }
     }
   ]
 }

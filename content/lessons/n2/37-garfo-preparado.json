@@ -41,8 +41,8 @@
         "en": "Bring the king to g7 and fork."
       },
       "explain": {
-        "pt": "Você deu uma torre por um bispo e ganhou a outra torre.",
-        "en": "You gave a rook for a bishop and won the other rook."
+        "pt": "Você deu uma torre pelo bispo para o rei chegar a g7. Aí o cavalo atacou o rei e a torre de d8, e capturou a torre. No total, um bispo de lucro.",
+        "en": "You gave a rook for the bishop so the king would come to g7. Then the knight attacked the king and the rook on d8, and captured the rook. In total, a bishop up."
       }
     },
     {
@@ -60,8 +60,8 @@
         "en": "Loose queen on g5. Where does the king need to go?"
       },
       "explain": {
-        "pt": "Com o rei em f8, o cavalo em e6 ataca f8 e g5.",
-        "en": "With the king on f8, the knight on e6 attacks f8 and g5."
+        "pt": "Com o rei em f8, o cavalo em e6 ataca o rei e a dama solta em g5. A torre foi o preço: uma torre por uma dama.",
+        "en": "With the king on f8, the knight on e6 attacks the king and the loose queen on g5. The rook was the price: a rook for a queen."
       }
     },
     {
@@ -79,8 +79,8 @@
         "en": "You play Black. Here the bishop delivers the double blow."
       },
       "explain": {
-        "pt": "Com o rei em e3, o bispo em g5 dá xeque e ataca a torre de h6.",
-        "en": "With the king on e3, the bishop on g5 gives check and attacks the h6 rook."
+        "pt": "Com o rei em e3, o bispo em g5 dá xeque e ataca a torre de h6 na mesma diagonal. A torre voltou com lucro: você ficou com um bispo a mais.",
+        "en": "With the king on e3, the bishop on g5 gives check and attacks the rook on h6 on the same diagonal. You got the rook back with interest: a bishop up."
       }
     },
     {
@@ -91,12 +91,12 @@
       },
       "options": [
         {
-          "pt": "Sacrificar e ver o que acontece",
-          "en": "Sacrifice and see what happens"
+          "pt": "Sacrificar com xeque e só depois procurar o que apareceu na posição",
+          "en": "Sacrifice with check and only then look for what turned up on the board"
         },
         {
-          "pt": "Esperar o rei andar sozinho",
-          "en": "Wait for the king to move by itself"
+          "pt": "Esperar o rei andar sozinho até a casa do garfo",
+          "en": "Wait for the king to walk into the fork by itself"
         },
         {
           "pt": "Imaginar o garfo, ver onde o rei teria que estar, achar a captura que o leva lá",
@@ -191,12 +191,12 @@
       },
       "options": [
         {
-          "pt": "O golpe falha, a menos que o peão esteja cravado",
-          "en": "The idea fails, unless the pawn is pinned"
+          "pt": "O golpe falha, salvo se o peão estiver cravado",
+          "en": "The trick fails, unless the pawn is pinned"
         },
         {
-          "pt": "Joga-se assim mesmo",
-          "en": "Play it anyway"
+          "pt": "O golpe funciona do mesmo jeito, porque o xeque obriga o rei a sair primeiro",
+          "en": "The trick works anyway, because the check forces the king to move first"
         },
         {
           "pt": "O peão não importa",
@@ -205,8 +205,8 @@
       ],
       "answer": 0,
       "explain": {
-        "pt": "Confira a casa final antes de entregar a primeira peça.",
-        "en": "Check the final square before giving up the first piece."
+        "pt": "O peão captura o cavalo e você perde duas peças. Confira a casa final antes de entregar a primeira.",
+        "en": "The pawn captures the knight and you lose two pieces. Check the final square before giving up the first one."
       }
     }
   ]
