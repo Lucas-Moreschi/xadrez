@@ -121,6 +121,9 @@ export const en: Record<MessageKey, string> = {
   'settings.data': 'Your games and settings are stored on this device. If you sign in to an account, they also go to the app’s server.',
   'settings.source': 'This app is free software under the GPL-3.0 or later license.',
   'settings.sourceLink': 'View the code on GitHub',
+  'rescue.title': 'This screen did not open',
+  'rescue.text': 'Reload the page to try again. If it keeps happening, check your internet connection. Everything already saved is still there.',
+  'rescue.reload': 'Reload',
   'settings.credits':
     'Chess engine: Stockfish. Board: chessground, by Lichess. Both are free software under the GPL license. Fonts: Figtree, Zilla Slab and Kalam, under the OFL license.',
 };

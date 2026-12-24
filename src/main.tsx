@@ -5,6 +5,7 @@ import { registerSW } from 'virtual:pwa-register';
 import './styles/app.css';
 import './styles/sala.css';
 import './styles/cartas.css';
+import { Rescue } from './components/Rescue';
 import { Shell } from './components/Shell';
 import { AnalysisBoard } from './pages/AnalysisBoard';
 import { GameViewer } from './pages/GameViewer';
@@ -60,6 +61,7 @@ createRoot(document.getElementById('root')!).render(
     <SettingsProvider>
       <HashRouter>
         <Shell>
+          <Rescue>
           <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -91,6 +93,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="/ajustes" element={<Settings />} />
           </Routes>
           </Suspense>
+          </Rescue>
         </Shell>
       </HashRouter>
     </SettingsProvider>

@@ -5,6 +5,7 @@ import { useProfile } from '../storage/profile';
 import { AreaHelp, areaOf } from './AreaHelp';
 import { Avatar } from './Avatar';
 import { arrive } from './motion';
+import { Boundary } from './Rescue';
 
 const icons: Record<string, ReactNode> = {
   play: (
@@ -89,6 +90,7 @@ const readSeen = (): string[] => {
   }
 };
 // Traz o curso inteiro junto: carrega depois, sem atrasar a primeira tela.
+
 const AchievementToast = lazy(() => import('./AchievementToast'));
 
 /** Sem escolha feita, começa fixa quando a janela tem largura para ela e para o tabuleiro. */
@@ -220,9 +222,11 @@ export function Shell({ children }: { children: ReactNode }) {
         {area && open && <AreaHelp area={area} onClose={() => setOpen(false)} />}
         {children}
       </main>
-      <Suspense>
-        <AchievementToast />
-      </Suspense>
+      <Boundary fallback={null}>
+        <Suspense>
+          <AchievementToast />
+        </Suspense>
+      </Boundary>
     </div>
   );
 }

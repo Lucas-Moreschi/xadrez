@@ -120,6 +120,9 @@ export const pt = {
   'settings.data': 'Suas partidas e ajustes ficam guardados neste aparelho. Se você entrar numa conta, vão também para o servidor do app.',
   'settings.source': 'O Xadrez é software livre, sob a licença GPL-3.0 ou mais nova.',
   'settings.sourceLink': 'Ver o código no GitHub',
+  'rescue.title': 'Esta tela não abriu',
+  'rescue.text': 'Recarregue a página para tentar de novo. Se continuar, veja se há internet. O que já foi salvo continua guardado.',
+  'rescue.reload': 'Recarregar',
   'settings.credits':
     'Motor de xadrez: Stockfish. Tabuleiro: chessground, do Lichess. Os dois são software livre sob a licença GPL. Fontes: Figtree, Zilla Slab e Kalam, sob a licença OFL.',
 } as const;
