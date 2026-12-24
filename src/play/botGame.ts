@@ -29,6 +29,8 @@ export interface GameConfig {
   blindfold?: boolean;
   /** jogar com ajuda: dica de lance e aviso de peça em perigo (a partida não vale rating) */
   assisted?: boolean;
+  /** primeira partida guiada: orientações curtas durante a partida (sem relógio e sem rating) */
+  guided?: boolean;
   /** contra amigo: o tabuleiro fica parado em vez de virar para quem está na vez */
   fixedBoard?: boolean;
   /** contra amigo: nomes de quem joga de brancas e de pretas */
@@ -37,7 +39,8 @@ export interface GameConfig {
 
 /** Como a partida mexeu no rating do jogador contra bots. */
 export interface RatingChange {
-  rhythm: 'bullet' | 'blitz' | 'rapid' | 'classical';
+  /** "none": pontuação própria das partidas sem relógio */
+  rhythm: 'none' | 'bullet' | 'blitz' | 'rapid' | 'classical';
   before: number;
   after: number;
   botRating: number;
@@ -66,11 +69,13 @@ export interface BotGameState {
   /** às cegas: quantas vezes a pessoa espiou as peças */
   peeks?: number;
   rating?: RatingChange | null;
+  /** partida guiada: orientações que a pessoa já fechou ("all": todas) */
+  closedTips?: string[];
 }
 
 export type BotGameAction =
   | { type: 'configure'; config: GameConfig }
-  | { type: 'start'; userColor: Side; now: number }
+  | { type: 'start'; userColor: Side; now: number; config?: GameConfig }
   /** `ply` é quantos lances já tinham sido jogados quando o lance foi escolhido; se mudou, o lance é descartado */
   | { type: 'move'; move: MoveInput; ply: number; now: number }
   | { type: 'undo' }
@@ -83,6 +88,11 @@ export type BotGameAction =
   | { type: 'fixBoard'; fixed: boolean }
   | { type: 'flag'; now: number }
   | { type: 'setup' }
+  /** o app ficou parado (celular bloqueado) na vez do bot: esse tempo não é dele */
+  | { type: 'pause'; ms: number }
+  | { type: 'closeTip'; id: string }
+  /** troca tudo pelo que está guardado: esta aba passou a mostrar a partida de outra */
+  | { type: 'load'; state: BotGameState }
   | { type: 'saved'; id: string; rating?: RatingChange | null };
 
 export function initialState(config: GameConfig = DEFAULT_CONFIG): BotGameState {
@@ -130,6 +140,9 @@ function startClock(state: BotGameState, now: number): ClockState | null {
   return clock && firstToMove(state) === 'b' ? { ...clock, active: 'b' } : clock;
 }
 
+/** O relógio está correndo para uma pessoa? Para ela o tempo não para, nem com o app fechado. */
+const personOnClock = (state: BotGameState): boolean => againstFriend(state) || state.clock?.active === state.userColor;
+
 function finish(state: BotGameState, outcome: Outcome, now: number): BotGameState {
   return { ...state, phase: 'over', outcome, clock: state.clock ? stopClock(state.clock, now) : null };
 }
@@ -139,13 +152,15 @@ export function botGameReducer(state: BotGameState, action: BotGameAction): BotG
     case 'configure':
       return state.phase === 'setup' ? { ...state, config: action.config } : state;
 
-    case 'start':
+    case 'start': {
+      const config = action.config ?? state.config;
       return {
         ...state,
+        config,
         phase: 'playing',
         userColor: action.userColor,
         moves: [],
-        clock: startClock(state, action.now),
+        clock: startClock({ ...state, config, moves: [] }, action.now),
         clocks: [],
         outcome: null,
         startedAt: action.now,
@@ -153,7 +168,9 @@ export function botGameReducer(state: BotGameState, action: BotGameAction): BotG
         undone: false,
         peeks: 0,
         rating: null,
+        closedTips: [],
       };
+    }
 
     case 'move': {
       if (state.phase !== 'playing' || action.ply !== state.moves.length) return state;
@@ -193,7 +210,7 @@ export function botGameReducer(state: BotGameState, action: BotGameAction): BotG
       return state.phase === 'playing' ? finish(state, win(other(againstFriend(state) ? sideToMove(state) : state.userColor), 'resign'), action.now) : state;
 
     case 'abort':
-      return canAbort(state) ? { ...initialState(state.config), userColor: state.userColor } : state;
+      return canAbort(state) ? { ...initialState({ ...state.config, guided: undefined }), userColor: state.userColor } : state;
 
     case 'draw':
       return state.phase === 'playing' && action.ply === state.moves.length ? finish(state, draw('agreement'), action.now) : state;
@@ -209,31 +226,45 @@ export function botGameReducer(state: BotGameState, action: BotGameAction): BotG
     }
 
     case 'setup':
-      return { ...initialState(state.config), userColor: state.userColor };
+      return { ...initialState({ ...state.config, guided: undefined }), userColor: state.userColor };
+
+    case 'pause':
+      return state.phase === 'playing' && state.clock?.since && !personOnClock(state) ? { ...state, clock: { ...state.clock, since: state.clock.since + action.ms } } : state;
+
+    case 'closeTip':
+      return { ...state, closedTips: [...(state.closedTips ?? []), action.id] };
+
+    case 'load':
+      return action.state;
 
     case 'saved':
       return state.phase === 'over' ? { ...state, savedId: action.id, rating: action.rating ?? null } : state;
   }
 }
 
-const STORAGE_KEY = 'xadrez.partida-atual';
+export const STORAGE_KEY = 'xadrez.partida-atual';
 
-export function persistBotGame(state: BotGameState) {
+export function persistBotGame(state: BotGameState, now = Date.now()) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, savedAt: now }));
   } catch {
     // Sem espaço ou em modo privado: a partida só não sobrevive a um recarregamento.
   }
 }
 
-/** Restaura a partida em andamento ao reabrir o app. O tempo com o app fechado não é descontado. */
+/**
+ * Restaura a partida em andamento ao reabrir o app. Na vez da pessoa o relógio continuou correndo, como numa partida
+ * de verdade: recarregar não devolve tempo. Na vez do bot ele recomeça o lance, porque com o app fechado ele não pensa.
+ */
 export function restoreBotGame(now: number): BotGameState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const saved = JSON.parse(raw) as BotGameState;
-      replay(saved.moves, saved.config.startFen); // lança erro se os lances salvos não fizerem sentido
-      return { ...saved, clock: saved.clock ? resumeClock(saved.clock, now) : null };
+      const { savedAt, ...state } = JSON.parse(raw) as BotGameState & { savedAt?: number };
+      replay(state.moves, state.config.startFen); // lança erro se os lances salvos não fizerem sentido
+      if (!state.clock) return state;
+      // Sem `savedAt` é uma partida de antes desta regra: retoma do jeito antigo, sem descontar nada.
+      return savedAt && personOnClock(state) ? state : { ...state, clock: resumeClock(state.clock, now) };
     }
   } catch {
     // dado corrompido: começa do zero

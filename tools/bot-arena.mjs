@@ -1,14 +1,15 @@
 // Passo 4 da calibração: partidas automáticas entre dois bots, para medir a distância real entre eles.
 // Uso: node tools/bot-arena.mjs <rating A> <rating B> [partidas]   (ratings na escala do blitz do Lichess)
-// Acrescenta uma linha em tools/data/arena.jsonl com o placar.
+// Acrescenta uma linha com o placar em tools/data/arena.jsonl, ou em outro arquivo da pasta com --saida=nome.jsonl.
 import { appendFileSync, readFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
-import { chesscomToLichess, chooseMove, paramsFor, phaseOfFen, pickDepth, skillFor } from '../src/bots/brain.ts';
+import { chesscomToLichess, decide, eloFor, lichessToChesscom, paramsFor, skillFor } from '../src/bots/brain.ts';
 import { startEngine } from './lib/engine.mjs';
 
 const [ratingA, ratingB] = [Number(process.argv[2]), Number(process.argv[3])];
 const games = Number(process.argv[4] ?? 100);
-const MAX_PLIES = 300;
+// Longe o bastante para as regras do xadrez (50 lances, repetição) acabarem a partida antes. Quem não deu mate não ganhou.
+const MAX_PLIES = 600;
 
 const fit = JSON.parse(readFileSync(new URL('../src/bots/fit.json', import.meta.url), 'utf8')).rows;
 const books = JSON.parse(readFileSync(new URL('./data/human-books.json', import.meta.url), 'utf8'));
@@ -37,7 +38,6 @@ async function play(white, black) {
   const chess = new Chess();
   const sides = { w: white, b: black };
   await engine.newGame();
-  let lastCp = 0;
   while (!chess.isGameOver() && chess.history().length < MAX_PLIES) {
     const side = sides[chess.turn()];
     const san = bookMove(side.book, chess.history());
@@ -50,28 +50,33 @@ async function play(white, black) {
       }
     }
     const fen = chess.fen();
-    const legal = chess.moves().length;
-    const depth = pickDepth(side.params.depth, Math.random);
-    const { lines } = await engine.analyse(fen, { depth, multipv: Math.min(legal, 80) });
-    const uci = chooseMove(lines, side.params.temp[phaseOfFen(fen)], Math.random) ?? lines[0]?.move;
-    if (!uci) break;
-    const best = lines[0];
-    lastCp = (chess.turn() === 'w' ? 1 : -1) * (best.mate !== undefined ? Math.sign(best.mate) * 10000 : best.cp);
+    const past = chess.history({ verbose: true });
+    const choice = await decide(
+      {
+        fen,
+        rating: side.rating,
+        params: side.params,
+        legal: chess.moves({ verbose: true }).map((move) => ({ uci: move.from + move.to + (move.promotion ?? ''), after: move.after })),
+        history: [past[0]?.before ?? fen, ...past.map((move) => move.after)],
+        random: Math.random,
+      },
+      async (depth, multipv) => (await engine.analyse(fen, { depth, multipv })).lines,
+    );
+    if (!choice) break;
+    const { uci } = choice;
     chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
   }
   if (chess.isCheckmate()) return chess.turn() === 'w' ? 0 : 1;
-  if (chess.isGameOver()) return 0.5;
-  // Passou do limite de lances: quem está muito à frente leva.
-  return lastCp > 400 ? 1 : lastCp < -400 ? 0 : 0.5;
+  return 0.5;
 }
 
 // Com --escada os números são ratings do Chess.com e os bots jogam como no app, já com a escala aplicada.
 const ladder = process.argv.includes('--escada');
-const scale = ladder ? JSON.parse(readFileSync(new URL('../src/bots/scale.json', import.meta.url), 'utf8')).scale : null;
+const { scale } = JSON.parse(readFileSync(new URL('../src/bots/scale.json', import.meta.url), 'utf8'));
 const make = (rating) =>
   ladder
-    ? { params: paramsFor(skillFor(chesscomToLichess(rating), scale), fit), book: bookFor(chesscomToLichess(rating)) }
-    : { params: paramsFor(rating, fit), book: bookFor(rating) };
+    ? { rating, params: paramsFor(skillFor(chesscomToLichess(rating), scale), fit), book: bookFor(chesscomToLichess(rating)) }
+    : { rating: lichessToChesscom(eloFor(rating, scale)), params: paramsFor(rating, fit), book: bookFor(rating) };
 const a = make(ratingA);
 const b = make(ratingB);
 let score = 0;
@@ -88,7 +93,8 @@ const share = score / games;
 const clamped = Math.max(0.01, Math.min(0.99, share));
 const elo = Math.round(-400 * Math.log10(1 / clamped - 1));
 const line = { a: ratingA, b: ratingB, games, score, draws, share: +share.toFixed(3), elo, seconds: Math.round((Date.now() - started) / 1000) };
-appendFileSync(new URL(ladder ? './data/ladder.jsonl' : './data/arena.jsonl', import.meta.url), JSON.stringify(line) + '\n');
+const output = process.argv.find((arg) => arg.startsWith('--saida='))?.slice(8) ?? (ladder ? 'ladder.jsonl' : 'arena.jsonl');
+appendFileSync(new URL(`./data/${output}`, import.meta.url), JSON.stringify(line) + '\n');
 console.log(JSON.stringify(line));
 engine.quit();
 process.exit(0);

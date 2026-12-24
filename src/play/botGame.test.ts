@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { botGameReducer, initialState, isUserTurn, undoPlies, type BotGameAction, type BotGameState } from './botGame';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { timeLeft } from '../chess/clock';
+import { GUIDED_GAME } from './guide';
+import { botGameReducer, initialState, isUserTurn, persistBotGame, restoreBotGame, STORAGE_KEY, undoPlies, type BotGameAction, type BotGameState } from './botGame';
 
 const run = (state: BotGameState, ...actions: BotGameAction[]) => actions.reduce(botGameReducer, state);
 const move = (from: string, to: string, ply: number, now = 0): BotGameAction => ({
@@ -100,5 +102,50 @@ describe('partida contra o bot', () => {
     const start = run(initialState(), { type: 'start', userColor: 'w', now: 0 }, move('e2', 'e4', 0));
     expect(botGameReducer(start, { type: 'draw', ply: 0, now: 1 })).toBe(start);
     expect(botGameReducer(start, { type: 'draw', ply: 1, now: 1 }).outcome).toEqual({ result: '1/2-1/2', reason: 'agreement', winner: null });
+  });
+});
+
+describe('relógio com o app fechado', () => {
+  const box = new Map<string, string>();
+  vi.stubGlobal('localStorage', { getItem: (key: string) => box.get(key) ?? null, setItem: (key: string, value: string) => void box.set(key, value) });
+  afterEach(() => box.clear());
+
+  const timed = initialState({ color: 'w', level: 3, timeControl: '5+0', bot: 'b250' });
+  const mine = run(timed, { type: 'start', userColor: 'w', now: 1000 });
+  const bots = run(mine, move('e2', 'e4', 0, 2000));
+
+  it('na vez da pessoa o tempo continua correndo', () => {
+    persistBotGame(mine, 3000);
+    const back = restoreBotGame(63_000);
+    expect(timeLeft(back.clock!, 'w', 63_000)).toBe(timeLeft(mine.clock!, 'w', 63_000));
+    expect(timeLeft(back.clock!, 'w', 63_000)).toBeLessThan(5 * 60_000);
+  });
+  it('fechar o app na vez do bot não vira vitória grátis', () => {
+    persistBotGame(bots, 3000);
+    const later = 60 * 60_000;
+    const back = restoreBotGame(later);
+    expect(timeLeft(back.clock!, 'b', later)).toBeGreaterThan(4 * 60_000);
+    expect(run(back, { type: 'flag', now: later }).phase).toBe('playing');
+  });
+  it('o tempo parado na vez do bot é devolvido, na vez da pessoa não', () => {
+    const now = 602_000;
+    expect(run(bots, { type: 'flag', now }).phase).toBe('over');
+    expect(run(bots, { type: 'pause', ms: 590_000 }, { type: 'flag', now }).phase).toBe('playing');
+    expect(run(mine, { type: 'pause', ms: 590_000 }, { type: 'flag', now }).phase).toBe('over');
+  });
+  it('partida guardada antes desta regra abre sem descontar tempo', () => {
+    box.set(STORAGE_KEY, JSON.stringify(mine));
+    const later = 60 * 60_000;
+    expect(timeLeft(restoreBotGame(later).clock!, 'w', later)).toBeGreaterThan(4 * 60_000);
+  });
+});
+
+describe('partida guiada', () => {
+  it('começa com as orientações abertas e não contamina a próxima partida', () => {
+    const state = run(initialState(), { type: 'start', userColor: 'w', now: 0, config: GUIDED_GAME }, { type: 'closeTip', id: 'move' });
+    expect(state.config).toMatchObject({ guided: true, timeControl: 'none', bot: 'b250' });
+    expect(state.closedTips).toEqual(['move']);
+    expect(run(state, { type: 'setup' }).config.guided).toBeUndefined();
+    expect(run(state, { type: 'abort' }).config.guided).toBeUndefined();
   });
 });

@@ -57,6 +57,28 @@ describe('relógio', () => {
   });
 });
 
+describe('PGN que vem de fora', () => {
+  it('aspas no nome não estragam a partida guardada', () => {
+    const pgn = buildPgn(['e4', 'e5'], { White: 'Ana "Rainha" Lima', Black: 'Beto', Result: '*' });
+    expect(parsePgn(pgn).headers.White).toBe("Ana 'Rainha' Lima");
+  });
+  it('guarda a peça da promoção', () => {
+    const pgn = buildPgn(['c8=R'], { FEN: '8/k1P5/8/K7/8/8/8/8 w - - 0 1' });
+    expect(parsePgn(pgn).moves[0]).toMatchObject({ from: 'c7', to: 'c8', promotion: 'r' });
+  });
+  it('dois comentários no mesmo lance', () => {
+    const { moves } = parsePgn('1. e4 {[%clk 0:02:58.9]} {bom lance} e5 *');
+    expect(moves.map((move) => move.san)).toEqual(['e4', 'e5']);
+    expect(moves[0].clock).toBe(178.9);
+  });
+  it('separa partidas sem linha em branco ou sem cabeçalho', () => {
+    expect(splitPgn('[White "A"]\n1. e4 e5 1-0\n[White "B"]\n1. d4 d5 0-1')).toHaveLength(2);
+    expect(splitPgn('1. e4 e5 1-0\n1. d4 d5 0-1\n\n1. c4 *')).toEqual(['1. e4 e5 1-0', '1. d4 d5 0-1', '1. c4 *']);
+    expect(splitPgn('[White "A"]\r\n\r\n1. e4 e5\r\n2. Nf3 1-0\r\n\r\n[White "B"]\r\n\r\n1. d4 *')).toHaveLength(2);
+    expect(splitPgn('1. e4 {\n\n[%clk 0:01:00]} e5 1-0')).toHaveLength(1);
+  });
+});
+
 describe('regras', () => {
   it('lista os destinos legais', () => {
     const dests = destsOf(new Chess());

@@ -1,6 +1,6 @@
 import type { Chess, Move } from 'chess.js';
 import { getEngine } from '../engine/uci';
-import { chesscomToLichess, chooseMove, paramsFor, phaseOfFen, pickDepth, skillFor, type BotParams, type FitRow, type Phase } from './brain';
+import { chesscomToLichess, decide, paramsFor, phaseOfFen, skillFor, type BotParams, type FitRow, type Phase } from './brain';
 import fit from './fit.json';
 import type { Bot, Style } from './ladder';
 import scale from './scale.json';
@@ -143,19 +143,27 @@ export async function chooseBotMove({ bot, chess, history, fromStart, clock, sig
     if (move) return { uci: move.from + move.to + (move.promotion ?? ''), think: thinkTime('open', clock, history.length < 6, random) };
   }
 
-  const params = paramsOf(bot);
-  // No apuro de tempo a pessoa vê menos e erra mais.
-  const rushed = clock !== null && clock.remaining < 10_000;
-  const depth = Math.max(1, pickDepth(params.depth, random) - (rushed ? 1 : 0));
-  const result = await getEngine('play').search(fen, { depth, multipv: Math.min(legal.length, 80) }, signal);
-  if (!result || result.lines.length === 0) return null;
-  const temp = params.temp[phase] * (rushed ? 1.3 : 1);
-  const uci = chooseMove(result.lines, temp, random, styleBias(bot.style, chess)) ?? result.bestmove;
+  const past = chess.history({ verbose: true });
+  const choice = await decide(
+    {
+      fen,
+      rating: bot.rating,
+      params: paramsOf(bot),
+      legal: legal.map((move) => ({ uci: move.from + move.to + (move.promotion ?? ''), after: move.after })),
+      history: [past[0]?.before ?? fen, ...past.map((move) => move.after)],
+      random,
+      bias: styleBias(bot.style, chess),
+      rushed: clock !== null && clock.remaining < 10_000,
+    },
+    async (depth, multipv) => (await getEngine('play').search(fen, { depth, multipv }, signal))?.lines ?? null,
+  );
+  if (!choice) return null;
+  const { uci } = choice;
 
   // Lance "óbvio" (recaptura ou única boa opção) sai rápido.
-  const [first, second] = result.lines;
+  const [first, second] = choice.lines;
   const gap = second ? Math.abs((first.cp ?? 0) - (second.cp ?? 0)) : 1000;
-  const last = chess.history({ verbose: true }).at(-1);
+  const last = past.at(-1);
   const recapture = last?.isCapture() === true && uci.slice(2, 4) === last.to;
   return { uci, think: thinkTime(phase, clock, recapture || (uci === first.move && gap > 250), random) };
 }

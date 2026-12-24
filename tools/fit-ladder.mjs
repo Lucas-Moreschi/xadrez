@@ -1,5 +1,5 @@
 // Transforma os resultados do torneio entre bots (tools/data/arena.jsonl) numa escala de força.
-// Uso: node tools/fit-ladder.mjs   -> grava src/bots/scale.json
+// Uso: node tools/fit-ladder.mjs [arquivo de tools/data] [--conferir]   -> grava src/bots/scale.json (--conferir só mostra)
 //
 // "ajuste" é o número que escolhe os parâmetros do bot (a faixa do Lichess cujos erros ele imita).
 // "elo" é quanto aquele bot vale de verdade contra os outros. A âncora é a faixa 900 do Lichess
@@ -7,7 +7,15 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const ANCHOR = 900;
-const rows = readFileSync(new URL('./data/arena.jsonl', import.meta.url), 'utf8').trim().split('\n').map((line) => JSON.parse(line));
+const file = process.argv.slice(2).find((arg) => !arg.startsWith('--')) ?? 'arena.jsonl';
+// O mesmo par pode ter jogado em várias rodadas: soma tudo.
+const pairs = new Map();
+for (const line of readFileSync(new URL(`./data/${file}`, import.meta.url), 'utf8').trim().split('\n')) {
+  const { a, b, games, score } = JSON.parse(line);
+  const pair = pairs.get(`${a} ${b}`) ?? { a, b, games: 0, score: 0 };
+  pairs.set(`${a} ${b}`, { a, b, games: pair.games + games, score: pair.score + score });
+}
+const rows = [...pairs.values()].sort((x, y) => x.a - y.a || x.b - y.b);
 const skills = [...new Set(rows.flatMap((row) => [row.a, row.b]))].sort((x, y) => x - y);
 const index = new Map(skills.map((skill, i) => [skill, i]));
 const elo = skills.map((skill) => skill * 0.6);
@@ -41,8 +49,8 @@ for (let i = 1; i < scale.length; i++) scale[i].elo = Math.max(scale[i].elo, sca
 console.log('ajuste -> elo');
 for (const row of scale) console.log(String(row.skill).padStart(6), String(row.elo).padStart(6));
 console.log('\npares: medido x escala');
-for (const { a, b, games, score, share } of rows) {
+for (const { a, b, games, score } of rows) {
   const e = expected(scale[index.get(a)].elo - scale[index.get(b)].elo);
-  console.log(`${a} x ${b}`.padEnd(13), `${games} partidas`, `medido ${(share * 100).toFixed(0)}%`, `escala ${(e * 100).toFixed(0)}%`, `(${score})`);
+  console.log(`${a} x ${b}`.padEnd(13), `${games} partidas`, `medido ${((score / games) * 100).toFixed(0)}%`, `escala ${(e * 100).toFixed(0)}%`, `(${score})`);
 }
-writeFileSync(new URL('../src/bots/scale.json', import.meta.url), `${JSON.stringify({ note: 'Gerado por tools/fit-ladder.mjs a partir do torneio entre bots. Não editar à mão.', anchor: ANCHOR, games: rows.reduce((sum, row) => sum + row.games, 0), scale }, null, 1)}\n`);
+if (!process.argv.includes('--conferir')) writeFileSync(new URL('../src/bots/scale.json', import.meta.url), `${JSON.stringify({ note: 'Gerado por tools/fit-ladder.mjs a partir do torneio entre bots. Não editar à mão.', anchor: ANCHOR, games: rows.reduce((sum, row) => sum + row.games, 0), scale }, null, 1)}\n`);

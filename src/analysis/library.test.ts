@@ -83,6 +83,9 @@ describe('filtros da lista de partidas', () => {
   it('lance brilhante do adversário não conta como seu', () => {
     expect(ids({ kind: 'brilliant' })).toBe('ad');
     expect(countOf(games[1], 'brilliant')).toBe(0);
+    // Resumo guardado antes de existir a "chance perdida"
+    const { miss: _, ...old } = none;
+    expect(countOf(make('v', { digest: { fen: '', counts: { w: old, b: old } as never } }), 'miss')).toBe(0);
     expect(ids({ kind: 'brilliant', sort: 'moves' })).toBe('da');
   });
 

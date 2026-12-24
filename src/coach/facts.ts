@@ -3,6 +3,8 @@ import type { GameAnalysis, GameReview, MoveReview } from '../analysis/review';
 import { formatEval, winFor, type PositionEval } from '../analysis/score';
 import { uciToMove } from '../chess/game';
 import type { ParsedGame } from '../chess/pgn';
+import { moveNumberOf } from '../chess/position';
+import type { Side } from '../chess/clock';
 import type { SavedGame } from '../storage/games';
 
 // O treinador não calcula nada: ele recebe os fatos que o motor já calculou aqui no aparelho
@@ -40,10 +42,12 @@ export function lineSan(fen: string, pv: readonly string[] | undefined, max = 6)
 }
 
 const fenAt = (parsed: ParsedGame, ply: number) => (ply === 0 ? parsed.startFen : parsed.moves[ply - 1].fen);
+/** De que lado a pessoa jogou, para o treinador não falar de um lance do adversário como se fosse dela. */
+const playerOf = (side: Side | undefined) => (side ? (side === 'w' ? 'White' : 'Black') : 'unknown (do not assume either side is the player)');
 const evalText = (position: PositionEval | undefined) => (position ? formatEval(position) : undefined);
 
 /** Fatos sobre um lance jogado: a posição antes dele, o que o motor preferia e o que acontece depois. */
-export function moveFacts(parsed: ParsedGame, analysis: GameAnalysis, review: GameReview, ply: number) {
+export function moveFacts(parsed: ParsedGame, analysis: GameAnalysis, review: GameReview, ply: number, player?: Side) {
   const move = review.moves[ply - 1];
   const before = analysis.positions[ply - 1];
   const after = analysis.positions[ply];
@@ -51,8 +55,9 @@ export function moveFacts(parsed: ParsedGame, analysis: GameAnalysis, review: Ga
   const fenAfter = fenAt(parsed, ply);
   return {
     positionBeforeMove: { fen: fenBefore, ...pieceList(fenBefore) },
+    player: playerOf(player),
     mover: move.side === 'w' ? 'White' : 'Black',
-    moveNumber: Math.ceil(ply / 2),
+    moveNumber: moveNumberOf(parsed.startFen, ply).number,
     played: move.san,
     classification: move.class,
     phase: move.phase,
@@ -69,13 +74,14 @@ export function moveFacts(parsed: ParsedGame, analysis: GameAnalysis, review: Ga
 }
 
 /** Fatos sobre a posição atual, para perguntas livres. */
-export function positionFacts(parsed: ParsedGame, analysis: GameAnalysis, review: GameReview, ply: number) {
+export function positionFacts(parsed: ParsedGame, analysis: GameAnalysis, review: GameReview, ply: number, player?: Side) {
   const fen = fenAt(parsed, ply);
   const here = analysis.positions[ply];
   return {
     position: { fen, ...pieceList(fen) },
+    player: playerOf(player),
     sideToMove: fen.split(' ')[1] === 'w' ? 'White' : 'Black',
-    moveNumber: Math.floor(ply / 2) + 1,
+    moveNumber: moveNumberOf(parsed.startFen, ply + 1).number,
     opening: review.opening?.name.en,
     eval: evalText(here),
     engineBest: lineSan(fen, here?.pv, 1)[0],
@@ -100,7 +106,7 @@ export function gameFacts(game: SavedGame, parsed: ParsedGame, analysis: GameAna
     .map((move) => {
       const fenBefore = fenAt(parsed, move.ply - 1);
       return {
-        moveNumber: Math.ceil(move.ply / 2),
+        moveNumber: moveNumberOf(parsed.startFen, move.ply).number,
         mover: move.side === 'w' ? 'White' : 'Black',
         played: move.san,
         classification: move.class,
@@ -114,7 +120,7 @@ export function gameFacts(game: SavedGame, parsed: ParsedGame, analysis: GameAna
       };
     });
   const summary = (side: 'w' | 'b') => ({
-    accuracy: Math.round(review[side].accuracy),
+    accuracy: review[side].accuracy === null ? undefined : Math.round(review[side].accuracy),
     blunders: review[side].counts.blunder,
     mistakes: review[side].counts.mistake,
     inaccuracies: review[side].counts.inaccuracy,
@@ -125,7 +131,7 @@ export function gameFacts(game: SavedGame, parsed: ParsedGame, analysis: GameAna
     },
   });
   return {
-    player: mine ? (mine === 'w' ? 'White' : 'Black') : 'unknown (comment on both sides)',
+    player: mine ? playerOf(mine) : 'unknown (comment on both sides)',
     result: game.result,
     endedBy: game.reason,
     opening: review.opening?.name.en,

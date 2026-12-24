@@ -2,7 +2,7 @@ import { Chess } from 'chess.js';
 import { identifyOpening } from '../chess/openings';
 import { parsePgn, type ParsedGame } from '../chess/pgn';
 import { parseTimeControl } from '../progress/timing';
-import { getGame, saveGame, type GameDigest, type SavedGame } from '../storage/games';
+import { getGame, updateGame, type GameDigest, type SavedGame } from '../storage/games';
 import type { GameReview, MoveClass } from './review';
 import { REVIEW_RULES, reviewGame } from './review';
 import { loadAnalysis } from './runner';
@@ -17,6 +17,14 @@ export function digestOf(parsed: ParsedGame, review: GameReview | null): GameDig
     ...(review ? { counts: { w: review.w.counts, b: review.b.counts }, rules: REVIEW_RULES } : {}),
   };
 }
+
+const round = (value: number | null) => (value === null ? null : Math.round(value * 10) / 10);
+
+/** O que a partida guarda da análise: a precisão de cada lado e o resumo. */
+export const summaryOf = (parsed: ParsedGame, review: GameReview): Pick<SavedGame, 'accuracy' | 'digest'> => ({
+  accuracy: { w: round(review.w.accuracy), b: round(review.b.accuracy) },
+  digest: digestOf(parsed, review),
+});
 
 /** A contagem foi feita com as regras de hoje? */
 export const upToDate = (game: SavedGame) => game.digest?.counts !== undefined && game.digest.rules === REVIEW_RULES;
@@ -36,7 +44,8 @@ export async function fillDigests(games: readonly SavedGame[], onBatch: () => vo
       const parsed = parsePgn(game.pgn);
       const complete = analysis && analysis.positions.length === parsed.moves.length + 1;
       if (game.digest && !complete) continue;
-      await saveGame({ ...game, digest: digestOf(parsed, complete ? reviewGame(parsed, analysis) : null) });
+      const summary = complete ? summaryOf(parsed, reviewGame(parsed, analysis)) : { digest: digestOf(parsed, null) };
+      await updateGame(id, (now) => (incomplete(now) ? { ...now, ...summary } : now));
       if (++changed % 15 === 0) onBatch();
     } catch {
       // PGN ilegível: o cartão fica sem tabuleiro
@@ -58,7 +67,9 @@ export function outcomeOf(game: SavedGame): Outcome | null {
 export function countOf(game: SavedGame, kind: MoveClass): number {
   const counts = game.digest?.counts;
   if (!counts) return 0;
-  return game.userColor ? counts[game.userColor][kind] : counts.w[kind] + counts.b[kind];
+  // contagem de antes de a classe existir não traz a chave
+  const of = (side: 'w' | 'b') => counts[side][kind] ?? 0;
+  return game.userColor ? of(game.userColor) : of('w') + of('b');
 }
 
 export const rhythmOfGame = (game: SavedGame): string | undefined => game.timeClass ?? parseTimeControl(/\[TimeControl "([^"]*)"\]/.exec(game.pgn)?.[1])?.rhythm;
@@ -87,7 +98,7 @@ export function filterGames(games: readonly SavedGame[], filter: GameFilter, wor
       (!kind || countOf(game, kind) > 0) &&
       (!text || words(game).some((word) => plain(word).includes(text))),
   );
-  const accuracy = (game: SavedGame) => (game.accuracy ? (game.userColor ? game.accuracy[game.userColor] : Math.max(game.accuracy.w, game.accuracy.b)) : -1);
+  const accuracy = (game: SavedGame) => (game.accuracy ? (game.userColor ? game.accuracy[game.userColor] : Math.max(game.accuracy.w ?? 0, game.accuracy.b ?? 0)) : null) ?? -1;
   if (filter.sort === 'old') return found.reverse();
   if (filter.sort === 'accuracy') return found.sort((a, b) => accuracy(b) - accuracy(a));
   if (filter.sort === 'moves' && kind) return found.sort((a, b) => countOf(b, kind) - countOf(a, kind));

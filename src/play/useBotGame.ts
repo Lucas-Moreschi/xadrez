@@ -11,11 +11,12 @@ import { getEngine } from '../engine/uci';
 import { translate } from '../i18n';
 import { logActivity } from '../progress/day';
 import { playMove, playSound } from '../sound';
-import { saveGame, type SavedGame } from '../storage/games';
-import { loadProfile, updateProfile } from '../storage/profile';
+import { getGame, saveGame, type SavedGame } from '../storage/games';
+import { loadProfile, updateProfile, type Profile, type Rating } from '../storage/profile';
 import { useSettings } from '../storage/settings';
 import { nextRating } from '../train/rating';
 import { pickPlanned } from './openingPlan';
+import { useGameOwner } from './owner';
 import {
   againstFriend,
   botGameReducer,
@@ -23,6 +24,7 @@ import {
   positionOf,
   restoreBotGame,
   sideToMove,
+  STORAGE_KEY,
   type BotGameState,
   type GameConfig,
   type RatingChange,
@@ -31,6 +33,8 @@ import {
 /** O bot só pensa em empate depois de dez lances de cada um, e só aceita se não estiver melhor. */
 const DRAW_PLIES = 20;
 const DRAW_WIN = 45;
+/** Sem sinal do app por mais que isto, ele estava parado (celular bloqueado), e não devagar. */
+const FROZEN_MS = 3000;
 
 export type EngineStatus = 'loading' | 'ready' | 'error';
 
@@ -41,10 +45,22 @@ export function isRated(state: Pick<BotGameState, 'config' | 'undone'>, bot: Bot
   return state.config.opponent !== 'friend' && bot !== undefined && !bot.max && !state.config.startFen && !state.config.opening && !state.config.blindfold && !state.config.assisted && !state.undone;
 }
 
-export const rhythmOf = (timeControl: string): RatingChange['rhythm'] => {
+export const rhythmOf = (timeControl: string): Exclude<RatingChange['rhythm'], 'none'> => {
   const category = categoryOf(findTimeControl(timeControl));
   return category === 'none' ? 'rapid' : category;
 };
+
+/**
+ * O rating da pessoa num ritmo, contra bots. Sem relógio a pontuação é outra, separada das Rápidas; quem já jogava
+ * antes dela existir continua do número que tinha.
+ */
+export function botRatingOf(profile: Profile, timeControl: string): Rating {
+  const site = (rhythm: 'bullet' | 'blitz' | 'rapid') => (profile.bots[rhythm].n === 0 && profile.siteRatings?.[rhythm] ? { r: profile.siteRatings[rhythm], n: 0 } : profile.bots[rhythm]);
+  if (findTimeControl(timeControl).minutes === 0) return profile.untimed ?? site('rapid');
+  const rhythm = rhythmOf(timeControl);
+  // Primeira partida no ritmo: parte do rating que a pessoa tem no Chess.com, se soubermos.
+  return rhythm === 'classical' ? profile.bots.classical : site(rhythm);
+}
 
 /** Atualiza o rating do jogador contra bots e, se ele tem rating conhecido no Chess.com, a calibração dos bots. */
 async function applyRating(state: BotGameState, bot: Bot): Promise<RatingChange> {
@@ -53,17 +69,24 @@ async function applyRating(state: BotGameState, bot: Bot): Promise<RatingChange>
   const botRating = shownRating(bot.rating, calibrationFor(calibrations, rhythm));
   const winner = state.outcome!.winner;
   const score = winner === null ? 0.5 : winner === state.userColor ? 1 : 0;
-  // Primeira partida no ritmo: parte do rating que a pessoa tem no Chess.com, se soubermos.
   const site = rhythm === 'classical' ? undefined : profile.siteRatings?.[rhythm];
-  const current = profile.bots[rhythm].n === 0 && site ? { r: site, n: 0 } : profile.bots[rhythm];
-  const next = nextRating(current, botRating, score);
-  await updateProfile((latest) => ({ bots: { ...latest.bots, [rhythm]: next.rating } }));
-  // Sem relógio a partida conta como rápida no rating, mas não serve para medir o bot nesse ritmo.
-  if (site && rhythm !== 'classical' && state.clock) await recordAnchor(rhythm, site, bot.rating, score);
-  return { rhythm, before: current.r, after: next.rating.r, botRating };
+  // A conta sai do perfil lido na hora de gravar: outra aba pode ter mudado o rating nesse meio tempo.
+  let change = { before: 0, after: 0, botRating };
+  await updateProfile((latest) => {
+    const current = botRatingOf(latest, state.config.timeControl);
+    const { rating } = nextRating(current, botRating, score);
+    change = { before: current.r, after: rating.r, botRating };
+    return state.clock ? { bots: { ...latest.bots, [rhythm]: rating } } : { untimed: rating };
+  });
+  if (!state.clock) return { rhythm: 'none', ...change };
+  if (site && rhythm !== 'classical') await recordAnchor(rhythm, site, bot.rating, score);
+  return { rhythm, ...change };
 }
 
-function toSavedGame(state: BotGameState, names: { you: string; white: string; black: string }, bot: Bot | undefined, botRating?: number): SavedGame {
+/** Roda uma vez só, mesmo com duas abas tentando ao mesmo tempo. */
+const alone = <T,>(name: string, task: () => Promise<T>): Promise<T> => (navigator.locks ? (navigator.locks.request(name, task) as Promise<T>) : task());
+
+export function toSavedGame(state: BotGameState, names: { you: string; white: string; black: string }, bot: Bot | undefined, botRating?: number): SavedGame {
   const tc = findTimeControl(state.config.timeControl);
   const friend = againstFriend(state);
   const opponent = bot?.name ?? '?';
@@ -96,6 +119,7 @@ function toSavedGame(state: BotGameState, names: { you: string; white: string; b
     userColor: friend ? undefined : state.userColor,
     botId: friend ? undefined : bot?.id,
     botRating: friend || bot?.max ? undefined : botRating,
+    ...(friend ? {} : { rated: isRated(state, bot) }),
     timeControl: tc.id,
     reason: state.outcome!.reason,
   };
@@ -107,12 +131,19 @@ export function useBotGame() {
   const [state, dispatch] = useReducer(botGameReducer, undefined, () => restoreBotGame(Date.now()));
   const [engineStatus, setEngineStatus] = useState<EngineStatus>('loading');
   const [thinking, setThinking] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [unsaved, setUnsaved] = useState<SavedGame | 'saving' | null>(null);
+  const { owner, takeOver } = useGameOwner();
+  const mine = owner === 'me';
 
+  const latest = useRef(state);
+  latest.current = state;
   const chess = useMemo(() => positionOf(state), [state.moves, state.config.startFen]); // eslint-disable-line react-hooks/exhaustive-deps
   const ply = state.moves.length;
 
   useEffect(() => {
     let alive = true;
+    setEngineStatus('loading');
     getEngine().ready.then(
       () => alive && setEngineStatus('ready'),
       () => alive && setEngineStatus('error'),
@@ -120,17 +151,52 @@ export function useBotGame() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [attempt]);
+  const retryEngine = useCallback(() => setAttempt((n) => n + 1), []);
 
-  useEffect(() => persistBotGame(state), [state]);
+  // Enquanto a partida está em outra aba, esta só acompanha. Ao assumir, parte do que a outra guardou por último.
+  const watching = useRef(false);
+  useEffect(() => {
+    if (mine && watching.current) dispatch({ type: 'load', state: restoreBotGame(Date.now()) });
+    watching.current = owner === 'other';
+    if (owner !== 'other') return;
+    // Sem partida em andamento não há o que disputar: vale a aba que a pessoa está usando.
+    const grab = () => {
+      const { phase, savedId, moves } = latest.current;
+      if (phase === 'setup' || (phase === 'over' && (savedId || moves.length === 0))) takeOver();
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY) dispatch({ type: 'load', state: restoreBotGame(Date.now()) });
+    };
+    if (document.hasFocus()) grab();
+    window.addEventListener('focus', grab);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener('focus', grab);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, [owner, mine, takeOver]);
+
+  useEffect(() => {
+    if (mine) persistBotGame(state);
+  }, [state, mine]);
+
+  // Com o celular bloqueado o app para. Esse tempo não pode fazer o bot perder: ao voltar, ele é devolvido.
+  const lastTick = useRef(Date.now());
+  const wake = useCallback(() => {
+    const now = Date.now();
+    const gap = now - lastTick.current;
+    lastTick.current = now;
+    if (gap < FROZEN_MS) return false;
+    dispatch({ type: 'pause', ms: gap });
+    return true;
+  }, []);
 
   // Vez do bot: ele escolhe o lance como um humano do rating dele e gasta o tempo que um humano gastaria.
   const bot = findBot(state.config.bot);
   const botToMove = state.phase === 'playing' && !againstFriend(state) && sideToMove(state) !== state.userColor;
-  const latest = useRef(state);
-  latest.current = state;
   useEffect(() => {
-    if (!botToMove || engineStatus !== 'ready' || !bot) return;
+    if (!mine || !botToMove || engineStatus !== 'ready' || !bot) return;
     const controller = new AbortController();
     const started = performance.now();
     const { clock, moves, config } = latest.current;
@@ -154,24 +220,27 @@ export function useBotGame() {
       await sleep(Math.max(0, result.think - (performance.now() - started)));
       if (controller.signal.aborted) return;
       setThinking(false);
+      if (clock) wake();
       dispatch({ type: 'move', move: uciToMove(result.uci), ply, now: Date.now() });
     })().catch(() => setEngineStatus('error'));
     return () => {
       controller.abort();
       setThinking(false);
     };
-  }, [botToMove, engineStatus, bot, chess, ply]);
+  }, [mine, botToMove, engineStatus, bot, chess, ply, wake]);
 
   // Queda de seta.
   const { phase, clock } = state;
   useEffect(() => {
-    if (phase !== 'playing' || !clock || clock.active === null) return;
+    if (!mine || phase !== 'playing' || !clock || clock.active === null) return;
     const active = clock.active;
+    lastTick.current = Date.now();
     const id = window.setInterval(() => {
+      if (wake()) return;
       if (timeLeft(clock, active, Date.now()) <= 0) dispatch({ type: 'flag', now: Date.now() });
     }, 100);
     return () => window.clearInterval(id);
-  }, [phase, clock]);
+  }, [mine, phase, clock, wake]);
 
   // Sons: um por lance, e um no fim da partida.
   const heard = useRef({ ply, phase });
@@ -187,32 +256,48 @@ export function useBotGame() {
     }
   }, [ply, phase, settings.sound, state.moves]);
 
-  // Partida terminada: acerta o rating e vai para a biblioteca. Cada partida passa por aqui uma vez só.
+  // Partida terminada: vai para a biblioteca e acerta o rating. Cada partida passa por aqui uma vez só, mesmo com duas abas.
   const lang = settings.lang;
   const settled = useRef(0);
   useEffect(() => {
-    if (state.phase !== 'over' || state.savedId || !state.outcome || state.moves.length === 0) return;
+    if (!mine || state.phase !== 'over' || state.savedId || !state.outcome || state.moves.length === 0) return;
     if (settled.current === state.startedAt) return;
     settled.current = state.startedAt;
-    (async () => {
-      const rating = isRated(state, bot) && state.moves.length >= 2 ? await applyRating(state, bot!) : null;
-      const botRating = rating?.botRating ?? (bot && !bot.max ? shownRating(bot.rating, calibrationFor(await loadCalibrations(), rhythmOf(state.config.timeControl))) : undefined);
-      const names = { you: (await loadProfile()).name || translate(lang, 'play.you'), white: state.config.names?.w.trim() || translate(lang, 'side.w'), black: state.config.names?.b.trim() || translate(lang, 'side.b') };
-      const game = toSavedGame(state, names, bot, botRating);
-      await saveGame(game);
-      void logActivity('games');
-      if (!againstFriend(state) && state.moves.length >= 10) analysisQueue.enqueue([game.id]);
+    let game: SavedGame | undefined;
+    setUnsaved('saving');
+    void alone(`xadrez-guardar-${state.startedAt}`, async () => {
+      const [profile, calibrations] = await Promise.all([loadProfile(), loadCalibrations()]);
+      const botRating = bot && !bot.max ? shownRating(bot.rating, calibrationFor(calibrations, rhythmOf(state.config.timeControl))) : undefined;
+      const names = { you: profile.name || translate(lang, 'play.you'), white: state.config.names?.w.trim() || translate(lang, 'side.w'), black: state.config.names?.b.trim() || translate(lang, 'side.b') };
+      game = toSavedGame(state, names, bot, botRating);
+      let rating: RatingChange | null = null;
+      if (!(await getGame(game.id))) {
+        await saveGame(game);
+        // Só depois de guardada: se faltar espaço, "tentar de novo" não pode mexer no rating duas vezes.
+        if (isRated(state, bot) && state.moves.length >= 2) rating = await applyRating(state, bot!).catch(() => null);
+        void logActivity('games');
+        if (!againstFriend(state) && (state.moves.length >= 10 || state.config.guided)) analysisQueue.enqueue([game.id]);
+      }
+      setUnsaved(null);
       dispatch({ type: 'saved', id: game.id, rating });
-    })().catch(() => undefined);
-  }, [state, lang, bot]);
+    }).catch(() => setUnsaved(game ?? toSavedGame(state, { you: translate(lang, 'play.you'), white: '?', black: '?' }, bot)));
+  }, [mine, state, lang, bot, unsaved]);
+  const retrySave = useCallback(() => {
+    settled.current = 0;
+    setUnsaved(null);
+  }, []);
 
   const configure = useCallback((config: GameConfig) => dispatch({ type: 'configure', config }), []);
 
-  const start = useCallback(() => {
-    const choice = state.config.color;
-    const userColor: Side = choice === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : choice;
-    dispatch({ type: 'start', userColor, now: Date.now() });
-  }, [state.config.color]);
+  /** Começa com a configuração atual, ou com outra (a partida guiada tem a dela). */
+  const start = useCallback(
+    (config: GameConfig = { ...state.config, guided: undefined }) => {
+      const userColor: Side = config.color === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : config.color;
+      setUnsaved(null);
+      dispatch({ type: 'start', userColor, now: Date.now(), config });
+    },
+    [state.config],
+  );
 
   const move = useCallback(
     (from: string, to: string, promotion?: string) =>
@@ -242,6 +327,7 @@ export function useBotGame() {
   }, [consult, ply]);
 
   const backToSetup = useCallback(() => dispatch({ type: 'setup' }), []);
+  const closeTip = useCallback((id: string) => dispatch({ type: 'closeTip', id }), []);
 
-  return { state, chess, bot, engineStatus, thinking, configure, start, move, undo, peek, resign, abort, agreeDraw, offerDraw, consult, fixBoard, backToSetup };
+  return { owner, takeOver, retryEngine, unsaved: unsaved === 'saving' ? null : unsaved, retrySave, closeTip, state, chess, bot, engineStatus, thinking, configure, start, move, undo, peek, resign, abort, agreeDraw, offerDraw, consult, fixBoard, backToSetup };
 }

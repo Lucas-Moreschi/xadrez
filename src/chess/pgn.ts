@@ -26,23 +26,38 @@ export function buildPgn(moves: readonly string[], headers: Record<string, strin
       chess.setComment(clockComment(clocks[i]));
     });
   }
-  for (const [key, value] of Object.entries(headers)) if (key !== 'FEN') chess.setHeader(key, value);
+  for (const [key, value] of Object.entries(headers)) if (key !== 'FEN') chess.setHeader(key, value.replaceAll('"', "'")); // aspas fechariam o cabeçalho antes da hora
   return chess.pgn();
 }
 
-/** Um arquivo PGN pode trazer várias partidas, separadas por uma linha em branco antes do próximo cabeçalho. */
+/** Lance em UCI, como o motor escreve. */
+export const uciOf = ({ from, to, promotion }: Pick<ParsedMove, 'from' | 'to' | 'promotion'>): string => from + to + (promotion ?? '');
+
+/** Um arquivo PGN pode trazer várias partidas: outra começa num cabeçalho depois de lances, ou no lance 1 depois de um resultado. */
 export function splitPgn(text: string): string[] {
-  return text
-    .replace(/\r\n?/g, '\n')
-    .split(/\n\s*\n(?=\[)/)
-    .map((part) => part.trim())
-    .filter((part) => part.length > 0);
+  const parts: string[] = [];
+  let part: string[] = [];
+  let last = ''; // última linha de lances da partida atual
+  for (const line of text.split(/\r\n?|\n/)) {
+    const header = /^\s*\[\w+\s+"/.test(line);
+    const restart = /^\s*1\s*\.(?!\.)/.test(line) && /(?:1-0|0-1|1\/2-1\/2|\*)\s*$/.test(last);
+    if ((header && last) || restart) {
+      parts.push(part.join('\n'));
+      part = [];
+      last = '';
+    }
+    part.push(line);
+    if (!header && line.trim()) last = line;
+  }
+  return [...parts, part.join('\n')].map((one) => one.trim()).filter((one) => one.length > 0);
 }
 
 export interface ParsedMove {
   san: string;
   from: string;
   to: string;
+  /** a peça escolhida, quando um peão chega ao fim */
+  promotion?: string;
   /** posição depois do lance */
   fen: string;
   /** tempo que restava no relógio depois do lance, em segundos, quando o PGN traz essa informação */
@@ -64,7 +79,7 @@ export const gameKey = ({ headers, startFen, moves }: ParsedGame): string =>
 /** Lê um PGN. Lança erro se o texto não for uma partida válida. */
 export function parsePgn(text: string): ParsedGame {
   const chess = new Chess();
-  chess.loadPgn(text);
+  chess.loadPgn(text.replace(/\}\s*\{/g, ' ')); // o chess.js só aceita um comentário por lance
   const history = chess.history({ verbose: true });
   const headers = chess.getHeaders();
   // Sem lances só faz sentido guardar se o PGN trouxer uma posição montada (cabeçalho FEN).
@@ -82,6 +97,7 @@ export function parsePgn(text: string): ParsedGame {
     startFen: history.length > 0 ? history[0].before : chess.fen(),
     moves: history.map((m) => {
       const move: ParsedMove = { san: m.san, from: m.from, to: m.to, fen: m.after };
+      if (m.promotion) move.promotion = m.promotion;
       const clock = clocks.get(m.after);
       if (clock !== undefined) move.clock = clock;
       return move;

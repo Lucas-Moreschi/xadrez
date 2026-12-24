@@ -1,9 +1,11 @@
-import { Chess } from 'chess.js';
+import { Chess, type Square } from 'chess.js';
 import type { Side } from '../chess/clock';
 import { uciToMove } from '../chess/game';
 import { bookPlies, identifyOpening, type Opening } from '../chess/openings';
-import type { ParsedGame } from '../chess/pgn';
-import { isSacrifice, PIECE_VALUE } from './sacrifice';
+import { uciOf, type ParsedGame, type ParsedMove } from '../chess/pgn';
+import { PIECE_VALUE, threatsTo } from '../chess/exchange';
+import { explainMove } from './explain';
+import { isSacrifice } from './sacrifice';
 import { moveAccuracy, winFor, type PositionEval } from './score';
 
 export type MoveClass =
@@ -14,6 +16,7 @@ export type MoveClass =
   | 'good'
   | 'book'
   | 'inaccuracy'
+  | 'miss'
   | 'mistake'
   | 'blunder';
 
@@ -25,21 +28,26 @@ export const MOVE_CLASSES: MoveClass[] = [
   'good',
   'book',
   'inaccuracy',
+  'miss',
   'mistake',
   'blunder',
 ];
+
+/** As classes que valem treinar de novo e pular de uma em uma na revisão. */
+export const isError = (kind: MoveClass): boolean => kind === 'miss' || kind === 'mistake' || kind === 'blunder';
 
 /** Sinal de anotação tradicional de cada classe ("??" para erro grave, "!" para lance forte). */
 export const CLASS_GLYPH: Partial<Record<MoveClass, string>> = {
   brilliant: '!!',
   great: '!',
   inaccuracy: '?!',
+  miss: '✗',
   mistake: '?',
   blunder: '??',
 };
 
 /** Muda quando as regras de classificação mudam: contagens guardadas com número menor são refeitas. */
-export const REVIEW_RULES = 2;
+export const REVIEW_RULES = 3;
 
 export type Phase = 'open' | 'mid' | 'end';
 
@@ -68,13 +76,16 @@ export interface MoveReview {
 }
 
 export interface SideSummary {
-  accuracy: number;
+  /** null quando o lado não fez nenhum lance */
+  accuracy: number | null;
   counts: Record<MoveClass, number>;
   phases: Record<Phase, { accuracy: number | null; moves: number }>;
 }
 
 export interface GameReview {
   moves: MoveReview[];
+  /** as avaliações da análise, com o empate por repetição ou por 50 lances já valendo zero */
+  positions: PositionEval[];
   w: SideSummary;
   b: SideSummary;
   opening: Opening | null;
@@ -115,33 +126,75 @@ function accuracyOf(values: number[]): number | null {
   return (mean + harmonic) / 2;
 }
 
+/** Explicações em que o lance perdeu algo próprio: aí é erro, e não só chance perdida. */
+const GAVE_AWAY = new Set(['enPrise', 'enPriseTrade', 'badTrade', 'ignored', 'undefended', 'nowTaken', 'fork', 'thenLoses', 'losesMaterial', 'promotes', 'allowsMate1', 'allowsMate', 'stalemate']);
+
+/** Lance que qualquer um acharia: captura, dama nova, saída de xeque, fuga de peça atacada, posição repetida ou quase sem opções. */
+function obvious(chess: Chess, move: ParsedMove, repeated: boolean): boolean {
+  return (
+    repeated ||
+    move.promotion === 'q' ||
+    chess.inCheck() ||
+    chess.get(move.to as Square) !== undefined ||
+    chess.moves().length <= 3 ||
+    threatsTo(chess, chess.turn()).has(move.from as Square)
+  );
+}
+
+/** Só tabuleiro, vez, roque e en passant: o que conta para dizer que uma posição se repetiu. */
+const samePosition = (fen: string) => fen.split(' ').slice(0, 4).join(' ');
+
+/**
+ * As avaliações de uma partida. O motor olha cada posição isolada e não sabe que ela se repetiu:
+ * se a partida acabou na terceira repetição ou nos 50 lances, a posição final vale empate.
+ */
+function settle(parsed: ParsedGame, positions: readonly PositionEval[]): PositionEval[] {
+  const last = parsed.moves.length;
+  const out = [...positions];
+  if (last === 0 || !out[last] || out[last].mate === 0) return out;
+  const fen = parsed.moves[last - 1].fen;
+  const seen = [parsed.startFen, ...parsed.moves.map((move) => move.fen)].filter((item) => samePosition(item) === samePosition(fen)).length;
+  if (seen >= 3 || Number(fen.split(' ')[4]) >= 100) out[last] = { cp: 0 };
+  return out;
+}
+
+/** Quanto o lance precisa ser melhor que a segunda opção, em pontos de chance de vitória, para o sacrifício ter feito diferença. */
+const SACRIFICE_EDGE = 3;
+/** Se até a outra opção já ganhava com esta folga, o sacrifício foi só enfeite. */
+const ALREADY_WON = 90;
+
 /** Junta os lances da partida com a análise do motor e classifica cada lance. */
 export function reviewGame(parsed: ParsedGame, analysis: GameAnalysis): GameReview {
   const fens = parsed.moves.map((m) => m.fen);
-  const theory = parsed.startFen === new Chess().fen() ? bookPlies(fens) : 0;
-  const found = parsed.startFen === new Chess().fen() ? identifyOpening(fens) : null;
+  const standard = parsed.startFen === new Chess().fen();
+  const theory = standard ? bookPlies(fens) : 0;
+  const found = standard ? identifyOpening(fens) : null;
+  const positions = settle(parsed, analysis.positions);
+  const seen = new Set([samePosition(parsed.startFen)]);
   const moves: MoveReview[] = [];
 
   for (let i = 0; i < parsed.moves.length; i++) {
-    const before = analysis.positions[i];
-    const after = analysis.positions[i + 1];
+    const before = positions[i];
+    const after = positions[i + 1];
     if (!before || !after) break;
     const move = parsed.moves[i];
     const fenBefore = i === 0 ? parsed.startFen : parsed.moves[i - 1].fen;
     const side: Side = fenBefore.split(' ')[1] === 'b' ? 'b' : 'w';
-    const played = move.from + move.to;
-    const isBest = before.best !== undefined && before.best.slice(0, 4) === played;
+    const sign = side === 'w' ? 1 : -1;
+    const uci = uciOf(move);
+    const isBest = before.best === uci;
+    const isMate = move.san.endsWith('#');
+    const repeated = seen.has(samePosition(move.fen));
+    seen.add(samePosition(move.fen));
 
     const winBefore = winFor(before.cp, side);
     const winAfter = winFor(after.cp, side);
-    const loss = isBest ? 0 : Math.max(0, winBefore - winAfter);
-    let cls: MoveClass = isBest ? 'best' : classifyLoss(loss);
+    const drop = winBefore - winAfter;
+    const loss = isBest || isMate ? 0 : Math.max(0, drop);
+    let cls: MoveClass = isBest || isMate ? 'best' : classifyLoss(loss);
 
     let bestSan: string | undefined;
     const chess = new Chess(fenBefore);
-    const previousTo = i > 0 ? parsed.moves[i - 1].to : null;
-    const capture = chess.get(move.to as never) !== undefined && chess.get(move.to as never) !== null;
-    const legalCount = chess.moves().length;
     if (before.best) {
       try {
         bestSan = new Chess(fenBefore).move(uciToMove(before.best)).san;
@@ -150,25 +203,46 @@ export function reviewGame(parsed: ParsedGame, analysis: GameAnalysis): GameRevi
       }
     }
 
-    // Brilhante: entrega uma peça por escolha e continua bem, numa partida que não estava ganha de qualquer jeito.
-    // O que se compara é a segunda melhor opção: se até ela ganhava fácil, o sacrifício não fez diferença.
+    // O que haveria sem este lance: a segunda opção do motor ou, se o lance não era o preferido dele, a primeira.
     const otherCp = isBest ? before.secondCp : before.cp;
-    if (loss < 2 && winAfter >= 50 && otherCp !== undefined && winFor(otherCp, side) <= 97 && isSacrifice(fenBefore, move.from, move.to)) {
+    const winOther = otherCp === undefined ? null : winFor(otherCp, side);
+
+    if (i < theory && loss < 5) {
+      cls = 'book';
+    } else if (
+      // Brilhante: entrega uma peça por escolha, fica bem, e nenhum outro lance dava o mesmo.
+      // Fora o melhor lance, só vale aquele que o motor subestimou: jogado, a avaliação subiu.
+      !repeated &&
+      winOther !== null &&
+      drop < 5 &&
+      winAfter >= 50 &&
+      winOther <= ALREADY_WON &&
+      winAfter - winOther >= SACRIFICE_EDGE &&
+      isSacrifice(fenBefore, move.from, move.to, move.promotion)
+    ) {
       cls = 'brilliant';
     } else if (
+      // Ótimo: o único lance que segura a posição, e que não era óbvio.
       isBest &&
+      drop < 5 &&
       before.secondCp !== undefined &&
       winBefore - winFor(before.secondCp, side) >= 12 &&
       winBefore >= 25 &&
       winBefore <= 97 &&
-      !capture &&
-      move.to !== previousTo &&
-      legalCount > 3
+      !obvious(chess, move, repeated)
     ) {
-      // Único lance que segura a posição, e não era uma captura óbvia.
       cls = 'great';
-    } else if (i < theory && loss < 5) {
-      cls = 'book';
+    } else if (!isBest && !isMate) {
+      const mateIn = before.mate !== undefined ? sign * before.mate : 0;
+      const stillMate = after.mate !== undefined && sign * after.mate > 0;
+      // Chance perdida: havia mate por perto e ele ficou para trás, sem estragar a posição.
+      const missedMate = mateIn === 1 || (mateIn > 1 && !stillMate && (mateIn === 2 || loss >= 5));
+      if (missedMate && winAfter >= 60) cls = 'miss';
+      // Ou o adversário tinha acabado de errar e o lance devolveu o que ele deu, sem entregar nada próprio.
+      else if (loss >= 10 && winAfter >= 45 && (moves.at(-1)?.loss ?? 0) >= 10) {
+        const why = explainMove({ fenBefore, move: uci, before, after })?.kind;
+        if (why && !GAVE_AWAY.has(why)) cls = 'miss';
+      }
     }
 
     moves.push({
@@ -193,11 +267,11 @@ export function reviewGame(parsed: ParsedGame, analysis: GameAnalysis): GameRevi
       return { accuracy: accuracyOf(list.map((m) => m.accuracy)), moves: list.length };
     };
     return {
-      accuracy: accuracyOf(own.map((m) => m.accuracy)) ?? 0,
+      accuracy: accuracyOf(own.map((m) => m.accuracy)),
       counts,
       phases: { open: phase('open'), mid: phase('mid'), end: phase('end') },
     };
   };
 
-  return { moves, w: summarize('w'), b: summarize('b'), opening: found?.opening ?? null };
+  return { moves, positions, w: summarize('w'), b: summarize('b'), opening: found?.opening ?? null };
 }

@@ -90,7 +90,7 @@ describe('revisão de partida', () => {
   });
 
   it('resume a precisão de cada lado', () => {
-    expect(review.w.accuracy).toBeGreaterThan(review.b.accuracy);
+    expect(review.w.accuracy).toBeGreaterThan(review.b.accuracy!);
     expect(review.b.counts.blunder).toBe(1);
   });
 
