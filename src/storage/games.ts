@@ -14,6 +14,8 @@ export interface GameDigest {
   opening?: Text;
   /** lances de cada tipo, por lado; só em partida analisada */
   counts?: Record<Side, Record<MoveClass, number>>;
+  /** versão das regras que fizeram a contagem (REVIEW_RULES) */
+  rules?: number;
 }
 
 /** Uma partida guardada na biblioteca. Fica no banco local do navegador (IndexedDB). */

@@ -4,7 +4,7 @@ import { parsePgn, type ParsedGame } from '../chess/pgn';
 import { parseTimeControl } from '../progress/timing';
 import { getGame, saveGame, type GameDigest, type SavedGame } from '../storage/games';
 import type { GameReview, MoveClass } from './review';
-import { reviewGame } from './review';
+import { REVIEW_RULES, reviewGame } from './review';
 import { loadAnalysis } from './runner';
 
 /** Resumo que a lista de partidas mostra e filtra, para não abrir cada análise. */
@@ -14,11 +14,14 @@ export function digestOf(parsed: ParsedGame, review: GameReview | null): GameDig
   return {
     fen: parsed.moves.at(-1)?.fen ?? parsed.startFen,
     ...(opening ? { opening } : {}),
-    ...(review ? { counts: { w: review.w.counts, b: review.b.counts } } : {}),
+    ...(review ? { counts: { w: review.w.counts, b: review.b.counts }, rules: REVIEW_RULES } : {}),
   };
 }
 
-const incomplete = (game: SavedGame) => !game.digest || (game.accuracy !== undefined && !game.digest.counts);
+/** A contagem foi feita com as regras de hoje? */
+export const upToDate = (game: SavedGame) => game.digest?.counts !== undefined && game.digest.rules === REVIEW_RULES;
+
+const incomplete = (game: SavedGame) => !game.digest || (game.accuracy !== undefined && !upToDate(game));
 
 /** Completa o resumo das partidas guardadas antes de ele existir, uma por vez, sem travar a tela. Avisa a cada leva pronta. */
 export async function fillDigests(games: readonly SavedGame[], onBatch: () => void, signal: AbortSignal): Promise<void> {

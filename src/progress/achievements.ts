@@ -1,4 +1,4 @@
-import { countOf } from '../analysis/digest';
+import { countOf, upToDate } from '../analysis/digest';
 import type { PieceName } from '../components/Piece';
 import { LESSONS, lessonsOf } from '../learn/catalog';
 import type { LearnState, LessonProgress } from '../learn/progress';
@@ -42,7 +42,7 @@ const bestBotWin = (games: readonly SavedGame[]) =>
   Math.max(0, ...games.filter((game) => game.source === 'bot' && game.botRating && game.userColor && (game.result === '1-0') === (game.userColor === 'w') && game.result !== '1/2-1/2').map((game) => game.botRating!));
 
 /** Só partidas em que se sabe quem é a pessoa: um lance brilhante do adversário não conta. */
-const brilliants = (games: readonly SavedGame[]) => games.reduce((sum, game) => sum + (game.userColor ? countOf(game, 'brilliant') : 0), 0);
+const brilliants = (games: readonly SavedGame[]) => games.reduce((sum, game) => sum + (game.userColor && upToDate(game) ? countOf(game, 'brilliant') : 0), 0);
 
 const solved = (n: number, piece: PieceName): Achievement => ({ id: `puzzles${n}`, group: 'tactics', piece, n, progress: ({ profile }) => [profile.puzzle.n, n] });
 const tactic = (n: number, piece: PieceName): Achievement => ({ id: `tactic${n}`, group: 'tactics', piece, n, progress: ({ profile }) => [profile.puzzle.n >= 10 ? profile.puzzle.r : 0, n] });

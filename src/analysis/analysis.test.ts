@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { allOpenings, bookPlies, identifyOpening } from '../chess/openings';
 import { parsePgn } from '../chess/pgn';
 import { classifyLoss, phaseOf, reviewGame, type GameAnalysis } from './review';
+import { isSacrifice } from './sacrifice';
 import { formatEval, lineToEval, moveAccuracy, winPercent } from './score';
 
 describe('avaliação', () => {
@@ -97,6 +98,36 @@ describe('revisão de partida', () => {
     expect(phaseOf(new Chess().fen(), 1)).toBe('open');
     expect(phaseOf('8/5k2/8/8/8/8/4K1P1/R7 w - - 0 1', 60)).toBe('end');
     expect(phaseOf('r2q1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2QK2R w KQ - 4 8', 30)).toBe('mid');
+  });
+});
+
+describe('sacrifício', () => {
+  it('peça defendida não é sacrifício: o adversário toma e a gente retoma', () => {
+    // h3 ataca o bispo de g4; Bxf3 gxf3 é troca.
+    expect(isSacrifice('4k3/pB3p1p/6p1/8/6b1/3P1N2/PP3PPP/nN1K4 w - - 0 1', 'h2', 'h3')).toBe(false);
+  });
+
+  it('sair do xeque de um garfo não entrega a torre: ela já estava perdida', () => {
+    expect(isSacrifice('r1b1kb1Q/ppppqp1p/6pB/8/2B1P3/3P4/PPn2PPP/RN2K1NR w - - 0 1', 'e1', 'd1')).toBe(false);
+  });
+
+  it('tomar uma peça e ser retomado é troca', () => {
+    expect(isSacrifice('4k3/3p4/2n5/8/8/8/2R5/4K3 w - - 0 1', 'c2', 'c6')).toBe(true); // torre por cavalo
+    expect(isSacrifice('4k3/3p4/2n5/1B6/8/8/8/4K3 w - - 0 1', 'b5', 'c6')).toBe(false); // bispo por cavalo
+  });
+
+  it('reconhece sacrifícios famosos', () => {
+    const at = (pgn: string) => {
+      const moves = parsePgn(pgn).moves;
+      const last = moves[moves.length - 1];
+      return isSacrifice(moves[moves.length - 2].fen, last.from, last.to);
+    };
+    const opera = '1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5';
+    expect(at(opera)).toBe(true);
+    expect(at(`${opera} cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+`)).toBe(true);
+    // mate de Légal: deixa a dama tomada
+    expect(at('1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5')).toBe(true);
+    expect(at('1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6')).toBe(false);
   });
 });
 

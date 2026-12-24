@@ -3,6 +3,7 @@ import type { Side } from '../chess/clock';
 import { uciToMove } from '../chess/game';
 import { bookPlies, identifyOpening, type Opening } from '../chess/openings';
 import type { ParsedGame } from '../chess/pgn';
+import { isSacrifice, PIECE_VALUE } from './sacrifice';
 import { moveAccuracy, winFor, type PositionEval } from './score';
 
 export type MoveClass =
@@ -36,6 +37,9 @@ export const CLASS_GLYPH: Partial<Record<MoveClass, string>> = {
   mistake: '?',
   blunder: '??',
 };
+
+/** Muda quando as regras de classificação mudam: contagens guardadas com número menor são refeitas. */
+export const REVIEW_RULES = 2;
 
 export type Phase = 'open' | 'mid' | 'end';
 
@@ -76,11 +80,9 @@ export interface GameReview {
   opening: Opening | null;
 }
 
-const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
-
 function material(chess: Chess): { w: number; b: number } {
   const total = { w: 0, b: 0 };
-  for (const row of chess.board()) for (const piece of row) if (piece) total[piece.color] += VALUE[piece.type];
+  for (const row of chess.board()) for (const piece of row) if (piece) total[piece.color] += PIECE_VALUE[piece.type];
   return total;
 }
 
@@ -148,24 +150,10 @@ export function reviewGame(parsed: ParsedGame, analysis: GameAnalysis): GameRevi
       }
     }
 
-    // Sacrifício: depois do lance e da melhor resposta, quem jogou ficou com pelo menos dois pontos a menos.
-    let sacrifice = false;
-    if (loss < 2 && after.best) {
-      try {
-        const diff = (c: Chess) => {
-          const m = material(c);
-          return side === 'w' ? m.w - m.b : m.b - m.w;
-        };
-        const start = diff(chess);
-        const line = new Chess(move.fen);
-        line.move(uciToMove(after.best));
-        sacrifice = diff(line) - start <= -2;
-      } catch {
-        sacrifice = false;
-      }
-    }
-
-    if (sacrifice && winAfter >= 50 && winBefore <= 97) {
+    // Brilhante: entrega uma peça por escolha e continua bem, numa partida que não estava ganha de qualquer jeito.
+    // O que se compara é a segunda melhor opção: se até ela ganhava fácil, o sacrifício não fez diferença.
+    const otherCp = isBest ? before.secondCp : before.cp;
+    if (loss < 2 && winAfter >= 50 && otherCp !== undefined && winFor(otherCp, side) <= 97 && isSacrifice(fenBefore, move.from, move.to)) {
       cls = 'brilliant';
     } else if (
       isBest &&
