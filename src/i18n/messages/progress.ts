@@ -18,7 +18,6 @@ export const pt = {
   'home.tile.streak': 'Sequência',
   'home.tile.streakUnit.one': 'dia seguido',
   'home.tile.streakUnit.other': 'dias seguidos',
-  'home.title': 'Sessão de hoje',
   'home.allDone': 'Sessão concluída. Volte amanhã, ou siga treinando o que quiser.',
   'home.progress': '{done} de {total} partes feitas',
   'home.start': 'Começar',
@@ -36,7 +35,6 @@ export const pt = {
   'home.streakBest': 'Maior sequência: {n}',
   'home.week': 'Últimos 7 dias',
   'home.advice': 'O que estudar agora',
-  'home.adviceAll': 'Ver o relatório completo',
   'home.analyzing': 'Analisando suas partidas: {done} de {total} lances',
 
   'advice.import.title': 'Traga suas partidas',
@@ -80,6 +78,8 @@ export const pt = {
   'mistakes.next': 'Próximo erro',
   'mistakes.seeGame': 'Ver a partida',
 
+  'evolve.tab.week': 'Semana',
+  'evolve.tab.ratings': 'Ratings',
   'evolve.ratings': 'Seus ratings',
   'evolve.goal': 'Meta: {n} no Chess.com, {rhythm}',
   'evolve.goalLeft': 'Faltam {n} pontos',
@@ -183,7 +183,6 @@ export const en: Record<keyof typeof pt, string> = {
   'home.tile.streak': 'Streak',
   'home.tile.streakUnit.one': 'day in a row',
   'home.tile.streakUnit.other': 'days in a row',
-  'home.title': 'Today’s session',
   'home.allDone': 'Session complete. Come back tomorrow, or keep training whatever you like.',
   'home.progress': '{done} of {total} parts done',
   'home.start': 'Start',
@@ -201,7 +200,6 @@ export const en: Record<keyof typeof pt, string> = {
   'home.streakBest': 'Longest streak: {n}',
   'home.week': 'Last 7 days',
   'home.advice': 'What to study now',
-  'home.adviceAll': 'See the full report',
   'home.analyzing': 'Analysing your games: {done} of {total} moves',
 
   'advice.import.title': 'Bring your games',
@@ -245,6 +243,8 @@ export const en: Record<keyof typeof pt, string> = {
   'mistakes.next': 'Next mistake',
   'mistakes.seeGame': 'See the game',
 
+  'evolve.tab.week': 'Week',
+  'evolve.tab.ratings': 'Ratings',
   'evolve.ratings': 'Your ratings',
   'evolve.goal': 'Goal: {n} on Chess.com, {rhythm}',
   'evolve.goalLeft': '{n} points to go',

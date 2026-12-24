@@ -161,7 +161,7 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
       return setSyncKey((key) => key + 1);
     }
     const accepted = moves[played.length].includes(san);
-    setVerdict({ at: to, ok: accepted });
+    setVerdict({ at: to, ok: accepted, end: accepted && played.length + 1 >= moves.length });
     if (!accepted) {
       clean.current = false;
       setMistakes((n) => n + 1);
@@ -198,6 +198,7 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
             syncKey={syncKey}
             shapes={shapes}
             verdict={verdict}
+            mate={chess.isCheckmate()}
             intro={side}
             onMove={(from, to) => (isPromotion(chess, from, to) ? setPromotion({ from, to }) : tryMove(from, to))}
           />
@@ -651,6 +652,7 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
             check={chess.inCheck()}
             coordinates={settings.coordinates}
             syncKey={syncKey}
+            mate={chess.isCheckmate()}
             intro={side}
             onMove={(from, to) => (isPromotion(chess, from, to) ? setPromotion({ from, to }) : move(from, to))}
           />

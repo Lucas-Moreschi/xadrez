@@ -119,7 +119,7 @@ export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0 }: 
     setHintAt(null);
     // Qualquer lance que dê mate vale, mesmo que não seja o da lista.
     const mates = test.isCheckmate();
-    setVerdict({ at: to, ok: given === expected || mates });
+    setVerdict({ at: to, ok: given === expected || mates, end: mates || (given === expected && played + 1 >= line.length) });
     if (given !== expected && !mates) {
       clean.current = false;
       setStatus('wrong');
@@ -157,6 +157,7 @@ export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0 }: 
         syncKey={syncKey}
         shapes={shapes}
         verdict={verdict}
+        mate={chess.isCheckmate()}
         intro={side}
         onMove={(from, to) => (isPromotion(chess, from, to) ? setPromotion({ from, to }) : tryMove(from, to))}
       />

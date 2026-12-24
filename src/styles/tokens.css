@@ -2,8 +2,11 @@
   Visual "Percurso na sala": uma sala de torneio. O fundo é o feltro da mesa, cada página é uma folha de papel
   sobre ele, os tabuleiros são de madeira, e o que a pessoa já fez aparece escrito à mão, como na planilha.
 
+  Há uma luz só, em cima da mesa: o feltro clareia no meio, e o que está pousado nele (folha, tabuleiro, botão) faz sombra
+  para baixo. Sombra em outra coisa é enfeite, e enfeite fica de fora.
+
   Regras: vermelho só na ação principal da tela; azul de caneta para o que foi anotado e para links;
-  sem sombra nem degradê de enfeite; status sempre com texto junto da cor.
+  status sempre com texto junto da cor. Movimento mostra o que mudou e nunca segura o próximo clique.
   Valor novo de cor, canto ou tempo entra aqui; as telas só leem as variáveis.
   O amarelo (--realce) pertence ao tabuleiro: casa atual, último lance, seleção.
 */
@@ -44,6 +47,16 @@
   --madeira: #5e3a1e;
   --madeira-escura: #2a1810;
   --latao: #e9b44c;
+  --luz: radial-gradient(
+    ellipse 62% 74% at 50% 44%,
+    light-dark(#2b7357, #173a2d) 0,
+    light-dark(#1b513e, #10291f) 46%,
+    light-dark(#0f3327, #091813) 100%
+  );
+  /* veio da madeira em pé (barra lateral) e deitado (barra do celular); grão do feltro */
+  --veio: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'420'%20height%3D'900'%3E%3Cfilter%20id%3D'f'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.09%20.004'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'.5%200%200%200%20.25%20.5%200%200%200%20.25%20.5%200%200%200%20.25%200%200%200%200%201'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23f)'%2F%3E%3C%2Fsvg%3E");
+  --veio-deitado: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'420'%3E%3Cfilter%20id%3D'f'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.004%20.09'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'.5%200%200%200%20.25%20.5%200%200%200%20.25%20.5%200%200%200%20.25%200%200%200%200%201'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23f)'%2F%3E%3C%2Fsvg%3E");
+  --grao: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'f'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.8'%20numOctaves%3D'3'%20seed%3D'4'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'.9%200%200%200%200%20.9%200%200%200%200%20.9%200%200%200%200%200%200%200%200%201'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23f)'%2F%3E%3C%2Fsvg%3E");
 
   /* superfícies e texto das folhas */
   --paper: light-dark(#f4f7f0, #182820);
@@ -96,17 +109,21 @@
   --pilula: 4px;
 
   --sombra-1: none;
-  --sombra-2: none;
+  --sombra-folha: 0 18px 36px -10px rgba(0, 0, 0, 0.55);
   --sombra-3: 0 18px 44px -14px rgba(0, 0, 0, 0.5);
-  --sombra-tinta: none;
 
   --mola: cubic-bezier(0.22, 1, 0.36, 1);
+  /* passa um pouco do ponto e volta, como peça que se assenta */
+  --pulo: cubic-bezier(0.3, 1.4, 0.5, 1);
   --tempo: 0.3s;
 
   --controle: 44px;
   --pad: 28px;
   --strip: 44px;
-  --topo: 72px;
+  --topo: 28px;
+  /* largura da barra lateral, aberta e recolhida */
+  --lado: 212px;
+  --lado-foco: 72px;
 }
 [data-theme='light'] {
   color-scheme: light;

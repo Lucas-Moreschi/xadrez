@@ -1,14 +1,16 @@
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAnalysisQueue } from '../analysis/runner';
-import { CourseMap } from '../components/CourseMap';
-import { Dial } from '../components/Dial';
-import { WeekPlanCard } from '../components/WeekPlanCard';
+import { CoursePath } from '../components/CoursePath';
+import { EnterZone } from '../components/EnterZone';
+import { Mesa } from '../components/Mesa';
 import { useI18n } from '../i18n';
-import { EMPTY_DAY, lastDays, totalOf } from '../progress/day';
-import { buildAdvice, buildTasks, currentLevel, upNext } from '../progress/plan';
+import { findLesson } from '../learn/catalog';
+import { lessonScene, SHOWCASE } from '../learn/firstBoard';
+import { dueReviews } from '../learn/progress';
+import { EMPTY_DAY } from '../progress/day';
+import { buildTasks, upNext, type Task } from '../progress/plan';
 import { dayKey } from '../progress/streak';
 import { useProgress } from '../progress/useProgress';
-import { useWeekPlan } from '../progress/week';
 import { updateProfile } from '../storage/profile';
 
 const MINUTES = [15, 30, 60];
@@ -16,15 +18,14 @@ const MINUTES = [15, 30, 60];
 /** Quanto leva, em minutos, cada unidade de uma tarefa. É estimativa, e a tela diz "cerca de". */
 const UNIT: Record<string, number> = { reviews: 3, puzzles: 1, redone: 1, mistakes: 1.5, games: 10 };
 
-/** Início: a planilha de hoje, o lugar no curso e o relógio do dia. */
+/** Início: uma mesa só, sem rolar. O que fazer agora, a lista de hoje e o lugar no curso. */
 export default function HomePage() {
   const i18n = useI18n();
-  const { t, tx, count, lang } = i18n;
-  const { profile, learn, puzzles, days, insights, mistakes, ready } = useProgress();
+  const { t, tx, count } = i18n;
+  const navigate = useNavigate();
+  const { profile, learn, puzzles, days, mistakes, ready } = useProgress();
   const queue = useAnalysisQueue();
   const isNew = profile.placedLevel === null && profile.puzzle.n === 0 && ![...learn.lessons.values()].some((lesson) => lesson.done);
-  // Quem acabou de chegar ainda não escolheu o nível: o plano espera por isso.
-  const { plan: weekPlan, rebuild } = useWeekPlan({ profile, learn, insights, mistakes: mistakes.length }, ready && !isNew);
   if (!ready) return null;
   if (isNew && !profile.onboarded) return <Navigate to="/bem-vindo" replace />;
 
@@ -32,147 +33,106 @@ export default function HomePage() {
   const tasks = buildTasks({ i18n, profile, learn, today, puzzles: puzzles.records, mistakes });
   const next = tasks.find((task) => task.done < task.target);
   const lesson = upNext(profile, learn);
-  const advice = buildAdvice({ i18n, insights, puzzles: puzzles.records, mistakes, learn, profile }).slice(0, 2);
-  const week = lastDays(days.days, 7);
   const streakAlive = profile.streak.days > 0 && (profile.streak.last === dayKey() || profile.streak.last === dayKey(Date.now() - 86400000));
   const hour = new Date().getHours();
   const greeting = t(hour < 5 || hour >= 18 ? 'home.greeting.evening' : hour < 12 ? 'home.greeting.morning' : 'home.greeting.afternoon');
-  const weekday = new Intl.DateTimeFormat(lang, { weekday: 'narrow' });
 
   const unit = (kind: string) => (kind === 'lessons' ? (lesson?.minutes ?? 10) : (UNIT[kind] ?? 1));
-  const spent = Math.round(tasks.reduce((sum, task) => sum + task.done * unit(task.kind), 0));
   const left = Math.round(tasks.reduce((sum, task) => sum + (task.target - task.done) * unit(task.kind), 0));
 
+  // O título, o tabuleiro e o botão vermelho falam sempre da mesma coisa: a primeira tarefa em aberto.
+  const isLesson = lesson !== undefined && (!next || next.kind === 'lessons');
+  const reviewed = next?.kind === 'reviews' ? findLesson(dueReviews(learn)[0]) : undefined;
+  const scene = isLesson ? lessonScene(lesson, 'steps') : reviewed ? lessonScene(reviewed, 'test') : { fen: SHOWCASE, orientation: 'w' as const };
+  const hello = profile.name ? t('home.greetingName', { greeting, name: profile.name }) : greeting;
+  // Vindo daqui, a lição abre direto na aula; a tela de apresentação fica para quem chega pela lista.
+  const open = (task: Task) => navigate(task.to, { state: task.kind === 'lessons' ? { start: true } : undefined });
+  const start = () => (next ? open(next) : lesson ? navigate(`/aprender/${lesson.id}`, { state: { start: true } }) : navigate('/treinar'));
+
   return (
-    <div className="sala">
-      <div className="sala__main">
-        <section className="sheet">
-          <h1 className="sheet__title">{!next ? t('home.sheet.done') : lesson ? t('home.sheet.title', { title: tx(lesson.title) }) : t('home.title')}</h1>
-          <p className="sheet__lede">
-            {profile.name ? t('home.greetingName', { greeting, name: profile.name }) : greeting}. {next ? t('home.sheet.lede', { n: spent + left }) : t('home.allDone')}
-          </p>
+    <div className="cena cena--inicio">
+      <EnterZone className="cena__texto">
+        <h1 className="cena__titulo">{isLesson && next ? tx(lesson.title) : next ? next.title : t('home.sheet.done')}</h1>
+        <p className="cena__lede">
+          {hello}. {isLesson && next ? t('home.nextLesson', { n: lesson.minutes }) : next ? t('home.nextTask') : t('home.allDone')}
+        </p>
+        <div className="cena__acoes">
+          <button type="button" className="btn btn--primary btn--large" onClick={start}>
+            {!next ? t('home.more') : next.done > 0 ? t('home.continue') : isLesson ? t('learn.start') : t('home.start')}
+          </button>
+        </div>
+      </EnterZone>
 
-          <ol className="rows">
-            {tasks.map((task, index) => {
-              const done = task.done >= task.target;
-              return (
-                <li key={task.kind} className="rows__item">
-                  <span className="rows__number">{index + 1}.</span>
-                  <span className="rows__text">
-                    <strong>{task.title}</strong>
-                    {!done && <span>{task.detail}</span>}
-                    <span>{t(`home.why.${task.kind as 'lessons' | 'reviews' | 'puzzles' | 'redone' | 'mistakes' | 'games'}`)}</span>
-                  </span>
-                  <span className="rows__side">
-                    {done ? (
-                      <Link className="mao" to={task.to} title={t('home.more')}>
-                        {task.target > 1 ? t('home.sheet.check', { n: task.done }) : t('home.sheet.checkOne')}
-                      </Link>
-                    ) : (
-                      <>
-                        <Link className={`btn${task === next ? ' btn--primary' : ''}`} to={task.to}>
-                          {t(task.done > 0 ? 'home.continue' : task.kind === 'games' ? 'nav.play' : 'home.start')}
-                        </Link>
-                        {task.target > 1 && <span className="field__note">{t('home.sheet.of', { done: task.done, total: task.target })}</span>}
-                      </>
-                    )}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+      <Mesa key={scene.fen} fen={scene.fen} orientation={scene.orientation} />
 
-          <div className="sheet__foot">
-            <fieldset className="field">
-              <legend>{t('home.sheet.time')}</legend>
-              <div className="segmented">
-                {MINUTES.map((minutes) => (
-                  <label key={minutes} className="segmented__option">
-                    <input type="radio" name="minutes" checked={profile.minutesPerDay === minutes} onChange={() => void updateProfile({ minutesPerDay: minutes })} />
-                    <span>{t('home.minutes', { n: minutes })}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          </div>
-          {queue.current && queue.current.total > 0 && <p className="field__note">{t('home.analyzing', { done: queue.current.done, total: queue.current.total })}</p>}
-        </section>
-
-        {!profile.onboarded && (
-          <section className="sheet">
-            <h2 className="themes__title">{t('onb.offer.title')}</h2>
-            <p className="sheet__lede">{t('onb.offer.text')}</p>
-            <div className="sheet__foot">
-              <div className="actions">
-                <Link className="btn" to="/bem-vindo?passeio=1">
-                  {t('onb.tour')}
+      <section className="planilha">
+        <header className="planilha__topo">
+          <h2>{t('home.today')}</h2>
+          {next && <span>{t('home.left', { n: left })}</span>}
+        </header>
+        <ol>
+          {tasks.map((task) => {
+            const done = task.done >= task.target;
+            return (
+              <li key={task.kind}>
+                <Link
+                  to={task.to}
+                  state={task.kind === 'lessons' ? { start: true } : undefined}
+                  className={`planilha__linha${task === next ? ' planilha__linha--agora' : ''}`}
+                  title={t(`home.why.${task.kind as 'lessons' | 'reviews' | 'puzzles' | 'redone' | 'mistakes' | 'games'}`)}
+                >
+                  <strong>{task.title}</strong>
+                  <span>{task.detail}</span>
+                  <em className={done ? 'mao mao--feito' : 'mao'}>
+                    {done
+                      ? task.target > 1
+                        ? t('home.sheet.check', { n: task.done })
+                        : t('home.sheet.checkOne')
+                      : task.target > 1
+                        ? `${task.done}/${task.target}`
+                        : t('home.minutes', { n: unit(task.kind) })}
+                  </em>
                 </Link>
-                <button type="button" className="btn btn--quiet" onClick={() => void updateProfile({ onboarded: true })}>
-                  {t('onb.offer.no')}
-                </button>
-              </div>
-            </div>
-          </section>
-        )}
-
-        {advice.length > 0 && !isNew && (
-          <section className="sheet">
-            <h2 className="themes__title">{t('home.advice')}</h2>
-            <p className="sheet__lede">{t('home.adviceHelp')}</p>
-            <ul className="rows">
-              {advice.map((item) => (
-                <li key={item.title} className="advice__row">
-                  <span className="rows__text">
-                    <strong>{item.title}</strong>
-                    <span>{item.detail}</span>
-                  </span>
-                  <Link className="btn" to={item.to}>
-                    {item.action}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="sheet__foot">
-              <Link className="backlink" to="/evoluir">
-                {t('home.adviceAll')}
-              </Link>
-            </div>
-          </section>
-        )}
-      </div>
-
-      <div className="sala__side">
-        <section>
-          <CourseMap learn={learn} level={currentLevel(profile, learn)} />
-          <p className="map__note">{t('map.note')}</p>
-        </section>
-        <section className="dials" aria-label={t('home.clock')}>
-          <div>
-            <Dial minutes={spent} />
-            <strong>{t('home.minutes', { n: spent })}</strong>
-            <span>{t('home.clock.spent')}</span>
-          </div>
-          <div>
-            <Dial minutes={left} />
-            <strong>{t('home.minutes', { n: left })}</strong>
-            <span>{t('home.clock.left')}</span>
-          </div>
-        </section>
-        <section className="week">
-          <div>
-            <strong className="week__streak">{streakAlive ? count('home.streak', profile.streak.days) : t('home.streakNone')}</strong>
-            {profile.streak.best > 1 && <span className="field__note">{t('home.streakBest', { n: profile.streak.best })}</span>}
-          </div>
-          <ol className="week__days" aria-label={t('home.week')}>
-            {week.map((day) => (
-              <li key={day.key} className={totalOf(day.log) > 0 ? 'week__day week__day--on' : 'week__day'} title={day.key}>
-                {weekday.format(day.date)}
               </li>
+            );
+          })}
+        </ol>
+        <fieldset className="planilha__pe" title={t('home.sheet.time')}>
+          <legend>{t('home.time')}</legend>
+          <div className="segmented">
+            {MINUTES.map((minutes) => (
+              <label key={minutes} className="segmented__option">
+                <input type="radio" name="minutes" checked={profile.minutesPerDay === minutes} onChange={() => void updateProfile({ minutesPerDay: minutes })} />
+                <span>{t('home.minutes', { n: minutes })}</span>
+              </label>
             ))}
-          </ol>
-        </section>
-        {weekPlan && !isNew && <WeekPlanCard plan={weekPlan} days={days.days} onRebuild={rebuild} />}
+          </div>
+        </fieldset>
+        {queue.current && queue.current.total > 0 && <p className="field__note">{t('home.analyzing', { done: queue.current.done, total: queue.current.total })}</p>}
+      </section>
+
+      <div className="cena__pe">
+        <CoursePath profile={profile} learn={learn} />
+        <p className="cena__nota">
+          {streakAlive ? count('home.streak', profile.streak.days) : t('home.streakNone')} <Link to="/evoluir">{t('home.weekPlan')}</Link>
+        </p>
       </div>
+
+      {!profile.onboarded && (
+        <section className="cena__aviso">
+          <p>
+            <strong>{t('onb.offer.title')}</strong> {t('onb.offer.text')}
+          </p>
+          <div className="actions">
+            <Link className="btn" to="/bem-vindo?passeio=1">
+              {t('onb.tour')}
+            </Link>
+            <button type="button" className="btn btn--quiet" onClick={() => void updateProfile({ onboarded: true })}>
+              {t('onb.offer.no')}
+            </button>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

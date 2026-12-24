@@ -1,9 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Chessground } from '@lichess-org/chessground';
 import type { Api } from '@lichess-org/chessground/api';
+import { cancel as cancelDrag } from '@lichess-org/chessground/drag';
 import type { DrawShape } from '@lichess-org/chessground/draw';
 import type { Key } from '@lichess-org/chessground/types';
 import type { Side } from '../chess/clock';
+import { descend, sceneKey } from './camera';
+import { calm } from './motion';
 
 /** Seta ("e2e4") ou círculo ("e4") desenhado por cima do tabuleiro. */
 export interface BoardShape {
@@ -15,6 +18,8 @@ export interface BoardShape {
 export interface MoveVerdict {
   at: string;
   ok: boolean;
+  /** foi o último lance do exercício: as casas acendem em onda a partir dele */
+  end?: boolean;
 }
 
 export interface BoardProps {
@@ -45,6 +50,8 @@ export interface BoardProps {
   blind?: boolean;
   /** resultado do lance, desenhado no canto da casa onde a peça foi solta */
   verdict?: MoveVerdict | null;
+  /** quem está na vez levou mate: o rei tomba */
+  mate?: boolean;
   /** ao abrir (ou ao mudar), as peças deste lado brilham uma vez: são as da pessoa */
   intro?: Side;
 }
@@ -66,6 +73,18 @@ const toVerdict = ({ at, ok }: MoveVerdict): DrawShape => ({
   },
 });
 
+/** Onda de casas acesas a partir de uma, para os lados. O número da classe é a distância. */
+function waveFrom(square: string): Map<string, string> {
+  const wave = new Map<string, string>();
+  for (const file of 'abcdefgh') {
+    for (let rank = 1; rank <= 8; rank++) {
+      const distance = Math.max(Math.abs(file.charCodeAt(0) - square.charCodeAt(0)), Math.abs(rank - Number(square[1])));
+      if (distance > 0) wave.set(`${file}${rank}`, `onda onda-${distance}`);
+    }
+  }
+  return wave;
+}
+
 const NO_DESTS = new Map<string, string[]>();
 
 /** O tabuleiro do Lichess (chessground) embrulhado para o React. Ele só desenha; as regras ficam fora. */
@@ -78,9 +97,8 @@ export function Board(props: BoardProps) {
   onSelect.current = props.onSelect;
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ground = Chessground(element.current!, {
-      animation: { enabled: !reducedMotion, duration: 180 },
+      animation: { enabled: !calm(), duration: 180 },
       highlight: { lastMove: true, check: true },
       movable: {
         free: false,
@@ -92,13 +110,55 @@ export function Board(props: BoardProps) {
       drawable: { enabled: true, visible: true },
     });
     api.current = ground;
+
+    // Botão direito desiste do lance: solta a peça que está na mão, desmarca a escolhida e apaga o pré-lance.
+    // Vale na janela toda, porque quem arrasta pode estar com o mouse fora do tabuleiro.
+    let cancelled = false;
+    const onDown = (event: MouseEvent) => {
+      cancelled = false;
+      if (event.button !== 2) return;
+      const { state } = ground;
+      if (!state.draggable.current && !state.selected && !state.premovable.current) return;
+      cancelled = true;
+      event.preventDefault();
+      event.stopPropagation(); // senão o mesmo clique já começaria a desenhar uma seta
+      cancelDrag(state);
+      ground.cancelMove();
+    };
+    // O menu do navegador vem depois, ao soltar o botão.
+    const onMenu = (event: MouseEvent) => {
+      if (cancelled || ground.state.draggable.current) event.preventDefault();
+      cancelled = false;
+    };
+    window.addEventListener('mousedown', onDown, true);
+    window.addEventListener('contextmenu', onMenu, true);
     return () => {
+      window.removeEventListener('mousedown', onDown, true);
+      window.removeEventListener('contextmenu', onMenu, true);
       ground.destroy();
       api.current = null;
     };
   }, []);
 
-  const { fen, orientation, turn, movable, dests, lastMove, check, coordinates, syncKey, shapes, marks, free, verdict, intro } = props;
+  const { fen, orientation, turn, movable, dests, lastMove, check, coordinates, syncKey, shapes, marks, free, verdict, intro, mate } = props;
+  const frame = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => descend(frame.current!, sceneKey(fen, orientation)), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const [wave, setWave] = useState<string | null>(null);
+  useEffect(() => {
+    setWave(null);
+    if (!verdict || calm()) return;
+    if (!verdict.ok) {
+      // Lance errado: as peças balançam. A moldura fica parada.
+      element.current?.animate([{ translate: '0' }, { translate: '-1%' }, { translate: '0.8%' }, { translate: '-0.4%' }, { translate: '0' }], { duration: 260 });
+    } else if (verdict.end) {
+      setWave(verdict.at);
+      const timer = window.setTimeout(() => setWave(null), 900);
+      return () => window.clearTimeout(timer);
+    }
+  }, [verdict]);
+  const custom = useMemo(() => (wave ? new Map([...waveFrom(wave), ...(marks ?? [])]) : marks ? new Map(marks) : undefined), [wave, marks]);
+
   const [presenting, setPresenting] = useState<Side | null>(null);
   useEffect(() => {
     setPresenting(intro ?? null);
@@ -124,16 +184,18 @@ export function Board(props: BoardProps) {
       },
       // Pré-lance: o usuário pode deixar um lance marcado enquanto o adversário pensa.
       premovable: { enabled: movable === 'w' || movable === 'b' },
-      highlight: { lastMove: true, check: true, custom: marks ? (new Map(marks) as Map<Key, string>) : undefined },
+      highlight: { lastMove: true, check: true, custom: custom as Map<Key, string> | undefined },
     });
     ground.setAutoShapes([...(shapes ?? []).map(toShape), ...(verdict ? [toVerdict(verdict)] : [])]);
     if ((movable === 'w' || movable === 'b') && movable === turn) ground.playPremove();
     else if (movable === undefined) ground.cancelPremove();
-  }, [fen, orientation, turn, movable, dests, lastMove, check, coordinates, syncKey, shapes, marks, free, verdict]);
+  }, [fen, orientation, turn, movable, dests, lastMove, check, coordinates, syncKey, shapes, custom, free, verdict]);
 
   return (
     <div
-      className={`board${props.blind ? ' board--blind' : presenting ? ` board--intro-${presenting}` : ''}`}
+      ref={frame}
+      className={`board${props.blind ? ' board--blind' : presenting ? ` board--intro-${presenting}` : ''}${mate ? ` board--mate-${turn}` : ''}`}
+      onContextMenu={(event) => event.preventDefault()}
       // O chessground guarda onde o tabuleiro está na tela; se algo acima dele sumiu, a medida antiga erraria a casa tocada.
       onPointerDownCapture={() => api.current?.state.dom.bounds.clear()}
     >

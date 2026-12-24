@@ -30,7 +30,7 @@ export function PromotionPicker({ side, onPick, onCancel }: Props) {
   }, [onCancel]);
 
   return (
-    <div className="promotion" role="dialog" aria-modal="true" aria-label={t('promotion.title')} onClick={onCancel}>
+    <div className="promotion" role="dialog" aria-modal="true" aria-label={t('promotion.title')} onClick={onCancel} onContextMenu={(event) => (event.preventDefault(), onCancel())}>
       <div className="promotion__box" onClick={(event) => event.stopPropagation()}>
         <p className="promotion__title">{t('promotion.title')}</p>
         <div className="promotion__choices cg-wrap">

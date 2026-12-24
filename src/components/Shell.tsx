@@ -1,17 +1,27 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Link, NavLink, NavigationType, useLocation, useNavigationType } from 'react-router-dom';
 import { useI18n, type MessageKey } from '../i18n';
 import { useProfile } from '../storage/profile';
 import { AreaHelp, areaOf, markHelpSeen, seenHelp } from './AreaHelp';
 import { Avatar } from './Avatar';
+import { arrive } from './motion';
 
 const icons: Record<string, ReactNode> = {
   play: (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="9" height="9" rx="1.5" fill="currentColor" opacity=".45" />
-      <rect x="12" y="3" width="9" height="9" rx="1.5" fill="currentColor" />
-      <rect x="3" y="12" width="9" height="9" rx="1.5" fill="currentColor" />
-      <rect x="12" y="12" width="9" height="9" rx="1.5" fill="currentColor" opacity=".45" />
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round">
+      <rect x="4" y="4" width="16" height="16" rx="1" />
+      <path d="M12 4v16M4 12h16" />
+    </svg>
+  ),
+  help: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.1.9-1.1 1.7M12 16.4v.1" />
+    </svg>
+  ),
+  back: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14.5 5.5L8 12l6.5 6.5" />
     </svg>
   ),
   games: (
@@ -68,11 +78,17 @@ const links: NavItem[] = [
   { to: '/evoluir', label: 'nav.progress', icon: 'progress' },
 ];
 
-/** Moldura do app: barra no topo com o nome de cada área; no celular as áreas descem para a base da tela. */
+/** Telas com tabuleiro: a barra lateral encolhe para sobrar mesa. */
+const FOCUS = /^\/(aprender|treinar|partidas)\/.|^\/(analise|jogar)/;
+
+const indexOf = (pathname: string) => links.findIndex((link) => (link.end ? pathname === link.to : [link.to, ...(link.also ?? [])].some((path) => pathname.startsWith(path))));
+
+/** Moldura do app: barra de madeira à esquerda com as áreas; no celular ela desce para a base da tela. */
 export function Shell({ children }: { children: ReactNode }) {
   const { t } = useI18n();
   const { pathname } = useLocation();
-  const { avatar } = useProfile();
+  const type = useNavigationType();
+  const { avatar, name: person } = useProfile();
   const name = t('app.name');
   const area = areaOf(pathname);
   const [open, setOpen] = useState(false);
@@ -82,27 +98,52 @@ export function Shell({ children }: { children: ReactNode }) {
   // Cada tela se explica sozinha na primeira visita.
   useEffect(() => setOpen(area !== undefined && !seenHelp().includes(area.id)), [area]);
 
+  // A tela nova chega de baixo quando se desce no menu, e de cima quando se sobe.
+  const index = indexOf(pathname);
+  const [trip, setTrip] = useState({ index, way: 1 });
+  if (index !== trip.index) setTrip({ index, way: index >= trip.index ? 1 : -1 });
+
+  const main = useRef<HTMLElement>(null);
+  const first = useRef(true);
+  useLayoutEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    // Voltar e avançar guardam a altura em que a pessoa estava; tela nova começa do topo.
+    if (type !== NavigationType.Pop) window.scrollTo(0, 0);
+    if (main.current) arrive(main.current);
+  }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (pathname === '/bem-vindo') return <main>{children}</main>;
 
   const close = () => {
     if (area) markHelpSeen(area.id);
     setOpen(false);
   };
+  const focus = FOCUS.test(pathname);
+  const parent = /^\/(aprender|treinar|partidas)\/./.test(pathname) ? links[index] : undefined;
   return (
-    <div className={`shell shell--nav${/^\/(analise|partidas\/)/.test(pathname) ? ' shell--clara' : ''}`}>
-      <header className="topbar">
-        <Link className="brand" to="/">
+    <div
+      className={`shell${focus ? ' shell--foco' : ''}${/^\/(analise|partidas\/)/.test(pathname) ? ' shell--clara' : ''}`}
+      style={{ '--i': Math.max(0, index), '--rumo': trip.way } as CSSProperties}
+    >
+      <header className="lado">
+        {parent && (
+          <Link className="lado__volta" to={parent.to}>
+            {icons.back}
+            {t(parent.label)}
+          </Link>
+        )}
+        <Link className={`brand${parent ? ' brand--troca' : ''}`} to="/">
           {name}
         </Link>
         <nav className="nav" aria-label={t('nav.areas')}>
+          <span className={`nav__marca${index < 0 ? ' nav__marca--fora' : ''}`} aria-hidden="true" />
           <ul className="nav__links">
-            {links.map((link) => (
+            {links.map((link, i) => (
               <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  end={link.end}
-                  className={({ isActive }) => `nav__link${isActive || link.also?.some((path) => pathname.startsWith(path)) ? ' active' : ''}`}
-                >
+                <NavLink to={link.to} end={link.end} title={focus ? t(link.label) : undefined} className={`lado__item${i === index ? ' active' : ''}`}>
                   {icons[link.icon]}
                   <span>{t(link.label)}</span>
                 </NavLink>
@@ -110,19 +151,24 @@ export function Shell({ children }: { children: ReactNode }) {
             ))}
           </ul>
         </nav>
-        {area && (
-          <button type="button" className="topbar__item topbar__help" aria-expanded={open} onClick={() => (open ? close() : setOpen(true))}>
-            {t('help.button')}
-          </button>
-        )}
-        <NavLink className="topbar__item" to="/ajustes" aria-label={t('nav.settings')} title={t('nav.settings')}>
-          {icons.settings}
-        </NavLink>
-        <NavLink className="topbar__item" to="/perfil" aria-label={t('profile.title')} title={t('profile.title')}>
-          <Avatar avatar={avatar} size={34} />
-        </NavLink>
+        <div className="lado__pe">
+          {area && (
+            <button type="button" className="lado__item" aria-expanded={open} title={t('help.button')} onClick={() => (open ? close() : setOpen(true))}>
+              {icons.help}
+              <span>{t('help.button')}</span>
+            </button>
+          )}
+          <NavLink className="lado__item" to="/ajustes" title={t('nav.settings')}>
+            {icons.settings}
+            <span>{t('nav.settings')}</span>
+          </NavLink>
+          <NavLink className="lado__item" to="/perfil" title={t('profile.title')}>
+            <Avatar avatar={avatar} size={32} />
+            <span>{person || t('profile.title')}</span>
+          </NavLink>
+        </div>
       </header>
-      <main className="shell__main">
+      <main ref={main} className="shell__main">
         {area && open && <AreaHelp area={area} onClose={close} />}
         {children}
       </main>

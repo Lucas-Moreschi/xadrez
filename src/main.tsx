@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { registerSW } from 'virtual:pwa-register';
 import './styles/app.css';
+import './styles/sala.css';
 import { Shell } from './components/Shell';
 import { AnalysisBoard } from './pages/AnalysisBoard';
 import { GameViewer } from './pages/GameViewer';
@@ -58,7 +59,7 @@ createRoot(document.getElementById('root')!).render(
     <SettingsProvider>
       <HashRouter>
         <Shell>
-          <Suspense fallback={<div className="page" />}>
+          <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/bem-vindo" element={<Onboarding />} />

@@ -7,7 +7,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 export function EnterZone({ className, children }: { className: string; children: ReactNode }) {
   const area = useRef<HTMLDivElement>(null);
   const shown = useRef<Element | null>(null);
-  const primary = () => area.current?.querySelector<HTMLButtonElement>('button.btn--primary:not(:disabled)') ?? null;
+  const primary = () => area.current?.querySelector<HTMLElement>('button.btn--primary:not(:disabled), a.btn--primary') ?? null;
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

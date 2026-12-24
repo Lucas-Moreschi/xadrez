@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchSiteRatings } from '../account/siteRatings';
 import { Avatar } from '../components/Avatar';
+import { Tabs } from '../components/Tabs';
 import { useI18n, type MessageKey } from '../i18n';
 import { LEVELS } from '../learn/catalog';
 import { createBackup, resetProgress, restoreBackup } from '../storage/backup';
@@ -102,198 +103,230 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="page page--narrow">
+    <div className="page page--narrow page--abas">
       <header className="profile__header">
         <Avatar avatar={profile.avatar} size={88} />
         <h1 className="page__title">{(name ?? profile.name).trim() || t('profile.title')}</h1>
       </header>
 
-      <label className="field" htmlFor="profile-name">
-        <strong>{t('profile.name')}</strong>
-        <input
-          id="profile-name"
-          className="input"
-          value={name ?? profile.name}
-          maxLength={24}
-          autoComplete="nickname"
-          onChange={(event) => {
-            setName(event.target.value);
-            void updateProfile({ name: event.target.value.trim() });
-          }}
-        />
-        <span className="field__note">{t('profile.nameHelp')}</span>
-      </label>
-
-      <fieldset className="field">
-        <legend>{t('profile.piece')}</legend>
-        <div className="avatars">
-          {AVATAR_PIECES.map((piece) => (
-            <label key={piece} className="avatars__option">
-              <input type="radio" name="avatar-piece" checked={profile.avatar.piece === piece} aria-label={t(`profile.piece.${piece}`)} onChange={() => void updateProfile((now) => ({ avatar: { ...now.avatar, piece } }))} />
-              <Avatar avatar={{ ...profile.avatar, piece }} size={52} />
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <fieldset className="field">
-        <legend>{t('profile.color')}</legend>
-        <div className="avatars">
-          {AVATAR_COLORS.map((color) => (
-            <label key={color} className="avatars__option">
-              <input type="radio" name="avatar-color" checked={profile.avatar.color === color} aria-label={t(`profile.color.${color}`)} onChange={() => void updateProfile((now) => ({ avatar: { ...now.avatar, color } }))} />
-              <Avatar avatar={{ ...profile.avatar, color }} size={52} />
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <section className="themes profile__section">
-        <h2 className="themes__title">{t('profile.study')}</h2>
-        <fieldset className="field">
-          <legend>{t('profile.goalRhythm')}</legend>
-          <div className="segmented">
-            {RHYTHMS.map((rhythm) => (
-              <label key={rhythm} className="segmented__option">
-                <input type="radio" name="goal-rhythm" checked={profile.goal.rhythm === rhythm} onChange={() => void updateProfile((now) => ({ goal: { ...now.goal, rhythm } }))} />
-                <span>{t(`time.${rhythm}`)}</span>
+      <Tabs
+        label={t('profile.title')}
+        tabs={[
+          {
+            id: 'you',
+            label: t('profile.tab.you'),
+            content: (
+              <>
+              <label className="field" htmlFor="profile-name">
+                <strong>{t('profile.name')}</strong>
+                <input
+                  id="profile-name"
+                  className="input"
+                  value={name ?? profile.name}
+                  maxLength={24}
+                  autoComplete="nickname"
+                  onChange={(event) => {
+                    setName(event.target.value);
+                    void updateProfile({ name: event.target.value.trim() });
+                  }}
+                />
+                <span className="field__note">{t('profile.nameHelp')}</span>
               </label>
-            ))}
-          </div>
-        </fieldset>
-        <label className="field" htmlFor="goal-rating">
-          <span className="field__value">
-            {t('profile.goalRating')}: <strong>{target}</strong>
-          </span>
-          <input
-            id="goal-rating"
-            type="range"
-            min={600}
-            max={2400}
-            step={50}
-            value={target}
-            onChange={(event) => {
-              const rating = Number(event.target.value);
-              setGoal(rating);
-              void updateProfile((now) => ({ goal: { ...now.goal, rating } }));
-            }}
-          />
-        </label>
-        <fieldset className="field">
-          <legend>{t('home.time')}</legend>
-          <div className="segmented">
-            {MINUTES.map((minutes) => (
-              <label key={minutes} className="segmented__option">
-                <input type="radio" name="profile-minutes" checked={profile.minutesPerDay === minutes} onChange={() => void updateProfile({ minutesPerDay: minutes })} />
-                <span>{t('home.minutes', { n: minutes })}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset className="field">
-          <legend>{t('profile.level')}</legend>
-          <div className="chips">
-            {LEVELS.map((level) => (
-              <label key={level} className="chip" title={t(`learn.level.${level}.name` as MessageKey)}>
-                <input type="radio" name="profile-level" checked={profile.placedLevel === level} onChange={() => void updateProfile({ placedLevel: level })} />
-                <span>{t('profile.levelOption', { n: level })}</span>
-              </label>
-            ))}
-          </div>
-          <span className="field__note">{t('profile.levelHelp')}</span>
-          <div className="actions">
-            <Link className="btn" to="/aprender/nivelamento">
-              {t('profile.retake')}
-            </Link>
-          </div>
-        </fieldset>
-      </section>
 
-      <section className="themes profile__section">
-        <h2 className="themes__title">{t('profile.sites')}</h2>
-        <p className="field__note">{t('profile.sitesHelp')}</p>
-        <form
-          className="setup"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void saveSites();
-          }}
-        >
-          <label className="field" htmlFor="profile-chesscom">
-            <strong>{t('profile.chesscom')}</strong>
-            <input id="profile-chesscom" className="input" value={chesscom ?? profile.chesscom} autoComplete="off" spellCheck={false} onChange={(event) => setChesscom(event.target.value)} />
-          </label>
-          <label className="field" htmlFor="profile-lichess">
-            <strong>{t('profile.lichess')}</strong>
-            <input id="profile-lichess" className="input" value={lichess ?? profile.lichess} autoComplete="off" spellCheck={false} onChange={(event) => setLichess(event.target.value)} />
-          </label>
-          <StatusLine status={siteStatus} />
-          <div className="actions">
-            <button type="submit" className="btn btn--primary" disabled={busy}>
-              {t('profile.save')}
-            </button>
-            <Link className="btn" to="/partidas">
-              {t('profile.importGames')}
-            </Link>
-          </div>
-        </form>
-      </section>
+              <fieldset className="field">
+                <legend>{t('profile.piece')}</legend>
+                <div className="avatars">
+                  {AVATAR_PIECES.map((piece) => (
+                    <label key={piece} className="avatars__option">
+                      <input type="radio" name="avatar-piece" checked={profile.avatar.piece === piece} aria-label={t(`profile.piece.${piece}`)} onChange={() => void updateProfile((now) => ({ avatar: { ...now.avatar, piece } }))} />
+                      <Avatar avatar={{ ...profile.avatar, piece }} size={52} />
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
 
-      <section className="themes profile__section">
-        <h2 className="themes__title">{t('profile.group')}</h2>
-        <p className="field__note">{t('profile.groupHelp')}</p>
-        <div className="actions">
-          <Link className="btn" to="/conta">
-            {t('profile.groupOpen')}
-          </Link>
-          <Link className="btn" to="/ajustes">
-            {t('profile.settings')}
-          </Link>
-        </div>
-      </section>
+              <fieldset className="field">
+                <legend>{t('profile.color')}</legend>
+                <div className="avatars">
+                  {AVATAR_COLORS.map((color) => (
+                    <label key={color} className="avatars__option">
+                      <input type="radio" name="avatar-color" checked={profile.avatar.color === color} aria-label={t(`profile.color.${color}`)} onChange={() => void updateProfile((now) => ({ avatar: { ...now.avatar, color } }))} />
+                      <Avatar avatar={{ ...profile.avatar, color }} size={52} />
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              </>
+            ),
+          },
+          {
+            id: 'study',
+            label: t('profile.study'),
+            content: (
+              <>
+              <section className="themes profile__section">
+                <fieldset className="field">
+                  <legend>{t('profile.goalRhythm')}</legend>
+                  <div className="segmented">
+                    {RHYTHMS.map((rhythm) => (
+                      <label key={rhythm} className="segmented__option">
+                        <input type="radio" name="goal-rhythm" checked={profile.goal.rhythm === rhythm} onChange={() => void updateProfile((now) => ({ goal: { ...now.goal, rhythm } }))} />
+                        <span>{t(`time.${rhythm}`)}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <label className="field" htmlFor="goal-rating">
+                  <span className="field__value">
+                    {t('profile.goalRating')}: <strong>{target}</strong>
+                  </span>
+                  <input
+                    id="goal-rating"
+                    type="range"
+                    min={600}
+                    max={2400}
+                    step={50}
+                    value={target}
+                    onChange={(event) => {
+                      const rating = Number(event.target.value);
+                      setGoal(rating);
+                      void updateProfile((now) => ({ goal: { ...now.goal, rating } }));
+                    }}
+                  />
+                </label>
+                <fieldset className="field">
+                  <legend>{t('home.time')}</legend>
+                  <div className="segmented">
+                    {MINUTES.map((minutes) => (
+                      <label key={minutes} className="segmented__option">
+                        <input type="radio" name="profile-minutes" checked={profile.minutesPerDay === minutes} onChange={() => void updateProfile({ minutesPerDay: minutes })} />
+                        <span>{t('home.minutes', { n: minutes })}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset className="field">
+                  <legend>{t('profile.level')}</legend>
+                  <div className="chips">
+                    {LEVELS.map((level) => (
+                      <label key={level} className="chip" title={t(`learn.level.${level}.name` as MessageKey)}>
+                        <input type="radio" name="profile-level" checked={profile.placedLevel === level} onChange={() => void updateProfile({ placedLevel: level })} />
+                        <span>{t('profile.levelOption', { n: level })}</span>
+                      </label>
+                    ))}
+                  </div>
+                  <span className="field__note">{t('profile.levelHelp')}</span>
+                  <div className="actions">
+                    <Link className="btn" to="/aprender/nivelamento">
+                      {t('profile.retake')}
+                    </Link>
+                  </div>
+                </fieldset>
+              </section>
+              </>
+            ),
+          },
+          {
+            id: 'accounts',
+            label: t('profile.tab.accounts'),
+            content: (
+              <>
+              <section className="themes profile__section">
+                <h2 className="themes__title">{t('profile.sites')}</h2>
+                <p className="field__note">{t('profile.sitesHelp')}</p>
+                <form
+                  className="setup"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void saveSites();
+                  }}
+                >
+                  <label className="field" htmlFor="profile-chesscom">
+                    <strong>{t('profile.chesscom')}</strong>
+                    <input id="profile-chesscom" className="input" value={chesscom ?? profile.chesscom} autoComplete="off" spellCheck={false} onChange={(event) => setChesscom(event.target.value)} />
+                  </label>
+                  <label className="field" htmlFor="profile-lichess">
+                    <strong>{t('profile.lichess')}</strong>
+                    <input id="profile-lichess" className="input" value={lichess ?? profile.lichess} autoComplete="off" spellCheck={false} onChange={(event) => setLichess(event.target.value)} />
+                  </label>
+                  <StatusLine status={siteStatus} />
+                  <div className="actions">
+                    <button type="submit" className="btn btn--primary" disabled={busy}>
+                      {t('profile.save')}
+                    </button>
+                    <Link className="btn" to="/partidas">
+                      {t('profile.importGames')}
+                    </Link>
+                  </div>
+                </form>
+              </section>
 
-      <section className="themes profile__section">
-        <h2 className="themes__title">{t('profile.data')}</h2>
-        <p className="field__note">{t('profile.dataHelp')}</p>
-        <input
-          ref={file}
-          type="file"
-          accept="application/json,.json"
-          hidden
-          onChange={(event) => {
-            const chosen = event.target.files?.[0];
-            event.target.value = '';
-            if (chosen) void restore(chosen);
-          }}
-        />
-        <div className="actions">
-          <button type="button" className="btn" disabled={busy} onClick={() => void download()}>
-            {t('profile.export')}
-          </button>
-          <button type="button" className="btn" disabled={busy} onClick={() => file.current?.click()}>
-            {t('profile.import')}
-          </button>
-          {!confirming && (
-            <button type="button" className="btn btn--quiet-danger" disabled={busy} onClick={() => setConfirming(true)}>
-              {t('profile.reset')}
-            </button>
-          )}
-        </div>
-        <StatusLine status={dataStatus} />
-        {confirming && (
-          <div className="notice notice--error profile__confirm" role="alertdialog" aria-label={t('profile.reset')}>
-            <p>{t('profile.resetConfirm')}</p>
-            <div className="actions">
-              <button type="button" className="btn btn--danger" disabled={busy} onClick={() => void reset()}>
-                {t('profile.resetDo')}
-              </button>
-              <button type="button" className="btn" disabled={busy} autoFocus onClick={() => setConfirming(false)}>
-                {t('profile.cancel')}
-              </button>
-            </div>
-          </div>
-        )}
-      </section>
+              <section className="themes profile__section">
+                <h2 className="themes__title">{t('profile.group')}</h2>
+                <p className="field__note">{t('profile.groupHelp')}</p>
+                <div className="actions">
+                  <Link className="btn" to="/conta">
+                    {t('profile.groupOpen')}
+                  </Link>
+                  <Link className="btn" to="/ajustes">
+                    {t('profile.settings')}
+                  </Link>
+                </div>
+              </section>
+              </>
+            ),
+          },
+          {
+            id: 'data',
+            label: t('profile.data'),
+            content: (
+              <>
+              <section className="themes profile__section">
+                <p className="field__note">{t('profile.dataHelp')}</p>
+                <input
+                  ref={file}
+                  type="file"
+                  accept="application/json,.json"
+                  hidden
+                  onChange={(event) => {
+                    const chosen = event.target.files?.[0];
+                    event.target.value = '';
+                    if (chosen) void restore(chosen);
+                  }}
+                />
+                <div className="actions">
+                  <button type="button" className="btn" disabled={busy} onClick={() => void download()}>
+                    {t('profile.export')}
+                  </button>
+                  <button type="button" className="btn" disabled={busy} onClick={() => file.current?.click()}>
+                    {t('profile.import')}
+                  </button>
+                  {!confirming && (
+                    <button type="button" className="btn btn--quiet-danger" disabled={busy} onClick={() => setConfirming(true)}>
+                      {t('profile.reset')}
+                    </button>
+                  )}
+                </div>
+                <StatusLine status={dataStatus} />
+                {confirming && (
+                  <div className="notice notice--error profile__confirm" role="alertdialog" aria-label={t('profile.reset')}>
+                    <p>{t('profile.resetConfirm')}</p>
+                    <div className="actions">
+                      <button type="button" className="btn btn--danger" disabled={busy} onClick={() => void reset()}>
+                        {t('profile.resetDo')}
+                      </button>
+                      <button type="button" className="btn" disabled={busy} autoFocus onClick={() => setConfirming(false)}>
+                        {t('profile.cancel')}
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </section>
+              </>
+            ),
+          },
+        ]}
+      />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DEFAULT_POSITION, validateFen } from 'chess.js';
 import { Link, useLocation } from 'react-router-dom';
 import { calibrationFor, isMeasured, MIN_ANCHORS, shownRating, useCalibrations } from '../bots/calibration';
@@ -101,17 +101,17 @@ function SetupForm(props: {
   const suggested = suggestBot(mine - calibration.offset);
   const bot = findBot(config.bot);
   const [fen, setFen] = useState(config.startFen ?? '');
+  const [more, setMore] = useState(Boolean(config.startFen || config.opening || config.blindfold));
+  // Vindo de outra tela com abertura, posição ou modo às cegas já escolhidos, a pessoa precisa ver isso.
+  useEffect(() => {
+    if (config.startFen || config.opening || config.blindfold) setMore(true);
+  }, [config.startFen, config.opening, config.blindfold]);
   const fenError = fen.trim() !== '' && !validateFen(fen.trim()).ok;
 
   // Sem bot escolhido (primeira vez, ou partida antiga): começa pelo indicado para o jogador.
   useEffect(() => {
     if (!bot) onChange({ ...config, bot: suggested.id });
   }, [bot]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const selected = useRef<HTMLLabelElement>(null);
-  useEffect(() => {
-    selected.current?.scrollIntoView({ block: 'nearest' });
-  }, [friend]);
 
   const colors: Array<{ value: GameConfig['color']; label: string }> = [
     { value: 'w', label: t('side.w') },
@@ -145,24 +145,28 @@ function SetupForm(props: {
       {!friend && (
         <fieldset className="field">
           <legend>{t('setup.bot')}</legend>
-          <div className="botlist">
+          {/* dezesseis adversários, duas fileiras de tabuleiro: dá para ver todos sem rolar */}
+          <div className="bots">
             {BOTS.map((item) => (
-              <label key={item.id} ref={item.id === config.bot ? selected : undefined} className={`botlist__item botlist__item--${item.style}`}>
+              <label key={item.id} className="bots__casa" title={item.name}>
                 <input type="radio" name="bot" checked={config.bot === item.id} onChange={() => onChange({ ...config, bot: item.id })} />
-                <span className="botlist__face" aria-hidden="true">
-                  {item.name[0]}
-                </span>
-                <span className="botlist__text">
-                  <strong>
-                    {item.name}
-                    {!item.max && <span className="botlist__rating">{shownRating(item.rating, calibration)}</span>}
-                    {item.id === suggested.id && <span className="tag tag--best">{t('setup.suggested')}</span>}
-                  </strong>
-                  <span>{tx(item.blurb)}</span>
+                <span aria-hidden="true">{item.max ? '★' : item.name[0]}</span>
+                <small aria-hidden="true">{item.max ? '' : shownRating(item.rating, calibration)}</small>
+                <span className="visually-hidden">
+                  {item.name} {!item.max && shownRating(item.rating, calibration)}
                 </span>
               </label>
             ))}
           </div>
+          {bot && (
+            <p key={bot.id} className="bots__ficha">
+              <strong>
+                {bot.name} {!bot.max && <span className="botlist__rating">{shownRating(bot.rating, calibration)}</span>}{' '}
+                {bot.id === suggested.id && <span className="tag tag--best">{t('setup.suggested')}</span>}
+              </strong>
+              <span>{tx(bot.blurb)}</span>
+            </p>
+          )}
         </fieldset>
       )}
 
@@ -178,18 +182,6 @@ function SetupForm(props: {
             ))}
           </div>
         </fieldset>
-      )}
-
-      {!friend && !config.startFen && <OpeningField config={config} onChange={onChange} />}
-
-      {!friend && (
-        <div className="field">
-          <label className="switch">
-            <input type="checkbox" checked={Boolean(config.blindfold)} onChange={(event) => onChange({ ...config, blindfold: event.target.checked || undefined })} />
-            <span>{t('blind.option')}</span>
-          </label>
-          {config.blindfold && <p className="field__note">{t('blind.optionHelp')}</p>}
-        </div>
       )}
 
       <fieldset className="field">
@@ -216,29 +208,53 @@ function SetupForm(props: {
         </div>
       </fieldset>
 
-      <details className="field" open={Boolean(config.startFen)}>
-        <summary>{t('setup.position')}</summary>
-        <label htmlFor="start-fen" className="field__note">
-          {t('setup.positionHelp')}
-        </label>
-        <input
-          id="start-fen"
-          className="input"
-          value={fen}
-          spellCheck={false}
-          placeholder="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
-          onChange={(event) => {
-            const value = event.target.value;
-            setFen(value);
-            const clean = value.trim();
-            onChange({ ...config, startFen: clean !== '' && validateFen(clean).ok && clean !== DEFAULT_POSITION ? clean : undefined });
-          }}
-        />
-        {fenError && (
-          <p className="notice notice--error" role="alert">
-            {t('setup.positionInvalid')}
-          </p>
-        )}
+      <details className="field setup__mais" open={more} onToggle={(event) => setMore(event.currentTarget.open)}>
+        <summary>{t('setup.more')}</summary>
+        <div className="setup">
+          {!friend && !config.startFen && <OpeningField config={config} onChange={onChange} />}
+
+          {!friend && (
+            <div className="field">
+              <label className="switch">
+                <input type="checkbox" checked={Boolean(config.blindfold)} onChange={(event) => onChange({ ...config, blindfold: event.target.checked || undefined })} />
+                <span>{t('blind.option')}</span>
+              </label>
+              {config.blindfold && <p className="field__note">{t('blind.optionHelp')}</p>}
+            </div>
+          )}
+
+          <div className="field">
+            <label htmlFor="start-fen">{t('setup.position')}</label>
+            <span className="field__note">{t('setup.positionHelp')}</span>
+            <input
+              id="start-fen"
+              className="input"
+              value={fen}
+              spellCheck={false}
+              placeholder="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+              onChange={(event) => {
+                const value = event.target.value;
+                setFen(value);
+                const clean = value.trim();
+                onChange({ ...config, startFen: clean !== '' && validateFen(clean).ok && clean !== DEFAULT_POSITION ? clean : undefined });
+              }}
+            />
+            {fenError && (
+              <p className="notice notice--error" role="alert">
+                {t('setup.positionInvalid')}
+              </p>
+            )}
+          </div>
+          {!friend && (
+            <p className="fineprint">
+              {isMeasured(calibrations, rhythm)
+                ? t('setup.botNote.measured', { rhythm: t(`time.${rhythm}`), n: calibration.n })
+                : rhythm === 'blitz'
+                  ? t('setup.botNote')
+                  : t(rhythm === 'classical' ? 'setup.botNote.classical' : 'setup.botNote.borrowed', { rhythm: t(`time.${rhythm}`), n: MIN_ANCHORS })}
+            </p>
+          )}
+        </div>
       </details>
 
       {!friend && (
@@ -247,22 +263,15 @@ function SetupForm(props: {
         </p>
       )}
 
-      <button type="submit" className="btn btn--primary btn--large setup__start" disabled={(!friend && engineStatus !== 'ready') || fenError}>
-        {t('setup.start')}
-      </button>
+      <div className="setup__start">
+        <button type="submit" className="btn btn--primary btn--large" disabled={(!friend && engineStatus !== 'ready') || fenError}>
+          {t('setup.start')}
+        </button>
+      </div>
       {!friend && engineStatus === 'loading' && <p className="field__note">{t('play.engineLoading')}</p>}
       {!friend && engineStatus === 'error' && (
         <p className="notice notice--error" role="alert">
           {t('play.engineError')}
-        </p>
-      )}
-      {!friend && (
-        <p className="fineprint">
-          {isMeasured(calibrations, rhythm)
-            ? t('setup.botNote.measured', { rhythm: t(`time.${rhythm}`), n: calibration.n })
-            : rhythm === 'blitz'
-              ? t('setup.botNote')
-              : t(rhythm === 'classical' ? 'setup.botNote.classical' : 'setup.botNote.borrowed', { rhythm: t(`time.${rhythm}`), n: MIN_ANCHORS })}
         </p>
       )}
     </form>
@@ -392,7 +401,7 @@ export function Play() {
   const canUndo = undoPlies(state) > 0;
 
   return (
-    <div className="play">
+    <div className={`play play--jogo${state.phase === 'setup' ? ' play--setup' : ''}`}>
       <section className="play__stage">
         {strip(top)}
         <div className="play__board">
@@ -404,6 +413,7 @@ export function Play() {
             dests={dests}
             lastMove={lastMove}
             check={chess.inCheck()}
+            mate={chess.isCheckmate()}
             coordinates={settings.coordinates}
             syncKey={syncKey}
             blind={blind && !peeking}

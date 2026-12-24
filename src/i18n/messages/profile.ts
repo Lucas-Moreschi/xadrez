@@ -1,5 +1,7 @@
 export const pt = {
   'profile.title': 'Perfil',
+  'profile.tab.you': 'Você',
+  'profile.tab.accounts': 'Contas',
   'profile.name': 'Seu nome',
   'profile.nameHelp': 'Aparece na tela inicial e nas partidas contra os bots.',
   'profile.piece': 'Peça do avatar',
@@ -49,6 +51,8 @@ export const pt = {
 
 export const en: Record<keyof typeof pt, string> = {
   'profile.title': 'Profile',
+  'profile.tab.you': 'You',
+  'profile.tab.accounts': 'Accounts',
   'profile.name': 'Your name',
   'profile.nameHelp': 'Shown on the home screen and in games against bots.',
   'profile.piece': 'Avatar piece',

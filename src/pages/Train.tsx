@@ -64,32 +64,33 @@ export default function TrainPage() {
   return (
     <div className="page">
       <header className="page__header">
-        <h1 className="page__title">{t('drill.pageTitle')}</h1>
+        <div>
+          <h1 className="page__title">{t('drill.pageTitle')}</h1>
+          <p className="lede">{t('drill.pageLede')}</p>
+        </div>
       </header>
-      <p className="lede">{t('drill.pageLede')}</p>
 
-      {groups.map((group, index) => (
-        <section key={group.id} className="group">
-          <h2 className="themes__title">{t(`drill.group.${group.id}`)}</h2>
-          <ul className="rows">
-            {group.drills.map((drill) => (
-              <li key={drill.title} className="rows__item">
-                <Piece name={drill.piece} />
-                <span className="rows__text">
-                  <strong>{t(drill.title)}</strong>
-                  <span>{t(drill.help)}</span>
-                </span>
-                <span className="rows__side">
-                  <Link className={`btn${index === 0 && drill.title === 'drill.puzzles' ? ' btn--primary' : ''}`} to={drill.to} state={drill.state} aria-label={`${t('drill.go')}: ${t(drill.title)}`}>
-                    {t('drill.go')}
+      <div className="treinos">
+        {groups.map((group) => (
+          <section key={group.id} className={`treinos__grupo treinos__grupo--${group.id}`}>
+            <h2 className="themes__title">{t(`drill.group.${group.id}`)}</h2>
+            <ul>
+              {group.drills.map((drill) => (
+                <li key={drill.title}>
+                  <Link className={`treino${drill.title === 'drill.puzzles' ? ' treino--main' : ''}`} to={drill.to} state={drill.state}>
+                    <Piece name={drill.piece} />
+                    <span className="treino__texto">
+                      <strong>{t(drill.title)}</strong>
+                      <span>{t(drill.help)}</span>
+                    </span>
+                    {drill.note && <span className="mao">{drill.note}</span>}
                   </Link>
-                  {drill.note && <span className="field__note">{drill.note}</span>}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
 
       <details className="topics">
         <summary>{t('drill.topics')}</summary>

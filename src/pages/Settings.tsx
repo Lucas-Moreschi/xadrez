@@ -35,7 +35,7 @@ export function Settings() {
   );
 
   return (
-    <div className="page page--narrow">
+    <div className="page page--narrow page--ajustes">
       <header className="page__header">
         <h1 className="page__title">{t('settings.title')}</h1>
       </header>
