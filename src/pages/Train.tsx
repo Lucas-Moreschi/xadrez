@@ -18,12 +18,18 @@ interface Drill {
   note?: string;
 }
 
+const MORE_KEY = 'xadrez.treinos';
+/** Os que servem para qualquer nível; o resto fica em "Mais treinos". */
+const BASICS: MessageKey[] = ['drill.puzzles', 'drill.vision', 'drill.mistakes', 'drill.openings', 'drill.endgames'];
+
 /** Central de treinos, separada pelo que a pessoa quer melhorar. */
 export default function TrainPage() {
   const { t, tx, count } = useI18n();
   const profile = useProfile();
   const history = usePuzzleHistory();
   const due = dueFailed(history.records).length;
+  // Voltando de um treino da lista, ela continua aberta.
+  const [open, setOpen] = useState(() => sessionStorage.getItem(MORE_KEY) === '1');
   const [rush, setRush] = useState<RushBest | undefined>();
 
   useEffect(() => {
@@ -61,6 +67,20 @@ export default function TrainPage() {
     { id: 'masters', drills: [{ to: '/treinar/adivinhe', piece: 'knight', title: 'drill.guess', help: 'drill.guess.help' }] },
   ];
 
+  const row = (drill: Drill) => (
+    <li key={drill.title}>
+      <Link className={`treino${drill.title === 'drill.puzzles' ? ' treino--main' : ''}`} to={drill.to} state={drill.state}>
+        <Piece name={drill.piece} />
+        <span className="treino__texto">
+          <strong>{t(drill.title)}</strong>
+          <span>{t(drill.help)}</span>
+        </span>
+        {drill.note && <span className="mao">{drill.note}</span>}
+      </Link>
+    </li>
+  );
+  const all = groups.flatMap((group) => group.drills);
+
   return (
     <div className="page">
       <header className="page__header">
@@ -70,27 +90,26 @@ export default function TrainPage() {
         </div>
       </header>
 
-      <div className="treinos">
-        {groups.map((group) => (
-          <section key={group.id} className={`treinos__grupo treinos__grupo--${group.id}`}>
-            <h2 className="themes__title">{t(`drill.group.${group.id}`)}</h2>
-            <ul>
-              {group.drills.map((drill) => (
-                <li key={drill.title}>
-                  <Link className={`treino${drill.title === 'drill.puzzles' ? ' treino--main' : ''}`} to={drill.to} state={drill.state}>
-                    <Piece name={drill.piece} />
-                    <span className="treino__texto">
-                      <strong>{t(drill.title)}</strong>
-                      <span>{t(drill.help)}</span>
-                    </span>
-                    {drill.note && <span className="mao">{drill.note}</span>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
+      <ul className="treinos__base">{BASICS.map((title) => row(all.find((drill) => drill.title === title)!))}</ul>
+
+      <details
+        className="topics"
+        open={open}
+        onToggle={(event) => {
+          setOpen(event.currentTarget.open);
+          sessionStorage.setItem(MORE_KEY, event.currentTarget.open ? '1' : '');
+        }}
+      >
+        <summary>{t('drill.more')}</summary>
+        <div className="treinos topics__body">
+          {groups.map((group) => (
+            <section key={group.id} className={`treinos__grupo treinos__grupo--${group.id}`}>
+              <h2 className="themes__title">{t(`drill.group.${group.id}`)}</h2>
+              <ul>{group.drills.filter((drill) => !BASICS.includes(drill.title)).map(row)}</ul>
+            </section>
+          ))}
+        </div>
+      </details>
 
       <details className="topics">
         <summary>{t('drill.topics')}</summary>

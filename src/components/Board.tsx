@@ -4,6 +4,7 @@ import type { Api } from '@lichess-org/chessground/api';
 import { cancel as cancelDrag } from '@lichess-org/chessground/drag';
 import type { DrawShape } from '@lichess-org/chessground/draw';
 import type { Key } from '@lichess-org/chessground/types';
+import { CLASS_GLYPH, type MoveClass } from '../analysis/review';
 import type { Side } from '../chess/clock';
 import { descend, sceneKey } from './camera';
 import { calm } from './motion';
@@ -50,6 +51,8 @@ export interface BoardProps {
   blind?: boolean;
   /** resultado do lance, desenhado no canto da casa onde a peça foi solta */
   verdict?: MoveVerdict | null;
+  /** classificação do último lance na revisão, no canto da casa: brilhante, melhor lance, erro... */
+  badge?: { at: string; kind: MoveClass } | null;
   /** quem está na vez levou mate: o rei tomba */
   mate?: boolean;
   /** ao abrir (ou ao mudar), as peças deste lado brilham uma vez: são as da pessoa */
@@ -69,6 +72,24 @@ const toVerdict = ({ at, ok }: MoveVerdict): DrawShape => ({
   orig: at as Key,
   customSvg: {
     html: `<circle cx="81" cy="19" r="17" fill="${ok ? '#1d7a56' : '#b3301f'}" stroke="#fff" stroke-width="4"/><path d="${ok ? 'M73 19l6 7 11-13' : 'M74 12l14 14M88 12L74 26'}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    center: 'orig',
+  },
+});
+
+/** Classes sem sinal de anotação ganham desenho: estrela, joinha, visto e livro. */
+const BADGE_ART: Partial<Record<MoveClass, string>> = {
+  best: '<path d="M0-11l3.2 7 7.6.8-5.7 5.1 1.7 7.5L0 5.5l-6.8 3.9 1.7-7.5-5.7-5.1 7.6-.8z" fill="#fff"/>',
+  excellent: '<path d="M-9-1h4v10h-4zM-3 9V-1l4-9c2.6 0 3.4 2 2.8 4L3-2h6c1.6 0 2.2 1.4 1.8 2.8L9 7.4C8.700 8.500 8 9 7 9z" fill="#fff"/>',
+  good: '<path d="M-8 0l5.500 6L8-6" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>',
+  book: '<path d="M-10-7c4-1.500 7-1 9 1V8c-2-2-5-2.500-9-1zM10-7c-4-1.500-7-1-9 1V8c2-2 5-2.500 9-1z" fill="#fff"/>',
+};
+
+const toBadge = ({ at, kind }: { at: string; kind: MoveClass }): DrawShape => ({
+  orig: at as Key,
+  customSvg: {
+    html: `<g transform="translate(80 20)"><g class="selo"><circle r="19" style="fill:var(--c-${kind})" stroke="#fff" stroke-width="3"/>${
+      BADGE_ART[kind] ?? `<text y="8.5" text-anchor="middle" fill="#fff" font-size="25" font-weight="800" letter-spacing="-1">${CLASS_GLYPH[kind] ?? ''}</text>`
+    }</g></g>`,
     center: 'orig',
   },
 });
@@ -140,7 +161,7 @@ export function Board(props: BoardProps) {
     };
   }, []);
 
-  const { fen, orientation, turn, movable, dests, lastMove, check, coordinates, syncKey, shapes, marks, free, verdict, intro, mate } = props;
+  const { fen, orientation, turn, movable, dests, lastMove, check, coordinates, syncKey, shapes, marks, free, verdict, intro, mate, badge } = props;
   const frame = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => descend(frame.current!, sceneKey(fen, orientation)), []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -186,10 +207,10 @@ export function Board(props: BoardProps) {
       premovable: { enabled: movable === 'w' || movable === 'b' },
       highlight: { lastMove: true, check: true, custom: custom as Map<Key, string> | undefined },
     });
-    ground.setAutoShapes([...(shapes ?? []).map(toShape), ...(verdict ? [toVerdict(verdict)] : [])]);
+    ground.setAutoShapes([...(shapes ?? []).map(toShape), ...(verdict ? [toVerdict(verdict)] : []), ...(badge ? [toBadge(badge)] : [])]);
     if ((movable === 'w' || movable === 'b') && movable === turn) ground.playPremove();
     else if (movable === undefined) ground.cancelPremove();
-  }, [fen, orientation, turn, movable, dests, lastMove, check, coordinates, syncKey, shapes, custom, free, verdict]);
+  }, [fen, orientation, turn, movable, dests, lastMove, check, coordinates, syncKey, shapes, custom, free, verdict, badge]);
 
   return (
     <div

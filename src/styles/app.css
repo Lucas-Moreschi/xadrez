@@ -166,14 +166,12 @@ fieldset {
 }
 /* Com a planilha de lances, o painel cabe na janela e quem rola é a planilha. */
 .panel:has(.moves) {
-  max-height: calc(100dvh - var(--topo) - var(--pad));
-}
-/* Com o explorador aberto não cabe tudo: o painel inteiro rola. */
-.panel:has(.explorer, .tablebase__title) {
+  max-height: calc(100dvh - var(--topo) - var(--pad) - var(--folga, 0px));
+  /* se nem assim couber (janela baixa, explorador aberto), o painel rola por dentro; nada vaza para fora dele */
   overflow-y: auto;
   scrollbar-width: thin;
 }
-.panel:has(.explorer, .tablebase__title) > * {
+.panel:has(.moves) > :not(.moves, .abas__painel) {
   flex-shrink: 0;
 }
 
@@ -910,6 +908,8 @@ input[type='range'] {
   border-radius: 4px;
   overflow: hidden;
   background: #2b2b31;
+  /* no papel claro, a parte branca precisa de contorno para aparecer */
+  box-shadow: 0 0 0 1px var(--line-2);
 }
 .evalbar--b {
   justify-content: flex-start;
@@ -1088,11 +1088,6 @@ input[type='range'] {
   background: var(--tinta);
 }
 
-.summary > summary {
-  color: var(--link);
-  font-weight: 600;
-  cursor: pointer;
-}
 .summary__table {
   width: 100%;
   margin: 8px 0;
@@ -2052,7 +2047,7 @@ a.stat {
 }
 .report {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 20px 48px;
   padding: 22px 24px;
   border: 1px solid var(--vidro-borda);
@@ -2088,7 +2083,7 @@ a.stat {
 }
 .bars__row {
   display: grid;
-  grid-template-columns: minmax(90px, 1.2fr) 2fr 52px;
+  grid-template-columns: minmax(90px, 1.2fr) minmax(0, 2fr) 52px;
   gap: 10px;
   align-items: center;
 }
@@ -2286,41 +2281,52 @@ a.stat:hover {
 /* ---------- Ajuda de cada tela ---------- */
 
 .help {
-  position: relative;
-  max-width: 1120px;
-  margin: 0 auto 16px;
-  padding: 22px clamp(16px, 4vw, 44px);
+  width: min(600px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 0;
   border-radius: var(--radius);
-  background: var(--realce);
-  color: #1b2a24;
+  background: var(--paper);
+  color: var(--ink);
+}
+.help::backdrop {
+  background: rgba(3, 14, 10, 0.62);
+}
+.help__corpo {
+  padding: 28px clamp(20px, 5vw, 36px) 30px;
 }
 .help__title {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.625rem;
   font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 .help p {
-  max-width: 72ch;
-  margin-top: 4px;
+  margin-top: 8px;
   font-size: 1.0625rem;
 }
 .help__terms {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 8px 28px;
-  margin: 14px 0 0;
+  margin: 18px 0 0;
+  border-top: 1px solid var(--line);
+}
+.help__terms > div {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
 }
 .help__terms dt {
   font-weight: 700;
 }
 .help__terms dd {
   margin: 0;
+  color: var(--ink-2);
 }
 .help .btn {
-  margin-top: 16px;
-  border-color: #1b2a24;
-  background: #1b2a24;
-  color: #fff;
+  margin-top: 20px;
+  border-color: transparent;
+  background: var(--tinta);
+  color: var(--sobre-tinta);
 }
 
 /* ---------- Treinar ---------- */
@@ -2607,6 +2613,7 @@ a.stat:hover {
   }
   .panel:has(.moves) {
     max-height: none;
+    overflow: visible;
   }
   .moves {
     max-height: 30dvh;

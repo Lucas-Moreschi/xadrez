@@ -43,7 +43,7 @@ body::before {
   /* folha e carimbo entram maiores que o lugar deles: sem isto a janela ganharia uma barra de rolagem de lado */
   overflow-x: clip;
 }
-.shell--foco {
+.shell--curta {
   --aberta: var(--lado-foco);
 }
 .shell__main {
@@ -62,7 +62,8 @@ body::before {
   width: var(--aberta);
   overflow: hidden auto;
   scrollbar-width: none;
-  background: var(--veio) 0 0 / 420px 900px, linear-gradient(100deg, #4a2b15, #6b4123 45%, #54321a);
+  /* a tábua tem a altura da janela inteira: menor que isso, o desenho recomeçava embaixo e aparecia a emenda */
+  background: var(--veio) 0 0 / 420px max(100%, 900px) no-repeat, linear-gradient(100deg, #4a2b15, #6b4123 45%, #54321a);
   background-blend-mode: soft-light;
   box-shadow: inset -1px 0 rgba(255, 255, 255, 0.12), inset -9px 0 12px -8px rgba(0, 0, 0, 0.6), 8px 0 26px rgba(0, 0, 0, 0.45);
   color: #fdf1dc;
@@ -82,6 +83,72 @@ body::before {
 }
 .lado__volta {
   display: none;
+}
+.lado__fixar {
+  position: absolute;
+  top: 15px;
+  right: 12px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity 0.16s, background-color 0.16s;
+}
+.lado__fixar svg {
+  width: 20px;
+  height: 20px;
+  opacity: 0.75;
+  transform: rotate(40deg);
+  transition: transform 0.22s var(--pulo);
+}
+.lado__fixar[aria-pressed='true'] svg {
+  opacity: 1;
+  fill: currentColor;
+  transform: none;
+}
+.lado__fixar:hover {
+  background: rgba(255, 240, 214, 0.12);
+}
+
+/* dúvida sobre a tela: sempre no mesmo canto, e a explicação abre por cima de tudo */
+.duvida {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 25;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--latao);
+  box-shadow: 0 3px 0 #a87722, 0 8px 14px rgba(0, 0, 0, 0.4);
+  color: #2a1810;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.09s, box-shadow 0.09s;
+}
+.duvida:active {
+  box-shadow: 0 0 0 #a87722, 0 2px 4px rgba(0, 0, 0, 0.4);
+  transform: translateY(3px);
+}
+.duvida:focus-visible {
+  outline-color: var(--sobre-feltro);
+}
+@media (min-width: 1001px) {
+  /* a coluna do botão fica livre: ele nunca cobre um botão ou um texto */
+  .shell--ajuda .shell__main {
+    padding-right: 76px;
+  }
 }
 .nav {
   position: relative;
@@ -140,8 +207,7 @@ body::before {
 .lado__pe .lado__item .avatar {
   margin: 0 -4px;
 }
-.lado__pe .lado__item.active,
-.lado__pe .lado__item[aria-expanded='true'] {
+.lado__pe .lado__item.active {
   background: rgba(233, 180, 76, 0.2);
 }
 .lado :focus-visible {
@@ -163,15 +229,15 @@ body::before {
 }
 
 @media (min-width: 1001px) {
-  .shell--foco .lado:not(:hover, :has(:focus-visible)) :is(.brand, .lado__item span:last-child:not(.avatar)) {
+  .shell--curta .lado:not(:hover, :has(:focus-visible)) :is(.brand, .lado__fixar, .lado__item span:last-child:not(.avatar)) {
     opacity: 0;
   }
   /* recolhida, abre por cima da mesa quando o mouse para nela; o tabuleiro não sai do lugar */
-  .shell--foco .lado:hover {
+  .shell--curta .lado:hover {
     width: var(--lado);
     transition-delay: 0.15s;
   }
-  .shell--foco .lado:has(:focus-visible) {
+  .shell--curta .lado:has(:focus-visible) {
     width: var(--lado);
   }
 }
@@ -218,7 +284,7 @@ body::before {
   box-shadow: var(--sombra-folha);
 }
 .shell__main > .page {
-  margin: 0;
+  margin-block: 0;
 }
 .shell__main > .page--narrow {
   max-width: 820px;
@@ -484,6 +550,19 @@ body::before {
   aspect-ratio: 1;
   perspective: 1500px;
   transform-origin: 0 0;
+}
+.mesa--abre {
+  cursor: pointer;
+  pointer-events: auto;
+  transition: translate 0.24s var(--mola);
+}
+@media (hover: hover) {
+  .mesa--abre:hover {
+    translate: 0 -8px;
+  }
+}
+.mesa--abre:active {
+  translate: 0 0;
 }
 .mesa__plano,
 .mesa__peca {
@@ -804,6 +883,19 @@ body::before {
 .onda-6 { animation-delay: 228ms !important; }
 .onda-7 { animation-delay: 266ms !important; }
 
+/* símbolo da revisão: cai sobre a peça a cada lance */
+@media (prefers-reduced-motion: no-preference) {
+  .selo {
+    animation: selo 0.26s 0.12s var(--pulo) backwards;
+  }
+}
+@keyframes selo {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
 /* a cor do resultado corre pela barra; a barra não muda de tamanho */
 .movebar {
   position: relative;
@@ -949,6 +1041,10 @@ body::before {
   z-index: 1;
 }
 
+.niveis__meta {
+  margin-top: -10px;
+  color: var(--ink-2);
+}
 .trechos,
 .abas {
   display: flex;
@@ -1051,6 +1147,18 @@ body::before {
 }
 
 /* ---------- Treinar ---------- */
+
+.treinos__base {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+}
+.treinos__base > li:has(.treino--main) {
+  grid-column: 1 / -1;
+}
+.treinos.topics__body {
+  display: grid;
+}
 
 .treinos {
   display: grid;
@@ -1210,6 +1318,112 @@ body::before {
   padding: 3px 11px;
 }
 
+.bots__escala {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+.timegrid__options .linkbtn {
+  min-height: 34px;
+  padding: 0 6px;
+}
+
+/* ---------- Revisão de uma partida ---------- */
+
+.panel--revisao {
+  gap: 12px;
+}
+/* altura fixa para o caso comum: passar os lances não empurra a lista */
+.panel--revisao .movecard {
+  min-height: 102px;
+}
+.panel--revisao > .abas {
+  gap: 4px 20px;
+}
+.panel--revisao > .abas__painel {
+  flex: 1 1 160px;
+  min-height: 160px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.panel--revisao .summary__table {
+  table-layout: fixed;
+  margin-top: 0;
+}
+.panel--revisao .summary__table th:first-child {
+  width: 46%;
+}
+.shell--clara .panel__title {
+  font-size: 1.5rem;
+}
+.abas__painel[hidden] {
+  display: none;
+}
+.panel--revisao .abas__painel > .moves {
+  min-height: 0;
+}
+.panel--revisao .coach {
+  padding: 0;
+  background: none;
+}
+.panel--revisao .coach__title {
+  display: none;
+}
+
+/* ações pouco usadas, num menu que abre para cima */
+/* o menu se alinha à fileira de botões, não ao próprio botão: assim nunca passa da borda do painel */
+.actions:has(> .mais) {
+  position: relative;
+}
+.mais > summary {
+  list-style: none;
+}
+.mais > summary::-webkit-details-marker {
+  display: none;
+}
+.mais > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin: 4px 0 0 10px;
+  border: solid currentColor;
+  border-width: 2px 0 0 2px;
+  transform: rotate(45deg);
+}
+.mais[open] > summary {
+  background: var(--leve-2);
+}
+.mais__lista {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 5;
+  display: grid;
+  width: max-content;
+  max-width: 260px;
+  padding: 6px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--sombra-folha);
+}
+.mais__lista .btn {
+  justify-content: flex-start;
+  border-color: transparent;
+  background: none;
+  text-align: left;
+}
+.mais__lista .btn:hover:not(:disabled) {
+  background: var(--leve-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mais__lista {
+    animation: chega 0.18s var(--mola) backwards;
+  }
+}
+
 /* ---------- Ajustes ---------- */
 
 @media (min-width: 1001px) {
@@ -1228,7 +1442,7 @@ body::before {
 
 @media (max-width: 1000px) {
   .shell,
-  .shell--foco {
+  .shell--curta {
     --aberta: 0px;
     padding-bottom: calc(var(--bottom-nav) + env(safe-area-inset-bottom));
   }
@@ -1284,12 +1498,25 @@ body::before {
     padding: 0 8px;
     border-radius: var(--radius);
   }
-  .lado__pe a.lado__item > span:last-child:not(.avatar),
-  .lado__pe button svg {
+  .lado__fixar,
+  .lado__pe .lado__item > span:last-child:not(.avatar) {
     display: none;
   }
-  .lado__pe button {
-    font-size: 0.9375rem;
+  .duvida {
+    position: absolute;
+    top: 11px;
+    right: 108px;
+    bottom: auto;
+    width: 36px;
+    height: 36px;
+    box-shadow: 0 2px 0 #a87722;
+    font-size: 1.25rem;
+  }
+  /* área de toque de 44px sem crescer o desenho */
+  .duvida::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
   }
 
   /* madeira de régua: veio deitado, no sentido da barra, com contraste baixo e uma quina clara em cima */
@@ -1347,6 +1574,23 @@ body::before {
   }
   .play--jogo {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* o que se diz do lance vem logo abaixo do tabuleiro, e as setas ficam sempre à mão: dá para passar a partida olhando as peças */
+  .panel.panel--revisao {
+    padding-top: 10px;
+  }
+  .shell--clara .panel--revisao > .movecard {
+    order: -1;
+    padding: 0;
+    background: none;
+  }
+  .shell--clara .panel > .stepper {
+    position: sticky;
+    bottom: calc(var(--bottom-nav) + env(safe-area-inset-bottom));
+    z-index: 4;
+    margin: 0 -16px;
+    padding: 8px 16px;
+    background: var(--leve);
   }
   /* escolhendo a partida, o tabuleiro parado só empurraria as escolhas para baixo */
   .setup__start {
@@ -1532,14 +1776,14 @@ body::before {
   .lessons__item {
     min-height: 58px;
   }
-  /* dois por linha: o treino principal explica, os outros ficam só com o nome */
+  /* os quatro de cima se explicam; na lista completa, dois por linha e só o nome */
   .treinos__grupo > ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 14px;
   }
-  .treinos__grupo > ul > li:has(.treino--main) {
-    grid-column: 1 / -1;
+  .treinos__base {
+    grid-template-columns: minmax(0, 1fr);
   }
   .treino {
     grid-template-columns: 34px minmax(0, 1fr);
@@ -1554,7 +1798,7 @@ body::before {
   .treino--main .piece {
     grid-row: span 2;
   }
-  .treino:not(.treino--main) :is(.treino__texto span, .mao) {
+  .treinos__grupo :is(.treino__texto span, .mao) {
     position: absolute;
     overflow: hidden;
     width: 1px;

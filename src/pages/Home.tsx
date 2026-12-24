@@ -63,7 +63,7 @@ export default function HomePage() {
         </div>
       </EnterZone>
 
-      <Mesa key={scene.fen} fen={scene.fen} orientation={scene.orientation} />
+      <Mesa key={scene.fen} fen={scene.fen} orientation={scene.orientation} onOpen={start} />
 
       <section className="planilha">
         <header className="planilha__topo">
@@ -90,7 +90,7 @@ export default function HomePage() {
                         : t('home.sheet.checkOne')
                       : task.target > 1
                         ? `${task.done}/${task.target}`
-                        : t('home.minutes', { n: unit(task.kind) })}
+                        : t('home.minutes', { n: Math.ceil(unit(task.kind)) })}
                   </em>
                 </Link>
               </li>

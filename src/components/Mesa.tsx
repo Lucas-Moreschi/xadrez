@@ -35,10 +35,10 @@ function piecesOf(fen: string, orientation: Side): Standing[] {
 }
 
 /**
- * O tabuleiro em pé sobre a mesa, visto de lado. Só para olhar: na hora de jogar entra o tabuleiro reto,
+ * O tabuleiro em pé sobre a mesa, visto de lado. Clicar nele faz o mesmo que o botão principal da tela. Na hora de jogar entra o tabuleiro reto,
  * porque em perspectiva as casas do fundo encolhem e fica fácil errar o clique.
  */
-export function Mesa({ fen, orientation = 'w' }: { fen: string; orientation?: Side }) {
+export function Mesa({ fen, orientation = 'w', onOpen }: { fen: string; orientation?: Side; onOpen?: () => void }) {
   const element = useRef<HTMLDivElement>(null);
   const pieces = useMemo(() => piecesOf(fen, orientation), [fen, orientation]);
   const key = sceneKey(fen, orientation);
@@ -62,7 +62,7 @@ export function Mesa({ fen, orientation = 'w' }: { fen: string; orientation?: Si
 
   return (
     <div className="mesa__lugar" aria-hidden="true">
-      <div ref={element} className="mesa">
+      <div ref={element} className={`mesa${onOpen ? ' mesa--abre' : ''}`} onClick={onOpen}>
         <div className="mesa__plano">
           <span className="mesa__sombra" />
           <span className="mesa__borda mesa__borda--frente" />

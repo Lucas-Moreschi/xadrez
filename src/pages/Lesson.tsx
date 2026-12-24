@@ -175,7 +175,7 @@ export default function LessonPage() {
         )}
       </EnterZone>
 
-      <Mesa key={`${stage}${scene.fen}`} fen={scene.fen} orientation={scene.orientation} />
+      <Mesa key={`${stage}${scene.fen}`} fen={scene.fen} orientation={scene.orientation} onOpen={stage === 'intro' ? () => setStage('steps') : stage === 'ready' ? () => setStage('test') : undefined} />
       {passed && (
         <p className="carimbo" aria-hidden="true">
           {t('learn.stamp')}

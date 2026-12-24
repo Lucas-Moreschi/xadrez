@@ -5,6 +5,7 @@ import { formatEval, lineToEval } from '../analysis/score';
 import { Board, type BoardShape } from '../components/Board';
 import { EvalBar } from '../components/EvalBar';
 import { ExplorerPanel } from '../components/ExplorerPanel';
+import { More } from '../components/More';
 import { MoveList } from '../components/MoveList';
 import { TablebasePanel } from '../components/TablebasePanel';
 import { PromotionPicker } from '../components/PromotionPicker';
@@ -389,20 +390,22 @@ export function AnalysisBoard() {
             <button type="button" className="btn" onClick={() => setLine({ startFen: START, moves: [], cursor: 0 })}>
               {t('board.reset')}
             </button>
-            <button type="button" className="btn" onClick={() => setLoading(true)}>
-              {t('board.load')}
-            </button>
-            <button type="button" className="btn" onClick={() => copy('fen')}>
-              {t(copied === 'fen' ? 'board.copied' : 'board.copyFen')}
-            </button>
-            <button type="button" className="btn" onClick={() => copy('pgn')} disabled={line.moves.length === 0}>
-              {t(copied === 'pgn' ? 'board.copied' : 'board.copyPgn')}
-            </button>
-            {!over && (
-              <button type="button" className="btn" onClick={() => navigate('/jogar', { state: { fen } })}>
-                {t('board.playFromHere')}
+            <More label={t('actions.more')}>
+              {!over && (
+                <button type="button" className="btn" onClick={() => navigate('/jogar', { state: { fen } })}>
+                  {t('board.playFromHere')}
+                </button>
+              )}
+              <button type="button" className="btn" onClick={() => setLoading(true)}>
+                {t('board.load')}
               </button>
-            )}
+              <button type="button" className="btn" onClick={() => copy('fen')}>
+                {t(copied === 'fen' ? 'board.copied' : 'board.copyFen')}
+              </button>
+              <button type="button" className="btn" onClick={() => copy('pgn')} disabled={line.moves.length === 0}>
+                {t(copied === 'pgn' ? 'board.copied' : 'board.copyPgn')}
+              </button>
+            </More>
           </div>
         )}
       </aside>

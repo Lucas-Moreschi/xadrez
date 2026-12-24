@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { Link, NavLink, NavigationType, useLocation, useNavigationType } from 'react-router-dom';
 import { useI18n, type MessageKey } from '../i18n';
 import { useProfile } from '../storage/profile';
-import { AreaHelp, areaOf, markHelpSeen, seenHelp } from './AreaHelp';
+import { AreaHelp, areaOf } from './AreaHelp';
 import { Avatar } from './Avatar';
 import { arrive } from './motion';
 
@@ -13,10 +13,9 @@ const icons: Record<string, ReactNode> = {
       <path d="M12 4v16M4 12h16" />
     </svg>
   ),
-  help: (
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M9.7 9.6a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.1.9-1.1 1.7M12 16.4v.1" />
+  pin: (
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 4h6l-1 6 3 3v2H7v-2l3-3zM12 15v5" />
     </svg>
   ),
   back: (
@@ -78,7 +77,20 @@ const links: NavItem[] = [
   { to: '/evoluir', label: 'nav.progress', icon: 'progress' },
 ];
 
-/** Telas com tabuleiro: a barra lateral encolhe para sobrar mesa. */
+const PIN_KEY = 'xadrez.barra';
+
+/** Sem escolha feita, começa fixa quando a janela tem largura para ela e para o tabuleiro. */
+function readPinned(): boolean {
+  try {
+    const saved = localStorage.getItem(PIN_KEY);
+    if (saved) return saved === '1';
+  } catch {
+    // sem armazenamento
+  }
+  return window.innerWidth >= 1280;
+}
+
+/** Telas com tabuleiro: no celular a barra de baixo sai da frente. */
 const FOCUS = /^\/(aprender|treinar|partidas)\/.|^\/(analise|jogar)/;
 
 const indexOf = (pathname: string) => links.findIndex((link) => (link.end ? pathname === link.to : [link.to, ...(link.also ?? [])].some((path) => pathname.startsWith(path))));
@@ -95,8 +107,18 @@ export function Shell({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.title = name;
   }, [name]);
-  // Cada tela se explica sozinha na primeira visita.
-  useEffect(() => setOpen(area !== undefined && !seenHelp().includes(area.id)), [area]);
+  useEffect(() => setOpen(false), [pathname]);
+
+  // Fixa, a barra ocupa o lugar dela em todas as telas. Solta, fica só a faixa de ícones, que abre por cima com o mouse.
+  const [pinned, setPinned] = useState(readPinned);
+  const pin = () => {
+    setPinned(!pinned);
+    try {
+      localStorage.setItem(PIN_KEY, pinned ? '0' : '1');
+    } catch {
+      // sem armazenamento: a escolha vale até fechar
+    }
+  };
 
   // A tela nova chega de baixo quando se desce no menu, e de cima quando se sobe.
   const index = indexOf(pathname);
@@ -117,15 +139,11 @@ export function Shell({ children }: { children: ReactNode }) {
 
   if (pathname === '/bem-vindo') return <main>{children}</main>;
 
-  const close = () => {
-    if (area) markHelpSeen(area.id);
-    setOpen(false);
-  };
   const focus = FOCUS.test(pathname);
   const parent = /^\/(aprender|treinar|partidas)\/./.test(pathname) ? links[index] : undefined;
   return (
     <div
-      className={`shell${focus ? ' shell--foco' : ''}${/^\/(analise|partidas\/)/.test(pathname) ? ' shell--clara' : ''}`}
+      className={`shell${focus ? ' shell--foco' : ''}${pinned ? '' : ' shell--curta'}${area ? ' shell--ajuda' : ''}${/^\/(analise|partidas\/)/.test(pathname) ? ' shell--clara' : ''}`}
       style={{ '--i': Math.max(0, index), '--rumo': trip.way } as CSSProperties}
     >
       <header className="lado">
@@ -138,12 +156,15 @@ export function Shell({ children }: { children: ReactNode }) {
         <Link className={`brand${parent ? ' brand--troca' : ''}`} to="/">
           {name}
         </Link>
+        <button type="button" className="lado__fixar" aria-pressed={pinned} aria-label={t('nav.pin')} title={t(pinned ? 'nav.unpin' : 'nav.pin')} onClick={pin}>
+          {icons.pin}
+        </button>
         <nav className="nav" aria-label={t('nav.areas')}>
           <span className={`nav__marca${index < 0 ? ' nav__marca--fora' : ''}`} aria-hidden="true" />
           <ul className="nav__links">
             {links.map((link, i) => (
               <li key={link.to}>
-                <NavLink to={link.to} end={link.end} title={focus ? t(link.label) : undefined} className={`lado__item${i === index ? ' active' : ''}`}>
+                <NavLink to={link.to} end={link.end} title={pinned ? undefined : t(link.label)} className={`lado__item${i === index ? ' active' : ''}`}>
                   {icons[link.icon]}
                   <span>{t(link.label)}</span>
                 </NavLink>
@@ -152,12 +173,6 @@ export function Shell({ children }: { children: ReactNode }) {
           </ul>
         </nav>
         <div className="lado__pe">
-          {area && (
-            <button type="button" className="lado__item" aria-expanded={open} title={t('help.button')} onClick={() => (open ? close() : setOpen(true))}>
-              {icons.help}
-              <span>{t('help.button')}</span>
-            </button>
-          )}
           <NavLink className="lado__item" to="/ajustes" title={t('nav.settings')}>
             {icons.settings}
             <span>{t('nav.settings')}</span>
@@ -168,8 +183,13 @@ export function Shell({ children }: { children: ReactNode }) {
           </NavLink>
         </div>
       </header>
+      {area && (
+        <button type="button" className="duvida" aria-haspopup="dialog" aria-label={t('help.button')} title={t('help.button')} onClick={() => setOpen(true)}>
+          ?
+        </button>
+      )}
       <main ref={main} className="shell__main">
-        {area && open && <AreaHelp area={area} onClose={close} />}
+        {area && open && <AreaHelp area={area} onClose={() => setOpen(false)} />}
         {children}
       </main>
     </div>

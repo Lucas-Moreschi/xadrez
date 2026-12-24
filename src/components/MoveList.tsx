@@ -21,7 +21,12 @@ export function MoveList({ moves, current, onSelect, marks, startPly = 0 }: Prop
   const active = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    active.current?.scrollIntoView({ block: 'nearest' });
+    // Rola só a lista. scrollIntoView rolaria a página junto, e no celular o tabuleiro sairia da tela a cada lance.
+    const list = active.current?.closest('.moves');
+    if (!active.current || !list) return;
+    const [cell, box] = [active.current.getBoundingClientRect(), list.getBoundingClientRect()];
+    if (cell.top < box.top) list.scrollTop -= box.top - cell.top + 8;
+    else if (cell.bottom > box.bottom) list.scrollTop += cell.bottom - box.bottom + 8;
   }, [current, moves.length]);
 
   if (moves.length === 0) {

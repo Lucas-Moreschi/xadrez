@@ -52,6 +52,9 @@ export const pt = {
   'home.why.mistakes': 'Posições das suas partidas em que havia um lance melhor.',
   'home.why.games': 'Uma partida para usar o que você aprendeu.',
 
+  'nav.pin': 'Fixar a barra',
+  'nav.unpin': 'Soltar a barra',
+  'drill.more': 'Mais treinos',
   'help.button': 'Como funciona',
   'help.close': 'Entendi',
   'help.learn.title': 'Aqui você aprende, uma lição de cada vez',
@@ -234,7 +237,7 @@ export const pt = {
   'onb.progress.2': 'Pontos fracos',
   'onb.progress.2.text': 'Onde você mais perde pontos e o que estudar para resolver.',
   'onb.progress.3': 'Dúvida em alguma tela?',
-  'onb.progress.3.text': 'Toque em "Como funciona", no menu. Este passeio fica em Ajustes.',
+  'onb.progress.3.text': 'Toque no botão "?", no canto da tela. Este passeio fica em Ajustes.',
 
   'onb.finish.never': 'Começar minha primeira lição',
   'onb.finish.rules': 'Começar minha primeira lição',
@@ -295,6 +298,9 @@ export const en: Record<keyof typeof pt, string> = {
   'home.why.mistakes': 'Positions from your games where a better move was there.',
   'home.why.games': 'A game to use what you learned.',
 
+  'nav.pin': 'Pin the sidebar',
+  'nav.unpin': 'Unpin the sidebar',
+  'drill.more': 'More drills',
   'help.button': 'How it works',
   'help.close': 'Got it',
   'help.learn.title': 'This is where you learn, one lesson at a time',
@@ -477,7 +483,7 @@ export const en: Record<keyof typeof pt, string> = {
   'onb.progress.2': 'Weak spots',
   'onb.progress.2.text': 'Where you lose the most points and what to study to fix it.',
   'onb.progress.3': 'Unsure about a screen?',
-  'onb.progress.3.text': 'Tap "How it works" in the menu. This tour lives in Settings.',
+  'onb.progress.3.text': 'Tap the "?" button in the corner. This tour lives in Settings.',
 
   'onb.finish.never': 'Start my first lesson',
   'onb.finish.rules': 'Start my first lesson',

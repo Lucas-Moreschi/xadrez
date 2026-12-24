@@ -80,6 +80,8 @@ export default function LearnPage() {
         })}
       </nav>
 
+      <p className="niveis__meta">{t(`learn.level.${level as (typeof LEVELS)[number]}.goal`)}</p>
+
       <div className="trechos" role="group" aria-label={t('path.pick')}>
         {Array.from({ length: total }, (_, i) => {
           const part = lessons.slice(i * STRETCH, (i + 1) * STRETCH);

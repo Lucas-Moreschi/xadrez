@@ -8,7 +8,9 @@ import { Board, type BoardShape } from '../components/Board';
 import { CoachPanel } from '../components/CoachPanel';
 import { EvalBar } from '../components/EvalBar';
 import { EvalGraph } from '../components/EvalGraph';
+import { More } from '../components/More';
 import { MoveList } from '../components/MoveList';
+import { Tabs } from '../components/Tabs';
 import type { Side } from '../chess/clock';
 import { other, uciToMove, type Outcome, type Result } from '../chess/game';
 import { parsePgn, type ParsedGame } from '../chess/pgn';
@@ -138,7 +140,12 @@ export function GameViewer() {
     [evaluation],
   );
 
-  if (loaded.status === 'loading') return <div className="page" />;
+  const badge = useMemo(() => {
+    const move = review && ply > 0 ? review.moves[ply - 1] : null;
+    return move && position?.lastMove ? { at: position.lastMove[1], kind: move.class } : null;
+  }, [review, ply, position]);
+
+  if (loaded.status === 'loading') return null;
 
   if (loaded.status !== 'ok' || !position) {
     return (
@@ -215,12 +222,13 @@ export function GameViewer() {
             check={position.check}
             coordinates={settings.coordinates}
             shapes={shapes}
+            badge={badge}
           />
         </div>
         {side(bottom)}
       </section>
 
-      <aside className="panel">
+      <aside className="panel panel--revisao">
         <Link className="backlink" to="/partidas">
           ‹ {t('viewer.back')}
         </Link>
@@ -292,16 +300,69 @@ export function GameViewer() {
                   {evaluation && <span className="movecard__eval">{formatEval(evaluation)}</span>}
                 </p>
               )}
-              {pvSan.length > 0 && (
-                <p className="movecard__line">
-                  <span className="movecard__label">{t('review.line')}</span> {pvSan.map(san).join(' ')}
-                </p>
-              )}
+              {currentMove && <p className="movecard__line">{t(`class.${currentMove.class}.help`)}</p>}
             </div>
           </>
         )}
 
-        <MoveList moves={sans} current={ply} onSelect={setPly} marks={review?.moves.map((m) => m.class)} />
+        {review && analysis ? (
+          <Tabs
+            keep
+            label={t('review.tabs')}
+            tabs={[
+              { id: 'moves', label: t('moves.title'), content: <MoveList moves={sans} current={ply} onSelect={setPly} marks={review?.moves.map((m) => m.class)} /> },
+              { id: 'coach', label: t('coach.title'), content: <CoachPanel game={game} parsed={parsed} analysis={analysis} review={review} ply={ply} /> },
+              {
+                id: 'summary',
+                label: t('review.summary'),
+                content: (
+                  <>
+                  <table className="summary__table">
+                    <thead>
+                      <tr>
+                        <th scope="col" />
+                        <th scope="col">{names.white}</th>
+                        <th scope="col">{names.black}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">{t('review.accuracy')}</th>
+                        <td>{review.w.accuracy.toFixed(1)}%</td>
+                        <td>{review.b.accuracy.toFixed(1)}%</td>
+                      </tr>
+                      {(['open', 'mid', 'end'] as const).map((phase) => (
+                        <tr key={phase}>
+                          <th scope="row">{t(`review.phase.${phase}`)}</th>
+                          <td>{review.w.phases[phase].accuracy?.toFixed(1) ?? '–'}</td>
+                          <td>{review.b.phases[phase].accuracy?.toFixed(1) ?? '–'}</td>
+                        </tr>
+                      ))}
+                      {MOVE_CLASSES.filter((c) => review.w.counts[c] + review.b.counts[c] > 0).map((c) => (
+                        <tr key={c}>
+                          <th scope="row">
+                            <span className={`tag tag--${c}`}>{t(`class.${c}`)}</span>
+                          </th>
+                          <td>{review.w.counts[c]}</td>
+                          <td>{review.b.counts[c]}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {pvSan.length > 0 && (
+                    <p className="movecard__line">
+                      <span className="movecard__label">{t('review.line')}</span> {pvSan.map(san).join(' ')}
+                    </p>
+                  )}
+                  <p className="fineprint">{t('review.depth', { n: analysis?.depth ?? 0 })}</p>
+                  </>
+                ),
+              },
+            ]}
+          />
+        ) : (
+          <MoveList moves={sans} current={ply} onSelect={setPly} marks={review?.moves.map((m) => m.class)} />
+        )}
 
         <div className="stepper">
           <button type="button" className="btn" onClick={() => setPly(0)} disabled={ply === 0} aria-label={t('viewer.first')}>
@@ -330,47 +391,6 @@ export function GameViewer() {
           </button>
         </div>
 
-        {review && (
-          <details className="summary">
-            <summary>{t('review.summary')}</summary>
-            <table className="summary__table">
-              <thead>
-                <tr>
-                  <th scope="col" />
-                  <th scope="col">{names.white}</th>
-                  <th scope="col">{names.black}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">{t('review.accuracy')}</th>
-                  <td>{review.w.accuracy.toFixed(1)}%</td>
-                  <td>{review.b.accuracy.toFixed(1)}%</td>
-                </tr>
-                {(['open', 'mid', 'end'] as const).map((phase) => (
-                  <tr key={phase}>
-                    <th scope="row">{t(`review.phase.${phase}`)}</th>
-                    <td>{review.w.phases[phase].accuracy?.toFixed(1) ?? '–'}</td>
-                    <td>{review.b.phases[phase].accuracy?.toFixed(1) ?? '–'}</td>
-                  </tr>
-                ))}
-                {MOVE_CLASSES.filter((c) => review.w.counts[c] + review.b.counts[c] > 0).map((c) => (
-                  <tr key={c}>
-                    <th scope="row">
-                      <span className={`tag tag--${c}`}>{t(`class.${c}`)}</span>
-                    </th>
-                    <td>{review.w.counts[c]}</td>
-                    <td>{review.b.counts[c]}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="fineprint">{t('review.depth', { n: analysis?.depth ?? 0 })}</p>
-          </details>
-        )}
-
-        {review && analysis && <CoachPanel game={game} parsed={parsed} analysis={analysis} review={review} ply={ply} />}
-
         {confirmingDelete ? (
           <div className="actions actions--confirm">
             <p>{t('games.deleteQuestion')}</p>
@@ -393,27 +413,29 @@ export function GameViewer() {
             <button type="button" className="btn" onClick={() => setFlipped((value) => !value)}>
               {t('play.flip')}
             </button>
-            <button
-              type="button"
-              className="btn"
-              onClick={() => navigate('/analise', { state: { startFen: parsed.startFen, moves: sans.slice(0, ply) } })}
-            >
-              {t('review.openBoard')}
-            </button>
-            {review && analysis && analysis.depth < DEEP_DEPTH && !analyzing && !waiting && (
-              <button type="button" className="btn" onClick={() => analysisQueue.enqueue([game.id], DEEP_DEPTH)}>
-                {t('review.deeper')}
+            <More label={t('actions.more')}>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => navigate('/analise', { state: { startFen: parsed.startFen, moves: sans.slice(0, ply) } })}
+              >
+                {t('review.openBoard')}
               </button>
-            )}
-            <button type="button" className="btn" onClick={copy}>
-              {t(copied ? 'viewer.copied' : 'viewer.copy')}
-            </button>
-            <button type="button" className="btn" onClick={() => download(`${game.id}.pgn`, game.pgn)}>
-              {t('viewer.download')}
-            </button>
-            <button type="button" className="btn btn--quiet-danger" onClick={() => setConfirmingDelete(true)}>
-              {t('games.delete')}
-            </button>
+              {review && analysis && analysis.depth < DEEP_DEPTH && !analyzing && !waiting && (
+                <button type="button" className="btn" onClick={() => analysisQueue.enqueue([game.id], DEEP_DEPTH)}>
+                  {t('review.deeper')}
+                </button>
+              )}
+              <button type="button" className="btn" onClick={copy}>
+                {t(copied ? 'viewer.copied' : 'viewer.copy')}
+              </button>
+              <button type="button" className="btn" onClick={() => download(`${game.id}.pgn`, game.pgn)}>
+                {t('viewer.download')}
+              </button>
+              <button type="button" className="btn btn--quiet-danger" onClick={() => setConfirmingDelete(true)}>
+                {t('games.delete')}
+              </button>
+            </More>
           </div>
         )}
       </aside>

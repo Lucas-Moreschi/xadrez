@@ -19,6 +19,8 @@ import { useProfile } from '../storage/profile';
 import { useSettings } from '../storage/settings';
 
 const PEEK_MS = 3000;
+/** Os ritmos que qualquer um entende sem explicação; os outros abrem num toque. */
+const isSimpleTime = (tc: (typeof TIME_CONTROLS)[number]) => tc.increment === 0 && [0, 5, 10, 30].includes(tc.minutes);
 const CATEGORIES: TimeCategory[] = ['none', 'bullet', 'blitz', 'rapid', 'classical'];
 
 export function outcomeText(i18n: I18n, outcome: Outcome, userColor?: Side) {
@@ -101,6 +103,18 @@ function SetupForm(props: {
   const suggested = suggestBot(mine - calibration.offset);
   const bot = findBot(config.bot);
   const [fen, setFen] = useState(config.startFen ?? '');
+  const [allTimes, setAllTimes] = useState(() => !TIME_CONTROLS.some((tc) => tc.id === config.timeControl && isSimpleTime(tc)));
+  const timeChip = (tc: (typeof TIME_CONTROLS)[number]) => (
+    <label key={tc.id} className="chip">
+      <input
+        type="radio"
+        name="time"
+        checked={config.timeControl === tc.id}
+        onChange={() => onChange({ ...config, timeControl: tc.id })}
+      />
+      <span>{tc.minutes === 0 ? t('time.none') : timeControlLabel(tc)}</span>
+    </label>
+  );
   const [more, setMore] = useState(Boolean(config.startFen || config.opening || config.blindfold));
   // Vindo de outra tela com abertura, posição ou modo às cegas já escolhidos, a pessoa precisa ver isso.
   useEffect(() => {
@@ -158,6 +172,10 @@ function SetupForm(props: {
               </label>
             ))}
           </div>
+          <p className="bots__escala" aria-hidden="true">
+            <span>{t('setup.easier')}</span>
+            <span>{t('setup.harder')}</span>
+          </p>
           {bot && (
             <p key={bot.id} className="bots__ficha">
               <strong>
@@ -186,26 +204,26 @@ function SetupForm(props: {
 
       <fieldset className="field">
         <legend>{t('setup.time')}</legend>
-        <div className="timegrid">
-          {CATEGORIES.map((category) => (
-            <div key={category} className="timegrid__row">
-              {category !== 'none' && <span className="timegrid__label">{t(`time.${category}`)}</span>}
-              <div className="timegrid__options">
-                {TIME_CONTROLS.filter((tc) => categoryOf(tc) === category).map((tc) => (
-                  <label key={tc.id} className="chip">
-                    <input
-                      type="radio"
-                      name="time"
-                      checked={config.timeControl === tc.id}
-                      onChange={() => onChange({ ...config, timeControl: tc.id })}
-                    />
-                    <span>{tc.minutes === 0 ? t('time.none') : timeControlLabel(tc)}</span>
-                  </label>
-                ))}
+        {allTimes ? (
+          <div className="timegrid">
+            {CATEGORIES.map((category) => (
+              <div key={category} className="timegrid__row">
+                {category !== 'none' && <span className="timegrid__label">{t(`time.${category}`)}</span>}
+                <div className="timegrid__options">
+                  {TIME_CONTROLS.filter((tc) => categoryOf(tc) === category).map(timeChip)}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="timegrid__options">
+            {TIME_CONTROLS.filter(isSimpleTime).map(timeChip)}
+            <button type="button" className="linkbtn" onClick={() => setAllTimes(true)}>
+              {t('setup.moreTimes')}
+            </button>
+          </div>
+        )}
+        <p className="field__note">{t(config.timeControl === 'none' ? 'setup.timeNone' : 'setup.timeHelp')}</p>
       </fieldset>
 
       <details className="field setup__mais" open={more} onToggle={(event) => setMore(event.currentTarget.open)}>
