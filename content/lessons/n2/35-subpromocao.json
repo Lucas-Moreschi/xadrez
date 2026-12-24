@@ -1,0 +1,181 @@
+{
+  "id": "n2-35-subpromocao",
+  "level": 2,
+  "order": 35,
+  "title": {
+    "pt": "Quando não fazer dama",
+    "en": "When not to make a queen"
+  },
+  "summary": {
+    "pt": "Às vezes o peão deve virar cavalo ou torre. Veja quando.",
+    "en": "Sometimes the pawn should become a knight or a rook. See when."
+  },
+  "minutes": 8,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Em quase toda promoção você faz dama. Há três exceções. O cavalo dá um xeque ou garfo que a dama não daria. A dama deixaria o rei adversário afogado. Ou a dama nova cairia num golpe, e outra peça não. Pare um segundo antes de cada promoção.",
+        "en": "In almost every promotion you make a queen. There are three exceptions. The knight gives a check or fork the queen would not. The queen would leave the enemy king stalemated. Or the new queen would fall to a tactic, and another piece would not. Pause for a second before every promotion."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/6P1/3n1KBk/8/8/8/8/1q6 w - - 0 53",
+      "solutions": [
+        "g8=N#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em um. Que peça ataca h6 a partir de g8?",
+        "en": "Mate in one. Which piece attacks h6 from g8?"
+      },
+      "explain": {
+        "pt": "A dama em g8 não ataca h6. O cavalo ataca, e o bispo cobre h5 e h7.",
+        "en": "A queen on g8 does not attack h6. A knight does, and the bishop covers h5 and h7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/7p/5kpP/8/2Np1p2/3K4/8 b - - 1 66",
+      "moves": [
+        "f2",
+        "Nd5",
+        "f1=N+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo branco prepara um garfo. Não caia nele.",
+        "en": "You play Black. The white knight is preparing a fork. Do not fall for it."
+      },
+      "explain": {
+        "pt": "Com dama em f1, viria [Nxe3+] com garfo no rei e na dama. O cavalo novo dá xeque e ainda defende e3.",
+        "en": "With a queen on f1, [Nxe3+] would fork king and queen. The new knight gives check and also defends e3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/PR6/3p4/2pPp3/2P1P3/q5Bp/4Qp1K/8 b - - 2 43",
+      "moves": [
+        "f1=N+",
+        "Qxf1",
+        "Rxf1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Dama contra dama. Use a promoção para ganhar a dele.",
+        "en": "You play Black. Queen against queen. Use the promotion to win theirs."
+      },
+      "explain": {
+        "pt": "O xeque não deu tempo para mais nada. A dama capturou, e a sua torre a recapturou.",
+        "en": "The check left no time for anything else. The queen captured, and your rook recaptured."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O rei adversário não tem nenhuma casa e o resto dele está travado. O que conferir antes de fazer dama?",
+        "en": "The enemy king has no squares and everything else of theirs is blocked. What do you check before making a queen?"
+      },
+      "options": [
+        {
+          "pt": "Se é afogamento",
+          "en": "Whether it is stalemate"
+        },
+        {
+          "pt": "Se a dama fica no centro",
+          "en": "Whether the queen is central"
+        },
+        {
+          "pt": "Se há 50 lances",
+          "en": "Whether there are 50 moves"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Nesses casos, uma torre costuma bastar para ganhar sem empatar.",
+        "en": "In those cases a rook is often enough to win without drawing."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "5k2/1b1K4/8/3pP3/2pP4/2P5/8/8 w - - 3 59",
+      "moves": [
+        "e6",
+        "Kg7",
+        "e7",
+        "Ba6",
+        "e8=N+"
+      ],
+      "text": {
+        "pt": "O bispo preto quer um xeque que atravesse o seu rei até e8.",
+        "en": "The black bishop wants a check that goes through your king to e8."
+      },
+      "explain": {
+        "pt": "Com dama em e8, [Bb5+] ganharia a dama. O cavalo dá xeque primeiro.",
+        "en": "With a queen on e8, [Bb5+] would win her. The knight gives check first."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r3/pp3Pk1/2p5/7p/3P3P/2P1rP2/PP6/1K3Rq1 w - - 0 28",
+      "moves": [
+        "fxe8=N+",
+        "Rxe8",
+        "Rxg1+"
+      ],
+      "text": {
+        "pt": "A dama preta entrou em g1, ao lado da sua torre. Ganhe um tempo com a promoção.",
+        "en": "The black queen landed on g1, next to your rook. Gain a tempo with the promotion."
+      },
+      "explain": {
+        "pt": "O cavalo novo deu xeque, a torre capturou, e você ficou com a dama preta.",
+        "en": "The new knight gave check, the rook captured it, and you took the black queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r4/1p3P1k/4Q1pp/pB6/P1p2n2/8/1P3qPP/4R2K w - - 3 30",
+      "moves": [
+        "f8=N+",
+        "Rxf8",
+        "Qe7+"
+      ],
+      "text": {
+        "pt": "Dê o xeque que obriga a torre a sair de d8.",
+        "en": "Give the check that forces the rook off d8."
+      },
+      "explain": {
+        "pt": "A torre capturou em f8, e a dama em e7 ataca o rei e a torre.",
+        "en": "The rook captured on f8, and the queen on e7 attacks both king and rook."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual peça é a escolha mais comum depois da dama?",
+        "en": "Which piece is the most common choice after the queen?"
+      },
+      "options": [
+        {
+          "pt": "Bispo",
+          "en": "Bishop"
+        },
+        {
+          "pt": "Cavalo",
+          "en": "Knight"
+        },
+        {
+          "pt": "Torre, em finais de peões",
+          "en": "Rook, in pawn endings"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O cavalo faz algo que a dama não faz. Torre e bispo só servem para evitar afogamento.",
+        "en": "The knight does something the queen cannot. Rook and bishop only serve to avoid stalemate."
+      }
+    }
+  ]
+}

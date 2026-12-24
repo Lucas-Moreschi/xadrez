@@ -1,0 +1,238 @@
+{
+  "id": "n2-28-rei-no-centro",
+  "level": 2,
+  "order": 28,
+  "title": {
+    "pt": "Ataque ao rei no centro",
+    "en": "Attacking the king in the center"
+  },
+  "summary": {
+    "pt": "Quem demora a rocar convida ao ataque. Abra linhas, dê xeques e não deixe o rei escapar.",
+    "en": "Whoever delays castling invites an attack. Open lines, give checks and do not let the king escape."
+  },
+  "minutes": 10,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkb1r/pp3ppp/2n2n2/3pp3/8/3P1NP1/PPP1PPBP/RNBQ1RK1",
+      "squares": [
+        "e8"
+      ],
+      "arrows": [
+        "f1e1"
+      ],
+      "text": {
+        "pt": "Rei no centro só é perigoso quando há linhas abertas. Por isso, com o adversário sem rocar, três lances valem ouro: trocar os peões das colunas e e d, pôr torre ou dama nessas colunas, e dar xeques que impedem o roque. Cada tempo conta. Se ele rocar, a chance passou.",
+        "en": "A king in the center is only in danger when lines are open. So when your opponent has not castled, three kinds of moves are gold: trading the e- and d-pawns, putting a rook or queen on those files, and giving checks that prevent castling. Every tempo counts. Once they castle, the chance is gone."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1rbnkb1r/p4ppp/4pn2/1N6/8/4BP2/PPP3PP/2KR2NR w k - 2 13",
+      "moves": [
+        "Nc7+",
+        "Ke7",
+        "Bc5#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto está cercado pelas próprias peças. Dois xeques bastam.",
+        "en": "The black king is boxed in by its own pieces. Two checks are enough."
+      },
+      "explain": {
+        "pt": "A torre de d1 domina a coluna aberta, e as peças pretas tapam as saídas.",
+        "en": "The rook on d1 rules the open file, and Black's pieces block the exits."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2qk2r/pp1bbppp/2n5/1B6/4Q3/3P1N2/PPP2PPP/R1B1K2R b KQkq - 0 10",
+      "moves": [
+        "Qa5+",
+        "Bd2",
+        "Qxb5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Um rei no centro também é alvo de ataque duplo.",
+        "en": "You play Black. A king in the center is also a target for double attacks."
+      },
+      "explain": {
+        "pt": "O xeque de a5 pega o rei e o bispo solto de b5. Este golpe aparece em muitas aberturas.",
+        "en": "The check from a5 hits the king and the loose bishop on b5. This shot appears in many openings."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnb1k2r/ppq2ppp/4p3/8/3P4/2PB2P1/P2B4/R2QK1NR b KQkq - 0 12",
+      "moves": [
+        "Qxg3+",
+        "Ke2",
+        "Qg2+",
+        "Ke3",
+        "Qxh1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco perdeu os peões da frente. Entre com xeques.",
+        "en": "You play Black. The white king has lost its shelter. Come in with checks."
+      },
+      "explain": {
+        "pt": "Dois xeques seguidos e a torre de h1 cai. Dama e rei exposto combinam bem.",
+        "en": "Two checks in a row and the rook on h1 falls. A queen loves an exposed king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b1qb1r/pp1knQpp/8/4P3/3p1B2/8/PPP3PP/RN3RK1 w - - 2 14",
+      "moves": [
+        "e6+",
+        "Kd8",
+        "Bc7+",
+        "Kxc7",
+        "Qxe8"
+      ],
+      "hint": {
+        "pt": "Primeiro um xeque de peão, depois um sacrifício de bispo.",
+        "en": "First a pawn check, then a bishop sacrifice."
+      },
+      "text": {
+        "pt": "As pretas querem trocar as damas para respirar. Use o rei em d7 antes.",
+        "en": "Black wants to trade queens to breathe. Use the king on d7 first."
+      },
+      "explain": {
+        "pt": "O bispo desvia o rei, que era o único defensor da dama.",
+        "en": "The bishop lures away the king, which was the queen's only defender."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário não rocou, e você pode escolher. O que fazer?",
+        "en": "Your opponent has not castled, and you can choose. What do you do?"
+      },
+      "options": [
+        {
+          "pt": "Trocar as damas",
+          "en": "Trade queens"
+        },
+        {
+          "pt": "Fechar o centro",
+          "en": "Close the center"
+        },
+        {
+          "pt": "Abrir o centro, mesmo que custe um peão",
+          "en": "Open the center, even at the cost of a pawn"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Um peão por linhas abertas contra um rei no centro costuma ser bom investimento, se as suas peças já saíram.",
+        "en": "A pawn for open lines against a central king is usually a good investment, if your pieces are out."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "exposedKing"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Rei exposto. Comece sempre pelos xeques.",
+        "en": "Exposed king. Always start with the checks."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rn2k2r/pp2b1pp/6q1/8/2Bpp3/7b/PPP3PP/RN1Q1RK1 w kq - 4 15",
+      "moves": [
+        "Bf7+",
+        "Qxf7",
+        "Rxf7"
+      ],
+      "text": {
+        "pt": "As pretas ameaçam mate em g2. Mas a vez é sua, e o rei preto está no centro.",
+        "en": "Black threatens mate on g2. But it is your move, and the black king is in the center."
+      },
+      "explain": {
+        "pt": "O bispo ataca rei e dama. As pretas têm que entregar a dama.",
+        "en": "The bishop attacks king and queen. Black must give up the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3kb1r/pbB1pppp/1p4n1/3n4/8/2N5/PP3PPP/R3KBNR w KQkq - 0 13",
+      "moves": [
+        "Bb5+",
+        "Bc6",
+        "Bxc6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois.",
+        "en": "Mate in two."
+      },
+      "explain": {
+        "pt": "Os peões e peças em volta do rei viram a prisão dele.",
+        "en": "The pawns and pieces around the king become its prison."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que um xeque que obriga o rei a se mover no início vale tanto?",
+        "en": "Why is a check that forces the king to move early so valuable?"
+      },
+      "options": [
+        {
+          "pt": "Porque ele perde o direito de rocar",
+          "en": "Because it loses the right to castle"
+        },
+        {
+          "pt": "Porque ganha um peão",
+          "en": "Because it wins a pawn"
+        },
+        {
+          "pt": "Porque repete a posição",
+          "en": "Because it repeats the position"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Depois de se mover, o rei não pode mais rocar.",
+        "en": "After moving, the king can no longer castle."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está com o rei no centro e a coluna e vai abrir. O que tem prioridade?",
+        "en": "Your king is in the center and the e-file is about to open. What takes priority?"
+      },
+      "options": [
+        {
+          "pt": "Capturar um peão",
+          "en": "Taking a pawn"
+        },
+        {
+          "pt": "Rocar",
+          "en": "Castling"
+        },
+        {
+          "pt": "Atacar na ala da dama",
+          "en": "Attacking on the queenside"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Um peão a mais não paga um rei preso no meio.",
+        "en": "An extra pawn does not pay for a king stuck in the middle."
+      }
+    }
+  ]
+}

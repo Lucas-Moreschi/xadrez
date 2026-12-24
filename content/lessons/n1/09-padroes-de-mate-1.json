@@ -1,0 +1,325 @@
+{
+  "id": "n1-09-padroes-de-mate-1",
+  "level": 1,
+  "order": 9,
+  "title": { "pt": "Padrões de mate 1", "en": "Mating patterns 1" },
+  "summary": {
+    "pt": "Três mates famosos: o mate do pastor (e como se defender dele), o mate abafado e o mate de Légal.",
+    "en": "Three famous checkmates: Scholar's mate (and how to defend against it), the smothered mate and Légal's mate."
+  },
+  "minutes": 12,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Um padrão de mate é um desenho de mate que se repete em muitas partidas. Quem conhece o desenho acha o mate depressa e também percebe quando ele está sendo armado contra o próprio rei. Nesta lição você aprende três: o mate do pastor, o mate abafado e o mate de Légal.",
+        "en": "A mating pattern is a checkmate picture that shows up again and again. If you know the picture, you find the mate quickly and you also notice when it is being set up against your own king. In this lesson you learn three: Scholar's mate, the smothered mate and Légal's mate."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "orientation": "w",
+      "arrows": ["h5f7", "c4f7"],
+      "squares": ["f7"],
+      "text": {
+        "pt": "O mate do pastor. No começo da partida, o peão de f7 é defendido só pelo rei. Aqui a dama e o bispo das brancas atacam esse peão ao mesmo tempo. Se as pretas não fizerem nada, a dama captura em f7 protegida pelo bispo, e o rei não pode capturá-la: é mate.",
+        "en": "Scholar's mate. At the start of the game, the f7 pawn is defended only by the king. Here White's queen and bishop both attack that pawn. If Black does nothing, the queen captures on f7 protected by the bishop, and the king cannot take it: checkmate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": ["e4", "e5", "Qh5", "Nc6", "Bc4", "Nf6", "Qxf7#"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue o mate do pastor com as brancas: [e4], depois [Qh5], depois [Bc4]. As pretas vão errar e deixar f7 sem defesa. Termine com [Qxf7#].",
+        "en": "Play Scholar's mate as White: [e4], then [Qh5], then [Bc4]. Black will go wrong and leave f7 undefended. Finish with [Qxf7#]."
+      },
+      "hint": {
+        "pt": "Dama para h5, bispo para c4, e os dois miram a casa f7.",
+        "en": "Queen to h5, bishop to c4, and both aim at the f7 square."
+      },
+      "explain": {
+        "pt": "Mate em quatro lances. Ele só funciona porque as pretas atacaram a dama com o cavalo em vez de defender f7. Contra quem se defende bem, a dama sai cedo demais e vira alvo.",
+        "en": "Mate in four moves. It only works because Black attacked the queen with the knight instead of defending f7. Against good defence the queen is out too early and becomes a target."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "arrows": ["h5f7", "c4f7"],
+      "text": {
+        "pt": "Agora você joga de pretas. As brancas ameaçam mate em f7. Qual lance resolve o problema?",
+        "en": "Now you are Black. White threatens mate on f7. Which move solves the problem?"
+      },
+      "options": [
+        { "pt": "Cavalo para f6, atacando a dama", "en": "Knight to f6, attacking the queen" },
+        { "pt": "Cavalo para d4, atacando o peão de c2", "en": "Knight to d4, attacking the c2 pawn" },
+        { "pt": "Peão para g6, fechando o caminho da dama", "en": "Pawn to g6, closing the queen's path" },
+        { "pt": "Peão para d6, defendendo o peão de e5", "en": "Pawn to d6, defending the e5 pawn" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O peão em g6 fica entre a dama e f7 e ainda ataca a dama, que precisa recuar. Os outros três lances deixam f7 como está e levam mate na hora.",
+        "en": "The pawn on g6 stands between the queen and f7 and also attacks the queen, which has to retreat. The other three moves leave f7 as it is and get mated at once."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqk1nr/pppp1ppp/8/2b1p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "solutions": ["Qe7", "Qf6"],
+      "text": {
+        "pt": "Outra versão do mesmo ataque. A dama branca ameaça mate em f7 e também ataca o peão de e5. Defenda as duas coisas com um lance só.",
+        "en": "Another version of the same attack. The white queen threatens mate on f7 and also attacks the e5 pawn. Defend both with a single move."
+      },
+      "hint": {
+        "pt": "A sua dama pode ir para uma casa de onde protege f7 e e5 ao mesmo tempo.",
+        "en": "Your queen can go to a square from which it protects f7 and e5 at the same time."
+      },
+      "wrong": {
+        "g6": {
+          "pt": "Aqui não serve: a dama captura em e5 com xeque e depois leva a torre de h8.",
+          "en": "It does not work here: the queen takes on e5 with check and then wins the rook on h8."
+        },
+        "Nf6": {
+          "pt": "O cavalo ataca a dama, mas f7 continua sem defesa: [Qxf7#].",
+          "en": "The knight attacks the queen, but f7 is still undefended: [Qxf7#]."
+        }
+      },
+      "explain": {
+        "pt": "A dama protege f7 e o peão de e5. O ataque acabou, e a dama branca, que saiu cedo demais, vai perder tempo fugindo das suas peças.",
+        "en": "The queen protects f7 and the e5 pawn. The attack is over, and the white queen, out too early, will lose time running from your pieces."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+      "arrows": ["g5f7"],
+      "squares": ["g8", "g7", "h7"],
+      "text": {
+        "pt": "O mate abafado. O rei preto está preso pelas próprias peças: torre em g8, peões em g7 e h7. Ele não tem nenhuma casa. Um xeque de cavalo resolve, porque o cavalo pula e seu xeque não pode ser bloqueado.",
+        "en": "The smothered mate. The black king is boxed in by its own pieces: rook on g8, pawns on g7 and h7. It has no square at all. A knight check does the job, because the knight jumps and its check cannot be blocked."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+      "solutions": ["Nf7#"],
+      "verify": "mate",
+      "text": { "pt": "Dê o mate abafado em um lance.", "en": "Deliver the smothered mate in one move." },
+      "explain": {
+        "pt": "O rei não tem casa e nenhuma peça preta captura o cavalo em f7. Mate com uma peça só.",
+        "en": "The king has no square and no black piece can capture the knight on f7. Mate with a single piece."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5r1k/6pp/7N/8/2Q5/8/8/6K1 w - - 0 1",
+      "moves": ["Qg8+", "Rxg8", "Nf7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Aqui a torre de f8 vigia a casa f7. Tire a torre de lá: entregue a dama em g8. O rei não pode capturar, porque o cavalo protege g8. Depois dê o mate abafado.",
+        "en": "Here the rook on f8 guards the f7 square. Drag the rook away: give up the queen on g8. The king cannot capture, because the knight protects g8. Then deliver the smothered mate."
+      },
+      "hint": {
+        "pt": "Xeque de dama em g8. Só a torre pode capturar.",
+        "en": "Queen check on g8. Only the rook can capture."
+      },
+      "explain": {
+        "pt": "A torre foi obrigada a capturar em g8 e deixou de vigiar f7. O rei continua sem casas e o cavalo dá o mate. A dama foi o preço.",
+        "en": "The rook was forced to capture on g8 and no longer guards f7. The king still has no squares and the knight gives mate. The queen was the price."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/5Npp/8/8/2Q5/8/8/6K1 w - - 0 1",
+      "moves": ["Nh6+", "Kh8", "Qg8+", "Rxg8", "Nf7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "A combinação completa, em três lances. Comece com xeque duplo: o cavalo sai de f7 dando xeque e abre o caminho da dama, que também dá xeque. Contra xeque duplo o rei é obrigado a andar.",
+        "en": "The full combination, in three moves. Start with a double check: the knight leaves f7 giving check and opens the queen's line, which gives check too. Against a double check the king has to move."
+      },
+      "hint": {
+        "pt": "O cavalo vai para h6. Depois repita o que você acabou de aprender: dama em g8 e cavalo em f7.",
+        "en": "The knight goes to h6. Then repeat what you have just learned: queen to g8 and knight to f7."
+      },
+      "explain": {
+        "pt": "Cavalo para h6 com xeque duplo, dama em g8, cavalo de volta a f7. Decore esse desenho: dama e cavalo perto de um rei encurralado no canto.",
+        "en": "Knight to h6 with double check, queen to g8, knight back to f7. Remember this picture: queen and knight near a king stuck in the corner."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+      "arrows": ["g4d1", "f3e5"],
+      "text": {
+        "pt": "O mate de Légal. O bispo de g4 crava o cavalo de f3. Cravar é atacar uma peça que não deveria sair do lugar, porque atrás dela há outra mais valiosa: aqui, a dama. Mesmo assim o cavalo sai e captura em e5. Se as pretas pegarem a dama, o bispo e os dois cavalos dão mate.",
+        "en": "Légal's mate. The bishop on g4 pins the knight on f3. To pin is to attack a piece that should not move, because a more valuable one stands behind it: here, the queen. The knight moves anyway and captures on e5. If Black grabs the queen, the bishop and the two knights give mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5",
+      "moves": ["Nxe5", "Bxd1", "Bxf7+", "Ke7", "Nd5#"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue o mate de Légal: capture o peão de e5 com o cavalo. As pretas vão pegar a dama. Então dê xeque com o bispo em f7 e mate com o cavalo de c3.",
+        "en": "Play Légal's mate: capture the e5 pawn with the knight. Black will take the queen. Then check with the bishop on f7 and mate with the knight from c3."
+      },
+      "hint": {
+        "pt": "Depois do xeque em f7 o rei só tem a casa e7. O cavalo de c3 pula para d5.",
+        "en": "After the check on f7 the king only has the e7 square. The knight on c3 jumps to d5."
+      },
+      "explain": {
+        "pt": "Três peças pequenas dão mate e a dama preta só assiste. O cavalo de e5 protege o bispo de f7 e tira a casa d7 do rei; o cavalo de d5 dá o xeque final.",
+        "en": "Three minor pieces give mate while the black queen just watches. The knight on e5 protects the bishop on f7 and takes d7 from the king; the knight on d5 gives the final check."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+      "text": {
+        "pt": "Você é as pretas e o cavalo acabou de capturar em e5, deixando a dama branca atacada pelo seu bispo. Qual é o melhor lance?",
+        "en": "You are Black and the knight has just captured on e5, leaving the white queen attacked by your bishop. What is the best move?"
+      },
+      "options": [
+        { "pt": "Capturar a dama com o bispo", "en": "Capture the queen with the bishop" },
+        { "pt": "Capturar o cavalo de e5 com o peão", "en": "Capture the knight on e5 with the pawn" },
+        { "pt": "Recuar o bispo para h5", "en": "Retreat the bishop to h5" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Capturando o cavalo, você acaba com o mate. As brancas pegam o bispo de g4 com a dama e ficam com um peão a mais, mas a partida continua. Pegar a dama leva mate em dois lances.",
+        "en": "By taking the knight you end the mate. White takes the bishop on g4 with the queen and is a pawn up, but the game goes on. Taking the queen gets mated in two moves."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["smotheredMate"],
+      "rating": [600, 1400],
+      "count": 5,
+      "text": {
+        "pt": "Cinco problemas de mate abafado. Procure o rei cercado pelas próprias peças e um cavalo por perto.",
+        "en": "Five smothered mate puzzles. Look for a king boxed in by its own pieces and a knight nearby."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "rnb1k1nr/pppp1ppp/8/2b1p3/2B1P2q/2N2N2/PPPP1PPP/R1BQK2R b KQkq - 5 4",
+      "solutions": ["Qxf2#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O mate do pastor também existe para as pretas, contra a casa f2. Dê mate em um lance.",
+        "en": "Scholar's mate exists for Black too, against the f2 square. Checkmate in one move."
+      },
+      "explain": {
+        "pt": "A dama captura em f2 protegida pelo bispo de c5. O rei não pode capturá-la e não tem para onde ir.",
+        "en": "The queen captures on f2 protected by the bishop on c5. The king cannot take it and has nowhere to go."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
+      "arrows": ["f3f7", "c4f7"],
+      "text": {
+        "pt": "Você expulsou a dama com o peão de g6, mas ela foi para f3 e ameaça mate em f7 de novo. O que jogar?",
+        "en": "You chased the queen away with the g6 pawn, but it went to f3 and threatens mate on f7 again. What do you play?"
+      },
+      "options": [
+        { "pt": "Bispo para g7", "en": "Bishop to g7" },
+        { "pt": "Cavalo de c6 para d4, atacando a dama", "en": "Knight from c6 to d4, attacking the queen" },
+        { "pt": "Cavalo de g8 para f6", "en": "Knight from g8 to f6" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O cavalo em f6 fica entre a dama e f7 e é uma peça a mais em jogo. Bispo para g7 ou cavalo para d4 deixam a dama capturar em f7 com mate.",
+        "en": "The knight on f6 stands between the queen and f7 and is one more piece in play. Bishop to g7 or knight to d4 lets the queen capture on f7 with mate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "kr6/pp6/8/1N6/8/8/8/6K1 w - - 0 1",
+      "solutions": ["Nc7#"],
+      "verify": "mate",
+      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." },
+      "explain": {
+        "pt": "Mate abafado no outro canto: a torre e os peões pretos tiram todas as casas do próprio rei.",
+        "en": "A smothered mate in the other corner: Black's rook and pawns take every square from their own king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/8/8/2q5/8/7n/6PP/5R1K b - - 0 1",
+      "moves": ["Qg1+", "Rxg1", "Nf2#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Dê mate em dois lances.",
+        "en": "You are Black. Checkmate in two moves."
+      },
+      "hint": {
+        "pt": "Entregue a dama ao lado do rei: a torre é obrigada a capturar e deixa de vigiar f2.",
+        "en": "Give up the queen next to the king: the rook has to capture and stops guarding f2."
+      },
+      "explain": {
+        "pt": "A dama em g1 está protegida pelo cavalo, então só a torre captura. Com a torre em g1, o cavalo dá o mate abafado em f2.",
+        "en": "The queen on g1 is protected by the knight, so only the rook can capture. With the rook on g1, the knight gives the smothered mate on f2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn1qkbnr/ppp2pp1/3p3p/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+      "moves": ["Bxf7+", "Ke7", "Nd5#"],
+      "verify": "mate",
+      "text": {
+        "pt": "As pretas acabaram de capturar a sua dama em d1. Dê mate em dois lances.",
+        "en": "Black has just captured your queen on d1. Checkmate in two moves."
+      },
+      "explain": {
+        "pt": "O mate de Légal: bispo em f7 com xeque, o rei só tem e7, e o cavalo de c3 dá mate em d5.",
+        "en": "Légal's mate: bishop to f7 with check, the king only has e7, and the knight from c3 mates on d5."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r2qkbnr/ppp2ppp/2np4/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 4 5",
+      "arrows": ["f3e5"],
+      "text": {
+        "pt": "As brancas querem repetir o truque de Légal e capturar em e5 com o cavalo. Aqui isso funciona?",
+        "en": "White wants to repeat Légal's trick and capture on e5 with the knight. Does it work here?"
+      },
+      "options": [
+        { "pt": "Sim, se o bispo pegar a dama é mate", "en": "Yes, if the bishop takes the queen it is mate" },
+        { "pt": "Não, o cavalo de c6 captura em e5 e as brancas perdem uma peça", "en": "No, the knight on c6 captures on e5 and White loses a piece" },
+        { "pt": "Sim, as brancas ganham um peão de qualquer jeito", "en": "Yes, White wins a pawn in any case" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O cavalo preto de c6 captura em e5 e, de lá, defende o bispo de g4. As brancas ficam com uma peça a menos. Antes de copiar um truque, confira se a posição é mesmo igual.",
+        "en": "The black knight on c6 captures on e5 and, from there, defends the bishop on g4. White ends up a piece down. Before copying a trick, check that the position really is the same."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "squares": ["f7", "f2"],
+      "text": {
+        "pt": "Por que as casas f7 e f2 são os pontos fracos no começo da partida?",
+        "en": "Why are the f7 and f2 squares the weak points at the start of the game?"
+      },
+      "options": [
+        { "pt": "Porque só o rei defende esses peões", "en": "Because only the king defends those pawns" },
+        { "pt": "Porque esses peões não podem andar", "en": "Because those pawns cannot move" },
+        { "pt": "Porque ficam ao lado da dama", "en": "Because they stand next to the queen" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Todos os outros peões têm mais de um defensor. Por isso tantos ataques de abertura miram f7 ou f2.",
+        "en": "Every other pawn has more than one defender. That is why so many opening attacks aim at f7 or f2."
+      }
+    }
+  ]
+}

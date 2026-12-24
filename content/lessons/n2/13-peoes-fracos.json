@@ -1,0 +1,228 @@
+{
+  "id": "n2-13-peoes-fracos",
+  "level": 2,
+  "order": 13,
+  "title": { "pt": "Peões fracos", "en": "Weak pawns" },
+  "summary": {
+    "pt": "Isolado, dobrado, atrasado: peões que nenhum outro peão defende. Ataque-os com peças e bloqueie a casa da frente.",
+    "en": "Isolated, doubled, backward: pawns that no other pawn defends. Attack them with pieces and blockade the square in front."
+  },
+  "minutes": 12,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Peão fraco é o que não pode ser defendido por outro peão. Para protegê-lo o dono precisa usar peças, e peça que só defende joga pior. Há três tipos: isolado, dobrado e atrasado. Um peão fraco não foge: ele fica ali a partida inteira, e é contra ele que você monta o seu plano.",
+        "en": "A weak pawn is one that cannot be defended by another pawn. To protect it its owner must use pieces, and a piece that only defends plays worse. There are three kinds: isolated, doubled and backward. A weak pawn does not run away: it stays there all game, and it is what you build your plan against."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 w - - 0 1",
+      "answer": ["d4"],
+      "text": {
+        "pt": "Peão isolado: não tem peão amigo nas colunas vizinhas. Toque no peão isolado desta posição.",
+        "en": "An isolated pawn has no friendly pawn on the neighbouring files. Tap the isolated pawn in this position."
+      },
+      "explain": {
+        "pt": "Não há peão branco na coluna c nem na coluna e. Se d4 for atacado, só peças podem defendê-lo.",
+        "en": "There is no white pawn on the c-file or the e-file. If d4 is attacked, only pieces can defend it."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 b - - 0 1",
+      "arrows": ["f6d5"],
+      "squares": ["d5"],
+      "text": {
+        "pt": "A casa na frente do peão isolado é o segundo problema. Nenhum peão branco pode atacar d5: é um posto avançado para as pretas. Uma peça ali bloqueia o peão, que não avança mais, e não pode ser expulsa. O melhor bloqueador é o cavalo: parado na frente do peão ele continua atacando para todos os lados.",
+        "en": "The square in front of the isolated pawn is the second problem. No white pawn can attack d5: it is an outpost for Black. A piece there blockades the pawn, which cannot advance, and cannot be driven away. The best blockader is the knight: sitting in front of the pawn it still attacks in every direction."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bqkbnr/1pp2ppp/p1p5/4p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+      "answer": ["c6", "c7"],
+      "text": {
+        "pt": "Peões dobrados: dois peões da mesma cor na mesma coluna. Toque nos peões dobrados.",
+        "en": "Doubled pawns: two pawns of the same colour on the same file. Tap the doubled pawns."
+      },
+      "explain": {
+        "pt": "Um não defende o outro, e o da frente trava o de trás. Mas veja o que as pretas receberam em troca: o par de bispos e a coluna d semiaberta. Peão dobrado só é grave quando também é isolado ou quando pode ser atacado.",
+        "en": "Neither defends the other, and the front one blocks the back one. But look at what Black got in return: the bishop pair and the half-open d-file. Doubled pawns are only serious when they are also isolated or can be attacked."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "3r2k1/p4ppp/3p4/2p1p3/2P1P3/1P6/P4PPP/3R2K1 w - - 0 1",
+      "answer": ["d6"],
+      "text": {
+        "pt": "Peão atrasado: ficou para trás dos vizinhos, que não podem mais defendê-lo, e não consegue avançar. Toque no peão atrasado.",
+        "en": "A backward pawn has been left behind by its neighbours, which can no longer defend it, and it cannot advance. Tap the backward pawn."
+      },
+      "explain": {
+        "pt": "Os peões de c5 e e5 já passaram. Se d6 avançar para d5, é capturado. Ele fica parado numa coluna semiaberta, bem na mira da torre branca.",
+        "en": "The pawns on c5 and e5 have gone past. If d6 advances to d5, it is captured. It is stuck on a half-open file, right in the white rook's sights."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3r2k1/pp3ppp/2n5/3p4/5N2/4P3/PP3PPP/3R2K1 w - - 0 1",
+      "solutions": ["Rxd5", "Nxd5"],
+      "text": {
+        "pt": "O peão isolado de d5 é atacado duas vezes e defendido uma. As pretas querem avançá-lo para d4 e trocá-lo. Ganhe o peão agora.",
+        "en": "The isolated pawn on d5 is attacked twice and defended once. Black wants to push it to d4 and trade it off. Win the pawn now."
+      },
+      "hint": {
+        "pt": "Conte: cavalo e torre atacam, só a torre preta defende.",
+        "en": "Count: knight and rook attack, only the black rook defends."
+      },
+      "explain": {
+        "pt": "Dois atacantes contra um defensor: o peão cai. Contra um peão fraco, conte atacantes e defensores e traga mais uma peça que o adversário. Se você esperasse, as pretas jogariam d4, trocariam o peão fraco e o problema delas sumiria.",
+        "en": "Two attackers against one defender: the pawn falls. Against a weak pawn, count attackers and defenders and bring one more piece than your opponent. Had you waited, Black would have played d4, traded off the weak pawn and the problem would be gone."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1 b - - 0 1",
+      "text": {
+        "pt": "Jogam as pretas, contra o peão isolado de d4. Qual é o plano mais seguro?",
+        "en": "Black to move, against the isolated pawn on d4. What is the safest plan?"
+      },
+      "options": [
+        { "pt": "Capturar o peão já: [Nxd4]", "en": "Capture the pawn at once: [Nxd4]" },
+        { "pt": "Levar um cavalo a d5, na frente do peão, e depois trocar peças", "en": "Bring a knight to d5, in front of the pawn, and then trade pieces" },
+        { "pt": "Avançar os peões da ala do rei", "en": "Push the kingside pawns" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Primeiro bloquear, depois atacar. [Nxd4] é uma armadilha conhecida: depois de [Nxd4] das brancas e [Qxd4], o lance [Bxh7+] descobre o ataque da dama de d1 e ganha a dama preta.",
+        "en": "First blockade, then attack. [Nxd4] is a well-known trap: after White's [Nxd4] and [Qxd4], the move [Bxh7+] uncovers the attack of the queen on d1 and wins Black's queen."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você joga contra um peão isolado. As trocas de peças ajudam quem?",
+        "en": "You are playing against an isolated pawn. Whom do piece trades help?"
+      },
+      "options": [
+        { "pt": "Você: com menos peças, a atividade que compensava a fraqueza desaparece", "en": "You: with fewer pieces, the activity that made up for the weakness disappears" },
+        { "pt": "O dono do peão: fica mais fácil defendê-lo", "en": "The pawn's owner: it becomes easier to defend" },
+        { "pt": "Ninguém", "en": "Nobody" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O peão isolado dá ao dono colunas abertas e casas para as peças no meio-jogo. No final só sobra a fraqueza. Quem tem o peão isolado quer manter as peças e atacar; quem joga contra quer trocar.",
+        "en": "The isolated pawn gives its owner open files and squares for the pieces in the middlegame. In the endgame only the weakness is left. The side with the isolated pawn wants to keep pieces and attack; the side against it wants to trade."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r4rk1/p3bppp/2p5/2p5/8/1PN5/P1P2PPP/R4RK1 w - - 0 1",
+      "squares": ["c5", "c6"],
+      "text": {
+        "pt": "Os peões pretos de c6 e c5 são dobrados e isolados. Como as brancas devem atacá-los?",
+        "en": "Black's pawns on c6 and c5 are doubled and isolated. How should White attack them?"
+      },
+      "options": [
+        { "pt": "Com um peão: avançar b4 e trocar", "en": "With a pawn: push b4 and trade" },
+        { "pt": "Não precisa: peão dobrado se perde sozinho", "en": "No need: doubled pawns fall by themselves" },
+        { "pt": "Com peças: o cavalo vai a a4 ou e4 e ataca c5", "en": "With pieces: the knight goes to a4 or e4 and hits c5" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Peão fraco se ataca com peças. Trocar um peão seu por ele só conserta a estrutura do adversário. E a casa c4, na frente dos peões, é um ótimo lugar para uma peça branca.",
+        "en": "Weak pawns are attacked with pieces. Trading one of your pawns for it only repairs the opponent's structure. And the c4 square, in front of the pawns, is a great place for a white piece."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "r4rk1/pp3ppp/2n2n2/3p4/8/2N1PN2/PP3PPP/R4RK1 w - - 0 1",
+      "answer": ["d5"],
+      "text": { "pt": "Toque no peão isolado.", "en": "Tap the isolated pawn." },
+      "explain": {
+        "pt": "As pretas não têm peão nas colunas c e e. O peão de d5 só pode ser defendido por peças.",
+        "en": "Black has no pawn on the c-file or the e-file. The d5 pawn can only be defended by pieces."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2q1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1P2/PPP2P1P/R1BQ1RK1 w - - 0 1",
+      "answer": ["f2", "f3"],
+      "text": { "pt": "Toque nos peões dobrados.", "en": "Tap the doubled pawns." }
+    },
+    {
+      "type": "squares",
+      "fen": "r2q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1B3/PPP1BPPP/R2Q1RK1 w - - 0 1",
+      "answer": ["d6"],
+      "text": {
+        "pt": "Toque no peão atrasado das pretas.",
+        "en": "Tap Black's backward pawn."
+      },
+      "explain": {
+        "pt": "O peão de e já está em e5 e não há peão na coluna c. Nenhum peão defende d6, e a casa d5 na frente dele é um posto avançado das brancas.",
+        "en": "The e-pawn is already on e5 and there is no c-pawn. No pawn defends d6, and the d5 square in front of it is a white outpost."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4r1k1/ppp3pp/3p4/2n5/4P3/5N2/PPP3PP/4R1K1 b - - 0 1",
+      "solutions": ["Rxe4"],
+      "text": {
+        "pt": "Jogam as pretas. O peão isolado de e4 quer avançar para e5 e ser trocado. Ganhe-o agora, com a peça certa.",
+        "en": "Black to move. The isolated pawn on e4 wants to advance to e5 and be traded. Win it now, with the right piece."
+      },
+      "explain": {
+        "pt": "Dois atacantes, um defensor. Capturando com a torre, as torres são trocadas e sobra um final de cavalos com peão a mais. Capturar com o cavalo deixaria a peça cravada na coluna e.",
+        "en": "Two attackers, one defender. Capturing with the rook trades the rooks and leaves a knight ending a pawn up. Capturing with the knight would leave it pinned on the e-file."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual peça é o melhor bloqueador na frente de um peão isolado?",
+        "en": "Which piece is the best blockader in front of an isolated pawn?"
+      },
+      "options": [
+        { "pt": "A dama", "en": "The queen" },
+        { "pt": "A torre", "en": "The rook" },
+        { "pt": "O cavalo", "en": "The knight" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O cavalo não perde força parado na frente do peão: ele ataca pulando. Dama e torre são valiosas demais para ficar de guarda.",
+        "en": "A knight loses no strength sitting in front of the pawn: it attacks by jumping. Queen and rook are too valuable to stand guard."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que um peão isolado é considerado fraco?",
+        "en": "Why is an isolated pawn considered weak?"
+      },
+      "options": [
+        { "pt": "Porque não pode avançar", "en": "Because it cannot advance" },
+        { "pt": "Porque nenhum peão o defende e a casa da frente vira posto avançado do adversário", "en": "Because no pawn defends it and the square in front becomes an enemy outpost" },
+        { "pt": "Porque vale menos pontos que os outros peões", "en": "Because it is worth fewer points than other pawns" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Agora o peão isolado é seu, no meio-jogo. O que procurar?",
+        "en": "Now the isolated pawn is yours, in the middlegame. What do you aim for?"
+      },
+      "options": [
+        { "pt": "Manter as peças no tabuleiro e usar as colunas abertas para atacar", "en": "Keep pieces on the board and use the open files to attack" },
+        { "pt": "Trocar todas as peças e ir para o final", "en": "Trade all the pieces and head for the endgame" },
+        { "pt": "Colocar todas as peças na defesa do peão", "en": "Put every piece on the pawn's defence" }
+      ],
+      "answer": 0
+    }
+  ]
+}

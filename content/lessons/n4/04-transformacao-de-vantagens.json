@@ -1,0 +1,229 @@
+{
+  "id": "n4-04-transformacao-de-vantagens",
+  "level": 4,
+  "order": 4,
+  "title": { "pt": "Transformação de vantagens", "en": "Transforming advantages" },
+  "summary": {
+    "pt": "Trocar uma vantagem por outra mais fácil de converter: a peça bonita por colunas abertas, o par de bispos por um peão, o ataque por um final melhor.",
+    "en": "Trading one advantage for another that is easier to convert: the pretty piece for open files, the bishop pair for a pawn, the attack for a better ending."
+  },
+  "minutes": 20,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Nenhuma vantagem se converte sozinha. O cavalo forte, o par de bispos, o espaço, a iniciativa: cada um é um meio, não um fim. Chega o momento em que manter a vantagem não rende mais nada, e ela precisa ser trocada por outra, mais concreta. Jogadores fracos se apegam à peça bonita. Jogadores fortes perguntam: qual das minhas vantagens me leva à vitória mais facilmente, e do que eu posso abrir mão para ficar com ela?",
+        "en": "No advantage converts itself. The strong knight, the bishop pair, space, the initiative: each one is a means, not an end. A moment comes when keeping the advantage yields nothing more, and it has to be traded for another, more concrete one. Weak players cling to the pretty piece. Strong players ask: which of my advantages takes me to the win most easily, and what can I give up to keep it?"
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r4k2/r2b1ppp/p4n2/2NpR3/1P6/3B1P2/P5PP/R5K1 w - - 3 22",
+      "squares": ["c5", "d7", "a6", "d5"],
+      "text": {
+        "pt": "Fischer contra Petrosian, 1971. As brancas têm o cavalo dos sonhos em c5: bloqueia, ataca a6 e não pode ser expulso. O bispo preto de d7 é ruim, preso atrás do peão de d5. A regra escolar diz para nunca trocar o cavalo bom pelo bispo ruim. Mas esse bispo ruim defende a6 e as casas de entrada da coluna c, e está prestes a ir a b5 para se trocar pelo bispo de d3.",
+        "en": "Fischer against Petrosian, 1971. White has the dream knight on c5: it blockades, attacks a6 and cannot be driven away. The black bishop on d7 is bad, stuck behind the d5 pawn. The schoolbook rule says never trade the good knight for the bad bishop. But that bad bishop defends a6 and the entry squares on the c-file, and it is about to go to b5 and trade itself for the d3 bishop."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r4k2/r2b1ppp/p4n2/2NpR3/1P6/3B1P2/P5PP/R5K1 w - - 3 22",
+      "arrows": ["c5d7", "a1c1"],
+      "text": {
+        "pt": "O que Fischer jogou aqui?",
+        "en": "What did Fischer play here?"
+      },
+      "options": [
+        { "pt": "Um lance de rei, mantendo o cavalo em c5 a qualquer custo", "en": "A king move, keeping the knight on c5 at any cost" },
+        { "pt": "[Nxd7+], trocando o cavalo forte para invadir com as torres pela coluna c", "en": "[Nxd7+], trading the strong knight to invade with the rooks down the c-file" },
+        { "pt": "[Nxa6], ganhando um peão de imediato", "en": "[Nxa6], winning a pawn at once" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Depois de [Nxd7+] as pretas ficam sem a peça que guardava c6 e c7. A torre vai a c1 e depois a c7, e o bispo de d3 é superior ao cavalo num tabuleiro aberto. Fischer trocou uma vantagem bonita por uma que ganha. O motor também aprova [a4], que fixa a fraqueza, mas não vê nada errado na troca.",
+        "en": "After [Nxd7+] Black is left without the piece that guarded c6 and c7. The rook goes to c1 and then c7, and the d3 bishop is superior to the knight on an open board. Fischer traded a pretty advantage for one that wins. The engine also approves of [a4], fixing the weakness, but sees nothing wrong with the trade."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Os desequilíbrios que você troca entre si são quatro. Peça menor: bispo contra cavalo, par de bispos, peça boa contra ruim. Estrutura: peões fracos, peão passado, maioria. Espaço: quem tem mais casas para manobrar. Tempo: desenvolvimento e iniciativa. O tempo é o único que some sozinho, e por isso é o primeiro a ser trocado por algo fixo. Na dúvida, fique com o desequilíbrio que não depende de lances exatos: material e estrutura valem até o final.",
+        "en": "There are four imbalances you trade among each other. Minor piece: bishop against knight, the bishop pair, good piece against bad. Structure: weak pawns, a passed pawn, a majority. Space: who has more squares to manoeuvre in. Time: development and the initiative. Time is the only one that vanishes by itself, so it is the first to be traded for something fixed. When in doubt, keep the imbalance that does not depend on exact moves: material and structure last into the ending."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r2q1rk1/pp3ppp/2n1bn2/2bp2B1/8/2N2NP1/PP2PPBP/R2Q1RK1 w - - 0 11",
+      "arrows": ["g5f6", "c3d5"],
+      "squares": ["d5"],
+      "text": {
+        "pt": "Defesa Tarrasch. As brancas pressionam o peão isolado de d5, defendido pelo cavalo de f6. A teoria joga [Bxf6], entregando o par de bispos. O que as brancas recebem?",
+        "en": "The Tarrasch Defence. White is pressing on the isolated d5 pawn, defended by the f6 knight. Theory plays [Bxf6], giving up the bishop pair. What does White get?"
+      },
+      "options": [
+        { "pt": "O peão de d5: sem o cavalo de f6, o cavalo de c3 o toma", "en": "The d5 pawn: without the f6 knight, the c3 knight takes it" },
+        { "pt": "Um ataque ao rei pelas casas pretas", "en": "An attack on the king over the dark squares" },
+        { "pt": "Nada concreto: é só uma simplificação", "en": "Nothing concrete: it is just a simplification" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A pressão sobre d5 era temporária: as pretas estavam a um lance de consolidar. As brancas a trocam por um peão. As pretas recuperam um peão em b2, mas o cavalo branco entra em c7, toma o bispo de e6 e deixa um final com peão fraco em e6. Pressão virou material, que virou estrutura.",
+        "en": "The pressure on d5 was temporary: Black was one move from consolidating. White trades it for a pawn. Black wins a pawn back on b2, but the white knight lands on c7, takes the e6 bishop and leaves an ending with a weak pawn on e6. Pressure became material, which became structure."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2k5/2p5/1p1bPp2/pPpKpPp1/P1P3P1/8/5PB1/8 w - - 13 44",
+      "moves": ["e7", "Bxe7", "Ke6"],
+      "text": {
+        "pt": "As brancas têm um peão passado em e6 e o rei ativo, mas o peão está bloqueado e não passa. Transforme: abra mão do peão passado para ganhar outra coisa. Dois lances.",
+        "en": "White has a passed pawn on e6 and an active king, but the pawn is blockaded and going nowhere. Transform: give up the passed pawn to gain something else. Two moves."
+      },
+      "hint": {
+        "pt": "A casa e6 serve melhor ao rei do que ao peão.",
+        "en": "The e6 square serves the king better than the pawn."
+      },
+      "explain": {
+        "pt": "O peão passado virou uma casa de entrada. Com o rei em e6, o peão de f6 cai, e depois o de g5. As pretas ficam com um peão a mais por um instante e com um final perdido. Um peão passado bloqueado vale menos que um rei que invade.",
+        "en": "The passed pawn became an entry square. With the king on e6 the f6 pawn falls, and then the one on g5. Black is a pawn up for a moment and lost in the ending. A blockaded passed pawn is worth less than a king that invades."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "A transformação mais comum na prática é a do ataque em final. Um ataque raramente dá mate contra boa defesa. O que ele faz é obrigar o defensor a concessões: peças passivas, peões enfraquecidos, material devolvido. Quando o ataque já arrancou uma dessas concessões e não promete mais, trocar as damas é o lance forte. Você perde o ataque e fica com o que ele rendeu. Insistir no mate costuma devolver tudo.",
+        "en": "The most common transformation in practice is from attack to ending. An attack rarely mates against good defence. What it does is force concessions from the defender: passive pieces, weakened pawns, returned material. Once the attack has extracted one of those concessions and promises no more, trading queens is the strong move. You lose the attack and keep what it earned. Insisting on mate usually gives it all back."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/p2r1pp1/1p1bb2p/2p3Bq/4Q2P/2P3P1/P4PB1/3RR1K1 w - - 0 26",
+      "moves": ["Bf3", "Qg6", "Qxg6", "fxg6", "Rxe6"],
+      "text": {
+        "pt": "As brancas têm peças mais ativas e o bispo de g5 está atacado. Use a atividade para forçar a troca das damas e cobrar em material. Três lances seus.",
+        "en": "White has the more active pieces and the g5 bishop is attacked. Use the activity to force the queens off and cash in material. Three moves of yours."
+      },
+      "hint": {
+        "pt": "A dama preta tem poucas casas. Ataque-a com o bispo de g2.",
+        "en": "The black queen has few squares. Attack it with the g2 bishop."
+      },
+      "explain": {
+        "pt": "A dama preta só tem g6, e ali ela se troca. Sem as damas, o bispo de e6 fica sem defesa suficiente e cai. A atividade das peças virou uma peça a mais num final simples.",
+        "en": "The black queen only has g6, and there it gets traded. Without queens the e6 bishop is short of defenders and falls. Piece activity has become an extra piece in a simple ending."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem um peão a mais e o par de bispos. O adversário oferece uma troca que leva a um final de bispos de cores opostas, ainda com o seu peão a mais. O que pesar?",
+        "en": "You have an extra pawn and the bishop pair. The opponent offers a trade that leads to an opposite-coloured bishop ending, still with your extra pawn. What should you weigh?"
+      },
+      "options": [
+        { "pt": "Aceitar sempre: toda troca favorece quem tem material a mais", "en": "Always accept: every trade favours the side with more material" },
+        { "pt": "Recusar sempre: o par de bispos nunca deve ser desfeito", "en": "Always decline: the bishop pair must never be broken up" },
+        { "pt": "Se a nova posição é mais fácil de ganhar que a atual; bispos de cores opostas costumam empatar com um peão a menos", "en": "Whether the new position is easier to win than the current one; opposite-coloured bishops often draw a pawn down" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Transformar não é simplificar a qualquer preço. A troca certa leva a uma posição que você sabe ganhar. A troca errada mantém a contagem de material e joga fora as chances de vitória.",
+        "en": "Transforming is not simplifying at any price. The right trade leads to a position you know how to win. The wrong trade keeps the material count and throws away the winning chances."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/4q1kp/2rrPpp1/3Rn3/1Q6/1P6/P5PP/1B2R1K1 b - - 0 37",
+      "moves": ["Qa7+", "Qd4", "Qxd4+", "Rxd4", "Rxd4"],
+      "text": {
+        "pt": "Com as pretas. A sua torre de d6 está atacada duas vezes e cravada. Resolva com uma troca de damas que ganha material. Três lances seus.",
+        "en": "As Black. Your d6 rook is attacked twice and pinned. Solve it with a queen trade that wins material. Three moves of yours."
+      },
+      "explain": {
+        "pt": "O xeque obriga a dama branca a interpor em d4, onde ela é trocada. Sem a dama em b4, a cravada acabou e a torre de d5 fica com um defensor a menos: as pretas ganham uma torre.",
+        "en": "The check forces the white queen to interpose on d4, where it gets traded. With the queen gone from b4 the pin is over and the d5 rook is a defender short: Black wins a rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r1k3/1p1nnpp1/p7/3PqN2/4Q3/8/PP3P2/K3R3 w - - 8 32",
+      "moves": ["Qxe5", "Nxe5", "Nd6+", "Kd7", "Nxc8"],
+      "text": {
+        "pt": "As brancas têm a iniciativa contra o rei no centro. Transforme-a em material com uma troca de damas. Três lances seus.",
+        "en": "White has the initiative against the king in the centre. Turn it into material with a queen trade. Three moves of yours."
+      },
+      "explain": {
+        "pt": "Trocar as damas parece aliviar as pretas, mas tira de e5 a peça que vigiava d6. O garfo de cavalo ganha a torre. A iniciativa não se guarda: troca-se por algo que fica.",
+        "en": "Trading queens looks like relief for Black, but it removes from e5 the piece that guarded d6. The knight fork wins the rook. The initiative cannot be stored: you trade it for something that stays."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r4k2/3r1ppp/p4n2/3pR3/1P6/3B1P2/P5PP/2R3K1 b - - 1 23",
+      "arrows": ["c1c7"],
+      "squares": ["c6", "c7"],
+      "text": {
+        "pt": "A partida de Fischer, um lance depois da troca em d7. O cavalo forte sumiu. O que as brancas têm no lugar dele?",
+        "en": "Fischer's game, one move after the trade on d7. The strong knight is gone. What does White have in its place?"
+      },
+      "options": [
+        { "pt": "Um peão a mais", "en": "An extra pawn" },
+        { "pt": "A coluna c aberta para as torres, a sétima fileira ao alcance e bispo contra cavalo com peões nas duas alas", "en": "The open c-file for the rooks, the seventh rank within reach and bishop against knight with pawns on both wings" },
+        { "pt": "Um ataque de mate ao rei em f8", "en": "A mating attack on the king on f8" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O material é igual. As brancas trocaram uma vantagem estática, o cavalo, por três dinâmicas e fáceis de usar. As torres entraram na sétima fileira e Petrosian abandonou onze lances depois.",
+        "en": "Material is equal. White traded a static advantage, the knight, for three dynamic ones that are easy to use. The rooks reached the seventh rank and Petrosian resigned eleven moves later."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r2kb/1b3n1p/p3p1p1/1p3nN1/8/P1N1B3/1P3PPP/2Q3K1 b - - 7 24",
+      "moves": ["Bxc3", "bxc3", "Nxe3", "fxe3", "Nxg5"],
+      "text": {
+        "pt": "Com as pretas, que têm torre e peça contra a dama e o par de bispos. O cavalo branco de g5 ataca f7 e e6. Abra mão do par de bispos para ganhar material. Três lances seus.",
+        "en": "As Black, with rook and piece against the queen, and the bishop pair. The white knight on g5 attacks f7 and e6. Give up the bishop pair to win material. Three moves of yours."
+      },
+      "explain": {
+        "pt": "O bispo de h8 era a melhor peça das pretas, e valia menos que o cavalo de c3, que defendia tudo. Sem esse cavalo, o bispo de e3 e o cavalo de g5 caem um depois do outro.",
+        "en": "The h8 bishop was Black's best piece, and it was worth less than the c3 knight, which held everything together. Without that knight, the e3 bishop and the g5 knight fall one after the other."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem vantagem de desenvolvimento e nenhuma outra. Qual é o destino natural dessa vantagem?",
+        "en": "You have a lead in development and nothing else. What is the natural fate of that advantage?"
+      },
+      "options": [
+        { "pt": "Ser mantida até o final, onde ela decide", "en": "To be kept until the ending, where it decides" },
+        { "pt": "Ser transformada logo em material, estrutura ou ataque, porque o tempo é o desequilíbrio que some sozinho", "en": "To be turned quickly into material, structure or an attack, because time is the imbalance that vanishes by itself" },
+        { "pt": "Ser trocada por espaço com avanços de peão nas alas", "en": "To be traded for space with pawn advances on the wings" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Em poucos lances o adversário completa o desenvolvimento e a vantagem deixa de existir. Ela precisa virar algo fixo antes disso.",
+        "en": "In a few moves the opponent completes development and the advantage is gone. It has to become something fixed before that."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem bispo contra cavalo, com peões nas duas alas e o centro aberto. O adversário quer fechar a posição. Qual vantagem você deve preservar ao escolher as trocas de peões?",
+        "en": "You have bishop against knight, with pawns on both wings and an open centre. The opponent wants to close the position. Which advantage should you preserve when choosing pawn trades?"
+      },
+      "options": [
+        { "pt": "As linhas abertas e o jogo nas duas alas, onde o bispo vence o cavalo", "en": "Open lines and play on both wings, where the bishop beats the knight" },
+        { "pt": "Um centro bloqueado, para o bispo ficar protegido", "en": "A blocked centre, so the bishop is protected" },
+        { "pt": "Todos os peões numa ala só, para simplificar", "en": "All the pawns on one wing, to simplify" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O valor de uma peça menor depende da estrutura. Com peões nas duas alas e diagonais abertas o bispo domina. Com tudo de um lado só ou com o centro fechado, o cavalo iguala ou supera.",
+        "en": "The value of a minor piece depends on the structure. With pawns on both wings and open diagonals the bishop dominates. With everything on one side or a closed centre, the knight equals or surpasses it."
+      }
+    }
+  ]
+}

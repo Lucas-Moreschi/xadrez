@@ -1,0 +1,266 @@
+{
+  "id": "n2-01-desvio-e-atracao",
+  "level": 2,
+  "order": 1,
+  "title": { "pt": "Desvio e atração", "en": "Deflection and attraction" },
+  "summary": {
+    "pt": "Desvio: tirar um defensor do seu posto. Atração: puxar uma peça, quase sempre o rei, para uma casa ruim.",
+    "en": "Deflection: pull a defender away from its job. Attraction: lure a piece, usually the king, onto a bad square."
+  },
+  "minutes": 12,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Muitas combinações de dois lances começam com um sacrifício que obriga uma peça adversária a se mexer. No desvio, você tira um defensor do lugar: o que ele protegia fica solto. Na atração, você puxa uma peça para uma casa onde ela leva o golpe. Nos dois casos, o primeiro lance precisa ser forçado: xeque, captura ou uma ameaça que não dá para ignorar.",
+        "en": "Many two-move combinations start with a sacrifice that forces an enemy piece to move. In a deflection, you pull a defender away: whatever it was guarding is left loose. In an attraction, you lure a piece onto a square where it gets hit. In both cases the first move must be forcing: a check, a capture or a threat that cannot be ignored."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "1k5r/pp3pp1/1qp5/3pP3/2P5/6P1/PP3Q2/R3R1K1 b - - 0 22",
+      "arrows": ["b6f2", "g1f2", "h8h1"],
+      "squares": ["f2"],
+      "text": {
+        "pt": "As pretas jogam. A dama de b6 ataca a dama branca em f2, que não pode sair: ela está cravada contra o rei. O único defensor da dama é o próprio rei em g1. Se o rei for tirado dali, a dama cai de graça. A torre de h8 faz esse serviço.",
+        "en": "Black to move. The queen on b6 attacks the white queen on f2, which cannot leave: it is pinned to the king. The queen's only defender is the king on g1. If the king is dragged away, the queen falls for free. The rook on h8 does that job."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1k5r/pp3pp1/1qp5/3pP3/2P5/6P1/PP3Q2/R3R1K1 b - - 0 22",
+      "moves": ["Rh1+", "Kxh1", "Qxf2"],
+      "text": {
+        "pt": "Desvie o rei branco da defesa da dama e capture a dama.",
+        "en": "Deflect the white king from the queen's defence, then take the queen."
+      },
+      "hint": {
+        "pt": "Dê um xeque que o rei só resolve capturando.",
+        "en": "Give a check the king can only answer by capturing."
+      },
+      "explain": {
+        "pt": "A torre se entregou em h1, o rei teve de capturar e largou a dama. Você deu uma torre e ganhou uma dama.",
+        "en": "The rook gave itself up on h1, the king had to capture and let go of the queen. You gave a rook and won a queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r1r2k1/6pp/2p1p3/p7/P3n1P1/B1Pq4/4Q3/R1K2R2 w - - 2 28",
+      "moves": ["Rf8+", "Rxf8", "Qxd3"],
+      "text": {
+        "pt": "A dama preta em d3 está atacada pela sua dama, mas a torre de d8 a defende. Desvie essa torre.",
+        "en": "The black queen on d3 is attacked by your queen, but the rook on d8 defends it. Deflect that rook."
+      },
+      "hint": {
+        "pt": "O bispo de a3 controla a casa f8. Um xeque ali não pode ser capturado pelo rei.",
+        "en": "The bishop on a3 controls f8. A check there cannot be captured by the king."
+      },
+      "explain": {
+        "pt": "O rei não podia capturar em f8 por causa do bispo de a3. A torre de d8 foi obrigada a sair da coluna d, e a dama ficou sem defesa.",
+        "en": "The king could not take on f8 because of the bishop on a3. The d8 rook was forced off the d-file, and the queen was left undefended."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2q3k/pp4rp/3ppN1Q/2b1pn2/7N/8/PPP2PPP/R4RK1 w - - 0 19",
+      "answer": ["g7"],
+      "text": {
+        "pt": "As brancas querem jogar a dama em h7 com mate. Toque na peça preta que defende a casa h7.",
+        "en": "White wants to play the queen to h7 with mate. Tap the black piece that defends h7."
+      },
+      "explain": {
+        "pt": "Só a torre de g7 protege h7. O cavalo de f5 ataca a sua dama, então não há tempo a perder: é preciso desviar a torre agora.",
+        "en": "Only the rook on g7 protects h7. The knight on f5 attacks your queen, so there is no time to lose: the rook must be deflected now."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q3k/pp4rp/3ppN1Q/2b1pn2/7N/8/PPP2PPP/R4RK1 w - - 0 19",
+      "moves": ["Ng6+", "Rxg6", "Qxh7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Desvie a torre de g7 e dê mate.",
+        "en": "Deflect the rook from g7 and give mate."
+      },
+      "hint": {
+        "pt": "O peão de h7 está cravado pela dama: ele não pode capturar em g6.",
+        "en": "The h7 pawn is pinned by the queen: it cannot capture on g6."
+      },
+      "explain": {
+        "pt": "O xeque do cavalo só podia ser respondido pela torre, porque o peão de h7 está cravado. A torre saiu da sétima fileira e h7 ficou sem defesa.",
+        "en": "The knight check could only be answered by the rook, because the h7 pawn is pinned. The rook left the seventh rank and h7 lost its defender."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "5r1k/2r1q1pp/p2p1p2/3BpP2/P1Pn3Q/5PR1/2P4P/R5K1 w - - 8 28",
+      "arrows": ["h4h7", "g3h3", "d5g8"],
+      "squares": ["h7"],
+      "text": {
+        "pt": "Agora a atração. Aqui o rei preto está seguro em h8. Mas veja a casa h7: se o rei estivesse lá, um xeque de torre na coluna h seria mate, porque o bispo de d5 vigia g8 e o peão de f5 vigia g6. A dama se sacrifica em h7 só para puxar o rei para essa casa.",
+        "en": "Now attraction. Here the black king is safe on h8. But look at h7: if the king stood there, a rook check on the h-file would be mate, because the bishop on d5 watches g8 and the pawn on f5 watches g6. The queen sacrifices itself on h7 just to drag the king onto that square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5r1k/2r1q1pp/p2p1p2/3BpP2/P1Pn3Q/5PR1/2P4P/R5K1 w - - 8 28",
+      "moves": ["Qxh7+", "Kxh7", "Rh3#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Atraia o rei para h7 e dê mate com a torre.",
+        "en": "Lure the king to h7 and mate with the rook."
+      },
+      "explain": {
+        "pt": "A dama valia menos que o mate. O rei foi puxado para h7 e a torre fechou a coluna h.",
+        "en": "The queen was worth less than mate. The king was dragged to h7 and the rook closed the h-file."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3k4/1b2n3/p1nP1Np1/7p/1p6/4q3/PPB3PP/3R3K w - - 1 33",
+      "moves": ["dxe7+", "Kxe7", "Nd5+"],
+      "text": {
+        "pt": "A atração também prepara garfos. Puxe o rei preto para uma casa onde o seu cavalo ataque rei e dama ao mesmo tempo.",
+        "en": "Attraction also sets up forks. Pull the black king onto a square where your knight hits king and queen at once."
+      },
+      "hint": {
+        "pt": "De d5 o cavalo ataca e7 e e3. Falta o rei estar em e7.",
+        "en": "From d5 the knight attacks e7 and e3. The king just needs to be on e7."
+      },
+      "explain": {
+        "pt": "O peão capturou com xeque duplo (peão e torre), então o rei teve de se mover. Em e7 ele caiu no garfo: o cavalo ganha a dama de e3.",
+        "en": "The pawn captured with double check (pawn and rook), so the king had to move. On e7 it walked into the fork: the knight wins the queen on e3."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você achou um sacrifício para desviar um defensor. O que conferir antes de jogar?",
+        "en": "You found a sacrifice that deflects a defender. What should you check before playing it?"
+      },
+      "options": [
+        { "pt": "Se a peça sacrificada vale menos que um peão", "en": "Whether the sacrificed piece is worth less than a pawn" },
+        { "pt": "Se o adversário é obrigado a aceitar e o que acontece se ele recusar", "en": "Whether the opponent is forced to accept, and what happens if he declines" },
+        { "pt": "Se o seu rei já fez o roque", "en": "Whether your king has already castled" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O desvio só funciona se for forçado. Com xeque, o adversário quase nunca tem escolha. Sem xeque, veja se ele pode simplesmente ignorar a oferta e manter o defensor no lugar.",
+        "en": "A deflection only works if it is forced. With a check the opponent rarely has a choice. Without a check, see whether he can simply ignore the offer and keep the defender in place."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["deflection", "attraction"],
+      "rating": [1000, 1500],
+      "count": 5,
+      "text": {
+        "pt": "Pratique com problemas de desvio e atração. Em cada um, pergunte: qual peça defende o que eu quero? Para qual casa eu quero levar o rei?",
+        "en": "Practise with deflection and attraction puzzles. In each one ask: which piece defends what I want? Which square do I want the king on?"
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "1k1r4/2q3p1/2p2n1p/pp2pP2/3bP1P1/P4Q1P/BPP1N3/2KR4 b - - 3 24",
+      "moves": ["Bxb2+", "Kxb2", "Rxd1"],
+      "text": {
+        "pt": "A torre branca de d1 só é defendida pelo rei. Desvie o rei e ganhe a torre.",
+        "en": "The white rook on d1 is defended only by the king. Deflect the king and win the rook."
+      },
+      "explain": {
+        "pt": "O bispo capturou em b2 com xeque. Ao tomar o bispo, o rei se afastou de d1 e a torre caiu.",
+        "en": "The bishop captured on b2 with check. By taking the bishop, the king stepped away from d1 and the rook fell."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "k6r/pp1r1ppp/1p6/8/3PnB2/1P5P/1P3PP1/R4RK1 w - - 2 20",
+      "moves": ["Rxa7+", "Kxa7", "Ra1#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois lances. Atraia o rei para a coluna a.",
+        "en": "Mate in two moves. Lure the king onto the a-file."
+      },
+      "explain": {
+        "pt": "Em a7 o rei ficou na coluna aberta. O bispo de f4 vigia b8, o peão preto de b6 tira a outra casa, e a segunda torre dá mate.",
+        "en": "On a7 the king stood on the open file. The bishop on f4 watches b8, Black's own pawn on b6 takes the other square, and the second rook mates."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/R3bkr1/3p4/3P4/P2Qp3/3q2P1/5P1P/6K1 w - - 4 45",
+      "moves": ["Rxe7+", "Kxe7", "Qxg7+"],
+      "text": {
+        "pt": "O rei preto defende a torre de g7. Desvie o rei e capture a torre.",
+        "en": "The black king defends the rook on g7. Deflect the king and take the rook."
+      },
+      "explain": {
+        "pt": "A torre tomou o bispo com xeque. O rei recapturou, largou g7, e a dama ganhou a torre com xeque.",
+        "en": "The rook took the bishop with check. The king recaptured, let go of g7, and the queen won the rook with check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3rkr2/p3b3/1qp2p1p/1p3P2/5p2/1QP5/PP3PP1/4RBK1 w - - 2 31",
+      "moves": ["Rxe7+", "Kxe7", "Qe6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois lances. Puxe o rei para e7.",
+        "en": "Mate in two moves. Drag the king to e7."
+      },
+      "explain": {
+        "pt": "Em e7 o rei ficou entre as próprias torres, que ocupam d8 e f8. A dama em e6 cobre todas as outras casas.",
+        "en": "On e7 the king stood between its own rooks, which occupy d8 and f8. The queen on e6 covers every other square."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "1b1r1r1k/p3Nppp/1p1n4/2p1R3/5P1Q/6P1/1q3P1P/2R3K1 w - - 0 28",
+      "arrows": ["h4h7", "e5h5"],
+      "text": {
+        "pt": "As brancas dão mate com a dama capturando em h7 com xeque e, depois de o rei tomar a dama, a torre indo a h5. Que ideia é essa?",
+        "en": "White mates by capturing on h7 with the queen, check, and after the king takes the queen, playing the rook to h5. Which idea is this?"
+      },
+      "options": [
+        { "pt": "Desvio: a dama tira um defensor da torre preta", "en": "Deflection: the queen removes a defender of the black rook" },
+        { "pt": "Cravada: o rei fica cravado na coluna h", "en": "Pin: the king is pinned on the h-file" },
+        { "pt": "Atração: o rei é puxado para h7, onde a torre dá mate", "en": "Attraction: the king is dragged to h7, where the rook mates" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A dama não desvia nenhum defensor. Ela se entrega para colocar o rei em h7. Lá o cavalo de e7 vigia g8 e g6, e a torre dá mate na coluna h.",
+        "en": "The queen does not deflect any defender. It gives itself up to put the king on h7. There the knight on e7 watches g8 and g6, and the rook mates on the h-file."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3Q1rk1/1p4pp/1p2K3/5p2/8/8/PP1RN3/4q3 w - - 2 47",
+      "moves": ["Qxf8+", "Kxf8", "Rd8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois lances. O seu rei em e6 ajuda.",
+        "en": "Mate in two moves. Your king on e6 helps."
+      },
+      "explain": {
+        "pt": "A dama puxou o rei para f8. O rei branco tira e7 e f7, os peões pretos ocupam g7, e a torre dá mate na última fileira.",
+        "en": "The queen dragged the king to f8. The white king takes away e7 and f7, Black's own pawn sits on g7, and the rook mates on the back rank."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a diferença entre desvio e atração?",
+        "en": "What is the difference between deflection and attraction?"
+      },
+      "options": [
+        { "pt": "No desvio a peça é tirada de onde é útil; na atração ela é levada para onde é vulnerável", "en": "Deflection takes a piece away from where it is useful; attraction brings it to where it is vulnerable" },
+        { "pt": "O desvio só vale contra o rei; a atração só contra a dama", "en": "Deflection only works against the king; attraction only against the queen" },
+        { "pt": "Não há diferença, são dois nomes para o garfo", "en": "There is none, they are two names for the fork" }
+      ],
+      "answer": 0
+    }
+  ]
+}

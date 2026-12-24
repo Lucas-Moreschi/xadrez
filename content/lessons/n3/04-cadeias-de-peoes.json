@@ -1,0 +1,257 @@
+{
+  "id": "n3-04-cadeias-de-peoes",
+  "level": 3,
+  "order": 4,
+  "title": { "pt": "Cadeias de peões", "en": "Pawn chains" },
+  "summary": {
+    "pt": "Uma cadeia de peões se ataca pela base. Na Francesa e na Índia do Rei, a direção da cadeia diz em que ala cada lado deve jogar.",
+    "en": "A pawn chain is attacked at its base. In the French and the King's Indian, the direction of the chain tells each side which wing to play on."
+  },
+  "minutes": 14,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+      "squares": ["d4", "e5"],
+      "arrows": ["d4e5"],
+      "text": {
+        "pt": "Uma cadeia são peões em diagonal, um defendendo o outro. Aqui o peão de d4 defende o de e5. O peão mais avançado é a cabeça; o último, que nenhum peão defende, é a base. A regra de Nimzowitsch: ataque a base. A cabeça está protegida por um peão e a base não. Se a base cai, o resto da cadeia perde o apoio. A cadeia também aponta para a ala em que você tem espaço: a das brancas aponta para a ala do rei.",
+        "en": "A chain is a diagonal line of pawns, each defending the next. Here the d4 pawn defends the one on e5. The most advanced pawn is the head; the last one, which no pawn defends, is the base. Nimzowitsch's rule: attack the base. The head is protected by a pawn and the base is not. If the base falls, the rest of the chain loses its support. The chain also points to the wing where you have space: White's points to the kingside."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+      "answer": ["d4"],
+      "text": {
+        "pt": "Francesa, Variante do Avanço. Você joga de pretas. Toque na base da cadeia branca.",
+        "en": "French Defence, Advance Variation. You are Black. Tap the base of White's chain."
+      },
+      "explain": {
+        "pt": "O peão de d4. Todo o jogo das pretas nos próximos lances gira em torno dele.",
+        "en": "The d4 pawn. All of Black's play over the next few moves revolves around it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+      "moves": ["c5", "c3", "Nc6", "Nf3", "Qb6"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue os três lances clássicos das pretas contra a base: o peão c avança duas casas, o cavalo vai a c6 e a dama vai a b6.",
+        "en": "Play Black's three classic moves against the base: the c-pawn advances two squares, the knight goes to c6 and the queen goes to b6."
+      },
+      "explain": {
+        "pt": "O peão c, o cavalo e a dama já atacam d4. As brancas defenderam com o peão c, e com isso a cadeia cresceu: a nova base é b2, e a dama em b6 também olha para lá.",
+        "en": "The c-pawn, the knight and the queen already attack d4. White defended with the c-pawn, and so the chain grew: the new base is b2, and the queen on b6 is looking at that too."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b1kbnr/pp3ppp/1q2p3/3pP3/3n4/3B1N2/PP3PPP/RNBQK2R w KQkq - 0 8",
+      "moves": ["Nxd4", "Qxd4", "Bb5+"],
+      "text": {
+        "pt": "Agora de brancas. As pretas trocaram os peões em d4 e capturaram a base com o cavalo, contando três atacantes contra dois defensores. A conta está certa, mas há um detalhe tático. Mostre.",
+        "en": "Now as White. Black traded pawns on d4 and took the base with the knight, counting three attackers against two defenders. The count is right, but there is a tactical detail. Show it."
+      },
+      "hint": {
+        "pt": "Depois das trocas em d4, a dama preta fica na mesma coluna que a sua dama, com o bispo no meio.",
+        "en": "After the trades on d4, the black queen stands on the same file as your queen, with the bishop in between."
+      },
+      "explain": {
+        "pt": "O bispo sai com xeque e a dama branca captura a dama preta. Por isso as pretas jogam antes o bispo para d7: sem o xeque em b5, a ameaça a d4 passa a ser real.",
+        "en": "The bishop leaves with check and the white queen takes the black queen. That is why Black first plays the bishop to d7: without the check on b5, the threat to d4 becomes real."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r3kbnr/pp1b1ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R w KQkq - 1 8",
+      "arrows": ["c6d4", "b6d4"],
+      "text": {
+        "pt": "As pretas jogaram o bispo para d7 antes de capturar. Você joga de brancas. O peão de d4 está em perigo agora?",
+        "en": "Black played the bishop to d7 before capturing. You are White. Is the d4 pawn in danger now?"
+      },
+      "options": [
+        { "pt": "Não: o truque do xeque em b5 continua funcionando", "en": "No: the check on b5 trick still works" },
+        { "pt": "Sim: dois atacantes contra um defensor útil, e o xeque em b5 não ganha mais a dama", "en": "Yes: two attackers against one useful defender, and the check on b5 no longer wins the queen" },
+        { "pt": "Não: a dama branca defende d4 atrás do bispo", "en": "No: the white queen defends d4 from behind the bishop" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cavalo e dama atacam d4; só o cavalo de f3 defende, porque o bispo de d3 tapa a dama. As brancas precisam recuar o bispo ou entregar o peão como gambito. Atacar a base obriga o adversário a fazer concessões.",
+        "en": "Knight and queen attack d4; only the f3 knight defends it, because the d3 bishop blocks the queen. White has to retreat the bishop or give the pawn up as a gambit. Attacking the base forces the opponent into concessions."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqkb1r/pp1n2pp/2n1pp2/3pP3/3P4/3B4/PP1NNPPP/R1BQK2R w KQkq - 0 9",
+      "arrows": ["f6e5"],
+      "squares": ["e5"],
+      "text": {
+        "pt": "A segunda ruptura das pretas na Francesa é o avanço do peão f até f6, contra a cabeça da cadeia. Ela entra em cena quando a base está bem defendida, como aqui, depois da troca em d4. Trocar o peão de e5 abre a coluna f para a torre e devolve a casa f6 ao cavalo. O preço é o peão de e6, que fica atrasado.",
+        "en": "Black's second break in the French is the advance of the f-pawn to f6, against the head of the chain. It comes into play when the base is well defended, as here after the trade on d4. Trading off the e5 pawn opens the f-file for the rook and gives the f6 square back to the knight. The price is the e6 pawn, which is left backward."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bq1rk1/pp2nppp/2n1p3/2ppP3/3P4/P1PB1N2/2P2PPP/R1BQK2R w KQ - 5 9",
+      "solutions": ["Bxh7+"],
+      "text": {
+        "pt": "O lado das brancas: a cadeia aponta para a ala do rei, e o peão de e5 tira a casa f6 do cavalo defensor. As pretas rocaram cedo demais. Qual é o melhor lance?",
+        "en": "White's side: the chain points at the kingside, and the e5 pawn takes the f6 square away from the defending knight. Black castled too early. What is the best move?"
+      },
+      "hint": {
+        "pt": "Quem defende h7 além do rei?",
+        "en": "Who defends h7 apart from the king?"
+      },
+      "explain": {
+        "pt": "O sacrifício clássico. Depois de [Bxh7+] e da captura, vem o xeque de cavalo em g5 e a dama entra pela ala do rei. Ele só existe porque a cabeça da cadeia, em e5, mantém o cavalo preto longe de f6.",
+        "en": "The classic sacrifice. After [Bxh7+] and the capture, the knight checks on g5 and the queen comes in on the kingside. It only exists because the head of the chain, on e5, keeps Black's knight away from f6."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 1 9",
+      "arrows": ["c4c5", "f7f5"],
+      "squares": ["d6", "e4"],
+      "text": {
+        "pt": "Índia do Rei com o centro fechado. Agora há duas cadeias. A das brancas, e4 e d5, aponta para a ala da dama; a das pretas, d6 e e5, aponta para a ala do rei. Cada lado joga onde a sua cadeia aponta e bate na cadeia do outro: as brancas avançam o peão c até c5, contra d6; as pretas avançam o peão f até f5, contra e4.",
+        "en": "King's Indian with a closed centre. Now there are two chains. White's, e4 and d5, points at the queenside; Black's, d6 and e5, points at the kingside. Each side plays where its chain points and strikes at the other's chain: White pushes the c-pawn to c5, against d6; Black pushes the f-pawn to f5, against e4."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bq1rk1/pppnn1bp/3p4/3Pp1p1/2P1Pp2/2N2P2/PP2BBPP/R2QNRK1 w - - 0 13",
+      "answer": ["d6"],
+      "text": {
+        "pt": "Alguns lances depois. Você joga de brancas. Toque no peão preto que a sua ruptura com o peão c vai atacar.",
+        "en": "A few moves later. You are White. Tap the black pawn your c-pawn break is going to attack."
+      },
+      "explain": {
+        "pt": "O peão de d6. Depois do avanço até c5 e da troca em d6, a coluna c abre e as peças brancas entram por c7 e b5.",
+        "en": "The d6 pawn. After the advance to c5 and the trade on d6, the c-file opens and White's pieces come in via c7 and b5."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/pppnn1bp/3p4/3Pp1p1/2P1Pp2/2N2P2/PP2BBPP/R2QNRK1 w - - 0 13",
+      "orientation": "b",
+      "arrows": ["g5g4"],
+      "text": {
+        "pt": "A mesma posição, do lado das pretas. O peão f já passou por f5 e chegou a f4, e a cadeia preta ficou mais longa. Como as pretas continuam?",
+        "en": "The same position, from Black's side. The f-pawn has gone through f5 to f4, and Black's chain is longer. How does Black continue?"
+      },
+      "options": [
+        { "pt": "Defendendo a ala da dama com as peças, para segurar c5", "en": "Defending the queenside with pieces, to hold back c5" },
+        { "pt": "Trocando damas para aliviar a pressão", "en": "Trading queens to relieve the pressure" },
+        { "pt": "Avançando o peão g até g4 contra f3 e levando as peças para o rei branco", "en": "Pushing the g-pawn to g4 against f3 and bringing the pieces toward the white king" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A cadeia branca agora vai de g2 a d5, e o avanço até g4 bate no peão de f3. É uma corrida entre duas alas. Quem para para se defender na ala em que é mais fraco costuma perder a corrida.",
+        "en": "White's chain now runs from g2 to d5, and the advance to g4 hits the f3 pawn. It is a race between two wings. The side that stops to defend on the wing where it is weaker usually loses the race."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP1BPPP/RNBQK2R b KQkq - 1 5",
+      "answer": ["d4"],
+      "text": {
+        "pt": "Caro-Kann, Variante do Avanço. Você joga de pretas. Toque na base da cadeia branca, o alvo do avanço do seu peão c.",
+        "en": "Caro-Kann, Advance Variation. You are Black. Tap the base of White's chain, the target of your c-pawn's advance."
+      },
+      "explain": {
+        "pt": "O peão de d4 defende o de e5 e não é defendido por peão nenhum. O avanço do peão c até c5 bate nele.",
+        "en": "The d4 pawn defends the one on e5 and is not defended by any pawn. The advance of the c-pawn to c5 strikes at it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P1P2/2N1BN2/PPP3PP/R2QKB1R b KQkq - 3 7",
+      "text": {
+        "pt": "Francesa: as pretas já atacam d4 com o peão c. Qual é a outra ruptura das pretas contra essa cadeia?",
+        "en": "French Defence: Black is already attacking d4 with the c-pawn. What is Black's other break against this chain?"
+      },
+      "options": [
+        { "pt": "O peão h até h5", "en": "The h-pawn to h5" },
+        { "pt": "O peão f até f6, contra a cabeça em e5", "en": "The f-pawn to f6, against the head on e5" },
+        { "pt": "O peão b até b5", "en": "The b-pawn to b5" },
+        { "pt": "O peão g até g5", "en": "The g-pawn to g5" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O peão c bate na base e o peão f bate na cabeça. São as duas rupturas das pretas na Francesa.",
+        "en": "The c-pawn hits the base and the f-pawn hits the head. Those are Black's two breaks in the French."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1b1kb1r/pp3ppp/1qn1p3/3pPn2/3P4/2N2N2/PP2BPPP/R1BQ1RK1 b kq - 4 9",
+      "solutions": ["Nfxd4"],
+      "text": {
+        "pt": "Francesa do Avanço. As brancas rocaram sem cuidar da base. Qual é o melhor lance das pretas? Atenção a qual peça captura.",
+        "en": "French Advance. White castled without looking after the base. What is Black's best move? Mind which piece captures."
+      },
+      "hint": {
+        "pt": "Três atacantes contra dois defensores. Capture de modo que a dama possa retomar em d4.",
+        "en": "Three attackers against two defenders. Capture so that the queen can recapture on d4."
+      },
+      "explain": {
+        "pt": "Depois de [Nfxd4] e da troca dos cavalos, a dama retoma em d4 e as pretas ficam com um peão a mais. A base caiu.",
+        "en": "After [Nfxd4] and the knight trade, the queen recaptures on d4 and Black is a pawn up. The base has fallen."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bq1rk1/pppnnpbp/3p2p1/3Pp3/2P1P3/2N1B3/PP2BPPP/R2QNRK1 b - - 4 10",
+      "answer": ["e4"],
+      "text": {
+        "pt": "Índia do Rei. Você joga de pretas e recuou o cavalo para liberar o peão f. Toque no peão branco que a sua ruptura vai atacar.",
+        "en": "King's Indian. You are Black and have retreated the knight to free the f-pawn. Tap the white pawn your break is going to attack."
+      },
+      "explain": {
+        "pt": "O peão de e4, que sustenta o de d5. O avanço do peão f até f5 bate nele.",
+        "en": "The e4 pawn, which supports the one on d5. The advance of the f-pawn to f5 strikes at it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/1PP1P3/2N2N2/P3BPPP/R1BQ1RK1 b - - 0 9",
+      "orientation": "w",
+      "text": {
+        "pt": "Índia do Rei: as brancas acabaram de avançar o peão b. Em que ala as brancas jogam, e com qual ruptura?",
+        "en": "King's Indian: White has just pushed the b-pawn. On which wing is White playing, and with which break?"
+      },
+      "options": [
+        { "pt": "Na ala do rei, com o peão f até f4", "en": "On the kingside, with the f-pawn to f4" },
+        { "pt": "No centro, com a troca em e5", "en": "In the centre, with a trade on e5" },
+        { "pt": "Na ala da dama, com o peão c até c5 contra d6", "en": "On the queenside, with the c-pawn to c5 against d6" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A cadeia e4 e d5 aponta para a ala da dama. O peão b apoia o avanço até c5, que ataca a cadeia preta em d6.",
+        "en": "The e4 and d5 chain points at the queenside. The b-pawn supports the advance to c5, which attacks Black's chain on d6."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que se ataca a base da cadeia, e não a cabeça?",
+        "en": "Why do you attack the base of the chain rather than the head?"
+      },
+      "options": [
+        { "pt": "Porque a base não tem peão que a defenda, e quando ela cai o resto perde o apoio", "en": "Because no pawn defends the base, and when it falls the rest loses its support" },
+        { "pt": "Porque a base está sempre mais perto do rei", "en": "Because the base is always closer to the king" },
+        { "pt": "Porque capturar a cabeça é ilegal enquanto a base existe", "en": "Because capturing the head is illegal while the base exists" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A cabeça é defendida por um peão; a base, só por peças. Atacar a cabeça também serve, como o peão f na Francesa, mas costuma ser o segundo recurso.",
+        "en": "The head is defended by a pawn; the base only by pieces. Attacking the head also has its uses, like the f-pawn in the French, but it is usually the second resource."
+      }
+    }
+  ]
+}

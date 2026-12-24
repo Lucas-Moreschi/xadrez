@@ -1,0 +1,236 @@
+{
+  "id": "n3-29-sacrificios-em-f7",
+  "level": 3,
+  "order": 29,
+  "title": {
+    "pt": "Sacrifícios em f7: o que vem depois",
+    "en": "Sacrifices on f7: what comes next"
+  },
+  "summary": {
+    "pt": "Entregar em f7 só vale com continuação. Três continuações típicas: ganhar a dama, cravá-la ou dar mate.",
+    "en": "Giving up a piece on f7 is only worth it with a follow-up: win the queen, pin her or mate."
+  },
+  "minutes": 13,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Antes de sacrificar em f7, escolha a continuação. Um: a dama preta perde o defensor ou a linha se abre sobre ela. Dois: a dama recaptura em f7 e um bispo em g6 a crava no rei. Três: o rei sai e a rede de mate se fecha. Sem uma dessas três, a captura é só uma peça a menos.",
+        "en": "Before sacrificing on f7, choose the follow-up. One: the black queen loses her defender or a line opens on her. Two: the queen recaptures on f7 and a bishop on g6 pins her to the king. Three: the king comes out and the mating net closes. Without one of these three, the capture is just a piece down."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkb1r/pp2ppp1/2p2n1p/6N1/8/3B4/PPP2PPP/RNBQ1K1R w kq - 0 7",
+      "moves": [
+        "Nxf7",
+        "Kxf7",
+        "Bg6+",
+        "Kxg6",
+        "Qxd8"
+      ],
+      "text": {
+        "pt": "A coluna d está aberta, com o seu bispo na frente da dama.",
+        "en": "The d-file is open, with your bishop in front of your queen."
+      },
+      "explain": {
+        "pt": "O xeque em g6 abriu a coluna d, e a dama preta caiu.",
+        "en": "The check on g6 opened the d-file, and the black queen fell."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r1k1nr/1p1bqpp1/p3p2p/2bpP1NQ/3n1P2/P1NB4/1PPB2PP/R3K2R w KQk - 4 13",
+      "moves": [
+        "Nxf7",
+        "Qxf7",
+        "Bg6",
+        "Qxg6",
+        "Qxg6+"
+      ],
+      "text": {
+        "pt": "A dama preta recaptura em f7. Como puni-la?",
+        "en": "The black queen recaptures on f7. How do you punish her?"
+      },
+      "explain": {
+        "pt": "Em g6 o bispo crava a dama, com o rei em e8 atrás.",
+        "en": "On g6 the bishop pins the queen, with the king on e8 behind her."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bk2nr/pppp1ppp/8/6q1/P1B5/2P2Q2/2P2PPP/R2KR3 w - - 0 15",
+      "moves": [
+        "Re8+",
+        "Kxe8",
+        "Qxf7+",
+        "Kd8",
+        "Qf8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto está em d8, com as peças da ala da dama em casa. Mate em três.",
+        "en": "The black king is on d8, with its queenside pieces at home. Mate in three."
+      },
+      "explain": {
+        "pt": "A torre atraiu o rei para e8, a dama entrou em f7 com apoio do bispo de c4, e o mate veio em f8.",
+        "en": "The rook lured the king to e8, the queen entered on f7 backed by the c4 bishop, and mate came on f8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbr2k1/ppp2Npp/8/2b5/2B1nB2/8/PPP2PPP/RN2K2R b KQ - 0 11",
+      "moves": [
+        "Bxf2+",
+        "Ke2",
+        "Bg4+",
+        "Kf1",
+        "Rd1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Agora com as pretas. Ignore a sua peça atacada e olhe o rei em e1. Mate em três.",
+        "en": "You play Black. Now with Black. Ignore your attacked rook and look at the king on e1. Mate in three."
+      },
+      "explain": {
+        "pt": "O cavalo de e4 defende o bispo em f2, o outro bispo cobre e2, e a torre dá mate em d1.",
+        "en": "The e4 knight defends the bishop on f2, the other bishop covers e2, and the rook mates on d1."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O cavalo captura em f7 e a dama preta pode recapturar. Que configuração torna isso ruim para as pretas?",
+        "en": "The knight takes f7 and the black queen can recapture. Which setup makes that bad for Black?"
+      },
+      "options": [
+        {
+          "pt": "Rei em g8 e torre em f8",
+          "en": "King on g8 and rook on f8"
+        },
+        {
+          "pt": "Rei ainda em e8 e diagonal h5-e8 disponível para o seu bispo ou dama",
+          "en": "King still on e8 and the h5-e8 diagonal available to your bishop or queen"
+        },
+        {
+          "pt": "Dama branca trocada",
+          "en": "White queen already traded"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Com o rei em e8, a peça em g6 crava a dama.",
+        "en": "With the king on e8, the piece on g6 pins the queen."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "attackingF2F7"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Escolha a continuação antes de capturar.",
+        "en": "Choose the follow-up before you capture."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r1b1k2r/pp3pp1/3bpq1p/3pN2Q/3n1P2/3B2P1/PP1N1P1P/R3K2R w KQkq - 1 13",
+      "moves": [
+        "Nxf7",
+        "Qxf7",
+        "Bg6",
+        "O-O",
+        "Bxf7+"
+      ],
+      "text": {
+        "pt": "O mesmo desenho da cravada em g6.",
+        "en": "The same g6 pin pattern."
+      },
+      "explain": {
+        "pt": "As pretas rocaram, mas o bispo capturou a dama em f7 com xeque.",
+        "en": "Black castled, but the bishop took the queen on f7 with check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "Qn2kb1r/3bpppp/1q1p4/p2P4/4n3/2N2N2/PP3PPP/R1B1KB1R b KQk - 2 11",
+      "moves": [
+        "Qxf2+",
+        "Kd1",
+        "Nxc3+",
+        "bxc3",
+        "Ba4#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Pretas, golpe em f2. A sua torre em a8 já se foi. Mate em três.",
+        "en": "You play Black. Black, blow on f2. Your a8 rook is already gone. Mate in three."
+      },
+      "explain": {
+        "pt": "A dama em f2 cobre e1, e2, d2 e c2, e o bispo dá mate em a4.",
+        "en": "The queen on f2 covers e1, e2, d2 and c2, and the bishop mates on a4."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você sacrificou em f7 e o rei voltou para g8 sem dano. O que faltou na conta?",
+        "en": "You sacrificed on f7 and the king went back to g8 unharmed. What was missing?"
+      },
+      "options": [
+        {
+          "pt": "Um segundo atacante com xeque no lance seguinte",
+          "en": "A second attacker with check on the next move"
+        },
+        {
+          "pt": "Mais peões",
+          "en": "More pawns"
+        },
+        {
+          "pt": "O seu roque",
+          "en": "Your castling"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Sem um lance forçado logo depois, o rei se arruma.",
+        "en": "Without a forcing move right after, the king tidies up."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual sinal favorece o sacrifício em f7?",
+        "en": "Which sign favors the sacrifice on f7?"
+      },
+      "options": [
+        {
+          "pt": "As pretas já rocaram",
+          "en": "Black has already castled"
+        },
+        {
+          "pt": "As damas foram trocadas",
+          "en": "Queens are traded"
+        },
+        {
+          "pt": "O rei preto em e8 ou d8 com peças em casa",
+          "en": "The black king on e8 or d8 with pieces at home"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Quanto menos peças na defesa, mais curto é o caminho até o rei.",
+        "en": "The fewer the defenders, the shorter the road to the king."
+      }
+    }
+  ]
+}

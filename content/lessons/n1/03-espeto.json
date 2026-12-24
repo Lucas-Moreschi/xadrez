@@ -1,0 +1,248 @@
+{
+  "id": "n1-03-espeto",
+  "level": 1,
+  "order": 3,
+  "title": { "pt": "O espeto", "en": "The skewer" },
+  "summary": {
+    "pt": "No espeto, a peça mais valiosa está na frente. Ela é obrigada a sair, e você captura a que estava atrás.",
+    "en": "In a skewer, the more valuable piece is in front. It has to move away, and you capture the one behind it."
+  },
+  "minutes": 9,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "R3k2r/8/8/8/8/8/8/4K3",
+      "arrows": ["a8h8"],
+      "squares": ["e8", "h8"],
+      "text": {
+        "pt": "O espeto é o irmão da cravada. A linha é a mesma: atacante, uma peça, outra peça atrás. A diferença é a ordem. No espeto a peça mais valiosa está na frente. Aqui a torre dá xeque no rei. O rei é obrigado a sair, e a torre captura a torre de h8, que estava atrás dele.",
+        "en": "The skewer is the pin's brother. The line is the same: attacker, one piece, another piece behind. The difference is the order. In a skewer the more valuable piece is in front. Here the rook checks the king. The king has to move away, and the rook captures the rook on h8, which was behind it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4k2r/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "moves": ["Ra8+", "Ke7", "Rxh8"],
+      "text": {
+        "pt": "O rei e a torre pretos estão na mesma fileira. Dê o xeque que espeta os dois e capture a torre.",
+        "en": "The black king and rook are on the same rank. Give the check that skewers both and capture the rook."
+      },
+      "hint": {
+        "pt": "A sua torre sobe pela coluna a até a fileira do rei.",
+        "en": "Your rook goes up the a-file to the king's rank."
+      },
+      "explain": {
+        "pt": "O rei teve de sair da fileira 8 e deixou a torre sozinha. Quando o rei e outra peça estiverem na mesma linha aberta, procure o xeque por essa linha.",
+        "en": "The king had to leave the 8th rank and left the rook alone. When the king and another piece are on the same open line, look for the check along that line."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "q7/8/8/3k4/8/5B2/8/6K1",
+      "arrows": ["f3a8"],
+      "squares": ["d5", "a8"],
+      "text": {
+        "pt": "O bispo espeta pela diagonal. O rei em d5 está em xeque e tem de sair. Atrás dele, na mesma diagonal, está a dama em a8.",
+        "en": "A bishop skewers along a diagonal. The king on d5 is in check and has to move. Behind it, on the same diagonal, is the queen on a8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "q7/p7/8/3k4/8/6P1/4BP1P/6K1 w - - 0 1",
+      "moves": ["Bf3+", "Kd4", "Bxa8"],
+      "text": {
+        "pt": "As pretas têm uma dama contra o seu bispo. Mas rei e dama estão na mesma diagonal. Espete-os e capture a dama.",
+        "en": "Black has a queen against your bishop. But king and queen are on the same diagonal. Skewer them and capture the queen."
+      },
+      "hint": {
+        "pt": "O bispo precisa entrar na diagonal que vai de a8 a h1.",
+        "en": "The bishop must step onto the diagonal that runs from a8 to h1."
+      },
+      "explain": {
+        "pt": "Um bispo ganhou uma dama. O espeto, como o garfo, funciona porque o xeque não deixa tempo para salvar a segunda peça.",
+        "en": "A bishop won a queen. The skewer, like the fork, works because the check leaves no time to save the second piece."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4q3/8/8/4k3/8/8/8/4R1K1 b - - 0 1",
+      "orientation": "w",
+      "arrows": ["e1e8"],
+      "text": {
+        "pt": "A torre ataca o rei, e atrás dele está a dama. Isto é uma cravada ou um espeto?",
+        "en": "The rook attacks the king, and the queen is behind it. Is this a pin or a skewer?"
+      },
+      "options": [
+        { "pt": "Cravada: a peça da frente fica presa", "en": "A pin: the piece in front is stuck" },
+        { "pt": "Espeto: a peça da frente vale mais e tem de sair", "en": "A skewer: the piece in front is worth more and has to move" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Na cravada a peça menos valiosa está na frente e fica presa. No espeto a mais valiosa está na frente e é obrigada a sair, deixando a de trás.",
+        "en": "In a pin the less valuable piece is in front and gets stuck. In a skewer the more valuable one is in front and is forced to move, leaving the one behind."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/8/3k4/7Q/6K1/q7 w - - 0 1",
+      "moves": ["Qh8+", "Kd3", "Qxa1"],
+      "text": {
+        "pt": "A dama também espeta, por colunas, fileiras e diagonais. A dama preta está em a1 e o rei preto em d4, na mesma diagonal. Encontre o xeque e capture a dama.",
+        "en": "The queen skewers too, along files, ranks and diagonals. The black queen is on a1 and the black king on d4, on the same diagonal. Find the check and capture the queen."
+      },
+      "hint": {
+        "pt": "Qual é a outra ponta da diagonal que passa por a1 e d4?",
+        "en": "What is the other end of the diagonal through a1 and d4?"
+      },
+      "explain": {
+        "pt": "De h8 a dama dá xeque pela grande diagonal. O rei sai e a dama de a1 fica sem proteção.",
+        "en": "From h8 the queen checks along the long diagonal. The king moves and the queen on a1 is left unprotected."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r5k1/8/2q5/8/8/5B2/8/6K1",
+      "arrows": ["f3a8"],
+      "squares": ["c6", "a8"],
+      "text": {
+        "pt": "Nem todo espeto é com xeque. A peça da frente pode ser a dama, com uma torre atrás: a dama atacada sai, e o bispo captura a torre. Mas cuidado: sem xeque, a dama pode fugir para uma casa de onde proteja a torre. Aqui ela iria a c8. Antes de jogar, confira se a peça de trás vai ficar mesmo sem defesa.",
+        "en": "Not every skewer comes with check. The piece in front can be the queen, with a rook behind: the attacked queen moves, and the bishop takes the rook. But careful: without check, the queen may run to a square from which it protects the rook. Here it would go to c8. Before you play it, make sure the piece behind will really be left undefended."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnb5/p4pkp/2q3p1/8/8/8/PP2BPPP/3Q1RK1 w - - 0 1",
+      "solutions": ["Bf3"],
+      "text": {
+        "pt": "A dama preta e a torre de a8 estão na mesma diagonal. Espete-as. Repare que as próprias peças pretas fecham os caminhos pelos quais a dama protegeria a torre.",
+        "en": "The black queen and the rook on a8 are on the same diagonal. Skewer them. Notice that Black's own pieces block the routes by which the queen could protect the rook."
+      },
+      "hint": {
+        "pt": "O bispo entra na grande diagonal numa casa protegida pela dama e pelo peão de g2.",
+        "en": "The bishop steps onto the long diagonal on a square protected by the queen and the g2 pawn."
+      },
+      "explain": {
+        "pt": "A dama precisa sair, e de nenhuma casa ela protege a8: o cavalo de b8, o bispo de c8 e o peão de a7 estão no caminho. No lance seguinte o bispo captura a torre.",
+        "en": "The queen has to move, and from no square does it protect a8: the knight on b8, the bishop on c8 and the pawn on a7 are in the way. Next move the bishop captures the rook."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "5kr1/pp5p/4pp2/8/8/8/PP3PPP/2R3K1 w - - 0 1",
+      "text": {
+        "pt": "As brancas pensam em [Rc8+], espetando o rei e a torre. Esse lance ganha a torre?",
+        "en": "White is thinking of [Rc8+], skewering the king and the rook. Does this move win the rook?"
+      },
+      "options": [
+        { "pt": "Sim, o rei sai e a torre cai", "en": "Yes, the king moves and the rook falls" },
+        { "pt": "Não: o rei vai a f7 ou g7 e continua protegendo a torre", "en": "No: the king goes to f7 or g7 and still protects the rook" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O rei sai do xeque para uma casa vizinha da torre e a protege. As brancas só conseguem trocar torres. O espeto ganha material quando a peça de trás fica sem defesa depois que a da frente sai.",
+        "en": "The king leaves the check to a square next to the rook and protects it. White only gets a rook trade. A skewer wins material when the piece behind is left undefended after the front one moves."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/pp1b1ppp/8/8/4K3/8/PP3P1P/7R b - - 0 1",
+      "moves": ["Bc6+", "Ke3", "Bxh1"],
+      "text": {
+        "pt": "Pretas jogam. O rei branco avançou demais e está na mesma diagonal da torre de h1. Espete-os e capture a torre.",
+        "en": "Black to move. The white king has advanced too far and is on the same diagonal as the rook on h1. Skewer them and capture the rook."
+      },
+      "hint": {
+        "pt": "O bispo de d7 entra na diagonal que vai de a8 a h1.",
+        "en": "The bishop on d7 steps onto the diagonal that runs from a8 to h1."
+      },
+      "explain": {
+        "pt": "O rei saiu do xeque e a torre do canto ficou para o bispo. Um rei no meio do tabuleiro, com peças de longo alcance por perto, vive em perigo de espeto.",
+        "en": "The king left the check and the corner rook was left for the bishop. A king in the middle of the board, with long-range pieces around, is always in danger of a skewer."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["skewer"],
+      "rating": [600, 1100],
+      "count": 5,
+      "text": {
+        "pt": "Problemas de partidas reais, todos com espeto. Procure duas peças adversárias na mesma linha, com a mais valiosa na frente.",
+        "en": "Puzzles from real games, all with a skewer. Look for two enemy pieces on the same line, with the more valuable one in front."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/2k4r/2p5/1p6/8/8/5PPP/R5K1 w - - 0 1",
+      "moves": ["Ra7+", "Kb6", "Rxh7"],
+      "text": {
+        "pt": "Espete o rei e a torre, e capture a torre.",
+        "en": "Skewer the king and the rook, then capture the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7q/8/5k2/8/8/4B3/5PPP/6K1 w - - 0 1",
+      "moves": ["Bd4+", "Ke6", "Bxh8"],
+      "text": {
+        "pt": "O rei e a dama pretos estão na mesma diagonal. Ganhe a dama.",
+        "en": "The black king and queen are on the same diagonal. Win the queen."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4k3/8/8/4n3/8/8/8/4R1K1",
+      "arrows": ["e1e8"],
+      "text": {
+        "pt": "A torre ataca o cavalo, e atrás dele está o rei. Isto é uma cravada ou um espeto?",
+        "en": "The rook attacks the knight, and the king is behind it. Is this a pin or a skewer?"
+      },
+      "options": [
+        { "pt": "Cravada: a peça menos valiosa está na frente e não pode sair", "en": "A pin: the less valuable piece is in front and cannot move" },
+        { "pt": "Espeto: a peça mais valiosa está na frente e tem de sair", "en": "A skewer: the more valuable piece is in front and has to move" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "line",
+      "fen": "6k1/5ppp/q7/8/8/5N2/4PPPP/4K2R b - - 0 1",
+      "moves": ["Qa1+", "Kd2", "Qxh1"],
+      "text": {
+        "pt": "Pretas jogam. O rei e a torre brancos estão na mesma fileira. Espete-os com a dama e capture a torre.",
+        "en": "Black to move. The white king and rook are on the same rank. Skewer them with the queen and capture the rook."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3k2r1/pp5p/8/8/8/8/PP3PPP/2R3K1 w - - 0 1",
+      "text": {
+        "pt": "As brancas pensam em [Rc8+], para espetar o rei e a torre de g8. O lance funciona?",
+        "en": "White is thinking of [Rc8+], to skewer the king and the rook on g8. Does it work?"
+      },
+      "options": [
+        { "pt": "Sim, o rei sai e a torre de g8 cai", "en": "Yes, the king moves and the g8 rook falls" },
+        { "pt": "Não, o rei captura a torre em c8", "en": "No, the king captures the rook on c8" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A casa c8 fica ao lado do rei e ninguém protege a torre ali. Dê o xeque de longe, ou de uma casa protegida.",
+        "en": "The c8 square is next to the king and nothing protects the rook there. Give the check from far away, or from a protected square."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5bnr/pkp4p/1p3q2/8/8/8/PPPB2PP/1KR1Q3 w - - 0 1",
+      "solutions": ["Bc3"],
+      "text": {
+        "pt": "A dama preta e a torre de h8 estão na mesma diagonal. Espete-as.",
+        "en": "The black queen and the rook on h8 are on the same diagonal. Skewer them."
+      },
+      "explain": {
+        "pt": "A dama tem de sair e não consegue proteger h8: o cavalo de g8, o bispo de f8 e o peão de h7 fecham os caminhos. O bispo captura a torre no lance seguinte.",
+        "en": "The queen has to move and cannot protect h8: the knight on g8, the bishop on f8 and the pawn on h7 block the routes. The bishop captures the rook next move."
+      }
+    }
+  ]
+}

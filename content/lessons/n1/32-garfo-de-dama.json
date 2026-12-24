@@ -1,0 +1,186 @@
+{
+  "id": "n1-32-garfo-de-dama",
+  "level": 1,
+  "order": 32,
+  "title": {
+    "pt": "O garfo de dama",
+    "en": "The queen fork"
+  },
+  "summary": {
+    "pt": "A dama ataca em oito direções. Dê xeque de um lugar que também ataque uma peça solta.",
+    "en": "The queen attacks in eight directions. Check from a square that also hits a loose piece."
+  },
+  "minutes": 9,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "A dama é cara, então ela raramente ganha algo atacando peças defendidas. O golpe dela é outro: achar uma peça solta, isto é, sem defesa, e dar xeque de uma casa que também mire essa peça. Antes de tudo, então, liste as peças soltas do adversário.",
+        "en": "The queen is expensive, so she rarely wins anything by attacking defended pieces. Her blow is different: find a loose piece, one with no defender, and give check from a square that also aims at it. So first, list your opponent's loose pieces."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/7k/1p2r1p1/pQ3r1P/8/2P5/6PK/8 w - - 1 38",
+      "moves": [
+        "Qd7+",
+        "Kh6",
+        "Qxe6"
+      ],
+      "text": {
+        "pt": "A torre de e6 está solta. Dê xeque mirando nela.",
+        "en": "The e6 rook is loose. Give check while aiming at it."
+      },
+      "explain": {
+        "pt": "De d7 a dama vê h7 pela fileira e e6 pela diagonal.",
+        "en": "From d7 the queen sees h7 along the rank and e6 along the diagonal."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/6p1/4pnp1/2q5/5P2/7Q/r5PP/5R1K w - - 2 34",
+      "moves": [
+        "Qxe6+",
+        "Kh7",
+        "Qxa2"
+      ],
+      "text": {
+        "pt": "Uma captura com xeque também mira a torre lá longe. Ache.",
+        "en": "A capture with check also aims at the rook far away. Find it."
+      },
+      "explain": {
+        "pt": "A diagonal que passa por e6 vai de g8 até a2. Um lance, três alvos.",
+        "en": "The diagonal through e6 runs from g8 to a2. One move, three targets."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1kb2r2/pp4pp/8/1P1Q4/P2p4/4qP1P/2P3P1/5R1K w - - 3 30",
+      "moves": [
+        "Qd6+",
+        "Ka8",
+        "Qxf8"
+      ],
+      "text": {
+        "pt": "Dois alvos na mesma diagonal, um de cada lado.",
+        "en": "Two targets, one on each side of the square."
+      },
+      "explain": {
+        "pt": "De d6 a dama ataca o rei em b8 e a torre em f8.",
+        "en": "From d6 the queen attacks the king on b8 and the rook on f8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a primeira coisa a procurar para dar um garfo de dama?",
+        "en": "What is the first thing to look for to set up a queen fork?"
+      },
+      "options": [
+        {
+          "pt": "Um peão passado",
+          "en": "A passed pawn"
+        },
+        {
+          "pt": "Uma troca de damas",
+          "en": "A queen trade"
+        },
+        {
+          "pt": "Peças sem defesa",
+          "en": "Undefended pieces"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Peça solta mais rei exposto costuma ser sinal de garfo.",
+        "en": "A loose piece plus an exposed king often signals a fork."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "fork"
+      ],
+      "rating": [
+        750,
+        1100
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Procure a peça solta e depois o xeque que mira nela.",
+        "en": "Find the loose piece, then the check that aims at it."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r3r1k1/2p2pp1/1q6/p2PpPBQ/Pp6/1B5P/1P5K/4R3 b - - 0 29",
+      "moves": [
+        "Qf2+",
+        "Kh1",
+        "Qxe1+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A torre branca está solta em e1.",
+        "en": "You play Black. The white rook is loose on e1."
+      },
+      "explain": {
+        "pt": "Em f2 a dama dá xeque em h2 e ataca e1.",
+        "en": "On f2 the queen checks h2 and attacks e1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r2k1/q7/3pr2b/1p2P3/pP3p2/P2R2P1/4Q2P/5R1K w - - 3 36",
+      "moves": [
+        "Qg4+",
+        "Bg7",
+        "Qxe6+"
+      ],
+      "text": {
+        "pt": "Ache o xeque que ganha a torre de e6.",
+        "en": "Find the check that wins the e6 rook."
+      },
+      "explain": {
+        "pt": "De g4 a dama vê g8 pela coluna e e6 pela diagonal.",
+        "en": "From g4 the queen sees g8 along the file and e6 along the diagonal."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/1Q3p1p/n5p1/1p4R1/P4q2/P6P/B4PP1/2R3K1 b - - 0 32",
+      "moves": [
+        "Qxc1+",
+        "Kh2",
+        "Qxg5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Há duas torres para capturar. Comece pela que dá xeque.",
+        "en": "You play Black. There are two rooks to capture. Start with the one that comes with check."
+      },
+      "explain": {
+        "pt": "A captura em c1 deu xeque, então a torre de g5 não teve tempo de fugir.",
+        "en": "The capture on c1 was check, so the g5 rook had no time to escape."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p1p1kpQp/2n5/8/8/2PPb1P1/P1KB1q1P/4R1NR b - - 4 19",
+      "moves": [
+        "Qxd2+",
+        "Kb3",
+        "Qxe1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Uma captura com xeque abre caminho para a próxima.",
+        "en": "You play Black. One capture with check leads to the next."
+      },
+      "explain": {
+        "pt": "Em d2 a dama dá xeque no rei e já ataca a torre de e1.",
+        "en": "On d2 the queen checks the king and already attacks the e1 rook."
+      }
+    }
+  ]
+}

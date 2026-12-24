@@ -1,0 +1,238 @@
+{
+  "id": "n4-15-finais-de-peoes-precisos",
+  "level": 4,
+  "order": 15,
+  "title": {
+    "pt": "Finais de peões: um só lance ganha",
+    "en": "Pawn endings: only one move wins"
+  },
+  "summary": {
+    "pt": "Posições em que quase todo lance natural empata ou perde. Treine a procurar o lance exato antes de mover.",
+    "en": "Positions where almost every natural move draws or loses. Train yourself to find the exact move before playing."
+  },
+  "minutes": 15,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Nos finais de peões difíceis, o lance natural costuma ser o errado. Método: liste todos os lances do rei e dos peões, são poucos; para cada um, ache a melhor resposta; compare quem fica em zugzwang. Se dois lances parecem iguais, a diferença costuma ser um tempo de peão.",
+        "en": "In hard pawn endings, the natural move is usually the wrong one. Method: list all king and pawn moves, there are few; for each, find the best reply; compare who ends up in zugzwang. If two moves look the same, the difference is usually a pawn tempo."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/2p1k3/2p1p3/2P5/3P2K1/4P3/8/8 w - - 0 1",
+      "moves": [
+        "Kg5",
+        "Kf7",
+        "e4",
+        "Kg7",
+        "e5"
+      ],
+      "text": {
+        "pt": "Quem ganha a luta de tempos? Escolha quando usar os lances de peão.",
+        "en": "Who wins the tempo battle? Choose when to spend your pawn moves."
+      },
+      "explain": {
+        "pt": "O peão em e5 tira f6 e d6 do rei preto, e o seu rei vai entrar.",
+        "en": "The pawn on e5 takes f6 and d6 from the black king, and your king will get in."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/3p4/1p1P1k1K/5P2/1P6/P7/8 b - - 0 1",
+      "moves": [
+        "b4",
+        "Kh4",
+        "Kxf4",
+        "a3",
+        "bxa3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O peão de f4 não foge. O que é mais urgente?",
+        "en": "You play Black. The f4 pawn is not going anywhere. What is more urgent?"
+      },
+      "explain": {
+        "pt": "O seu peão fixou os dois peões brancos. Só depois veio a captura.",
+        "en": "Your pawn fixed both white pawns. Only then came the capture."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/p2p2k1/P3p3/4PP2/5K2/8 w - - 0 1",
+      "moves": [
+        "fxe4",
+        "dxe4",
+        "Kg3"
+      ],
+      "text": {
+        "pt": "Troque e escolha a casa certa para o rei.",
+        "en": "Trade and choose the right square for the king."
+      },
+      "explain": {
+        "pt": "Oposição: o rei preto não consegue avançar.",
+        "en": "Opposition: the black king cannot advance."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/p7/1p2p3/4Kpk1/PP6/5P2/8 w - - 0 1",
+      "moves": [
+        "b4",
+        "Kg5",
+        "Kxe5"
+      ],
+      "text": {
+        "pt": "Capturar em e5 já não ganha. Gaste antes o lance de peão.",
+        "en": "Taking on e5 at once does not win. Spend the pawn move first."
+      },
+      "explain": {
+        "pt": "Com a ala da dama travada, o rei preto fica sem lances bons e cede e5.",
+        "en": "With the queenside locked, the black king has no good moves and gives up e5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/pp6/8/3p4/3K4/1P3k2/P7/8 w - - 0 1",
+      "moves": [
+        "Kxd5",
+        "Ke3",
+        "Kd6",
+        "Kd3",
+        "Kc7",
+        "b5",
+        "Kb7",
+        "b4",
+        "Kxa7"
+      ],
+      "text": {
+        "pt": "Atravesse o tabuleiro. Conte se o rei preto chega a tempo.",
+        "en": "Cross the board. Count whether the black king arrives in time."
+      },
+      "explain": {
+        "pt": "Você ganhou o segundo peão, e o seu rei ainda está perto o bastante para voltar.",
+        "en": "You won the second pawn, and your king is still close enough to return."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/5p2/5p2/4kPpP/4P1P1/5K2/8 b - h3 0 35",
+      "moves": [
+        "gxh3",
+        "Kg1",
+        "Kf3",
+        "Kh2",
+        "Kg4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. As brancas acabaram de jogar h4. Você tem uma chance única.",
+        "en": "You play Black. White just played h4. You have a one-time chance."
+      },
+      "explain": {
+        "pt": "A captura en passant só vale neste lance.",
+        "en": "The en passant capture is only available on this move."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "pawnEndgame"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Problemas difíceis. Escreva a linha inteira antes de mover.",
+        "en": "Hard puzzles. Write down the whole line before moving."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/5p2/2K1k1p1/4P1P1/5P2/8/8/8 b - - 0 1",
+      "moves": [
+        "Kf5",
+        "Kd7",
+        "Kxf4",
+        "Kd6",
+        "Kf5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Ganhe um peão e volte a tempo.",
+        "en": "You play Black. Win a pawn and get back in time."
+      },
+      "explain": {
+        "pt": "De f5 o rei ataca e5 e g5.",
+        "en": "From f5 the king attacks e5 and g5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/6p1/7p/7P/4KPk1/6P1/8 b - - 0 1",
+      "moves": [
+        "Kxg2",
+        "Kf4",
+        "Kf2",
+        "Ke4",
+        "Kg3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Tome e depois manobre.",
+        "en": "You play Black. Take, and then maneuver."
+      },
+      "explain": {
+        "pt": "O rei preto volta atacando f3 e h4.",
+        "en": "The black king comes back attacking f3 and h4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/2p3p1/4Kp2/1kP2P2/6P1/8 w - - 0 1",
+      "moves": [
+        "Kd3",
+        "Kb2",
+        "Kc4",
+        "Kc2",
+        "Kxc5"
+      ],
+      "text": {
+        "pt": "Defenda c3 e ganhe c5.",
+        "en": "Defend c3 and win c5."
+      },
+      "explain": {
+        "pt": "O rei preto teve que abandonar a oposição.",
+        "en": "The black king had to give up the opposition."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem um lance de peão de reserva. Quando gastá-lo?",
+        "en": "You have one spare pawn move. When should you spend it?"
+      },
+      "options": [
+        {
+          "pt": "Logo, para ganhar espaço",
+          "en": "Right away, to gain space"
+        },
+        {
+          "pt": "Quando ele põe o adversário em zugzwang",
+          "en": "When it puts your opponent in zugzwang"
+        },
+        {
+          "pt": "Só no apuro de tempo",
+          "en": "Only in time trouble"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cada lance de reserva é uma chance de passar a vez.",
+        "en": "Each spare move is one chance to pass the turn."
+      }
+    }
+  ]
+}

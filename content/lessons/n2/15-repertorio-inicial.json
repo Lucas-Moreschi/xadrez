@@ -1,0 +1,425 @@
+{
+  "id": "n2-15-repertorio-inicial",
+  "level": 2,
+  "order": 15,
+  "title": {
+    "pt": "Um repertório inicial",
+    "en": "A starter repertoire"
+  },
+  "summary": {
+    "pt": "Poucas aberturas, aprendidas pelas ideias: a Italiana com as brancas; e5 contra e4 e o Gambito da Dama Recusado com as pretas.",
+    "en": "A few openings, learned by ideas: the Italian with White; e5 against e4 and the Queen's Gambit Declined with Black."
+  },
+  "minutes": 15,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Repertório é um conjunto pequeno de aberturas que você joga sempre. Não decore listas de lances: entenda o plano de cada uma. O seu será enxuto. Com as brancas, [e4] e a Abertura Italiana. Com as pretas, [e5] contra [e4] e [d5] contra [d4]. O app tem um treinador de aberturas onde você repete estas linhas até elas saírem sozinhas.",
+        "en": "A repertoire is a small set of openings you always play. Do not memorise lists of moves: understand the plan of each one. Yours will be lean. With White, [e4] and the Italian Game. With Black, [e5] against [e4] and [d5] against [d4]. The app has an opening trainer where you can drill these lines until they come out by themselves."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue os três primeiros lances da Italiana: [e4], [Nf3] e [Bc4].",
+        "en": "Play the first three moves of the Italian: [e4], [Nf3] and [Bc4]."
+      },
+      "explain": {
+        "pt": "Três lances, três tarefas: peão no centro, cavalo desenvolvido atacando e5, bispo na diagonal de f7, o ponto mais fraco das pretas. O roque já está pronto.",
+        "en": "Three moves, three jobs: a pawn in the centre, a knight developed with an attack on e5, a bishop on the diagonal to f7, Black's weakest point. Castling is already available."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "moves": [
+        "c3",
+        "Nf6",
+        "d4",
+        "exd4",
+        "cxd4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "O plano da Italiana: [c3] prepara [d4]. Jogue [c3], depois [d4], e recapture com [cxd4].",
+        "en": "The plan of the Italian: [c3] prepares [d4]. Play [c3], then [d4], and recapture with [cxd4]."
+      },
+      "explain": {
+        "pt": "Você ficou com dois peões lado a lado no centro, e o bispo de c5 está atacado. Esse centro de peões é o objetivo da abertura.",
+        "en": "You now have two pawns side by side in the centre, and the bishop on c5 is attacked. That pawn centre is the goal of the opening."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+      "arrows": [
+        "d2d4"
+      ],
+      "text": {
+        "pt": "Por que jogar c3 antes de d4?",
+        "en": "Why play c3 before d4?"
+      },
+      "options": [
+        {
+          "pt": "Para abrir caminho para a dama ir a b3",
+          "en": "To open the way for the queen to b3"
+        },
+        {
+          "pt": "Para recapturar em d4 com um peão e manter dois peões no centro",
+          "en": "To recapture on d4 with a pawn and keep two pawns in the centre"
+        },
+        {
+          "pt": "Para impedir o roque das pretas",
+          "en": "To stop Black from castling"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Sem c3, depois da troca em d4 você recapturaria com uma peça e ficaria só com o peão de e4 no centro.",
+        "en": "Without c3, after the trade on d4 you would recapture with a piece and keep only the e4 pawn in the centre."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "c5",
+        "c3",
+        "d5",
+        "exd5",
+        "Qxd5",
+        "d4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Contra a Defesa Siciliana, a mesma ideia: [c3] e [d4]. Jogue [e4], [c3], capture com [exd5] e coloque o peão em [d4].",
+        "en": "Against the Sicilian Defence, the same idea: [c3] and [d4]. Play [e4], [c3], capture with [exd5] and put the pawn on [d4]."
+      },
+      "explain": {
+        "pt": "Esta é a variante Alapin. Você evita as linhas teóricas da Siciliana e joga o plano que já conhece. A dama preta saiu cedo e vai perder tempo quando o cavalo chegar a c3 depois da troca em d4.",
+        "en": "This is the Alapin Variation. You avoid the Sicilian's theory-heavy lines and play the plan you already know. The black queen came out early and will lose time when the knight reaches c3 after the trade on d4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e6",
+        "d4",
+        "d5",
+        "e5",
+        "c5",
+        "c3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Contra a Defesa Francesa, ganhe espaço. Jogue [e4], [d4], avance [e5] e sustente o centro com [c3].",
+        "en": "Against the French Defence, gain space. Play [e4], [d4], advance [e5] and support the centre with [c3]."
+      },
+      "explain": {
+        "pt": "É a variante do Avanço. Sua cadeia de peões c3, d4, e5 tira casas das peças pretas e prende o bispo de c8 atrás do peão de e6.",
+        "en": "This is the Advance Variation. Your pawn chain c3, d4, e5 takes squares from Black's pieces and shuts the c8 bishop in behind the e6 pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+      "squares": [
+        "d4"
+      ],
+      "text": {
+        "pt": "Na Francesa do Avanço, qual ponto as pretas vão atacar, e como você responde?",
+        "en": "In the Advance French, which point will Black attack, and how do you respond?"
+      },
+      "options": [
+        {
+          "pt": "O peão de e5; você o troca logo",
+          "en": "The e5 pawn; you trade it at once"
+        },
+        {
+          "pt": "O rei; você faz o roque grande",
+          "en": "The king; you castle queenside"
+        },
+        {
+          "pt": "O peão de d4; você o defende com o cavalo em f3 e mantém a cadeia",
+          "en": "The d4 pawn; you defend it with the knight on f3 and keep the chain"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "As pretas acumulam peças contra d4: cavalo em c6, dama em b6. Você mantém d4 defendido tantas vezes quantas ele for atacado. Enquanto a cadeia aguentar, o espaço é seu.",
+        "en": "Black piles up on d4: knight to c6, queen to b6. You keep d4 defended as many times as it is attacked. As long as the chain holds, the space is yours."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Bc5",
+        "c3",
+        "Nf6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Agora de pretas, contra [e4]. Responda [e5], defenda o peão com [Nc6], desenvolva [Bc5] e depois [Nf6].",
+        "en": "Now as Black, against [e4]. Answer [e5], defend the pawn with [Nc6], develop [Bc5] and then [Nf6]."
+      },
+      "explain": {
+        "pt": "Você joga contra a Italiana com as mesmas ideias que usa com as brancas: centro, peças menores para fora, roque. O cavalo em f6 ataca e4 e não deixa as brancas montarem o centro de graça.",
+        "en": "You meet the Italian with the same ideas you use as White: centre, minor pieces out, castle. The knight on f6 attacks e4 and does not let White build the centre for free."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+      "solutions": [
+        "Bb4+"
+      ],
+      "text": {
+        "pt": "As brancas jogaram d4 e recapturaram com o peão de c. O seu bispo de c5 está atacado. Qual é o lance do repertório?",
+        "en": "White has played d4 and recaptured with the c-pawn. Your bishop on c5 is attacked. What is the repertoire move?"
+      },
+      "wrong": {
+        "Bb6": {
+          "pt": "Recuar é jogável, mas deixa os peões centrais avançarem com ganho de tempo sobre os seus cavalos. O repertório usa um lance com xeque.",
+          "en": "Retreating is playable, but it lets the central pawns advance with gain of time against your knights. The repertoire uses a move with check."
+        }
+      },
+      "explain": {
+        "pt": "O xeque ganha um tempo: as brancas precisam responder a ele, e você aproveita para atacar o centro com o cavalo de f6 ou com d5.",
+        "en": "The check gains a tempo: White has to answer it, and you use the time to hit the centre with the f6 knight or with d5."
+      },
+      "verify": "none"
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+      "squares": [
+        "d5"
+      ],
+      "text": {
+        "pt": "Contra [d4], jogue [d5] e sustente o peão com [e6]: é o Gambito da Dama Recusado. As brancas atacam d5 com o peão de c4, e você não captura: mantém o seu peão no centro. Depois [Nf6], [Be7] e o roque. Só com o rei seguro você pensa em libertar o jogo com c5.",
+        "en": "Against [d4], play [d5] and support the pawn with [e6]: this is the Queen's Gambit Declined. White attacks d5 with the c4 pawn, and you do not capture: you keep your pawn in the centre. Then [Nf6], [Be7] and castle. Only with the king safe do you think about freeing your game with c5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "d5",
+        "c4",
+        "e6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "Be7",
+        "e3",
+        "O-O"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Monte a posição: [d5], [e6], [Nf6], [Be7] e [O-O].",
+        "en": "Build the setup: [d5], [e6], [Nf6], [Be7] and [O-O]."
+      },
+      "explain": {
+        "pt": "Posição sólida, sem fraquezas. O bispo em e7 desfaz a cravada do cavalo de f6. A única peça difícil é o bispo de c8, preso atrás de e6: mais tarde ele sai por b7 ou depois de uma troca de peões no centro.",
+        "en": "A solid position with no weaknesses. The bishop on e7 breaks the pin on the f6 knight. The only difficult piece is the c8 bishop, shut in behind e6: later it comes out via b7 or after a pawn trade in the centre."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+      "moves": [
+        "Nxd5",
+        "Bxd8",
+        "Bb4+",
+        "Qd2",
+        "Bxd2+|Kxd8"
+      ],
+      "text": {
+        "pt": "Uma armadilha clássica desta abertura. As brancas capturaram um peão em d5, contando que o cavalo de f6 está cravado. Puna o erro.",
+        "en": "A classic trap in this opening. White has captured a pawn on d5, counting on the pin of the f6 knight. Punish the mistake."
+      },
+      "hint": {
+        "pt": "A cravada não é absoluta: o cavalo pode capturar. Depois procure um xeque de bispo.",
+        "en": "The pin is not absolute: the knight can capture. Then look for a bishop check."
+      },
+      "explain": {
+        "pt": "As brancas ganham a dama, mas o xeque em b4 só pode ser coberto pela dama delas. No fim das trocas as pretas ficam com uma peça a mais.",
+        "en": "White wins the queen, but the check on b4 can only be blocked by White's own queen. When the trades end Black is a piece up."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "No Gambito da Dama Recusado, vale capturar o peão de c4 logo e tentar segurá-lo?",
+        "en": "In the Queen's Gambit Declined, is it worth capturing the c4 pawn early and trying to hold on to it?"
+      },
+      "options": [
+        {
+          "pt": "Não: o objetivo é manter o peão em d5 e desenvolver as peças",
+          "en": "No: the goal is to keep the pawn on d5 and develop the pieces"
+        },
+        {
+          "pt": "Sim: é um peão de graça",
+          "en": "Yes: it is a free pawn"
+        },
+        {
+          "pt": "Sim, e depois defender com b5",
+          "en": "Yes, and then defend it with b5"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Capturar em c4 entrega o centro, e tentar segurar o peão atrasa o desenvolvimento e enfraquece a ala da dama. As brancas recuperam o peão e ficam melhor.",
+        "en": "Capturing on c4 gives up the centre, and trying to hold the pawn delays development and weakens the queenside. White wins the pawn back and stands better."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Resumo. De brancas: Italiana com c3 e d4; contra a Siciliana, c3 e d4; contra a Francesa, avance o peão para e5 e sustente d4. De pretas: e5 contra e4, d5 e e6 contra d4. É pouco, e é o bastante para começar toda partida com um plano. Agora abra o treinador de aberturas do app e repita cada linha.",
+        "en": "Summary. As White: the Italian with c3 and d4; against the Sicilian, c3 and d4; against the French, push the pawn to e5 and support d4. As Black: e5 against e4, d5 and e6 against d4. It is little, and it is enough to start every game with a plan. Now open the app's opening trainer and drill each line."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "moves": [
+        "Bc4",
+        "Bc5",
+        "c3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Complete a Italiana com o lance do bispo e depois comece o plano do centro.",
+        "en": "Complete the Italian with the bishop move and then start the central plan."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "moves": [
+        "c3",
+        "Nf6",
+        "e5",
+        "Nd5",
+        "d4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Siciliana. Jogue o lance do seu repertório; quando o cavalo atacar e4, avance o peão para e5 e depois ocupe d4.",
+        "en": "Sicilian. Play your repertoire move; when the knight attacks e4, push the pawn to e5 and then occupy d4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+      "moves": [
+        "e5",
+        "c5",
+        "c3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Francesa. Ganhe espaço com o peão do rei e sustente d4 quando ele for atacado.",
+        "en": "French. Gain space with the king's pawn and support d4 when it is attacked."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a ideia comum das suas aberturas com as brancas?",
+        "en": "What is the common idea of your openings as White?"
+      },
+      "options": [
+        {
+          "pt": "Atacar f7 com a dama o quanto antes",
+          "en": "Attack f7 with the queen as early as possible"
+        },
+        {
+          "pt": "Trocar as damas cedo",
+          "en": "Trade queens early"
+        },
+        {
+          "pt": "Montar um centro de peões em d4 e e4 (ou e5), sustentado por c3",
+          "en": "Build a pawn centre on d4 and e4 (or e5), supported by c3"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "moves": [
+        "e6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "Be7"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "De pretas. As brancas ofereceram o Gambito da Dama. Recuse: sustente d5, desenvolva o cavalo do rei e desfaça a cravada com o bispo.",
+        "en": "As Black. White has offered the Queen's Gambit. Decline it: support d5, develop the king's knight and break the pin with the bishop."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bBkb1r/pppn1ppp/8/3n4/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 7",
+      "solutions": [
+        "Bb4+"
+      ],
+      "text": {
+        "pt": "A armadilha do Gambito da Dama Recusado: o bispo branco acabou de capturar a sua dama. Qual é o lance que justifica tudo?",
+        "en": "The Queen's Gambit Declined trap: the white bishop has just captured your queen. Which move justifies it all?"
+      },
+      "explain": {
+        "pt": "As brancas só podem cobrir o xeque com a dama. Você a captura, depois captura o bispo de d8 e fica com uma peça a mais.",
+        "en": "White can only block the check with the queen. You capture it, then capture the bishop on d8 and end up a piece ahead."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b5/2BPP3/5N2/PP3PPP/RNBQK2R b KQkq - 0 6",
+      "text": {
+        "pt": "De pretas na Italiana, o seu bispo de c5 foi atacado pelo peão de d4. O que o repertório manda?",
+        "en": "As Black in the Italian, your c5 bishop has been attacked by the d4 pawn. What does the repertoire say?"
+      },
+      "options": [
+        {
+          "pt": "[Bb6], mantendo o bispo na diagonal",
+          "en": "[Bb6], keeping the bishop on the diagonal"
+        },
+        {
+          "pt": "[Bb4+], ganhando um tempo com o xeque",
+          "en": "[Bb4+], gaining a tempo with the check"
+        },
+        {
+          "pt": "[Be7], recuando para casa",
+          "en": "[Be7], retreating home"
+        }
+      ],
+      "answer": 1
+    }
+  ]
+}

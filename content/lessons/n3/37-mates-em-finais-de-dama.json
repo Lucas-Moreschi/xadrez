@@ -1,0 +1,203 @@
+{
+  "id": "n3-37-mates-em-finais-de-dama",
+  "level": 3,
+  "order": 37,
+  "title": {
+    "pt": "Mate no final de damas",
+    "en": "Mating in queen endings"
+  },
+  "summary": {
+    "pt": "Rei no meio do tabuleiro, peões em volta: o xeque certo não é o primeiro que aparece.",
+    "en": "King in the middle of the board, pawns around it: the right check is not the first one you see."
+  },
+  "minutes": 12,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Em finais de dama o rei adversário anda por casas perigosas. Os seus peões cobrem casas de fuga, e os peões dele tapam outras. Em vez de dar qualquer xeque, desenhe a rede: que casas já estão cobertas e de onde a dama cobre todas as que faltam?",
+        "en": "In queen endings the enemy king walks through dangerous squares. Your pawns cover escape squares, and their own pawns block others. Instead of giving any check, draw the net: which squares are already covered, and from where does the queen cover all the rest?"
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3Q4/1p6/p1p3pk/P4p2/1q1p4/6P1/5P2/6K1 w - - 0 45",
+      "moves": [
+        "Qh8+",
+        "Kg5",
+        "Qh4#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O peão de g3 cobre f4 e h4. Mate em dois.",
+        "en": "The g3 pawn covers f4 and h4. Mate in two."
+      },
+      "explain": {
+        "pt": "O primeiro xeque só deixou g5. Em h4 a dama está defendida pelo peão.",
+        "en": "The first check left only g5. On h4 the queen is defended by the pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3Q4/1p6/p2PK1k1/1q5p/1P6/P7/8/8 b - - 6 46",
+      "moves": [
+        "Qf5+",
+        "Ke7",
+        "Qf7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O seu rei em g6 já cobre f6 e f7. Mate em dois.",
+        "en": "You play Black. Your king on g6 already covers f6 and f7. Mate in two."
+      },
+      "explain": {
+        "pt": "O seu rei defendeu a dama em f7, e as peças brancas taparam d6 e d8.",
+        "en": "Your king defended the queen on f7, and White's own pieces blocked d6 and d8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6pk/1p3p1p/2p2P1P/P1P2KP1/1P3Q2/4P3/3q4 b - - 10 69",
+      "moves": [
+        "Qd6+",
+        "Ke3",
+        "Qd4#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O peão de c5 cobre d4. Mate em dois.",
+        "en": "You play Black. The c5 pawn covers d4. Mate in two."
+      },
+      "explain": {
+        "pt": "A dama em d4 cobre a coluna d, e4 e f2. A dama branca em f3 e o peão em e2 atrapalham o rei.",
+        "en": "The queen on d4 covers the d-file, e4 and f2. The white queen on f3 and the pawn on e2 get in their king's way."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem três xeques possíveis num final de damas. Como escolher?",
+        "en": "You have three possible checks in a queen ending. How do you choose?"
+      },
+      "options": [
+        {
+          "pt": "O que ganha um peão",
+          "en": "The one that wins a pawn"
+        },
+        {
+          "pt": "O que tira mais casas do rei e mantém o próximo xeque",
+          "en": "The one that removes the most squares and keeps the next check"
+        },
+        {
+          "pt": "O mais distante",
+          "en": "The farthest one"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Xeque que empurra o rei para a segurança só ajuda o adversário.",
+        "en": "A check that pushes the king to safety only helps the opponent."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "queenEndgame"
+      ],
+      "rating": [
+        1450,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de dama. Procure mate antes de contar peões.",
+        "en": "Queen endings. Look for mate before counting pawns."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "7Q/8/4p1p1/6k1/8/3q2PP/7K/8 w - - 0 47",
+      "moves": [
+        "Qh4+",
+        "Kf5",
+        "Qf4#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto está em g5. Mate em dois.",
+        "en": "The black king is on g5. Mate in two."
+      },
+      "explain": {
+        "pt": "O peão de g3 defende a dama em f4, e o de h3 cobre g4.",
+        "en": "The g3 pawn defends the queen on f4, and the h3 pawn covers g4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6kp/5pp1/3Q4/1q1PKPP1/4P3/8/8 b - - 1 42",
+      "moves": [
+        "Qb1+",
+        "Kf3",
+        "Qh1+",
+        "Ke2",
+        "Qxd5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Aqui não é mate, é um espeto na diagonal longa.",
+        "en": "You play Black. Here it is not mate but a skewer on the long diagonal."
+      },
+      "explain": {
+        "pt": "De h1 a dama via f3 e, atrás dele, d5.",
+        "en": "From h1 the queen saw f3 and, behind it, d5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6pk/5q2/8/4P3/2p2P1P/6PK/2Q5 b - - 3 51",
+      "moves": [
+        "Qd6+",
+        "f4",
+        "Qd2",
+        "Qxd2",
+        "cxd2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Troque as damas do jeito que ajuda o seu peão.",
+        "en": "You play Black. Trade queens in the way that helps your pawn."
+      },
+      "explain": {
+        "pt": "A troca em d2 trouxe o peão para d2, a um passo da promoção.",
+        "en": "The trade on d2 brought the pawn to d2, one step from queening."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Com peão a mais em final de damas, qual é o maior risco?",
+        "en": "A pawn up in a queen ending, what is the biggest risk?"
+      },
+      "options": [
+        {
+          "pt": "Afogar",
+          "en": "Stalemate"
+        },
+        {
+          "pt": "A troca das damas",
+          "en": "The queen trade"
+        },
+        {
+          "pt": "O xeque perpétuo",
+          "en": "Perpetual check"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Por isso o rei precisa de um abrigo antes de o peão correr.",
+        "en": "That is why the king needs shelter before the pawn runs."
+      }
+    }
+  ]
+}

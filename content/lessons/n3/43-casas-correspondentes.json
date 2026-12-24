@@ -1,0 +1,194 @@
+{
+  "id": "n3-43-casas-correspondentes",
+  "level": 3,
+  "order": 43,
+  "title": {
+    "pt": "Casas correspondentes: a posição que ninguém quer",
+    "en": "Corresponding squares: the spot nobody wants"
+  },
+  "summary": {
+    "pt": "Quando chegar primeiro perde, aproxime-se pelo caminho certo.",
+    "en": "When arriving first loses, approach by the right path."
+  },
+  "minutes": 12,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/4pK2/3kP3/8/8/8 w - - 0 1",
+      "squares": [
+        "f5",
+        "d4"
+      ],
+      "text": {
+        "pt": "Cada rei ataca um peão e defende o outro. Quem tiver que jogar perde o seu peão e a partida. Por isso f5 e d4 são casas correspondentes: quando um rei pisa na sua, o outro precisa poder pisar na dele. Quem chega primeiro perde.",
+        "en": "Each king attacks one pawn and defends the other. Whoever has to move loses their pawn and the game. That is why f5 and d4 are corresponding squares: when one king steps on its square, the other must be able to step on its own. Whoever arrives first loses."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/4pK2/3kP3/8/8/8 w - - 0 1",
+      "text": {
+        "pt": "Nesta posição é a vez das brancas. Quem ganha?",
+        "en": "In this position it is White to move. Who wins?"
+      },
+      "options": [
+        {
+          "pt": "As brancas",
+          "en": "White"
+        },
+        {
+          "pt": "Empate",
+          "en": "Draw"
+        },
+        {
+          "pt": "As pretas",
+          "en": "Black"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O rei branco precisa sair de f5 e larga e4.",
+        "en": "The white king must leave f5 and lets go of e4."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/4p1K1/4P3/2k5/8/8 w - - 0 1",
+      "solutions": [
+        "Kf6"
+      ],
+      "wrong": {
+        "Kf5": {
+          "pt": "O rei preto entra em d4 e é a sua vez: você perde e4.",
+          "en": "The black king enters d4 and it is your move: you lose e4."
+        }
+      },
+      "text": {
+        "pt": "Você quer f5, mas não pode chegar antes do outro rei a d4. Ache a casa de espera.",
+        "en": "You want f5, but you cannot get there before the other king reaches d4. Find the waiting square."
+      },
+      "explain": {
+        "pt": "De f6 você ataca e5. Se o rei preto for a d4, aí sim o seu entra em f5, e é ele quem joga.",
+        "en": "From f6 you attack e5. If the black king goes to d4, then yours enters f5, and it is their move."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/4p3/1k2P1K1/8/8/8 w - - 0 1",
+      "solutions": [
+        "Kf5"
+      ],
+      "text": {
+        "pt": "Agora o rei preto está mais longe, em b4. Qual casa ganha?",
+        "en": "Now the black king is farther away, on b4. Which square wins?"
+      },
+      "explain": {
+        "pt": "Ele não consegue chegar a d4 em um lance, então f5 já é segura.",
+        "en": "It cannot reach d4 in one move, so f5 is already safe."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Como saber se posso pisar na casa crítica?",
+        "en": "How do I know whether I can step on the critical square?"
+      },
+      "options": [
+        {
+          "pt": "Contando os peões",
+          "en": "By counting pawns"
+        },
+        {
+          "pt": "Vendo se o outro rei chega à casa dele no lance seguinte",
+          "en": "By checking whether the other king reaches its square on the next move"
+        },
+        {
+          "pt": "Pela cor da casa",
+          "en": "By the color of the square"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Se ele chega, espere. Se não chega, entre.",
+        "en": "If it gets there, wait. If not, step in."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "8/8/8/4p1K1/2k1P3/8/8/8 w - - 0 1",
+      "solutions": [
+        "Kf6"
+      ],
+      "text": {
+        "pt": "Rei preto em c4, a um passo de d4. O que fazer?",
+        "en": "Black king on c4, one step from d4. What do you do?"
+      },
+      "explain": {
+        "pt": "De f6 você ataca e5 sem pisar em f5 antes da hora.",
+        "en": "From f6 you attack e5 without stepping on f5 too early."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/2K5/4p3/4P1k1/8/8/8 b - - 0 1",
+      "solutions": [
+        "Kf3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Agora você joga de pretas. A sua casa crítica é f4. Aproxime-se do jeito certo.",
+        "en": "You play Black. Now you play Black. Your critical square is f4. Approach it the right way."
+      },
+      "explain": {
+        "pt": "De f3 você ataca e4. Se o rei branco for a d5, o seu entra em f4.",
+        "en": "From f3 you attack e4. If the white king goes to d5, yours enters f4."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/4p3/4P3/8/8/8",
+      "answer": [
+        "f5",
+        "d4"
+      ],
+      "text": {
+        "pt": "Peão branco em e4, peão preto em e5. O rei branco vem pela ala do rei, e o preto, pela ala da dama. Toque nas duas casas em que eles criam zugzwang para os dois.",
+        "en": "White pawn on e4, black pawn on e5. The white king comes from the kingside and the black king from the queenside. Tap the two squares where they create zugzwang for both."
+      },
+      "explain": {
+        "pt": "Existe também o par do outro lado, d5 e f4, com os papéis trocados.",
+        "en": "There is also the pair on the other side, d5 and f4, with roles reversed."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/4pK2/3kP3/8/8/8 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "A mesma posição, mas é a vez das pretas. Quem ganha?",
+        "en": "The same position, but Black to move. Who wins?"
+      },
+      "options": [
+        {
+          "pt": "As brancas",
+          "en": "White"
+        },
+        {
+          "pt": "As pretas",
+          "en": "Black"
+        },
+        {
+          "pt": "Empate",
+          "en": "Draw"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O rei preto precisa largar e5, e o peão branco passa.",
+        "en": "The black king must let go of e5, and the white pawn gets through."
+      }
+    }
+  ]
+}

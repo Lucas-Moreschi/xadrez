@@ -1,0 +1,208 @@
+{
+  "id": "n4-43-capablanca-tartakower",
+  "level": 4,
+  "order": 43,
+  "title": {
+    "pt": "Partida clássica: Capablanca contra Tartakower",
+    "en": "Classic game: Capablanca against Tartakower"
+  },
+  "summary": {
+    "pt": "Nova York, 1924: dois peões entregues para que o rei entre no jogo.",
+    "en": "New York, 1924: two pawns given up so the king can join the game."
+  },
+  "minutes": 14,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5k2/p1p4R/1pr5/3p1pP1/P2P1P2/2P2K2/8/8 w - - 0 1",
+      "squares": [
+        "c3",
+        "f6"
+      ],
+      "text": {
+        "pt": "Você joga com José Raúl Capablanca, de brancas. A sua torre em h7 prende o rei preto na última fileira, e o peão g é passado. A torre preta ataca c3. A defesa passiva manteria o material e perderia a iniciativa. Capablanca avaliou outra coisa: o que o rei dele faria em f6?",
+        "en": "You play as José Raúl Capablanca, with White. Your rook on h7 confines the black king to the back rank, and the g-pawn is passed. The black rook attacks c3. Passive defense would keep the material and lose the initiative. Capablanca looked at something else: what would his king do on f6?"
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5k2/p1p4R/1pr5/3p1pP1/P2P1P2/2P2K2/8/8 w - - 0 1",
+      "solutions": [
+        "Kg3"
+      ],
+      "text": {
+        "pt": "Ache o começo da marcha.",
+        "en": "Find the start of the march."
+      },
+      "explain": {
+        "pt": "O rei segue para h4, g5 e f6. O peão de c3 não importa.",
+        "en": "The king heads for h4, g5 and f6. The c3 pawn does not matter."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/p1p4R/1pr5/3p1pP1/P2P1P2/2P2K2/8/8 w - - 0 1",
+      "moves": [
+        "Kg3",
+        "Rxc3+",
+        "Kh4",
+        "Rf3",
+        "g6",
+        "Rxf4+",
+        "Kg5",
+        "Re4",
+        "Kf6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Faça a marcha completa, como na partida.",
+        "en": "Play the whole march, as in the game."
+      },
+      "explain": {
+        "pt": "As brancas têm dois peões a menos e estão ganhando. Rei, torre e peão trabalham juntos.",
+        "en": "White has given up two pawns and is winning. King, rook and pawn work together."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "5k2/p1p4R/1p3KP1/3p1p2/P2Pr3/8/8/8 b - - 1 5",
+      "text": {
+        "pt": "O rei branco passou por g5 e não capturou em f5. Por que foi melhor deixar o peão?",
+        "en": "The white king went through g5 and did not take on f5. Why was it better to leave the pawn?"
+      },
+      "options": [
+        {
+          "pt": "Porque ele protege o rei branco de xeques na coluna f",
+          "en": "Because it shields the white king from checks on the f-file"
+        },
+        {
+          "pt": "Porque seria afogamento",
+          "en": "Because it would be stalemate"
+        },
+        {
+          "pt": "Porque o peão estava defendido pelo rei",
+          "en": "Because the pawn was defended by the king"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O peão adversário virou guarda-chuva. Além disso, em f6 o rei cria ameaças de mate.",
+        "en": "The enemy pawn became an umbrella. Besides, on f6 the king creates mating threats."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/p1p4R/1p3KP1/3p1p2/P2Pr3/8/8/8 w - - 2 6",
+      "moves": [
+        "Rg7+",
+        "Kh8",
+        "Rxc7"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Agora recolha os peões com ameaça.",
+        "en": "Now collect the pawns with a threat."
+      },
+      "explain": {
+        "pt": "A torre ameaça mate na última fileira e volta a ganhar peões.",
+        "en": "The rook threatens mate on the back rank and starts winning pawns back."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a lição principal desse final?",
+        "en": "What is the main lesson of this ending?"
+      },
+      "options": [
+        {
+          "pt": "Nunca perca peões",
+          "en": "Never lose pawns"
+        },
+        {
+          "pt": "Atividade do rei e da torre pode valer mais que material",
+          "en": "King and rook activity can be worth more than material"
+        },
+        {
+          "pt": "Torres devem ficar atrás dos peões adversários",
+          "en": "Rooks belong behind enemy pawns"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Os dois peões perdidos não tinham função na luta principal.",
+        "en": "The two lost pawns had no role in the main fight."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "5k2/p1p4R/1p3KP1/3p1p2/P2Pr3/8/8/8 b - - 1 5",
+      "answer": [
+        "h8"
+      ],
+      "text": {
+        "pt": "Se fosse a vez das brancas, em que casa a torre daria mate? Toque nela.",
+        "en": "If it were White's turn, on which square would the rook give mate? Tap it."
+      },
+      "explain": {
+        "pt": "A fileira fica coberta pela torre, e o rei em f6 tira e7 e f7.",
+        "en": "The rook covers the rank, and the king on f6 takes away e7 and f7."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "A sua torre defende passivamente um peão. Que alternativa considerar?",
+        "en": "Your rook is passively defending a pawn. Which alternative should you consider?"
+      },
+      "options": [
+        {
+          "pt": "Trocar a torre sempre",
+          "en": "Always trade the rook"
+        },
+        {
+          "pt": "Esperar",
+          "en": "Wait"
+        },
+        {
+          "pt": "Entregar o peão para ativar a torre ou o rei",
+          "en": "Give up the pawn to activate the rook or king"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Calcule se a atividade cria uma ameaça concreta. Sem ameaça, é só um peão a menos.",
+        "en": "Calculate whether the activity creates a concrete threat. Without one, it is just a pawn down."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que tornou possível a marcha do rei branco?",
+        "en": "What made the white king's march possible?"
+      },
+      "options": [
+        {
+          "pt": "A torre em h7, que confinava o rei preto",
+          "en": "The rook on h7, which confined the black king"
+        },
+        {
+          "pt": "O peão a mais",
+          "en": "The extra pawn"
+        },
+        {
+          "pt": "A troca de torres",
+          "en": "The rook trade"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Com o rei preto preso, ninguém barrou o caminho.",
+        "en": "With the black king confined, nobody blocked the way."
+      }
+    }
+  ]
+}

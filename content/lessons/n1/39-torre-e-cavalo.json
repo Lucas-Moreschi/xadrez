@@ -1,0 +1,180 @@
+{
+  "id": "n1-39-torre-e-cavalo",
+  "level": 1,
+  "order": 39,
+  "title": {
+    "pt": "Torre e cavalo dão mate juntos",
+    "en": "Rook and knight mate together"
+  },
+  "summary": {
+    "pt": "O cavalo cobre as casas que a torre não alcança e, às vezes, dá o golpe final.",
+    "en": "The knight covers the squares the rook cannot reach and sometimes delivers the final blow."
+  },
+  "minutes": 8,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Torre e cavalo se completam. A torre fecha uma linha inteira. O cavalo ataca casas de canto, e o xeque dele não pode ser bloqueado. Quando a torre já prendeu o rei numa linha, procure o xeque de cavalo.",
+        "en": "Rook and knight complete each other. The rook closes a whole line. The knight attacks odd corners, and its check cannot be blocked. When the rook has already locked the king on a line, look for the knight check."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/6R1/3N1p1k/7p/P4n2/r7/8/5K2 w - - 2 43",
+      "solutions": [
+        "Nf5#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "A torre já prende o rei na borda. Falta o cavalo.",
+        "en": "The rook already locks the king on the edge. Only the knight is missing."
+      },
+      "explain": {
+        "pt": "O cavalo dá xeque e ainda defende a torre de g7, que cobre g5, g6 e h7.",
+        "en": "The knight gives check and also defends the g7 rook, which covers g5, g6 and h7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p1p2pkp/1b3p2/4nB2/5BP1/2P4P/PP2R1K1/3r4 b - - 7 25",
+      "moves": [
+        "Rg1+",
+        "Kh2",
+        "Nf3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Primeiro empurre o rei para o lado, depois salte.",
+        "en": "You play Black. First push the king aside, then jump."
+      },
+      "explain": {
+        "pt": "A torre em g1 está defendida pelo bispo de b6 e pelo cavalo, e fecha a coluna g.",
+        "en": "The rook on g1 is defended by the b6 bishop and the knight, and it closes the g-file."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/5pPp/5P2/1p4P1/3nP3/pP6/P1r5/1K1R3R b - - 2 35",
+      "moves": [
+        "Rb2+",
+        "Ka1",
+        "Nc2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O peão de a3 é o terceiro ajudante.",
+        "en": "You play Black. The a3 pawn is the third helper."
+      },
+      "explain": {
+        "pt": "O peão de a3 defende a torre em b2. O rei ficou no canto, sem casas.",
+        "en": "The a3 pawn defends the rook on b2. The king was left in the corner with no squares."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que o xeque de cavalo é tão bom para dar mate?",
+        "en": "Why is a knight check so good for mating?"
+      },
+      "options": [
+        {
+          "pt": "Porque o cavalo vale mais no final",
+          "en": "Because the knight is worth more in the endgame"
+        },
+        {
+          "pt": "Porque nada pode ficar no meio do caminho",
+          "en": "Because nothing can stand in the way"
+        },
+        {
+          "pt": "Porque o rei não captura cavalos",
+          "en": "Because the king cannot capture knights"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Sobram só duas defesas: fugir ou capturar o cavalo.",
+        "en": "Only two defenses are left: run or capture the knight."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "6k1/pp4p1/2b3n1/P1N4p/2P4P/1P4K1/1BPr4/4R3 b - - 0 32",
+      "moves": [
+        "Rg2+",
+        "Kh3",
+        "Nf4#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em dois. O bispo de c6 ajuda de longe.",
+        "en": "You play Black. Mate in two. The c6 bishop helps from afar."
+      },
+      "explain": {
+        "pt": "O bispo defende a torre em g2, e ela fecha g3 e h2.",
+        "en": "The bishop defends the rook on g2, and it closes g3 and h2."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/2r4k/KN3R1p/2r5/PR6/3n4/7P/8 b - - 1 49",
+      "solutions": [
+        "Nxb4#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em um. As duas torres já fizeram a parte delas.",
+        "en": "You play Black. Mate in one. The two rooks have already done their part."
+      },
+      "explain": {
+        "pt": "A torre de c5 cobre a5 e b5, e a de c7 cobre a7 e b7.",
+        "en": "The c5 rook covers a5 and b5, and the c7 rook covers a7 and b7."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/pn3k2/3B1p1p/PP2pK2/6P1/5P2/8/8 b - - 0 52",
+      "solutions": [
+        "Nxd6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em um com uma recaptura.",
+        "en": "You play Black. Mate in one with a recapture."
+      },
+      "explain": {
+        "pt": "O cavalo dá xeque e cobre e4. O rei cobre e6 e g6, e os peões fecham o resto.",
+        "en": "The knight gives check and covers e4. The king covers e6 and g6, and the pawns close the rest."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "A torre prendeu o rei adversário na coluna h. O que você procura agora?",
+        "en": "Your rook has locked the enemy king on the h-file. What do you look for now?"
+      },
+      "options": [
+        {
+          "pt": "Um xeque que atinja essa coluna",
+          "en": "A check that hits that file"
+        },
+        {
+          "pt": "Uma troca de torres",
+          "en": "A rook trade"
+        },
+        {
+          "pt": "Um peão para capturar",
+          "en": "A pawn to capture"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Rei preso numa linha mais xeque nessa linha é o desenho de muitos mates.",
+        "en": "A king locked on a line plus a check on that line is the pattern of many mates."
+      }
+    }
+  ]
+}

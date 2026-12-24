@@ -1,0 +1,210 @@
+{
+  "id": "n2-51-ver-sem-mover",
+  "level": 2,
+  "order": 51,
+  "title": {
+    "pt": "Ver a posição sem mover as peças",
+    "en": "Seeing the position without moving"
+  },
+  "summary": {
+    "pt": "Treino de visualização: guarde na cabeça onde cada peça foi parar.",
+    "en": "Visualization training: keep in mind where each piece ended up."
+  },
+  "minutes": 9,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Calcular é ver uma posição que ainda não está no tabuleiro. O erro típico é esquecer que uma peça saiu ou foi capturada. O treino é simples: a cada lance imaginado, diga para si o que mudou. Quem saiu de onde, quem sumiu, que linha abriu.",
+        "en": "Calculating is seeing a position that is not on the board yet. The typical mistake is forgetting that a piece moved or was captured. The training is simple: with each imagined move, tell yourself what changed. Who left where, who disappeared, which line opened."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/6N1",
+      "answer": [
+        "c4",
+        "c6",
+        "d3",
+        "d7",
+        "f3",
+        "f7",
+        "g4",
+        "g6"
+      ],
+      "text": {
+        "pt": "Imagine o cavalo indo de g1 para f3 e depois para e5. Toque em todas as casas que ele ataca de e5.",
+        "en": "Imagine the knight going from g1 to f3 and then to e5. Tap every square it attacks from e5."
+      },
+      "explain": {
+        "pt": "De uma casa central o cavalo ataca oito casas, incluindo f3, de onde veio.",
+        "en": "From a central square the knight attacks eight squares, including f3, where it came from."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3r2k1/5ppp/8/3n4/8/2N5/5PPP/3R2K1 w - - 0 1",
+      "text": {
+        "pt": "Imagine três lances: cavalo captura em d5, torre captura em d5, torre captura em d5. O que as brancas têm a mais no fim?",
+        "en": "Imagine three moves: knight takes d5, rook takes d5, rook takes d5. What are White's extra pieces at the end?"
+      },
+      "options": [
+        {
+          "pt": "Nada, ficou igual",
+          "en": "Nothing, it is equal"
+        },
+        {
+          "pt": "Uma torre",
+          "en": "A rook"
+        },
+        {
+          "pt": "Um cavalo",
+          "en": "A knight"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "As brancas perderam o cavalo. As pretas perderam cavalo e torre.",
+        "en": "White lost the knight. Black lost knight and rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/5ppp/8/8/8/8/3q1PPP/R5K1 w - - 0 1",
+      "moves": [
+        "Ra8+",
+        "Qd8",
+        "Rxd8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Veja a linha inteira antes de jogar: o xeque, o bloqueio e o fim.",
+        "en": "See the whole line before you play: the check, the block and the end."
+      },
+      "explain": {
+        "pt": "A dama só podia voltar para d8, e lá foi capturada com mate.",
+        "en": "The queen could only drop back to d8, where she was captured with mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4r1k/1b5q/pB3b2/P3p2Q/8/5P2/2P3PP/3R1RK1 w - - 1 32",
+      "moves": [
+        "Qxh7+",
+        "Kxh7",
+        "Rd7+",
+        "Kg8",
+        "Rxb7"
+      ],
+      "text": {
+        "pt": "Três lances seus. Depois da troca de damas, que torre chega à sétima?",
+        "en": "Three moves of yours. After the queen trade, which rook reaches the seventh?"
+      },
+      "explain": {
+        "pt": "O xeque em d7 atacou o rei em h7 e o bispo de b7 pela mesma fileira.",
+        "en": "The check on d7 attacked the king on h7 and the b7 bishop along the same rank."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/2B5",
+      "answer": [
+        "d8",
+        "f8",
+        "f6",
+        "g5",
+        "h4",
+        "d6",
+        "c5",
+        "b4",
+        "a3"
+      ],
+      "text": {
+        "pt": "Imagine o bispo indo de c1 para g5 e depois para e7. Toque em todas as casas que ele ataca de e7.",
+        "en": "Imagine the bishop going from c1 to g5 and then to e7. Tap every square it attacks from e7."
+      },
+      "explain": {
+        "pt": "São duas diagonais: d8 a h4 e f8 a a3.",
+        "en": "There are two diagonals: d8 to h4 and f8 to a3."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/1N6",
+      "answer": [
+        "c3",
+        "c5",
+        "d2",
+        "d6",
+        "f2",
+        "f6",
+        "g3",
+        "g5"
+      ],
+      "text": {
+        "pt": "Imagine o cavalo indo de b1 para c3 e depois para e4. Toque nas casas que ele ataca de e4.",
+        "en": "Imagine the knight going from b1 to c3 and then to e4. Tap the squares it attacks from e4."
+      },
+      "explain": {
+        "pt": "Oito casas em volta, sempre a duas de distância numa direção e uma na outra.",
+        "en": "Eight squares around it, always two away in one direction and one in the other."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r5k1/5ppp/8/8/1b6/2N5/5PPP/R5K1 w - - 0 1",
+      "text": {
+        "pt": "Imagine: a torre captura em a8 com xeque e o bispo de b4 vai para f8. É mate?",
+        "en": "Imagine: the rook takes a8 with check and the b4 bishop goes to f8. Is it mate?"
+      },
+      "options": [
+        {
+          "pt": "Sim",
+          "en": "Yes"
+        },
+        {
+          "pt": "Não, o bispo bloqueou, mas ficou cravado",
+          "en": "No, the bishop blocked but is now pinned"
+        },
+        {
+          "pt": "Não, o rei fugiu por h7",
+          "en": "No, the king escaped to h7"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "As brancas têm uma torre inteira a mais, e o bispo de f8 não pode sair.",
+        "en": "White is a whole rook up, and the f8 bishop cannot move."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você se perde no terceiro lance da conta. O que ajuda mais?",
+        "en": "You lose track on the third move of a calculation. What helps most?"
+      },
+      "options": [
+        {
+          "pt": "Recomeçar do início, dizendo o que muda a cada lance",
+          "en": "Start over, naming what changes on each move"
+        },
+        {
+          "pt": "Jogar o que parece bom",
+          "en": "Play what looks good"
+        },
+        {
+          "pt": "Calcular mais fundo",
+          "en": "Calculate deeper"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Uma linha curta e certa vale mais que uma longa e borrada.",
+        "en": "A short clear line is worth more than a long blurry one."
+      }
+    }
+  ]
+}

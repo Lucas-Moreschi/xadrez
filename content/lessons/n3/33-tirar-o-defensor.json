@@ -1,0 +1,205 @@
+{
+  "id": "n3-33-tirar-o-defensor",
+  "level": 3,
+  "order": 33,
+  "title": {
+    "pt": "Tirar o defensor em três lances",
+    "en": "Removing the defender in three moves"
+  },
+  "summary": {
+    "pt": "Trocar, desviar ou capturar: identifique quem segura a posição e faça-o sair.",
+    "en": "Trade, deflect or capture: find who holds the position together and make it leave."
+  },
+  "minutes": 12,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Escolha um alvo e pergunte quem o defende. Depois veja como mexer nesse defensor: capturá-lo, trocá-lo ou oferecer algo que ele não pode recusar. Muitas combinações de aparência complicada são só isso, feitas na ordem certa.",
+        "en": "Pick a target and ask who defends it. Then see how to disturb that defender: capture it, trade it or offer something it cannot refuse. Many complicated-looking combinations are just that, done in the right order."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1k4r/pp1nbppp/2p5/4p3/2b1N3/4BN2/PPP2PPP/2KR3R w - - 1 14",
+      "moves": [
+        "Rxd7",
+        "Kxd7",
+        "Nxe5+",
+        "Ke6",
+        "Nxc4"
+      ],
+      "text": {
+        "pt": "O cavalo de d7 defende e5, e o bispo preto está solto em c4.",
+        "en": "The d7 knight defends e5, and the black bishop is loose on c4."
+      },
+      "explain": {
+        "pt": "Torre por cavalo, e o garfo em e5 trouxe o bispo: duas peças e um peão pela torre.",
+        "en": "Rook for knight, and the fork on e5 won the bishop: two pieces and a pawn for the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3rk2r/ppp5/4pp1p/4n3/1b2P1b1/2N2N2/PP2BPPP/3RK2R w Kk - 2 14",
+      "moves": [
+        "Rxd8+",
+        "Kxd8",
+        "Nxe5",
+        "fxe5",
+        "Bxg4"
+      ],
+      "text": {
+        "pt": "O bispo de g4 depende do cavalo de e5.",
+        "en": "The g4 bishop depends on the e5 knight."
+      },
+      "explain": {
+        "pt": "Capturado o cavalo, o seu bispo de e2 pegou o outro em g4.",
+        "en": "Once the knight was captured, your e2 bishop took the one on g4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q1rk1/p4ppp/1bQ1bn2/4N3/4P3/8/PP1N1PPP/R1B2RK1 b - - 0 15",
+      "moves": [
+        "Rc8",
+        "Qa4",
+        "Rxc1",
+        "Raxc1",
+        "Qxd2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo branco de d2 só tem o bispo de c1 atrás dele.",
+        "en": "You play Black. The white d2 knight is held only by the c1 bishop."
+      },
+      "explain": {
+        "pt": "A torre atacou a dama e, no lance seguinte, eliminou o defensor em c1.",
+        "en": "The rook hit the queen and, on the next move, removed the defender on c1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r3k1/6pp/1pb1q3/p2p1R2/3Pp3/4P1B1/PP4PP/5QK1 b - - 1 28",
+      "moves": [
+        "Bb5",
+        "Qxb5",
+        "Qxf5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca de f1 defende a torre de f5. Desvie-a.",
+        "en": "You play Black. The white queen on f1 defends the f5 rook. Deflect her."
+      },
+      "explain": {
+        "pt": "O bispo ofereceu-se em b5, e a torre ficou sem dona.",
+        "en": "The bishop offered itself on b5, and the rook lost its protector."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "deflection"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Descubra o defensor principal e tire-o do posto.",
+        "en": "Find the key defender and pull it off its post."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/3q2k1/b1P3p1/4p2r/P3P3/2P2Q2/2B3P1/1R4K1 b - - 0 37",
+      "moves": [
+        "Qa7+",
+        "Qf2",
+        "Rh1+",
+        "Kxh1",
+        "Qxf2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca bloqueia em f2 e é defendida pelo rei. E agora?",
+        "en": "You play Black. The white queen blocks on f2, defended by the king. What now?"
+      },
+      "explain": {
+        "pt": "A torre em h1 tirou o rei da defesa de f2.",
+        "en": "The rook on h1 pulled the king away from defending f2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "R7/pppk1p2/8/3qn2r/3P2pp/PP5P/1B2QPP1/2b3K1 w - - 0 28",
+      "moves": [
+        "dxe5",
+        "Bxb2",
+        "Qxg4+",
+        "Kc6",
+        "Qxh5"
+      ],
+      "text": {
+        "pt": "Recapture primeiro. Depois, que xeque ataca também a torre de h5?",
+        "en": "Recapture first. Then, which check also attacks the h5 rook?"
+      },
+      "explain": {
+        "pt": "Em g4 a dama deu xeque e mirou a torre de h5.",
+        "en": "On g4 the queen gave check and also hit the h5 rook."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O defensor pode ser trocado ou desviado. Qual opção calcular primeiro?",
+        "en": "The defender can be traded or deflected. Which option do you calculate first?"
+      },
+      "options": [
+        {
+          "pt": "A mais bonita",
+          "en": "The prettiest"
+        },
+        {
+          "pt": "A que deixa menos respostas ao adversário",
+          "en": "The one that leaves fewer replies"
+        },
+        {
+          "pt": "A que usa a dama",
+          "en": "The one using the queen"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Xeques e capturas limitam as respostas e deixam a conta curta.",
+        "en": "Checks and captures limit the replies and keep the calculation short."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Uma peça defende duas coisas ao mesmo tempo. Como se chama isso?",
+        "en": "One piece defends two things at once. What is that called?"
+      },
+      "options": [
+        {
+          "pt": "Zugzwang",
+          "en": "Zugzwang"
+        },
+        {
+          "pt": "Bloqueio",
+          "en": "Blockade"
+        },
+        {
+          "pt": "Sobrecarga",
+          "en": "Overload"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Capture ou ataque uma delas, e a outra fica sem defesa.",
+        "en": "Capture or attack one, and the other is left undefended."
+      }
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "id": "n0-16-mate-com-dama",
+  "level": 0,
+  "order": 16,
+  "title": { "pt": "Mate com rei e dama", "en": "Checkmate with king and queen" },
+  "summary": {
+    "pt": "Prenda o rei com a dama a um salto de cavalo, traga o seu rei e dê o mate na borda, sem cair no afogamento.",
+    "en": "Box the king in with the queen a knight's move away, bring your king and mate on the edge, without falling into stalemate."
+  },
+  "minutes": 10,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "k7/1Q6/2K5/8/8/8/8/8 b - - 0 1",
+      "arrows": ["c6b7"],
+      "text": {
+        "pt": "Rei e dama contra rei sozinho ganham sempre, mas a dama não dá mate sem ajuda. O mate acontece na borda do tabuleiro, com o seu rei por perto, como aqui: a dama dá xeque colada no rei preto e o rei branco a defende. O plano tem três partes: prender o rei com a dama, trazer o seu rei e dar o mate.",
+        "en": "King and queen always beat a lone king, but the queen cannot mate without help. Mate happens on the edge of the board, with your king close by, as here: the queen checks right next to the black king and the white king defends it. The plan has three parts: box the king in with the queen, bring your king, and deliver mate."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/4k3/8/8/8/1K1Q4 w - - 0 1",
+      "arrows": ["d1d3"],
+      "squares": ["d3"],
+      "text": {
+        "pt": "Primeira parte: a caixa. Coloque a dama a um salto de cavalo do rei adversário, ou seja, numa casa onde um cavalo o atacaria. Dessa distância a dama não dá xeque, o rei não consegue encostar nela, e as linhas da dama formam uma parede que ele não atravessa.",
+        "en": "Part one: the box. Put the queen a knight's move away from the enemy king, that is, on a square from which a knight would attack it. From that distance the queen gives no check, the king cannot get next to it, and the queen's lines form a wall the king cannot cross."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/4k3/8/8/8/1K1Q4 w - - 0 1",
+      "solutions": ["Qd3"],
+      "verify": "none",
+      "text": {
+        "pt": "Leve a dama para d3, a um salto de cavalo do rei preto.",
+        "en": "Take the queen to d3, a knight's move away from the black king."
+      },
+      "explain": {
+        "pt": "A dama fechou a coluna d e a fileira 3. O rei preto ficou preso num canto do tabuleiro.",
+        "en": "The queen has closed the d-file and the 3rd rank. The black king is shut in one corner of the board."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/4k3/8/3Q4/8/1K6 b - - 0 1",
+      "answer": ["e6", "f6", "f4"],
+      "text": {
+        "pt": "A dama está a um salto de cavalo do rei. Toque em todas as casas para onde o rei preto ainda pode ir.",
+        "en": "The queen is a knight's move away from the king. Tap every square the black king can still go to."
+      },
+      "explain": {
+        "pt": "Só três. A dama ataca d4, d5, d6, e4 e f5. O rei não pode se aproximar dela.",
+        "en": "Only three. The queen attacks d4, d5, d6, e4 and f5. The king cannot come closer to it."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/4k3/8/8/3Q4/8/1K6 w - - 0 1",
+      "arrows": ["e5e6", "d3d4"],
+      "text": {
+        "pt": "Agora siga o rei. Ele andou uma casa para cima, de e5 para e6. A dama faz o mesmo movimento: uma casa para cima, de d3 para d4. Ela continua a um salto de cavalo e a caixa fica menor. Repita isso a cada lance até o rei chegar à borda.",
+        "en": "Now follow the king. It went one square up, from e5 to e6. The queen copies the move: one square up, from d3 to d4. It is still a knight's move away and the box gets smaller. Repeat this every move until the king reaches the edge."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/4k3/8/8/3Q4/8/1K6 w - - 0 1",
+      "solutions": ["Qd4"],
+      "verify": "none",
+      "text": {
+        "pt": "O rei preto foi de e5 para e6. Siga com a dama: faça o mesmo movimento que ele fez.",
+        "en": "The black king went from e5 to e6. Follow with the queen: copy the move it made."
+      },
+      "hint": {
+        "pt": "O rei subiu uma casa. A dama sobe uma casa também.",
+        "en": "The king went up one square. The queen goes up one square too."
+      },
+      "explain": {
+        "pt": "A dama em d4 está de novo a um salto de cavalo do rei. Agora ela fecha a fileira 4, e a caixa perdeu uma fileira inteira.",
+        "en": "The queen on d4 is again a knight's move away from the king. Now it closes the 4th rank, and the box has lost a whole rank."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "7k/5Q2/8/8/8/8/8/K7 b - - 0 1",
+      "squares": ["g8", "g7", "h7"],
+      "text": {
+        "pt": "A armadilha: o afogamento. Se o rei chega ao canto e a dama segue mais uma vez, ele fica sem nenhum lance e sem estar em xeque. Isso é empate. Aqui as pretas jogam e não têm lance: a dama em f7 tira g8, g7 e h7. Regra: quando o rei chegar à borda, pare de seguir. Deixe a dama onde está e traga o seu rei.",
+        "en": "The trap: stalemate. If the king reaches the corner and the queen follows once more, it has no move at all and is not in check. That is a draw. Here Black is to move and has none: the queen on f7 takes away g8, g7 and h7. Rule: when the king reaches the edge, stop following. Leave the queen where it is and bring your king."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "7k/4Q3/8/8/8/8/8/K7 w - - 0 1",
+      "text": {
+        "pt": "O rei preto está preso na última fileira e só anda entre g8 e h8. Qual é o lance certo para as brancas?",
+        "en": "The black king is stuck on the last rank and can only shuffle between g8 and h8. What is the right move for White?"
+      },
+      "options": [
+        { "pt": "[Qf7], chegando mais perto com a dama", "en": "[Qf7], getting closer with the queen" },
+        { "pt": "[Qe8+], dando xeque", "en": "[Qe8+], giving check" },
+        { "pt": "[Kb2], começando a trazer o rei", "en": "[Kb2], starting to bring the king" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A dama em e7 já fez o trabalho dela. [Qf7] afoga o rei e empata. O xeque em e8 deixa o rei sair da última fileira. Agora é o rei branco que precisa caminhar até lá.",
+        "en": "The queen on e7 has done its job. [Qf7] stalemates the king and draws. The check on e8 lets the king off the last rank. Now it is the white king that has to walk over."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/4Q3/5K2/8/8/8/8/8 w - - 0 1",
+      "solutions": ["Qg7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O seu rei chegou. Dê mate em um lance.",
+        "en": "Your king has arrived. Checkmate in one move."
+      },
+      "hint": {
+        "pt": "Coloque a dama colada no rei preto, numa casa que o seu rei defende.",
+        "en": "Put the queen right next to the black king, on a square your king defends."
+      },
+      "explain": {
+        "pt": "A dama em g7 dá xeque e tira todas as casas de fuga. O rei não pode capturá-la porque o rei branco a defende.",
+        "en": "The queen on g7 gives check and takes away every escape square. The king cannot capture it because the white king defends it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "7k/8/5KQ1/8/8/8/8/8 b - - 0 1",
+      "text": {
+        "pt": "As pretas jogam. Qual é o resultado?",
+        "en": "Black is to move. What is the result?"
+      },
+      "options": [
+        { "pt": "Xeque-mate, as brancas ganham", "en": "Checkmate, White wins" },
+        { "pt": "Afogamento, empate", "en": "Stalemate, a draw" },
+        { "pt": "A partida continua", "en": "The game goes on" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O rei preto não está em xeque e não tem lance: g8, g7 e h7 estão atacadas. Antes de cada lance da dama, confira se o rei adversário ainda tem uma casa para ir.",
+        "en": "The black king is not in check and has no move: g8, g7 and h7 are attacked. Before every queen move, check that the enemy king still has a square to go to."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/8/8/4k3/8/8/8/KQ6 w - - 0 1",
+      "goal": "mate",
+      "maxMoves": 20,
+      "text": {
+        "pt": "Agora é com você: dê mate no computador. Dama a um salto de cavalo, siga o rei até a borda, pare, traga o seu rei e dê o mate.",
+        "en": "Your turn: checkmate the computer. Queen a knight's move away, follow the king to the edge, stop, bring your king and deliver mate."
+      },
+      "explain": {
+        "pt": "É isso. Esse mate aparece toda vez que você promove um peão no final. Vale treinar até sair sem pensar.",
+        "en": "That is it. This mate comes up every time you promote a pawn in the endgame. It is worth practising until it is automatic."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "5k2/8/5K2/8/8/8/8/Q7 w - - 0 1",
+      "solutions": ["Qa8#"],
+      "verify": "mate",
+      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." }
+    },
+    {
+      "type": "choice",
+      "fen": "k7/3Q4/8/4K3/8/8/8/8 w - - 0 1",
+      "text": {
+        "pt": "O rei preto está preso no canto. Qual é o lance certo para as brancas?",
+        "en": "The black king is stuck in the corner. What is the right move for White?"
+      },
+      "options": [
+        { "pt": "[Kd6], trazendo o rei", "en": "[Kd6], bringing the king" },
+        { "pt": "[Qc7], fechando mais a caixa", "en": "[Qc7], making the box smaller" },
+        { "pt": "[Qd8+], dando xeque", "en": "[Qd8+], giving check" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "[Qc7] deixa o rei sem lances e sem xeque: afogamento. O xeque em d8 solta o rei. Com o rei branco perto, o mate sai em poucos lances.",
+        "en": "[Qc7] leaves the king with no moves and not in check: stalemate. The check on d8 sets the king free. With the white king close, mate follows in a few moves."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/8/8/k1K5/8/6Q1 w - - 0 1",
+      "solutions": ["Qa1#", "Qa7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto está na borda e o seu rei está na frente dele. Dê mate em um lance.",
+        "en": "The black king is on the edge and your king is in front of it. Checkmate in one move."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/6k1/8/8/4Q3/8/8/K7 w - - 0 1",
+      "arrows": ["f6g7"],
+      "text": {
+        "pt": "A dama estava a um salto de cavalo do rei preto. Ele acabou de ir de f6 para g7. Qual lance segue o rei e mantém a caixa?",
+        "en": "The queen was a knight's move away from the black king. It has just gone from f6 to g7. Which move follows the king and keeps the box?"
+      },
+      "options": [
+        { "pt": "[Qa8]", "en": "[Qa8]" },
+        { "pt": "[Qe7+]", "en": "[Qe7+]" },
+        { "pt": "[Qf5]", "en": "[Qf5]" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O rei andou uma casa na diagonal, e a dama faz o mesmo. Em f5 ela está de novo a um salto de cavalo, sem dar xeque.",
+        "en": "The king went one square diagonally, and the queen does the same. On f5 it is again a knight's move away, without giving check."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "k7/8/1QK5/8/8/8/8/8 b - - 0 1",
+      "text": {
+        "pt": "As pretas jogam. Qual é o resultado?",
+        "en": "Black is to move. What is the result?"
+      },
+      "options": [
+        { "pt": "Afogamento, empate", "en": "Stalemate, a draw" },
+        { "pt": "Xeque-mate", "en": "Checkmate" },
+        { "pt": "A partida continua", "en": "The game goes on" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O rei não está em xeque, e a7, b7 e b8 estão atacadas. Sem lance e sem xeque é empate.",
+        "en": "The king is not in check, and a7, b7 and b8 are attacked. No move and no check is a draw."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/8/8/2K5/7Q/k7 w - - 0 1",
+      "solutions": ["Qb2#"],
+      "verify": "mate",
+      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." },
+      "explain": {
+        "pt": "A dama fica colada no rei, defendida pelo rei branco.",
+        "en": "The queen stands right next to the king, defended by the white king."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Com rei e dama contra rei, o que fazer quando o rei adversário chega à borda do tabuleiro?",
+        "en": "With king and queen against king, what do you do when the enemy king reaches the edge of the board?"
+      },
+      "options": [
+        { "pt": "Continuar seguindo o rei com a dama", "en": "Keep following the king with the queen" },
+        { "pt": "Dar xeques com a dama até o mate", "en": "Give checks with the queen until it is mate" },
+        { "pt": "Parar a dama e trazer o seu rei", "en": "Stop the queen and bring your king" }
+      ],
+      "answer": 2
+    }
+  ]
+}

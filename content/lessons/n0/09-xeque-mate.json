@@ -1,0 +1,309 @@
+{
+  "id": "n0-09-xeque-mate",
+  "level": 0,
+  "order": 9,
+  "title": { "pt": "O xeque-mate", "en": "Checkmate" },
+  "summary": {
+    "pt": "Xeque-mate é um xeque sem saída: o rei não foge, ninguém captura e ninguém bloqueia. É assim que se ganha a partida.",
+    "en": "Checkmate is a check with no way out: the king cannot run, nothing can capture and nothing can block. This is how you win the game."
+  },
+  "minutes": 10,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "R5k1/5ppp/8/8/8/8/8/6K1 b - - 1 1",
+      "orientation": "w",
+      "arrows": ["a8g8"],
+      "text": {
+        "pt": "Xeque-mate, ou só mate, é um xeque do qual não há saída. Quem leva mate perde a partida na hora. Aqui a torre branca dá xeque pela fileira 8. Teste as três saídas das pretas. O rei não tem casa: f8 e h8 estão na linha da torre, e os próprios peões ocupam f7, g7 e h7. Nenhuma peça preta captura a torre. Nenhuma peça preta bloqueia. É mate.",
+        "en": "Checkmate, or just mate, is a check with no way out. The player who is checkmated loses the game on the spot. Here the white rook gives check along the 8th rank. Test Black's three ways out. The king has no square: f8 and h8 are on the rook's line, and its own pawns occupy f7, g7 and h7. No black piece can capture the rook. No black piece can block. It is mate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "1k6/ppp5/8/8/8/8/8/1K5R w - - 0 1",
+      "solutions": ["Rh8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Agora faça você. O rei preto está preso atrás dos próprios peões. Dê mate em um lance.",
+        "en": "Now you do it. The black king is shut in behind its own pawns. Checkmate in one move."
+      },
+      "hint": {
+        "pt": "O rei preto está na fileira 8. Dê xeque nessa fileira com a torre.",
+        "en": "The black king is on the 8th rank. Give check on that rank with the rook."
+      },
+      "explain": {
+        "pt": "Mate. A torre ataca toda a fileira 8, os peões pretos tiram as casas da fileira 7 e ninguém captura nem bloqueia.",
+        "en": "Checkmate. The rook attacks the whole 8th rank, the black pawns take away the squares on the 7th rank, and nothing can capture or block."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "R5k1/5pp1/8/8/8/8/8/6K1 b - - 1 1",
+      "orientation": "w",
+      "text": {
+        "pt": "A torre branca dá xeque. É xeque-mate?",
+        "en": "The white rook gives check. Is it checkmate?"
+      },
+      "options": [
+        { "pt": "Não, o rei foge para h7", "en": "No, the king escapes to h7" },
+        { "pt": "Sim, é mate", "en": "Yes, it is mate" },
+        { "pt": "Não, as pretas capturam a torre", "en": "No, Black captures the rook" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Sem o peão em h7, o rei tem uma casa de fuga. É só xeque. Antes de comemorar um mate, confira as três saídas do adversário.",
+        "en": "Without a pawn on h7, the king has an escape square. It is only check. Before you celebrate a mate, go through the opponent's three ways out."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "R5k1/5ppp/8/8/8/8/r7/6K1 b - - 1 1",
+      "orientation": "w",
+      "text": {
+        "pt": "Outro xeque na fileira 8, e desta vez o rei preto não tem casa. É xeque-mate?",
+        "en": "Another check on the 8th rank, and this time the black king has no square. Is it checkmate?"
+      },
+      "options": [
+        { "pt": "Sim, o rei não tem para onde ir", "en": "Yes, the king has nowhere to go" },
+        { "pt": "Não, as pretas bloqueiam o xeque", "en": "No, Black blocks the check" },
+        { "pt": "Não, a torre preta de a2 captura a torre branca", "en": "No, the black rook on a2 captures the white rook" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A torre preta sobe pela coluna a e captura a torre que dá xeque. Rei sem casa não basta: para ser mate, capturar e bloquear também precisam ser impossíveis.",
+        "en": "The black rook goes up the a-file and captures the checking rook. A king with no square is not enough: for it to be mate, capturing and blocking must be impossible too."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/6Q1/5K2/8/8/8/8/8 b - - 1 1",
+      "orientation": "w",
+      "arrows": ["f6g7"],
+      "text": {
+        "pt": "A dama consegue dar mate encostada no rei, desde que esteja protegida. Aqui a dama em g7 dá xeque e ataca todas as casas em volta do rei preto. Ele não pode capturá-la, porque o rei branco em f6 a protege. Sem saída: mate.",
+        "en": "The queen can give mate right next to the king, as long as she is protected. Here the queen on g7 gives check and attacks every square around the black king. It cannot capture her, because the white king on f6 protects her. No way out: mate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "1Q6/8/8/8/k7/2K5/8/8 w - - 0 1",
+      "solutions": ["Qb4#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto está na borda do tabuleiro e o seu rei está perto. Dê mate em um lance com a dama.",
+        "en": "The black king is on the edge of the board and your king is close. Checkmate in one move with the queen."
+      },
+      "hint": {
+        "pt": "Coloque a dama ao lado do rei preto, numa casa protegida pelo seu rei.",
+        "en": "Put the queen next to the black king, on a square protected by your king."
+      },
+      "wrong": {
+        "Qb5+": {
+          "pt": "Em b5 ninguém protege a dama, e o rei preto a captura.",
+          "en": "On b5 nobody protects the queen, and the black king captures her."
+        },
+        "Qa8+": {
+          "pt": "É xeque, mas o rei foge para b5.",
+          "en": "It is check, but the king escapes to b5."
+        },
+        "Qa7+": {
+          "pt": "É xeque, mas o rei foge para b5.",
+          "en": "It is check, but the king escapes to b5."
+        }
+      },
+      "explain": {
+        "pt": "Mate. Em b4 a dama está protegida pelo rei e tira a3, a5, b3 e b5 do rei preto.",
+        "en": "Checkmate. On b4 the queen is protected by the king and takes a3, a5, b3 and b5 away from the black king."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/6Q1/8/8/8/8/8/6K1 b - - 1 1",
+      "orientation": "w",
+      "text": {
+        "pt": "A dama dá xeque encostada no rei preto. É xeque-mate?",
+        "en": "The queen gives check right next to the black king. Is it checkmate?"
+      },
+      "options": [
+        { "pt": "Sim, o rei não tem casa livre", "en": "Yes, the king has no free square" },
+        { "pt": "Não, o rei captura a dama: ninguém a protege", "en": "No, the king captures the queen: nobody protects her" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A dama está sozinha, e o rei preto simplesmente a captura. Para dar mate de perto, a dama precisa de uma peça que a proteja.",
+        "en": "The queen is on her own, and the black king simply captures her. To give mate up close, the queen needs a piece that protects her."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/8/6K1/8/8/8/8/R7 w - - 0 1",
+      "solutions": ["Ra8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O seu rei tira do rei preto as casas f7, g7 e h7. Dê mate com a torre.",
+        "en": "Your king takes the squares f7, g7 and h7 away from the black king. Checkmate with the rook."
+      },
+      "hint": {
+        "pt": "O rei preto só pode andar pela fileira 8. Ataque essa fileira.",
+        "en": "The black king can only move along the 8th rank. Attack that rank."
+      },
+      "explain": {
+        "pt": "Mate. A torre dá xeque na fileira 8 e o seu rei fecha a fileira 7. Rei e torre trabalhando juntos.",
+        "en": "Checkmate. The rook gives check on the 8th rank and your king closes the 7th rank. King and rook working together."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/8/8/8/1Q6/8/R5K1 w - - 0 1",
+      "solutions": ["Ra8#", "Qb8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Há mais de um xeque aqui, mas nem todo xeque é mate. Dê mate em um lance.",
+        "en": "There is more than one check here, but not every check is mate. Checkmate in one move."
+      },
+      "hint": {
+        "pt": "O rei preto está preso atrás dos peões. O xeque precisa vir pela fileira 8.",
+        "en": "The black king is shut in behind its pawns. The check has to come along the 8th rank."
+      },
+      "wrong": {
+        "Qxf7+": {
+          "pt": "É xeque, mas não é mate: ninguém protege a dama em f7, e o rei preto a captura.",
+          "en": "It is check, but not mate: nobody protects the queen on f7, and the black king captures her."
+        }
+      },
+      "explain": {
+        "pt": "Mate na fileira 8. Tanto a torre em a8 quanto a dama em b8 davam mate. Capturar em f7 era só xeque, e ainda perdia a dama para o rei preto.",
+        "en": "Mate on the 8th rank. Both the rook on a8 and the queen on b8 gave mate. Capturing on f7 was only check, and it lost the queen to the black king as well."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["mateIn1"],
+      "rating": [400, 800],
+      "count": 5,
+      "text": {
+        "pt": "Agora cinco posições de partidas reais. Em cada uma existe um lance que dá mate. Antes de jogar, confira: o rei foge? Alguém captura a sua peça? Alguém bloqueia?",
+        "en": "Now five positions from real games. In each one there is a move that gives mate. Before you play, check: can the king run? Can anything capture your piece? Can anything block?"
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "7k/6pp/8/8/8/8/8/3R2K1 w - - 0 1",
+      "solutions": ["Rd8#"],
+      "verify": "mate",
+      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." },
+      "explain": {
+        "pt": "A torre dá xeque na fileira 8 e os peões pretos prendem o próprio rei.",
+        "en": "The rook gives check on the 8th rank and the black pawns shut in their own king."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/5K2/7k/8/8/8/6Q1 w - - 0 1",
+      "solutions": ["Qg5#"],
+      "verify": "mate",
+      "text": { "pt": "Dê mate em um lance com a dama.", "en": "Checkmate in one move with the queen." },
+      "wrong": {
+        "Qg4+": {
+          "pt": "Em g4 ninguém protege a dama, e o rei preto a captura.",
+          "en": "On g4 nobody protects the queen, and the black king captures her."
+        }
+      },
+      "explain": {
+        "pt": "Em g5 a dama está protegida pelo rei e tira todas as casas do rei preto.",
+        "en": "On g5 the queen is protected by the king and takes every square away from the black king."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "7k/7Q/6K1/8/8/8/8/8 b - - 1 1",
+      "orientation": "w",
+      "text": {
+        "pt": "A dama branca dá xeque. É xeque-mate?",
+        "en": "The white queen gives check. Is it checkmate?"
+      },
+      "options": [
+        { "pt": "Não, o rei captura a dama", "en": "No, the king captures the queen" },
+        { "pt": "Não, o rei foge para g8", "en": "No, the king escapes to g8" },
+        { "pt": "Sim, é mate", "en": "Yes, it is mate" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O rei branco protege a dama, então ela não pode ser capturada. E a dama ataca g8 e g7. Sem saída: mate.",
+        "en": "The white king protects the queen, so she cannot be captured. And the queen attacks g8 and g7. No way out: mate."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "R5k1/5ppp/8/8/8/8/3r4/6K1 b - - 1 1",
+      "orientation": "w",
+      "text": {
+        "pt": "A torre branca dá xeque na fileira 8. É xeque-mate?",
+        "en": "The white rook gives check on the 8th rank. Is it checkmate?"
+      },
+      "options": [
+        { "pt": "Sim, é mate", "en": "Yes, it is mate" },
+        { "pt": "Não, a torre preta bloqueia em d8", "en": "No, the black rook blocks on d8" },
+        { "pt": "Não, o rei foge para h8", "en": "No, the king escapes to h8" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre preta sobe pela coluna d até d8 e fica entre a torre branca e o rei. É só xeque.",
+        "en": "The black rook goes up the d-file to d8 and stands between the white rook and the king. It is only check."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3Q2k1/6pp/8/8/8/8/8/6K1 b - - 1 1",
+      "orientation": "w",
+      "text": {
+        "pt": "A dama branca dá xeque na fileira 8. É xeque-mate?",
+        "en": "The white queen gives check on the 8th rank. Is it checkmate?"
+      },
+      "options": [
+        { "pt": "Não, o rei foge para f7", "en": "No, the king escapes to f7" },
+        { "pt": "Sim, é mate", "en": "Yes, it is mate" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Não há peão em f7, e a dama em d8 não ataca essa casa. O rei escapa por ali.",
+        "en": "There is no pawn on f7, and the queen on d8 does not attack that square. The king escapes that way."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/5pp1/8/8/8/3Q4/2B5/6K1 w - - 0 1",
+      "solutions": ["Qh7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "A dama e o bispo estão na mesma diagonal, apontando para o rei preto. Dê mate em um lance.",
+        "en": "The queen and the bishop are on the same diagonal, aiming at the black king. Checkmate in one move."
+      },
+      "explain": {
+        "pt": "Em h7 a dama dá xeque e o bispo de c2 a protege, então o rei não pode capturá-la. A torre e os peões pretos tiram as casas do próprio rei.",
+        "en": "On h7 the queen gives check and the bishop on c2 protects her, so the king cannot capture her. The black rook and pawns take away their own king's squares."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que é xeque-mate?",
+        "en": "What is checkmate?"
+      },
+      "options": [
+        { "pt": "Qualquer xeque dado pela dama", "en": "Any check given by the queen" },
+        { "pt": "Um xeque sem saída: não dá para fugir, capturar nem bloquear", "en": "A check with no way out: no escape, no capture and no block" },
+        { "pt": "Quando o rei não tem lances, mesmo sem estar em xeque", "en": "When the king has no moves, even without being in check" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Mate é xeque mais nenhuma saída. Rei sem lances e sem xeque é outra coisa, que você vai ver na próxima lição.",
+        "en": "Mate is check plus no way out. A king with no moves and no check is something else, which you will see in the next lesson."
+      }
+    }
+  ]
+}

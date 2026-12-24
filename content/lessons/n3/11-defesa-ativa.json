@@ -1,0 +1,282 @@
+{
+  "id": "n3-11-defesa-ativa",
+  "level": 3,
+  "order": 11,
+  "title": { "pt": "Defesa ativa", "en": "Active defence" },
+  "summary": {
+    "pt": "Defender não é esperar: contra-ataque, troque as peças atacantes, devolva material na hora certa e conheça os recursos de empate.",
+    "en": "Defending is not waiting: counterattack, trade the attacking pieces, return material at the right moment and know the drawing resources."
+  },
+  "minutes": 15,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Quem se defende só com lances passivos perde devagar: o atacante melhora as peças sem ser incomodado. A defesa ativa tem quatro ferramentas. Contra-atacar com uma ameaça maior. Trocar as peças que atacam. Devolver material para acabar com o ataque. E, se a posição já é ruim, buscar o empate: xeque perpétuo, afogamento ou fortaleza.",
+        "en": "Whoever defends only with passive moves loses slowly: the attacker improves their pieces undisturbed. Active defence has four tools. Counterattack with a bigger threat. Trade the attacking pieces. Return material to end the attack. And, if the position is already bad, look for the draw: perpetual check, stalemate or a fortress."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "2rr2k1/5pp1/pp2p2p/4Q3/8/1BN1R2P/Pq3PP1/6K1 w - - 2 23",
+      "arrows": ["c8c3", "b2c3", "e3g3", "e5g7"],
+      "text": {
+        "pt": "As pretas dobraram contra o cavalo de c3 e a dama delas entrou em b2. A reação natural é defender tudo e ficar amarrado. Antes disso, faça a pergunta do defensor ativo: o meu adversário deixou algo fraco? O ponto g7 só tem o rei na defesa, e a dama branca já olha para ele.",
+        "en": "Black has doubled against the c3 knight and their queen has come into b2. The natural reaction is to defend everything and stay tied up. Before that, ask the active defender's question: did my opponent leave something weak? The g7 point has only the king defending it, and the white queen already looks at it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2rr2k1/5pp1/pp2p2p/4Q3/8/1BN1R2P/Pq3PP1/6K1 w - - 2 23",
+      "moves": ["Rg3", "Qc1+", "Kh2"],
+      "text": {
+        "pt": "Contra-ataque: crie uma ameaça de mate em vez de defender o cavalo.",
+        "en": "Counterattack: create a mate threat instead of defending the knight."
+      },
+      "hint": {
+        "pt": "A torre de e3 muda de coluna e aponta para g7.",
+        "en": "The e3 rook switches files and points at g7."
+      },
+      "explain": {
+        "pt": "A ameaça de mate em g7 é mais forte que a pressão sobre c3. As pretas precisam avançar o peão g e a dama branca entra em f6, com ataque ao rei e à torre de d8. Depois do xeque em c1 o rei vai a h2 e nada mudou.",
+        "en": "The mate threat on g7 is stronger than the pressure on c3. Black has to push the g-pawn and the white queen comes in on f6, hitting the king and the d8 rook. After the check on c1 the king steps to h2 and nothing has changed."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Segunda ferramenta: simplificar. Um ataque precisa de peças. Cada peça atacante trocada é uma ameaça a menos, e a troca das damas costuma encerrar o ataque de vez. Quando estiver sob pressão, procure trocas forçadas: um xeque que oferece as damas, uma captura que elimina o cavalo ou o bispo mais perigoso.",
+        "en": "Second tool: simplify. An attack needs pieces. Every attacking piece traded is one threat fewer, and a queen trade usually ends the attack for good. When under pressure, look for forced trades: a check that offers the queens, a capture that removes the most dangerous knight or bishop."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r7/5p2/2p2kp1/1q6/4P1P1/p2R1P2/6KP/Q7 b - - 1 53",
+      "moves": ["Qb2+", "Qxb2+", "axb2"],
+      "text": {
+        "pt": "A dama branca acaba de dar xeque em a1 e também ataca o peão de a3. Responda ao xeque forçando a troca das damas.",
+        "en": "The white queen has just checked on a1 and also attacks the a3 pawn. Answer the check by forcing the queens off."
+      },
+      "hint": {
+        "pt": "Cubra o xeque com a dama, que também dá xeque.",
+        "en": "Block the check with the queen, which gives check too."
+      },
+      "explain": {
+        "pt": "Mover o rei mantinha as damas e o perigo de xeques sem fim. Com as damas fora, o peão de b2, apoiado pela torre, decide a partida.",
+        "en": "Moving the king would keep the queens on and the danger of endless checks. With the queens gone, the b2 pawn, backed by the rook, decides the game."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Terceira ferramenta: devolver material. Quem aceitou um sacrifício tem material sobrando e não precisa ficar com tudo. Devolver uma parte na hora certa elimina a peça atacante principal ou força trocas, e você ainda sai com vantagem. O erro típico é se agarrar a cada peão até levar mate.",
+        "en": "Third tool: return material. Whoever accepted a sacrifice has material to spare and does not need to keep all of it. Returning part of it at the right moment removes the main attacking piece or forces trades, and you still come out ahead. The typical mistake is clinging to every pawn until you get mated."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r5k1/pp3p1p/1np1rBpQ/q7/8/7P/PPP2PP1/3R2K1 b - - 0 1",
+      "solutions": ["Rxf6"],
+      "text": {
+        "pt": "Você tem uma torre e um cavalo contra um bispo, mas as brancas ameaçam mate em g7. Qual é a defesa?",
+        "en": "You have a rook and a knight for a bishop, but White threatens mate on g7. What is the defence?"
+      },
+      "wrong": {
+        "Qe5": {
+          "pt": "Isso segura o mate, mas custa a dama pelo bispo. Há um jeito bem mais barato.",
+          "en": "This stops the mate, but costs the queen for the bishop. There is a much cheaper way."
+        }
+      },
+      "explain": {
+        "pt": "A torre elimina o bispo, a única peça que apoiava a dama. Você devolveu a qualidade, o ataque acabou e ainda sobrou um cavalo a mais.",
+        "en": "The rook removes the bishop, the only piece supporting the queen. You returned the exchange, the attack is over and you are still a knight up."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Quarta ferramenta: os recursos de empate. No xeque perpétuo você dá xeques que o rei não consegue evitar. No afogamento você fica sem lance legal, sem estar em xeque. Na fortaleza você monta uma posição que o lado mais forte não consegue romper. Meio ponto numa posição perdida vale muito, e o adversário que está ganhando costuma relaxar.",
+        "en": "Fourth tool: the drawing resources. In a perpetual check you give checks the king cannot escape. In stalemate you are left with no legal move while not in check. In a fortress you set up a position the stronger side cannot break. Half a point from a lost position is worth a lot, and an opponent who is winning tends to relax."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/pp3p1p/8/8/8/8/q1rQ2PP/7K w - - 0 1",
+      "moves": ["Qg5+", "Kh8", "Qf6+", "Kg8", "Qg5+"],
+      "text": {
+        "pt": "Você tem uma torre a menos, a sua dama está atacada e o mate vem em seguida. O rei preto, porém, perdeu o peão g. Salve a partida.",
+        "en": "You are a rook down, your queen is attacked and mate is coming. The black king, however, has lost its g-pawn. Save the game."
+      },
+      "hint": {
+        "pt": "A dama dá xeque em g5 e depois em f6, sem parar.",
+        "en": "The queen checks on g5 and then on f6, without stopping."
+      },
+      "explain": {
+        "pt": "O rei só tem g8 e h8, e a dama alterna entre g5 e f6. Empate por repetição. Antes de abandonar, olhe sempre para o rei adversário: se ele está aberto, pode haver perpétuo.",
+        "en": "The king only has g8 and h8, and the queen alternates between g5 and f6. Draw by repetition. Before resigning, always look at the enemy king: if it is exposed, there may be a perpetual."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "7k/6pp/8/2b5/2Q5/7p/3q3P/7K w - - 0 1",
+      "solutions": ["Qg8+"],
+      "text": {
+        "pt": "As pretas têm um bispo a mais e ameaçam mate em g2. Repare que o seu rei e o seu peão não têm nenhum lance. Use isso.",
+        "en": "Black is a bishop up and threatens mate on g2. Notice that your king and your pawn have no moves at all. Use that."
+      },
+      "hint": {
+        "pt": "Se a dama branca desaparecer, você não tem lance legal.",
+        "en": "If the white queen disappears, you have no legal move."
+      },
+      "explain": {
+        "pt": "O rei é obrigado a capturar a dama e as brancas ficam afogadas: empate. Quando o seu rei está imóvel, procure entregar com xeque as peças que ainda se mexem.",
+        "en": "The king is forced to capture the queen and White is stalemated: a draw. When your king cannot move, look for ways to give away, with check, the pieces that still can."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/3k1b2/2pBp3/4K3/8/8/8 w - - 0 1",
+      "squares": ["c4", "d5", "e4"],
+      "text": {
+        "pt": "Bispos de cores opostas. As pretas têm dois peões a mais. Elas conseguem ganhar?",
+        "en": "Opposite-coloured bishops. Black is two pawns up. Can Black win?"
+      },
+      "options": [
+        { "pt": "Sim, dois peões passados sempre ganham", "en": "Yes, two passed pawns always win" },
+        { "pt": "Não: o rei e o bispo brancos bloqueiam nas casas brancas, onde o bispo preto não alcança", "en": "No: White's king and bishop blockade on the light squares, which the black bishop cannot reach" },
+        { "pt": "Só se as pretas trocarem os bispos", "en": "Only if Black trades the bishops" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "É uma fortaleza. Os peões pretos só avançam passando por c4 e e4, casas brancas que o bispo e o rei brancos controlam. O bispo preto anda nas casas pretas e não ajuda. As brancas só movem o bispo pela diagonal a2-g8.",
+        "en": "It is a fortress. Black's pawns can only advance through c4 and e4, light squares that White's bishop and king control. The black bishop lives on dark squares and cannot help. White just moves the bishop along the a2-g8 diagonal."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Seu adversário acaba de criar uma ameaça. Qual é a primeira pergunta de quem defende ativamente?",
+        "en": "Your opponent has just made a threat. What is the active defender's first question?"
+      },
+      "options": [
+        { "pt": "Qual peça minha pode recuar para proteger?", "en": "Which of my pieces can retreat to protect?" },
+        { "pt": "Como troco todas as peças o mais rápido possível?", "en": "How do I trade every piece as fast as possible?" },
+        { "pt": "A ameaça é real? E eu tenho uma ameaça igual ou maior?", "en": "Is the threat real? And do I have an equal or bigger threat?" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Primeiro verifique se a ameaça existe mesmo. Depois compare com as suas. Só quando não há contra-ataque você escolhe a defesa, e de preferência uma que melhore a sua posição.",
+        "en": "First check that the threat really exists. Then compare it with yours. Only when there is no counterattack do you choose a defence, preferably one that improves your position."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["defensiveMove"],
+      "rating": [1400, 1900],
+      "count": 5,
+      "text": {
+        "pt": "Cinco posições em que só um lance de defesa resolve. Identifique a ameaça antes de procurar a resposta.",
+        "en": "Five positions where only one defensive move works. Identify the threat before looking for the answer."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "4kb2/5p2/4pBp1/3PP2r/1q3P1P/p1Q5/P2r4/K1R4R b - - 2 34",
+      "moves": ["Qb2+", "Qxb2", "axb2+"],
+      "text": {
+        "pt": "As brancas ofereceram a troca das damas em c3 e o seu rei está exposto. Encontre a simplificação que ganha.",
+        "en": "White has offered a queen trade on c3 and your king is exposed. Find the simplification that wins."
+      },
+      "explain": {
+        "pt": "As damas saem nos seus termos: o peão recaptura com xeque em b2 e ataca a torre de c1.",
+        "en": "The queens come off on your terms: the pawn recaptures with check on b2 and attacks the c1 rook."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/pb3p1p/1q4pQ/2r3N1/8/8/PP3PPP/3R2K1 b - - 0 1",
+      "solutions": ["Rxg5"],
+      "text": {
+        "pt": "Você tem uma torre e um bispo contra um cavalo. As brancas ameaçam mate em h7. Defenda.",
+        "en": "You have a rook and a bishop for a knight. White threatens mate on h7. Defend."
+      },
+      "explain": {
+        "pt": "Devolver a qualidade elimina o cavalo que apoiava a dama. Sobra um bispo a mais e o ataque acabou.",
+        "en": "Returning the exchange removes the knight that supported the queen. You stay a bishop up and the attack is over."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2Q5/5ppk/7p/8/8/7P/6PK/1r2q3 w - - 0 1",
+      "solutions": ["Qf5+"],
+      "text": {
+        "pt": "Uma torre a menos e a dama e a torre pretas prontas para dar mate. Qual lance salva meio ponto?",
+        "en": "A rook down, with Black's queen and rook ready to mate. Which move saves half a point?"
+      },
+      "explain": {
+        "pt": "Xeque perpétuo: com o rei em g8 a dama volta a c8, e se o peão g avança a dama captura em f7 com mais xeques.",
+        "en": "Perpetual check: with the king on g8 the queen returns to c8, and if the g-pawn advances the queen takes on f7 with more checks."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/4K3/8/1Q6/2p5/1k6 b - - 0 1",
+      "solutions": ["Ka1"],
+      "text": {
+        "pt": "Dama contra peão do bispo na sétima. Você está em xeque. Para onde vai o rei?",
+        "en": "Queen against a bishop's pawn on the seventh. You are in check. Where does the king go?"
+      },
+      "explain": {
+        "pt": "No canto, a captura do peão em c2 deixa as pretas afogadas. Indo para c1, o rei bloqueia o próprio peão e dá tempo para o rei branco chegar.",
+        "en": "In the corner, capturing the pawn on c2 leaves Black stalemated. Going to c1, the king blocks its own pawn and gives the white king time to arrive."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b3kr/ppQ4p/2n4p/8/3Pp3/2N5/PPP2PqP/R3K2R w KQ - 0 13",
+      "moves": ["O-O-O", "Qg5+", "Kb1"],
+      "text": {
+        "pt": "A dama preta ataca a torre de h1. Defenda com um lance que também põe uma peça nova no jogo.",
+        "en": "The black queen attacks the h1 rook. Defend with a move that also brings a new piece into play."
+      },
+      "explain": {
+        "pt": "O roque grande defende a torre, coloca o rei em segurança e prepara a torre na coluna g, contra a dama e o rei pretos. A melhor defesa é a que também desenvolve.",
+        "en": "Castling long defends the rook, tucks the king away and prepares a rook on the g-file against Black's queen and king. The best defence is one that also develops."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você aceitou o sacrifício de uma peça e está sob ataque forte. Qual ideia deve estar sempre entre os seus lances candidatos?",
+        "en": "You accepted a piece sacrifice and are under heavy attack. Which idea should always be among your candidate moves?"
+      },
+      "options": [
+        { "pt": "Devolver parte do material para trocar peças ou eliminar o atacante principal", "en": "Returning part of the material to trade pieces or remove the main attacker" },
+        { "pt": "Capturar mais material enquanto dá", "en": "Grabbing more material while you can" },
+        { "pt": "Avançar os peões na frente do rei para ganhar espaço", "en": "Pushing the pawns in front of your king to gain space" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual destes NÃO é um recurso de empate para quem está pior?",
+        "en": "Which of these is NOT a drawing resource for the side that is worse?"
+      },
+      "options": [
+        { "pt": "Xeque perpétuo", "en": "Perpetual check" },
+        { "pt": "Afogamento", "en": "Stalemate" },
+        { "pt": "Evitar todas as trocas de peões", "en": "Avoiding every pawn trade" },
+        { "pt": "Fortaleza", "en": "Fortress" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "É o contrário: quem está com peças a menos quer trocar peões, porque sem peões o adversário não tem o que promover.",
+        "en": "It is the opposite: the side that is pieces down wants to trade pawns, because without pawns the opponent has nothing to promote."
+      }
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "id": "n1-47-blitz-sem-susto",
+  "level": 1,
+  "order": 47,
+  "title": {
+    "pt": "Blitz sem entregar a partida",
+    "en": "Blitz without giving the game away"
+  },
+  "summary": {
+    "pt": "Um método curto para partidas rápidas: segurança, atividade e relógio.",
+    "en": "A short method for fast games: safety, activity and clock."
+  },
+  "minutes": 8,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "No blitz, quase toda partida nesse nível é decidida por uma peça de graça. O método cabe em três perguntas de um segundo. O último lance dele ameaça o quê? O meu lance deixa alguma peça sem defesa? Tenho xeque ou captura bons? Só depois pense em plano.",
+        "en": "In blitz, almost every game at this level is decided by a free piece. The method fits in three one-second questions. What does their last move threaten? Does my move leave a piece undefended? Do I have a good check or capture? Only then think about a plan."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Faltam 40 segundos e você tem uma torre a mais. O que fazer?",
+        "en": "You have 40 seconds left and an extra rook. What do you do?"
+      },
+      "options": [
+        {
+          "pt": "Pensar 15 segundos no lance perfeito",
+          "en": "Think 15 seconds for the perfect move"
+        },
+        {
+          "pt": "Fazer lances seguros e rápidos e trocar peças",
+          "en": "Make quick, safe moves and trade pieces"
+        },
+        {
+          "pt": "Atacar com um sacrifício",
+          "en": "Attack with a sacrifice"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Lance bom e rápido ganha de lance perfeito e atrasado.",
+        "en": "A good quick move beats a perfect late one."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Dois hábitos ajudam muito. Jogue as mesmas aberturas, para gastar pouco nos dez primeiros lances. E pare depois de duas derrotas seguidas: a terceira quase sempre vem da irritação, não do xadrez.",
+        "en": "Two habits help a lot. Play the same openings, so you spend little on the first ten moves. And stop after two losses in a row: the third one almost always comes from irritation, not chess."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "hangingPiece"
+      ],
+      "rating": [
+        600,
+        950
+      ],
+      "count": 6,
+      "text": {
+        "pt": "Treino de velocidade: ache a peça solta. Tente menos de 15 segundos em cada.",
+        "en": "Speed drill: find the loose piece. Try under 15 seconds each."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "mateIn1"
+      ],
+      "rating": [
+        500,
+        850
+      ],
+      "count": 6,
+      "text": {
+        "pt": "Agora mates em um, no mesmo ritmo.",
+        "en": "Now mates in one, at the same pace."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário demorou 30 segundos num lance simples. O que isso muda para você?",
+        "en": "Your opponent spent 30 seconds on a simple move. What does it change for you?"
+      },
+      "options": [
+        {
+          "pt": "Nada: olhe a posição como sempre",
+          "en": "Nothing: look at the position as always"
+        },
+        {
+          "pt": "Ele blefou, jogue rápido",
+          "en": "They are bluffing, play fast"
+        },
+        {
+          "pt": "Ele vai abandonar",
+          "en": "They will resign"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Reagir ao relógio dele em vez do tabuleiro é uma fonte comum de erro.",
+        "en": "Reacting to their clock instead of the board is a common source of mistakes."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r2r2k1/p1R2ppp/5p2/8/4Pq2/3B4/Q1P1K2P/3N4 w - - 0 27",
+      "moves": [
+        "Qxf7+",
+        "Kh8",
+        "Qxg7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Ache rápido: mate em dois.",
+        "en": "Find it fast: mate in two."
+      },
+      "explain": {
+        "pt": "A dama capturou em f7 com xeque e deu mate em g7, apoiada pela torre de c7.",
+        "en": "The queen took on f7 with check and mated on g7, supported by the c7 rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4q3/2p2p1k/p1p2P1p/1p4P1/7Q/2P4P/P4PK1/1r6 w - - 0 30",
+      "moves": [
+        "Qxh6+",
+        "Kg8",
+        "Qg7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois. O peão de f6 ajuda.",
+        "en": "Mate in two. The f6 pawn helps."
+      },
+      "explain": {
+        "pt": "O peão de f6 defende a dama em g7.",
+        "en": "The f6 pawn defends the queen on g7."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual pergunta vem primeiro depois de cada lance do adversário?",
+        "en": "Which question comes first after every opponent move?"
+      },
+      "options": [
+        {
+          "pt": "Qual é o meu plano?",
+          "en": "What is my plan?"
+        },
+        {
+          "pt": "Quanto tempo eu tenho?",
+          "en": "How much time do I have?"
+        },
+        {
+          "pt": "O que esse lance ameaça?",
+          "en": "What does that move threaten?"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Um segundo aqui evita a maior parte das peças entregues.",
+        "en": "One second here prevents most of the pieces you give away."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você perdeu duas seguidas e está irritado. O melhor é:",
+        "en": "You lost two in a row and feel irritated. The best thing is to:"
+      },
+      "options": [
+        {
+          "pt": "Jogar mais uma para recuperar",
+          "en": "Play one more to recover"
+        },
+        {
+          "pt": "Parar e rever uma das partidas",
+          "en": "Stop and review one of the games"
+        },
+        {
+          "pt": "Aumentar o ritmo",
+          "en": "Speed up"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O rating volta. O hábito de jogar irritado custa bem mais.",
+        "en": "The rating comes back. The habit of playing irritated costs far more."
+      }
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "id": "n1-08-mate-em-1-e-2",
+  "level": 1,
+  "order": 8,
+  "title": { "pt": "Mate em 1 e mate em 2", "en": "Mate in 1 and mate in 2" },
+  "summary": {
+    "pt": "Para achar mates, olhe primeiro todos os xeques. Para cada um, pergunte: o rei foge, alguém tapa, alguém captura?",
+    "en": "To find mates, look at every check first. For each one, ask: can the king run, can something block, can something capture?"
+  },
+  "minutes": 12,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O método para achar mate é sempre o mesmo: olhe primeiro todos os xeques, um por um, até os que parecem absurdos. Para cada xeque, faça três perguntas. O rei tem para onde fugir? Alguma peça pode se colocar no meio? Alguma peça pode capturar quem dá o xeque? Se as três respostas forem não, é xeque-mate.",
+        "en": "The method for finding mate is always the same: look at every check first, one by one, even the ones that look absurd. For each check, ask three questions. Can the king run anywhere? Can a piece block? Can a piece capture the checker? If all three answers are no, it is checkmate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r5k1/5ppp/8/8/6Q1/8/1B3PPP/6K1 w - - 0 1",
+      "solutions": ["Qxg7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em um. A dama e o bispo miram a mesma casa.",
+        "en": "Mate in one. The queen and the bishop aim at the same square."
+      },
+      "wrong": {
+        "Qc8+": {
+          "pt": "A torre de a8 captura a dama. Antes de dar o xeque, faça as três perguntas.",
+          "en": "The rook on a8 captures the queen. Before you check, ask the three questions."
+        }
+      },
+      "explain": {
+        "pt": "A dama captura em g7 apoiada pelo bispo de b2. O rei não pode capturá-la e não tem casa livre. Dama encostada no rei e protegida por outra peça: o desenho de mate mais comum.",
+        "en": "The queen captures on g7 backed by the bishop on b2. The king cannot take it and has no free square. A queen right next to the king, protected by another piece: the most common mating picture."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/5pp1/8/7Q/8/3B4/5PPP/6K1 w - - 0 1",
+      "solutions": ["Qh7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Há quatro xeques nesta posição. Só um é mate. Olhe todos antes de jogar.",
+        "en": "There are four checks in this position. Only one is mate. Look at all of them before you move."
+      },
+      "wrong": {
+        "Qh8+": {
+          "pt": "O rei captura a dama: em h8 ninguém a protege.",
+          "en": "The king captures the queen: nothing protects it on h8."
+        },
+        "Qxf7+": {
+          "pt": "A torre captura a dama.",
+          "en": "The rook captures the queen."
+        },
+        "Bh7+": {
+          "pt": "O rei vai a h8 e não há mate.",
+          "en": "The king goes to h8 and there is no mate."
+        }
+      },
+      "explain": {
+        "pt": "Em h7 a dama está protegida pelo bispo de d3, então o rei não pode capturá-la. A casa h8 está atacada pela dama, e f8 está ocupada pela própria torre.",
+        "en": "On h7 the queen is protected by the bishop on d3, so the king cannot take it. The h8 square is attacked by the queen, and f8 is occupied by Black's own rook."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/3b4/8/8/8/5PPP/4R1K1 w - - 0 1",
+      "text": {
+        "pt": "As brancas jogam [Re8+]. É mate?",
+        "en": "White plays [Re8+]. Is it mate?"
+      },
+      "options": [
+        { "pt": "Sim, é o mate do corredor", "en": "Yes, it is a back-rank mate" },
+        { "pt": "Não, o bispo se coloca no meio, em f8", "en": "No, the bishop blocks on f8" },
+        { "pt": "Não, o rei foge para h8", "en": "No, the king escapes to h8" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A segunda pergunta: alguém tapa o xeque? O bispo de d6 recua para f8. Um xeque dado de longe por torre, bispo ou dama pode ser tapado. Xeque de cavalo, nunca.",
+        "en": "The second question: can something block the check? The bishop on d6 drops back to f8. A check given from a distance by a rook, bishop or queen can be blocked. A knight check never can."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6rk/6pp/8/6N1/8/8/5PPP/6K1 w - - 0 1",
+      "solutions": ["Nf7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em um com o cavalo.",
+        "en": "Mate in one with the knight."
+      },
+      "explain": {
+        "pt": "O rei está cercado pelas próprias peças e não tem casa. Xeque de cavalo não pode ser tapado, e ninguém captura em f7. Esse desenho se chama mate sufocado.",
+        "en": "The king is surrounded by its own pieces and has no square. A knight check cannot be blocked, and nothing captures on f7. This picture is called a smothered mate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/8/8/6nq/8/5PPP/5RK1 b - - 0 1",
+      "solutions": ["Qxh2#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Pretas jogam. Mate em um.",
+        "en": "Black to move. Mate in one."
+      },
+      "wrong": {
+        "Qxf2+": {
+          "pt": "A torre captura a dama. Em f2 a dama está defendida pelo cavalo, mas isso não impede a captura.",
+          "en": "The rook captures the queen. On f2 the queen is defended by the knight, but that does not stop the capture."
+        }
+      },
+      "explain": {
+        "pt": "A dama captura em h2 protegida pelo cavalo de g4. A torre de f1 ocupa a única casa por onde o rei fugiria.",
+        "en": "The queen captures on h2 protected by the knight on g4. The rook on f1 occupies the only square the king could run to."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Mate em dois: um xeque que obriga uma única resposta, e depois o mate. Procure xeques que deixem o adversário sem escolha: o rei com uma casa só, ou uma captura obrigatória. Antes de jogar o primeiro lance, veja o mate do segundo na cabeça. Vale entregar qualquer peça, até a dama, se o mate vier em seguida.",
+        "en": "Mate in two: a check that forces a single reply, and then mate. Look for checks that leave your opponent no choice: a king with only one square, or a forced capture. Before you play the first move, see the mate on the second in your head. Any piece is worth giving up, even the queen, if mate follows."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/4bpp1/8/6NQ/8/8/5PPP/6K1 w - - 0 1",
+      "moves": ["Qh7+", "Kf8", "Qh8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois. O primeiro xeque deixa o rei com uma casa só.",
+        "en": "Mate in two. The first check leaves the king with only one square."
+      },
+      "hint": {
+        "pt": "A dama entra em h7 apoiada pelo cavalo.",
+        "en": "The queen lands on h7 backed by the knight."
+      },
+      "explain": {
+        "pt": "Depois do xeque em h7, o rei só tinha f8. Em h8 a dama dá mate: e7 e e8 estão ocupadas por peças pretas, f7 e g7 por peões, e g8 é vigiada pela dama.",
+        "en": "After the check on h7, the king had only f8. On h8 the queen mates: e7 and e8 are occupied by black pieces, f7 and g7 by pawns, and g8 is watched by the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1Q3rk1/4pppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+      "moves": ["Qxf8+", "Kxf8", "Rd8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois com sacrifício. A torre de f8 é a única defensora da última fileira.",
+        "en": "Mate in two with a sacrifice. The rook on f8 is the only defender of the back rank."
+      },
+      "hint": {
+        "pt": "Capture a defensora com xeque, mesmo entregando a dama.",
+        "en": "Capture the defender with check, even though it gives up the queen."
+      },
+      "explain": {
+        "pt": "O rei foi obrigado a capturar a dama, e a torre deu mate na última fileira. O peão de e7 tira do rei a única casa de fuga.",
+        "en": "The king was forced to capture the queen, and the rook mated on the back rank. The e7 pawn takes away the king's only escape square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5r1k/6pp/7N/8/2Q5/8/5PPP/6K1 w - - 0 1",
+      "moves": ["Qg8+", "Rxg8", "Nf7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois. Olhe todos os xeques, até o que entrega a dama.",
+        "en": "Mate in two. Look at every check, even the one that gives up the queen."
+      },
+      "hint": {
+        "pt": "O rei não pode capturar em g8, porque o cavalo de h6 vigia essa casa. Quem captura então?",
+        "en": "The king cannot capture on g8, because the knight on h6 watches that square. So who captures?"
+      },
+      "explain": {
+        "pt": "A torre foi obrigada a capturar a dama e tirou a última casa do próprio rei. O cavalo dá o mate sufocado.",
+        "en": "The rook was forced to capture the queen and took the last square from its own king. The knight delivers the smothered mate."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você achou um xeque que parece mate. O que fazer antes de jogar?",
+        "en": "You found a check that looks like mate. What should you do before playing it?"
+      },
+      "options": [
+        { "pt": "Jogar logo: xeque é sempre bom", "en": "Play it at once: a check is always good" },
+        { "pt": "Conferir as três respostas: fuga do rei, peça no meio, captura", "en": "Check the three answers: king escape, block, capture" },
+        { "pt": "Procurar um lance sem xeque", "en": "Look for a move without check" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Um xeque que não é mate pode simplesmente perder a peça que o deu. As três perguntas levam poucos segundos.",
+        "en": "A check that is not mate can simply lose the piece that gave it. The three questions take only a few seconds."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["mateIn1"],
+      "rating": [600, 1100],
+      "count": 5,
+      "text": {
+        "pt": "Mates em um lance, de partidas reais. Olhe todos os xeques antes de escolher.",
+        "en": "Mates in one move, from real games. Look at every check before you choose."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["mateIn2"],
+      "rating": [600, 1100],
+      "count": 5,
+      "text": {
+        "pt": "Agora mates em dois lances. Procure o xeque que deixa uma única resposta e veja o mate antes de jogar.",
+        "en": "Now mates in two moves. Look for the check that leaves a single reply and see the mate before you play."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "7k/7p/5N2/8/8/8/7P/6RK w - - 0 1",
+      "solutions": ["Rg8#"],
+      "verify": "mate",
+      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5p1p/5BpQ/8/8/8/5PPP/6K1 w - - 0 1",
+      "solutions": ["Qg7#"],
+      "verify": "mate",
+      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/8/8/8/5bPq/5P1P/5RK1 b - - 0 1",
+      "solutions": ["Qg2#"],
+      "verify": "mate",
+      "text": { "pt": "Pretas jogam. Dê mate em um lance.", "en": "Black to move. Checkmate in one move." }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/5ppp/8/3N4/8/6R1/2Q2PPP/6K1 w - - 0 1",
+      "moves": ["Nf6+", "Kh8", "Qxh7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois. Repare que a torre de g3 crava o peão de g7.",
+        "en": "Mate in two. Notice that the rook on g3 pins the g7 pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6rk/6pp/8/5P1Q/8/4R3/5PPP/6K1 w - - 0 1",
+      "moves": ["Qxh7+", "Kxh7", "Rh3#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois, com sacrifício.",
+        "en": "Mate in two, with a sacrifice."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/5n2/8/8/8/5PPP/4Q1K1 w - - 0 1",
+      "text": {
+        "pt": "As brancas jogam [Qe8+]. É mate?",
+        "en": "White plays [Qe8+]. Is it mate?"
+      },
+      "options": [
+        { "pt": "Sim, o rei está preso atrás dos peões", "en": "Yes, the king is stuck behind its pawns" },
+        { "pt": "Não, o rei foge para h8", "en": "No, the king escapes to h8" },
+        { "pt": "Não, o cavalo captura a dama", "en": "No, the knight captures the queen" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A terceira pergunta: alguém captura quem dá o xeque? O cavalo de f6 vigia e8.",
+        "en": "The third question: can something capture the checker? The knight on f6 watches e8."
+      }
+    }
+  ]
+}

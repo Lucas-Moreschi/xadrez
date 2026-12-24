@@ -1,0 +1,211 @@
+{
+  "id": "n2-40-atacar-o-roque-grande",
+  "level": 2,
+  "order": 40,
+  "title": {
+    "pt": "Quando ele roca grande",
+    "en": "When they castle long"
+  },
+  "summary": {
+    "pt": "O roque grande deixa a coluna a e a diagonal até b7 mais frágeis.",
+    "en": "Long castling leaves the a-file and the b7 square more fragile."
+  },
+  "minutes": 9,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "k7/pp1N2pp/5pn1/q2B4/3P2Q1/5PPP/PP2r3/6K1 w - - 0 1",
+      "squares": [
+        "a7",
+        "b7",
+        "c7"
+      ],
+      "text": {
+        "pt": "No roque grande o rei fica em c8 e o peão da torre fica sem defesa. Os alvos são a7, b7 e c7, ou a2, b2 e c2. O método é o de sempre: uma peça entra com xeque, outra apoia. Aqui o bispo de d5 já mira b7.",
+        "en": "After long castling the king is on c8 and the rook pawn has no defender. The targets are a7, b7 and c7, or a2, b2 and c2. The method is the usual one: one piece enters with check, another supports. Here the d5 bishop already aims at b7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2kr3r/1p4pp/p3Np2/q2p4/2n2P2/1PPQ2P1/P5P1/2KRR3 b - - 2 24",
+      "moves": [
+        "Qa3+",
+        "Kb1",
+        "Qb2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Dama em a5, cavalo em c4. Rei branco em c1.",
+        "en": "You play Black. Queen on a5, knight on c4. White king on c1."
+      },
+      "explain": {
+        "pt": "O cavalo de c4 defende a dama em b2.",
+        "en": "The c4 knight defends the queen on b2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "k7/pp1N2pp/5pn1/q2B4/3P2Q1/5PPP/PP2r3/6K1 w - - 1 34",
+      "moves": [
+        "Nb6+",
+        "axb6",
+        "Qc8+",
+        "Ka7",
+        "Qxb7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O peão de a7 pode ser desviado com xeque.",
+        "en": "The a7 pawn can be dragged away with check."
+      },
+      "explain": {
+        "pt": "O peão saiu de a7, o rei ficou exposto e o bispo de d5 apoiou o mate em b7.",
+        "en": "The pawn left a7, the king was exposed and the d5 bishop supported the mate on b7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "Qqkr3r/1p1n1pp1/6np/PB6/4p3/4RP2/2P2P2/R4K2 w - - 2 31",
+      "moves": [
+        "Rc3+",
+        "Nc5",
+        "Rxc5#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "A dama preta em b8 tapa a fuga do próprio rei. Use a coluna c.",
+        "en": "The black queen on b8 blocks her king's escape. Use the c-file."
+      },
+      "explain": {
+        "pt": "O bispo de b5 cobre d7, e a torre fecha a coluna c.",
+        "en": "The b5 bishop covers d7, and the rook closes the c-file."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você rocou grande. Qual lance de rei costuma ser útil logo depois?",
+        "en": "You castled long. Which king move is often useful right after?"
+      },
+      "options": [
+        {
+          "pt": "Para d2",
+          "en": "To d2"
+        },
+        {
+          "pt": "Para b1, defendendo o peão a",
+          "en": "To b1, defending the a-pawn"
+        },
+        {
+          "pt": "Para d1",
+          "en": "To d1"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Em b1 o rei defende a2 e sai da diagonal c1-h6.",
+        "en": "On b1 the king defends a2 and leaves the c1-h6 diagonal."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "queensideAttack"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Ataques contra o roque grande.",
+        "en": "Attacks against the long castle."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "1k1r1bnr/p1p2ppp/2p1p3/1N1q4/Q7/8/PP1PPP1P/R1B1K1R1 w Q - 0 13",
+      "moves": [
+        "Qxa7+",
+        "Kc8",
+        "Qxc7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O cavalo de b5 está pronto. Mate em dois.",
+        "en": "The b5 knight is ready. Mate in two."
+      },
+      "explain": {
+        "pt": "O cavalo defende a dama primeiro em a7 e depois em c7.",
+        "en": "The knight defends the queen first on a7 and then on c7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b1r1k1/ppp2ppp/8/3N4/1n1Q1PP1/q4N1P/2PB4/1K1R1B1R b - - 0 19",
+      "moves": [
+        "Qa2+",
+        "Kc1",
+        "Qxc2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Dama e cavalo contra c2. Mate em dois.",
+        "en": "You play Black. Queen and knight against c2. Mate in two."
+      },
+      "explain": {
+        "pt": "O cavalo de b4 defende a dama em a2 e em c2.",
+        "en": "The b4 knight defends the queen on a2 and on c2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1nkr1b1r/Qq4p1/1Ppp1n2/4pP2/4P3/2N1B2p/6PP/R4RK1 w - - 0 27",
+      "moves": [
+        "Qxb7+",
+        "Kxb7",
+        "Ra7+",
+        "Kc8",
+        "Rc7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "As damas estão frente a frente. O peão de b6 cobre a7 e c7.",
+        "en": "The queens face each other. The b6 pawn covers a7 and c7."
+      },
+      "explain": {
+        "pt": "Depois da troca, a torre entrou em a7 com xeque e deu mate em c7.",
+        "en": "After the trade, the rook entered on a7 with check and mated on c7."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que a dama em a2 com xeque nem sempre é mate?",
+        "en": "Why is a queen check on a2 not always mate?"
+      },
+      "options": [
+        {
+          "pt": "O rei pode fugir por c1",
+          "en": "The king can run to c1"
+        },
+        {
+          "pt": "A dama não alcança o rei",
+          "en": "The queen does not reach the king"
+        },
+        {
+          "pt": "O peão b captura",
+          "en": "The b-pawn captures"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Por isso você precisa de uma segunda peça mirando c2 ou b2.",
+        "en": "That is why you need a second piece aiming at c2 or b2."
+      }
+    }
+  ]
+}

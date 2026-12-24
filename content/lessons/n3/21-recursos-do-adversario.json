@@ -1,0 +1,224 @@
+{
+  "id": "n3-21-recursos-do-adversario",
+  "level": 3,
+  "order": 21,
+  "title": {
+    "pt": "O que ele responde?",
+    "en": "What will they answer?"
+  },
+  "summary": {
+    "pt": "A maioria dos cálculos falha num lance do adversário que você não viu. Treine a procurar esse lance.",
+    "en": "Most calculations fail because of an opponent's move you did not see. Train yourself to look for it."
+  },
+  "minutes": 12,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Depois de achar um lance bom, faça uma pergunta a mais: se eu fosse ele, qual seria o lance mais chato? Procure primeiro os xeques dele, depois as capturas, depois as ameaças maiores do que a sua. Se nenhum funciona, jogue. Esse filtro custa dez segundos e evita a maior parte dos desastres.",
+        "en": "After finding a good move, ask one more question: if I were them, what would be the most annoying move? Look first at their checks, then captures, then threats bigger than yours. If none works, play. This filter costs ten seconds and prevents most disasters."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/1p2b1pp/pn2pp2/8/4P3/1NQ1P3/qB4PP/5RK1 w - - 0 1",
+      "moves": [
+        "Ra1",
+        "Na4",
+        "Rxa2",
+        "Nxc3",
+        "Bxc3"
+      ],
+      "text": {
+        "pt": "Prenda a dama preta. Ela tem um truque: conte até o fim.",
+        "en": "Trap the black queen. It has a trick: count to the end."
+      },
+      "explain": {
+        "pt": "O cavalo atacou a sua dama, mas você capturou a dele primeiro e ainda recapturou o cavalo.",
+        "en": "The knight attacked your queen, but you took theirs first and then recaptured the knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6pk/R3r3/5p2/4b3/1P5P/P4R1K/4rB2 b - - 0 1",
+      "moves": [
+        "Rxf1",
+        "Rxf1",
+        "Rxa6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A sua torre de e6 está atacada. Capturar já é o melhor?",
+        "en": "You play Black. Your rook on e6 is attacked. Is capturing at once best?"
+      },
+      "explain": {
+        "pt": "Primeiro você eliminou o bispo que defendia a6. Depois, a torre de a6 ficou solta.",
+        "en": "First you removed the bishop that defended a6. Then the rook on a6 was loose."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r5/p2R1pkp/2P3p1/8/8/5QP1/q4P1P/7K w - - 0 1",
+      "moves": [
+        "Qc3+",
+        "Kg8",
+        "c7",
+        "Qb1+",
+        "Kg2"
+      ],
+      "text": {
+        "pt": "A dama preta dá xeque se você avançar já. Prepare o avanço.",
+        "en": "The black queen gives check if you push at once. Prepare the push."
+      },
+      "explain": {
+        "pt": "Com a dama em c3, o xeque existe, mas não leva a nada.",
+        "en": "With the queen on c3 the check is still there, but it leads nowhere."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/B2P1r2/6pp/1P6/8/8/2p1q1PP/4R2K w - - 0 1",
+      "moves": [
+        "d8=Q+",
+        "Kh7",
+        "Rxe2",
+        "c1=Q+",
+        "Bg1"
+      ],
+      "text": {
+        "pt": "Os dois lados promovem. Quem está preparado para o xeque?",
+        "en": "Both sides promote. Who is ready for the check?"
+      },
+      "explain": {
+        "pt": "O bispo volta a g1 e cobre o rei. Se você não visse isso, não jogaria a linha.",
+        "en": "The bishop returns to g1 and covers the king. Without seeing that, you would not play the line."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você calculou uma linha que ganha uma torre. O que falta antes de jogar?",
+        "en": "You calculated a line that wins a rook. What is left before playing?"
+      },
+      "options": [
+        {
+          "pt": "Nada, jogar rápido",
+          "en": "Nothing, play fast"
+        },
+        {
+          "pt": "Procurar um lance ainda mais bonito",
+          "en": "Look for an even prettier move"
+        },
+        {
+          "pt": "Procurar, na posição final, os xeques e as capturas dele",
+          "en": "Look, in the final position, for their checks and captures"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O erro mais comum é parar um lance antes.",
+        "en": "The most common mistake is stopping one move too early."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "intermezzo",
+        "defensiveMove"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Há sempre um lance no meio. Não responda no automático.",
+        "en": "There is always a move in between. Do not reply on autopilot."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "3r2k1/5pp1/7p/1q3P2/p2p2P1/4RQ1P/7K/3R4 b - - 0 1",
+      "moves": [
+        "Qb8+",
+        "Kg1",
+        "dxe3",
+        "Rxd8+",
+        "Qxd8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A sua torre está solta. Tome a torre branca sem perder a sua.",
+        "en": "You play Black. Your rook is loose. Take the white rook without losing yours."
+      },
+      "explain": {
+        "pt": "O xeque levou a dama para a defesa da oitava fileira.",
+        "en": "The check brought the queen to defend the eighth rank."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1k6/pp2Q3/5p2/4pP2/1n2P3/1q6/1PN1KP2/5R2 b - - 0 1",
+      "moves": [
+        "Qd3+",
+        "Ke1",
+        "Nxc2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Antes de capturar, um xeque.",
+        "en": "You play Black. Before capturing, a check."
+      },
+      "explain": {
+        "pt": "O xeque levou o rei para uma casa sem saída.",
+        "en": "The check drove the king to a square with no escape."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r3r1k/6p1/4Qq1p/8/pp1P1N1P/6P1/P7/5R1K w - - 0 1",
+      "moves": [
+        "Ng6+",
+        "Qxg6",
+        "Rxf8+",
+        "Rxf8",
+        "Qxg6"
+      ],
+      "text": {
+        "pt": "As damas estão frente a frente. Não troque ainda.",
+        "en": "The queens face each other. Do not trade yet."
+      },
+      "explain": {
+        "pt": "O cavalo desviou a dama e abriu a coluna f.",
+        "en": "The knight lured the queen away and opened the f-file."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Em que ordem procurar as respostas do adversário?",
+        "en": "In what order should you look for the opponent's replies?"
+      },
+      "options": [
+        {
+          "pt": "Xeques, capturas, ameaças",
+          "en": "Checks, captures, threats"
+        },
+        {
+          "pt": "Ameaças, capturas, xeques",
+          "en": "Threats, captures, checks"
+        },
+        {
+          "pt": "A primeira que aparecer",
+          "en": "The first one you see"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Dos mais forçados para os menos forçados.",
+        "en": "From the most forcing to the least forcing."
+      }
+    }
+  ]
+}

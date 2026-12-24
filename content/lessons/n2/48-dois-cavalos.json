@@ -1,0 +1,214 @@
+{
+  "id": "n2-48-dois-cavalos",
+  "level": 2,
+  "order": 48,
+  "title": {
+    "pt": "Dois Cavalos: quando ele ataca f7 cedo",
+    "en": "Two Knights: the early attack on f7"
+  },
+  "summary": {
+    "pt": "O salto do cavalo a g5 assusta. Aprenda a defesa certa e o castigo da errada.",
+    "en": "The knight jump to g5 is scary. Learn the right defense and the punishment of the wrong one."
+  },
+  "minutes": 10,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 1",
+      "arrows": [
+        "g5f7",
+        "c4f7"
+      ],
+      "text": {
+        "pt": "Na Italiana com o cavalo em f6, as brancas podem saltar para g5 e atacar f7 com duas peças. A defesa é o peão a d5. Depois da captura, muita gente recaptura com o cavalo. É aí que mora o perigo.",
+        "en": "In the Italian with the knight on f6, White can jump to g5 and hit f7 with two pieces. The defense is the pawn to d5. After the capture, many people recapture with the knight. That is where the danger lies."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 1",
+      "moves": [
+        "d5",
+        "exd5",
+        "Na5",
+        "Bb5+",
+        "c6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. A defesa principal: feche a diagonal, ataque o bispo com o cavalo e, no xeque, ofereça um peão.",
+        "en": "You play Black. The main defense: close the diagonal, attack the bishop with the knight and, on the check, offer a pawn."
+      },
+      "explain": {
+        "pt": "Você entrega um peão e, em troca, ganha tempo atacando as peças brancas.",
+        "en": "You give a pawn and in return gain time attacking the white pieces."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 1",
+      "moves": [
+        "Nxf7",
+        "Kxf7",
+        "Qf3+",
+        "Ke6",
+        "Nc3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Agora de brancas: as pretas recapturaram em d5 com o cavalo. É o Ataque Fígado Frito. Sacrifique, dê xeque e traga reforço.",
+        "en": "Now as White: Black recaptured on d5 with the knight. This is the Fried Liver Attack. Sacrifice, check and bring reinforcements."
+      },
+      "explain": {
+        "pt": "O rei precisa ficar em e6 para defender o cavalo de d5, no meio do tabuleiro, com três peças em cima dele.",
+        "en": "The king must stay on e6 to defend the d5 knight, in the middle of the board, with three pieces on it."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que o rei vai para e6 em vez de voltar para g8?",
+        "en": "Why does the king go to e6 instead of back to g8?"
+      },
+      "options": [
+        {
+          "pt": "Porque g8 está ocupada",
+          "en": "Because g8 is occupied"
+        },
+        {
+          "pt": "Porque senão o cavalo de d5 cai com xeque",
+          "en": "Because otherwise the d5 knight falls with check"
+        },
+        {
+          "pt": "Porque em e6 ele fica seguro",
+          "en": "Because e6 is safe"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Se o rei recua, o bispo captura em d5 com xeque, e a dama em f3 apoia.",
+        "en": "If the king steps back, the bishop takes on d5 with check, supported by the queen on f3."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Na defesa principal você fica com um peão a menos. Qual é a compensação?",
+        "en": "In the main defense you end up a pawn down. What is the compensation?"
+      },
+      "options": [
+        {
+          "pt": "Nenhuma, é só para não levar mate",
+          "en": "None, it is only to avoid mate"
+        },
+        {
+          "pt": "Peças ativas e lances de ataque ganhos sobre o cavalo e o bispo brancos",
+          "en": "Active pieces and tempi gained on the white knight and bishop"
+        },
+        {
+          "pt": "A troca das damas",
+          "en": "The queen trade"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "As peças brancas andam várias vezes enquanto as suas se desenvolvem.",
+        "en": "The white pieces move several times while yours develop."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 1",
+      "moves": [
+        "Nf6",
+        "Ng5",
+        "d5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Desenvolva o cavalo para f6. Quando vier o salto a g5, feche a diagonal do bispo.",
+        "en": "You play Black. Develop the knight to f6. When the jump to g5 comes, close the bishop's diagonal."
+      },
+      "explain": {
+        "pt": "O peão fecha a linha c4-f7 e abre a sua diagonal c8-h3.",
+        "en": "The pawn closes the c4-f7 line and opens your c8-h3 diagonal."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkb1r/ppp2ppp/2n2n2/3Pp1N1/2B5/8/PPPP1PPP/RNBQK2R b KQkq - 0 1",
+      "text": {
+        "pt": "As brancas capturaram em d5. Qual é a resposta mais segura?",
+        "en": "White captured on d5. What is the safest answer?"
+      },
+      "options": [
+        {
+          "pt": "Capturar em d5 com o cavalo",
+          "en": "Take on d5 with the knight"
+        },
+        {
+          "pt": "Cavalo de c6 para a5, atacando o bispo",
+          "en": "Knight from c6 to a5, hitting the bishop"
+        },
+        {
+          "pt": "Rocar",
+          "en": "Castle"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Recapturar com o cavalo permite o sacrifício em f7.",
+        "en": "Recapturing with the knight allows the sacrifice on f7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkb1r/pp3ppp/2P2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R b KQkq - 0 1",
+      "moves": [
+        "bxc6",
+        "Be2",
+        "h6",
+        "Nf3",
+        "e4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Recapture em c6 e ganhe tempos: primeiro no cavalo, depois com o peão e.",
+        "en": "You play Black. Recapture on c6 and gain time: first on the knight, then with the e-pawn."
+      },
+      "explain": {
+        "pt": "As peças brancas recuam enquanto os seus peões avançam.",
+        "en": "The white pieces retreat while your pawns advance."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está de pretas e não quer nada disso. Qual desenvolvimento evita o salto a g5?",
+        "en": "You are Black and want none of this. Which development avoids the g5 jump?"
+      },
+      "options": [
+        {
+          "pt": "Bispo para c5 antes do cavalo em f6",
+          "en": "Bishop to c5 before the knight goes to f6"
+        },
+        {
+          "pt": "Peão para a6",
+          "en": "Pawn to a6"
+        },
+        {
+          "pt": "Cavalo para h6",
+          "en": "Knight to h6"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Com o cavalo ainda em g8, a dama preta em d8 controla g5 e captura quem saltar para lá.",
+        "en": "With the knight still on g8, the black queen on d8 controls g5 and captures whoever jumps there."
+      }
+    }
+  ]
+}

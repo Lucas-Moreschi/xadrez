@@ -1,0 +1,194 @@
+{
+  "id": "n2-38-descoberta-com-xeque",
+  "level": 2,
+  "order": 38,
+  "title": {
+    "pt": "A peça da frente dá xeque",
+    "en": "The front piece gives check"
+  },
+  "summary": {
+    "pt": "Um xeque que abre uma linha atrás ganha o que estiver no fim dela.",
+    "en": "A check that opens a line behind it wins whatever is at the end."
+  },
+  "minutes": 10,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2k1r1n1/p4p1p/2p5/2p1bb2/3P4/1P6/P2P1PPP/RN2R1K1 b - - 0 1",
+      "arrows": [
+        "e5h2",
+        "e8e1"
+      ],
+      "text": {
+        "pt": "Olhe a coluna e: torre preta em e8, bispo preto em e5, torre branca em e1. O bispo está no meio. Se ele sair com xeque, o adversário cuida do rei e a sua torre captura. O sacrifício do bispo em h2 custa pouco.",
+        "en": "Look at the e-file: black rook on e8, black bishop on e5, white rook on e1. The bishop is in between. If it leaves with check, the opponent handles the king and your rook captures. The bishop sacrifice on h2 costs little."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2k1r1n1/p4p1p/2p5/2p1bb2/3P4/1P6/P2P1PPP/RN2R1K1 b - - 0 16",
+      "moves": [
+        "Bxh2+",
+        "Kxh2",
+        "Rxe1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Tire o bispo com xeque.",
+        "en": "You play Black. Move the bishop with check."
+      },
+      "explain": {
+        "pt": "Bispo por torre e peão, e a torre em e1 ficou ativa.",
+        "en": "Bishop for rook and pawn, and the rook on e1 is active."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/1pp2pp1/p2p3p/q2P4/P2QN1b1/4PN2/B1R2KP1/8 w - - 0 24",
+      "moves": [
+        "Nf6+",
+        "gxf6",
+        "Qxg4+"
+      ],
+      "text": {
+        "pt": "A dama branca está em d4 e o bispo preto em g4. Quem está no meio?",
+        "en": "The white queen is on d4 and the black bishop on g4. Who is in between?"
+      },
+      "explain": {
+        "pt": "O cavalo saiu de e4 com xeque e abriu a fileira 4.",
+        "en": "The knight left e4 with check and opened the 4th rank."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/pp4p1/1q3p1p/3pr3/3Nn3/P1P2P1P/1P4P1/1R1QRK2 b - - 0 24",
+      "moves": [
+        "Ng3+",
+        "Kf2",
+        "Rxe1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Duas torres suas na coluna e, com um cavalo na frente.",
+        "en": "You play Black. Two of your rooks on the e-file, with a knight in front."
+      },
+      "explain": {
+        "pt": "O cavalo deu xeque em g3, e a dama branca caiu em e1.",
+        "en": "The knight checked from g3, and the white queen fell on e1."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "4r1k1/pp4p1/1q3p1p/3pr3/3Nn3/P1P2P1P/1P4P1/1R1QRK2 b - - 0 1",
+      "answer": [
+        "g3",
+        "d2"
+      ],
+      "text": {
+        "pt": "Toque nas duas casas de onde o cavalo de e4 daria xeque ao rei de f1.",
+        "en": "Tap the two squares from which the e4 knight would check the king on f1."
+      },
+      "explain": {
+        "pt": "De d2 e de g3 o cavalo ataca f1. Escolha a que ele não pode capturar de graça.",
+        "en": "From d2 and g3 the knight attacks f1. Choose the one where it cannot simply be captured."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "discoveredAttack"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Procure a sua peça que está no meio do caminho.",
+        "en": "Look for your own piece standing in the way."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "2k3r1/ppp5/4N3/5p2/3P2bb/1PN1P3/PBP5/5KR1 b - - 0 30",
+      "moves": [
+        "Bh3+",
+        "Ke2",
+        "Rxg1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Torre em g8, torre branca em g1. Libere a coluna com xeque.",
+        "en": "You play Black. Rook on g8, white rook on g1. Clear the file with check."
+      },
+      "explain": {
+        "pt": "O bispo foi para h3 com xeque, e a torre de g1 caiu.",
+        "en": "The bishop went to h3 with check, and the g1 rook fell."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r2k1/5pp1/p2bpn1p/4B3/P1P5/1R1B1Q1P/q4PPK/8 w - - 1 32",
+      "moves": [
+        "Bxd6",
+        "Qxb3",
+        "Bh7+",
+        "Kxh7",
+        "Qxb3"
+      ],
+      "text": {
+        "pt": "Primeiro troque em d6. Depois veja o que o bispo de d3 esconde.",
+        "en": "First trade on d6. Then see what the d3 bishop is hiding."
+      },
+      "explain": {
+        "pt": "O bispo saiu com xeque em h7, e a dama de f3 capturou em b3 pela fileira.",
+        "en": "The bishop left with check on h7, and the f3 queen took on b3 along the rank."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r2k2/8/4b2p/1Pb1N1p1/4Q3/4p1P1/3BP2P/2R3K1 b - - 0 29",
+      "moves": [
+        "exd2+",
+        "Rxc5",
+        "d1=Q+",
+        "Kf2",
+        "Rxc5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O seu peão de e3 tapa o bispo de c5. Capture com ele.",
+        "en": "You play Black. Your e3 pawn blocks the c5 bishop. Capture with it."
+      },
+      "explain": {
+        "pt": "O peão capturou com xeque descoberto e ainda promoveu.",
+        "en": "The pawn captured with a discovered check and then promoted."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "A peça da frente sai sem dar xeque. O que muda?",
+        "en": "The front piece leaves without giving check. What changes?"
+      },
+      "options": [
+        {
+          "pt": "Nada",
+          "en": "Nothing"
+        },
+        {
+          "pt": "A linha não abre",
+          "en": "The line does not open"
+        },
+        {
+          "pt": "O adversário tem um lance para salvar a peça atacada",
+          "en": "The opponent has a move to save the attacked piece"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Sem xeque, ela precisa criar outra ameaça tão grande quanto.",
+        "en": "Without check, it must create another threat just as big."
+      }
+    }
+  ]
+}

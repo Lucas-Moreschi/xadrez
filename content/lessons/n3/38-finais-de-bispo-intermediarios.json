@@ -1,0 +1,199 @@
+{
+  "id": "n3-38-finais-de-bispo-intermediarios",
+  "level": 3,
+  "order": 38,
+  "title": {
+    "pt": "Finais de bispo: rei, corrida e alavanca",
+    "en": "Bishop endings: king, race and lever"
+  },
+  "summary": {
+    "pt": "Conte tempos, sobrecarregue o bispo com dois peões e use o rei como peça principal.",
+    "en": "Count tempi, overload the bishop with two pawns and use the king as your main piece."
+  },
+  "minutes": 12,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Um bispo segura um peão passado com facilidade. Dois peões distantes, não: ele precisaria estar em duas diagonais. É o princípio das duas fraquezas em miniatura. Procure criar o segundo peão passado, mesmo que custe outro peão.",
+        "en": "A bishop easily holds one passed pawn. Two distant pawns, no: it would have to be on two diagonals. It is the principle of two weaknesses in miniature. Try to create the second passed pawn, even at the cost of another pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6p1/pK4Pp/4k3/P7/8/2Bp4/8 b - - 8 48",
+      "moves": [
+        "h5",
+        "Bd1",
+        "h4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O bispo já vigia d1. Que segundo peão corre?",
+        "en": "You play Black. The bishop already watches d1. Which second pawn runs?"
+      },
+      "explain": {
+        "pt": "O bispo não segura d1 e o peão h ao mesmo tempo.",
+        "en": "The bishop cannot hold d1 and the h-pawn at the same time."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4k3/8/2bPBp2/pp6/5P2/2K5/P7/8 w - - 0 33",
+      "moves": [
+        "Kd4",
+        "Bg2",
+        "Kc5"
+      ],
+      "text": {
+        "pt": "O rei branco decide. Para onde ele vai?",
+        "en": "The white king decides. Where does it go?"
+      },
+      "explain": {
+        "pt": "O peão de d6 e o seu bispo prendem o rei preto, enquanto o seu entra pelo lado da dama.",
+        "en": "The d6 pawn and your bishop tie down the black king while yours enters on the queenside."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7k/1p6/4KP2/6Pp/8/4p3/7P/3b4 w - - 2 57",
+      "moves": [
+        "f7",
+        "Kg7",
+        "Ke7",
+        "Kg6",
+        "f8=Q"
+      ],
+      "text": {
+        "pt": "Rei preto no canto. Promova com o rei ajudando.",
+        "en": "Black king in the corner. Promote with your king's help."
+      },
+      "explain": {
+        "pt": "De e7 o rei cobre f8, e o peão passa.",
+        "en": "From e7 the king covers f8, and the pawn goes through."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O seu bispo segura um peão passado do adversário. O que mais ameaça você?",
+        "en": "Your bishop is holding an enemy passed pawn. What threatens you most?"
+      },
+      "options": [
+        {
+          "pt": "Um segundo peão passado longe do primeiro",
+          "en": "A second passed pawn far from the first"
+        },
+        {
+          "pt": "Um peão passado bloqueado",
+          "en": "A blocked passed pawn"
+        },
+        {
+          "pt": "A troca de peões",
+          "en": "Pawn trades"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O bispo não consegue vigiar as duas promoções.",
+        "en": "The bishop cannot watch both promotions."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "bishopEndgame"
+      ],
+      "rating": [
+        1450,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de bispo.",
+        "en": "Bishop endings."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/k5pp/8/1K6/2pb4/2Bp4/4p1PP/8 w - - 2 49",
+      "moves": [
+        "Bxd4+",
+        "Kb7",
+        "Bc3"
+      ],
+      "text": {
+        "pt": "Capture com xeque e depois controle a promoção.",
+        "en": "Capture with check and then control the promotion."
+      },
+      "explain": {
+        "pt": "De c3 o bispo cobre e1, e d2 também.",
+        "en": "From c3 the bishop covers e1, and d2 as well."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/4k3/8/p3Kpp1/4p1p1/1B4P1/7P/8 b - - 15 54",
+      "moves": [
+        "e3",
+        "Bc4",
+        "a4",
+        "Kd4",
+        "f4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Você tem peões nas duas alas. Use os dois lados.",
+        "en": "You play Black. You have pawns on both wings. Use both sides."
+      },
+      "explain": {
+        "pt": "O bispo branco correu de um lado para o outro e não deu conta.",
+        "en": "The white bishop ran from side to side and could not cope."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5p2/6p1/4P3/4P3/4K1kp/4B3/8 b - - 1 48",
+      "moves": [
+        "g5",
+        "e6",
+        "fxe6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco e o bispo estão presos perto do seu peão h. Avance.",
+        "en": "You play Black. The white king and bishop are tied to your h-pawn. Push."
+      },
+      "explain": {
+        "pt": "Você tem lances de sobra, e as brancas gastaram os delas.",
+        "en": "You have spare moves, and White has run out of useful ones."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Bispos da mesma cor, peão passado seu. Onde o rei defensor segura melhor?",
+        "en": "Same-colored bishops, your passed pawn. Where does the defending king hold best?"
+      },
+      "options": [
+        {
+          "pt": "Atrás do peão",
+          "en": "Behind the pawn"
+        },
+        {
+          "pt": "Na frente do peão, numa casa que o seu bispo não ataca",
+          "en": "In front of the pawn, on a square your bishop does not attack"
+        },
+        {
+          "pt": "Ao lado do próprio bispo",
+          "en": "Next to its own bishop"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Dali ninguém o expulsa.",
+        "en": "Nobody can drive it away from there."
+      }
+    }
+  ]
+}

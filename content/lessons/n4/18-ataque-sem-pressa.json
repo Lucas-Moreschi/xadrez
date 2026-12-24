@@ -1,0 +1,243 @@
+{
+  "id": "n4-18-ataque-sem-pressa",
+  "level": 4,
+  "order": 18,
+  "title": {
+    "pt": "Atacar sem pressa",
+    "en": "Attacking without haste"
+  },
+  "summary": {
+    "pt": "No nível alto, o ataque vence com lances calmos no meio dos golpes. Calcule a ameaça, não só o xeque.",
+    "en": "At a high level, attacks win with quiet moves among the blows. Calculate the threat, not only the check."
+  },
+  "minutes": 15,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Pergunte em cada posição de ataque: se fosse a minha vez de novo, eu daria mate? Se sim, talvez não precise de xeque agora. Um lance calmo é bom quando a ameaça é real, quando o adversário não tem xeque nem troca que alivie, e quando as peças dele estão longe.",
+        "en": "Ask in every attacking position: if it were my turn again, would I give mate? If so, you may not need a check now. A quiet move is good when the threat is real, when your opponent has no check or trade to relieve the pressure, and when their pieces are far away."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2q3k1/4Q1p1/p3p3/1p1pP1P1/3P4/1P2B3/2r2PK1/8 w - - 0 1",
+      "moves": [
+        "g6",
+        "Rc7",
+        "Qh4",
+        "Kf8",
+        "Qh8+",
+        "Ke7",
+        "Qxg7+"
+      ],
+      "text": {
+        "pt": "Aperte o rei com um peão.",
+        "en": "Squeeze the king with a pawn."
+      },
+      "explain": {
+        "pt": "O peão de g6 tirou f7 e h7. A dama entrou pela coluna h.",
+        "en": "The g6 pawn took away f7 and h7. The queen came in along the h-file."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5r2/r4p1k/2p1b1pp/3pQ3/4PN2/3B2RP/2P3PK/4q3 w - - 0 1",
+      "moves": [
+        "Nh5",
+        "Rg8",
+        "Nf6+"
+      ],
+      "text": {
+        "pt": "A dama domina a diagonal. Traga o cavalo.",
+        "en": "The queen rules the diagonal. Bring the knight."
+      },
+      "explain": {
+        "pt": "A ameaça de mate em g7 forçou a torre, e o cavalo ganhou material com xeque.",
+        "en": "The mate threat on g7 forced the rook, and the knight won material with check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b4k/pp2qBp1/4P1Qp/2pn4/3n4/8/P5PP/3R1R1K w - - 0 1",
+      "moves": [
+        "Bg8",
+        "Kxg8",
+        "Rf7",
+        "Qf6",
+        "Rxf6"
+      ],
+      "text": {
+        "pt": "O bispo atrapalha a sua torre. Desocupe a coluna com ameaça.",
+        "en": "Your bishop is in your rook's way. Vacate the file with a threat."
+      },
+      "explain": {
+        "pt": "O bispo saiu ameaçando mate em h7, e a torre ocupou f7.",
+        "en": "The bishop left threatening mate on h7, and the rook took over f7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r5k1/p4q1p/6p1/3r4/3bPp2/1P3K2/P1Q1B1PP/R6R b - - 0 1",
+      "moves": [
+        "g5",
+        "g4",
+        "fxg3+",
+        "Kg2",
+        "Qf2+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está em f3. A sua torre está atacada: continue o ataque.",
+        "en": "You play Black. The white king is on f3. Your rook is attacked: keep attacking."
+      },
+      "explain": {
+        "pt": "O avanço ameaçava abrir a posição do rei, e a captura en passant fez isso.",
+        "en": "The push threatened to open up the king, and the en passant capture did just that."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2qrB1k/p7/1pn1Bp2/2p3p1/3pP2n/P2P4/2P2PP1/Q3K2R w K - 0 1",
+      "moves": [
+        "Rxh4+",
+        "gxh4",
+        "Qc1",
+        "Rxe6",
+        "Qh6+",
+        "Kg8",
+        "Qg7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Sacrifique e depois traga a dama do canto.",
+        "en": "Sacrifice, and then bring the queen from the corner."
+      },
+      "explain": {
+        "pt": "O lance calmo [Qc1] venceu: nada impede a dama de chegar a h6.",
+        "en": "The quiet [Qc1] won: nothing stops the queen from reaching h6."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/pp1r1ppp/8/8/4B3/NP2QPPq/P6P/R5K1 b - - 0 1",
+      "moves": [
+        "Red8",
+        "Re1",
+        "Rd2",
+        "Re2",
+        "Rd1+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Dobre as torres na coluna d.",
+        "en": "You play Black. Double the rooks on the d-file."
+      },
+      "explain": {
+        "pt": "A torre chegou à primeira fileira sem um único sacrifício.",
+        "en": "The rook reached the first rank without a single sacrifice."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "quietMove",
+        "kingsideAttack"
+      ],
+      "rating": [
+        1800,
+        2400
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Procure a ameaça mais forte, mesmo sem xeque.",
+        "en": "Look for the strongest threat, even without check."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/2R1Qppk/3B2rp/8/p1N5/P7/P5r1/6nK b - - 0 1",
+      "moves": [
+        "Nf3",
+        "Qe3",
+        "Rg1+",
+        "Qxg1",
+        "Rxg1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Monte o mate árabe.",
+        "en": "You play Black. Build the Arabian mate."
+      },
+      "explain": {
+        "pt": "O cavalo em f3 protege g1 e h2.",
+        "en": "The knight on f3 protects g1 and h2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r1rk1/pp3pp1/2p1p2B/4b3/1Pq5/2P2P2/PK4Q1/2R2R2 w - - 0 1",
+      "moves": [
+        "Bxg7",
+        "Bxg7",
+        "Rg1",
+        "Rd2+",
+        "Qxd2"
+      ],
+      "text": {
+        "pt": "Abra a coluna g e use-a.",
+        "en": "Open the g-file and use it."
+      },
+      "explain": {
+        "pt": "O xeque preto não salvou o bispo cravado em g7.",
+        "en": "Black's check did not save the bishop pinned on g7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q1rk1/1pp2ppp/3p1b1B/4p3/4P3/1K1P1N2/2PQBPR1/7R b - - 0 1",
+      "moves": [
+        "c5",
+        "c4",
+        "Qb6+",
+        "Kc2",
+        "Ra2+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está em b3. Abra caminho para a dama.",
+        "en": "You play Black. The white king is on b3. Clear a path for the queen."
+      },
+      "explain": {
+        "pt": "O avanço liberou a diagonal d8-a5 e a casa b6.",
+        "en": "The push freed the d8-a5 diagonal and the b6 square."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que mais costuma refutar um lance calmo no ataque?",
+        "en": "What most often refutes a quiet attacking move?"
+      },
+      "options": [
+        {
+          "pt": "Um xeque do adversário que ganha tempo",
+          "en": "An opponent's check that gains time"
+        },
+        {
+          "pt": "Um avanço de peão na outra ala",
+          "en": "A pawn push on the other wing"
+        },
+        {
+          "pt": "O roque",
+          "en": "Castling"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Por isso, antes do lance calmo, liste os xeques dele.",
+        "en": "That is why you should list their checks before the quiet move."
+      }
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "id": "n0-10-empates",
+  "level": 0,
+  "order": 10,
+  "title": { "pt": "Afogamento e outros empates", "en": "Stalemate and other draws" },
+  "summary": {
+    "pt": "Nem toda partida tem vencedor. O afogamento é o empate que mais tira vitórias de quem está começando.",
+    "en": "Not every game has a winner. Stalemate is the draw that costs beginners the most wins."
+  },
+  "minutes": 9,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+      "orientation": "w",
+      "squares": ["g8", "g7", "h7"],
+      "text": {
+        "pt": "Uma partida pode terminar empatada: ninguém ganha. O empate que você mais precisa conhecer é o afogamento. Ele acontece quando o jogador da vez não está em xeque, mas não tem nenhum lance permitido. Aqui é a vez das pretas. O rei preto não está em xeque, mas g8, g7 e h7 estão atacadas pela dama ou pelo rei branco. Sem lance e sem xeque: afogamento, empate.",
+        "en": "A game can end in a draw: nobody wins. The draw you most need to know is stalemate. It happens when the player to move is not in check but has no legal move at all. Here it is Black's turn. The black king is not in check, but g8, g7 and h7 are attacked by the queen or by the white king. No move and no check: stalemate, a draw."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+      "orientation": "w",
+      "arrows": ["g7h8"],
+      "text": {
+        "pt": "Compare com esta posição. A diferença é uma casa: agora a dama está em g7 e dá xeque. Rei em xeque e sem saída é xeque-mate, e as brancas ganham. Rei sem xeque e sem lance é afogamento, e a partida empata. Com uma dama a mais, empatar assim é jogar a vitória fora.",
+        "en": "Compare it with this position. The difference is one square: now the queen is on g7 and gives check. A king in check with no way out is checkmate, and White wins. A king not in check with no move is stalemate, and the game is drawn. With an extra queen, drawing like that is throwing the win away."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "É a vez das pretas. O que aconteceu nesta posição?",
+        "en": "It is Black's turn. What has happened in this position?"
+      },
+      "options": [
+        { "pt": "Xeque-mate", "en": "Checkmate" },
+        { "pt": "Afogamento", "en": "Stalemate" },
+        { "pt": "Nenhum dos dois: o jogo continua", "en": "Neither: the game goes on" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A dama em c7 não dá xeque, mas tira b8 e b7 do rei preto. O rei branco tira a7 e b7. Sem xeque e sem lance: afogamento.",
+        "en": "The queen on c7 does not give check, but it takes b8 and b7 away from the black king. The white king takes a7 and b7. No check and no move: stalemate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
+      "solutions": ["Qc8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Dê mate em um lance. Cuidado: existe um lance parecido que afoga o rei preto.",
+        "en": "Checkmate in one move. Careful: there is a similar-looking move that stalemates the black king."
+      },
+      "hint": {
+        "pt": "O lance certo precisa dar xeque. Procure um xeque na fileira 8.",
+        "en": "The right move has to give check. Look for a check on the 8th rank."
+      },
+      "wrong": {
+        "Qc7": {
+          "pt": "Afogamento. O rei preto não está em xeque e não tem lance. Você empatou uma partida ganha.",
+          "en": "Stalemate. The black king is not in check and has no move. You have drawn a won game."
+        },
+        "Qf4": {
+          "pt": "Afogamento. O rei preto não está em xeque e não tem lance. Você empatou uma partida ganha.",
+          "en": "Stalemate. The black king is not in check and has no move. You have drawn a won game."
+        }
+      },
+      "explain": {
+        "pt": "Mate. Em c8 a dama dá xeque e tira b8. O seu rei cuida de a7 e b7.",
+        "en": "Checkmate. On c8 the queen gives check and takes away b8. Your king looks after a7 and b7."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "7k/8/7K/8/8/8/8/R7 w - - 0 1",
+      "solutions": ["Ra8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "A mesma ideia com a torre. Dê mate em um lance, sem afogar.",
+        "en": "The same idea with the rook. Checkmate in one move, without stalemating."
+      },
+      "hint": {
+        "pt": "O rei preto só tem a casa g8. O seu lance precisa ser xeque.",
+        "en": "The black king only has the g8 square. Your move has to be check."
+      },
+      "wrong": {
+        "Rg1": {
+          "pt": "Afogamento. A torre tira g8, o seu rei tira g7 e h7, e o rei preto não está em xeque. Empate.",
+          "en": "Stalemate. The rook takes away g8, your king takes away g7 and h7, and the black king is not in check. A draw."
+        }
+      },
+      "explain": {
+        "pt": "Mate. A torre dá xeque na fileira 8 e o seu rei fecha g7 e h7.",
+        "en": "Checkmate. The rook gives check on the 8th rank and your king closes g7 and h7."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "7k/5Q2/6K1/8/8/p7/8/8 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "É a vez das pretas. O rei preto não tem casa e não está em xeque. É afogamento?",
+        "en": "It is Black's turn. The black king has no square and is not in check. Is it stalemate?"
+      },
+      "options": [
+        { "pt": "Não: as pretas ainda podem mover o peão de a3", "en": "No: Black can still move the pawn on a3" },
+        { "pt": "Sim, o rei não pode se mover", "en": "Yes, the king cannot move" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Só é afogamento quando o jogador não tem lance com nenhuma peça. Aqui o peão ainda anda, então o jogo continua.",
+        "en": "It is only stalemate when the player has no move with any piece. Here the pawn can still move, so the game goes on."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "7k/5K2/8/8/8/8/8/6Q1 w - - 0 1",
+      "solutions": ["Qg7#", "Qg8#", "Qh1#", "Qh2#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto só tem uma casa para ir, h7. Dê mate em um lance, sem afogar.",
+        "en": "The black king has only one square to go to, h7. Checkmate in one move, without stalemating."
+      },
+      "hint": {
+        "pt": "Dê xeque. Pela coluna h ou encostando a dama no rei, com o seu rei protegendo.",
+        "en": "Give check. Along the h-file, or by putting the queen right next to the king with your king protecting her."
+      },
+      "wrong": {
+        "Qg6": {
+          "pt": "Afogamento. A dama tirou h7, a última casa do rei preto, mas não deu xeque. Empate.",
+          "en": "Stalemate. The queen took away h7, the black king's last square, but gave no check. A draw."
+        },
+        "Qb1": {
+          "pt": "Afogamento. A dama tirou h7, a última casa do rei preto, mas não deu xeque. Empate.",
+          "en": "Stalemate. The queen took away h7, the black king's last square, but gave no check. A draw."
+        }
+      },
+      "explain": {
+        "pt": "Mate. Havia vários lances que davam mate, e todos eram xeque. Os lances que tiravam h7 sem dar xeque afogavam.",
+        "en": "Checkmate. Several moves gave mate, and all of them were checks. The moves that took away h7 without giving check were stalemate."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Como não afogar: quando o adversário só tem o rei, antes de cada lance pergunte: depois do meu lance, o rei dele vai ter alguma casa para ir? Se não tiver nenhuma, o seu lance precisa ser xeque. Um lance que tira todas as casas sem dar xeque é afogamento.",
+        "en": "How to avoid stalemate: when the opponent has only the king left, ask before every move: after my move, will the king have any square to go to? If it has none, your move must be a check. A move that takes away every square without giving check is stalemate."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Existem outros empates. Repetição: se a mesma posição aparece três vezes na partida, com o mesmo jogador na vez, é empate. Regra dos 50 lances: se cada jogador faz 50 lances seguidos sem nenhuma captura e sem nenhum lance de peão, é empate.",
+        "en": "There are other draws. Repetition: if the same position appears three times in the game, with the same player to move, it is a draw. The 50-move rule: if each player makes 50 moves in a row with no capture and no pawn move, it is a draw."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/4k3/8/8/3KB3/8/8",
+      "text": {
+        "pt": "Material insuficiente: se ninguém tem peças bastantes para dar mate, é empate. Rei contra rei, rei e bispo contra rei, e rei e cavalo contra rei são sempre empate. Na posição ao lado, as brancas têm um bispo a mais e mesmo assim não conseguem dar mate. Acordo: os dois jogadores também podem combinar o empate a qualquer momento.",
+        "en": "Insufficient material: if nobody has enough pieces to give mate, it is a draw. King against king, king and bishop against king, and king and knight against king are always drawn. In the position shown, White has an extra bishop and still cannot give mate. Agreement: the two players can also agree to a draw at any time."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/4k3/8/8/3KB3/8/8",
+      "text": {
+        "pt": "Você tem rei e bispo. O adversário só tem o rei. Qual é o resultado?",
+        "en": "You have a king and a bishop. The opponent has only the king. What is the result?"
+      },
+      "options": [
+        { "pt": "Você ganha, é só ter paciência", "en": "You win, it just takes patience" },
+        { "pt": "Empate: um bispo sozinho não consegue dar mate", "en": "A draw: a lone bishop cannot give mate" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Rei e bispo não conseguem prender o rei adversário. A partida empata por material insuficiente.",
+        "en": "A king and a bishop cannot trap the enemy king. The game is drawn by insufficient material."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",
+      "solutions": ["Qf8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Dê mate em um lance. Não afogue o rei preto.",
+        "en": "Checkmate in one move. Do not stalemate the black king."
+      },
+      "wrong": {
+        "Qf7": {
+          "pt": "Afogamento. O rei preto não está em xeque e não tem lance. Empate.",
+          "en": "Stalemate. The black king is not in check and has no move. A draw."
+        },
+        "Qc4": {
+          "pt": "Afogamento. O rei preto não está em xeque e não tem lance. Empate.",
+          "en": "Stalemate. The black king is not in check and has no move. A draw."
+        }
+      },
+      "explain": {
+        "pt": "Em f8 a dama dá xeque e tira g8. O seu rei cuida de g7 e h7. Mate.",
+        "en": "On f8 the queen gives check and takes away g8. Your king looks after g7 and h7. Mate."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "k7/P7/1K6/8/8/8/8/8 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "É a vez das pretas. O que aconteceu nesta posição?",
+        "en": "It is Black's turn. What has happened in this position?"
+      },
+      "options": [
+        { "pt": "Xeque-mate", "en": "Checkmate" },
+        { "pt": "Afogamento", "en": "Stalemate" },
+        { "pt": "Nenhum dos dois: o jogo continua", "en": "Neither: the game goes on" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O rei preto não está em xeque. O peão ataca b8, o rei branco ataca b7 e protege o peão de a7. Sem lance e sem xeque: afogamento.",
+        "en": "The black king is not in check. The pawn attacks b8, the white king attacks b7 and protects the pawn on a7. No move and no check: stalemate."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "k1R5/8/1K6/8/8/8/8/8 b - - 1 1",
+      "orientation": "w",
+      "text": {
+        "pt": "É a vez das pretas. O que aconteceu nesta posição?",
+        "en": "It is Black's turn. What has happened in this position?"
+      },
+      "options": [
+        { "pt": "Xeque-mate", "en": "Checkmate" },
+        { "pt": "Afogamento", "en": "Stalemate" },
+        { "pt": "Nenhum dos dois: o jogo continua", "en": "Neither: the game goes on" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A torre dá xeque pela fileira 8 e tira b8. O rei branco tira a7 e b7. Xeque sem saída: mate.",
+        "en": "The rook gives check along the 8th rank and takes away b8. The white king takes away a7 and b7. Check with no way out: mate."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "7k/8/5QK1/8/8/8/8/8 b - - 1 1",
+      "orientation": "w",
+      "text": {
+        "pt": "É a vez das pretas. O que aconteceu nesta posição?",
+        "en": "It is Black's turn. What has happened in this position?"
+      },
+      "options": [
+        { "pt": "Xeque-mate", "en": "Checkmate" },
+        { "pt": "Afogamento", "en": "Stalemate" },
+        { "pt": "Nenhum dos dois: o jogo continua", "en": "Neither: the game goes on" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A dama dá xeque pela diagonal, mas o rei preto ainda pode ir para g8. É só xeque, e o jogo continua.",
+        "en": "The queen gives check along the diagonal, but the black king can still go to g8. It is only check, and the game goes on."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "k7/8/K7/8/8/8/8/7R w - - 0 1",
+      "solutions": ["Rh8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Dê mate em um lance com a torre. Não afogue o rei preto.",
+        "en": "Checkmate in one move with the rook. Do not stalemate the black king."
+      },
+      "wrong": {
+        "Rb1": {
+          "pt": "Afogamento. A torre tirou b8, a última casa do rei preto, mas não deu xeque. Empate.",
+          "en": "Stalemate. The rook took away b8, the black king's last square, but gave no check. A draw."
+        }
+      },
+      "explain": {
+        "pt": "A torre dá xeque na fileira 8 e o seu rei fecha a7 e b7. Mate.",
+        "en": "The rook gives check on the 8th rank and your king closes a7 and b7. Mate."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "A mesma posição apareceu pela terceira vez na partida, com o mesmo jogador na vez. O que acontece?",
+        "en": "The same position has appeared for the third time in the game, with the same player to move. What happens?"
+      },
+      "options": [
+        { "pt": "Quem repetiu os lances perde", "en": "The player who repeated the moves loses" },
+        { "pt": "A partida empata", "en": "The game is drawn" },
+        { "pt": "Nada, o jogo segue normalmente", "en": "Nothing, the game carries on as usual" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "É o empate por repetição: três vezes a mesma posição.",
+        "en": "That is a draw by repetition: the same position three times."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/4k3/8/8/3KN3/8/8",
+      "text": {
+        "pt": "As brancas têm rei e cavalo. As pretas só têm o rei. Qual é o resultado?",
+        "en": "White has a king and a knight. Black has only the king. What is the result?"
+      },
+      "options": [
+        { "pt": "Empate: não há peças bastantes para dar mate", "en": "A draw: there are not enough pieces to give mate" },
+        { "pt": "As brancas ganham, porque têm uma peça a mais", "en": "White wins, having an extra piece" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Rei e cavalo contra rei é empate por material insuficiente. Uma peça a mais nem sempre basta para dar mate.",
+        "en": "King and knight against king is a draw by insufficient material. An extra piece is not always enough to give mate."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Uma partida terminou em afogamento. Quem ganhou?",
+        "en": "A game ended in stalemate. Who won?"
+      },
+      "options": [
+        { "pt": "Quem afogou o rei adversário", "en": "The player who stalemated the enemy king" },
+        { "pt": "Quem ficou sem lances", "en": "The player who ran out of moves" },
+        { "pt": "Ninguém: é empate", "en": "Nobody: it is a draw" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Afogamento é empate, não importa quantas peças a mais um dos lados tenha.",
+        "en": "Stalemate is a draw, no matter how many extra pieces one side has."
+      }
+    }
+  ]
+}

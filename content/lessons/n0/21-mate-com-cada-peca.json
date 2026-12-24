@@ -1,0 +1,212 @@
+{
+  "id": "n0-21-mate-com-cada-peca",
+  "level": 0,
+  "order": 21,
+  "title": {
+    "pt": "Mate com cada peça",
+    "en": "Checkmate with every piece"
+  },
+  "summary": {
+    "pt": "Dama, torre, bispo, cavalo e peão: cada um dá mate do seu jeito.",
+    "en": "Queen, rook, bishop, knight and pawn: each one mates in its own way."
+  },
+  "minutes": 8,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Para achar um mate em um lance, siga três passos. Primeiro, liste os seus xeques. Depois, veja para onde o rei pode fugir. Por fim, confira se alguém captura a peça do xeque ou entra na frente. Se não sobrar nada, é mate.",
+        "en": "To find a checkmate in one move, follow three steps. First, list your checks. Then see where the king can run. Finally, check whether anyone can capture the checking piece or step in between. If nothing is left, it is mate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/5pq1/7p/5Q2/6Pk/1p5P/3p1P2/6K1 w - - 2 40",
+      "solutions": [
+        "Qh5#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate com a dama. Ela precisa de um amigo por perto.",
+        "en": "Mate with the queen. She needs a friend nearby."
+      },
+      "explain": {
+        "pt": "O peão de g4 defende a dama, então o rei não pode capturá-la. As casas g5 e h3 também são atacadas por ela.",
+        "en": "The g4 pawn protects the queen, so the king cannot capture her. She also attacks g5 and h3."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/2R2p2/p4P2/3b1Bp1/p5P1/4b1K1/PP1r4/8 w - - 6 39",
+      "solutions": [
+        "Rc8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate com a torre. O rei preto está na última fileira.",
+        "en": "Mate with the rook. The black king is on the last rank."
+      },
+      "explain": {
+        "pt": "A torre ataca a fileira 8 inteira. O peão de f6 cobre g7 e o bispo de f5 cobre h7.",
+        "en": "The rook attacks the whole 8th rank. The f6 pawn covers g7 and the f5 bishop covers h7."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2r2k2/8/4bpQ1/p5p1/8/1Pb1P1B1/P4PPP/5qNK w - - 2 43",
+      "solutions": [
+        "Bd6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate com o bispo. A sua dama já fecha quase todas as saídas.",
+        "en": "Mate with the bishop. Your queen already closes almost every exit."
+      },
+      "explain": {
+        "pt": "O bispo dá o xeque e cobre e7. A dama cobre e8, f7, g7 e g8.",
+        "en": "The bishop gives check and covers e7. The queen covers e8, f7, g7 and g8."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/5pp1/6q1/7p/5QnP/3P1P2/3BP2P/6RK b - - 0 37",
+      "solutions": [
+        "Nf2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate com o cavalo. O rei branco está preso no canto.",
+        "en": "You play Black. Mate with the knight. The white king is stuck in the corner."
+      },
+      "explain": {
+        "pt": "A torre de g1 e o peão de h2 ocupam as casas do próprio rei. A outra casa, g2, é atacada pela sua dama. Xeque de cavalo não se bloqueia.",
+        "en": "The g1 rook and the h2 pawn take squares from their own king. The other square, g2, is attacked by your queen. A knight check cannot be blocked."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/1Q6/8/2p5/k1Pb4/4p3/2K5 b - - 14 78",
+      "solutions": [
+        "e1=Q#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Agora com o peão. Ele chega ao fim do tabuleiro e vira dama.",
+        "en": "You play Black. Now with the pawn. It reaches the end of the board and becomes a queen."
+      },
+      "explain": {
+        "pt": "A dama nova dá xeque pela fileira 1. O bispo cobre b1 e c2, e o seu rei cobre b2.",
+        "en": "The new queen gives check along the 1st rank. The bishop covers b1 and c2, and your king covers b2."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "mateIn1"
+      ],
+      "rating": [
+        400,
+        600
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Cinco mates em um. Liste os xeques antes de jogar.",
+        "en": "Five mates in one. List your checks before you move."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "8/pr6/k7/1pQ5/3p4/P5q1/1PP5/2K1R3 b - - 0 44",
+      "solutions": [
+        "Qxe1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em um.",
+        "en": "You play Black. Mate in one."
+      },
+      "explain": {
+        "pt": "A dama capturou a torre, e ninguém a captura de volta. Os peões de b2 e c2 prendem o próprio rei.",
+        "en": "The queen captured the rook, and nobody can recapture. The b2 and c2 pawns box in their own king."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/3b3p/3p2pQ/8/2P2P2/3P2k1/P6p/1r1B3K b - - 2 33",
+      "solutions": [
+        "Rxd1#",
+        "Bc6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em um. Vale mais de um lance.",
+        "en": "You play Black. Mate in one. More than one move works."
+      },
+      "explain": {
+        "pt": "O seu rei cobre g2 e protege o peão de h2, e esse peão cobre g1.",
+        "en": "Your king covers g2 and protects the h2 pawn, and that pawn covers g1."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4rk2/p6p/1p6/n4r2/8/1BP1B3/PP3PP1/4RK2 w - - 10 32",
+      "solutions": [
+        "Bh6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em um com o bispo.",
+        "en": "Mate in one with the bishop."
+      },
+      "explain": {
+        "pt": "O bispo de b3 cobre f7 e g8, a torre cobre e7 e a torre preta ocupa e8.",
+        "en": "The b3 bishop covers f7 and g8, the rook covers e7 and the black rook occupies e8."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5r1k/Q3p1bp/3p4/2p3P1/P7/np6/1P1B4/KR5R b - - 0 36",
+      "solutions": [
+        "Nc2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em um com o cavalo.",
+        "en": "You play Black. Mate in one with the knight."
+      },
+      "explain": {
+        "pt": "O rei está cercado: b1 e b2 têm peças dele, e o peão de b3 cobre a2.",
+        "en": "The king is boxed in: b1 and b2 hold its own pieces, and the b3 pawn covers a2."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você achou um xeque. O que falta conferir para saber se é mate?",
+        "en": "You found a check. What do you still need to verify to know it is mate?"
+      },
+      "options": [
+        {
+          "pt": "Se a peça do xeque é a dama",
+          "en": "Whether the checking piece is the queen"
+        },
+        {
+          "pt": "Se o rei está no canto",
+          "en": "Whether the king is in the corner"
+        },
+        {
+          "pt": "Se o rei foge, se alguém captura a peça ou se dá para bloquear",
+          "en": "Whether the king can run, someone can capture the piece, or the check can be blocked"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "São as três saídas do xeque. Se nenhuma funciona, é mate.",
+        "en": "Those are the three ways out of check. If none works, it is mate."
+      }
+    }
+  ]
+}

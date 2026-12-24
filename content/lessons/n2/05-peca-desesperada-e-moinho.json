@@ -1,0 +1,269 @@
+{
+  "id": "n2-05-peca-desesperada-e-moinho",
+  "level": 2,
+  "order": 5,
+  "title": { "pt": "Peça desesperada e moinho", "en": "Desperado and windmill" },
+  "summary": {
+    "pt": "A peça que está perdida de qualquer jeito captura o máximo antes de cair. No moinho, uma peça repete xeques descobertos e vai limpando o tabuleiro.",
+    "en": "A piece that is lost anyway grabs as much as it can before it falls. In a windmill, a piece repeats discovered checks and sweeps the board."
+  },
+  "minutes": 14,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Peça desesperada é uma peça que você vai perder de qualquer jeito: está presa, ou está no meio de uma troca. Como ela já está perdida, o valor dela não importa mais. Então ela pode capturar qualquer coisa antes de cair, e tudo o que levar é lucro. A pergunta a fazer é: já que vou perder esta peça, qual é a coisa mais cara que ela consegue levar junto?",
+        "en": "A desperado is a piece you are going to lose anyway: it is trapped, or it is in the middle of an exchange. Since it is already lost, its value no longer matters. So it can capture anything before it falls, and whatever it takes is profit. The question to ask is: since I am losing this piece, what is the most expensive thing it can take with it?"
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "Nk6/p4ppp/1b2n3/8/8/5NP1/PPP2P1P/6K1 w - - 0 1",
+      "arrows": ["b8a8", "a8b6", "a8c7"],
+      "squares": ["a8"],
+      "text": {
+        "pt": "O cavalo branco de a8 está preso no canto. Ele só tem duas casas: c7, vigiada pelo rei, e b6, onde está um bispo defendido pelo peão de a7. No próximo lance o rei preto captura o cavalo. Não há como salvá-lo. Mas ele ainda pode escolher como cair.",
+        "en": "The white knight on a8 is trapped in the corner. It has only two squares: c7, watched by the king, and b6, where a bishop stands defended by the a7 pawn. Next move the black king captures the knight. It cannot be saved. But it can still choose how to go down."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "Nk6/p4ppp/1b2n3/8/8/5NP1/PPP2P1P/6K1 w - - 0 1",
+      "solutions": ["Nxb6"],
+      "text": {
+        "pt": "O cavalo de a8 está perdido. Faça com que ele leve algo junto.",
+        "en": "The knight on a8 is lost. Make it take something with it."
+      },
+      "wrong": {
+        "Nc7": {
+          "pt": "O rei captura o cavalo em c7 e você não ganhou nada em troca.",
+          "en": "The king captures the knight on c7 and you got nothing for it."
+        }
+      },
+      "explain": {
+        "pt": "O cavalo ia cair de graça. Agora ele cai em troca de um bispo. Em vez de uma peça a menos, o material ficou igual em peças e você continua com dois peões a mais.",
+        "en": "The knight was going to fall for nothing. Now it falls in exchange for a bishop. Instead of being a piece down, the pieces are level and you are still two pawns up."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "5rk1/pb1q1ppp/1p6/2r1Q3/4p3/P3P2P/1P2NPP1/R2R2K1 b - - 3 22",
+      "arrows": ["d1d7", "c5e5", "d7d1"],
+      "squares": ["d7", "e5"],
+      "text": {
+        "pt": "O caso mais comum: as duas damas estão atacadas. As pretas jogam. A torre de c5 ataca a dama branca, e a torre branca de d1 ataca a dama preta. Se as pretas capturarem a dama de e5, as brancas capturam a de d7: troca simples. Mas a dama preta, que vai ser trocada de qualquer jeito, pode antes capturar uma torre com xeque.",
+        "en": "The most common case: both queens are attacked. Black to move. The rook on c5 attacks the white queen, and the white rook on d1 attacks the black queen. If Black captures the queen on e5, White captures the one on d7: a simple trade. But the black queen, which is going to be traded anyway, can first capture a rook with check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/pb1q1ppp/1p6/2r1Q3/4p3/P3P2P/1P2NPP1/R2R2K1 b - - 3 22",
+      "moves": ["Qxd1+", "Rxd1", "Rxe5"],
+      "text": {
+        "pt": "As duas damas estão atacadas. Faça a sua dama render o máximo antes de capturar a dama branca.",
+        "en": "Both queens are attacked. Make your queen earn as much as possible before you capture the white queen."
+      },
+      "explain": {
+        "pt": "As damas saíram do tabuleiro como numa troca normal, mas a sua levou uma torre junto. Você ficou com uma torre a mais.",
+        "en": "The queens left the board as in a normal trade, but yours took a rook with it. You ended up a rook ahead."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1rr3k1/5p2/3N2p1/Pqp1p2p/1p2PnQ1/3P3P/1R3PP1/1R4K1 w - - 0 29",
+      "moves": ["Qxc8+", "Rxc8", "Nxb5"],
+      "text": {
+        "pt": "O peão de h5 ataca a sua dama, e o seu cavalo ataca a dama preta. Antes de capturar a dama preta, veja o que a sua dama pode levar.",
+        "en": "The h5 pawn attacks your queen, and your knight attacks the black queen. Before capturing the black queen, see what your queen can take."
+      },
+      "hint": {
+        "pt": "A sua dama pode capturar uma torre com xeque.",
+        "en": "Your queen can capture a rook with check."
+      },
+      "explain": {
+        "pt": "Capturar a dama preta de imediato deixaria o peão tomar a sua: troca de damas. Com a dama se entregando por uma torre primeiro, você saiu com uma torre a mais.",
+        "en": "Capturing the black queen at once would let the pawn take yours: a queen trade. With the queen selling itself for a rook first, you came out a rook ahead."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn1R2bk/4r1p1/2B1n2p/1pb1P3/p7/2N2N2/PP3PPP/5RK1 w - - 1 23",
+      "moves": ["Rxg8+", "Kxg8", "Bxa8"],
+      "text": {
+        "pt": "A sua torre de d8 e o seu bispo de c6 estão atacados ao mesmo tempo. Você não consegue salvar os dois. Use a peça desesperada.",
+        "en": "Your rook on d8 and your bishop on c6 are attacked at the same time. You cannot save both. Use the desperado."
+      },
+      "hint": {
+        "pt": "A torre pode capturar uma peça com xeque. Depois o bispo captura a torre de a8.",
+        "en": "The rook can capture a piece with check. Then the bishop captures the rook on a8."
+      },
+      "explain": {
+        "pt": "A torre ia cair para o cavalo de e6. Antes disso ela tomou um bispo com xeque, e depois o seu bispo capturou a torre de a8. Você ganhou uma peça inteira.",
+        "en": "The rook was going to fall to the knight on e6. Before that it took a bishop with check, and then your bishop captured the rook on a8. You won a whole piece."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r3rn1k/pb3pR1/3ppB1p/7q/1P1P4/4N3/P4PPP/4R1K1 w - - 1 27",
+      "arrows": ["f6h8", "g7f7", "g7b7"],
+      "squares": ["g7", "f6"],
+      "text": {
+        "pt": "O moinho. Posição da partida Torre x Lasker, Moscou 1925. A torre de g7 está entre o bispo de f6 e o rei preto. Sempre que ela sai pela sétima fileira, o bispo dá xeque descoberto e o rei só tem g8. Então a torre volta a g7 com xeque, protegida pelo bispo, e o rei só tem h8. A cada volta a torre captura algo de graça: o adversário nunca tem tempo de fazer outra coisa.",
+        "en": "The windmill. Position from the game Torre v Lasker, Moscow 1925. The rook on g7 stands between the bishop on f6 and the black king. Whenever it leaves along the seventh rank, the bishop gives a discovered check and the king only has g8. Then the rook returns to g7 with check, protected by the bishop, and the king only has h8. On each turn the rook captures something for free: the opponent never has time for anything else."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3rn1k/pb3pR1/3ppB1p/7q/1P1P4/4N3/P4PPP/4R1K1 w - - 1 27",
+      "moves": ["Rxf7+", "Kg8", "Rg7+", "Kh8", "Rxb7+", "Kg8", "Rg7+", "Kh8", "Rg5+", "Kh7", "Rxh5"],
+      "verify": "none",
+      "text": {
+        "pt": "Gire o moinho como Torre fez: capture o peão de f7, volte a g7 com xeque, capture o bispo de b7, volte a g7 de novo e, por fim, dê o xeque descoberto em g5 e capture a dama.",
+        "en": "Turn the windmill as Torre did: capture the pawn on f7, return to g7 with check, capture the bishop on b7, return to g7 again and, finally, give the discovered check on g5 and capture the queen."
+      },
+      "hint": {
+        "pt": "A torre alterna: uma captura na sétima fileira, uma volta a g7. No fim ela desce para g5, na mesma fileira da dama.",
+        "en": "The rook alternates: one capture on the seventh rank, one return to g7. At the end it drops to g5, on the same rank as the queen."
+      },
+      "explain": {
+        "pt": "Um peão, um bispo e a dama, sem que as pretas pudessem jogar um único lance livre. Lasker, ex-campeão mundial, perdeu essa partida.",
+        "en": "A pawn, a bishop and the queen, without Black being able to play a single free move. Lasker, a former world champion, lost this game."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r3rn1k/pb3pR1/3ppB1p/7q/1P1P4/4N3/P4PPP/4R1K1 w - - 1 27",
+      "text": {
+        "pt": "Por que as pretas não conseguem interromper o moinho?",
+        "en": "Why can Black not stop the windmill?"
+      },
+      "options": [
+        { "pt": "Porque a dama preta está cravada", "en": "Because the black queen is pinned" },
+        { "pt": "Porque todo lance branco é xeque e o rei só tem uma casa a cada vez", "en": "Because every white move is a check and the king has only one square each time" },
+        { "pt": "Porque as pretas não têm mais peças para mover", "en": "Because Black has no pieces left to move" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O moinho precisa de três coisas: uma peça que dá o xeque descoberto, uma peça que se move capturando, e um rei encurralado, sem outra resposta além de ir e voltar.",
+        "en": "A windmill needs three things: a piece that gives the discovered check, a piece that moves and captures, and a cornered king with no answer except stepping back and forth."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r6k/1r4Rp/p2p4/n1p3P1/8/8/PB5P/5R1K w - - 0 1",
+      "moves": ["Rxb7+", "Kg8", "Rg7+", "Kh8", "Rg6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em três com um pequeno moinho. Se a torre de g7 der o xeque descoberto agora, a torre preta de b7 captura o seu bispo. Elimine essa defesa primeiro.",
+        "en": "Mate in three with a small windmill. If the rook on g7 gives the discovered check now, the black rook on b7 captures your bishop. Remove that defence first."
+      },
+      "hint": {
+        "pt": "Capture a torre de b7 com xeque descoberto e volte a g7.",
+        "en": "Capture the rook on b7 with discovered check and come back to g7."
+      },
+      "explain": {
+        "pt": "A torre foi buscar o único defensor e voltou. No segundo xeque descoberto ninguém mais podia capturar o bispo: com a torre vigiando g8 e o peão preto em h7, é mate.",
+        "en": "The rook went to fetch the only defender and came back. On the second discovered check nobody could capture the bishop any more: with the rook watching g8 and the black pawn on h7, it is mate."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Sua dama e a dama adversária estão atacadas ao mesmo tempo, e é a sua vez. O que procurar primeiro?",
+        "en": "Your queen and the enemy queen are both attacked, and it is your move. What do you look for first?"
+      },
+      "options": [
+        { "pt": "Um lance da sua dama que capture algo com xeque ou ameaça, antes de você tomar a dama dele", "en": "A move by your queen that captures something with check or a threat, before you take his queen" },
+        { "pt": "Uma casa segura para recuar a sua dama", "en": "A safe square to retreat your queen to" },
+        { "pt": "A troca de damas imediata, para simplificar", "en": "The immediate queen trade, to simplify" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Se as damas vão ser trocadas de qualquer jeito, a sua pode levar algo antes. Dê preferência a capturas com xeque: o adversário não tem tempo de salvar a dama dele.",
+        "en": "If the queens are going to be traded anyway, yours can take something first. Prefer captures with check: the opponent has no time to save his queen."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/2p3pk/p6p/1p2Q1r1/8/P1Pq4/1P4P1/2RR3K b - - 6 37",
+      "moves": ["Qxd1+", "Rxd1", "Rxe5"],
+      "text": {
+        "pt": "As pretas jogam. As duas damas estão atacadas. Ganhe material.",
+        "en": "Black to move. Both queens are attacked. Win material."
+      },
+      "explain": {
+        "pt": "A dama tomou uma torre com xeque antes de ser capturada. Depois a torre de g5 tomou a dama branca.",
+        "en": "The queen took a rook with check before being captured. Then the rook on g5 took the white queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/3bpp1p/1qpp2p1/8/1pB1PPP1/2b5/P1P3P1/1RB1QR1K w - - 0 17",
+      "moves": ["Qxc3", "bxc3", "Rxb6"],
+      "text": {
+        "pt": "O bispo preto de c3 ataca a sua dama. Em vez de fugir, faça a dama render o máximo.",
+        "en": "The black bishop on c3 attacks your queen. Instead of running, make the queen earn as much as possible."
+      },
+      "explain": {
+        "pt": "A dama tomou o bispo. Ao recapturar, o peão abriu a coluna b e a sua torre capturou a dama preta. Você ganhou um bispo.",
+        "en": "The queen took the bishop. By recapturing, the pawn opened the b-file and your rook captured the black queen. You won a bishop."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que é uma peça desesperada?",
+        "en": "What is a desperado?"
+      },
+      "options": [
+        { "pt": "Uma peça que dá xeque perpétuo", "en": "A piece that gives perpetual check" },
+        { "pt": "Uma peça sem lances legais", "en": "A piece with no legal moves" },
+        { "pt": "Uma peça que vai se perder de qualquer jeito e por isso captura o que puder antes", "en": "A piece that is going to be lost anyway and so captures whatever it can first" }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "line",
+      "fen": "2r3k1/p4pbp/6p1/3P4/1p3P2/7P/Pr4R1/K6R b - - 0 1",
+      "moves": ["Rxg2+", "Kb1", "Rb2+", "Ka1", "Rb3#"],
+      "verify": "mate",
+      "text": {
+        "pt": "As pretas jogam e dão mate em três. A torre branca de g2 ataca o seu bispo de g7, que é quem dá o xeque descoberto.",
+        "en": "Black to move and mate in three. The white rook on g2 attacks your bishop on g7, the piece that gives the discovered check."
+      },
+      "explain": {
+        "pt": "Pequeno moinho: a torre capturou o atacante do bispo com xeque descoberto, voltou a b2 com xeque e deu o segundo xeque descoberto, agora mate.",
+        "en": "A small windmill: the rook captured the bishop's attacker with discovered check, returned to b2 with check and gave the second discovered check, this time mate."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r5k1/pp3ppp/8/8/7Q/P4b1P/1B3Pr1/R4N1K b - - 0 1",
+      "answer": ["f2", "b2"],
+      "text": {
+        "pt": "As pretas jogam e têm um moinho: torre em g2, bispo em f3. Toque nas duas peças brancas da segunda fileira que a torre vai capturar com xeque descoberto antes de ganhar a dama.",
+        "en": "Black to move, with a windmill: rook on g2, bishop on f3. Tap the two white pieces on the second rank the rook will capture with discovered check before winning the queen."
+      },
+      "explain": {
+        "pt": "Primeiro o peão de f2, volta a g2 com xeque, depois o bispo de b2, volta de novo. Por fim a torre desce a g4 com xeque descoberto e ganha a dama de h4.",
+        "en": "First the pawn on f2, back to g2 with check, then the bishop on b2, back again. Finally the rook drops to g4 with discovered check and wins the queen on h4."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "No moinho, o que a peça que se move faz a cada volta?",
+        "en": "In a windmill, what does the moving piece do on each turn?"
+      },
+      "options": [
+        { "pt": "Sai com xeque descoberto capturando algo e volta com xeque", "en": "Leaves with a discovered check, capturing something, and returns with check" },
+        { "pt": "Troca de lugar com o rei", "en": "Swaps places with the king" },
+        { "pt": "Avança um peão para promover", "en": "Advances a pawn to promote" }
+      ],
+      "answer": 0
+    }
+  ]
+}

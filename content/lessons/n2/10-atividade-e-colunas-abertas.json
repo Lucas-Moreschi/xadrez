@@ -1,0 +1,257 @@
+{
+  "id": "n2-10-atividade-e-colunas-abertas",
+  "level": 2,
+  "order": 10,
+  "title": { "pt": "Atividade e colunas abertas", "en": "Activity and open files" },
+  "summary": {
+    "pt": "Peça boa é peça que trabalha. Torres pedem colunas abertas, dobram-se nelas e invadem pela sétima fileira.",
+    "en": "A good piece is a piece that works. Rooks want open files, double on them and invade on the seventh rank."
+  },
+  "minutes": 12,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Material igual não quer dizer posição igual. Uma peça vale pelo que faz: quantas casas controla e o que ataca. Em toda posição calma, pergunte: qual é a minha pior peça? Depois melhore essa peça. Nesta lição o assunto é a torre, que começa a partida presa no canto e costuma ser a última a entrar no jogo.",
+        "en": "Equal material does not mean an equal position. A piece is worth what it does: how many squares it controls and what it attacks. In every quiet position, ask: which is my worst piece? Then improve that piece. This lesson is about the rook, which starts the game stuck in the corner and is usually the last piece to join in."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r4rk1/pp3ppp/2p1pn2/8/8/2P1PN2/PP3PPP/R4RK1 w - - 0 1",
+      "arrows": ["f1d1", "d1d8"],
+      "text": {
+        "pt": "Coluna aberta é uma coluna sem nenhum peão. Aqui é a coluna d. Só numa coluna aberta a torre enxerga o tabuleiro de ponta a ponta e ameaça entrar no campo adversário. Atrás dos próprios peões ela não faz nada. Quem ocupa a coluna aberta primeiro costuma ficar com ela.",
+        "en": "An open file is a file with no pawns at all. Here it is the d-file. Only on an open file does a rook see the board from end to end and threaten to enter the enemy camp. Behind its own pawns it does nothing. Whoever takes the open file first usually keeps it."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "2r2rk1/pp2bppp/2n1pn2/3p4/3P4/2N1PN2/PP2BPPP/R4RK1 w - - 0 1",
+      "answer": ["c1"],
+      "text": {
+        "pt": "As pretas já têm uma torre na única coluna aberta. Toque na casa da primeira fileira em que uma torre branca disputa essa coluna.",
+        "en": "Black already has a rook on the only open file. Tap the square on the first rank where a white rook contests that file."
+      },
+      "explain": {
+        "pt": "Não há peões na coluna c. Uma torre em c1 enfrenta a torre de c8 e não entrega a coluna de graça.",
+        "en": "There are no pawns on the c-file. A rook on c1 faces the rook on c8 and does not give the file away for free."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1B3/PPP1BPPP/R2Q1RK1 w - - 0 1",
+      "arrows": ["d1d6"],
+      "squares": ["d6", "c2"],
+      "text": {
+        "pt": "Coluna semiaberta: não tem peão seu, mas tem peão do adversário. Aqui a coluna d é semiaberta para as brancas, e o alvo é o peão de d6. A coluna c é semiaberta para as pretas: uma torre preta em c8 vai pressionar c2. Na coluna semiaberta a torre não invade, ela pressiona o peão que está no caminho.",
+        "en": "A half-open file has no pawn of yours but still has an enemy pawn. Here the d-file is half-open for White, and the target is the pawn on d6. The c-file is half-open for Black: a black rook on c8 will press on c2. On a half-open file the rook does not invade, it presses on the pawn in its way."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R3K2R w KQ - 0 1",
+      "text": {
+        "pt": "Olhe só para os peões. Qual coluna é semiaberta para as brancas?",
+        "en": "Look only at the pawns. Which file is half-open for White?"
+      },
+      "options": [
+        { "pt": "A coluna d", "en": "The d-file" },
+        { "pt": "A coluna e", "en": "The e-file" },
+        { "pt": "A coluna c", "en": "The c-file" },
+        { "pt": "Nenhuma", "en": "None" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Não há peão branco na coluna c, mas há um preto em c6: é ali que as torres brancas vão trabalhar. A coluna e é o contrário: semiaberta para as pretas, com o peão branco de e3 como alvo.",
+        "en": "There is no white pawn on the c-file, but there is a black one on c6: that is where the white rooks will work. The e-file is the opposite: half-open for Black, with the white pawn on e3 as the target."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r5k1/1b2nppp/p7/1p6/8/1BN5/PP3PPP/3R2K1 w - - 0 1",
+      "solutions": ["Rd7"],
+      "text": {
+        "pt": "A coluna d é sua. Uma coluna aberta serve para entrar no campo adversário. Qual lance ganha material?",
+        "en": "The d-file is yours. An open file is a road into the enemy camp. Which move wins material?"
+      },
+      "hint": {
+        "pt": "Olhe a sétima fileira: há duas peças pretas sem defesa.",
+        "en": "Look at the seventh rank: two black pieces are undefended."
+      },
+      "explain": {
+        "pt": "Na sétima fileira a torre ataca o bispo de b7 e o cavalo de e7 ao mesmo tempo. Nenhum dos dois está defendido, e um deles cai.",
+        "en": "On the seventh rank the rook attacks the bishop on b7 and the knight on e7 at the same time. Neither is defended, and one of them falls."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r5k1/pR3ppp/8/8/8/8/P4PPP/6K1 w - - 0 1",
+      "arrows": ["b7a7", "b7f7"],
+      "text": {
+        "pt": "A sétima fileira é o prêmio de quem domina a coluna. Ali a torre ataca os peões de lado, onde um não defende o outro, e prende o rei na última fileira. Compare as torres: a branca ataca a7 e f7; a preta ficou passiva, amarrada à defesa de a7. Material igual, posições muito diferentes.",
+        "en": "The seventh rank is the prize for owning the file. There the rook attacks the pawns from the side, where they cannot defend each other, and keeps the king on the back rank. Compare the rooks: White's attacks a7 and f7; Black's is passive, tied to defending a7. Equal material, very different positions."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5r1k/R5Rp/8/8/8/8/4q1PP/7K w - - 0 1",
+      "moves": ["Rxh7+", "Kg8", "Rag7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Duas torres na sétima fileira são uma força enorme. As pretas têm mais material e ameaçam mate em f1, mas a vez é sua. Dê mate em dois lances.",
+        "en": "Two rooks on the seventh rank are a huge force. Black has more material and threatens mate on f1, but it is your move. Checkmate in two."
+      },
+      "hint": {
+        "pt": "Comece com xeque, capturando o peão ao lado do rei.",
+        "en": "Start with a check, capturing the pawn next to the king."
+      },
+      "explain": {
+        "pt": "A torre de g7 captura em h7 e abre a fileira para a torre de a7 chegar a g7. A torre preta de f8 tira a última casa de fuga do próprio rei.",
+        "en": "The g7 rook captures on h7 and opens the rank for the a7 rook to reach g7. Black's own rook on f8 takes away the king's last escape square."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r4rk1/pp3ppp/2p1pn2/8/8/2P1PN2/PP3PPP/R2R2K1 w - - 0 1",
+      "arrows": ["d1d2", "a1d1"],
+      "text": {
+        "pt": "As brancas chegaram primeiro à coluna d, mas o cavalo de f6 vigia d7 e as torres pretas ainda podem disputar a coluna. Como aumentar a força na coluna?",
+        "en": "White got to the d-file first, but the knight on f6 guards d7 and the black rooks can still contest the file. How do you add force on the file?"
+      },
+      "options": [
+        { "pt": "Entrar já em d7 com a torre", "en": "Go to d7 with the rook right away" },
+        { "pt": "Subir a torre para d2 e trazer a outra para d1", "en": "Lift the rook to d2 and bring the other one to d1" },
+        { "pt": "Levar a torre de a1 para b1", "en": "Move the a1 rook to b1" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Isso é dobrar as torres: uma atrás da outra na mesma coluna. Se o adversário trocar uma, a segunda recaptura e a coluna continua sua. Entrar em d7 agora só perde a torre para o cavalo.",
+        "en": "This is doubling rooks: one behind the other on the same file. If the opponent trades one, the second recaptures and the file stays yours. Going to d7 now just loses the rook to the knight."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "No meio-jogo ainda não há nenhuma coluna aberta. O que fazer com as torres?",
+        "en": "In the middlegame there is no open file yet. What should you do with your rooks?"
+      },
+      "options": [
+        { "pt": "Deixá-las em casa até o final", "en": "Leave them at home until the endgame" },
+        { "pt": "Trocá-las o quanto antes", "en": "Trade them as soon as possible" },
+        { "pt": "Colocá-las nas colunas que vão se abrir quando os peões forem trocados", "en": "Put them on the files that will open when pawns get traded" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Veja onde os peões vão se chocar e ponha a torre atrás desse ponto. Quando a troca de peões acontecer, a coluna se abre e a sua torre já está lá.",
+        "en": "See where the pawns are going to clash and put a rook behind that point. When the pawns get traded, the file opens and your rook is already there."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/pp3ppp/8/8/8/4P3/Pr3PPP/R5K1 w - - 0 1",
+      "text": {
+        "pt": "Uma torre e cinco peões para cada lado. Quem está melhor?",
+        "en": "A rook and five pawns each. Who is better?"
+      },
+      "options": [
+        { "pt": "As pretas: a torre delas está ativa na sétima e a branca só defende", "en": "Black: their rook is active on the seventh and White's only defends" },
+        { "pt": "As brancas: a torre delas protege tudo", "en": "White: their rook protects everything" },
+        { "pt": "Ninguém: o material é igual", "en": "Nobody: material is equal" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A torre preta ataca a2 e f2 e prende o rei branco na primeira fileira. A torre branca virou guarda de um peão. Em finais de torre, atividade costuma valer mais que um peão.",
+        "en": "The black rook attacks a2 and f2 and keeps the white king on the first rank. The white rook has become a pawn's bodyguard. In rook endings, activity is often worth more than a pawn."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "r4rk1/ppp2ppp/2n2n2/3p4/3P4/2N2N2/PPP2PPP/R4RK1 w - - 0 1",
+      "answer": ["e1"],
+      "text": {
+        "pt": "Só uma coluna está aberta. Toque na casa da primeira fileira em que uma torre branca a ocupa.",
+        "en": "Only one file is open. Tap the square on the first rank where a white rook takes it."
+      },
+      "explain": {
+        "pt": "A coluna e não tem peões. A torre vai para e1.",
+        "en": "The e-file has no pawns. The rook goes to e1."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkb1r/1p2pppp/p1np1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 1",
+      "text": {
+        "pt": "Em qual coluna as pretas vão colocar uma torre para pressionar um peão branco?",
+        "en": "On which file will Black place a rook to press on a white pawn?"
+      },
+      "options": [
+        { "pt": "Coluna d", "en": "The d-file" },
+        { "pt": "Coluna e", "en": "The e-file" },
+        { "pt": "Coluna c", "en": "The c-file" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A coluna c não tem peão preto e tem o peão branco de c2: é semiaberta para as pretas. A coluna d é semiaberta para as brancas, com o alvo em d6.",
+        "en": "The c-file has no black pawn and has the white pawn on c2: it is half-open for Black. The d-file is half-open for White, with the target on d6."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3r2k1/pp3ppp/1bn5/8/1P6/P7/1B2BPPP/R5K1 b - - 0 1",
+      "solutions": ["Rd2"],
+      "text": {
+        "pt": "Jogam as pretas. Use a coluna aberta para ganhar material.",
+        "en": "Black to move. Use the open file to win material."
+      },
+      "explain": {
+        "pt": "A torre entra na segunda fileira, a sétima do ponto de vista das pretas, e ataca os dois bispos. Um deles cai.",
+        "en": "The rook enters the second rank, the seventh from Black's side, and attacks both bishops. One of them falls."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/8/8/1Q6/8/8/r5rP/5R1K b - - 0 1",
+      "moves": ["Rxh2+", "Kg1", "Rag2#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Jogam as pretas, com dama a menos. As duas torres já estão na fileira certa. Dê mate em dois lances.",
+        "en": "Black to move, a queen down. Both rooks are already on the right rank. Checkmate in two."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que a torre na sétima fileira é tão forte?",
+        "en": "Why is a rook on the seventh rank so strong?"
+      },
+      "options": [
+        { "pt": "Porque ali ela não pode ser capturada", "en": "Because it cannot be captured there" },
+        { "pt": "Porque ataca os peões de lado e prende o rei na última fileira", "en": "Because it attacks the pawns from the side and keeps the king on the back rank" },
+        { "pt": "Porque dali ela sempre dá xeque", "en": "Because it always gives check from there" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "fen": "2r3k1/ppr2ppp/4pn2/8/8/4PN2/PP3PPP/3R1RK1 w - - 0 1",
+      "text": {
+        "pt": "As pretas dobraram as torres na coluna c. As brancas têm a coluna d. Qual é o plano natural das brancas?",
+        "en": "Black has doubled rooks on the c-file. White has the d-file. What is White's natural plan?"
+      },
+      "options": [
+        { "pt": "Dobrar as torres na coluna d e procurar a entrada na sétima fileira", "en": "Double rooks on the d-file and look for the entry on the seventh rank" },
+        { "pt": "Avançar os peões da ala do rei", "en": "Push the kingside pawns" },
+        { "pt": "Levar as torres para a1 e b1 para defender os peões", "en": "Take the rooks to a1 and b1 to defend the pawns" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Torre ativa responde a torre ativa. Defender passivamente os peões entrega as duas colunas ao adversário.",
+        "en": "Answer active rooks with active rooks. Defending the pawns passively hands both files to the opponent."
+      }
+    }
+  ]
+}

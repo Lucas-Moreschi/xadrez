@@ -1,0 +1,241 @@
+{
+  "id": "n4-19-defesa-precisa",
+  "level": 4,
+  "order": 19,
+  "title": {
+    "pt": "Defesa precisa sob fogo",
+    "en": "Precise defense under fire"
+  },
+  "summary": {
+    "pt": "Defender bem é calcular com frieza: a casa certa para o rei, a captura que parece perigosa, o contragolpe.",
+    "en": "Good defense is cold calculation: the right square for the king, the capture that looks dangerous, the counterblow."
+  },
+  "minutes": 15,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Quando estiver sob ataque, siga a ordem: 1) posso capturar o atacante? 2) posso devolver material para acabar com o ataque? 3) tenho um contra-ataque mais rápido? 4) qual casa do rei sobrevive a todos os xeques? Muitos ataques perdem para quem calcula em vez de entrar em pânico.",
+        "en": "When under attack, follow the order: 1) can I capture the attacker? 2) can I give material back to end the attack? 3) do I have a faster counterattack? 4) which king square survives all the checks? Many attacks lose to whoever calculates instead of panicking."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r3r2/6Rk/6pp/1p6/2p1q3/5NQ1/1PP3PP/3R3K b - - 0 1",
+      "moves": [
+        "Kxg7",
+        "Rd7+",
+        "Kg8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Torre entregue em g7. É preciso aceitar? Para onde vai o rei depois?",
+        "en": "You play Black. A rook offered on g7. Should you accept? Where does the king go next?"
+      },
+      "explain": {
+        "pt": "Em g8 o rei está seguro: a dama preta defende g6.",
+        "en": "On g8 the king is safe: the black queen defends g6."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r4/pqk1r2p/3b4/3R4/2p5/2Q5/PPP2PPP/3R2K1 b - - 0 1",
+      "moves": [
+        "Bxh2+",
+        "Kxh2",
+        "Rxd5",
+        "Qxc4+",
+        "Kd6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O bispo de d6 está cravado na coluna. Use-o antes de perdê-lo.",
+        "en": "You play Black. The bishop on d6 is under fire on the file. Use it before losing it."
+      },
+      "explain": {
+        "pt": "O bispo saiu com xeque e a torre de d5 ficou atacada.",
+        "en": "The bishop left with check, and the rook on d5 was left hanging."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7r/pp1kbQp1/1q1B3p/8/8/8/PPr3PP/R4RK1 w - - 0 1",
+      "moves": [
+        "Kh1",
+        "Qxd6",
+        "Qf5+",
+        "Kc7",
+        "Qxc2+"
+      ],
+      "text": {
+        "pt": "Você está em xeque e o bispo está atacado. Calcule o que vem depois.",
+        "en": "You are in check and the bishop is attacked. Calculate what comes next."
+      },
+      "explain": {
+        "pt": "O bispo foi entregue, e o garfo da dama recuperou a torre.",
+        "en": "The bishop was given up, and the queen's fork won back the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2RQ3r/4bp1p/3p1kp1/1p2p3/8/8/rq1B1PPP/4K2R w K - 0 1",
+      "moves": [
+        "Qxh8+",
+        "Ke6",
+        "O-O"
+      ],
+      "text": {
+        "pt": "O seu rei está em perigo no centro. Capture com xeque e depois?",
+        "en": "Your king is in danger in the center. Capture with check, and then?"
+      },
+      "explain": {
+        "pt": "O roque é um lance de defesa como outro qualquer: tirou o rei e ligou a torre.",
+        "en": "Castling is a defensive move like any other: it moved the king and brought in the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6r1/1kpR2pp/1pp2pn1/8/r2N4/4PB2/6PP/2K2R2 b - - 0 1",
+      "moves": [
+        "Ra1+",
+        "Kd2",
+        "Rxf1",
+        "Bxc6+",
+        "Kb8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O bispo de f3 olha para o seu rei. Contra-ataque primeiro.",
+        "en": "You play Black. The bishop on f3 eyes your king. Counterattack first."
+      },
+      "explain": {
+        "pt": "O espeto ganhou a torre, e em b8 o rei está seguro.",
+        "en": "The skewer won the rook, and on b8 the king is safe."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5r1k/1b5q/p5R1/1p1p2QP/3b4/2NB4/PP3p2/7K w - - 0 1",
+      "moves": [
+        "Rh6",
+        "f1=R+",
+        "Bxf1",
+        "Rxf1+",
+        "Kh2"
+      ],
+      "text": {
+        "pt": "As pretas vão promover. Crave a dama.",
+        "en": "Black is about to promote. Pin the queen."
+      },
+      "explain": {
+        "pt": "A dama preta está cravada, e o seu rei escapou dos xeques.",
+        "en": "The black queen is pinned, and your king escaped the checks."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "defensiveMove"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Só um lance segura. Elimine os outros um por um.",
+        "en": "Only one move holds. Rule out the others one by one."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "7r/ppk1Rppp/3r4/3p4/Q7/2P4q/PP1N1P2/R5K1 b - - 0 1",
+      "moves": [
+        "Kd8",
+        "Re3",
+        "Rg6+",
+        "Rg3",
+        "Rxg3+",
+        "fxg3",
+        "Qxg3+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Xeque da torre. Qual casa do rei ataca de volta?",
+        "en": "You play Black. A rook check. Which king square hits back?"
+      },
+      "explain": {
+        "pt": "De d8 o rei ataca a torre e ganha o tempo de que você precisava.",
+        "en": "From d8 the king attacks the rook and gains the time you needed."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário sacrificou uma torre e você não vê mate. O que fazer?",
+        "en": "Your opponent sacrificed a rook and you see no mate. What do you do?"
+      },
+      "options": [
+        {
+          "pt": "Recusar por segurança",
+          "en": "Decline to be safe"
+        },
+        {
+          "pt": "Aceitar e calcular a melhor casa do rei",
+          "en": "Accept and calculate the best king square"
+        },
+        {
+          "pt": "Oferecer empate",
+          "en": "Offer a draw"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Se o cálculo não mostra perigo, o material decide. Confie na conta, não no medo.",
+        "en": "If the calculation shows no danger, material decides. Trust the count, not the fear."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6r1/1kpR2pp/1pp2pn1/8/r2N4/4PB2/6PP/2K2R2 b - - 0 1",
+      "moves": [
+        "Ra1+",
+        "Kd2",
+        "Rxf1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Contra-ataque.",
+        "en": "You play Black. Counterattack."
+      },
+      "explain": {
+        "pt": "Rei e torre na mesma fileira.",
+        "en": "King and rook on the same rank."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o melhor momento para devolver material?",
+        "en": "When is the best time to give material back?"
+      },
+      "options": [
+        {
+          "pt": "Quando isso encerra o ataque e deixa um final bom",
+          "en": "When it ends the attack and leaves a good ending"
+        },
+        {
+          "pt": "Nunca",
+          "en": "Never"
+        },
+        {
+          "pt": "Assim que ganhar algo",
+          "en": "As soon as you win something"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Vantagem material serve para ser gasta.",
+        "en": "A material advantage is there to be spent."
+      }
+    }
+  ]
+}

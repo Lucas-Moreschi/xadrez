@@ -1,0 +1,212 @@
+{
+  "id": "n4-40-desvio-em-sequencia",
+  "level": 4,
+  "order": 40,
+  "title": {
+    "pt": "Desvio em sequência",
+    "en": "Deflection in sequence"
+  },
+  "summary": {
+    "pt": "Dois ou três lances forçados até o defensor ter que largar o posto.",
+    "en": "Two or three forcing moves until the defender must leave its post."
+  },
+  "minutes": 14,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Nos níveis anteriores, o desvio era um lance. Aqui ele vem no fim de uma sequência: primeiro você obriga uma peça a virar a única defensora, depois a tira de lá. Trabalhe de trás para frente. Que captura você quer no fim? Quem a impede? Que xeque a obriga a sair?",
+        "en": "At earlier levels, deflection was one move. Here it comes at the end of a sequence: first you force a piece to become the only defender, then you pull it away. Work backward. Which capture do you want in the end? Who prevents it? Which check forces it away?"
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2k4r/p1p1qpp1/2pr4/7p/Q1P4b/3NB3/PP2PP2/R4RK1 b - - 3 17",
+      "moves": [
+        "Rg6+",
+        "Kh2",
+        "Bg3+",
+        "fxg3",
+        "Qxe3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Você quer capturar em e3. O peão de f2 impede. Desvie-o.",
+        "en": "You play Black. You want to capture on e3. The f2 pawn prevents it. Deflect it."
+      },
+      "explain": {
+        "pt": "O bispo ofereceu-se em g3 com xeque, e e3 ficou sem defesa.",
+        "en": "The bishop offered itself on g3 with check, and e3 lost its defense."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r2r/p1Q2pk1/1pp3p1/6q1/2BP2P1/8/PP2N1R1/6K1 b - - 9 35",
+      "moves": [
+        "Qe3+",
+        "Rf2",
+        "Rh1+",
+        "Kxh1",
+        "Qxf2",
+        "Qxf7+",
+        "Qxf7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A torre branca vai bloquear em f2, defendida pelo rei.",
+        "en": "You play Black. The white rook will block on f2, defended by the king."
+      },
+      "explain": {
+        "pt": "O sacrifício em h1 tirou o rei de perto de f2. A dama em f2 também defendia f7.",
+        "en": "The sacrifice on h1 pulled the king away from f2. The queen on f2 also defended f7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/1p3ppp/2p1p3/2PpP3/1P6/4P2b/r1NKBPq1/6QR b - - 3 24",
+      "moves": [
+        "Qe4",
+        "Qb1",
+        "Rxc2+",
+        "Qxc2",
+        "Qxh1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca de g1 cuida de h1. O cavalo de c2 também precisa de ajuda.",
+        "en": "You play Black. The white queen on g1 looks after h1. The c2 knight needs help too."
+      },
+      "explain": {
+        "pt": "De e4 a dama atacou c2 e h1. A dama branca não conseguiu defender as duas.",
+        "en": "From e4 the queen hit c2 and h1. The white queen could not defend both."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a forma mais prática de achar um desvio longo?",
+        "en": "What is the most practical way to find a long deflection?"
+      },
+      "options": [
+        {
+          "pt": "Dar todos os xeques e ver",
+          "en": "Give every check and see"
+        },
+        {
+          "pt": "Partir da captura desejada e voltar",
+          "en": "Start from the desired capture and work back"
+        },
+        {
+          "pt": "Olhar só as peças grandes",
+          "en": "Look only at the big pieces"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O objetivo escolhe os lances, e não o contrário.",
+        "en": "The goal chooses the moves, not the other way around."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "deflection"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Desvios em várias etapas.",
+        "en": "Deflections in several steps."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r2brk2/6p1/pp1pBN1p/5q2/8/8/PPP2PPP/4R1K1 w - - 0 26",
+      "moves": [
+        "Nd7+",
+        "Ke7",
+        "Bxf5+",
+        "Kf7",
+        "Bg6+",
+        "Kxg6",
+        "Rxe8"
+      ],
+      "text": {
+        "pt": "Xeques descobertos na coluna e. O último lance tira o rei de e8.",
+        "en": "Discovered checks on the e-file. The last move drags the king away from e8."
+      },
+      "explain": {
+        "pt": "Depois de ganhar a dama, o bispo atraiu o rei para g6, e a torre pegou e8.",
+        "en": "After winning the queen, the bishop lured the king to g6, and the rook took e8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p4pk1/6p1/3Qp3/2n1P3/P2K1PPp/qPR4P/8 b - - 0 37",
+      "moves": [
+        "Qb3+",
+        "Rc3",
+        "Nxb2+",
+        "Ke2",
+        "Qxc3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca de d5 vigia b3 por trás do seu cavalo. O cavalo precisa sair com xeque.",
+        "en": "You play Black. The white queen on d5 watches b3 from behind your knight. The knight must leave with check."
+      },
+      "explain": {
+        "pt": "Com o rei em xeque, as brancas não tiveram tempo de capturar em b3.",
+        "en": "With their king in check, White had no time to capture on b3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4R2/4k1P1/2p1p3/4P3/2P3K1/2r5/8/q2R4 w - - 0 44",
+      "moves": [
+        "Rd7+",
+        "Kxd7",
+        "Rf7+",
+        "Ke8",
+        "g8=Q#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Duas torres e um peão em g7. Mate em três.",
+        "en": "Two rooks and a pawn on g7. Mate in three."
+      },
+      "explain": {
+        "pt": "A primeira torre atraiu o rei, a segunda deu xeque em f7, e o peão terminou.",
+        "en": "The first rook lured the king, the second checked on f7, and the pawn finished."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O defensor pode capturar a peça oferecida com outra peça. O que isso muda?",
+        "en": "The offered piece can be captured by a different piece. What does that change?"
+      },
+      "options": [
+        {
+          "pt": "O desvio não acontece e a conta recomeça",
+          "en": "The deflection does not happen and the calculation restarts"
+        },
+        {
+          "pt": "Nada",
+          "en": "Nothing"
+        },
+        {
+          "pt": "Fica ainda melhor",
+          "en": "It gets even better"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Desvio só funciona se é o defensor que precisa responder.",
+        "en": "Deflection only works if it is the defender that has to respond."
+      }
+    }
+  ]
+}

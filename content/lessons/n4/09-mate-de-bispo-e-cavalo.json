@@ -1,0 +1,266 @@
+{
+  "id": "n4-09-mate-de-bispo-e-cavalo",
+  "level": 4,
+  "order": 9,
+  "title": { "pt": "Mate de bispo e cavalo", "en": "The bishop and knight mate" },
+  "summary": {
+    "pt": "O mate só sai no canto da cor do bispo. A manobra em W do cavalo leva o rei do canto errado ao certo, e dois desenhos finais terminam o trabalho.",
+    "en": "Mate only comes in the corner of the bishop's colour. The knight's W manoeuvre drives the king from the wrong corner to the right one, and two final patterns finish the job."
+  },
+  "minutes": 22,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Rei, bispo e cavalo dão mate no rei sozinho, mas só à força num canto da cor do bispo. Com jogo perfeito o mate leva até 33 lances, e a regra dos 50 deixa pouca folga para improvisar. O plano tem três fases: levar o rei à borda, tirá-lo do canto errado e conduzi-lo ao canto certo com a manobra em W, e dar o mate. O defensor experiente corre sempre para o canto errado, então a segunda fase é a que você precisa saber de cor.",
+        "en": "King, bishop and knight mate a lone king, but only by force in a corner of the bishop's colour. With perfect play the mate takes up to 33 moves, and the 50-move rule leaves little room to improvise. The plan has three phases: drive the king to the edge, take it out of the wrong corner and lead it to the right one with the W manoeuvre, and mate. An experienced defender always runs to the wrong corner, so the second phase is the one you must know by heart."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/3k4/8/2NBK3/8/8 w - - 0 1",
+      "answer": ["a8", "h1"],
+      "text": {
+        "pt": "O bispo branco está em d3. Toque nos dois cantos onde o mate pode ser forçado.",
+        "en": "The white bishop is on d3. Tap the two corners where mate can be forced."
+      },
+      "explain": {
+        "pt": "O bispo de d3 anda em casas claras, e os cantos claros são a8 e h1. Em a1 e h8 o bispo nunca ataca a casa do canto, e o rei bem defendido não leva mate.",
+        "en": "The d3 bishop moves on light squares, and the light corners are a8 and h1. On a1 and h8 the bishop never attacks the corner square, and a well-defended king is not mated."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "7k/8/5K2/5BN1/8/8/8/8 w - - 0 1",
+      "arrows": ["g5f7", "f7e5", "e5d7", "d7c5", "c5b7"],
+      "text": {
+        "pt": "O rei preto está em h8, o canto errado para o bispo de casas claras. Seu rei fica na sexta fileira, de frente. O cavalo vai fazer o caminho f7, e5, d7, c5, b7, que desenha um W no tabuleiro. O cavalo tira do rei as casas escuras da oitava, o bispo tira as claras, e o seu rei acompanha pela sexta. O rei preto é levado de h8 até a8.",
+        "en": "The black king is on h8, the wrong corner for a light-squared bishop. Your king stands on the sixth rank, facing it. The knight will follow the route f7, e5, d7, c5, b7, which draws a W on the board. The knight takes the dark squares of the eighth rank from the king, the bishop takes the light ones, and your king follows along the sixth. The black king is led from h8 to a8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7k/8/5K2/5BN1/8/8/8/8 w - - 0 1",
+      "moves": ["Nf7+", "Kg8", "Be4", "Kf8", "Bh7", "Ke8", "Ne5"],
+      "verify": "none",
+      "text": {
+        "pt": "A primeira perna do W. Dê xeque com o cavalo em f7, faça um lance de espera com o bispo em e4, tire a casa g8 com o bispo em h7 e leve o cavalo a e5.",
+        "en": "The first leg of the W. Check with the knight on f7, make a waiting move with the bishop to e4, take away g8 with the bishop on h7 and bring the knight to e5."
+      },
+      "hint": {
+        "pt": "A ordem é: cavalo f7, bispo e4, bispo h7, cavalo e5.",
+        "en": "The order is: knight f7, bishop e4, bishop h7, knight e5."
+      },
+      "explain": {
+        "pt": "O lance de espera obriga o rei a sair de g8, e o bispo em h7 fecha a volta ao canto errado. Com o cavalo em e5, as casas d7 e f7 estão cobertas e o rei só anda para o lado.",
+        "en": "The waiting move forces the king off g8, and the bishop on h7 closes the way back to the wrong corner. With the knight on e5, d7 and f7 are covered and the king can only move sideways."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "5k2/7B/5K2/4N3/8/8/8/8 w - - 0 1",
+      "arrows": ["e8f8"],
+      "text": {
+        "pt": "Em vez de fugir para d8, o rei preto voltou a f8. Como continuar?",
+        "en": "Instead of running to d8, the black king has gone back to f8. How do you continue?"
+      },
+      "options": [
+        { "pt": "Xeque com o bispo em g6", "en": "Check with the bishop on g6" },
+        { "pt": "Rei para g6, para fechar o canto", "en": "King to g6, to close the corner" },
+        { "pt": "Cavalo a d7 com xeque: a segunda ponta do W", "en": "Knight to d7 with check: the second point of the W" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O cavalo segue o W de qualquer jeito. Depois de [Nd7+] e [Ke8] o rei branco vai a e6 e a caçada continua uma coluna adiante. O bispo fica em h7 enquanto vigia g8.",
+        "en": "The knight follows the W either way. After [Nd7+] and [Ke8] the white king goes to e6 and the hunt continues one file further. The bishop stays on h7 while it guards g8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3k4/7B/5K2/4N3/8/8/8/8 w - - 0 1",
+      "moves": ["Ke6", "Kc7", "Nd7", "Kc6", "Bd3"],
+      "verify": "none",
+      "text": {
+        "pt": "A segunda perna. O rei preto vai tentar escapar por c7. Avance o rei a e6, leve o cavalo a d7 e, quando o rei preto sair para c6, feche a porta com o bispo em d3.",
+        "en": "The second leg. The black king will try to escape via c7. Advance your king to e6, bring the knight to d7 and, when the black king steps out to c6, shut the door with the bishop on d3."
+      },
+      "hint": {
+        "pt": "A ordem é: rei e6, cavalo d7, bispo d3.",
+        "en": "The order is: king e6, knight d7, bishop d3."
+      },
+      "explain": {
+        "pt": "Este é o momento em que parece que o rei escapou. Não escapou: os três lances são os melhores da tabela de finais, e o rei preto está numa rede.",
+        "en": "This is the moment when the king seems to have escaped. It has not: all three moves are the tablebase's best, and the black king is in a net."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/3N4/2k1K3/8/8/3B4/8/8 b - - 0 1",
+      "answer": ["b7", "c7"],
+      "text": {
+        "pt": "A rede. Toque nas casas para onde o rei preto ainda pode ir.",
+        "en": "The net. Tap the squares the black king can still go to."
+      },
+      "explain": {
+        "pt": "O bispo tira b5 e c4, o cavalo tira b6 e c5, o rei tira d5 e d6. O rei preto só pode recuar, e o cerco se fecha em direção a a8. Repare que nenhuma peça deu xeque: neste final, lances calmos que tiram casas valem mais que xeques.",
+        "en": "The bishop takes b5 and c4, the knight takes b6 and c5, the king takes d5 and d6. The black king can only retreat, and the ring closes toward a8. Note that no piece gave check: in this ending, quiet moves that take squares away are worth more than checks."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "k7/2KB4/8/2N5/8/8/8/8 w - - 0 1",
+      "moves": ["Kb6", "Kb8", "Na6+", "Ka8", "Bc6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Primeiro desenho final: o bispo dá o mate. Mate em três lances.",
+        "en": "First final pattern: the bishop gives mate. Mate in three moves."
+      },
+      "hint": {
+        "pt": "O rei vai a b6. Depois o cavalo dá xeque e tira a casa b8.",
+        "en": "The king goes to b6. Then the knight checks and takes away b8."
+      },
+      "explain": {
+        "pt": "Rei em b6, cavalo em a6 vigiando b8, e o bispo dá mate na grande diagonal. Cuidado com o afogamento: nunca tire a última casa do rei sem dar xeque.",
+        "en": "King on b6, knight on a6 guarding b8, and the bishop mates on the long diagonal. Watch out for stalemate: never take the king's last square without giving check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "k1B5/2K5/8/N7/8/8/8/8 w - - 0 1",
+      "moves": ["Bb7+", "Ka7", "Nc6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Segundo desenho final: o cavalo dá o mate. Mate em dois lances.",
+        "en": "Second final pattern: the knight gives mate. Mate in two moves."
+      },
+      "explain": {
+        "pt": "O bispo tira a8 e a6 do rei, o rei branco tira b6 e b8, e o cavalo dá o xeque final em c6. Estes são os dois desenhos típicos: procure um deles quando o rei chegar ao canto.",
+        "en": "The bishop takes a8 and a6 from the king, the white king takes b6 and b8, and the knight gives the final check on c6. These are the two typical patterns: look for one of them when the king reaches the corner."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o erro mais comum de quem tenta este mate sem conhecer o método?",
+        "en": "What is the most common mistake of players who try this mate without knowing the method?"
+      },
+      "options": [
+        { "pt": "Perseguir o rei com xeques, em vez de tirar casas com lances calmos", "en": "Chasing the king with checks instead of taking squares away with quiet moves" },
+        { "pt": "Usar o rei cedo demais", "en": "Using the king too early" },
+        { "pt": "Deixar o bispo longe do rei adversário", "en": "Keeping the bishop far from the enemy king" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Cada xeque inútil deixa o rei voltar ao centro, e os 50 lances acabam. As três peças trabalham juntas formando barreiras; o bispo, aliás, trabalha muito bem de longe.",
+        "en": "Every useless check lets the king back toward the centre, and the 50 moves run out. The three pieces work together to build barriers; the bishop, by the way, works very well from a distance."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/2kN4/4K3/8/8/3B4/8/8 w - - 0 1",
+      "goal": "mate",
+      "maxMoves": 20,
+      "text": {
+        "pt": "O rei preto já está perto do canto certo, a8. Aperte a rede e dê mate no computador. Com jogo exato são 12 lances; você tem 20.",
+        "en": "The black king is already near the right corner, a8. Tighten the net and checkmate the computer. With exact play it takes 12 moves; you have 20."
+      },
+      "explain": {
+        "pt": "O cavalo completa o W por c5 e b7, o rei acompanha pela sexta fileira, e um dos dois desenhos finais aparece.",
+        "en": "The knight completes the W via c5 and b7, the king follows along the sixth rank, and one of the two final patterns appears."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "3k4/7B/5K2/4N3/8/8/8/8 w - - 0 1",
+      "goal": "mate",
+      "maxMoves": 35,
+      "text": {
+        "pt": "Agora a manobra inteira. O rei preto acaba de ser tirado do canto errado, h8, e o cavalo já está em e5. Leve-o até a8 com o W e dê mate. Com jogo exato são 16 lances; você tem 35.",
+        "en": "Now the whole manoeuvre. The black king has just been driven out of the wrong corner, h8, and the knight is already on e5. Lead it to a8 with the W and give mate. With exact play it takes 16 moves; you have 35."
+      },
+      "explain": {
+        "pt": "Se você fez isso contra o computador, faz contra qualquer um. Repita de vez em quando: é um final raro, e a memória dele some rápido.",
+        "en": "If you did this against the computer, you can do it against anyone. Repeat it now and then: it is a rare ending, and the memory of it fades fast."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "8/8/8/4k3/8/2BNK3/8/8 w - - 0 1",
+      "answer": ["a1", "h8"],
+      "text": {
+        "pt": "O bispo branco está em c3. Toque nos dois cantos onde o mate pode ser forçado.",
+        "en": "The white bishop is on c3. Tap the two corners where mate can be forced."
+      },
+      "explain": {
+        "pt": "O bispo de c3 anda em casas escuras, e os cantos escuros são a1 e h8.",
+        "en": "The c3 bishop moves on dark squares, and the dark corners are a1 and h8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/8/7N/8/5K2/5B1k w - - 0 1",
+      "moves": ["Bg2+", "Kh2", "Nf3#"],
+      "verify": "mate",
+      "text": { "pt": "Mate em dois lances.", "en": "Mate in two moves." }
+    },
+    {
+      "type": "line",
+      "fen": "7k/4BK2/8/5N2/8/8/8/8 w - - 0 1",
+      "moves": ["Kg6", "Kg8", "Nh6+", "Kh8", "Bf6#"],
+      "verify": "mate",
+      "text": { "pt": "Mate em três lances.", "en": "Mate in three moves." }
+    },
+    {
+      "type": "choice",
+      "fen": "8/2k4B/4K3/4N3/8/8/8/8 w - - 0 1",
+      "text": {
+        "pt": "Manobra em W: o rei preto saiu por c7 e parece escapar. Qual é o lance?",
+        "en": "The W manoeuvre: the black king has stepped out via c7 and seems to escape. What is the move?"
+      },
+      "options": [
+        { "pt": "Bispo a e4", "en": "Bishop to e4" },
+        { "pt": "Cavalo a d7", "en": "Knight to d7" },
+        { "pt": "Rei a d5", "en": "King to d5" },
+        { "pt": "Cavalo a c4", "en": "Knight to c4" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O cavalo continua o W e tira b6 e c5 do rei. Se o rei sair para c6, o bispo em d3 fecha a rede.",
+        "en": "The knight continues the W and takes b6 and c5 from the king. If the king steps out to c6, the bishop on d3 closes the net."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem bispo de casas escuras e cavalo. O rei adversário se refugiou em a8. O que fazer?",
+        "en": "You have a dark-squared bishop and a knight. The enemy king has taken refuge on a8. What do you do?"
+      },
+      "options": [
+        { "pt": "Dar mate em a8 mesmo, com paciência", "en": "Mate on a8 anyway, with patience" },
+        { "pt": "Levá-lo com a manobra em W até h8 ou a1", "en": "Lead it with the W manoeuvre to h8 or a1" },
+        { "pt": "Propor empate: do canto errado não há ganho", "en": "Offer a draw: from the wrong corner there is no win" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A8 é casa clara, o canto errado para o bispo de casas escuras. O mate só é forçado em a1 ou h8, e o W leva o rei pela borda até lá.",
+        "en": "A8 is a light square, the wrong corner for a dark-squared bishop. Mate can only be forced on a1 or h8, and the W leads the king along the edge to get there."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/4N3/3K1k2/8/8/4B3/8/8 b - - 0 1",
+      "answer": ["f7", "g7"],
+      "text": {
+        "pt": "A rede da manobra em W, do outro lado e com bispo de casas escuras. Toque nas casas para onde o rei preto pode ir.",
+        "en": "The net of the W manoeuvre, on the other side and with a dark-squared bishop. Tap the squares the black king can go to."
+      },
+      "explain": {
+        "pt": "O bispo tira f4 e g5, o cavalo tira f5 e g6, o rei tira e5 e e6. Só resta recuar para a sétima.",
+        "en": "The bishop takes f4 and g5, the knight takes f5 and g6, the king takes e5 and e6. Only a retreat to the seventh is left."
+      }
+    }
+  ]
+}

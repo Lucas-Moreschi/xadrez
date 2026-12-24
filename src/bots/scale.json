@@ -1,0 +1,71 @@
+{
+ "note": "Gerado por tools/fit-ladder.mjs a partir do torneio entre bots. Não editar à mão.",
+ "anchor": 900,
+ "games": 1452,
+ "scale": [
+  {
+   "skill": 300,
+   "elo": 469
+  },
+  {
+   "skill": 500,
+   "elo": 566
+  },
+  {
+   "skill": 700,
+   "elo": 786
+  },
+  {
+   "skill": 900,
+   "elo": 900
+  },
+  {
+   "skill": 1100,
+   "elo": 989
+  },
+  {
+   "skill": 1300,
+   "elo": 1105
+  },
+  {
+   "skill": 1500,
+   "elo": 1192
+  },
+  {
+   "skill": 1700,
+   "elo": 1331
+  },
+  {
+   "skill": 1900,
+   "elo": 1392
+  },
+  {
+   "skill": 2100,
+   "elo": 1524
+  },
+  {
+   "skill": 2300,
+   "elo": 1693
+  },
+  {
+   "skill": 2500,
+   "elo": 1778
+  },
+  {
+   "skill": 2600,
+   "elo": 2019
+  },
+  {
+   "skill": 2700,
+   "elo": 2236
+  },
+  {
+   "skill": 2800,
+   "elo": 2455
+  },
+  {
+   "skill": 2900,
+   "elo": 2672
+  }
+ ]
+}

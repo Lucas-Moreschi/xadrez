@@ -1,0 +1,218 @@
+{
+  "id": "n1-36-peoes-bloqueados",
+  "level": 1,
+  "order": 36,
+  "title": {
+    "pt": "Peões travados: o rei resolve",
+    "en": "Locked pawns: the king decides"
+  },
+  "summary": {
+    "pt": "Quando os peões não andam, ganha quem força o outro rei a sair.",
+    "en": "When the pawns cannot move, the winner is the one who makes the other king step away."
+  },
+  "minutes": 9,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/1p1k4/1P1P4/1K6/8/8 w - - 0 1",
+      "text": {
+        "pt": "Peões travados são os que estão cara a cara e não andam. Aí só os reis jogam, e quem tem a vez pode ser obrigado a largar o que defende. Isso tem nome: zugzwang, a obrigação de jogar quando todo lance piora a posição.",
+        "en": "Locked pawns stand face to face and cannot move. Then only the kings move, and the side to play may be forced to abandon what it defends. This has a name: zugzwang, having to move when every move makes things worse."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/2k5/3p2p1/p2P2P1/1K6/8/8 w - - 0 45",
+      "moves": [
+        "Kxa4",
+        "Kb6",
+        "Kb4"
+      ],
+      "text": {
+        "pt": "Capture o peão e depois tome a oposição, com os reis frente a frente e uma casa entre eles.",
+        "en": "Capture the pawn and then take the opposition, with the kings face to face and one square between them."
+      },
+      "explain": {
+        "pt": "Com o rei em b4, o preto precisa abrir passagem, e o peão de d5 fica sem dono.",
+        "en": "With the king on b4, Black has to give way, and the d5 pawn is left alone."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "k7/8/pK3p2/5p2/5P2/5P2/8/8 w - - 0 69",
+      "moves": [
+        "Kxa6",
+        "Kb8",
+        "Kb6"
+      ],
+      "text": {
+        "pt": "Capture e escolha com cuidado a casa do rei.",
+        "en": "Capture and choose your king's square carefully."
+      },
+      "explain": {
+        "pt": "Os reis ficam frente a frente em b6 e b8. O preto cede, e o seu rei caminha até os peões da coluna f.",
+        "en": "The kings face each other on b6 and b8. Black gives way, and your king walks to the f-pawns."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/4p3/2k1Pp2/2Pp1Pp1/6P1/4K3/8 w - - 2 49",
+      "moves": [
+        "Kd3",
+        "Kc6",
+        "Kxd4"
+      ],
+      "text": {
+        "pt": "O rei preto é o único defensor de d4. Ataque o peão sem largar o seu de c4.",
+        "en": "The black king is the only defender of d4. Attack the pawn without dropping yours on c4."
+      },
+      "explain": {
+        "pt": "Quando o rei preto saiu de c5, o peão de d4 ficou sem defesa.",
+        "en": "When the black king left c5, the d4 pawn had no defender."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/pK6/1p6/1P1k4/8/8/8 w - - 6 52",
+      "moves": [
+        "Kxa6",
+        "Kc4",
+        "Ka5",
+        "Kc3",
+        "Kxb5"
+      ],
+      "text": {
+        "pt": "Depois de capturar em a6, qual casa defende b4 e ataca b5 ao mesmo tempo?",
+        "en": "After capturing on a6, which square defends b4 and attacks b5 at once?"
+      },
+      "explain": {
+        "pt": "De a5 o rei faz as duas coisas.",
+        "en": "From a5 the king does both."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que é zugzwang?",
+        "en": "What is zugzwang?"
+      },
+      "options": [
+        {
+          "pt": "Um tipo de mate",
+          "en": "A kind of mate"
+        },
+        {
+          "pt": "Um empate por falta de lances",
+          "en": "A draw for lack of moves"
+        },
+        {
+          "pt": "Ser obrigado a jogar quando qualquer lance piora a posição",
+          "en": "Being forced to move when any move makes things worse"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "É comum em finais de peões, onde não existe lance de espera sobrando.",
+        "en": "It is common in pawn endings, where there are no spare waiting moves."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "pawnEndgame"
+      ],
+      "rating": [
+        600,
+        950
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de peões. Antes de mexer num peão, veja o que o rei pode fazer.",
+        "en": "Pawn endings. Before moving a pawn, see what the king can do."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/4K1p1/6P1/6kP/8/8/8 b - - 11 60",
+      "moves": [
+        "Kxh4",
+        "Kf6",
+        "Kh5",
+        "Kf7",
+        "Kxg5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Capture e continue atacando o peão que sobrou.",
+        "en": "You play Black. Capture and keep attacking the pawn that is left."
+      },
+      "explain": {
+        "pt": "De h5 o seu rei ataca g5 e g6 fica defendido.",
+        "en": "From h5 your king attacks g5 and g6 stays defended."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/1p6/6p1/2P2KPk/8/8/8 w - - 0 61",
+      "moves": [
+        "Kf5",
+        "Kg3",
+        "Kxg5"
+      ],
+      "text": {
+        "pt": "Você está em xeque e não pode capturar. Que casa ataca o peão?",
+        "en": "You are in check and cannot capture. Which square attacks the pawn?"
+      },
+      "explain": {
+        "pt": "O rei preto defendia g5, mas teve que sair, e o peão caiu.",
+        "en": "The black king defended g5 but had to leave, and the pawn fell."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/2kp4/1p2P3/1P6/4K3/2P5/8 b - - 0 38",
+      "moves": [
+        "dxe5",
+        "Ke4",
+        "Kd6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Capture e depois proteja o seu peão passado.",
+        "en": "You play Black. Capture and then protect your passed pawn."
+      },
+      "explain": {
+        "pt": "De d6 o rei defende e5, e o peão continua vivo.",
+        "en": "From d6 the king defends e5, and the pawn stays alive."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/1p1k4/1P1P4/1K6/8/8 w - - 0 1",
+      "text": {
+        "pt": "O rei preto está em d5 e ataca o peão de d4. As brancas podem salvá-lo?",
+        "en": "The black king is on d5 and attacks the d4 pawn. Can White save it?"
+      },
+      "options": [
+        {
+          "pt": "Sim, com o rei em c3",
+          "en": "Yes, with the king on c3"
+        },
+        {
+          "pt": "Não, ele cai",
+          "en": "No, it falls"
+        },
+        {
+          "pt": "Sim, avançando o peão",
+          "en": "Yes, by pushing the pawn"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "De c3 o rei defende d4 e continua defendendo b4.",
+        "en": "From c3 the king defends d4 and still defends b4."
+      }
+    }
+  ]
+}

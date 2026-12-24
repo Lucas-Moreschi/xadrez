@@ -1,0 +1,202 @@
+{
+  "id": "n1-33-cravar-dama-e-torre",
+  "level": 1,
+  "order": 33,
+  "title": {
+    "pt": "Cravar a dama e a torre",
+    "en": "Pinning the queen and rook"
+  },
+  "summary": {
+    "pt": "Quando dama ou torre ficam na frente do rei, uma peça menor pode ganhá-las.",
+    "en": "When a queen or rook stands in front of its king, a lesser piece can win it."
+  },
+  "minutes": 9,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/7k/8/7q/8/8/6PP/4R1K1 w - - 0 1",
+      "arrows": [
+        "h5h7"
+      ],
+      "text": {
+        "pt": "Cravada é quando uma peça não pode sair porque atrás dela está o rei. Aqui a dama preta está na mesma coluna que o rei. Uma torre nessa coluna, com defesa, ganha a dama. Se a linha for a mesma, procure o lance que entra nela.",
+        "en": "A pin is when a piece cannot leave because its king is behind it. Here the black queen is on the same file as the king. A defended rook on that file wins the queen. Whenever two enemy pieces share a line, look for the move that enters it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7r/1pp2pk1/p3p3/4P1q1/3p1R2/2P3K1/PPQ5/8 w - - 0 30",
+      "moves": [
+        "Rg4",
+        "Qxg4+",
+        "Kxg4"
+      ],
+      "text": {
+        "pt": "A dama preta está na frente do rei, na coluna g. A sua torre entra nela com que apoio?",
+        "en": "The black queen stands in front of her king on the g-file. Your rook enters it with what support?"
+      },
+      "explain": {
+        "pt": "O seu rei defende a torre em g4. A dama não pode sair da coluna, e o melhor é se trocar pela torre.",
+        "en": "Your king defends the rook on g4. The queen cannot leave the file, and the best she can do is take the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/4k3/6pp/8/1p2qPPP/1P3R2/5K2 w - - 2 31",
+      "moves": [
+        "Re2",
+        "Qxe2+",
+        "Kxe2"
+      ],
+      "text": {
+        "pt": "Mesma ideia, agora na coluna e.",
+        "en": "The same idea, now on the e-file."
+      },
+      "explain": {
+        "pt": "A torre está defendida pelo rei em f1. A dama de e3 tem o rei em e6 logo atrás.",
+        "en": "The rook is defended by the king on f1. The e3 queen has her king on e6 right behind."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r1k2/5p1p/p3p1p1/2r5/5P2/P1B3P1/1P3K1P/R7 w - - 3 33",
+      "moves": [
+        "Bb4",
+        "Ke8",
+        "Bxc5"
+      ],
+      "text": {
+        "pt": "Aqui a linha é uma diagonal. Rei em f8, torre em c5.",
+        "en": "Here the line is a diagonal. King on f8, rook on c5."
+      },
+      "explain": {
+        "pt": "O bispo de b4 crava a torre, e o peão de a3 defende o bispo.",
+        "en": "The b4 bishop pins the rook, and the a3 pawn defends the bishop."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual detalhe decide se a cravada da dama funciona?",
+        "en": "What detail decides whether pinning the queen works?"
+      },
+      "options": [
+        {
+          "pt": "A dama estar no canto",
+          "en": "The queen being in the corner"
+        },
+        {
+          "pt": "A peça que crava estar defendida",
+          "en": "The pinning piece being defended"
+        },
+        {
+          "pt": "Ser a sua vez de rocar",
+          "en": "It being your turn to castle"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Sem defesa, a dama simplesmente captura a peça que a cravou.",
+        "en": "Without a defender, the queen simply captures the piece that pinned her."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "pin"
+      ],
+      "rating": [
+        650,
+        1050
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Procure rei e peça valiosa na mesma linha.",
+        "en": "Look for a king and a valuable piece on the same line."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "1k6/pp3p2/1b6/1Pp1Q3/3N4/P3PNK1/q6P/8 b - - 3 37",
+      "moves": [
+        "Bc7",
+        "Qxc7+",
+        "Kxc7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca deu xeque. Bloqueie de um jeito que ganhe a dama.",
+        "en": "You play Black. The white queen gave check. Block in a way that wins the queen."
+      },
+      "explain": {
+        "pt": "O bispo bloqueia e crava: atrás da dama, na mesma diagonal, está o rei em g3.",
+        "en": "The bishop blocks and pins: behind the queen, on the same diagonal, is the king on g3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2k3r1/1p3b2/1P6/7p/2P2P2/3R1PB1/7P/5K2 b - - 0 49",
+      "moves": [
+        "Bxc4",
+        "Kf2",
+        "Bxd3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A torre de d3 e o rei de f1 estão na mesma diagonal.",
+        "en": "You play Black. The d3 rook and the f1 king are on the same diagonal."
+      },
+      "explain": {
+        "pt": "O bispo capturou um peão e cravou a torre. O rei não conseguiu defendê-la sem perder a troca.",
+        "en": "The bishop took a pawn and pinned the rook. The king could not defend it without losing the exchange."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/3p1K2/2k1r3/4PR2/8/8/8 w - - 9 44",
+      "moves": [
+        "Rf5",
+        "Kd4",
+        "Rxe5",
+        "dxe5",
+        "Kf5"
+      ],
+      "text": {
+        "pt": "Crave a torre e confira o final de peões.",
+        "en": "Pin the rook and check the pawn ending."
+      },
+      "explain": {
+        "pt": "Depois da troca, o rei em f5 defende e4 e ataca e5.",
+        "en": "After the trade, the king on f5 defends e4 and attacks e5."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/7k/8/7q/8/8/6PP/4R1K1 w - - 0 1",
+      "text": {
+        "pt": "A torre branca vai para e5, na fileira da dama. Isso é uma cravada?",
+        "en": "The white rook goes to e5, on the queen's rank. Is that a pin?"
+      },
+      "options": [
+        {
+          "pt": "Sim, a dama não pode sair",
+          "en": "Yes, the queen cannot leave"
+        },
+        {
+          "pt": "Não, o rei preto não está nessa fileira",
+          "en": "No, the black king is not on that rank"
+        },
+        {
+          "pt": "Sim, porque a torre está defendida",
+          "en": "Yes, because the rook is defended"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O rei está na coluna h. Na fileira 5 não há nada atrás da dama, e ela ainda captura a torre.",
+        "en": "The king is on the h-file. On the 5th rank there is nothing behind the queen, and she can even take the rook."
+      }
+    }
+  ]
+}

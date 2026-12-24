@@ -1,0 +1,257 @@
+{
+  "id": "n4-25-finais-de-cavalo-precisos",
+  "level": 4,
+  "order": 25,
+  "title": {
+    "pt": "Finais de cavalo: precisão",
+    "en": "Knight endings: precision"
+  },
+  "summary": {
+    "pt": "O cavalo sofre contra peões distantes e brilha com garfos. Calcule as casas que ele alcança em dois lances.",
+    "en": "The knight struggles against distant pawns and shines with forks. Calculate the squares it reaches in two moves."
+  },
+  "minutes": 15,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Em finais de cavalo, conte sempre em pares de lances: de onde o cavalo está, que casas ele alcança em um lance e em dois? Para parar um peão, basta chegar a uma casa que ataque a de promoção. O seu rei ajuda tirando justamente essas casas do cavalo.",
+        "en": "In knight endings, always count in pairs of moves: from where the knight stands, which squares does it reach in one move and in two? To stop a pawn, it only needs a square that attacks the promotion square. Your king helps by taking exactly those squares away."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6N1/7P/6k1/8/4p2K/8/8 b - - 0 1",
+      "moves": [
+        "e2",
+        "Ne6+",
+        "Kxh6",
+        "Kg4",
+        "e1=Q"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Tomar em h6 ou avançar?",
+        "en": "You play Black. Take on h6 or push?"
+      },
+      "explain": {
+        "pt": "O cavalo não alcança e1 a tempo, e o peão h caiu com o rei saindo do xeque.",
+        "en": "The knight cannot cover e1 in time, and the h-pawn fell as the king left the check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p7/3N4/3K4/4pk2/8/8/8 b - - 0 1",
+      "moves": [
+        "e3",
+        "Nc4",
+        "e2",
+        "Ne5",
+        "Ke3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo quer chegar a d3 ou f3. O que faz o seu rei?",
+        "en": "You play Black. The knight wants d3 or f3. What does your king do?"
+      },
+      "explain": {
+        "pt": "De e3 o rei controla d3 e f3, as duas casas de que o cavalo precisava.",
+        "en": "From e3 the king controls d3 and f3, the two squares the knight needed."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/2nk4/PP6/1K6/8/8/8/8 w - - 0 1",
+      "moves": [
+        "Ka5",
+        "Nxa6",
+        "Kxa6",
+        "Kc8",
+        "Ka7"
+      ],
+      "text": {
+        "pt": "Você está em xeque. Um dos peões basta para ganhar.",
+        "en": "You are in check. One of the pawns is enough to win."
+      },
+      "explain": {
+        "pt": "Em a7 o rei controla b8, e o peão b vai promover.",
+        "en": "On a7 the king controls b8, and the b-pawn will promote."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3n4/8/8/p1NK4/P5k1/8/8/8 w - - 0 1",
+      "moves": [
+        "Nb3",
+        "Nb7",
+        "Kc6"
+      ],
+      "text": {
+        "pt": "Ataque a5 e tire as casas do cavalo preto.",
+        "en": "Attack a5 and take squares from the black knight."
+      },
+      "explain": {
+        "pt": "O cavalo que defende a5 ficou atacado pelo rei.",
+        "en": "The knight defending a5 is now attacked by the king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/6kp/2p1N1p1/8/6K1/8 b - - 0 1",
+      "moves": [
+        "Kf4",
+        "Nd6",
+        "c3",
+        "Nb5",
+        "c2",
+        "Nd4",
+        "c1=N"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Saia do xeque e avance. Cuidado com o último lance.",
+        "en": "You play Black. Leave the check and push. Careful with the last move."
+      },
+      "explain": {
+        "pt": "Fazer dama permitiria [Ne2+], com garfo no rei e em c1. Um cavalo novo controla e2.",
+        "en": "Making a queen would allow [Ne2+], forking the king and c1. A new knight controls e2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2k5/8/2n5/2KN4/7p/8/1P6/8 w - - 0 1",
+      "moves": [
+        "Kxc6",
+        "h3",
+        "Ne7+",
+        "Kd8",
+        "Nf5",
+        "h2",
+        "Ng3"
+      ],
+      "text": {
+        "pt": "Tome o cavalo e calcule se o seu alcança o peão h.",
+        "en": "Take the knight and calculate whether yours catches the h-pawn."
+      },
+      "explain": {
+        "pt": "De g3 o cavalo controla h1. O xeque em e7 ganhou o tempo que faltava.",
+        "en": "From g3 the knight controls h1. The check on e7 gained the missing tempo."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/1p5p/7P/1k6/p1NK4/8/8 b - - 0 1",
+      "moves": [
+        "Kb3",
+        "Kd4",
+        "b5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo segura a2. Sobrecarregue-o.",
+        "en": "You play Black. The knight holds a2. Overload it."
+      },
+      "explain": {
+        "pt": "O cavalo precisa vigiar a2 e agora também o peão b.",
+        "en": "The knight must watch a2 and now the b-pawn too."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "knightEndgame"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de cavalo difíceis. Conte as casas em dois lances.",
+        "en": "Hard knight endings. Count the squares in two moves."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/8/1p6/1N6/2pkP3/5K2/8 b - - 0 1",
+      "moves": [
+        "Kc4",
+        "Nc6",
+        "c2",
+        "Ne5+",
+        "Kc3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Xeque do cavalo. Que casa do rei apoia o peão e evita os garfos?",
+        "en": "You play Black. A knight check. Which king square supports the pawn and avoids forks?"
+      },
+      "explain": {
+        "pt": "De c3 o rei controla d3, a casa de onde o cavalo pararia o peão.",
+        "en": "From c3 the king controls d3, the square from which the knight would stop the pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2n5/2P1kp2/2K5/1P6/6p1/8/8/8 w - - 0 1",
+      "moves": [
+        "b6",
+        "g3",
+        "b7",
+        "Na7+",
+        "Kd5"
+      ],
+      "text": {
+        "pt": "Peão contra peão. Quem chega com mais força?",
+        "en": "Pawn against pawn. Who arrives with more force?"
+      },
+      "explain": {
+        "pt": "Com dois peões na sétima, o cavalo não segura os dois.",
+        "en": "With two pawns on the seventh, the knight cannot hold both."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3k4/KP6/P1n4p/8/7P/5p2/8/8 w - - 0 1",
+      "moves": [
+        "Kb6",
+        "Ke7",
+        "Kxc6",
+        "f2",
+        "b8=Q"
+      ],
+      "text": {
+        "pt": "Você está em xeque. Não promova correndo.",
+        "en": "You are in check. Find the right king square."
+      },
+      "explain": {
+        "pt": "O rei atacou o cavalo, e depois dele o peão promoveu.",
+        "en": "The king attacked the knight, and after it fell the pawn promoted."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Contra qual peão o cavalo mais sofre para defender sozinho?",
+        "en": "Against which pawn does a lone knight struggle most?"
+      },
+      "options": [
+        {
+          "pt": "O peão central",
+          "en": "A central pawn"
+        },
+        {
+          "pt": "O peão da torre",
+          "en": "A rook pawn"
+        },
+        {
+          "pt": "O peão do bispo",
+          "en": "A bishop pawn"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Na borda, o cavalo tem metade das casas para manobrar.",
+        "en": "On the edge, the knight has only half the squares to maneuver."
+      }
+    }
+  ]
+}

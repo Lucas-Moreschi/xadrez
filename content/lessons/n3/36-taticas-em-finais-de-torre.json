@@ -1,0 +1,194 @@
+{
+  "id": "n3-36-taticas-em-finais-de-torre",
+  "level": 3,
+  "order": 36,
+  "title": {
+    "pt": "Táticas escondidas em finais de torre",
+    "en": "Hidden tactics in rook endings"
+  },
+  "summary": {
+    "pt": "Xeque descoberto, torre fechada pelo próprio rei e subpromoção: olhe antes de empurrar.",
+    "en": "Discovered check, a rook shut in by its own king and underpromotion: look before you push."
+  },
+  "minutes": 12,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Final de torre parece só técnica, mas muitos se decidem num golpe de dois lances. Antes de empurrar um peão, procure três coisas: a torre dele perdeu a defesa? O meu peão ou rei abre uma linha com xeque? A troca de torres dá um final de peões ganho?",
+        "en": "Rook endings look like pure technique, but many are decided by a two-move blow. Before pushing a pawn, look for three things: did their rook lose its protection? Does my pawn or king open a line with check? Does the rook trade give a winning pawn ending?"
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5K2/8/2k2P1R/5r2/7p/8/8 w - - 7 62",
+      "moves": [
+        "f6+",
+        "Kd6",
+        "Rxh3"
+      ],
+      "text": {
+        "pt": "Rei preto em c5, torre branca em h5, peão branco em f5. Quem abre a linha?",
+        "en": "Black king on c5, white rook on h5, white pawn on f5. Who opens the line?"
+      },
+      "explain": {
+        "pt": "O peão deu xeque descoberto na quinta fileira, e a torre pegou o peão que ia promover.",
+        "en": "The pawn gave a discovered check on the fifth rank, and the rook took the pawn that was about to queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1p3r2/p2p2pp/3Pk3/P1P5/3K3P/1R6/8 w - - 2 34",
+      "moves": [
+        "Re2+",
+        "Kf6",
+        "Re6+",
+        "Kg7",
+        "Rxd6"
+      ],
+      "text": {
+        "pt": "Empurre o rei preto até ele atrapalhar a própria torre.",
+        "en": "Push the black king until it gets in its own rook's way."
+      },
+      "explain": {
+        "pt": "Em e6, apoiada pelo peão de d5, a torre deu xeque e atacou d6.",
+        "en": "On e6, backed by the d5 pawn, the rook gave check and attacked d6."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3R4/pp1r3p/3Pk1p1/6K1/5P2/8/P6P/8 w - - 3 44",
+      "moves": [
+        "Rxd7",
+        "Kxd7",
+        "Kh6"
+      ],
+      "text": {
+        "pt": "Troque e conte: quem chega primeiro aos peões?",
+        "en": "Trade and count: who reaches the pawns first?"
+      },
+      "explain": {
+        "pt": "O rei preto foi para d7, e o seu entrou em h6 atacando h7.",
+        "en": "The black king went to d7, and yours entered on h6 attacking h7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p7/1p6/4KR1r/5p2/P4k2/1P3P2/8 b - - 3 45",
+      "moves": [
+        "Rxf5+",
+        "Kxf5",
+        "Kxf2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. As torres estão frente a frente. A troca ganha?",
+        "en": "You play Black. The rooks face each other. Does the trade win?"
+      },
+      "explain": {
+        "pt": "As brancas ainda gastam um lance para pegar f4, e o seu rei chega antes aos peões da ala da dama.",
+        "en": "White still spends a move taking f4, and your king reaches the queenside pawns first."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "rookEndgame"
+      ],
+      "rating": [
+        1450,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de torre com um golpe.",
+        "en": "Rook endings with a tactical blow."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/5p2/8/8/6p1/7k/5K1p/4R3 b - - 1 53",
+      "moves": [
+        "g3+",
+        "Kf3",
+        "g2",
+        "Re5",
+        "g1=N+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Cuidado: as brancas ameaçam mate na coluna h. Promova direito.",
+        "en": "You play Black. Careful: White threatens mate on the h-file. Promote the right way."
+      },
+      "explain": {
+        "pt": "O cavalo novo deu xeque e tirou o tempo do mate em h5.",
+        "en": "The new knight gave check and took away the time for mate on h5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/8/1P1Pk3/2P1P3/r7/4KR2 b - - 5 55",
+      "moves": [
+        "Kxe3",
+        "Kd1",
+        "Ra1+",
+        "Kc2",
+        "Rxf1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está na primeira fileira, e a torre dele também.",
+        "en": "You play Black. The white king is on the first rank, and so is its rook."
+      },
+      "explain": {
+        "pt": "O seu rei chegou a e3 com ameaça de mate, e o xeque em a1 ganhou a torre.",
+        "en": "Your king reached e3 threatening mate, and the check on a1 won the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p3R1p1/2P2p1p/8/1k6/8/r5P1/6K1 w - - 0 39",
+      "moves": [
+        "Rb7+",
+        "Ka4",
+        "Rxa7+",
+        "Kb5",
+        "Rxa2"
+      ],
+      "text": {
+        "pt": "Dois xeques e a torre de a2 cai.",
+        "en": "Two checks and the a2 rook falls."
+      },
+      "explain": {
+        "pt": "Capturado o peão de a7 com xeque, a coluna a ficou aberta até a2.",
+        "en": "After taking the a7 pawn with check, the a-file was open down to a2."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Em finais de torre, qual rei costuma decidir?",
+        "en": "In rook endings, which king usually decides?"
+      },
+      "options": [
+        {
+          "pt": "O mais ativo, perto dos peões passados",
+          "en": "The more active one, near the passed pawns"
+        },
+        {
+          "pt": "O que está no canto",
+          "en": "The one in the corner"
+        },
+        {
+          "pt": "O que não se mexeu",
+          "en": "The one that has not moved"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Torre ativa e rei ativo valem mais que um peão extra.",
+        "en": "An active rook and an active king are worth more than an extra pawn."
+      }
+    }
+  ]
+}

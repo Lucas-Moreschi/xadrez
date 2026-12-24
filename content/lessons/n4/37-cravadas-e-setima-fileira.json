@@ -1,0 +1,215 @@
+{
+  "id": "n4-37-cravadas-e-setima-fileira",
+  "level": 4,
+  "order": 37,
+  "title": {
+    "pt": "Peças pesadas na sétima: cravada e raio-x",
+    "en": "Heavy pieces on the seventh: pin and x-ray"
+  },
+  "summary": {
+    "pt": "Aumente a pressão em vez de capturar logo.",
+    "en": "Increase the pressure instead of capturing right away."
+  },
+  "minutes": 14,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Com torres na sétima fileira, a captura imediata costuma ser a pior escolha. A peça cravada não foge. Pergunte: posso atacá-la mais uma vez? Posso trocar entrando em raio-x, de modo que a peça de trás recapture? E, antes do lance calmo, confira os xeques do adversário.",
+        "en": "With rooks on the seventh rank, capturing immediately is often the worst choice. The pinned piece will not run. Ask: can I attack it once more? Can I trade through an x-ray, so the piece behind recaptures? And before the quiet move, check your opponent's checks."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/1q2r1R1/3Qp2p/p4pp1/3Pp3/4P2P/5PPK/8 w - - 3 35",
+      "moves": [
+        "Rh7",
+        "Qc7",
+        "Qxc7",
+        "Rxc7",
+        "Rxc7"
+      ],
+      "text": {
+        "pt": "A torre de e7 está cravada pela sua dama. A sua torre de g7 está atacada.",
+        "en": "The e7 rook is pinned by your queen. Your g7 rook is attacked."
+      },
+      "explain": {
+        "pt": "De h7 a torre continuou atacando e7. Trocadas as damas, sobrou uma torre a mais.",
+        "en": "From h7 the rook kept attacking e7. Once queens were traded, you were a rook up."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4q3/R4rpk/3ppn1p/2p1p2N/1p2P1Q1/3P3P/1PP3P1/6K1 w - - 11 33",
+      "moves": [
+        "Qxg7+",
+        "Rxg7",
+        "Rxg7+",
+        "Kh8",
+        "Nxf6",
+        "Kxg7",
+        "Nxe8+"
+      ],
+      "text": {
+        "pt": "A torre de a7 enxerga g7 através de f7. Calcule a linha inteira.",
+        "en": "The a7 rook sees g7 through f7. Calculate the whole line."
+      },
+      "explain": {
+        "pt": "A torre recapturou em g7, o cavalo tirou f6, e o garfo final levou a dama de e8.",
+        "en": "The rook recaptured on g7, the knight took f6, and the final jump won the queen on e8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1rbq1k2/p1p2p1Q/1p1p1r2/4b3/8/2BB4/PPP3PP/5RK1 w - - 4 30",
+      "moves": [
+        "Qh8+",
+        "Ke7",
+        "Qxf6+",
+        "Bxf6",
+        "Bxf6+"
+      ],
+      "text": {
+        "pt": "A dama se entrega para alinhar três peças pretas.",
+        "en": "The queen gives herself up to line up black pieces."
+      },
+      "explain": {
+        "pt": "De f6 o bispo atacou o rei em e7 e, atrás dele, a dama em d8.",
+        "en": "From f6 the bishop attacked the king on e7 and, behind it, the queen on d8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Uma peça cravada está defendida uma vez e atacada uma vez. Qual é o plano normal?",
+        "en": "A pinned piece is defended once and attacked once. What is the normal plan?"
+      },
+      "options": [
+        {
+          "pt": "Trazer outro atacante",
+          "en": "Bring another attacker"
+        },
+        {
+          "pt": "Capturar já",
+          "en": "Capture now"
+        },
+        {
+          "pt": "Desfazer a cravada",
+          "en": "Undo the pin"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A segunda peça decide a conta.",
+        "en": "The second piece settles the count."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "xRayAttack"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Raio-x e cravadas com peças pesadas.",
+        "en": "X-rays and pins with heavy pieces."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "4r1k1/1pR2R2/p1p3pB/8/7b/PP6/5KP1/4r3 w - - 0 38",
+      "moves": [
+        "g3",
+        "R8e2+",
+        "Kf3",
+        "Re7",
+        "Rg7+",
+        "Rxg7",
+        "Rxg7+"
+      ],
+      "text": {
+        "pt": "As suas torres dominam a sétima, mas o seu rei está sob xeques. Resolva os dois problemas.",
+        "en": "Your rooks own the seventh, but your king faces checks. Solve both problems."
+      },
+      "explain": {
+        "pt": "O peão atacou o bispo de h4 e abriu f3 para o rei. As ameaças na sétima continuaram.",
+        "en": "The pawn attacked the h4 bishop and opened f3 for the king. The threats on the seventh remained."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r3k/P5pp/6r1/1Np5/2B4q/1P2PbQ1/5P1P/R4RK1 b - - 0 28",
+      "moves": [
+        "Qh3",
+        "Ra2",
+        "Qg2+",
+        "Qxg2",
+        "Rxg2+",
+        "Kh1",
+        "Rg4#|Rg3#|Rg5#|Rg6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. A dama branca defende g2. Entre e use a coluna g. Mate em quatro.",
+        "en": "You play Black. The white queen guards g2. Get in and use the g-file. Mate in four."
+      },
+      "explain": {
+        "pt": "Depois das trocas em g2, a torre saiu com xeque descoberto do bispo e continuou cobrindo g1.",
+        "en": "After the trades on g2, the rook left with a discovered check from the bishop and kept covering g1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r7/1p1q3p/p1kbQ1p1/3p1p2/PPbB4/6P1/2R4P/6K1 w - - 1 46",
+      "moves": [
+        "Rxc4+",
+        "dxc4",
+        "Qxc4+",
+        "Bc5",
+        "Qxc5#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto está em c6. Mate em três.",
+        "en": "The black king is on c6. Mate in three."
+      },
+      "explain": {
+        "pt": "O bispo de d4 e o peão de b4 defendem a dama em c5.",
+        "en": "The d4 bishop and the b4 pawn defend the queen on c5."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o risco típico de um lance calmo de ataque?",
+        "en": "What is the typical risk of a quiet attacking move?"
+      },
+      "options": [
+        {
+          "pt": "Perder o roque",
+          "en": "Losing castling"
+        },
+        {
+          "pt": "Dar ao adversário uma série de xeques",
+          "en": "Giving the opponent a series of checks"
+        },
+        {
+          "pt": "Gastar um peão",
+          "en": "Spending a pawn"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Antes de jogar, liste os xeques dele, um por um.",
+        "en": "Before playing it, list their checks one by one."
+      }
+    }
+  ]
+}

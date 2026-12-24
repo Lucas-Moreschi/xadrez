@@ -1,0 +1,205 @@
+{
+  "id": "n4-39-peao-avancado-no-meio-jogo",
+  "level": 4,
+  "order": 39,
+  "title": {
+    "pt": "O peão avançado no meio-jogo",
+    "en": "The advanced pawn in the middlegame"
+  },
+  "summary": {
+    "pt": "Um peão perto do rei ou da promoção vale como peça de ataque.",
+    "en": "A pawn near the king or near promotion counts as an attacking piece."
+  },
+  "minutes": 14,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "No meio-jogo, um peão na sexta ou sétima faz três trabalhos: tira casas do rei, ganha tempo atacando peças pesadas e ameaça promover. Por isso muitos golpes começam com um avanço em vez de uma peça. Inclua os lances de peão na sua lista de candidatos.",
+        "en": "In the middlegame, a pawn on the sixth or seventh does three jobs: takes squares from the king, gains time by hitting heavy pieces and threatens to promote. That is why many blows start with a push instead of a piece. Include pawn moves in your candidate list."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p3kpp1/5q2/2b5/2P3n1/1P1Pp1Q1/P7/R3R1KB b - - 3 30",
+      "moves": [
+        "e2+",
+        "d4",
+        "Bxd4+",
+        "Kg2",
+        "Ne3+",
+        "Qxe3+",
+        "Bxe3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O peão de e3 tapa o seu bispo de c5. Avance.",
+        "en": "You play Black. The e3 pawn blocks your c5 bishop. Push it."
+      },
+      "explain": {
+        "pt": "O avanço abriu a diagonal até g1 com xeque, e o cavalo saltou para e3 com outro.",
+        "en": "The push opened the diagonal to g1 with check, and the knight jumped to e3 with another."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r2k/4r1p1/2p4p/B1b1PRPP/1p6/P7/KPP1Q1R1/2q5 b - - 0 34",
+      "moves": [
+        "bxa3",
+        "c3",
+        "axb2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O seu rei está sob ataque, mas o deles está em a2. Seja direto.",
+        "en": "You play Black. Your king is under attack, but theirs is on a2. Be direct."
+      },
+      "explain": {
+        "pt": "A captura em a3 ameaçou mate em b2, e o peão chegou lá apoiado pela dama.",
+        "en": "The capture on a3 threatened mate on b2, and the pawn got there backed by the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r4k1/4q2p/3pP1pQ/p2P3n/1pPb2p1/1P5R/P6P/5R1K w - - 0 38",
+      "moves": [
+        "Rxh5",
+        "gxh5",
+        "Rf7",
+        "Qxf7",
+        "exf7+"
+      ],
+      "text": {
+        "pt": "A sua dama está em h6 e o peão em e6. Remova o defensor.",
+        "en": "Your queen is on h6 and your pawn on e6. Remove the defender."
+      },
+      "explain": {
+        "pt": "Sem o cavalo de h5, a torre em f7 atacou a dama e h7. O peão recapturou com xeque.",
+        "en": "Without the h5 knight, the rook on f7 hit the queen and h7. The pawn recaptured with check."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O seu peão chegou à sexta fileira no meio-jogo. O que mais o fortalece?",
+        "en": "Your pawn has reached the sixth rank in the middlegame. What strengthens it most?"
+      },
+      "options": [
+        {
+          "pt": "A troca de todas as peças",
+          "en": "Trading all the pieces"
+        },
+        {
+          "pt": "Peças suas cobrindo a casa de promoção",
+          "en": "Your pieces covering the promotion square"
+        },
+        {
+          "pt": "Um peão dobrado atrás",
+          "en": "A doubled pawn behind it"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Se a casa da frente é sua, o peão vira ameaça constante.",
+        "en": "If the square ahead is yours, the pawn becomes a constant threat."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "advancedPawn"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Peões avançados no ataque.",
+        "en": "Advanced pawns in the attack."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "1n3rk1/1p1N2pp/1qp1p3/8/2BPp3/4p3/1B3PPP/Q3K2R b K - 0 19",
+      "moves": [
+        "Qb4+",
+        "Bc3",
+        "exf2+",
+        "Kd2",
+        "Qxc4",
+        "Nxf8",
+        "Qd3+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo branco está em d7, com garfo. Ataque primeiro.",
+        "en": "You play Black. The white knight is on d7 with a fork. Attack first."
+      },
+      "explain": {
+        "pt": "O xeque ganhou tempo, o peão entrou em f2, e a dama recolheu c4 e invadiu em d3.",
+        "en": "The check gained time, the pawn entered f2, and the queen collected c4 and invaded on d3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/2q3b1/3p2pp/1p1pp3/3P2PP/pP2P3/4QPB1/BK1R3R b - - 1 22",
+      "moves": [
+        "a2+",
+        "Kb2",
+        "exd4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Feche o canto do rei com xeque e abra o centro.",
+        "en": "You play Black. Shut the king's corner with check and open the center."
+      },
+      "explain": {
+        "pt": "O peão em a2 prende o bispo em a1. A ideia agora é avançar para d3, abrindo a diagonal do bispo de g7 até b2.",
+        "en": "The a2 pawn locks in the a1 bishop. The idea now is to push to d3, opening the g7 bishop's diagonal to b2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bn1rk1/pp2b1pp/1q1P4/5p2/1Pn1P3/P6P/3N1PP1/1R1Q1RK1 w - - 0 20",
+      "moves": [
+        "Nxc4",
+        "Qc6",
+        "dxe7"
+      ],
+      "text": {
+        "pt": "O peão de d6 ataca e7. Aproveite o tempo.",
+        "en": "The d6 pawn attacks e7. Use the tempo."
+      },
+      "explain": {
+        "pt": "A captura em c4 atacou a dama de b6. O peão entrou em e7, atacando d8 e f8.",
+        "en": "The capture on c4 hit the queen on b6. The pawn got to e7, attacking d8 and f8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quando o peão avançado é uma fraqueza?",
+        "en": "When is the advanced pawn a weakness?"
+      },
+      "options": [
+        {
+          "pt": "Quando está na sexta",
+          "en": "When it is on the sixth"
+        },
+        {
+          "pt": "Quando há damas no tabuleiro",
+          "en": "When queens are on the board"
+        },
+        {
+          "pt": "Quando fica bloqueado e longe do apoio das suas peças",
+          "en": "When it is blocked and far from your pieces' support"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Bloqueado e sozinho, ele vira alvo.",
+        "en": "Blocked and alone, it becomes a target."
+      }
+    }
+  ]
+}

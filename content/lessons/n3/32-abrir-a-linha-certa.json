@@ -1,0 +1,204 @@
+{
+  "id": "n3-32-abrir-a-linha-certa",
+  "level": 3,
+  "order": 32,
+  "title": {
+    "pt": "Desobstruir: a sua peça está no caminho",
+    "en": "Clearance: your own piece is in the way"
+  },
+  "summary": {
+    "pt": "Quando a melhor casa ou linha está ocupada por você mesmo, saia dela com um lance forçado.",
+    "en": "When the best square or line is occupied by your own piece, vacate it with a forcing move."
+  },
+  "minutes": 12,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Pergunte: se esta minha peça sumisse, eu teria um golpe? Se a resposta é sim, o problema é só tirá-la dali sem dar tempo. Xeque, captura ou ameaça grande servem. O valor da peça importa pouco, porque ela é o preço da linha.",
+        "en": "Ask: if this piece of mine vanished, would I have a winning blow? If so, the only problem is moving it without giving time. A check, a capture or a big threat will do. The value of the piece matters little, because it is the price of the line."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1R1B2k1/3r1p1p/p5p1/3nPn2/2p1KP2/5P2/P3N2P/8 b - - 0 29",
+      "moves": [
+        "Nc3+",
+        "Nxc3",
+        "Rd4#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Se o cavalo de d5 sumisse, a sua torre daria mate. Tire-o com xeque.",
+        "en": "You play Black. If the d5 knight vanished, your rook would mate. Move it with check."
+      },
+      "explain": {
+        "pt": "O outro cavalo, em f5, defende a torre em d4 e cobre e3.",
+        "en": "The other knight, on f5, defends the rook on d4 and covers e3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r1r2/p1q2pk1/1p4p1/4NpQ1/3p1P2/1Pn4P/P5P1/R3R1K1 w - - 0 29",
+      "moves": [
+        "Nxg6",
+        "fxg6",
+        "Re7+",
+        "Qxe7",
+        "Qxe7+"
+      ],
+      "text": {
+        "pt": "O seu cavalo está na coluna e, na frente da torre.",
+        "en": "Your knight is on the e-file, in front of the rook."
+      },
+      "explain": {
+        "pt": "O cavalo capturou em g6 e abriu a coluna. A torre em e7 deu xeque atacando a dama.",
+        "en": "The knight took on g6 and opened the file. The rook on e7 gave check while attacking the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1Rr1q1k1/3b2r1/p7/3pQp2/3P4/2P3P1/P4P1P/1R4K1 w - - 0 37",
+      "moves": [
+        "Rxc8",
+        "Qxc8",
+        "Rb8",
+        "Qxb8",
+        "Qxb8+"
+      ],
+      "text": {
+        "pt": "Troque uma torre e use a coluna b com a outra.",
+        "en": "Trade one rook and use the b-file with the other."
+      },
+      "explain": {
+        "pt": "A torre em b8 cravou a dama no rei.",
+        "en": "The rook on b8 pinned the queen to the king."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a pergunta que revela uma desobstrução?",
+        "en": "Which question reveals a clearance?"
+      },
+      "options": [
+        {
+          "pt": "Quem está pior?",
+          "en": "Who is worse?"
+        },
+        {
+          "pt": "Qual peça vale mais?",
+          "en": "Which piece is worth more?"
+        },
+        {
+          "pt": "E se esta minha peça não estivesse aqui?",
+          "en": "What if this piece of mine were not here?"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Imagine o tabuleiro sem ela e procure o golpe.",
+        "en": "Imagine the board without it and look for the blow."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "clearance"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Tire a sua peça do caminho com ganho de tempo.",
+        "en": "Get your piece out of the way with tempo."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "6k1/2Qr1ppp/p3p3/8/4P3/3q1P1P/6P1/2R4K w - - 4 35",
+      "moves": [
+        "Qb8+",
+        "Rd8",
+        "Rc8",
+        "Qb1+",
+        "Qxb1"
+      ],
+      "text": {
+        "pt": "A dama branca ocupa a coluna da própria torre. Saia com xeque.",
+        "en": "The white queen occupies her own rook's file. Leave with check."
+      },
+      "explain": {
+        "pt": "A dama foi a b8, a torre preta voltou para d8 e ficou cravada, e a sua entrou em c8.",
+        "en": "The queen went to b8, the black rook dropped to d8 and was pinned, and yours entered on c8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/5pp1/p3P1p1/1p6/2p5/P2rq3/1P2Q1P1/6KR w - - 3 37",
+      "moves": [
+        "Qxe3",
+        "Rxe3",
+        "Rh8+",
+        "Kxh8",
+        "exf7"
+      ],
+      "text": {
+        "pt": "Troque as damas e use a torre de h1 para tirar o rei de g8.",
+        "en": "Trade queens and use the h1 rook to drag the king off g8."
+      },
+      "explain": {
+        "pt": "Com o rei em h8, o peão capturou em f7 e não há como pará-lo a tempo.",
+        "en": "With the king on h8, the pawn took f7 and cannot be stopped in time."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3qk2/pp2N2R/3p2P1/2p5/2P5/3B4/PP1n1r2/R2K4 w - - 1 25",
+      "moves": [
+        "g7+",
+        "Kxe7",
+        "g8=Q+"
+      ],
+      "text": {
+        "pt": "O seu cavalo de e7 está atacado. Deixe-o ir.",
+        "en": "Your e7 knight is under attack. Let it go."
+      },
+      "explain": {
+        "pt": "O peão avançou com xeque e, ao promover, abriu a sétima fileira para a torre de h7 dar outro xeque.",
+        "en": "The pawn advanced with check and, by queening, opened the seventh rank for another check from the h7 rook."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "A peça que desobstrui deve sair, de preferência:",
+        "en": "The clearing piece should ideally leave:"
+      },
+      "options": [
+        {
+          "pt": "Com xeque ou captura",
+          "en": "With check or a capture"
+        },
+        {
+          "pt": "Para uma casa defendida",
+          "en": "To a defended square"
+        },
+        {
+          "pt": "Para o centro",
+          "en": "Toward the center"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O que importa é não dar tempo para a defesa.",
+        "en": "What matters is giving the defense no time."
+      }
+    }
+  ]
+}

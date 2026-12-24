@@ -1,0 +1,245 @@
+{
+  "id": "n4-20-combinacoes-compostas",
+  "level": 4,
+  "order": 20,
+  "title": {
+    "pt": "Combinações de vários temas",
+    "en": "Multi-theme combinations"
+  },
+  "summary": {
+    "pt": "Desvio, cravada e lance intermediário na mesma linha. Aprenda a encadear golpes sem perder a conta.",
+    "en": "Deflection, pin and in-between move in the same line. Learn to chain blows without losing count."
+  },
+  "minutes": 15,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Combinações longas são temas curtos em sequência. Em vez de calcular tudo de uma vez, pare depois de cada par de lances e refaça a foto: onde estão as peças, quem está solto, qual é o próximo tema? Conte o material só no fim, quando não houver mais xeque nem captura.",
+        "en": "Long combinations are short themes in sequence. Instead of calculating everything at once, stop after each pair of moves and take a new picture: where are the pieces, what is loose, what is the next theme? Count material only at the end, when there are no more checks or captures."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4rrk1/p4p2/3p3b/5Q1R/1p2P3/1B6/5PK1/2q5 w - - 0 1",
+      "moves": [
+        "Qg6+",
+        "Kh8",
+        "Rxh6+",
+        "Qxh6",
+        "Qxh6+"
+      ],
+      "text": {
+        "pt": "O peão de f7 está cravado pelo seu bispo. Use isso.",
+        "en": "The f7 pawn is pinned by your bishop. Use it."
+      },
+      "explain": {
+        "pt": "A dama entrou em g6 porque o peão não podia capturar.",
+        "en": "The queen entered g6 because the pawn could not capture."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2q3k1/P3b2r/1Q2r2p/3p4/8/6P1/1P4PP/4R1K1 w - - 0 1",
+      "moves": [
+        "Qxe6+",
+        "Qxe6",
+        "a8=Q+",
+        "Kf7",
+        "Rxe6"
+      ],
+      "text": {
+        "pt": "Entregue a dama. Outra está chegando.",
+        "en": "Give up the queen. Another one is coming."
+      },
+      "explain": {
+        "pt": "A dama preta saiu da oitava fileira, e você promoveu com xeque antes de recapturar.",
+        "en": "The black queen left the eighth rank, and you promoted with check before recapturing."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7k/pp4qn/8/3PpQ2/4P2R/4K3/PP4rP/8 w - - 0 1",
+      "moves": [
+        "Qc8+",
+        "Qg8",
+        "Rxh7+",
+        "Kxh7",
+        "Qh3+",
+        "Kg6",
+        "Qxg2+"
+      ],
+      "text": {
+        "pt": "A torre de g2 está longe da defesa. Chegue nela com xeques.",
+        "en": "The rook on g2 is far from its defenders. Reach it with checks."
+      },
+      "explain": {
+        "pt": "Cada xeque levou a sua dama para mais perto, até a torre cair.",
+        "en": "Each check brought your queen closer, until the rook fell."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1q1r4/1p3kp1/p6p/8/PQ6/1P1n2P1/7P/4R1K1 w - - 0 1",
+      "moves": [
+        "Qc4+",
+        "Kf8",
+        "Rf1+",
+        "Ke7",
+        "Rf7+",
+        "Kd6",
+        "Qxd3+"
+      ],
+      "text": {
+        "pt": "O cavalo ataca a dama e a torre. Responda com xeques até ele cair.",
+        "en": "The knight attacks queen and rook. Answer with checks until it falls."
+      },
+      "explain": {
+        "pt": "O rei foi empurrado para a coluna d, e o cavalo caiu com xeque.",
+        "en": "The king was driven to the d-file, and the knight fell with check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3qn2k/p2r4/PpR4p/1N3Q2/8/7P/1b4P1/6K1 w - - 0 1",
+      "moves": [
+        "Qf8+",
+        "Kh7",
+        "Rxh6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Não recapture nada. Há mate.",
+        "en": "Do not recapture anything. There is mate."
+      },
+      "explain": {
+        "pt": "O melhor lance intermediário é o que termina a partida.",
+        "en": "The best in-between move is the one that ends the game."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5b2/q4p1p/1R1p2pk/P4r2/1P6/6P1/1Q4KP/5B2 b - - 0 1",
+      "moves": [
+        "Qa8+",
+        "Kg1",
+        "Rxf1+",
+        "Kxf1",
+        "Qh1+",
+        "Kf2",
+        "Qxh2+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca está na segunda fileira. Chegue até ela.",
+        "en": "You play Black. The white queen is on the second rank. Get to her."
+      },
+      "explain": {
+        "pt": "Atração e espeto: o rei foi levado para a fileira da própria dama.",
+        "en": "Attraction and skewer: the king was led onto its own queen's rank."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "sacrifice",
+        "veryLong"
+      ],
+      "rating": [
+        1800,
+        2400
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Linhas longas. Refaça a foto a cada dois lances.",
+        "en": "Long lines. Take a new picture every two moves."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "6k1/1PQ2pp1/7p/P3r3/5q2/2P5/3n1PPP/R4RK1 b - - 0 1",
+      "moves": [
+        "Nf3+",
+        "gxf3",
+        "Rg5+",
+        "Kh1",
+        "Qxf3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. As brancas vão promover. Você é mais rápido.",
+        "en": "You play Black. White is about to promote. You are faster."
+      },
+      "explain": {
+        "pt": "O cavalo abriu a coluna g para a torre.",
+        "en": "The knight opened the g-file for the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7k/6b1/p4pQp/1p6/1Pbq3N/P2n4/5PPP/3R2K1 w - - 0 1",
+      "moves": [
+        "Qxg7+",
+        "Kxg7",
+        "Nf5+",
+        "Kf7",
+        "Nxd4"
+      ],
+      "text": {
+        "pt": "Atração e garfo.",
+        "en": "Attraction and fork."
+      },
+      "explain": {
+        "pt": "O rei foi levado para uma casa de garfo.",
+        "en": "The king was led onto a forking square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r2rk1/1Rq2p1p/6p1/2P1p2P/3n4/2Q2B2/5PP1/3R2K1 b - - 0 1",
+      "moves": [
+        "Qxb7",
+        "Bxb7",
+        "Ne2+",
+        "Kf1",
+        "Nxc3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A sua dama está atacada. Entregue-a com lucro.",
+        "en": "You play Black. Your queen is attacked. Give it up at a profit."
+      },
+      "explain": {
+        "pt": "O garfo em e2 recuperou a dama.",
+        "en": "The fork on e2 won the queen back."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quando parar de calcular uma linha?",
+        "en": "When should you stop calculating a line?"
+      },
+      "options": [
+        {
+          "pt": "Depois de três lances",
+          "en": "After three moves"
+        },
+        {
+          "pt": "Quando a posição está calma: sem xeques, capturas ou ameaças imediatas",
+          "en": "When the position is quiet: no checks, captures or immediate threats"
+        },
+        {
+          "pt": "Quando você ganhou uma peça",
+          "en": "When you have won a piece"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Parar com capturas pendentes é a origem da maior parte dos erros.",
+        "en": "Stopping with captures pending is where most mistakes come from."
+      }
+    }
+  ]
+}

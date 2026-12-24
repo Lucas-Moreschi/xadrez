@@ -1,0 +1,256 @@
+{
+  "id": "n1-01-garfo",
+  "level": 1,
+  "order": 1,
+  "title": { "pt": "O garfo", "en": "The fork" },
+  "summary": {
+    "pt": "No garfo, uma peça ataca duas ao mesmo tempo. O adversário só salva uma, e você captura a outra.",
+    "en": "In a fork, one piece attacks two at once. Your opponent can save only one, and you capture the other."
+  },
+  "minutes": 10,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r3k3/2N5/8/8/8/8/8/4K3",
+      "arrows": ["c7e8", "c7a8"],
+      "text": {
+        "pt": "Garfo é quando uma peça sua ataca duas peças do adversário ao mesmo tempo. Aqui o cavalo em c7 dá xeque no rei e ataca a torre de a8. O rei precisa sair do xeque, e no lance seguinte o cavalo captura a torre. Num lance só dá para salvar uma peça. Por isso o garfo ganha material.",
+        "en": "A fork is when one of your pieces attacks two enemy pieces at the same time. Here the knight on c7 checks the king and attacks the rook on a8. The king must get out of check, and next move the knight captures the rook. One move can save only one piece. That is why a fork wins material."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3k3/1p3ppp/8/3N4/8/8/1P3PPP/4K3 w - - 0 1",
+      "moves": ["Nc7+", "Kd7", "Nxa8"],
+      "text": {
+        "pt": "Dê o garfo de cavalo: xeque no rei e ataque à torre ao mesmo tempo. Depois capture a torre.",
+        "en": "Play the knight fork: check the king and attack the rook at the same time. Then capture the rook."
+      },
+      "hint": {
+        "pt": "De d5 o cavalo alcança uma casa que ataca e8 e a8.",
+        "en": "From d5 the knight can reach a square that attacks both e8 and a8."
+      },
+      "explain": {
+        "pt": "O rei saiu do xeque e a torre ficou para trás. O cavalo é o melhor garfador: ele ataca peças que não conseguem atacá-lo de volta.",
+        "en": "The king left the check and the rook stayed behind. The knight is the best forker: it attacks pieces that cannot attack it back."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "4k3/8/2n1b3/3P4/8/8/8/4K3",
+      "arrows": ["d5c6", "d5e6"],
+      "text": {
+        "pt": "O peão também dá garfo. Ele ataca as duas casas na diagonal à frente. Aqui o peão de d5 ataca o cavalo e o bispo. Como o peão vale pouco, não importa se as peças atacadas estão defendidas: trocar um peão por uma peça é sempre bom negócio.",
+        "en": "A pawn can fork too. It attacks the two squares diagonally in front of it. Here the pawn on d5 attacks the knight and the bishop. Since a pawn is worth so little, it does not matter whether the attacked pieces are defended: giving a pawn for a piece is always a good deal."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4k3/ppp2ppp/2n1b3/8/3PP3/2N5/PP2BPPP/4K3 w - - 0 1",
+      "solutions": ["d5"],
+      "text": {
+        "pt": "Avance um peão para atacar o cavalo e o bispo pretos ao mesmo tempo.",
+        "en": "Push a pawn so that it attacks the black knight and bishop at the same time."
+      },
+      "hint": {
+        "pt": "O peão de d4 avança uma casa. O peão de e4 o protege.",
+        "en": "The d4 pawn steps forward one square. The e4 pawn protects it."
+      },
+      "explain": {
+        "pt": "O peão de d5 ataca c6 e e6. Só uma das peças consegue fugir, e o peão captura a outra. Se o bispo tomar o peão, o peão de e4 retoma. As pretas perdem uma peça em troca de, no máximo, um peão.",
+        "en": "The pawn on d5 attacks c6 and e6. Only one piece can run away, and the pawn takes the other. If the bishop takes the pawn, the e4 pawn takes back. Black loses a piece for a pawn at most."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "4k3/8/8/8/Qb6/8/8/6K1",
+      "arrows": ["a4e8", "a4b4"],
+      "text": {
+        "pt": "A dama ataca em todas as direções, por isso dá muitos garfos. Mas ela vale muito: o garfo de dama só ganha material se uma das peças atacadas estiver solta, isto é, sem nenhuma defesa. Aqui a dama dá xeque no rei e ataca o bispo solto de b4. Rei exposto e peça solta: procure o garfo de dama.",
+        "en": "The queen attacks in every direction, so it forks a lot. But it is worth a lot: a queen fork only wins material if one of the attacked pieces is loose, meaning it has no defender at all. Here the queen checks the king and attacks the loose bishop on b4. Exposed king plus loose piece: look for a queen fork."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r5k1/6pp/5b2/8/8/8/5PPP/3Q2K1 w - - 0 1",
+      "moves": ["Qd5+", "Kf8", "Qxa8+"],
+      "text": {
+        "pt": "A torre de a8 está solta e o rei preto está numa diagonal aberta. Dê um xeque de dama que também ataque a torre, e depois capture.",
+        "en": "The rook on a8 is loose and the black king sits on an open diagonal. Give a queen check that also attacks the rook, then capture it."
+      },
+      "hint": {
+        "pt": "Procure uma casa que esteja na diagonal do rei e na diagonal da torre.",
+        "en": "Look for a square that is on the king's diagonal and on the rook's diagonal."
+      },
+      "explain": {
+        "pt": "De d5 a dama dá xeque em g8 e ataca a8. O rei sai, a torre cai.",
+        "en": "From d5 the queen checks g8 and attacks a8. The king moves, the rook falls."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2q3k1/5ppp/8/3N4/8/8/5PPP/5RK1 w - - 0 1",
+      "moves": ["Ne7+", "Kf8", "Nxc8"],
+      "text": {
+        "pt": "O garfo de cavalo no rei e na dama se chama garfo real. É o mais valioso de todos. Encontre o xeque que também ataca a dama, e capture-a.",
+        "en": "A knight fork on the king and the queen is called a royal fork. It is the most valuable fork of all. Find the check that also attacks the queen, then capture it."
+      },
+      "hint": {
+        "pt": "Qual casa o cavalo alcança que ataca g8 e c8?",
+        "en": "Which square can the knight reach that attacks both g8 and c8?"
+      },
+      "explain": {
+        "pt": "O rei é obrigado a sair do xeque e a dama fica. Em toda partida, olhe se algum cavalo alcança uma casa que ataca rei e dama.",
+        "en": "The king has to leave the check and the queen stays behind. In every game, look for a knight that can reach a square attacking king and queen."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "3r3k/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1",
+      "answer": ["f7"],
+      "text": {
+        "pt": "Toque na casa de onde o cavalo branco dá garfo no rei e na torre.",
+        "en": "Tap the square from which the white knight forks the king and the rook."
+      },
+      "explain": {
+        "pt": "De f7 o cavalo dá xeque em h8 e ataca d8. Nenhuma peça preta consegue capturá-lo ali.",
+        "en": "From f7 the knight checks h8 and attacks d8. No black piece can capture it there."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r3k3/pp3ppp/3b4/3N4/8/8/PP3PPP/4K3 w - - 0 1",
+      "text": {
+        "pt": "As brancas querem jogar [Nc7+], com garfo no rei e na torre. O lance funciona?",
+        "en": "White wants to play [Nc7+], forking king and rook. Does it work?"
+      },
+      "options": [
+        { "pt": "Sim, o cavalo ganha a torre", "en": "Yes, the knight wins the rook" },
+        { "pt": "Não, o bispo de d6 captura o cavalo em c7", "en": "No, the bishop on d6 captures the knight on c7" },
+        { "pt": "Não, o rei captura o cavalo", "en": "No, the king captures the knight" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Antes de dar o garfo, confira se a casa é segura. Aqui o bispo de d6 vigia c7 e simplesmente toma o cavalo. Um garfo numa casa defendida só entrega a peça.",
+        "en": "Before you fork, check that the square is safe. Here the bishop on d6 guards c7 and simply takes the knight. A fork on a defended square just gives the piece away."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r5k1/5ppp/8/8/3n4/2Q5/5PPP/6K1 b - - 0 1",
+      "moves": ["Ne2+", "Kf1", "Nxc3"],
+      "text": {
+        "pt": "Agora você joga com as pretas. A dama branca ataca o seu cavalo, mas a vez é sua. Encontre o garfo real.",
+        "en": "Now you play Black. The white queen attacks your knight, but it is your move. Find the royal fork."
+      },
+      "hint": {
+        "pt": "O cavalo precisa dar xeque no rei de g1 e atacar c3 ao mesmo tempo.",
+        "en": "The knight must check the king on g1 and attack c3 at the same time."
+      },
+      "explain": {
+        "pt": "O cavalo saiu do ataque com xeque e ainda atacou a dama. Xeque é o lance mais forçado que existe: o adversário não tem tempo de salvar a outra peça.",
+        "en": "The knight escaped the attack with check and attacked the queen too. A check is the most forcing move there is: your opponent has no time to save the other piece."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/pp4pp/8/b7/8/8/PP3PPP/2RQ2K1 w - - 0 1",
+      "moves": ["Qd5+", "Kh8", "Qxa5"],
+      "text": {
+        "pt": "Uma peça preta está solta, longe das outras. Encontre o xeque de dama que também a ataca, e capture-a.",
+        "en": "One black piece is loose, far from the others. Find the queen check that also attacks it, then capture it."
+      },
+      "hint": {
+        "pt": "O bispo de a5 não tem defesa. De qual casa a dama dá xeque e ataca a quinta fileira?",
+        "en": "The bishop on a5 has no defender. From which square does the queen give check and attack along the fifth rank?"
+      },
+      "explain": {
+        "pt": "Em d5 a dama dá xeque pela diagonal e ataca o bispo pela fileira 5. Peça solta e rei exposto no mesmo tabuleiro quase sempre dão garfo.",
+        "en": "On d5 the queen checks along the diagonal and attacks the bishop along the fifth rank. A loose piece and an exposed king on the same board almost always mean a fork."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["fork"],
+      "rating": [600, 1100],
+      "count": 5,
+      "text": {
+        "pt": "Agora problemas de partidas reais. Em todos há um garfo. Procure os xeques e as peças soltas.",
+        "en": "Now puzzles from real games. Each one has a fork. Look for checks and loose pieces."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "3r4/6kp/6p1/8/3N4/8/6PP/6K1 w - - 0 1",
+      "moves": ["Ne6+", "Kf6", "Nxd8"],
+      "text": {
+        "pt": "Dê o garfo de cavalo e capture a torre.",
+        "en": "Play the knight fork and capture the rook."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4k3/ppp2ppp/3b1n2/8/3PP3/2N5/PP3PPP/2B3K1 w - - 0 1",
+      "solutions": ["e5"],
+      "text": {
+        "pt": "Ataque duas peças pretas de uma vez com um peão.",
+        "en": "Attack two black pieces at once with a pawn."
+      },
+      "explain": {
+        "pt": "O peão de e5 ataca o bispo de d6 e o cavalo de f6, e está protegido pelo peão de d4.",
+        "en": "The pawn on e5 attacks the bishop on d6 and the knight on f6, and the d4 pawn protects it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4k3/pp3ppp/8/1q1N4/8/8/PP3PPP/3R2K1 w - - 0 1",
+      "moves": ["Nc7+", "Kf8", "Nxb5"],
+      "text": {
+        "pt": "Encontre o garfo real e capture a dama.",
+        "en": "Find the royal fork and capture the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3q2k1/5ppp/8/8/8/5B2/6PP/R5K1 b - - 0 1",
+      "moves": ["Qd4+", "Kf1", "Qxa1+"],
+      "text": {
+        "pt": "Pretas jogam. Dê um garfo de dama no rei e na peça solta, e capture-a.",
+        "en": "Black to move. Fork the king and the loose piece with the queen, then capture it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4k3/ppp2ppp/2n1b3/8/3P4/8/PPP2PPP/2B1K1N1 w - - 0 1",
+      "text": {
+        "pt": "As brancas jogam o peão para d5, atacando o cavalo e o bispo. Esse garfo ganha uma peça?",
+        "en": "White pushes the pawn to d5, attacking the knight and the bishop. Does this fork win a piece?"
+      },
+      "options": [
+        { "pt": "Sim, as pretas só salvam uma das duas", "en": "Yes, Black can save only one of the two" },
+        { "pt": "Não, o peão fica sem defesa em d5 e o bispo o captura de graça", "en": "No, the pawn is undefended on d5 and the bishop takes it for free" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Nenhuma peça branca protege d5. O bispo toma o peão e o garfo acaba. Confira sempre se a peça que dá o garfo está segura.",
+        "en": "No white piece protects d5. The bishop takes the pawn and the fork is gone. Always check that the forking piece is safe."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "4k3/8/1r3q2/3N4/8/8/8/4K3 w - - 0 1",
+      "answer": ["b6", "f6"],
+      "text": {
+        "pt": "Toque nas duas peças pretas que o cavalo de d5 está atacando.",
+        "en": "Tap the two black pieces that the knight on d5 is attacking."
+      },
+      "explain": {
+        "pt": "O cavalo ataca a torre de b6 e a dama de f6 ao mesmo tempo: um garfo.",
+        "en": "The knight attacks the rook on b6 and the queen on f6 at the same time: a fork."
+      }
+    }
+  ]
+}

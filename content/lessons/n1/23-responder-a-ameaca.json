@@ -1,0 +1,253 @@
+{
+  "id": "n1-23-responder-a-ameaca",
+  "level": 1,
+  "order": 23,
+  "title": {
+    "pt": "Como responder a uma ameaça",
+    "en": "How to answer a threat"
+  },
+  "summary": {
+    "pt": "Fugir é só uma das cinco respostas. Conheça as outras e escolha a melhor em cada posição.",
+    "en": "Running away is only one of five answers. Learn the others and choose the best one each time."
+  },
+  "minutes": 9,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/5ppp/8/8/3r4/5N2/5PPP/6K1",
+      "arrows": [
+        "f3d4"
+      ],
+      "text": {
+        "pt": "Quando o adversário ameaça algo, passe por esta lista: 1) capturar quem ataca; 2) fugir para uma casa boa; 3) defender a peça; 4) bloquear o caminho; 5) contra-atacar algo de valor igual ou maior. Aqui não há dúvida: o cavalo de f3 simplesmente captura a torre. Capturar vem sempre primeiro.",
+        "en": "When your opponent threatens something, go through this list: 1) capture the attacker; 2) move to a good square; 3) defend the piece; 4) block the path; 5) counterattack something of equal or greater value. Here there is no doubt: the knight on f3 simply takes the rook. Capturing always comes first."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/3K4/3Q4/6p1/8/n1r5/3k4/8 b - - 5 67",
+      "moves": [
+        "Rd3",
+        "Ke7",
+        "Rxd6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas e está em xeque. Bloqueie de um jeito que ganhe a dama.",
+        "en": "You play Black and you are in check. Block in a way that wins the queen."
+      },
+      "explain": {
+        "pt": "A torre bloqueia e crava a dama no próprio rei. Um bloqueio que ataca é a melhor defesa.",
+        "en": "The rook blocks and pins the queen to its own king. A block that attacks is the best defense."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1K5r/5P2/8/6R1/5k2/6p1/8/8 w - - 1 71",
+      "moves": [
+        "Rg8",
+        "Rxg8+",
+        "fxg8=Q"
+      ],
+      "text": {
+        "pt": "A torre preta dá xeque. Bloqueie sem perder o peão avançado.",
+        "en": "The black rook gives check. Block without losing the advanced pawn."
+      },
+      "explain": {
+        "pt": "A torre bloqueia apoiada pelo peão. Se as pretas trocam, o peão retoma e promove.",
+        "en": "The rook blocks supported by the pawn. If Black trades, the pawn takes back and promotes."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+      "text": {
+        "pt": "Você joga de pretas. O cavalo branco ataca o peão de e5, que o cavalo de c6 defende. O que fazer?",
+        "en": "You play Black. The white knight attacks the e5 pawn, which the c6 knight defends. What should you do?"
+      },
+      "options": [
+        {
+          "pt": "Defender de novo com a dama",
+          "en": "Defend it again with the queen"
+        },
+        {
+          "pt": "Avançar o peão para fugir",
+          "en": "Push the pawn to escape"
+        },
+        {
+          "pt": "Nada: já está defendido, então desenvolvo uma peça",
+          "en": "Nothing: it is already defended, so I develop a piece"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Um ataque a algo bem defendido não é ameaça. Não gaste lance com isso.",
+        "en": "An attack on something well defended is not a threat. Do not spend a move on it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "R1b1k2r/3p1pp1/3rpn1p/1q6/2p5/3p1B2/3P1PPP/4QRK1 w k - 0 23",
+      "moves": [
+        "Rxc8+",
+        "Ke7",
+        "Rxh8"
+      ],
+      "text": {
+        "pt": "As pretas têm uma dama forte e ameaças. Mas é a sua vez: comece pelos lances com xeque.",
+        "en": "Black has a strong queen and threats. But it is your move: start with the checks."
+      },
+      "explain": {
+        "pt": "A torre captura com xeque e, quando o rei sai, pega a outra torre. Xeque é o contra-ataque mais forte, porque o adversário não pode ignorá-lo.",
+        "en": "The rook captures with check and, when the king moves, takes the other rook. A check is the strongest counterattack, because it cannot be ignored."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/pp3ppp/8/3r4/3B4/8/PP3PPP/3R2K1 w - - 0 1",
+      "text": {
+        "pt": "O seu bispo de d4 está atacado pela torre. Ele já tem uma defesa. Qual frase está certa?",
+        "en": "Your bishop on d4 is attacked by the rook. It already has one defender. Which statement is right?"
+      },
+      "options": [
+        {
+          "pt": "Um atacante contra um defensor: o bispo está seguro por enquanto",
+          "en": "One attacker against one defender: the bishop is safe for now"
+        },
+        {
+          "pt": "O bispo está perdido",
+          "en": "The bishop is lost"
+        },
+        {
+          "pt": "Preciso trocar as torres agora",
+          "en": "I must trade rooks now"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Se a torre capturar o bispo, a sua torre retoma e você ganha torre por bispo. Conte antes de se assustar.",
+        "en": "If the rook takes the bishop, your rook takes back and you win a rook for a bishop. Count before you panic."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "defensiveMove"
+      ],
+      "rating": [
+        800,
+        1200
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Problemas de defesa. Descubra a ameaça primeiro, depois escolha a resposta.",
+        "en": "Defense puzzles. Find the threat first, then choose the answer."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/8/8/3r4/5N2/5PPP/6K1 w - - 0 1",
+      "solutions": [
+        "Nxd4"
+      ],
+      "text": {
+        "pt": "A torre preta entrou em d4 e prepara mate na primeira fileira. Responda.",
+        "en": "The black rook came to d4 and prepares mate on the first rank. Answer it."
+      },
+      "explain": {
+        "pt": "Antes de qualquer defesa, veja se dá para capturar o atacante.",
+        "en": "Before any defense, check whether you can capture the attacker."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/8/8/8/8/3r1PPP/R5K1 b - - 0 1",
+      "solutions": [
+        "h6",
+        "g6",
+        "h5",
+        "g5",
+        "f6",
+        "f5",
+        "Kf8",
+        "Rd8"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. A torre branca ameaça mate em a8. Pare a ameaça sem perder a torre. Mais de um lance serve.",
+        "en": "You play Black. The white rook threatens mate on a8. Stop the threat without losing the rook. More than one move works."
+      },
+      "explain": {
+        "pt": "Abrir uma janela para o rei é a cura do mate na última fileira. Mover o rei para f8 ou voltar a torre para d8 também segura.",
+        "en": "Opening a window for the king cures back rank mate. Moving the king to f8 or the rook back to d8 also holds."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário ataca a sua torre com um bispo. Defendê-la com outra peça resolve?",
+        "en": "Your opponent attacks your rook with a bishop. Does defending it with another piece solve the problem?"
+      },
+      "options": [
+        {
+          "pt": "Resolve: estará defendida",
+          "en": "Yes: it will be defended"
+        },
+        {
+          "pt": "Não resolve: ele troca um bispo por uma torre e lucra",
+          "en": "No: they trade a bishop for a rook and profit"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Contra um atacante que vale menos, defender não basta. É preciso fugir, capturar, bloquear ou contra-atacar.",
+        "en": "Against a cheaper attacker, defending is not enough. You must move away, capture, block or counterattack."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/4k3/6p1/4K1P1/4B3/3b4 b - - 22 79",
+      "moves": [
+        "Bxe2",
+        "Kxe2",
+        "Ke4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas e o seu bispo está atacado. Troque ou fuja?",
+        "en": "You play Black and your bishop is attacked. Trade or run?"
+      },
+      "explain": {
+        "pt": "Depois da troca, o seu rei chega primeiro a e4 e vai buscar o peão de g3.",
+        "en": "After the trade your king reaches e4 first and goes for the g3 pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Em que ordem vale a pena olhar as respostas?",
+        "en": "In which order should you look at the answers?"
+      },
+      "options": [
+        {
+          "pt": "Fugir, defender, capturar",
+          "en": "Run, defend, capture"
+        },
+        {
+          "pt": "Capturar o atacante, depois xeques e contra-ataques, depois fugir, bloquear ou defender",
+          "en": "Capture the attacker, then checks and counterattacks, then run, block or defend"
+        },
+        {
+          "pt": "Tanto faz",
+          "en": "It does not matter"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "As respostas ativas vêm primeiro porque podem ganhar algo. Defender passivamente é o último recurso.",
+        "en": "Active answers come first because they may win something. Passive defense is the last resort."
+      }
+    }
+  ]
+}

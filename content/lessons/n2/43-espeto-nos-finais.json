@@ -1,0 +1,205 @@
+{
+  "id": "n2-43-espeto-nos-finais",
+  "level": 2,
+  "order": 43,
+  "title": {
+    "pt": "Espeto nos finais",
+    "en": "Skewers in the endgame"
+  },
+  "summary": {
+    "pt": "Com poucas peças, rei e dama ou rei e torre caem na mesma linha o tempo todo.",
+    "en": "With few pieces, king and queen or king and rook land on the same line all the time."
+  },
+  "minutes": 8,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5Q2/1p6/2k3K1/8/8/8/8/2q5 w - - 0 1",
+      "arrows": [
+        "c6c1"
+      ],
+      "text": {
+        "pt": "No espeto, o rei está na frente e a peça valiosa atrás. O rei sai do xeque e a peça cai. Em finais de dama isso aparece a toda hora, porque os reis andam. Aqui o rei preto está em c6 e a dama em c1: a mesma coluna.",
+        "en": "In a skewer, the king is in front and the valuable piece behind. The king leaves the check and the piece falls. In queen endings this comes up all the time, because the kings are walking around. Here the black king is on c6 and the queen on c1: the same file."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5Q2/1p6/2k3K1/8/8/8/8/2q5 w - - 1 61",
+      "moves": [
+        "Qc8+",
+        "Kd6",
+        "Qxc1"
+      ],
+      "text": {
+        "pt": "Entre na coluna c por cima.",
+        "en": "Enter the c-file from above."
+      },
+      "explain": {
+        "pt": "O rei saiu, e a dama de c1 ficou sem defesa.",
+        "en": "The king left, and the queen on c1 had no defender."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/4rp1p/8/6p1/4k3/R5PP/5P2/3K4 w - - 1 42",
+      "moves": [
+        "Re3+",
+        "Kf5",
+        "Rxe7"
+      ],
+      "text": {
+        "pt": "Rei em e4, torre em e7. O que a sua torre faz?",
+        "en": "King on e4, rook on e7. What does your rook do?"
+      },
+      "explain": {
+        "pt": "O peão de f2 defende a torre em e3.",
+        "en": "The f2 pawn defends the rook on e3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7Q/8/p7/1p1p1kp1/4p1q1/2P1P1P1/PP5K/8 w - - 3 46",
+      "moves": [
+        "Qc8+",
+        "Kf6",
+        "Qxg4"
+      ],
+      "text": {
+        "pt": "Agora numa diagonal.",
+        "en": "Now on a diagonal."
+      },
+      "explain": {
+        "pt": "De c8 a dama vê f5 e, atrás dele, g4.",
+        "en": "From c8 the queen sees f5 and, behind it, g4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/6p1/5k2/Q1K4P/P6q/8/8 b - - 4 60",
+      "moves": [
+        "Qxh4+",
+        "Kb3",
+        "Qxa4+",
+        "Kxa4",
+        "g5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está entre as duas damas. Troque e conte a corrida.",
+        "en": "You play Black. The white king is between the two queens. Trade and count the race."
+      },
+      "explain": {
+        "pt": "O espeto forçou a troca, e o peão g corre sem ninguém por perto.",
+        "en": "The skewer forced the trade, and the g-pawn runs with nobody nearby."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Como evitar espetos no final?",
+        "en": "How do you avoid skewers in the endgame?"
+      },
+      "options": [
+        {
+          "pt": "Tirando rei e peça valiosa da mesma linha",
+          "en": "Keeping king and valuable piece off the same line"
+        },
+        {
+          "pt": "Dando xeque sempre",
+          "en": "Always giving check"
+        },
+        {
+          "pt": "Deixando o rei parado",
+          "en": "Keeping the king still"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Antes de mover o rei, trace a linha até a sua dama ou torre.",
+        "en": "Before moving your king, trace the line to your queen or rook."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "Q7/3q4/K3k3/3p4/8/5P2/8/8 b - - 16 70",
+      "moves": [
+        "Qa4+",
+        "Kb7",
+        "Qxa8+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Ganhe a dama.",
+        "en": "You play Black. Win the queen."
+      },
+      "explain": {
+        "pt": "A coluna a tem o rei em a6 e a dama em a8.",
+        "en": "The a-file holds the king on a6 and the queen on a8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/1R3K2/1p6/2k3P1/8/7r/8 b - - 4 49",
+      "moves": [
+        "Rh6+",
+        "Kf7",
+        "Rxb6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Ganhe a torre.",
+        "en": "You play Black. Win the rook."
+      },
+      "explain": {
+        "pt": "Na fileira 6 estão o rei em f6 e a torre em b6.",
+        "en": "On the 6th rank are the king on f6 and the rook on b6."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7Q/8/4p1kp/3p2p1/6P1/2P3P1/p6K/5q2 w - - 0 52",
+      "moves": [
+        "Qg8+",
+        "Kf6",
+        "Qf8+",
+        "Ke5",
+        "Qxf1"
+      ],
+      "text": {
+        "pt": "Dois xeques e a dama preta cai.",
+        "en": "Two checks and the black queen falls."
+      },
+      "explain": {
+        "pt": "O segundo xeque alinhou o rei com a dama na coluna f.",
+        "en": "The second check lined up the king with the queen on the f-file."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a diferença entre espeto e cravada?",
+        "en": "What is the difference between a skewer and a pin?"
+      },
+      "options": [
+        {
+          "pt": "No espeto só a dama ataca",
+          "en": "In a skewer only the queen attacks"
+        },
+        {
+          "pt": "No espeto a peça mais valiosa está na frente",
+          "en": "In a skewer the more valuable piece is in front"
+        },
+        {
+          "pt": "Não há diferença",
+          "en": "There is none"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Na cravada a mais valiosa está atrás, e a da frente não pode sair.",
+        "en": "In a pin the more valuable one is behind, and the front one cannot leave."
+      }
+    }
+  ]
+}

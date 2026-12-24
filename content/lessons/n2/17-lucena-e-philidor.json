@@ -1,0 +1,261 @@
+{
+  "id": "n2-17-lucena-e-philidor",
+  "level": 2,
+  "order": 17,
+  "title": { "pt": "Lucena e Philidor", "en": "Lucena and Philidor" },
+  "summary": {
+    "pt": "As duas posições de torre e peão contra torre que todo jogador precisa saber: a ponte para ganhar e a terceira fileira para empatar.",
+    "en": "The two rook and pawn against rook positions every player must know: the bridge to win and the third rank to draw."
+  },
+  "minutes": 15,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Finais de torre são os mais comuns do xadrez, e quase todos acabam em torre e peão contra torre. Duas posições decidem o resultado. Na de Lucena, quem tem o peão ganha construindo uma ponte. Na de Philidor, quem defende empata com a torre na terceira fileira. Saber as duas diz para onde levar qualquer final de torre.",
+        "en": "Rook endings are the most common in chess, and nearly all of them come down to rook and pawn against rook. Two positions decide the result. In the Lucena, the side with the pawn wins by building a bridge. In the Philidor, the defender draws with the rook on the third rank. Knowing both tells you where to steer any rook ending."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6K1/4k1P1/8/8/8/8/7r/5R2 w - - 0 1",
+      "arrows": ["f1f8", "h2h8"],
+      "text": {
+        "pt": "A posição de Lucena. O peão está na sétima fileira, o seu rei está na frente dele e o rei adversário está cortado: a torre de f1 não o deixa chegar perto. Falta só o rei sair da frente do peão. O problema: a torre preta fecha a coluna h, e quando o rei sair pelo outro lado ela vai dar xeques por trás.",
+        "en": "The Lucena position. The pawn is on the seventh rank, your king is in front of it and the enemy king is cut off: the rook on f1 keeps it away. All that is left is for the king to step out from in front of the pawn. The problem: the black rook closes the h-file, and when the king steps out on the other side it will check from behind."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6K1/3k2P1/8/8/8/8/7r/4R3 w - - 2 2",
+      "arrows": ["g8f7"],
+      "text": {
+        "pt": "Depois de um xeque em e1 o rei preto se afastou para d7. Por que não sair logo com o rei para f7?",
+        "en": "After a check on e1 the black king has stepped away to d7. Why not come out to f7 with the king right away?"
+      },
+      "options": [
+        { "pt": "Porque o peão ficaria sem defesa", "en": "Because the pawn would be left undefended" },
+        { "pt": "Porque seria afogamento", "en": "Because it would be stalemate" },
+        { "pt": "Porque a torre preta dá xeques por trás e o rei só escapa voltando para g8", "en": "Because the black rook checks from behind and the king only escapes by going back to g8" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Xeque em f2, o rei vai a g6; xeque em g2, o rei vai a h6; xeque em h2. O rei não tem onde se esconder e precisa voltar. Falta um escudo contra os xeques: a sua torre.",
+        "en": "Check on f2, the king goes to g6; check on g2, the king goes to h6; check on h2. The king has nowhere to hide and must go back. It needs a shield against the checks: your rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6K1/4k1P1/8/8/8/8/7r/5R2 w - - 0 1",
+      "moves": ["Re1+", "Kd7", "Re4", "Rh1", "Kf7", "Rf1+", "Kg6", "Rg1+", "Kf6", "Rf1+", "Kg5", "Rg1+", "Rg4"],
+      "verify": "none",
+      "text": {
+        "pt": "Construa a ponte. Xeque em e1 para afastar o rei, torre para e4, a quarta fileira. Depois o rei sai por f7 e desce por g6, f6 e g5. No último xeque, a torre cobre em g4.",
+        "en": "Build the bridge. Check on e1 to drive the king away, rook to e4, the fourth rank. Then the king comes out via f7 and walks down via g6, f6 and g5. On the last check, the rook blocks on g4."
+      },
+      "hint": {
+        "pt": "A ordem é [Re1+], [Re4], [Kf7], [Kg6], [Kf6], [Kg5] e [Rg4].",
+        "en": "The order is [Re1+], [Re4], [Kf7], [Kg6], [Kf6], [Kg5] and [Rg4]."
+      },
+      "explain": {
+        "pt": "A torre na quarta fileira era a ponte: quando o rei chegou à quinta, ela cobriu o xeque. Os xeques acabaram e o peão promove.",
+        "en": "The rook on the fourth rank was the bridge: when the king reached the fifth, it blocked the check. The checks are over and the pawn promotes."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1",
+      "answer": ["d4"],
+      "text": {
+        "pt": "A mesma posição do outro lado do tabuleiro. O rei preto já foi afastado. Toque na casa da quarta fileira para onde a torre vai preparar a ponte.",
+        "en": "The same position on the other side of the board. The black king has already been driven away. Tap the square on the fourth rank where the rook goes to prepare the bridge."
+      },
+      "explain": {
+        "pt": "A torre sobe pela coluna d até a quarta fileira. Depois o rei sai por c7 e desce até b5, e a torre cobre o último xeque em b4.",
+        "en": "The rook goes up the d-file to the fourth rank. Then the king comes out via c7 and walks down to b5, and the rook blocks the last check on b4."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "6K1/4k1P1/8/8/8/8/7r/5R2 w - - 0 1",
+      "goal": "promote",
+      "maxMoves": 20,
+      "text": {
+        "pt": "Agora contra o computador, que pode se defender de outro jeito. Afaste o rei, ponha a torre na quarta fileira, saia com o rei e cubra o xeque. Promova o peão.",
+        "en": "Now against the computer, which may defend differently. Drive the king away, put the rook on the fourth rank, come out with the king and block the check. Promote the pawn."
+      },
+      "explain": {
+        "pt": "Essa é a técnica. Se você chega à posição de Lucena, o final está ganho.",
+        "en": "That is the technique. If you reach the Lucena position, the ending is won."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "4k3/R7/8/3KP3/8/8/8/1r6 b - - 0 1",
+      "arrows": ["b1b6"],
+      "squares": ["d6", "e6"],
+      "text": {
+        "pt": "A posição de Philidor, agora do lado de quem defende. O seu rei está na casa de promoção e o peão ainda não chegou à sexta fileira. As brancas querem levar o rei a d6 ou e6, na frente do peão, com ameaças de mate. A defesa: a torre vai para a sexta fileira, a terceira contando do seu lado, e o rei branco não passa.",
+        "en": "The Philidor position, now from the defender's side. Your king is on the queening square and the pawn has not yet reached the sixth rank. White wants to bring the king to d6 or e6, in front of the pawn, with mating threats. The defence: the rook goes to the sixth rank, the third counting from your side, and the white king cannot cross."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4k3/R7/8/3KP3/8/8/8/1r6 b - - 0 1",
+      "moves": ["Rb6", "e6", "Rb1", "Kd6", "Rd1+", "Ke5", "Re1+", "Kf6", "Rf1+"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue a defesa de Philidor. Torre em b6, fechando a sexta fileira. Quando o peão avançar para e6, a torre desce para b1 e dá xeques por trás: d1, e1, f1.",
+        "en": "Play the Philidor defence. Rook to b6, closing the sixth rank. When the pawn advances to e6, the rook drops to b1 and checks from behind: d1, e1, f1."
+      },
+      "hint": {
+        "pt": "A ordem é [Rb6], [Rb1], [Rd1+], [Re1+] e [Rf1+].",
+        "en": "The order is [Rb6], [Rb1], [Rd1+], [Re1+] and [Rf1+]."
+      },
+      "explain": {
+        "pt": "O rei branco não tem onde se esconder dos xeques. Se ele se afasta do peão, a torre ataca o peão por trás. Empate.",
+        "en": "The white king has nowhere to hide from the checks. If it walks away from the pawn, the rook attacks the pawn from behind. Draw."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4k3/R7/1r2P3/3K4/8/8/8/8 b - - 0 2",
+      "arrows": ["b6b1"],
+      "text": {
+        "pt": "Por que a torre só desce para a primeira fileira depois que o peão avança para e6?",
+        "en": "Why does the rook only drop to the first rank after the pawn advances to e6?"
+      },
+      "options": [
+        { "pt": "Porque com o peão em e6 o rei branco perdeu o abrigo: a casa e6 era o esconderijo dele contra os xeques por trás", "en": "Because with the pawn on e6 the white king has lost its shelter: e6 was its hiding place from checks from behind" },
+        { "pt": "Porque antes disso a torre não pode se mover", "en": "Because before that the rook cannot move" },
+        { "pt": "Porque o peão em e6 pode ser capturado pela torre", "en": "Because the pawn on e6 can be captured by the rook" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Com o peão em e5, o rei branco iria a e6 e ficaria protegido dos xeques pelo próprio peão. Por isso a torre espera na sexta fileira. Quando o peão ocupa e6, o esconderijo some e chegou a hora dos xeques.",
+        "en": "With the pawn on e5, the white king would go to e6 and be sheltered from the checks by its own pawn. That is why the rook waits on the sixth rank. Once the pawn occupies e6, the shelter is gone and it is time for the checks."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3k4/7R/8/3PK3/8/8/8/6r1 b - - 0 1",
+      "text": {
+        "pt": "Jogam as pretas, defendendo. O peão está em d5 e o rei branco quer avançar. Para onde vai a torre?",
+        "en": "Black to move, defending. The pawn is on d5 and the white king wants to advance. Where does the rook go?"
+      },
+      "options": [
+        { "pt": "Para g8, ao lado do rei", "en": "To g8, next to the king" },
+        { "pt": "Para g6: a sexta fileira, cortando o rei branco", "en": "To g6: the sixth rank, cutting off the white king" },
+        { "pt": "Para d1, atrás do peão", "en": "To d1, behind the pawn" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre espera na sexta fileira até o peão avançar para d6. Só então ela desce para dar xeques por trás.",
+        "en": "The rook waits on the sixth rank until the pawn advances to d6. Only then does it drop back to check from behind."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "4k3/R7/8/3KP3/8/8/8/1r6 b - - 0 1",
+      "goal": "draw",
+      "maxMoves": 20,
+      "text": {
+        "pt": "Segure o empate contra o computador. Torre na sexta fileira; quando o peão chegar a e6, torre lá para trás e xeques. Não deixe o seu rei sair da frente do peão.",
+        "en": "Hold the draw against the computer. Rook on the sixth rank; when the pawn gets to e6, rook to the far end and checks. Do not let your king leave the front of the pawn."
+      },
+      "explain": {
+        "pt": "Essa é a defesa de Philidor. Com um peão a menos num final de torre, é para esta posição que você quer ir.",
+        "en": "That is the Philidor defence. A pawn down in a rook ending, this is the position you want to reach."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem torre e peão contra torre. De que você precisa para chegar à posição de Lucena?",
+        "en": "You have rook and pawn against rook. What do you need in order to reach the Lucena position?"
+      },
+      "options": [
+        { "pt": "A sua torre atrás do peão", "en": "Your rook behind the pawn" },
+        { "pt": "O seu rei na frente do peão e o rei adversário cortado pela sua torre", "en": "Your king in front of the pawn and the enemy king cut off by your rook" },
+        { "pt": "O rei adversário na casa de promoção", "en": "The enemy king on the queening square" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Se o rei defensor consegue ficar na frente do peão, é Philidor e empata. Se ele é cortado e o seu rei chega na frente, é Lucena e você ganha. A luta nesses finais é por essa casa.",
+        "en": "If the defending king manages to stay in front of the pawn, it is a Philidor and a draw. If it is cut off and your king gets in front, it is a Lucena and you win. These endings are a fight for that square."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+      "text": {
+        "pt": "Jogam as brancas. Qual é o plano para ganhar?",
+        "en": "White to move. What is the winning plan?"
+      },
+      "options": [
+        { "pt": "Sair com o rei para a7 imediatamente", "en": "Step out with the king to a7 immediately" },
+        { "pt": "Trocar as torres", "en": "Trade the rooks" },
+        { "pt": "Afastar o rei preto com xeque, pôr a torre na quarta fileira e sair com o rei: a ponte", "en": "Drive the black king away with a check, put the rook on the fourth rank and come out with the king: the bridge" }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "line",
+      "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+      "moves": ["Rd1+", "Ke7", "Rd4", "Ra1", "Kc7", "Rc1+", "Kb6", "Rb1+", "Kc6", "Rc1+", "Kb5", "Rb1+", "Rb4"],
+      "verify": "none",
+      "text": {
+        "pt": "Construa a ponte. Xeque em d1, torre para d4, rei saindo por c7 e descendo por b6, c6 e b5, e a torre cobre o último xeque em b4.",
+        "en": "Build the bridge. Check on d1, rook to d4, king out via c7 and down via b6, c6 and b5, and the rook blocks the last check on b4."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/3k2P1/8/6K1/4R3/8/8/6r1 w - - 0 1",
+      "answer": ["g4"],
+      "text": {
+        "pt": "O rei branco está em xeque. Toque na casa para onde a torre vai para acabar com os xeques.",
+        "en": "The white king is in check. Tap the square the rook goes to in order to end the checks."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3k4/7R/8/3PK3/8/8/8/6r1 b - - 0 1",
+      "moves": ["Rg6", "d6", "Rg1", "Ke6", "Re1+", "Kd5", "Rd1+"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogam as pretas. Defenda como Philidor: torre na sexta fileira; quando o peão avançar, torre na primeira fileira e xeques por trás.",
+        "en": "Black to move. Defend like Philidor: rook on the sixth rank; when the pawn advances, rook to the first rank and checks from behind."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Na defesa de Philidor, em que momento a torre sai da sexta fileira?",
+        "en": "In the Philidor defence, when does the rook leave the sixth rank?"
+      },
+      "options": [
+        { "pt": "Assim que o peão avança para a sexta fileira", "en": "As soon as the pawn advances to the sixth rank" },
+        { "pt": "Logo no primeiro lance", "en": "On the very first move" },
+        { "pt": "Nunca", "en": "Never" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você defende torre contra torre e peão. Onde o seu rei deve ficar?",
+        "en": "You are defending rook against rook and pawn. Where should your king be?"
+      },
+      "options": [
+        { "pt": "Longe, atacando a torre adversária", "en": "Far away, attacking the enemy rook" },
+        { "pt": "Atrás do peão", "en": "Behind the pawn" },
+        { "pt": "Na frente do peão, na casa de promoção", "en": "In front of the pawn, on the queening square" }
+      ],
+      "answer": 2
+    }
+  ]
+}

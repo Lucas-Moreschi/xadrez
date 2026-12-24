@@ -1,0 +1,223 @@
+{
+  "id": "n0-03-bispo",
+  "level": 0,
+  "order": 3,
+  "title": { "pt": "O bispo", "en": "The bishop" },
+  "summary": {
+    "pt": "O bispo anda na diagonal, quantas casas quiser, nunca muda de cor de casa e não pula ninguém.",
+    "en": "The bishop moves diagonally, as far as it wants, never changes square color and never jumps."
+  },
+  "minutes": 5,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/3B4/8/8/8",
+      "arrows": ["d4a1", "d4g1", "d4a7", "d4h8"],
+      "text": {
+        "pt": "O bispo anda na diagonal, em qualquer uma das quatro direções. Ele vai quantas casas quiser, desde que o caminho esteja livre.",
+        "en": "The bishop moves diagonally, in any of the four directions. It goes as many squares as it wants, as long as the way is clear."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "B",
+      "at": "c1",
+      "targets": ["e3", "c5"],
+      "maxMoves": 2,
+      "text": {
+        "pt": "Capture os dois peões pretos com o bispo em dois lances. Para capturar, é só ir até a casa do peão.",
+        "en": "Capture both black pawns with the bishop in two moves. To capture, just move onto the pawn's square."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/8/8/8/2B2B2",
+      "arrows": ["c1h6", "f1a6"],
+      "text": {
+        "pt": "Como só anda na diagonal, o bispo nunca muda de cor de casa. O bispo de c1 está numa casa escura e vai passar a partida inteira nas casas escuras. O bispo de f1 só anda nas casas claras. Cada jogador começa com um de cada.",
+        "en": "Because it only moves diagonally, the bishop never changes square color. The bishop on c1 is on a dark square and will spend the whole game on dark squares. The bishop on f1 only moves on light squares. Each player starts with one of each."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/4p3/8/8/2B5",
+      "text": {
+        "pt": "O peão preto de e4 fica parado. O bispo de c1 consegue capturá-lo algum dia, mesmo usando muitos lances?",
+        "en": "The black pawn on e4 stays where it is. Can the bishop on c1 ever capture it, even using many moves?"
+      },
+      "options": [
+        { "pt": "Sim, em dois lances", "en": "Yes, in two moves" },
+        { "pt": "Sim, mas precisa de três lances", "en": "Yes, but it needs three moves" },
+        { "pt": "Não, nunca", "en": "No, never" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O bispo está numa casa escura e o peão numa casa clara. Um bispo de casas escuras nunca pisa numa casa clara.",
+        "en": "The bishop is on a dark square and the pawn is on a light square. A dark-squared bishop never steps onto a light square."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/5p2/8/3B4/2P5/8/8",
+      "arrows": ["d4f6"],
+      "squares": ["c3"],
+      "text": {
+        "pt": "O bispo não pula peças. O peão branco de c3 é seu e fecha aquela diagonal: para aquele lado o bispo não anda. O peão preto de f6 pode ser capturado, e o bispo para ali, sem passar dele.",
+        "en": "The bishop cannot jump over pieces. The white pawn on c3 is yours and closes that diagonal: the bishop cannot move that way. The black pawn on f6 can be captured, and the bishop stops there, without going past it."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/5p2/8/3B4/2P5/8/8",
+      "answer": ["e5", "f6", "c5", "b6", "a7", "e3", "f2", "g1"],
+      "text": {
+        "pt": "Toque em todas as casas para onde este bispo pode ir.",
+        "en": "Tap every square this bishop can move to."
+      },
+      "explain": {
+        "pt": "Para cima e à direita, e5 e f6, capturando o peão preto. Nas outras duas diagonais livres, c5, b6 e a7, e também e3, f2 e g1. Em c3 não: lá está o seu peão.",
+        "en": "Up and to the right, e5 and f6, capturing the black pawn. On the other two open diagonals, c5, b6 and a7, and also e3, f2 and g1. Not c3: your own pawn is there."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "B",
+      "at": "f1",
+      "targets": ["c4", "e6", "h3"],
+      "maxMoves": 3,
+      "text": {
+        "pt": "Três peões, três lances. Planeje o caminho antes de mover.",
+        "en": "Three pawns, three moves. Plan the route before you move."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "B",
+      "at": "c1",
+      "targets": ["h6"],
+      "blocks": ["e3"],
+      "maxMoves": 3,
+      "text": {
+        "pt": "O seu próprio peão fecha a diagonal. Dê a volta por outras diagonais e capture o peão de h6 em três lances.",
+        "en": "Your own pawn closes the diagonal. Go around along other diagonals and capture the pawn on h6 in three moves."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/8/8/8/2B5",
+      "squares": ["c5"],
+      "text": {
+        "pt": "Com o tabuleiro vazio, quantos lances o bispo precisa, no mínimo, para ir de c1 até c5?",
+        "en": "On an empty board, what is the fewest moves a bishop needs to go from c1 to c5?"
+      },
+      "options": [
+        { "pt": "Um", "en": "One" },
+        { "pt": "Dois", "en": "Two" },
+        { "pt": "Ele nunca chega lá", "en": "It can never get there" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Dois. Por exemplo, de c1 até e3 e depois de e3 até c5. O bispo não anda reto, então faz um zigue-zague. Só dá certo porque c1 e c5 são casas da mesma cor.",
+        "en": "Two. For example, c1 to e3 and then e3 to c5. The bishop cannot go straight, so it zigzags. It only works because c1 and c5 are squares of the same color."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "8/8/4P3/8/2B5/8/p7/8",
+      "answer": ["d5", "b5", "a6", "b3", "a2", "d3", "e2", "f1"],
+      "text": {
+        "pt": "Toque em todas as casas para onde este bispo pode ir.",
+        "en": "Tap every square this bishop can move to."
+      },
+      "explain": {
+        "pt": "O peão branco de e6 bloqueia: naquela diagonal só sobra d5. O peão preto de a2 pode ser capturado. As outras casas são b5, a6, b3, d3, e2 e f1.",
+        "en": "The white pawn on e6 blocks: on that diagonal only d5 is left. The black pawn on a2 can be captured. The other squares are b5, a6, b3, d3, e2 and f1."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/5n2/4p3/8/2B5/8/8",
+      "text": {
+        "pt": "O bispo de c3 pode capturar o cavalo de f6 neste lance?",
+        "en": "Can the bishop on c3 capture the knight on f6 this move?"
+      },
+      "options": [
+        { "pt": "Sim, ele está na mesma diagonal", "en": "Yes, it is on the same diagonal" },
+        { "pt": "Não, o peão de e5 está no caminho", "en": "No, the pawn on e5 is in the way" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O bispo não pula peças. Ele pode capturar o peão de e5, mas não passa dele.",
+        "en": "The bishop cannot jump. It can capture the pawn on e5, but it cannot go past it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/4p3/8/8/8/5B2",
+      "text": {
+        "pt": "O peão preto de e5 fica parado. O bispo de f1 consegue capturá-lo algum dia?",
+        "en": "The black pawn on e5 stays where it is. Can the bishop on f1 ever capture it?"
+      },
+      "options": [
+        { "pt": "Não: o bispo anda nas casas claras e o peão está numa casa escura", "en": "No: the bishop moves on light squares and the pawn is on a dark square" },
+        { "pt": "Sim, basta dar a volta", "en": "Yes, it just has to go around" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O bispo nunca muda de cor de casa. O que está numa casa da outra cor fica fora do alcance dele para sempre.",
+        "en": "The bishop never changes square color. Anything on a square of the other color is out of its reach forever."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/7B",
+      "answer": ["g2", "f3", "e4", "d5", "c6", "b7", "a8"],
+      "text": {
+        "pt": "O bispo está no canto. Toque em todas as casas para onde ele pode ir.",
+        "en": "The bishop is in the corner. Tap every square it can move to."
+      },
+      "explain": {
+        "pt": "No canto o bispo só tem uma diagonal: a que vai de h1 até a8.",
+        "en": "In the corner the bishop has only one diagonal: the one from h1 to a8."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/7n/8/8/8/8/2B5",
+      "text": {
+        "pt": "O bispo de c1 pode capturar o cavalo de h6?",
+        "en": "Can the bishop on c1 capture the knight on h6?"
+      },
+      "options": [
+        { "pt": "Sim, a diagonal está livre", "en": "Yes, the diagonal is clear" },
+        { "pt": "Não, está longe demais", "en": "No, it is too far away" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A distância não importa. Com a diagonal livre, o bispo vai de c1 até h6 em um lance.",
+        "en": "Distance does not matter. With the diagonal clear, the bishop goes from c1 to h6 in one move."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/8/8/8/5B2",
+      "text": {
+        "pt": "O bispo está em f1. A qual destas casas ele chega em um lance?",
+        "en": "The bishop is on f1. Which of these squares can it reach in one move?"
+      },
+      "options": [
+        { "pt": "f5", "en": "f5" },
+        { "pt": "h2", "en": "h2" },
+        { "pt": "a6", "en": "a6" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A diagonal de f1 passa por e2, d3, c4 e b5 e chega a a6. Para f5 seria um lance reto, e h2 não está em nenhuma diagonal de f1.",
+        "en": "The diagonal from f1 runs through e2, d3, c4 and b5 and reaches a6. Going to f5 would be a straight move, and h2 is not on any diagonal from f1."
+      }
+    }
+  ]
+}

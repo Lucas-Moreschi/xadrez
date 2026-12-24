@@ -1,0 +1,238 @@
+{
+  "id": "n4-26-descobertas-e-xeque-duplo",
+  "level": 4,
+  "order": 26,
+  "title": {
+    "pt": "Descobertas: escolher a casa da peça que sai",
+    "en": "Discoveries: choosing where the front piece goes"
+  },
+  "summary": {
+    "pt": "A linha se abre de qualquer jeito. A força do golpe está em para onde vai a peça da frente.",
+    "en": "The line opens either way. The power of the blow lies in where the front piece goes."
+  },
+  "minutes": 15,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Quando você tem uma descoberta pronta, a peça da frente ganha um lance de graça. Liste todas as casas dela e pergunte de cada uma: captura algo, dá um segundo xeque, tira a fuga do rei ou bloqueia uma defesa? A captura mais óbvia nem sempre é a melhor.",
+        "en": "When you have a discovery ready, the front piece gets a free move. List all its squares and ask of each one: does it capture something, give a second check, take away an escape or block a defense? The most obvious capture is not always best."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1R1B3k/6bp/3N2p1/3bp3/3n2r1/8/8/5K2 w - - 0 1",
+      "moves": [
+        "Bf6+",
+        "Bg8",
+        "Nf7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O bispo sai da frente da torre. Para onde?",
+        "en": "The bishop leaves the rook's path. Where to?"
+      },
+      "explain": {
+        "pt": "O bispo preto de g8 ficou cravado pela torre e não pode tomar em f7.",
+        "en": "The black bishop on g8 is pinned by the rook and cannot capture on f7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/5p2/n1R5/1p1p2r1/7p/3P3b/5P1B/1R5K b - - 0 1",
+      "moves": [
+        "Bg2+",
+        "Kg1",
+        "Be4+",
+        "Bg3",
+        "Bxd3",
+        "Rb3",
+        "Bc4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Arme a bateria e recolha os peões.",
+        "en": "You play Black. Set up the battery and collect the pawns."
+      },
+      "explain": {
+        "pt": "Cada saída do bispo descobriu a torre ou ganhou um tempo.",
+        "en": "Each bishop move uncovered the rook or gained a tempo."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rR6/5ppk/P2Q4/3P4/3bb1P1/5q2/3K4/3R4 w - - 0 1",
+      "moves": [
+        "Qh2+",
+        "Kg6",
+        "Qh5+",
+        "Kf6",
+        "g5+",
+        "Ke7",
+        "Qxf3"
+      ],
+      "text": {
+        "pt": "A dama preta está atrás do seu peão g. Alinhe as peças.",
+        "en": "The black queen stands behind your g-pawn. Line up the pieces."
+      },
+      "explain": {
+        "pt": "O peão deu xeque e abriu a diagonal h5-f3.",
+        "en": "The pawn gave check and opened the h5-f3 diagonal."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7k/p1p3p1/7p/2b5/P7/6PP/2rp2PK/3Q4 b - - 0 1",
+      "moves": [
+        "Rc1",
+        "Qxd2",
+        "Bg1+",
+        "Kh1",
+        "Be3+",
+        "Qxc1",
+        "Bxc1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O peão de d2 pode cair, mas a primeira fileira é sua.",
+        "en": "You play Black. The d2 pawn may fall, but the first rank is yours."
+      },
+      "explain": {
+        "pt": "O bispo voltou com xeque descoberto, atacando a dama.",
+        "en": "The bishop came back with a discovered check, attacking the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5k2/R4P2/3rp2p/3b3P/6P1/P1R3K1/1r6 w - - 0 1",
+      "moves": [
+        "Rc7+",
+        "Kg6",
+        "f7+",
+        "Bb6",
+        "Rxb6+"
+      ],
+      "text": {
+        "pt": "O seu peão f esconde a torre de a6. Leve o rei para a fileira dela.",
+        "en": "Your f-pawn hides the rook on a6. Bring the king onto its rank."
+      },
+      "explain": {
+        "pt": "O avanço abriu a sexta fileira, e o peão f está a um passo de promover.",
+        "en": "The push opened the sixth rank, and the f-pawn is one step from promoting."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r5r/5B2/p5Rp/8/1P2pp1k/P7/6PP/6K1 w - - 0 1",
+      "moves": [
+        "g3+",
+        "fxg3",
+        "hxg3+",
+        "Kh5",
+        "Rg7#|Rg8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Prepare o xeque descoberto com os peões.",
+        "en": "Prepare the discovered check with your pawns."
+      },
+      "explain": {
+        "pt": "A torre saiu com descoberta do bispo e ainda controla a coluna g.",
+        "en": "The rook left, uncovering the bishop, and still controls the g-file."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "discoveredAttack"
+      ],
+      "rating": [
+        1800,
+        2400
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Liste todas as casas da peça da frente antes de escolher.",
+        "en": "List every square of the front piece before choosing."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "5k2/4bp2/6P1/3PQ3/1pP1BKbr/1r6/8/7R b - - 0 1",
+      "solutions": [
+        "Bh3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em um.",
+        "en": "You play Black. Mate in one."
+      },
+      "explain": {
+        "pt": "O bispo abre a quarta fileira para a torre e controla g4 e f5.",
+        "en": "The bishop opens the fourth rank for the rook and controls g4 and f5."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "1r3k2/5P1p/3N2pP/r1BKP3/8/p4R2/2b5/1q6 w - - 0 1",
+      "solutions": [
+        "Nb5#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em um. Que casa do cavalo fecha a defesa?",
+        "en": "Mate in one. Which knight square shuts off the defense?"
+      },
+      "explain": {
+        "pt": "O cavalo abriu a diagonal do bispo e fechou a quinta fileira.",
+        "en": "The knight opened the bishop's diagonal and closed the fifth rank."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/7p/4b3/1p1k1p2/1P2pP2/1K4P1/4B2P/8 b - - 0 1",
+      "moves": [
+        "Kd4+",
+        "Kc2",
+        "Bc4",
+        "Bxc4",
+        "Kxc4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Descubra o xeque e troque os bispos no momento certo.",
+        "en": "You play Black. Discover the check and trade bishops at the right moment."
+      },
+      "explain": {
+        "pt": "O rei ficou ativo e ataca b4 no final de peões.",
+        "en": "The king is active and attacks b4 in the pawn ending."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que o xeque duplo é tão forte?",
+        "en": "Why is a double check so strong?"
+      },
+      "options": [
+        {
+          "pt": "Porque ganha sempre a dama",
+          "en": "Because it always wins the queen"
+        },
+        {
+          "pt": "Porque só o rei pode responder",
+          "en": "Because only the king can respond"
+        },
+        {
+          "pt": "Porque vale por dois lances",
+          "en": "Because it counts as two moves"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Capturar uma das peças ou cobrir uma linha não resolve a outra.",
+        "en": "Capturing one piece or blocking one line does not solve the other."
+      }
+    }
+  ]
+}

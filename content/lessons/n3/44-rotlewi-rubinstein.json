@@ -1,0 +1,205 @@
+{
+  "id": "n3-44-rotlewi-rubinstein",
+  "level": 3,
+  "order": 44,
+  "title": {
+    "pt": "Partida clássica: Rotlewi contra Rubinstein",
+    "en": "Classic game: Rotlewi against Rubinstein"
+  },
+  "summary": {
+    "pt": "Lodz, 1907: dois bispos, duas torres e um dos ataques mais bonitos da história.",
+    "en": "Lodz, 1907: two bishops, two rooks and one of the most beautiful attacks in history."
+  },
+  "minutes": 13,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2rr2k1/1b2qppp/pb2pn2/1p2P3/1P3P2/P1NB4/1B2Q1PP/R4R1K b - - 0 1",
+      "arrows": [
+        "b7g2",
+        "b6g1"
+      ],
+      "text": {
+        "pt": "Você joga com Akiba Rubinstein, de pretas. A abertura foi quase simétrica, mas veja a diferença agora: os dois bispos pretos miram o rei branco, e as torres já ocupam as colunas c e d. As brancas avançaram peões e abriram diagonais na frente do próprio rei.",
+        "en": "You play as Akiba Rubinstein, with Black. The opening was almost symmetrical, but look at the difference now: both black bishops aim at the white king, and the rooks already hold the c- and d-files. White pushed pawns and opened diagonals in front of their own king."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2rr2k1/1b2qppp/pb2pn2/1p2P3/1P3P2/P1NB4/1B2Q1PP/R4R1K b - - 0 1",
+      "text": {
+        "pt": "O peão branco ataca o seu cavalo. Qual é a atitude certa?",
+        "en": "The white pawn attacks your knight. What is the right attitude?"
+      },
+      "options": [
+        {
+          "pt": "Recuar para e8",
+          "en": "Retreat to e8"
+        },
+        {
+          "pt": "Ir para g4, criando ameaças contra h2",
+          "en": "Go to g4, creating threats against h2"
+        },
+        {
+          "pt": "Trocar as damas",
+          "en": "Trade queens"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A dama preta de e7 pode chegar a h4 no lance seguinte.",
+        "en": "The black queen on e7 can reach h4 on the next move."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2rr2k1/1b2qppp/pb2pn2/1p2P3/1P3P2/P1NB4/1B2Q1PP/R4R1K b - - 0 1",
+      "moves": [
+        "Ng4",
+        "Be4",
+        "Qh4",
+        "g3",
+        "Rxc3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Cavalo ao ataque, dama em h4 e, com a dama atacada pelo peão, a captura em c3.",
+        "en": "You play Black. Knight to the attack, queen to h4 and, with the queen attacked by the pawn, the capture on c3."
+      },
+      "explain": {
+        "pt": "Rubinstein deixou a dama em h4. O bispo branco de e4 perdeu um defensor.",
+        "en": "Rubinstein left the queen on h4. The white e4 bishop lost a defender."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "3r2k1/1b3ppp/pb2p3/1p2P3/1P2BPnP/P1r5/1B2Q2P/R4R1K b - - 0 1",
+      "squares": [
+        "e2",
+        "e4",
+        "h2"
+      ],
+      "text": {
+        "pt": "As brancas capturaram a dama. O que você tem? Torre em c3, torre em d8, dois bispos e um cavalo, todos apontados para o rei. A peça que segura tudo é a dama de e2: ela defende e4 e h2. Desvie-a.",
+        "en": "White took the queen. What do you have? A rook on c3, a rook on d8, two bishops and a knight, all aimed at the king. The piece holding everything is the queen on e2: she defends e4 and h2. Deflect her."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r2k1/1b3ppp/pb2p3/1p2P3/1P2BPnP/P1r5/1B2Q2P/R4R1K b - - 0 1",
+      "moves": [
+        "Rd2",
+        "Qxd2",
+        "Bxe4+",
+        "Qg2",
+        "Rh3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Desvie a dama, capture em e4 com xeque e termine com um lance calmo.",
+        "en": "You play Black. Deflect the queen, capture on e4 with check and finish with a quiet move."
+      },
+      "explain": {
+        "pt": "A dama em g2 está cravada, e a torre ameaça mate em h2. As brancas abandonaram.",
+        "en": "The queen on g2 is pinned, and the rook threatens mate on h2. White resigned."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "fen": "3r2k1/1b3ppp/pb2p3/1p2P3/1P2BPnP/P1r5/1B2Q2P/R4R1K b - - 0 1",
+      "text": {
+        "pt": "Por que a torre vai para d2, onde pode ser capturada?",
+        "en": "Why does the rook go to d2, where it can be captured?"
+      },
+      "options": [
+        {
+          "pt": "Para tirar a dama branca da defesa de e4",
+          "en": "To pull the white queen away from defending e4"
+        },
+        {
+          "pt": "Para trocar as torres",
+          "en": "To trade rooks"
+        },
+        {
+          "pt": "Para atacar b2",
+          "en": "To attack b2"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "É um desvio. Se a dama captura em d2, o bispo de e4 fica sem apoio.",
+        "en": "It is a deflection. If the queen takes on d2, the e4 bishop loses its support."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/pb2p3/1p2P3/1P2bPnP/P1r5/1B4QP/R4R1K b - - 0 1",
+      "solutions": [
+        "Rh3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O lance final de Rubinstein: quieto e sem defesa. Ache-o.",
+        "en": "You play Black. Rubinstein's final move: quiet and unanswerable. Find it."
+      },
+      "explain": {
+        "pt": "A torre não pode ser capturada pela dama cravada, e a ameaça é mate em h2.",
+        "en": "The rook cannot be captured by the pinned queen, and the threat is mate on h2."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/pb2p3/1p2P3/1P2bPnP/P6r/1B4QP/R4R1K w - - 0 1",
+      "text": {
+        "pt": "As pretas jogaram a torre para h3. Por que a dama branca não a captura?",
+        "en": "Black played the rook to h3. Why does the white queen not capture it?"
+      },
+      "options": [
+        {
+          "pt": "Porque o cavalo defende h3",
+          "en": "Because the knight defends h3"
+        },
+        {
+          "pt": "Porque seria empate",
+          "en": "Because it would be a draw"
+        },
+        {
+          "pt": "Porque a dama está cravada no rei pelo bispo de e4",
+          "en": "Because the queen is pinned to the king by the e4 bishop"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Ela só pode andar pela diagonal, e a ameaça em h2 continua.",
+        "en": "She can only move along the diagonal, and the threat on h2 remains."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual foi a vantagem que tornou o ataque possível?",
+        "en": "What advantage made the attack possible?"
+      },
+      "options": [
+        {
+          "pt": "Um peão a mais",
+          "en": "An extra pawn"
+        },
+        {
+          "pt": "Todas as peças pretas ativas, com as torres já centralizadas",
+          "en": "All Black's pieces active, with the rooks already centralized"
+        },
+        {
+          "pt": "O roque grande",
+          "en": "Long castling"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Combinações assim nascem de boas casas, não do acaso.",
+        "en": "Combinations like this come from good squares, not from luck."
+      }
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "id": "n4-07-preparacao-de-aberturas",
+  "level": 4,
+  "order": 7,
+  "title": { "pt": "Preparação de aberturas", "en": "Opening preparation" },
+  "summary": {
+    "pt": "Repertório profundo: ordens de lances, transposições, preparo contra um adversário e uso crítico de motor e banco de partidas.",
+    "en": "A deep repertoire: move orders, transpositions, preparing for one opponent and using engine and database critically."
+  },
+  "minutes": 18,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "No nível de clube forte, repertório não é uma lista de lances decorados. É uma árvore de posições que você entende: planos, estruturas e finais típicos. Três trabalhos sustentam essa árvore: dominar as ordens de lances e as transposições, preparar-se para adversários concretos e usar o motor e o banco de partidas com senso crítico.",
+        "en": "At strong club level a repertoire is not a list of memorised moves. It is a tree of positions you understand: plans, structures and typical endings. Three jobs hold that tree up: mastering move orders and transpositions, preparing for specific opponents, and using the engine and the database critically."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqk2r/pp2bppp/4p3/3n4/3P4/2N2N2/PP3PPP/R1BQKB1R w KQkq - 0 8",
+      "squares": ["d4", "d5"],
+      "text": {
+        "pt": "Esta posição de peão isolado nasce da Caro-Kann, pelo Ataque Panov, e também do Gambito da Dama, pela Semi-Tarrasch. Quem enxerga a transposição estuda uma estrutura só e reaproveita os mesmos planos e as mesmas partidas modelo nas duas aberturas. Quem não enxerga estuda o dobro e ainda é surpreendido. Nos dois passos seguintes você chega a ela pelos dois caminhos.",
+        "en": "This isolated pawn position arises from the Caro-Kann, through the Panov Attack, and also from the Queen's Gambit, through the Semi-Tarrasch. If you see the transposition, you study one structure and reuse the same plans and model games in both openings. If you do not, you study twice as much and still get surprised. In the next two steps you reach it by both roads."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+      "moves": ["exd5", "cxd5", "c4", "Nf6", "Nc3", "e6", "Nf3"],
+      "verify": "none",
+      "text": {
+        "pt": "Caro-Kann. Jogue o Ataque Panov: troque com [exd5], ataque o centro com [c4] e desenvolva os cavalos com [Nc3] e [Nf3].",
+        "en": "Caro-Kann. Play the Panov Attack: trade with [exd5], hit the centre with [c4] and develop the knights with [Nc3] and [Nf3]."
+      },
+      "hint": {
+        "pt": "A ordem é: peão toma em d5, peão a c4, cavalo a c3, cavalo a f3.",
+        "en": "The order is: pawn takes on d5, pawn to c4, knight to c3, knight to f3."
+      },
+      "explain": {
+        "pt": "Depois de [Be7], da troca [cxd5] e da retomada [Nxd5], aparece exatamente o diagrama anterior: peão isolado em d4, cavalo preto bloqueando em d5.",
+        "en": "After [Be7], the trade [cxd5] and the recapture [Nxd5], you get exactly the previous diagram: isolated pawn on d4, black knight blockading on d5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkb1r/pp3ppp/4pn2/2pp4/2PP4/2N2N2/PP2PPPP/R1BQKB1R w KQkq - 0 5",
+      "moves": ["cxd5", "Nxd5", "e3", "cxd4", "exd4"],
+      "verify": "none",
+      "text": {
+        "pt": "Agora o Gambito da Dama, com as pretas na Semi-Tarrasch. Chegue à mesma estrutura: jogue [cxd5], depois [e3] e, quando as pretas trocarem em d4, retome com [exd4].",
+        "en": "Now the Queen's Gambit, with Black in the Semi-Tarrasch. Reach the same structure: play [cxd5], then [e3] and, when Black trades on d4, recapture with [exd4]."
+      },
+      "hint": {
+        "pt": "Retome em d4 com o peão de e3, não com o cavalo: é isso que cria o peão isolado.",
+        "en": "Recapture on d4 with the e3 pawn, not the knight: that is what creates the isolated pawn."
+      },
+      "explain": {
+        "pt": "Com [Be7] das pretas, a posição é idêntica à do Panov, peça por peça. Duas aberturas, um só arquivo de estudo. Anote no seu repertório toda posição a que você chega por mais de um caminho.",
+        "en": "After Black's [Be7] the position is identical to the Panov one, piece for piece. Two openings, one study file. Mark in your repertoire every position you can reach by more than one road."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkb1r/pppp1ppp/4pn2/8/2PP4/5N2/PP2PPPP/RNBQKB1R b KQkq - 1 3",
+      "arrows": ["g1f3"],
+      "squares": ["c3"],
+      "text": {
+        "pt": "Você joga a Nimzo-Índia, que crava o cavalo de c3. Aqui as brancas jogaram [Nf3] no terceiro lance e não há cavalo em c3 para cravar. O que isso diz sobre o seu repertório?",
+        "en": "You play the Nimzo-Indian, which pins the knight on c3. Here White played [Nf3] on move three and there is no knight on c3 to pin. What does this say about your repertoire?"
+      },
+      "options": [
+        { "pt": "Nada muda: os planos da Nimzo valem igual sem o cavalo em c3", "en": "Nothing changes: the Nimzo plans work the same without the knight on c3" },
+        { "pt": "Ele precisa de um segundo sistema para esta ordem, como a Índia da Dama ou o Gambito da Dama Recusado", "en": "It needs a second system for this move order, such as the Queen's Indian or the Queen's Gambit Declined" },
+        { "pt": "A Nimzo deve sair do repertório, porque depende da ordem de lances das brancas", "en": "The Nimzo should leave the repertoire, because it depends on White's move order" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Uma defesa só está completa quando cobre as ordens de lances que o adversário pode escolher. A Nimzo anda em dupla com outro sistema contra [Nf3]. Escolha o parceiro pela estrutura que você já conhece, para aproveitar o que estudou.",
+        "en": "A defence is complete only when it covers the move orders the opponent can choose. The Nimzo comes in a pair with another system against [Nf3]. Pick the partner by the structure you already know, so your study carries over."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqk1nr/ppp1bppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+      "arrows": ["f8e7"],
+      "squares": ["g5"],
+      "text": {
+        "pt": "A ordem de lances também tira opções do adversário. No Gambito da Dama Recusado, [Be7] antes de [Nf6] vigia a casa g5. Se as brancas trocarem em d5 agora, o bispo delas só sai por f4, e os esquemas mais incômodos da Variante das Trocas, com o bispo em g5 e o cavalo em e2, ficam fora do jogo. Um detalhe de ordem pode valer mais que dez lances de teoria decorada.",
+        "en": "Move order also takes options away from the opponent. In the Queen's Gambit Declined, [Be7] before [Nf6] guards the g5 square. If White trades on d5 now, the bishop can only come out to f4, and the most annoying Exchange Variation setups, with the bishop on g5 and the knight on e2, are off the table. One move-order detail can be worth more than ten memorised moves of theory."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+      "arrows": ["b1c3"],
+      "text": {
+        "pt": "Você joga a Najdorf. As brancas jogaram [Nc3] no segundo lance e ainda podem voltar à Siciliana Aberta com [Nf3] e [d4]. Qual resposta mantém a sua Najdorf disponível?",
+        "en": "You play the Najdorf. White played [Nc3] on move two and can still return to the Open Sicilian with [Nf3] and [d4]. Which reply keeps your Najdorf available?"
+      },
+      "options": [
+        { "pt": "[Nc6], que desenvolve e controla d4", "en": "[Nc6], which develops and controls d4" },
+        { "pt": "[e6], que é o lance mais flexível", "en": "[e6], which is the most flexible move" },
+        { "pt": "[d6], o lance que a Najdorf joga de qualquer forma", "en": "[d6], the move the Najdorf plays anyway" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Depois de [Nc6] ou [e6], as brancas jogam [Nf3] e [d4] e você cai em outra Siciliana, como a Clássica ou a Taimanov, fora do seu repertório. Só [d6] guarda a Najdorf. Quem joga [Nc3] no segundo lance muitas vezes está testando exatamente isso.",
+        "en": "After [Nc6] or [e6], White plays [Nf3] and [d4] and you land in another Sicilian, such as the Classical or the Taimanov, outside your repertoire. Only [d6] keeps the Najdorf. People who play [Nc3] on move two are often testing exactly this."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+      "moves": ["d6", "Nf3", "Nf6", "d4", "cxd4", "Nxd4", "a6"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue a ordem certa: [d6], depois [Nf6], troque em d4 com [cxd4] e chegue à Najdorf com [a6].",
+        "en": "Play the right order: [d6], then [Nf6], trade on d4 with [cxd4] and reach the Najdorf with [a6]."
+      },
+      "explain": {
+        "pt": "É a posição inicial da Najdorf, a mesma que sai da ordem normal com [Nf3] no segundo lance. O desvio das brancas não tirou você do seu preparo.",
+        "en": "This is the Najdorf starting position, the same one the normal order with [Nf3] on move two gives. White's sidestep did not take you out of your preparation."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Preparar-se contra um adversário começa pelas partidas dele: as mais recentes primeiro, das duas cores, no mesmo ritmo de jogo. Procure o que ele repete sempre, onde ele sai da teoria por conta própria e em que tipo de posição ele pontua mal. Depois escolha uma linha que caiba no seu repertório e leve a essas posições. Lembre que ele também pode estar olhando as suas partidas: varie um detalhe cedo quando isso não custar nada.",
+        "en": "Preparing for an opponent starts with their games: the most recent first, with both colours, at the same time control. Look for what they always repeat, where they leave theory on their own and in what kind of position they score badly. Then choose a line that fits your repertoire and leads to those positions. Remember they may be looking at your games too: vary a detail early when it costs nothing."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbq1rk1/ppp1ppbp/3p1np1/8/2PP4/5NP1/PP2PPBP/RNBQ1RK1 b - - 1 6",
+      "text": {
+        "pt": "O adversário responde ao peão da dama sempre com a Índia do Rei. Nas partidas dele, pontua muito bem nas linhas de ataque da Variante Clássica e mal em posições calmas como esta, do sistema do fianqueto. O que você prepara?",
+        "en": "Your opponent always meets the queen's pawn with the King's Indian. In their games they score very well in the attacking lines of the Classical Variation and badly in calm positions like this one, from the Fianchetto system. What do you prepare?"
+      },
+      "options": [
+        { "pt": "O sistema do fianqueto, estudando os planos e algumas partidas modelo", "en": "The Fianchetto system, studying the plans and a few model games" },
+        { "pt": "A linha mais crítica da Clássica segundo o motor, decorada até o lance 25", "en": "The engine's most critical Classical line, memorised up to move 25" },
+        { "pt": "Uma abertura que você nunca jogou, só pela surpresa", "en": "An opening you have never played, just for the surprise" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Leve o adversário para o tipo de posição em que ele joga pior, desde que você a entenda. Entrar na linha preferida dele com lances decorados é jogar no campo dele. E uma surpresa que você mesmo não domina costuma se voltar contra você.",
+        "en": "Take the opponent into the kind of position they play worst, provided you understand it. Entering their favourite line with memorised moves means playing on their ground. And a surprise you do not master yourself usually turns against you."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Motor e banco de partidas respondem a perguntas diferentes. O motor diz o que é melhor com jogo perfeito dos dois lados. O banco mostra o que acontece entre humanos. Para cada lance do repertório, saiba dizer por que ele é bom: que plano prepara, que ideia do adversário evita. Teste as respostas naturais de um humano, não só a primeira linha do motor. E leia os números com cuidado: quantas partidas são, de que nível e de que época.",
+        "en": "The engine and the database answer different questions. The engine says what is best with perfect play from both sides. The database shows what happens between humans. For every move in your repertoire, be able to say why it is good: which plan it prepares, which idea of the opponent it stops. Test a human's natural replies, not only the engine's first line. And read the numbers with care: how many games, at what level and from what period."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "No seu arquivo há dois lances candidatos para as brancas. Lance A: o motor dá 0.00, mas em 3000 partidas de mestres as brancas marcam 58%. Lance B: o motor dá +0.4, com apenas 12 partidas no banco e 45% para as brancas. Qual é a leitura correta?",
+        "en": "Your file has two candidate moves for White. Move A: the engine says 0.00, but in 3000 master games White scores 58%. Move B: the engine says +0.4, with only 12 games in the database and 45% for White. What is the right reading?"
+      },
+      "options": [
+        { "pt": "B é melhor e pronto: a avaliação do motor decide", "en": "B is better, full stop: the engine evaluation decides" },
+        { "pt": "Os dois são fracos: nenhum deles ganha por força", "en": "Both are weak: neither of them wins by force" },
+        { "pt": "A cria problemas práticos comprovados; B pode ser bom, mas 12 partidas não provam nada e pedem análise própria", "en": "A creates proven practical problems; B may be good, but 12 games prove nothing and call for your own analysis" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Uma avaliação de 0.00 com 58% indica uma posição difícil de defender na prática. Já +0.4 em 12 partidas pode ser uma novidade forte ou uma linha que exige lances que ninguém acha no tabuleiro. Antes de adotar B, entenda o plano e teste as defesas naturais.",
+        "en": "An evaluation of 0.00 with a 58% score points to a position that is hard to defend in practice. And +0.4 over 12 games may be a strong novelty or a line that needs moves nobody finds at the board. Before adopting B, understand the plan and test the natural defences."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Monte um arquivo por abertura: a sua linha principal, as respostas aos desvios e, em cada ramo, um comentário com as suas palavras dizendo qual é o plano. Junte de três a cinco partidas modelo completas por estrutura, para ver o meio-jogo e o final que saem dali. Depois de cada torneio, acrescente as suas partidas e corrija o ramo que falhou. O treinador de aberturas do app guarda o seu próprio repertório e cobra os lances de você em revisões.",
+        "en": "Build one file per opening: your main line, the answers to sidelines and, on each branch, a comment in your own words saying what the plan is. Add three to five complete model games per structure, to see the middlegame and the ending that come out of it. After each tournament, add your own games and fix the branch that failed. The app's opening trainer can hold your own repertoire and quiz you on the moves in reviews."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Para que servem as partidas modelo dentro do arquivo de uma abertura?",
+        "en": "What are model games for inside an opening file?"
+      },
+      "options": [
+        { "pt": "Para mostrar os planos de meio-jogo e os finais típicos da estrutura, que a teoria de abertura não mostra", "en": "To show the middlegame plans and typical endings of the structure, which opening theory does not show" },
+        { "pt": "Para ter mais lances decorados depois do fim da teoria", "en": "To have more memorised moves after theory ends" },
+        { "pt": "Para provar que a sua linha ganha por força", "en": "To prove that your line wins by force" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A teoria termina no lance 15 ou 20, e a partida continua. Quem viu boas partidas completas na mesma estrutura sabe onde as peças ficam bem, que trocas ajudam e que finais buscar.",
+        "en": "Theory ends on move 15 or 20, and the game goes on. A player who has seen good complete games in the same structure knows where the pieces belong, which trades help and which endings to aim for."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N2N2/PP2PPPP/R1BQKB1R b KQkq - 3 4",
+      "text": {
+        "pt": "As brancas começaram com [Nf3], depois [c4], [d4] e [Nc3]. As pretas jogaram [d5], [e6] e [Nf6]. Em que abertura a partida está?",
+        "en": "White started with [Nf3], then [c4], [d4] and [Nc3]. Black played [d5], [e6] and [Nf6]. Which opening is the game in?"
+      },
+      "options": [
+        { "pt": "Numa Abertura Réti independente, sem relação com o peão da dama", "en": "An independent Reti Opening, unrelated to the queen's pawn" },
+        { "pt": "Numa Inglesa, porque o peão foi a c4 antes de d4", "en": "An English, because the pawn went to c4 before d4" },
+        { "pt": "No Gambito da Dama Recusado, por transposição", "en": "The Queen's Gambit Declined, by transposition" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "É a mesma posição da ordem clássica do Gambito da Dama Recusado. O nome do primeiro lance não importa: importa a posição a que se chega.",
+        "en": "It is the same position as the classical Queen's Gambit Declined order. The name of the first move does not matter: the position you reach does."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": ["Nf3", "d5", "d4", "Nf6", "c4", "e6", "g3"],
+      "verify": "none",
+      "text": {
+        "pt": "Chegue à Catalã começando pelo cavalo: jogue [Nf3], depois [d4], [c4] e [g3].",
+        "en": "Reach the Catalan starting with the knight: play [Nf3], then [d4], [c4] and [g3]."
+      },
+      "explain": {
+        "pt": "A mesma Catalã da ordem que começa pelo peão da dama. Começando por [Nf3], as brancas evitaram defesas inteiras, como a Nimzo-Índia e a Benoni.",
+        "en": "The same Catalan as the order starting with the queen's pawn. By starting with [Nf3], White avoided whole defences, such as the Nimzo-Indian and the Benoni."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "text": {
+        "pt": "Você joga a Francesa contra o peão do rei e o Gambito da Dama Recusado contra o peão da dama. Qual primeiro lance, aqui, mantém as duas aberturas possíveis?",
+        "en": "You play the French against the king's pawn and the Queen's Gambit Declined against the queen's pawn. Which first move, here, keeps both openings possible?"
+      },
+      "options": [
+        { "pt": "[d5]", "en": "[d5]" },
+        { "pt": "[e6]", "en": "[e6]" },
+        { "pt": "[Nf6]", "en": "[Nf6]" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Depois de [e6], se as brancas jogarem [e4] você entra na Francesa com [d5], e se jogarem [c4] o mesmo [d5] dá o Gambito da Dama Recusado. Você só usa o que já estudou.",
+        "en": "After [e6], if White plays [e4] you enter the French with [d5], and if White plays [c4] the same [d5] gives the Queen's Gambit Declined. You only use what you have already studied."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkb1r/pppppp1p/5np1/8/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "solutions": ["f3"],
+      "verify": "none",
+      "text": {
+        "pt": "O adversário é especialista na Grünfeld, que vive da troca de cavalos em c3. Jogue [f3], o lance que prepara o peão em e4 antes de o cavalo sair para c3.",
+        "en": "Your opponent is a Grunfeld specialist, and the Grunfeld lives on the knight trade on c3. Play [f3], the move that prepares the pawn on e4 before the knight comes out to c3."
+      },
+      "explain": {
+        "pt": "Se as pretas insistirem com [d5], depois da troca em d5 o peão vai a e4 e o cavalo preto precisa recuar: não há cavalo em c3 para trocar. A ordem de lances mudou o caráter da posição.",
+        "en": "If Black insists on [d5], after the trade on d5 the pawn goes to e4 and the black knight has to retreat: there is no knight on c3 to trade. The move order changed the character of the position."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkbnr/pp1ppp1p/2n3p1/8/2PNP3/8/PP3PPP/RNBQKB1R b KQkq - 0 5",
+      "squares": ["c4", "e4"],
+      "text": {
+        "pt": "Esta posição saiu de uma Inglesa: peão a c4, cavalo a f3, troca em d4 e só então peão a e4. De qual abertura do peão do rei ela é conhecida?",
+        "en": "This position came from an English: pawn to c4, knight to f3, a trade on d4 and only then pawn to e4. From which king's pawn opening is it known?"
+      },
+      "options": [
+        { "pt": "Da Siciliana, Dragão Acelerado, com a estrutura Maroczy", "en": "The Sicilian, Accelerated Dragon, with the Maroczy structure" },
+        { "pt": "Da Caro-Kann, Ataque Panov", "en": "The Caro-Kann, Panov Attack" },
+        { "pt": "Da Defesa Pirc", "en": "The Pirc Defence" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Peões brancos em c4 e e4 contra o fianqueto preto: é a estrutura Maroczy. Quem joga o Dragão Acelerado precisa conhecê-la também contra a Inglesa.",
+        "en": "White pawns on c4 and e4 against Black's fianchetto: it is the Maroczy structure. Anyone who plays the Accelerated Dragon needs to know it against the English too."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Faltam duas horas para a rodada e você descobre que o adversário joga uma linha rara que você nunca estudou. O que rende mais nesse tempo?",
+        "en": "The round starts in two hours and you find out your opponent plays a rare line you have never studied. What pays off most in that time?"
+      },
+      "options": [
+        { "pt": "Decorar a primeira linha do motor até onde a memória aguentar", "en": "Memorising the engine's first line as far as your memory holds" },
+        { "pt": "Entender a estrutura, os planos dos dois lados e uma ou duas ideias concretas contra ela", "en": "Understanding the structure, both sides' plans and one or two concrete ideas against it" },
+        { "pt": "Trocar de abertura por outra que você também não conhece", "en": "Switching to another opening you do not know either" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Lances decorados às pressas somem no primeiro desvio. Planos ficam. Com a estrutura entendida você acha bons lances mesmo quando o adversário sai da linha.",
+        "en": "Moves memorised in a hurry vanish at the first deviation. Plans stay. Once you understand the structure you find good moves even when the opponent leaves the line."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Uma linha marca 62% para as brancas no banco de partidas. Antes de colocá-la no repertório, o que você confere primeiro?",
+        "en": "A line scores 62% for White in the database. Before putting it in your repertoire, what do you check first?"
+      },
+      "options": [
+        { "pt": "Se algum campeão mundial já jogou a linha", "en": "Whether a world champion has ever played the line" },
+        { "pt": "Se a linha tem um nome conhecido", "en": "Whether the line has a well-known name" },
+        { "pt": "Quantas partidas são, de que nível e de que época, e se o motor aponta uma melhora recente para as pretas", "en": "How many games there are, at what level and from what period, and whether the engine shows a recent improvement for Black" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Um percentual alto pode vir de poucas partidas, de adversários fracos ou de uma época anterior à refutação. O número só vale junto com o contexto.",
+        "en": "A high percentage can come from few games, weak opponents or a time before the refutation. The number only counts together with its context."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você perdeu uma partida na sua abertura principal. O que fazer com o arquivo do repertório?",
+        "en": "You lost a game in your main opening. What do you do with the repertoire file?"
+      },
+      "options": [
+        { "pt": "Achar o ponto em que saiu do preparo ou do plano, corrigir esse ramo e anotar o motivo", "en": "Find the point where you left your preparation or the plan, fix that branch and write down why" },
+        { "pt": "Apagar a abertura e começar outra do zero", "en": "Delete the opening and start another one from scratch" },
+        { "pt": "Nada: uma derrota não diz nada sobre a abertura", "en": "Nothing: one loss says nothing about the opening" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O repertório cresce com as suas próprias partidas. Cada derrota mostra um ramo mal entendido ou que faltava. Corrigir na hora evita perder duas vezes do mesmo jeito.",
+        "en": "A repertoire grows with your own games. Each loss shows a branch you misunderstood or did not have. Fixing it right away keeps you from losing the same way twice."
+      }
+    }
+  ]
+}

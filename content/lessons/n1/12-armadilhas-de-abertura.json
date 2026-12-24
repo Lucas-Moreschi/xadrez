@@ -1,0 +1,355 @@
+{
+  "id": "n1-12-armadilhas-de-abertura",
+  "level": 1,
+  "order": 12,
+  "title": { "pt": "Armadilhas de abertura", "en": "Opening traps" },
+  "summary": {
+    "pt": "As armadilhas mais comuns dos primeiros lances, como castigá-las e como não cair nelas.",
+    "en": "The most common traps of the first moves, how to punish them and how not to fall for them."
+  },
+  "minutes": 14,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Uma armadilha é um lance que oferece alguma coisa (um peão, uma peça, um ataque fácil) e esconde um castigo para quem aceita sem pensar. Quase todas usam as mesmas ideias: a casa f7 ou f2, que só o rei defende, e a dama entrando com ameaça dupla. Você não precisa decorar todas. Precisa perguntar, antes de capturar: por que ele deixou isso?",
+        "en": "A trap is a move that offers something (a pawn, a piece, an easy attack) and hides a punishment for whoever accepts without thinking. Almost all of them use the same ideas: the f7 or f2 square, defended only by the king, and the queen coming in with a double threat. You do not need to memorise them all. You need to ask, before capturing: why did they leave that?"
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+      "moves": ["Nc6", "Bc4", "g6", "Qf3", "Nf6"],
+      "verify": "none",
+      "text": {
+        "pt": "As brancas tentam o mate do pastor. Defenda com calma: [Nc6] protege o peão de e5, [g6] fecha o caminho da dama até f7 e [Nf6] bloqueia a segunda tentativa.",
+        "en": "White is trying Scholar's mate. Defend calmly: [Nc6] protects the e5 pawn, [g6] closes the queen's path to f7 and [Nf6] blocks the second attempt."
+      },
+      "hint": {
+        "pt": "Cada lance defende uma ameaça e ainda põe uma peça em jogo.",
+        "en": "Each move stops a threat and also brings a piece into play."
+      },
+      "explain": {
+        "pt": "As pretas têm dois cavalos em jogo. As brancas mexeram a dama duas vezes e não ameaçam mais nada. Quem ataca cedo demais com a dama perde tempo.",
+        "en": "Black has two knights in play. White has moved the queen twice and threatens nothing any more. Attacking too early with the queen loses time."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/1Q6/PPPP1PPP/RNB1K1NR b KQkq - 3 5",
+      "arrows": ["b3f7"],
+      "solutions": ["Nd4"],
+      "text": {
+        "pt": "As brancas insistem: a dama foi para b3 e, junto com o bispo, ataca f7 de novo. Em vez de só defender, ache o lance que ataca a dama e vira o jogo.",
+        "en": "White insists: the queen went to b3 and, together with the bishop, attacks f7 again. Instead of just defending, find the move that attacks the queen and turns the tables."
+      },
+      "hint": {
+        "pt": "O cavalo de c6 pula para o centro e ataca a dama.",
+        "en": "The knight on c6 jumps to the centre and attacks the queen."
+      },
+      "explain": {
+        "pt": "O cavalo ataca a dama e ainda ameaça dar xeque em c2 atacando a torre. Se o bispo capturar em f7 com xeque, o rei vai para e7 e as brancas ficam com dama e bispo atacados. As pretas ganham material.",
+        "en": "The knight attacks the queen and also threatens a check on c2 that hits the rook. If the bishop takes on f7 with check, the king goes to e7 and White is left with queen and bishop under attack. Black wins material."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+      "orientation": "b",
+      "arrows": ["g5f7", "c4f7"],
+      "squares": ["f7"],
+      "text": {
+        "pt": "A casa f7 de novo, agora num ataque sério. Bispo e cavalo atacam o peão de f7, e só o rei o defende. A ameaça é o cavalo capturar em f7, atacando a dama e a torre ao mesmo tempo. A melhor saída é fechar a diagonal do bispo.",
+        "en": "The f7 square again, now in a serious attack. Bishop and knight attack the f7 pawn, and only the king defends it. The threat is the knight taking on f7, attacking queen and rook at once. The best way out is to close the bishop's diagonal."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+      "solutions": ["d5"],
+      "text": {
+        "pt": "Feche a diagonal do bispo de c4 com um peão.",
+        "en": "Close the diagonal of the bishop on c4 with a pawn."
+      },
+      "hint": {
+        "pt": "O peão da dama avança duas casas.",
+        "en": "The queen's pawn advances two squares."
+      },
+      "explain": {
+        "pt": "O peão fica entre o bispo e f7. Depois de [exd5], o mais seguro é [Na5], atacando o bispo. Recapturar em d5 com o cavalo permite [Nxf7], um sacrifício perigoso que arrasta o rei para o meio do tabuleiro.",
+        "en": "The pawn stands between the bishop and f7. After [exd5], the safest is [Na5], attacking the bishop. Recapturing on d5 with the knight allows [Nxf7], a dangerous sacrifice that drags the king into the middle of the board."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "arrows": ["f3e5"],
+      "squares": ["e5"],
+      "text": {
+        "pt": "O peão envenenado. As pretas jogaram o cavalo para d4 e deixaram o peão de e5 sem defesa. Parece presente. Peão envenenado é isso: um peão que se pode capturar, mas que custa caro. Se o cavalo capturar em e5, a dama preta sai para g5 e ataca duas coisas ao mesmo tempo: o cavalo e o peão de g2.",
+        "en": "The poisoned pawn. Black played the knight to d4 and left the e5 pawn undefended. It looks like a gift. That is what a poisoned pawn is: a pawn you can capture, but at a high price. If the knight takes on e5, the black queen comes out to g5 and attacks two things at once: the knight and the g2 pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "text": {
+        "pt": "Você joga de brancas. Qual é a resposta simples e boa?",
+        "en": "You are White. What is the simple, good answer?"
+      },
+      "options": [
+        { "pt": "Capturar o peão de e5 com o cavalo", "en": "Capture the e5 pawn with the knight" },
+        { "pt": "Capturar o cavalo de d4 com o cavalo", "en": "Capture the knight on d4 with the knight" },
+        { "pt": "Sair com a dama para h5", "en": "Bring the queen out to h5" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Trocando os cavalos, a armadilha some. As pretas moveram o mesmo cavalo duas vezes só para trocá-lo, e as brancas continuam se desenvolvendo com vantagem.",
+        "en": "By trading knights, the trap is gone. Black moved the same knight twice only to trade it, and White goes on developing with the advantage."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+      "solutions": ["Qg5"],
+      "text": {
+        "pt": "Agora você joga de pretas, e as brancas engoliram o peão envenenado. Castigue com a ameaça dupla.",
+        "en": "Now you are Black, and White has swallowed the poisoned pawn. Punish it with the double threat."
+      },
+      "hint": {
+        "pt": "A dama sai para uma casa de onde ataca o cavalo de e5 e o peão de g2.",
+        "en": "The queen comes out to a square from which it attacks the knight on e5 and the g2 pawn."
+      },
+      "explain": {
+        "pt": "A dama ataca o cavalo e o peão de g2. As brancas não conseguem salvar os dois, e as pretas ganham material.",
+        "en": "The queen attacks the knight and the g2 pawn. White cannot save both, and Black wins material."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b1kbnr/pppp1Npp/8/6q1/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 5",
+      "moves": ["Qxg2", "Rf1", "Qxe4+", "Be2", "Nf3#"],
+      "text": {
+        "pt": "As brancas foram gulosas e capturaram em f7, atacando a sua dama e a sua torre. Ignore: capture em g2, depois o peão de e4 com xeque, e termine com um mate de cavalo.",
+        "en": "White got greedy and captured on f7, attacking your queen and your rook. Ignore it: take on g2, then the e4 pawn with check, and finish with a knight mate."
+      },
+      "hint": {
+        "pt": "No fim, o rei branco está cercado pelas próprias peças. O cavalo de d4 dá o xeque.",
+        "en": "At the end, the white king is boxed in by its own pieces. The knight on d4 gives the check."
+      },
+      "explain": {
+        "pt": "Mate abafado em sete lances. O bispo de e2 não pode capturar o cavalo porque está cravado: se saísse, a dama preta daria xeque no rei. Tudo isso por um peão.",
+        "en": "A smothered mate in seven moves. The bishop on e2 cannot capture the knight because it is pinned: if it moved, the black queen would be checking the king. All that for one pawn."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1b1kbnr/pppp1ppp/2n5/4P3/8/5N2/PqPBPPPP/RN1QKB1R w KQkq - 0 6",
+      "arrows": ["b2a1", "d2c3"],
+      "text": {
+        "pt": "Outra armadilha com a dama. Depois de [d4] e [e5], as pretas entregaram um peão e levaram a dama até b2, onde ela ataca a torre de a1. O lance natural é o bispo em c3, que ataca a dama e defende a torre. É exatamente isso que as pretas querem.",
+        "en": "Another trap with the queen. After [d4] and [e5], Black gave up a pawn and took the queen all the way to b2, where it attacks the rook on a1. The natural move is the bishop to c3, attacking the queen and defending the rook. That is exactly what Black wants."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1b1kbnr/pppp1ppp/2n5/4P3/8/5N2/PqPBPPPP/RN1QKB1R w KQkq - 0 6",
+      "solutions": ["Nc3"],
+      "text": {
+        "pt": "Defenda a torre de a1 sem cair na armadilha: desenvolva uma peça.",
+        "en": "Defend the rook on a1 without falling into the trap: develop a piece."
+      },
+      "hint": {
+        "pt": "Quando o cavalo sai de b1, a sua dama passa a defender a torre.",
+        "en": "When the knight leaves b1, your queen defends the rook."
+      },
+      "wrong": {
+        "Bc3": {
+          "pt": "É a armadilha. O bispo preto vem para b4 e crava o seu bispo contra o rei.",
+          "en": "That is the trap. The black bishop comes to b4 and pins your bishop against the king."
+        }
+      },
+      "explain": {
+        "pt": "O cavalo sai de b1, a dama de d1 passa a defender a torre, e a torre já pode ir a b1 perseguir a dama preta. As brancas têm mais peças em jogo, e a dama preta, sozinha no meio delas, é quem corre perigo.",
+        "en": "The knight leaves b1, the queen on d1 now defends the rook, and the rook can go to b1 to chase the black queen. White has more pieces in play, and the black queen, alone among them, is the one in danger."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b1kbnr/pppp1ppp/2n5/4P3/8/2B2N2/PqP1PPPP/RN1QKB1R b KQkq - 1 6",
+      "moves": ["Bb4", "Qd2", "Bxc3", "Qxc3", "Qc1#"],
+      "text": {
+        "pt": "Veja o castigo pelo outro lado. Você joga de pretas e as brancas jogaram o bispo para c3. Crave o bispo com [Bb4], capture-o e dê mate na primeira fileira.",
+        "en": "See the punishment from the other side. You are Black and White has played the bishop to c3. Pin the bishop with [Bb4], capture it and mate on the first rank."
+      },
+      "hint": {
+        "pt": "Depois da troca em c3, a dama branca saiu de d2. A casa c1 ficou livre para a sua dama.",
+        "en": "After the trade on c3, the white queen has left d2. The c1 square is free for your queen."
+      },
+      "explain": {
+        "pt": "O rei branco ficou preso entre as próprias peças e os próprios peões. Se as brancas recapturassem em c3 com o cavalo, a sua dama levaria a torre de a1. A armadilha ganha de qualquer jeito.",
+        "en": "The white king was stuck between its own pieces and its own pawns. If White recaptured on c3 with the knight, your queen would take the rook on a1. The trap wins either way."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rn1qkbnr/ppp2pp1/3p3p/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+      "arrows": ["g4d1"],
+      "solutions": ["dxe5"],
+      "text": {
+        "pt": "A armadilha de Légal, vista do lado de quem cai nela. O cavalo branco capturou em e5 e deixou a dama para o seu bispo. Antes de pegar a dama, pergunte: por que ele deixou? Ache o melhor lance.",
+        "en": "Légal's trap, seen from the side of whoever falls for it. The white knight captured on e5 and left the queen to your bishop. Before taking the queen, ask: why did they leave it? Find the best move."
+      },
+      "hint": {
+        "pt": "O cavalo de e5 é a peça que faz o mate funcionar. Um peão seu pode capturá-lo.",
+        "en": "The knight on e5 is the piece that makes the mate work. One of your pawns can capture it."
+      },
+      "wrong": {
+        "Bxd1": {
+          "pt": "Era o que as brancas queriam: [Bxf7+], o rei vai para e7 e [Nd5#] é mate.",
+          "en": "That is what White wanted: [Bxf7+], the king goes to e7 and [Nd5#] is mate."
+        }
+      },
+      "explain": {
+        "pt": "Sem o cavalo de e5 não existe mate. As brancas capturam o bispo de g4 e ficam com um peão a mais, mas você continua na partida. Perder um peão é melhor do que levar mate.",
+        "en": "Without the knight on e5 there is no mate. White captures the bishop on g4 and is a pawn up, but you are still in the game. Losing a pawn is better than getting mated."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Na abertura, o adversário deixa um peão ou uma peça sem defesa. O que fazer?",
+        "en": "In the opening, your opponent leaves a pawn or a piece undefended. What do you do?"
+      },
+      "options": [
+        { "pt": "Capturar logo, antes que ele perceba", "en": "Capture at once, before they notice" },
+        { "pt": "Nunca capturar, sempre é armadilha", "en": "Never capture, it is always a trap" },
+        { "pt": "Olhar os xeques e os lances de dama dele depois da captura, e só então decidir", "en": "Look at their checks and queen moves after the capture, and only then decide" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Muitas vezes o presente é só um erro, e você deve aceitar. Mas olhe antes o que o adversário responde: um xeque, um ataque à casa f7 ou f2, uma dama com ameaça dupla. Se não achar nada, capture.",
+        "en": "Often the gift is just a mistake, and you should accept it. But first look at how your opponent answers: a check, an attack on f7 or f2, a queen with a double threat. If you find nothing, capture."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "arrows": ["f3f7", "c4f7"],
+      "text": {
+        "pt": "Você joga de pretas. As brancas ameaçam mate em f7 com dama e bispo. Qual lance defende e ainda desenvolve uma peça?",
+        "en": "You are Black. White threatens mate on f7 with queen and bishop. Which move defends and also develops a piece?"
+      },
+      "options": [
+        { "pt": "Cavalo de g8 para f6", "en": "Knight from g8 to f6" },
+        { "pt": "Cavalo de c6 para d4", "en": "Knight from c6 to d4" },
+        { "pt": "Bispo para c5", "en": "Bishop to c5" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O cavalo em f6 fica entre a dama e f7. Os outros dois lances deixam a dama capturar em f7 com mate.",
+        "en": "The knight on f6 stands between the queen and f7. The other two moves let the queen capture on f7 with mate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p1N1/2B1P3/8/PPPP1PPP/RNBQK2R b KQkq - 5 4",
+      "arrows": ["g5f7", "c4f7"],
+      "solutions": ["Qxg5"],
+      "text": {
+        "pt": "Você joga de pretas. Cavalo e bispo atacam f7 mais uma vez. Olhe a posição com cuidado antes de responder: qual é o melhor lance?",
+        "en": "You are Black. Knight and bishop attack f7 once more. Look at the position carefully before you answer: what is the best move?"
+      },
+      "hint": {
+        "pt": "Alguém defende o cavalo de g5? A sua dama enxerga essa casa.",
+        "en": "Does anything defend the knight on g5? Your queen can see that square."
+      },
+      "explain": {
+        "pt": "Aqui o seu cavalo ainda está em g8, e a diagonal da dama até g5 está aberta. O cavalo branco está pendurado. Não responda por costume: confira as capturas primeiro.",
+        "en": "Here your knight is still on g8, and the queen's diagonal to g5 is open. The white knight is hanging. Do not answer out of habit: check the captures first."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1b1kbnr/pppp1ppp/2n5/4P3/1q3B2/5N2/PPP1PPPP/RN1QKB1R w KQkq - 5 5",
+      "arrows": ["b4e1", "b4f4"],
+      "solutions": ["Bd2"],
+      "text": {
+        "pt": "A dama preta dá xeque e ataca o seu bispo de f4 ao mesmo tempo. Ache o lance que resolve as duas coisas.",
+        "en": "The black queen gives check and attacks your bishop on f4 at the same time. Find the move that solves both."
+      },
+      "explain": {
+        "pt": "O bispo recua, bloqueia o xeque e sai do ataque. Se a dama capturar em b2, você já sabe: cavalo para c3, e não bispo para c3.",
+        "en": "The bishop steps back, blocks the check and gets out of the attack. If the queen takes on b2, you already know: knight to c3, not bishop to c3."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rn1qkbnr/1pp2ppp/p2p4/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R b KQkq - 0 5",
+      "solutions": ["dxe5"],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo branco acabou de capturar em e5, e a dama branca está atacada pelo seu bispo. Qual é o melhor lance?",
+        "en": "You are Black. The white knight has just captured on e5, and the white queen is attacked by your bishop. What is the best move?"
+      },
+      "wrong": {
+        "Bxd1": {
+          "pt": "Mate de Légal: [Bxf7+], o rei vai para e7 e [Nd5#].",
+          "en": "Légal's mate: [Bxf7+], the king goes to e7 and [Nd5#]."
+        }
+      },
+      "explain": {
+        "pt": "Capturando o cavalo de e5 você evita o mate de Légal e perde só um peão.",
+        "en": "By capturing the knight on e5 you avoid Légal's mate and only lose a pawn."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1b1k1nr/pppp1ppp/2n5/4P3/8/2Q2N2/PqP1PPPP/RN2KB1R b KQkq - 0 8",
+      "solutions": ["Qc1#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. As brancas caíram na armadilha do bispo em c3 e recapturaram com a dama. Dê mate em um lance.",
+        "en": "You are Black. White fell for the bishop-to-c3 trap and recaptured with the queen. Checkmate in one move."
+      },
+      "explain": {
+        "pt": "A dama branca saiu de d2 e deixou c1 sem defesa. O rei não tem casa.",
+        "en": "The white queen left d2 and left c1 undefended. The king has no square."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2 b Qkq - 1 7",
+      "solutions": ["Nf3#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. As brancas comeram o peão envenenado de e5 e depois tudo o que viram. Dê mate em um lance.",
+        "en": "You are Black. White ate the poisoned pawn on e5 and then everything in sight. Checkmate in one move."
+      },
+      "explain": {
+        "pt": "Mate abafado. O bispo de e2 está cravado pela dama e não pode capturar o cavalo.",
+        "en": "A smothered mate. The bishop on e2 is pinned by the queen and cannot capture the knight."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+      "text": {
+        "pt": "Por que o peão de e5, que as brancas acabaram de capturar, era envenenado?",
+        "en": "Why was the e5 pawn, which White has just captured, poisoned?"
+      },
+      "options": [
+        { "pt": "Porque o cavalo de d4 captura o cavalo de e5", "en": "Because the knight on d4 captures the knight on e5" },
+        { "pt": "Porque a dama preta vai para g5 e ataca o cavalo e o peão de g2 ao mesmo tempo", "en": "Because the black queen goes to g5 and attacks the knight and the g2 pawn at once" },
+        { "pt": "Porque as brancas não podem mais fazer o roque", "en": "Because White can no longer castle" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A ameaça dupla da dama é o veneno. Antes de capturar um peão solto, procure os lances de dama do adversário.",
+        "en": "The queen's double threat is the poison. Before capturing a loose pawn, look for your opponent's queen moves."
+      }
+    }
+  ]
+}

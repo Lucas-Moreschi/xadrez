@@ -1,0 +1,254 @@
+{
+  "id": "n0-01-tabuleiro",
+  "level": 0,
+  "order": 1,
+  "title": { "pt": "O tabuleiro", "en": "The board" },
+  "summary": {
+    "pt": "Colunas, fileiras, diagonais, o nome de cada casa e onde cada peça começa.",
+    "en": "Files, ranks, diagonals, the name of every square and where each piece starts."
+  },
+  "minutes": 6,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/8/8/8/8",
+      "text": {
+        "pt": "O tabuleiro de xadrez tem 64 casas: 8 de largura por 8 de altura. Metade das casas é clara e metade é escura, sempre alternando. Um jogador tem as peças brancas e o outro as pretas. As brancas começam na parte de baixo do tabuleiro e as pretas na parte de cima.",
+        "en": "The chessboard has 64 squares: 8 across and 8 up. Half of the squares are light and half are dark, always alternating. One player has the white pieces and the other the black pieces. White starts at the bottom of the board and Black at the top."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/8/8/8/8",
+      "arrows": ["e1e8"],
+      "text": {
+        "pt": "As colunas são as oito linhas de casas que vão de baixo para cima. Cada coluna tem uma letra, de a até h, da esquerda para a direita de quem joga com as brancas. As letras aparecem na borda do tabuleiro. A seta mostra a coluna e.",
+        "en": "Files are the eight lines of squares that run from bottom to top. Each file has a letter, from a to h, going left to right for the player with the white pieces. The letters are shown on the edge of the board. The arrow shows the e-file."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/8",
+      "answer": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+      "text": {
+        "pt": "Toque em todas as casas da coluna c.",
+        "en": "Tap every square of the c-file."
+      },
+      "explain": {
+        "pt": "A coluna c é a terceira da esquerda para a direita: a, b, c. Ela tem oito casas, de baixo até em cima.",
+        "en": "The c-file is the third from the left: a, b, c. It has eight squares, from bottom to top."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/8/8/8/8",
+      "arrows": ["a4h4"],
+      "text": {
+        "pt": "As fileiras são as oito linhas de casas que vão de um lado ao outro. Cada fileira tem um número, de 1 até 8. A fileira 1 é a mais próxima de quem joga com as brancas, e a fileira 8 é a mais próxima de quem joga com as pretas. A seta mostra a fileira 4.",
+        "en": "Ranks are the eight lines of squares that run from side to side. Each rank has a number, from 1 to 8. Rank 1 is the one closest to the player with the white pieces, and rank 8 is the one closest to the player with the black pieces. The arrow shows the 4th rank."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/8",
+      "answer": ["a6", "b6", "c6", "d6", "e6", "f6", "g6", "h6"],
+      "text": {
+        "pt": "Toque em todas as casas da fileira 6.",
+        "en": "Tap every square of the 6th rank."
+      },
+      "explain": {
+        "pt": "Contando de baixo para cima, a fileira 6 é a sexta. Ela vai de a6 até h6.",
+        "en": "Counting from the bottom, the 6th rank is the sixth one up. It runs from a6 to h6."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/8/8/8/8",
+      "arrows": ["e1e4", "a4e4"],
+      "squares": ["e4"],
+      "text": {
+        "pt": "Cada casa tem um nome: a letra da coluna e depois o número da fileira. A casa destacada fica na coluna e e na fileira 4, então o nome dela é e4. Sempre a letra primeiro, depois o número.",
+        "en": "Every square has a name: the letter of its file and then the number of its rank. The highlighted square is on the e-file and on the 4th rank, so its name is e4. Always the letter first, then the number."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/8",
+      "answer": ["b2", "g7"],
+      "text": {
+        "pt": "Toque nas casas b2 e g7.",
+        "en": "Tap the squares b2 and g7."
+      },
+      "explain": {
+        "pt": "b2: coluna b, fileira 2. g7: coluna g, fileira 7. Ache primeiro a coluna pela letra e depois suba até o número.",
+        "en": "b2: b-file, 2nd rank. g7: g-file, 7th rank. Find the file by its letter first, then go up to the number."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/8/8/8/8",
+      "arrows": ["a1h8", "c8h3"],
+      "text": {
+        "pt": "Uma diagonal é uma linha de casas da mesma cor que se tocam pelos cantos. A maior diagonal escura vai de a1 até h8 e tem oito casas. Há diagonais menores, como a que vai de c8 até h3. Numa diagonal a cor das casas nunca muda.",
+        "en": "A diagonal is a line of squares of the same color that touch at the corners. The longest dark diagonal runs from a1 to h8 and has eight squares. There are shorter diagonals, like the one from c8 to h3. On a diagonal the color of the squares never changes."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/8",
+      "answer": ["c1", "d2", "e3", "f4", "g5", "h6"],
+      "text": {
+        "pt": "Toque em todas as casas da diagonal que vai de c1 até h6.",
+        "en": "Tap every square of the diagonal that runs from c1 to h6."
+      },
+      "explain": {
+        "pt": "São seis casas, todas escuras: c1, d2, e3, f4, g5 e h6. A cada passo a diagonal sobe uma fileira e anda uma coluna para o lado.",
+        "en": "Six squares, all dark: c1, d2, e3, f4, g5 and h6. With each step the diagonal goes up one rank and across one file."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "squares": ["h1"],
+      "text": {
+        "pt": "Esta é a posição inicial, a mesma em toda partida. Ao montar o tabuleiro, a casa do canto à direita de cada jogador precisa ser clara. Para as brancas é a casa h1. Cada jogador começa com 16 peças: oito na fileira de trás e oito peões na fileira da frente.",
+        "en": "This is the starting position, the same in every game. When you set up the board, the corner square on each player's right must be light. For White that is the h1 square. Each player starts with 16 pieces: eight on the back rank and eight pawns on the rank in front."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "squares": ["d1", "e1"],
+      "text": {
+        "pt": "Na fileira de trás, dos cantos para o meio: as torres ficam nos cantos, depois vêm os cavalos e depois os bispos. Sobram as duas casas do meio. A dama fica na casa da cor dela: a dama branca na casa clara, d1, e a dama preta na casa escura, d8. O rei fica ao lado, em e1 e em e8. As peças pretas ficam bem em frente às brancas.",
+        "en": "On the back rank, from the corners to the middle: the rooks go in the corners, then the knights, then the bishops. That leaves the two middle squares. The queen goes on the square of her own color: the white queen on the light square, d1, and the black queen on the dark square, d8. The king goes next to her, on e1 and on e8. The black pieces stand directly opposite the white ones."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/8",
+      "answer": ["d1"],
+      "text": {
+        "pt": "O tabuleiro está vazio. Toque na casa onde a dama branca começa a partida.",
+        "en": "The board is empty. Tap the square where the white queen starts the game."
+      },
+      "explain": {
+        "pt": "A dama branca começa em d1, uma casa clara. Lembre: a dama fica na casa da cor dela.",
+        "en": "The white queen starts on d1, a light square. Remember: the queen goes on the square of her own color."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/8",
+      "answer": ["f6"],
+      "text": {
+        "pt": "Toque na casa f6.",
+        "en": "Tap the f6 square."
+      },
+      "explain": {
+        "pt": "Coluna f, fileira 6.",
+        "en": "The f-file, 6th rank."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/8",
+      "answer": ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8"],
+      "text": {
+        "pt": "Toque em todas as casas da coluna g.",
+        "en": "Tap every square of the g-file."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/8",
+      "answer": ["a2", "b2", "c2", "d2", "e2", "f2", "g2", "h2"],
+      "text": {
+        "pt": "Toque em todas as casas da fileira 2.",
+        "en": "Tap every square of the 2nd rank."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/8/8/8/8",
+      "squares": ["c6"],
+      "text": {
+        "pt": "Qual é o nome da casa destacada?",
+        "en": "What is the name of the highlighted square?"
+      },
+      "options": [
+        { "pt": "c6", "en": "c6" },
+        { "pt": "b6", "en": "b6" },
+        { "pt": "c7", "en": "c7" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Ela está na coluna c e na fileira 6: c6.",
+        "en": "It is on the c-file and on the 6th rank: c6."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Ao montar o tabuleiro, de que cor deve ser a casa do canto à sua direita?",
+        "en": "When you set up the board, what color must the corner square on your right be?"
+      },
+      "options": [
+        { "pt": "Escura", "en": "Dark" },
+        { "pt": "Clara", "en": "Light" },
+        { "pt": "Tanto faz", "en": "It does not matter" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Casa clara à direita. Se o canto à direita estiver escuro, o tabuleiro está virado: gire um quarto de volta.",
+        "en": "Light square on the right. If the right-hand corner is dark, the board is turned the wrong way: give it a quarter turn."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/8",
+      "answer": ["f1", "e2", "d3", "c4", "b5", "a6"],
+      "text": {
+        "pt": "Toque em todas as casas da diagonal que vai de f1 até a6.",
+        "en": "Tap every square of the diagonal that runs from f1 to a6."
+      },
+      "explain": {
+        "pt": "São seis casas claras: f1, e2, d3, c4, b5 e a6.",
+        "en": "Six light squares: f1, e2, d3, c4, b5 and a6."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/8",
+      "answer": ["e1", "e8"],
+      "text": {
+        "pt": "O tabuleiro está vazio. Toque nas duas casas onde os reis começam a partida: o branco e o preto.",
+        "en": "The board is empty. Tap the two squares where the kings start the game: the white one and the black one."
+      },
+      "explain": {
+        "pt": "O rei branco começa em e1 e o rei preto em e8, um de frente para o outro.",
+        "en": "The white king starts on e1 and the black king on e8, facing each other."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Em que fileira ficam os peões brancos no começo da partida?",
+        "en": "On which rank do the white pawns stand at the start of the game?"
+      },
+      "options": [
+        { "pt": "Na fileira 7", "en": "On the 7th rank" },
+        { "pt": "Na fileira 1", "en": "On the 1st rank" },
+        { "pt": "Na fileira 2", "en": "On the 2nd rank" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Os peões brancos ficam na fileira 2, na frente das outras peças. Os peões pretos ficam na fileira 7.",
+        "en": "The white pawns stand on the 2nd rank, in front of the other pieces. The black pawns stand on the 7th rank."
+      }
+    }
+  ]
+}

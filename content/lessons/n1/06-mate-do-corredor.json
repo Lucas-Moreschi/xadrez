@@ -1,0 +1,226 @@
+{
+  "id": "n1-06-mate-do-corredor",
+  "level": 1,
+  "order": 6,
+  "title": { "pt": "O mate do corredor", "en": "The back-rank mate" },
+  "summary": {
+    "pt": "O rei preso atrás dos próprios peões leva mate de torre ou dama na última fileira. Aprenda a dar esse mate e a evitá-lo.",
+    "en": "A king stuck behind its own pawns gets mated by a rook or queen on the back rank. Learn to deliver this mate and to avoid it."
+  },
+  "minutes": 9,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/5ppp/8/8/8/8/8/3R2K1",
+      "arrows": ["d1d8"],
+      "squares": ["f7", "g7", "h7"],
+      "text": {
+        "pt": "Depois do roque, o rei mora atrás de três peões. Eles o protegem, mas também o prendem: o rei não tem como subir. Se uma torre ou dama adversária der xeque na última fileira, e ninguém puder capturá-la nem tapar o xeque, é mate. Esse é o mate do corredor, um dos mais comuns entre iniciantes.",
+        "en": "After castling, the king lives behind three pawns. They protect it, but they also trap it: the king cannot step forward. If an enemy rook or queen gives check on the back rank, and nothing can capture it or block the check, it is mate. This is the back-rank mate, one of the most common among beginners."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+      "solutions": ["Rd8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto está preso atrás dos peões e a última fileira está vazia. Dê mate.",
+        "en": "The black king is stuck behind its pawns and the back rank is empty. Deliver mate."
+      },
+      "explain": {
+        "pt": "A torre ataca toda a fileira 8. Os peões de f7, g7 e h7 ocupam as casas por onde o rei fugiria.",
+        "en": "The rook attacks the whole 8th rank. The pawns on f7, g7 and h7 occupy the squares the king would escape to."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4r1k1/R4p1p/6p1/8/8/8/5PPP/6K1 b - - 0 1",
+      "solutions": ["Re1#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Pretas jogam. O rei preto tem uma saída, porque o peão de g já avançou. O rei branco não tem. Dê mate.",
+        "en": "Black to move. The black king has a way out, because the g-pawn has already moved. The white king has none. Deliver mate."
+      },
+      "explain": {
+        "pt": "A torre branca foi passear na sétima fileira e deixou a primeira sem guarda.",
+        "en": "The white rook went for a walk on the seventh rank and left the first rank unguarded."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r5k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+      "text": {
+        "pt": "As brancas jogam [Rd8+]. É mate?",
+        "en": "White plays [Rd8+]. Is it mate?"
+      },
+      "options": [
+        { "pt": "Sim, o rei não tem casa", "en": "Yes, the king has no square" },
+        { "pt": "Não, a torre de a8 captura a torre", "en": "No, the rook on a8 captures the rook" },
+        { "pt": "Não, o rei foge para h8", "en": "No, the king escapes to h8" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Um defensor na última fileira resolve o problema. Para dar o mate do corredor contra um defensor, você precisa de mais atacantes do que ele tem defensores.",
+        "en": "One defender on the back rank solves the problem. To deliver a back-rank mate against a defender, you need more attackers than there are defenders."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r5k1/5ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1",
+      "moves": ["Rd8+", "Rxd8", "Rxd8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Agora você tem duas torres na coluna d contra uma defensora. Dê mate em dois lances.",
+        "en": "Now you have two rooks on the d-file against one defender. Mate in two moves."
+      },
+      "explain": {
+        "pt": "A primeira torre troca o defensor, a segunda dá o mate. Dois atacantes contra um defensor.",
+        "en": "The first rook trades off the defender, the second gives mate. Two attackers against one defender."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r2k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1",
+      "moves": ["Qe8+", "Rxe8", "Rxe8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "A dama e a torre estão na coluna e. Vale até entregar a dama para dar mate. Mate em dois.",
+        "en": "Queen and rook are on the e-file. It is even worth giving up the queen to mate. Mate in two."
+      },
+      "hint": {
+        "pt": "A dama entra na última fileira com xeque. A torre de d8 é obrigada a capturá-la.",
+        "en": "The queen enters the back rank with check. The rook on d8 is forced to capture it."
+      },
+      "explain": {
+        "pt": "As pretas tomaram a dama e levaram mate da torre. Mate vale mais que qualquer peça.",
+        "en": "Black took the queen and got mated by the rook. Mate is worth more than any piece."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/5pp1/7p/8/8/8/5PPP/3R2K1",
+      "arrows": ["g8h7"],
+      "squares": ["h7"],
+      "text": {
+        "pt": "Como evitar? Dê uma casa de fuga ao seu rei. Avançar o peão de h, ou o de g, uma casa abre uma janelinha: se vier xeque na última fileira, o rei sobe. Aqui as pretas já jogaram o peão para h6, e um xeque em d8 não é mate, porque o rei vai a h7. Outra defesa é manter uma torre guardando a última fileira.",
+        "en": "How do you avoid it? Give your king an escape square. Pushing the h-pawn, or the g-pawn, one square opens a little window: if a check comes on the back rank, the king steps up. Here Black has already played the pawn to h6, and a check on d8 is not mate, because the king goes to h7. Another defence is to keep a rook guarding the back rank."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4r1k1/5pp1/7p/8/8/8/R4PPP/6K1 w - - 0 1",
+      "solutions": ["h3"],
+      "verify": "none",
+      "text": {
+        "pt": "As pretas ameaçam mate com a torre em e1. Abra uma casa de fuga: avance o peão de h uma casa.",
+        "en": "Black threatens mate with the rook on e1. Open an escape square: push the h-pawn one square."
+      },
+      "explain": {
+        "pt": "Agora, se a torre der xeque em e1, o rei sobe para h2. Um lance de peão feito com calma, antes de o perigo chegar, evita muitas derrotas.",
+        "en": "Now, if the rook checks on e1, the king steps up to h2. One calm pawn move, made before the danger arrives, avoids many defeats."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5pp1/7p/8/8/8/r4PPP/3R2K1 w - - 0 1",
+      "text": {
+        "pt": "Qual dos dois reis corre perigo de levar mate do corredor?",
+        "en": "Which of the two kings is in danger of a back-rank mate?"
+      },
+      "options": [
+        { "pt": "O branco: os três peões estão em casa e o rei não tem saída", "en": "The white one: all three pawns are at home and the king has no way out" },
+        { "pt": "O preto: o peão de h saiu do lugar", "en": "The black one: the h-pawn has left its square" },
+        { "pt": "Nenhum dos dois", "en": "Neither" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O rei preto tem a casa h7. O rei branco não tem nenhuma: se a torre branca abandonar a primeira fileira, a torre preta dá mate em a1.",
+        "en": "The black king has the h7 square. The white king has none: if the white rook leaves the first rank, the black rook mates on a1."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["backRankMate"],
+      "rating": [600, 1100],
+      "count": 5,
+      "text": {
+        "pt": "Problemas de partidas reais com o mate do corredor. Olhe para o rei preso atrás dos peões e conte quem ataca e quem defende a última fileira.",
+        "en": "Puzzles from real games with the back-rank mate. Look at the king stuck behind its pawns and count who attacks and who defends the back rank."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/8/8/8/8/1Q3PPP/6K1 w - - 0 1",
+      "solutions": ["Qb8#"],
+      "verify": "mate",
+      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." }
+    },
+    {
+      "type": "line",
+      "fen": "3r2k1/3r1ppp/8/8/8/8/5PPP/R5K1 b - - 0 1",
+      "moves": ["Rd1+", "Rxd1", "Rxd1#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Pretas jogam. Duas torres contra uma defensora: mate em dois.",
+        "en": "Black to move. Two rooks against one defender: mate in two."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/4bppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+      "text": {
+        "pt": "As brancas jogam [Rd8+]. É mate?",
+        "en": "White plays [Rd8+]. Is it mate?"
+      },
+      "options": [
+        { "pt": "Sim, o rei está preso", "en": "Yes, the king is stuck" },
+        { "pt": "Não, o rei foge para h8", "en": "No, the king escapes to h8" },
+        { "pt": "Não, o bispo captura a torre", "en": "No, the bishop captures the rook" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O bispo de e7 vigia d8. Antes de dar o xeque na última fileira, confira se alguma peça captura ou tapa.",
+        "en": "The bishop on e7 guards d8. Before checking on the back rank, make sure no piece can capture or block."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r2k1/5ppp/8/8/8/8/4RPPP/4Q1K1 w - - 0 1",
+      "moves": ["Re8+", "Rxe8", "Qxe8#"],
+      "verify": "mate",
+      "text": { "pt": "Mate em dois lances.", "en": "Mate in two moves." }
+    },
+    {
+      "type": "choice",
+      "fen": "4r1k1/5pp1/7p/8/8/8/1R3PPP/6K1 w - - 0 1",
+      "text": {
+        "pt": "As pretas ameaçam mate em e1. Qual lance resolve o problema?",
+        "en": "Black threatens mate on e1. Which move solves the problem?"
+      },
+      "options": [
+        { "pt": "Torre para b7, atacando", "en": "Rook to b7, attacking" },
+        { "pt": "Peão de h para h3, abrindo uma casa para o rei", "en": "Pawn to h3, opening a square for the king" },
+        { "pt": "Rei para h1", "en": "King to h1" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Com o peão em h3, o rei responde ao xeque subindo para h2. Os outros dois lances deixam a torre preta dar mate em e1.",
+        "en": "With the pawn on h3, the king answers the check by stepping up to h2. The other two moves let the black rook mate on e1."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5p1p/6p1/q7/8/8/5PPP/6K1 b - - 0 1",
+      "solutions": ["Qe1#", "Qa1#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Pretas jogam. A dama também dá o mate do corredor. Dê mate em um lance.",
+        "en": "Black to move. The queen can deliver the back-rank mate too. Checkmate in one move."
+      }
+    }
+  ]
+}

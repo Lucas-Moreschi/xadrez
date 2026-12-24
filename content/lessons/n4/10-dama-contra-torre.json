@@ -1,0 +1,271 @@
+{
+  "id": "n4-10-dama-contra-torre",
+  "level": 4,
+  "order": 10,
+  "title": { "pt": "Dama contra torre", "en": "Queen against rook" },
+  "summary": {
+    "pt": "A dama ganha, mas só com método: a posição de Philidor, o zugzwang que separa a torre do rei, os garfos que a capturam e os truques de afogamento do defensor.",
+    "en": "The queen wins, but only with method: the Philidor position, the zugzwang that separates rook from king, the forks that win it and the defender's stalemate tricks."
+  },
+  "minutes": 18,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Dama contra torre, sem peões, é ganho. Mas contra boa defesa pode levar mais de 30 lances, e até grandes mestres já deixaram escapar a vitória dentro dos 50. A torre colada no rei não pode ser atacada com proveito. O método tem três passos: empurrar o rei para a borda, chegar à posição de Philidor, onde o defensor fica em zugzwang, e capturar a torre com um garfo quando ela se afastar do rei.",
+        "en": "Queen against rook, without pawns, is a win. But against good defence it can take more than 30 moves, and even grandmasters have let the win slip within the 50. A rook next to its king cannot be attacked profitably. The method has three steps: push the king to the edge, reach the Philidor position, where the defender is in zugzwang, and win the rook with a fork once it leaves its king."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "1k6/1r6/2K5/Q7/8/8/8/8 b - - 0 1",
+      "squares": ["b7", "b8"],
+      "text": {
+        "pt": "A posição de Philidor, com as pretas a jogar. O rei preto está na borda, a torre ao lado dele, o rei branco a salto de cavalo do rei preto. As pretas estão em zugzwang: se o rei vai a c8, a dama dá xeque em a8 e ganha; se a torre fica na coluna b perto do rei, é capturada ou leva mate. Então a torre tem de se afastar, e em toda casa distante existe uma sequência de xeques que termina num garfo.",
+        "en": "The Philidor position, with Black to move. The black king is on the edge, the rook beside it, the white king a knight's jump from the black king. Black is in zugzwang: if the king goes to c8, the queen checks on a8 and wins; if the rook stays close on the b-file, it is captured or Black is mated. So the rook must go far away, and for every distant square there is a series of checks that ends in a fork."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1k6/6r1/2K5/Q7/8/8/8/8 w - - 0 1",
+      "moves": ["Qe5+", "Ka7", "Qxg7+", "Ka6", "Qa1#"],
+      "verify": "mate",
+      "text": {
+        "pt": "A torre saiu para g7. Ganhe a torre com um garfo e dê mate: mate em três lances.",
+        "en": "The rook has gone to g7. Win the rook with a fork and give mate: mate in three moves."
+      },
+      "hint": {
+        "pt": "Um xeque de uma casa central que também ataca a torre.",
+        "en": "A check from a central square that also attacks the rook."
+      },
+      "explain": {
+        "pt": "A dama em e5 dá xeque e ataca g7 ao mesmo tempo. É o desenho de todo o final: xeque com ataque duplo, de preferência de uma casa central.",
+        "en": "The queen on e5 checks and attacks g7 at the same time. That is the pattern of the whole ending: a check with a double attack, preferably from a central square."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "1k6/7r/2K5/Q7/8/8/8/8 w - - 0 1",
+      "text": {
+        "pt": "Agora a torre fugiu para h7. Qual sequência ganha a torre?",
+        "en": "Now the rook has run to h7. Which sequence wins the rook?"
+      },
+      "options": [
+        { "pt": "Xeque em e5, xeque em a1 e xeque em b1, com garfo no rei e na torre", "en": "Check on e5, check on a1 and check on b1, forking king and rook" },
+        { "pt": "Xeque em a7, para tirar o rei da borda", "en": "Check on a7, to drive the king off the edge" },
+        { "pt": "Rei a b6, com ameaça de mate", "en": "King to b6, threatening mate" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Depois de [Qe5+], [Ka8], [Qa1+], [Kb8], [Qb1+] a dama ataca o rei e a torre pela diagonal b1 a h7. O xeque em a7 entrega a dama ao rei, e o lance de rei permite xeques da torre.",
+        "en": "After [Qe5+], [Ka8], [Qa1+], [Kb8], [Qb1+] the queen attacks king and rook along the b1 to h7 diagonal. The check on a7 gives the queen to the king, and the king move allows rook checks."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
+      "moves": ["Qe5+", "Ka7", "Qa1+", "Kb8", "Qa5"],
+      "verify": "none",
+      "text": {
+        "pt": "A mesma posição, mas são as brancas que jogam. Passe a vez às pretas com um triângulo da dama: xeque em e5, xeque em a1 e de volta a a5.",
+        "en": "The same position, but White is to move. Pass the move to Black with a queen triangle: check on e5, check on a1 and back to a5."
+      },
+      "hint": {
+        "pt": "Três lances de dama: e5, a1, a5.",
+        "en": "Three queen moves: e5, a1, a5."
+      },
+      "explain": {
+        "pt": "A posição é a mesma e agora quem joga são as pretas: zugzwang. A dama perde um tempo em três lances, coisa que o defensor não consegue imitar.",
+        "en": "The position is the same and now Black is to move: zugzwang. The queen loses a tempo in three moves, something the defender cannot imitate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/1r6/8/4K3/8/2Q5/8/8 w - - 0 1",
+      "solutions": ["Qc8+"],
+      "text": {
+        "pt": "A torre está longe do rei. Ganhe-a.",
+        "en": "The rook is far from its king. Win it."
+      },
+      "explain": {
+        "pt": "Xeque na oitava com ataque à torre de b7. Sempre que a torre se afastar do rei, procure primeiro os xeques que também a atacam.",
+        "en": "A check on the eighth that also attacks the b7 rook. Whenever the rook leaves its king, look first for checks that attack it too."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "1k6/8/8/3K4/8/6r1/8/7Q w - - 0 1",
+      "solutions": ["Qh2"],
+      "text": {
+        "pt": "Aqui não há garfo com xeque. Ganhe a torre de outro jeito.",
+        "en": "Here there is no fork with check. Win the rook another way."
+      },
+      "hint": {
+        "pt": "A torre e o rei estão na mesma diagonal.",
+        "en": "The rook and the king stand on the same diagonal."
+      },
+      "explain": {
+        "pt": "A dama crava a torre contra o rei na diagonal h2 a b8. A torre não pode sair e ninguém a defende. Garfo e cravada são as duas formas de capturar a torre.",
+        "en": "The queen pins the rook to the king along the h2 to b8 diagonal. The rook cannot move and nobody defends it. Fork and pin are the two ways to win the rook."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/3k4/2r5/8/3K4/8/8/6Q1 w - - 0 1",
+      "arrows": ["c6a6", "c6h6"],
+      "squares": ["d5", "e5", "c5"],
+      "text": {
+        "pt": "A defesa mais dura é a da terceira fileira. A torre fica na terceira fileira do defensor (aqui, a sexta) e barra o rei atacante; o rei fica atrás dela. Xeques sozinhos não resolvem. A posição continua ganha, mas o atacante precisa de lances calmos de dama que deixem o defensor sem lance útil, até a torre largar a fileira ou o rei se afastar dela. Só então o rei atacante passa e o caminho até Philidor se abre.",
+        "en": "The toughest defence is the third-rank defence. The rook stays on the defender's third rank (here, the sixth) and bars the attacking king; its king stays behind it. Checks alone do not work. The position is still won, but the attacker needs quiet queen moves that leave the defender without a useful move, until the rook gives up the rank or the king leaves it. Only then does the attacking king cross and the road to Philidor open."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "A torre adversária barra o seu rei pela terceira fileira dela. Qual é o plano certo?",
+        "en": "The enemy rook bars your king along its third rank. What is the right plan?"
+      },
+      "options": [
+        { "pt": "Dar xeques até a torre cair sozinha", "en": "Check until the rook drops by itself" },
+        { "pt": "Trocar a dama pela torre para simplificar", "en": "Trade the queen for the rook to simplify" },
+        { "pt": "Achar lances calmos de dama que tirem os lances de espera do defensor", "en": "Find quiet queen moves that take away the defender's waiting moves" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Este final se ganha com zugzwang, não com xeques. Xeques sem alvo só ajudam o rei defensor a se arrumar, e os 50 lances correm contra você.",
+        "en": "This ending is won by zugzwang, not by checks. Aimless checks only help the defending king settle, and the 50 moves run against you."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "7k/8/4QK2/8/8/8/8/6r1 b - - 0 1",
+      "solutions": ["Rg6+"],
+      "text": {
+        "pt": "Agora você defende. As brancas ameaçam mate, mas colocaram a dama numa casa descuidada. Salve a partida.",
+        "en": "Now you defend. White threatens mate, but has put the queen on a careless square. Save the game."
+      },
+      "hint": {
+        "pt": "Seu rei não tem lances. Livre-se da torre com xeque.",
+        "en": "Your king has no moves. Get rid of the rook with check."
+      },
+      "explain": {
+        "pt": "Se o rei captura a torre, é afogamento: a dama em e6 tira g8 e o rei em g6 tira g7 e h7. Se o rei foge, a torre captura a dama. Com o rei defensor no canto, o atacante tem de conferir esse truque a cada lance.",
+        "en": "If the king takes the rook, it is stalemate: the queen on e6 covers g8 and the king on g6 covers g7 and h7. If the king steps away, the rook takes the queen. With the defending king in the corner, the attacker must check for this trick on every move."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O rei adversário está no canto e a torre dele ainda pode dar xeque. O que conferir antes de cada lance?",
+        "en": "The enemy king is in the corner and its rook can still give check. What do you verify before every move?"
+      },
+      "options": [
+        { "pt": "Se a dama está o mais perto possível do rei adversário", "en": "Whether the queen is as close as possible to the enemy king" },
+        { "pt": "Se o rei adversário fica sem lances: um xeque de torre pode forçar o afogamento ou ganhar a dama", "en": "Whether the enemy king is left without moves: a rook check may force stalemate or win the queen" },
+        { "pt": "Se o seu rei está na mesma coluna da dama", "en": "Whether your king is on the same file as your queen" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre desesperada é a última arma do defensor. Deixe sempre uma casa livre para o rei encurralado, até o lance do mate ou do garfo.",
+        "en": "The desperado rook is the defender's last weapon. Always leave the cornered king one free square, until the move that mates or forks."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
+      "goal": "mate",
+      "maxMoves": 20,
+      "text": {
+        "pt": "A posição de Philidor contra o computador, com você a jogar. Passe a vez com o triângulo da dama, ganhe a torre com um garfo e dê mate. Com jogo exato são 10 lances; você tem 20.",
+        "en": "The Philidor position against the computer, with you to move. Pass the move with the queen triangle, win the rook with a fork and give mate. With exact play it takes 10 moves; you have 20."
+      },
+      "explain": {
+        "pt": "Triângulo, zugzwang, garfo, mate. Numa partida, o trabalho difícil é chegar até aqui; a partir de Philidor o ganho é uma receita.",
+        "en": "Triangle, zugzwang, fork, mate. In a game, the hard work is getting here; from Philidor on, the win is a recipe."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "5k2/8/1r6/4K3/8/6Q1/8/8 w - - 0 1",
+      "solutions": ["Qf2+"],
+      "text": {
+        "pt": "A torre está longe do rei. Ganhe-a.",
+        "en": "The rook is far from its king. Win it."
+      },
+      "explain": {
+        "pt": "O xeque em f2 também ataca a torre de b6 pela diagonal.",
+        "en": "The check on f2 also attacks the b6 rook along the diagonal."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/1r6/5K2/7Q/8/8/8/8 w - - 0 1",
+      "moves": ["Qd5+", "Kh7", "Qxb7+", "Kh6", "Qh1#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Philidor do outro lado: a torre se afastou para b7. Mate em três lances.",
+        "en": "Philidor on the other side: the rook has moved away to b7. Mate in three moves."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/6r1/5K2/7Q/8/8/8/8 w - - 0 1",
+      "text": {
+        "pt": "Posição de Philidor com as brancas a jogar. O que as brancas querem?",
+        "en": "The Philidor position with White to move. What does White want?"
+      },
+      "options": [
+        { "pt": "Dar xeque em h7 imediatamente", "en": "To check on h7 at once" },
+        { "pt": "Aproximar o rei para g6", "en": "To bring the king closer, to g6" },
+        { "pt": "Chegar à mesma posição com as pretas a jogar, por um triângulo da dama", "en": "To reach the same position with Black to move, by a queen triangle" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Com as pretas a jogar é zugzwang: a torre tem de largar o rei e cai num garfo.",
+        "en": "With Black to move it is zugzwang: the rook must leave its king and falls to a fork."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/8/2Q4K/8/8/5r2/8/8 b - - 0 1",
+      "solutions": ["Rf6+"],
+      "text": {
+        "pt": "Você defende com as pretas. Só um lance empata.",
+        "en": "You defend with Black. Only one move draws."
+      },
+      "explain": {
+        "pt": "A torre se oferece com xeque, atacando rei e dama na mesma fileira. Se a dama captura, o rei preto não tem lances e é afogamento.",
+        "en": "The rook offers itself with check, attacking king and queen along the same rank. If the queen captures, the black king has no moves and it is stalemate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "k1K5/3r4/1Q6/8/8/8/8/8 b - - 0 1",
+      "solutions": ["Rc7+"],
+      "text": {
+        "pt": "As brancas ameaçam mate em b8. Salve a partida com as pretas.",
+        "en": "White threatens mate on b8. Save the game as Black."
+      },
+      "explain": {
+        "pt": "Se o rei ou a dama capturam a torre, é afogamento. Se o rei foge, a torre continua a dar xeque na sétima.",
+        "en": "If the king or the queen takes the rook, it is stalemate. If the king steps away, the rook keeps checking along the seventh."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5k2/2r5/5K2/8/6Q1/8/8/8 w - - 0 1",
+      "solutions": ["Qe6"],
+      "text": {
+        "pt": "Rei preto na borda, torre ao lado. Não há xeque útil. Ache o lance calmo que ganha a torre.",
+        "en": "Black king on the edge, rook nearby. There is no useful check. Find the quiet move that wins the rook."
+      },
+      "explain": {
+        "pt": "A dama ameaça mate em e8 e em g8 e tira as casas boas da torre. Lances calmos, não xeques, decidem este final.",
+        "en": "The queen threatens mate on e8 and g8 and takes the rook's good squares away. Quiet moves, not checks, decide this ending."
+      }
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "id": "n0-24-com-que-peca-capturar",
+  "level": 0,
+  "order": 24,
+  "title": {
+    "pt": "Com qual peça capturar?",
+    "en": "Which piece should capture?"
+  },
+  "summary": {
+    "pt": "Quando duas peças suas podem capturar, comece pela mais barata.",
+    "en": "When two of your pieces can capture, start with the cheapest."
+  },
+  "minutes": 8,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3r2k1/5ppp/1p6/3n4/2P5/8/3Q1PPP/3R2K1 w - - 0 1",
+      "arrows": [
+        "c4d5",
+        "d2d5",
+        "d8d5"
+      ],
+      "text": {
+        "pt": "O cavalo de d5 pode ser capturado pelo peão ou pela dama, e a torre preta o defende. A peça que captura pode ser capturada de volta. Por isso, use primeiro a mais barata.",
+        "en": "The d5 knight can be captured by the pawn or by the queen, and the black rook defends it. The piece that captures may be captured back. So use the cheapest one first."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3r2k1/5ppp/1p6/3n4/2P5/8/3Q1PPP/3R2K1 w - - 0 1",
+      "solutions": [
+        "cxd5"
+      ],
+      "verify": "none",
+      "wrong": {
+        "Qxd5": {
+          "pt": "A torre de d8 captura a dama. Você daria 9 para ganhar 3 e mais 5.",
+          "en": "The d8 rook captures the queen. You would give 9 to win 3 plus 5."
+        }
+      },
+      "text": {
+        "pt": "Capture o cavalo com a peça certa.",
+        "en": "Capture the knight with the right piece."
+      },
+      "explain": {
+        "pt": "No pior caso você perde um peão por um cavalo.",
+        "en": "At worst you lose a pawn for a knight."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/5ppk/7p/8/1b6/2n5/1P1Q1PPP/6K1 w - - 0 1",
+      "solutions": [
+        "bxc3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "O cavalo de c3 está defendido pelo bispo. Quem captura?",
+        "en": "The c3 knight is defended by the bishop. Who captures?"
+      },
+      "explain": {
+        "pt": "O peão captura e ainda ataca o bispo de b4.",
+        "en": "The pawn captures and also attacks the b4 bishop."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "1r4k1/5ppp/5n2/6B1/8/5Q1P/5PP1/6K1 w - - 0 1",
+      "solutions": [
+        "Bxf6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Bispo e dama atacam o cavalo de f6, e um peão o defende. Quem entra primeiro?",
+        "en": "Bishop and queen attack the f6 knight, and a pawn defends it. Who goes in first?"
+      },
+      "explain": {
+        "pt": "Se o peão capturar o bispo, a dama captura o peão. Três por três, e você fica com um peão a mais.",
+        "en": "If the pawn takes the bishop, the queen takes the pawn. Three for three, and you end up a pawn ahead."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Dois dos seus peões podem recapturar no mesmo lugar: um vem da coluna b, outro da coluna d, ambos para a coluna c. Qual costuma ser melhor?",
+        "en": "Two of your pawns can recapture on the same square: one from the b-file, one from the d-file, both onto the c-file. Which is usually better?"
+      },
+      "options": [
+        {
+          "pt": "O da coluna d, porque está mais perto",
+          "en": "The d-pawn, because it is closer"
+        },
+        {
+          "pt": "Tanto faz",
+          "en": "It makes no difference"
+        },
+        {
+          "pt": "O da coluna b, porque anda em direção ao centro",
+          "en": "The b-pawn, because it moves toward the center"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Capturar em direção ao centro mantém seus peões onde eles mandam mais. Há exceções, mas é a regra de partida.",
+        "en": "Capturing toward the center keeps your pawns where they matter most. There are exceptions, but it is the rule to start from."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2b1kq2/1p1p3p/4p1p1/8/3n4/2R3P1/2R1B1KP/8 w - - 4 40",
+      "solutions": [
+        "Rxc8+"
+      ],
+      "text": {
+        "pt": "Antes de contar, veja se há mesmo um defensor. O rei preto tapa o caminho da própria dama. O que você captura?",
+        "en": "Before counting, see if there really is a defender. The black king blocks its own queen. What do you capture?"
+      },
+      "explain": {
+        "pt": "Ninguém defende o bispo de c8. A captura dá xeque e, quando o rei sair, a dama de f8 fica na linha da torre.",
+        "en": "Nobody defends the c8 bishop. The capture gives check and, when the king leaves, the f8 queen is on the rook's line."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/4p3/3b4/2P5/1B6/5PPP/6K1 w - - 0 1",
+      "solutions": [
+        "cxd5"
+      ],
+      "text": {
+        "pt": "O bispo preto está defendido pelo peão de e6. Com o que você captura?",
+        "en": "The black bishop is defended by the e6 pawn. What do you capture with?"
+      },
+      "explain": {
+        "pt": "O peão ganha o bispo inteiro. Capturar com o bispo seria só uma troca.",
+        "en": "The pawn wins the whole bishop. Capturing with the bishop would be just a trade."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2Rn2kr/pp4p1/8/3P4/2P5/8/8/5K2 w - - 2 33",
+      "solutions": [
+        "Rxd8+"
+      ],
+      "text": {
+        "pt": "A torre branca tem uma captura de graça. Qual?",
+        "en": "The white rook has a free capture. Which one?"
+      },
+      "explain": {
+        "pt": "O cavalo não tinha defesa, e a captura deu xeque.",
+        "en": "The knight had no defender, and the capture came with check."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3r2k1/2p2ppp/3p4/8/8/3Q4/5PPP/3R2K1 w - - 0 1",
+      "text": {
+        "pt": "Dama e torre atacam o peão de d6. O peão de c7 e a torre de d8 o defendem. Vale capturar com a dama?",
+        "en": "Queen and rook attack the d6 pawn. The c7 pawn and the d8 rook defend it. Is it worth capturing with the queen?"
+      },
+      "options": [
+        {
+          "pt": "Sim, são dois atacantes",
+          "en": "Yes, there are two attackers"
+        },
+        {
+          "pt": "Não, a dama cai por um peão",
+          "en": "No, the queen is lost for a pawn"
+        },
+        {
+          "pt": "Sim, porque é um peão de graça",
+          "en": "Yes, because the pawn is free"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O peão de c7 captura a dama. Atacantes caros não servem contra um peão bem defendido.",
+        "en": "The c7 pawn takes the queen. Expensive attackers are no use against a well defended pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Um peão, um cavalo e a dama podem capturar a mesma peça defendida. Em que ordem usá-los?",
+        "en": "A pawn, a knight and the queen can capture the same defended piece. In what order should you use them?"
+      },
+      "options": [
+        {
+          "pt": "Dama, cavalo, peão",
+          "en": "Queen, knight, pawn"
+        },
+        {
+          "pt": "Cavalo, dama, peão",
+          "en": "Knight, queen, pawn"
+        },
+        {
+          "pt": "Peão, cavalo, dama",
+          "en": "Pawn, knight, queen"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Do mais barato para o mais caro. Assim cada captura de volta custa pouco.",
+        "en": "From cheapest to most expensive. That way each recapture costs you little."
+      }
+    }
+  ]
+}

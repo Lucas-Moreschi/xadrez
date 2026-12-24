@@ -1,0 +1,231 @@
+{
+  "id": "n2-12-bispo-bom-e-bispo-ruim",
+  "level": 2,
+  "order": 12,
+  "title": { "pt": "Bispo bom e bispo ruim", "en": "Good bishop and bad bishop" },
+  "summary": {
+    "pt": "Seus próprios peões decidem quanto vale o seu bispo. Como reconhecer o bispo ruim, trocá-lo e usar o par de bispos.",
+    "en": "Your own pawns decide how much your bishop is worth. How to spot the bad bishop, trade it and use the bishop pair."
+  },
+  "minutes": 11,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/pp1b1ppp/4p3/3pP3/3P4/3B4/PP3PPP/6K1 w - - 0 1",
+      "arrows": ["d3h7", "d3a6"],
+      "squares": ["d7"],
+      "text": {
+        "pt": "O bispo só anda numa cor. Por isso os seus próprios peões decidem quanto ele vale. Peões centrais travados na cor do bispo viram muros: bispo ruim. Peões na outra cor deixam as diagonais livres: bispo bom. Aqui o bispo branco de d3 é bom, porque d4 e e5 são casas escuras. O bispo preto de d7 é ruim: está preso atrás de d5 e e6, casas claras como ele.",
+        "en": "A bishop only moves on one colour. So your own pawns decide how much it is worth. Central pawns fixed on the bishop's colour become walls: a bad bishop. Pawns on the other colour leave the diagonals free: a good bishop. Here the white bishop on d3 is good, because d4 and e5 are dark squares. The black bishop on d7 is bad: it is stuck behind d5 and e6, light squares like itself."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 0 9",
+      "answer": ["e2", "g7"],
+      "text": {
+        "pt": "Centro travado. Cada lado tem um bispo ruim, preso atrás dos próprios peões centrais. Toque nos dois.",
+        "en": "A locked centre. Each side has one bad bishop, stuck behind its own central pawns. Tap both."
+      },
+      "explain": {
+        "pt": "Os peões brancos de c4, d5 e e4 estão em casas claras, a cor do bispo de e2. Os peões pretos de d6 e e5 estão em casas escuras, a cor do bispo de g7. Os bispos de c1 e c8 são os bons.",
+        "en": "The white pawns on c4, d5 and e4 are on light squares, the colour of the e2 bishop. The black pawns on d6 and e5 are on dark squares, the colour of the g7 bishop. The bishops on c1 and c8 are the good ones."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O que fazer com um bispo ruim? Três remédios. Um: trocá-lo, de preferência pelo bispo bom do adversário. Dois: tirá-lo de trás dos peões antes que a cadeia se feche. Três: mudar a estrutura, trocando ou avançando os peões que o prendem. E o contrário também vale: troque o bispo bom do adversário e deixe-o com o ruim.",
+        "en": "What do you do with a bad bishop? Three remedies. One: trade it, ideally for the opponent's good bishop. Two: get it outside the pawns before the chain closes. Three: change the structure, trading or advancing the pawns that lock it in. The reverse also works: trade the opponent's good bishop and leave him with the bad one."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rn2kbnr/pp1b1ppp/1q2p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 2 6",
+      "text": {
+        "pt": "Jogam as pretas. O bispo de d7 é o bispo ruim delas. Qual lance trata do problema?",
+        "en": "Black to move. The bishop on d7 is Black's bad bishop. Which move deals with the problem?"
+      },
+      "options": [
+        { "pt": "[Bb5], oferecendo a troca pelo bispo bom das brancas", "en": "[Bb5], offering a trade for White's good bishop" },
+        { "pt": "[Nc6], deixando o bispo onde está", "en": "[Nc6], leaving the bishop where it is" },
+        { "pt": "[c4], fechando ainda mais a posição", "en": "[c4], closing the position even more" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O bispo de e2 anda nas casas claras e os peões brancos do centro estão nas escuras: é o bispo bom. Depois da troca as pretas ficam sem a peça ruim e as brancas sem a boa.",
+        "en": "The e2 bishop moves on light squares and White's central pawns are on dark ones: it is the good bishop. After the trade Black is rid of the bad piece and White has lost the good one."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkb1r/pp2pppp/2p2n2/3p4/2PP4/4PN2/PP3PPP/RNBQKB1R b KQkq - 0 4",
+      "text": {
+        "pt": "Jogam as pretas. Elas vão precisar jogar e6 para desenvolver o bispo de f8. O que fazer antes?",
+        "en": "Black to move. Black will need to play e6 to develop the f8 bishop. What should come first?"
+      },
+      "options": [
+        { "pt": "[e6] já: o bispo de c8 sai depois", "en": "[e6] at once: the c8 bishop comes out later" },
+        { "pt": "[Nbd7], desenvolvendo o cavalo", "en": "[Nbd7], developing the knight" },
+        { "pt": "[Bf5]: o bispo sai da cadeia antes de ela se fechar", "en": "[Bf5]: the bishop gets outside the chain before it closes" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Com os peões em c6, d5 e e6 o bispo de c8 ficaria preso atrás deles. Em f5 ele fica do lado de fora da cadeia e trabalha normalmente.",
+        "en": "With pawns on c6, d5 and e6 the c8 bishop would be shut in behind them. On f5 it sits outside the chain and works normally."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbq1rk1/pp4pp/2pbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/RNBQ1RK1 w - - 0 1",
+      "text": {
+        "pt": "As pretas puseram os peões em c6, d5, e6 e f5, todos em casas claras. Qual plano das brancas é o mais lógico?",
+        "en": "Black has put pawns on c6, d5, e6 and f5, all on light squares. Which plan is the most logical for White?"
+      },
+      "options": [
+        { "pt": "[c5], fechando a ala da dama", "en": "[c5], closing the queenside" },
+        { "pt": "[Ba3]: trocar o bispo bom das pretas e deixá-las com o ruim", "en": "[Ba3]: trade Black's good bishop and leave Black with the bad one" },
+        { "pt": "Trocar o bispo de g2 pelo cavalo de f6", "en": "Trade the g2 bishop for the f6 knight" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O bispo de d6 anda nas casas escuras, livres de peões pretos: é o bom. O de c8 está atrás de quatro peões da sua cor. Depois de [Ba3] e da troca, as casas escuras das pretas ficam sem defensor, a começar por e5.",
+        "en": "The d6 bishop moves on the dark squares, free of black pawns: it is the good one. The c8 bishop sits behind four pawns of its own colour. After [Ba3] and the trade, Black's dark squares have no defender, starting with e5."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/pp2bppp/2n5/8/8/1P1B4/PB3PPP/6K1 w - - 0 1",
+      "arrows": ["b2g7", "d3h7", "d3a6"],
+      "text": {
+        "pt": "O par de bispos. Um bispo sozinho só vê metade do tabuleiro; dois bispos juntos cobrem as duas cores. Em posição aberta, com poucos peões no centro, o par de bispos costuma valer mais que bispo e cavalo ou dois cavalos: eles atacam de longe as duas alas ao mesmo tempo.",
+        "en": "The bishop pair. A single bishop only sees half the board; two bishops together cover both colours. In an open position, with few pawns in the centre, the bishop pair is usually worth more than bishop and knight or two knights: they attack both wings from a distance at the same time."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem o par de bispos contra bispo e cavalo. Que tipo de posição você procura?",
+        "en": "You have the bishop pair against bishop and knight. What kind of position do you aim for?"
+      },
+      "options": [
+        { "pt": "Fechada, com cadeias de peões travadas no centro", "en": "Closed, with locked pawn chains in the centre" },
+        { "pt": "Aberta: trocar peões centrais e abrir diagonais", "en": "Open: trade central pawns and open diagonals" },
+        { "pt": "Qualquer uma, desde que as damas sejam trocadas", "en": "Any, as long as queens are traded" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Bispos precisam de diagonais. Cada troca de peões no centro abre linhas para eles. Quem joga contra o par de bispos quer o contrário: centro fechado e postos avançados para o cavalo.",
+        "en": "Bishops need diagonals. Every pawn trade in the centre opens lines for them. The side playing against the bishop pair wants the opposite: a closed centre and outposts for the knight."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você entrou num final com um único bispo, que anda nas casas claras. Em casas de que cor devem ficar os seus peões?",
+        "en": "You have reached an endgame with a single bishop, which moves on the light squares. On which colour should your pawns stand?"
+      },
+      "options": [
+        { "pt": "Nas claras, para o bispo defendê-los", "en": "On light squares, so the bishop can defend them" },
+        { "pt": "Tanto faz", "en": "It does not matter" },
+        { "pt": "Nas escuras: os peões cobrem uma cor e o bispo cobre a outra", "en": "On dark squares: the pawns cover one colour and the bishop the other" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Peões na cor do bispo o transformam em bispo ruim e deixam a outra cor inteira para o rei adversário passear. Peões e bispo em cores diferentes se completam.",
+        "en": "Pawns on the bishop's colour turn it into a bad bishop and leave the whole other colour for the enemy king to walk on. Pawns and bishop on different colours complete each other."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "r2q1rk1/pp1bbppp/2n1p3/3pP3/3P4/2N2N2/PP1B1PPP/R2Q1RK1 w - - 0 1",
+      "answer": ["d2", "d7"],
+      "text": {
+        "pt": "Toque no bispo ruim das brancas e no bispo ruim das pretas.",
+        "en": "Tap White's bad bishop and Black's bad bishop."
+      },
+      "explain": {
+        "pt": "O bispo de d2 anda nas casas escuras, como os peões de d4 e e5. O de d7 anda nas claras, como d5 e e6. O bispo de e7 é o bom das pretas.",
+        "en": "The d2 bishop moves on dark squares, like the pawns on d4 and e5. The d7 bishop moves on light squares, like d5 and e6. The e7 bishop is Black's good one."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+      "text": {
+        "pt": "Jogam as pretas. Qual lance desenvolve o bispo de c8 antes que ele fique preso?",
+        "en": "Black to move. Which move develops the c8 bishop before it gets shut in?"
+      },
+      "options": [
+        { "pt": "[e6]", "en": "[e6]" },
+        { "pt": "[Bf5]", "en": "[Bf5]" },
+        { "pt": "[Nd7]", "en": "[Nd7]" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Primeiro o bispo sai, depois vem e6. Na ordem contrária ele fica atrás dos peões de c6, d5 e e6.",
+        "en": "First the bishop comes out, then e6. In the reverse order it ends up behind the pawns on c6, d5 and e6."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bq1rk1/ppp2ppp/2nbpn2/3p4/3P1P2/2PBPN2/PP4PP/RNBQ1RK1 w - - 0 1",
+      "answer": ["c1"],
+      "text": {
+        "pt": "As brancas têm peões em c3, d4, e3 e f4. Toque no bispo ruim delas.",
+        "en": "White has pawns on c3, d4, e3 and f4. Tap White's bad bishop."
+      },
+      "explain": {
+        "pt": "Os quatro peões estão em casas escuras, a cor do bispo de c1. O bispo de d3 fica na frente deles e é o bom.",
+        "en": "All four pawns are on dark squares, the colour of the c1 bishop. The d3 bishop stands in front of them and is the good one."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqk2r/pp1nbppp/2n1p3/2ppP3/3P4/2PB1N2/PP1N1PPP/R1BQ1RK1 b kq - 0 1",
+      "text": {
+        "pt": "As pretas têm o bispo ruim em c8. Que troca melhora a posição delas?",
+        "en": "Black has the bad bishop on c8. Which trade improves Black's position?"
+      },
+      "options": [
+        { "pt": "O bispo de e7 pelo bispo de c1", "en": "The e7 bishop for the c1 bishop" },
+        { "pt": "O cavalo de c6 pelo cavalo de f3", "en": "The c6 knight for the f3 knight" },
+        { "pt": "O bispo de c8 pelo bispo de d3, por exemplo com b6 e bispo em a6", "en": "The c8 bishop for the d3 bishop, for example with b6 and the bishop to a6" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O bispo ruim das pretas sai em troca do bispo bom das brancas. Trocar o bispo de e7 seria o contrário: entregar o bom e ficar com o ruim.",
+        "en": "Black's bad bishop goes in exchange for White's good one. Trading the e7 bishop would be the opposite: giving up the good one and keeping the bad one."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem dois cavalos contra o par de bispos. Que tipo de posição você quer?",
+        "en": "You have two knights against the bishop pair. What kind of position do you want?"
+      },
+      "options": [
+        { "pt": "Fechada, com postos avançados para os cavalos", "en": "Closed, with outposts for the knights" },
+        { "pt": "Aberta, com peões nas duas alas", "en": "Open, with pawns on both wings" },
+        { "pt": "Sem peões no centro", "en": "With no pawns in the centre" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Num final, o seu único bispo anda nas casas escuras. Onde ficam melhor os seus peões?",
+        "en": "In an endgame, your only bishop moves on the dark squares. Where are your pawns best placed?"
+      },
+      "options": [
+        { "pt": "Em casas escuras", "en": "On dark squares" },
+        { "pt": "Em casas claras", "en": "On light squares" },
+        { "pt": "Todos na mesma coluna", "en": "All on the same file" }
+      ],
+      "answer": 1
+    }
+  ]
+}

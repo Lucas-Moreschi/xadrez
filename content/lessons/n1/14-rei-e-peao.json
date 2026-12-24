@@ -1,0 +1,312 @@
+{
+  "id": "n1-14-rei-e-peao",
+  "level": 1,
+  "order": 14,
+  "title": { "pt": "Rei e peão contra rei", "en": "King and pawn against king" },
+  "summary": {
+    "pt": "A regra do quadrado, o rei na frente do peão, a oposição e o empate do peão da torre: quando um peão a mais ganha e quando não ganha.",
+    "en": "The rule of the square, the king in front of the pawn, the opposition and the rook pawn draw: when an extra pawn wins and when it does not."
+  },
+  "minutes": 15,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Muitas partidas terminam assim: um lado tem rei e um peão, o outro só o rei. Se o peão virar dama, a partida está ganha. Se o rei defensor capturar o peão ou travar o caminho dele, é empate. Tudo depende de três ideias simples: a regra do quadrado, o rei na frente do peão e a oposição.",
+        "en": "Many games end like this: one side has king and one pawn, the other only the king. If the pawn becomes a queen, the game is won. If the defending king captures the pawn or blocks its path, it is a draw. Everything depends on three simple ideas: the rule of the square, the king in front of the pawn and the opposition."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/P7/4k3/8/8/7K b - - 0 1",
+      "squares": ["a5", "b5", "c5", "d5", "a6", "b6", "c6", "d6", "a7", "b7", "c7", "d7", "a8", "b8", "c8", "d8"],
+      "text": {
+        "pt": "A regra do quadrado. O rei branco está longe e o peão corre sozinho. O rei preto alcança? Não precisa contar lances. Desenhe um quadrado: um lado vai do peão até a casa de promoção, e o outro lado tem o mesmo tamanho. Se o rei defensor consegue entrar no quadrado, ele alcança o peão. Se fica de fora, o peão vira dama.",
+        "en": "The rule of the square. The white king is far away and the pawn runs alone. Can the black king catch it? No need to count moves. Draw a square: one side goes from the pawn to the promotion square, and the other side is the same length. If the defending king can step into the square, it catches the pawn. If it stays outside, the pawn becomes a queen."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/P7/4k3/8/8/7K b - - 0 1",
+      "solutions": ["Kd5"],
+      "text": {
+        "pt": "Você joga de pretas. Entre no quadrado do peão.",
+        "en": "You are Black. Step into the pawn's square."
+      },
+      "hint": {
+        "pt": "O quadrado vai de a5 até d5 e sobe até a fileira 8. Só uma casa ao alcance do rei fica dentro dele.",
+        "en": "The square runs from a5 to d5 and up to the 8th rank. Only one square within the king's reach is inside it."
+      },
+      "wrong": {
+        "Ke5": {
+          "pt": "A casa e5 fica fora do quadrado. O peão avança e o rei chega um lance atrasado.",
+          "en": "The e5 square is outside the square. The pawn advances and the king arrives one move late."
+        }
+      },
+      "explain": {
+        "pt": "Dentro do quadrado, o rei acompanha o peão na diagonal e o captura antes da promoção. Qualquer outro lance perdia.",
+        "en": "Inside the square, the king follows the pawn along the diagonal and captures it before it promotes. Any other move was losing."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/8/P4k2/8/8/7K w - - 0 1",
+      "solutions": ["a5"],
+      "text": {
+        "pt": "Agora você tem o peão. O quadrado dele vai de a4 até e4, e o rei preto está fora, em f4. Não dê tempo para ele entrar.",
+        "en": "Now you have the pawn. Its square runs from a4 to e4, and the black king is outside, on f4. Do not give it time to get in."
+      },
+      "wrong": {
+        "Kg2": {
+          "pt": "Lance perdido. O rei preto entra no quadrado e alcança o peão.",
+          "en": "A wasted move. The black king steps into the square and catches the pawn."
+        }
+      },
+      "explain": {
+        "pt": "A cada avanço o quadrado encolhe. Com o peão em a5, o quadrado vai só até d5, e o rei preto não consegue entrar. O peão vira dama.",
+        "en": "With each advance the square shrinks. With the pawn on a5, the square only reaches d5, and the black king cannot get in. The pawn becomes a queen."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/4k3/8/4K3/4P3/8/8 b - - 0 1",
+      "orientation": "w",
+      "squares": ["e5"],
+      "text": {
+        "pt": "Quando o rei defensor está na frente do peão, o peão não passa sozinho. Quem abre o caminho é o seu rei, e ele precisa ir na frente do peão, não atrás. A arma é a oposição: os dois reis frente a frente, com uma casa entre eles. Quem não tem a vez tem a oposição, porque o outro rei é obrigado a sair da frente. Aqui a vez é das pretas, então a oposição é das brancas.",
+        "en": "When the defending king is in front of the pawn, the pawn cannot get through alone. Your king opens the way, and it has to go in front of the pawn, not behind it. The weapon is the opposition: the two kings face each other with one square between them. The side that is not to move has the opposition, because the other king is forced to step aside. Here it is Black's move, so White has the opposition."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/4k3/8/3K4/4P3/8/8 w - - 0 1",
+      "solutions": ["Ke4"],
+      "text": {
+        "pt": "Só um lance ganha. Ponha o rei na frente do peão e tome a oposição.",
+        "en": "Only one move wins. Put the king in front of the pawn and take the opposition."
+      },
+      "hint": {
+        "pt": "O rei, não o peão. Ele deve ficar de frente para o rei preto.",
+        "en": "The king, not the pawn. It should face the black king."
+      },
+      "wrong": {
+        "e4": {
+          "pt": "O peão avançou antes do rei. As pretas jogam o rei para d6, tomam a oposição e empatam.",
+          "en": "The pawn went ahead of the king. Black plays the king to d6, takes the opposition and draws."
+        }
+      },
+      "explain": {
+        "pt": "O rei preto tem que sair da frente. Se for para d6, o seu rei avança por f5. Se for para f6, o seu rei avança por d5. O peão só anda depois que o rei abriu o caminho.",
+        "en": "The black king has to step aside. If it goes to d6, your king advances via f5. If it goes to f6, your king advances via d5. The pawn only moves after the king has cleared the way."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+      "goal": "promote",
+      "text": {
+        "pt": "O seu rei chegou à 6ª fileira, na frente do peão. Essa posição ganha sempre. Dê um passo para o lado com o rei e leve o peão até a promoção.",
+        "en": "Your king has reached the 6th rank, in front of the pawn. This position always wins. Step sideways with the king and take the pawn to promotion."
+      },
+      "explain": {
+        "pt": "O rei vai para o lado, o peão avança por trás dele, e no fim o rei vigia a casa de promoção. Guarde a regra: rei na 6ª fileira, na frente do peão, é vitória.",
+        "en": "The king steps aside, the pawn advances behind it, and at the end the king guards the promotion square. Remember the rule: king on the 6th rank, in front of the pawn, is a win."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/4k3/4P3/3K4/8/8/8/8 b - - 0 1",
+      "arrows": ["e7e8"],
+      "text": {
+        "pt": "Agora a defesa. O seu rei está na frente do peão, e é ali que ele deve ficar. Quando o peão chega à 6ª fileira, o rei recua em linha reta, sem sair da coluna do peão. Depois, quando o rei branco avançar para o lado do peão, o seu rei fica de frente para ele e toma a oposição.",
+        "en": "Now the defence. Your king is in front of the pawn, and that is where it should stay. When the pawn reaches the 6th rank, the king steps straight back, without leaving the pawn's file. Then, when the white king advances beside the pawn, your king faces it and takes the opposition."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/4k3/4P3/3K4/8/8/8/8 b - - 0 1",
+      "moves": ["Ke8", "Kd6", "Kd8", "e7+", "Ke8"],
+      "text": {
+        "pt": "Segure o empate: recue em linha reta, tome a oposição quando o rei branco avançar e volte para a frente do peão.",
+        "en": "Hold the draw: step straight back, take the opposition when the white king advances and return in front of the pawn."
+      },
+      "hint": {
+        "pt": "Primeiro para e8. Quando o rei branco for para d6, o seu vai para d8, de frente para ele.",
+        "en": "First to e8. When the white king goes to d6, yours goes to d8, facing it."
+      },
+      "explain": {
+        "pt": "Empate. As brancas só conseguem defender o peão levando o rei para e6, e aí o seu rei fica afogado: sem xeque e sem lance legal. Se o rei branco se afastar, você captura o peão.",
+        "en": "A draw. White can only defend the pawn by taking the king to e6, and then your king is stalemated: not in check and with no legal move. If the white king moves away, you capture the pawn."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/4k3/8/4P3/4K3/8/8/8 b - - 0 1",
+      "goal": "draw",
+      "maxMoves": 12,
+      "text": {
+        "pt": "Defenda contra o computador. Fique na frente do peão. Quando o rei branco vier para o lado do peão, fique de frente para ele. Quando o peão chegar à 6ª fileira, recue em linha reta.",
+        "en": "Defend against the computer. Stay in front of the pawn. When the white king comes beside the pawn, face it. When the pawn reaches the 6th rank, step straight back."
+      },
+      "explain": {
+        "pt": "Com o rei na frente do peão e a oposição na hora certa, um peão a mais não basta para ganhar.",
+        "en": "With the king in front of the pawn and the opposition at the right moment, an extra pawn is not enough to win."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "k7/8/1K6/P7/8/8/8/8 w - - 0 1",
+      "squares": ["a8"],
+      "text": {
+        "pt": "O peão da torre, das colunas a e h, é a exceção. Se o rei defensor chega ao canto da promoção, é empate, mesmo com o rei atacante na frente. Na borda não existe o outro lado para dar a volta. O peão avança, o rei preto vai e volta entre a8 e b8, e no fim fica afogado no canto.",
+        "en": "The rook pawn, on the a- and h-files, is the exception. If the defending king reaches the promotion corner, it is a draw, even with the attacking king in front. On the edge there is no other side to go around. The pawn advances, the black king shuffles between a8 and b8, and in the end it is stalemated in the corner."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2k5/8/1K6/P7/8/8/8/8 b - - 0 1",
+      "solutions": ["Kb8"],
+      "text": {
+        "pt": "Você joga de pretas. Só um lance empata.",
+        "en": "You are Black. Only one move draws."
+      },
+      "hint": {
+        "pt": "Corra para o canto onde o peão quer promover.",
+        "en": "Run to the corner where the pawn wants to promote."
+      },
+      "explain": {
+        "pt": "O rei chega a a8 e não sai mais de lá. Se ele fosse para o outro lado, o peão avançaria sem ninguém na frente.",
+        "en": "The king reaches a8 and never leaves. If it went the other way, the pawn would advance with nobody in front of it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/3k4/8/3K4/3P4/8/8/8 w - - 0 1",
+      "text": {
+        "pt": "Os reis estão frente a frente e a vez é das brancas. Quem tem a oposição, e qual é o resultado com o jogo certo?",
+        "en": "The kings face each other and it is White's move. Who has the opposition, and what is the result with correct play?"
+      },
+      "options": [
+        { "pt": "As brancas, porque o rei delas está mais avançado. Vitória", "en": "White, because its king is further advanced. A win" },
+        { "pt": "As pretas, porque são as brancas que precisam mover. Empate", "en": "Black, because White is the one that has to move. A draw" },
+        { "pt": "Ninguém. Depende da sorte", "en": "Nobody. It depends on luck" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Quem tem a vez perde a oposição. O rei branco precisa sair da frente, o rei preto continua de frente para ele, e o peão não passa. Se a vez fosse das pretas, as brancas ganhariam.",
+        "en": "The side to move loses the opposition. The white king has to step aside, the black king keeps facing it, and the pawn does not get through. If it were Black's move, White would win."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "8/8/8/6P1/2k5/8/8/K7 b - - 0 1",
+      "solutions": ["Kd5"],
+      "text": {
+        "pt": "Você joga de pretas. O peão de g5 corre sozinho. Ache o único lance que empata.",
+        "en": "You are Black. The g5 pawn is running alone. Find the only move that draws."
+      },
+      "explain": {
+        "pt": "O quadrado do peão vai de g5 até d5 e sobe até a fileira 8. A casa d5 é o canto dele, e o rei entra bem a tempo.",
+        "en": "The pawn's square runs from g5 to d5 and up to the 8th rank. The d5 square is its corner, and the king gets in just in time."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/8/2k4P/8/8/K7 w - - 0 1",
+      "solutions": ["h5"],
+      "text": {
+        "pt": "O seu rei está longe. Ache o único lance que ganha.",
+        "en": "Your king is far away. Find the only move that wins."
+      },
+      "explain": {
+        "pt": "O rei preto está fora do quadrado e continua fora depois do avanço. Qualquer lance de rei daria a ele o tempo de entrar.",
+        "en": "The black king is outside the square and stays outside after the advance. Any king move would give it the time to get in."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/2k5/2P5/1K6/8/8/8/8 b - - 0 1",
+      "solutions": ["Kc8"],
+      "text": {
+        "pt": "Você joga de pretas. O peão chegou à 6ª fileira. Ache o único lance que empata.",
+        "en": "You are Black. The pawn has reached the 6th rank. Find the only move that draws."
+      },
+      "explain": {
+        "pt": "Recuo em linha reta. De c8 o rei consegue ficar de frente para o rei branco, tanto em b6 quanto em d6.",
+        "en": "Straight back. From c8 the king can face the white king whether it comes to b6 or to d6."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/2k5/8/3K4/2P5/8/8 w - - 0 1",
+      "solutions": ["Kc4"],
+      "text": {
+        "pt": "Ache o único lance que ganha.",
+        "en": "Find the only move that wins."
+      },
+      "wrong": {
+        "c4": {
+          "pt": "Peão antes do rei: as pretas tomam a oposição com o rei em d6 e empatam.",
+          "en": "Pawn before king: Black takes the opposition with the king on d6 and draws."
+        }
+      },
+      "explain": {
+        "pt": "Rei na frente do peão e com a oposição. O rei preto tem que sair da frente, e o seu rei avança pelo outro lado.",
+        "en": "King in front of the pawn and with the opposition. The black king has to step aside, and your king advances on the other side."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5k2/8/6K1/7P/8/8/8/8 b - - 0 1",
+      "solutions": ["Kg8"],
+      "text": {
+        "pt": "Você joga de pretas. Ache o único lance que empata.",
+        "en": "You are Black. Find the only move that draws."
+      },
+      "explain": {
+        "pt": "Peão da torre: o rei corre para o canto h8 e não sai mais. Não há como expulsá-lo sem afogar.",
+        "en": "A rook pawn: the king runs to the h8 corner and stays. There is no way to drive it out without stalemate."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/3k4/8/3K4/3P4/8/8 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "Os reis estão frente a frente e a vez é das pretas. O que acontece?",
+        "en": "The kings face each other and it is Black's move. What happens?"
+      },
+      "options": [
+        { "pt": "As brancas têm a oposição: o rei preto sai da frente e as brancas ganham", "en": "White has the opposition: the black king steps aside and White wins" },
+        { "pt": "As pretas têm a oposição e empatam", "en": "Black has the opposition and draws" },
+        { "pt": "O peão está atrás do rei, então é empate de qualquer jeito", "en": "The pawn is behind the king, so it is a draw anyway" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Quem tem a vez perde a oposição. O rei preto sai para um lado e o rei branco avança pelo outro, sempre na frente do peão.",
+        "en": "The side to move loses the opposition. The black king steps to one side and the white king advances on the other, always in front of the pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "7k/8/6K1/7P/8/8/8/8 w - - 0 1",
+      "text": {
+        "pt": "As brancas têm o rei na 6ª fileira e um peão a mais. Qual é o resultado?",
+        "en": "White has the king on the 6th rank and an extra pawn. What is the result?"
+      },
+      "options": [
+        { "pt": "Vitória das brancas, o rei está na frente do peão", "en": "A win for White, the king is in front of the pawn" },
+        { "pt": "Depende de quem joga", "en": "It depends on whose move it is" },
+        { "pt": "Empate: é peão da torre e o rei preto está no canto", "en": "A draw: it is a rook pawn and the black king is in the corner" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Com o peão da torre, o rei no canto da promoção empata sempre. O peão avança até a 7ª fileira e o rei preto fica afogado.",
+        "en": "With a rook pawn, the king in the promotion corner always draws. The pawn advances to the 7th rank and the black king is stalemated."
+      }
+    }
+  ]
+}

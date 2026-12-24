@@ -1,0 +1,212 @@
+{
+  "id": "n3-45-manobras-de-cavalo",
+  "level": 3,
+  "order": 45,
+  "title": {
+    "pt": "Manobras: a casa ideal e o caminho até ela",
+    "en": "Maneuvers: the ideal square and the path to it"
+  },
+  "summary": {
+    "pt": "Escolha primeiro o destino da peça. Depois descubra a rota.",
+    "en": "Choose the piece's destination first. Then work out the route."
+  },
+  "minutes": 10,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r4rk1/pp2bppp/1q1p4/4p3/4P3/3Q4/PP1N1PPP/R4RK1 w - - 0 1",
+      "squares": [
+        "d5"
+      ],
+      "text": {
+        "pt": "Manobrar é gastar dois ou três lances para pôr uma peça na casa certa. Funciona quando a posição é calma e o centro está firme. Aqui nenhum peão preto controla d5. O cavalo de d2 quer chegar lá. Qual é a rota?",
+        "en": "Maneuvering is spending two or three moves to put a piece on the right square. It works when the position is calm and the center is stable. Here no black pawn controls d5. The d2 knight wants to get there. What is the route?"
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r4rk1/pp2bppp/1q1p4/4p3/4P3/3Q4/PP1N1PPP/R4RK1 w - - 0 1",
+      "answer": [
+        "c4",
+        "e3"
+      ],
+      "text": {
+        "pt": "O cavalo vai de d2 até d5 em três saltos. Toque nas duas casas intermediárias da rota que passa por c4.",
+        "en": "The knight goes from d2 to d5 in three jumps. Tap the two intermediate squares of the route through c4."
+      },
+      "explain": {
+        "pt": "De d2 para c4, de c4 para e3, de e3 para d5.",
+        "en": "From d2 to c4, from c4 to e3, from e3 to d5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/pp2bppp/1q1p4/4p3/4P3/3Q4/PP1N1PPP/R4RK1 w - - 0 1",
+      "moves": [
+        "Nc4",
+        "Qc7",
+        "Ne3",
+        "Rac8",
+        "Nd5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Faça a manobra. O primeiro salto ainda ataca a dama.",
+        "en": "Play the maneuver. The first jump even attacks the queen."
+      },
+      "explain": {
+        "pt": "Em d5 o cavalo ataca a dama e o bispo de e7, e nenhum peão o expulsa.",
+        "en": "On d5 the knight attacks the queen and the e7 bishop, and no pawn can chase it."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quando uma manobra longa é má ideia?",
+        "en": "When is a long maneuver a bad idea?"
+      },
+      "options": [
+        {
+          "pt": "Quando o centro está travado",
+          "en": "When the center is locked"
+        },
+        {
+          "pt": "Quando há luta tática aberta e cada lance conta",
+          "en": "When there is an open tactical fight and every move counts"
+        },
+        {
+          "pt": "Quando você tem espaço",
+          "en": "When you have space"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Em posição aberta, três lances com a mesma peça podem custar a partida.",
+        "en": "In an open position, three moves with one piece can cost the game."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual peça escolher para manobrar?",
+        "en": "Which piece should you choose to maneuver?"
+      },
+      "options": [
+        {
+          "pt": "A pior colocada, se houver uma casa boa para ela",
+          "en": "The worst placed one, if there is a good square for it"
+        },
+        {
+          "pt": "A mais valiosa",
+          "en": "The most valuable one"
+        },
+        {
+          "pt": "A que já está ativa",
+          "en": "The one that is already active"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Melhorar a pior peça é o jeito mais simples de melhorar a posição.",
+        "en": "Improving the worst piece is the simplest way to improve the position."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "6k1/pp3ppp/3p4/2p1p3/2P1P3/8/PP2NPPP/6K1 w - - 0 1",
+      "answer": [
+        "c3"
+      ],
+      "text": {
+        "pt": "O cavalo está em e2 e quer d5. Toque na casa intermediária que nenhum peão ataca.",
+        "en": "The knight is on e2 and wants d5. Tap the intermediate square that no pawn attacks."
+      },
+      "explain": {
+        "pt": "De e2 para c3 e de c3 para d5: dois saltos. Por f4 também seriam dois, mas o peão de e5 capturaria.",
+        "en": "From e2 to c3 and from c3 to d5: two jumps. Via f4 it is also two, but the e5 pawn would capture."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/pp3ppp/3p4/2p1p3/2P1P3/8/PP2NPPP/6K1 w - - 0 1",
+      "text": {
+        "pt": "Por que d5 é uma casa tão boa para o cavalo branco aqui?",
+        "en": "Why is d5 such a good square for the white knight here?"
+      },
+      "options": [
+        {
+          "pt": "Porque é o centro exato",
+          "en": "Because it is the exact center"
+        },
+        {
+          "pt": "Porque ataca o rei",
+          "en": "Because it attacks the king"
+        },
+        {
+          "pt": "Porque os peões pretos das colunas c e e já passaram e não podem expulsá-lo",
+          "en": "Because Black's c- and e-pawns have moved past and cannot chase it"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Isso é um posto avançado de verdade.",
+        "en": "That is a true outpost."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você sabe a casa ideal, mas a rota leva quatro lances e o adversário ataca em dois. O que fazer?",
+        "en": "You know the ideal square, but the route takes four moves and the opponent attacks in two. What do you do?"
+      },
+      "options": [
+        {
+          "pt": "Seguir a manobra",
+          "en": "Continue the maneuver"
+        },
+        {
+          "pt": "Resolver a ameaça e voltar à manobra depois",
+          "en": "Deal with the threat and return to the maneuver later"
+        },
+        {
+          "pt": "Trocar as damas",
+          "en": "Trade queens"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Plano longo só depois de conferir as ameaças curtas.",
+        "en": "Long plans only after checking short threats."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a ordem de pensamento correta ao manobrar?",
+        "en": "What is the right order of thought when maneuvering?"
+      },
+      "options": [
+        {
+          "pt": "Destino, rota, ameaças no caminho",
+          "en": "Destination, route, threats along the way"
+        },
+        {
+          "pt": "Rota, destino",
+          "en": "Route, destination"
+        },
+        {
+          "pt": "Primeiro lance, depois ver",
+          "en": "First move, then see"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Sem destino, a peça só passeia.",
+        "en": "Without a destination, the piece just wanders."
+      }
+    }
+  ]
+}

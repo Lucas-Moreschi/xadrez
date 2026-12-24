@@ -1,0 +1,311 @@
+{
+  "id": "n0-08-xeque",
+  "level": 0,
+  "order": 8,
+  "title": { "pt": "O xeque", "en": "Check" },
+  "summary": {
+    "pt": "Xeque é quando o rei está atacado. Há três saídas: mover o rei, capturar a peça que dá o xeque ou bloquear.",
+    "en": "Check is when the king is attacked. There are three ways out: move the king, capture the checking piece or block."
+  },
+  "minutes": 8,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4r1k1/8/8/8/8/8/8/4K3 w - - 0 1",
+      "arrows": ["e8e1"],
+      "text": {
+        "pt": "Xeque é quando o rei está atacado por uma peça adversária. Aqui a torre preta ataca o rei branco pela coluna e: o rei branco está em xeque. Quem está em xeque é obrigado a sair dele no mesmo lance. Qualquer outro lance é proibido.",
+        "en": "Check is when the king is attacked by an enemy piece. Here the black rook attacks the white king along the e-file: the white king is in check. A player in check must get out of it on that very move. Any other move is not allowed."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4k3/8/8/8/8/8/8/R3K3 w - - 0 1",
+      "solutions": ["Ra8+"],
+      "verify": "none",
+      "text": {
+        "pt": "Agora é você quem dá xeque. Leve a torre para uma casa de onde ela ataque o rei preto.",
+        "en": "Now you give check. Move the rook to a square from which it attacks the black king."
+      },
+      "hint": {
+        "pt": "O rei preto está na fileira 8. Leve a torre até essa fileira.",
+        "en": "The black king is on the 8th rank. Take the rook to that rank."
+      },
+      "explain": {
+        "pt": "Xeque. A torre em a8 ataca o rei pela fileira 8, e as pretas são obrigadas a responder.",
+        "en": "Check. The rook on a8 attacks the king along the 8th rank, and Black is forced to respond."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r5k1/8/8/8/1b4n1/8/8/4K3 w - - 0 1",
+      "answer": ["b4"],
+      "text": {
+        "pt": "O rei branco está em xeque. Toque na peça preta que está dando o xeque.",
+        "en": "The white king is in check. Tap the black piece that is giving the check."
+      },
+      "explain": {
+        "pt": "É o bispo de b4: a diagonal dele passa por c3 e d2 e chega a e1. A torre e o cavalo não atacam o rei.",
+        "en": "It is the bishop on b4: its diagonal runs through c3 and d2 and reaches e1. The rook and the knight do not attack the king."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Existem três jeitos de sair do xeque. Um: mover o rei para uma casa que não esteja atacada. Dois: capturar a peça que dá o xeque. Três: bloquear, ou seja, colocar uma peça sua entre o rei e a peça que ataca. Em cada xeque, veja quais das três saídas existem.",
+        "en": "There are three ways to get out of check. One: move the king to a square that is not attacked. Two: capture the piece that gives the check. Three: block, which means putting one of your pieces between the king and the attacking piece. In every check, see which of the three ways out exist."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/8/8/8/8/8/6P1/4r2K w - - 0 1",
+      "solutions": ["Kh2"],
+      "text": {
+        "pt": "A torre preta dá xeque. Aqui só há uma saída: mover o rei. Encontre a casa segura.",
+        "en": "The black rook gives check. Here there is only one way out: move the king. Find the safe square."
+      },
+      "hint": {
+        "pt": "A torre ataca toda a fileira 1. O rei precisa sair dessa fileira.",
+        "en": "The rook attacks the whole 1st rank. The king has to leave that rank."
+      },
+      "explain": {
+        "pt": "Em g1 o rei continuaria na fileira da torre. Em h2 ele fica fora do alcance dela.",
+        "en": "On g1 the king would still be on the rook's rank. On h2 it is out of the rook's reach."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/8/8/8/8/8/5PPP/R3r1K1 w - - 0 1",
+      "solutions": ["Rxe1"],
+      "text": {
+        "pt": "De novo xeque na fileira 1, mas agora o rei não tem casa: os próprios peões o prendem. Saia do xeque capturando a peça que ataca.",
+        "en": "Check on the 1st rank again, but now the king has no square: its own pawns shut it in. Get out of check by capturing the attacking piece."
+      },
+      "hint": {
+        "pt": "A sua torre de a1 está na mesma fileira que a torre preta.",
+        "en": "Your rook on a1 is on the same rank as the black rook."
+      },
+      "explain": {
+        "pt": "A torre de a1 captura a torre preta. Sem a peça que ataca, o xeque acabou.",
+        "en": "The rook from a1 captures the black rook. With the attacking piece gone, the check is over."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/8/8/8/8/3B4/5PPP/4r1K1 w - - 0 1",
+      "solutions": ["Bf1"],
+      "text": {
+        "pt": "O rei não tem casa e nenhuma peça sua captura a torre. Sobra a terceira saída: bloquear. Coloque uma peça entre a torre e o rei.",
+        "en": "The king has no square and none of your pieces can capture the rook. That leaves the third way out: block. Put a piece between the rook and the king."
+      },
+      "hint": {
+        "pt": "Só existe uma casa entre a torre e o rei: f1. Qual peça sua chega lá?",
+        "en": "There is only one square between the rook and the king: f1. Which of your pieces can get there?"
+      },
+      "explain": {
+        "pt": "O bispo em f1 fecha a fileira. A torre não ataca mais o rei.",
+        "en": "The bishop on f1 closes the rank. The rook no longer attacks the king."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/8/8/8/8/5n2/5PPP/6K1 w - - 0 1",
+      "arrows": ["f3g1"],
+      "text": {
+        "pt": "O xeque de cavalo não pode ser bloqueado, porque o cavalo pula. Contra ele só restam duas saídas: mover o rei ou capturar o cavalo. O mesmo vale quando a peça que dá xeque está encostada no rei: não há casa no meio para bloquear.",
+        "en": "A knight check cannot be blocked, because the knight jumps. Against it only two ways out remain: move the king or capture the knight. The same is true when the checking piece is right next to the king: there is no square in between to block."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/8/8/8/8/5n2/5PPP/6K1 w - - 0 1",
+      "solutions": ["gxf3"],
+      "text": {
+        "pt": "Xeque de cavalo. Você pode mover o rei ou capturar o cavalo. Escolha a melhor saída.",
+        "en": "A knight check. You can move the king or capture the knight. Choose the best way out."
+      },
+      "hint": {
+        "pt": "Um dos seus peões ataca o cavalo. Lembre: o peão captura na diagonal.",
+        "en": "One of your pawns attacks the knight. Remember: the pawn captures diagonally."
+      },
+      "wrong": {
+        "Kh1": {
+          "pt": "Sai do xeque, mas deixa o cavalo vivo. Havia coisa melhor: capturá-lo.",
+          "en": "That gets out of check, but it leaves the knight alive. There was something better: capturing it."
+        },
+        "Kf1": {
+          "pt": "Sai do xeque, mas deixa o cavalo vivo. Havia coisa melhor: capturá-lo.",
+          "en": "That gets out of check, but it leaves the knight alive. There was something better: capturing it."
+        }
+      },
+      "explain": {
+        "pt": "Capturar é a melhor saída: o xeque acaba e você ainda ganha uma peça. Quando a peça que dá xeque pode ser capturada de graça, capture.",
+        "en": "Capturing is the best way out: the check is over and you also win a piece. When the checking piece can be captured for free, capture it."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/8/8/3q4/8/6PP/3Q2K1 w - - 0 1",
+      "solutions": ["Qxd4"],
+      "text": {
+        "pt": "A dama preta dá xeque pela diagonal. Escolha a melhor saída.",
+        "en": "The black queen gives check along the diagonal. Choose the best way out."
+      },
+      "hint": {
+        "pt": "Veja se alguma peça sua pode capturar a dama preta.",
+        "en": "See whether one of your pieces can capture the black queen."
+      },
+      "wrong": {
+        "Kh1": {
+          "pt": "Sai do xeque, mas agora a dama preta captura a sua em d1. Era você quem podia capturar a dama dela.",
+          "en": "That gets out of check, but now the black queen captures yours on d1. You were the one who could capture her queen."
+        },
+        "Kf1": {
+          "pt": "Sai do xeque, mas agora a dama preta captura a sua em d1. Era você quem podia capturar a dama dela.",
+          "en": "That gets out of check, but now the black queen captures yours on d1. You were the one who could capture her queen."
+        }
+      },
+      "explain": {
+        "pt": "Ninguém protegia a dama preta. Capturá-la acaba com o xeque e ganha a peça mais forte do adversário.",
+        "en": "Nobody was protecting the black queen. Capturing her ends the check and wins the opponent's strongest piece."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está em xeque, mas viu um lance ótimo em outro canto do tabuleiro. Pode jogá-lo agora e resolver o xeque depois?",
+        "en": "You are in check, but you have spotted a great move elsewhere on the board. Can you play it now and deal with the check later?"
+      },
+      "options": [
+        { "pt": "Sim, se o lance for bom o bastante", "en": "Yes, if the move is good enough" },
+        { "pt": "Não: sair do xeque é obrigatório", "en": "No: getting out of check is mandatory" },
+        { "pt": "Sim, mas só uma vez por partida", "en": "Yes, but only once per game" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Um lance que deixa o seu próprio rei em xeque não vale. Aqui no app o tabuleiro nem aceita esse lance.",
+        "en": "A move that leaves your own king in check is not legal. Here in the app the board will not even accept it."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "7k/8/1qb5/8/8/8/r7/6K1 w - - 0 1",
+      "answer": ["b6"],
+      "text": {
+        "pt": "O rei branco está em xeque. Toque na peça preta que está dando o xeque.",
+        "en": "The white king is in check. Tap the black piece that is giving the check."
+      },
+      "explain": {
+        "pt": "É a dama de b6: a diagonal dela desce por c5, d4, e3 e f2 até g1. A torre ataca a fileira 2 e o bispo aponta para h1, não para o rei.",
+        "en": "It is the queen on b6: her diagonal comes down through c5, d4, e3 and f2 to g1. The rook attacks the 2nd rank and the bishop points at h1, not at the king."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/8/8/8/8/8/7P/r6K w - - 0 1",
+      "solutions": ["Kg2"],
+      "text": {
+        "pt": "Você está em xeque. Saia do xeque.",
+        "en": "You are in check. Get out of check."
+      },
+      "explain": {
+        "pt": "A torre ataca toda a fileira 1, então g1 não serve. O rei sai da fileira indo para g2.",
+        "en": "The rook attacks the whole 1st rank, so g1 is no good. The king leaves the rank by going to g2."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/8/8/8/8/8/5nPP/5RNK w - - 0 1",
+      "solutions": ["Rxf2"],
+      "text": {
+        "pt": "O cavalo preto dá xeque e o seu rei não tem casa. Saia do xeque.",
+        "en": "The black knight gives check and your king has no square. Get out of check."
+      },
+      "explain": {
+        "pt": "Xeque de cavalo não se bloqueia e o rei estava preso. A única saída era capturar o cavalo com a torre.",
+        "en": "A knight check cannot be blocked and the king was shut in. The only way out was to capture the knight with the rook."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4r1k1/8/8/8/8/8/3P1P2/3RKB2 w - - 0 1",
+      "solutions": ["Be2"],
+      "text": {
+        "pt": "A torre preta dá xeque pela coluna e. Saia do xeque.",
+        "en": "The black rook gives check along the e-file. Get out of check."
+      },
+      "explain": {
+        "pt": "O rei não tinha casa e ninguém capturava a torre. O bispo bloqueia em e2, entre a torre e o rei.",
+        "en": "The king had no square and nothing could capture the rook. The bishop blocks on e2, between the rook and the king."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Um cavalo dá xeque no seu rei. Qual destas saídas nunca funciona contra o cavalo?",
+        "en": "A knight gives check to your king. Which of these ways out never works against a knight?"
+      },
+      "options": [
+        { "pt": "Mover o rei", "en": "Moving the king" },
+        { "pt": "Capturar o cavalo", "en": "Capturing the knight" },
+        { "pt": "Bloquear o xeque", "en": "Blocking the check" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O cavalo pula por cima das peças, então colocar algo no meio não adianta.",
+        "en": "The knight jumps over pieces, so putting something in between does not help."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4r1k1/8/8/8/4B3/8/8/4K3 w - - 0 1",
+      "text": {
+        "pt": "O rei branco está em xeque?",
+        "en": "Is the white king in check?"
+      },
+      "options": [
+        { "pt": "Não: o bispo branco está entre a torre e o rei", "en": "No: the white bishop stands between the rook and the king" },
+        { "pt": "Sim: a torre está na mesma coluna que o rei", "en": "Yes: the rook is on the same file as the king" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A torre não pula peças. Com o bispo em e4 no caminho, ela não ataca o rei.",
+        "en": "The rook cannot jump over pieces. With the bishop on e4 in the way, it does not attack the king."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/8/8/8/1b6/8/8/1R2K3 w - - 0 1",
+      "solutions": ["Rxb4"],
+      "text": {
+        "pt": "O bispo preto dá xeque. Escolha a melhor saída.",
+        "en": "The black bishop gives check. Choose the best way out."
+      },
+      "wrong": {
+        "Kd1": {
+          "pt": "Sai do xeque, mas o bispo estava sem proteção. Dava para capturá-lo.",
+          "en": "That gets out of check, but the bishop was unprotected. You could have captured it."
+        },
+        "Ke2": {
+          "pt": "Sai do xeque, mas o bispo estava sem proteção. Dava para capturá-lo.",
+          "en": "That gets out of check, but the bishop was unprotected. You could have captured it."
+        },
+        "Kf1": {
+          "pt": "Sai do xeque, mas o bispo estava sem proteção. Dava para capturá-lo.",
+          "en": "That gets out of check, but the bishop was unprotected. You could have captured it."
+        },
+        "Kf2": {
+          "pt": "Sai do xeque, mas o bispo estava sem proteção. Dava para capturá-lo.",
+          "en": "That gets out of check, but the bishop was unprotected. You could have captured it."
+        }
+      },
+      "explain": {
+        "pt": "A torre captura o bispo: o xeque acaba e você ganha uma peça de graça.",
+        "en": "The rook captures the bishop: the check is over and you win a piece for free."
+      }
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "id": "n2-33-abafado-com-dama",
+  "level": 2,
+  "order": 33,
+  "title": {
+    "pt": "O abafado com sacrifício de dama",
+    "en": "Smothered mate with a queen sacrifice"
+  },
+  "summary": {
+    "pt": "Xeque de cavalo, dama ao lado do rei, cavalo de volta: a combinação de Philidor.",
+    "en": "Knight check, queen next to the king, knight back: Philidor's combination."
+  },
+  "minutes": 10,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5rk1/p4Npp/2n5/1p1Q4/5PK1/8/P4qPP/R6n w - - 0 1",
+      "text": {
+        "pt": "No mate abafado o rei não tem casas porque as peças dele ocupam todas, e o cavalo dá o xeque. Para chegar lá, a receita é: cavalo em h6 com xeque da dama descoberta, rei em h8, dama em g8 obrigando a torre a capturar, cavalo em f7.",
+        "en": "In a smothered mate the king has no squares because its own pieces fill them all, and the knight gives the check. The recipe to get there: knight to h6 uncovering the queen's check, king to h8, queen to g8 forcing the rook to capture, knight to f7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/p4Npp/2n5/1p1Q4/5PK1/8/P4qPP/R6n w - - 5 27",
+      "moves": [
+        "Nh6+",
+        "Kh8",
+        "Qg8+",
+        "Rxg8",
+        "Nf7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Siga a receita até o fim.",
+        "en": "Follow the recipe to the end."
+      },
+      "explain": {
+        "pt": "A torre foi obrigada a tapar g8, a última saída do rei.",
+        "en": "The rook was forced to block g8, the king's last exit."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/4p1bp/1R1p4/3P2N1/2Pq4/1Q6/5nPP/5RK1 b - - 8 35",
+      "moves": [
+        "Nh3+",
+        "Kh1",
+        "Qg1+",
+        "Rxg1",
+        "Nf2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. A mesma receita, do outro lado do tabuleiro.",
+        "en": "You play Black. The same recipe, on the other side of the board."
+      },
+      "explain": {
+        "pt": "O xeque é duplo: cavalo em h3 e dama na diagonal. Por isso o rei teve que andar.",
+        "en": "It is a double check: knight on h3 and queen on the diagonal. That is why the king had to move."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que a dama vai para g8 e não captura a torre em f8?",
+        "en": "Why does the queen go to g8 instead of capturing the rook on f8?"
+      },
+      "options": [
+        {
+          "pt": "Porque em g8 ela não pode ser capturada",
+          "en": "Because on g8 she cannot be captured"
+        },
+        {
+          "pt": "Para obrigar a torre a ocupar a fuga do rei",
+          "en": "To force the rook to occupy the king's escape square"
+        },
+        {
+          "pt": "Para ganhar a torre",
+          "en": "To win the rook"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O cavalo de h6 defende g8, então o rei não pode capturar a dama. Só a torre pode.",
+        "en": "The h6 knight defends g8, so the king cannot take the queen. Only the rook can."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/pp4p1/2p1R2p/7q/2P3n1/6B1/PP4PP/6RK b - - 0 28",
+      "moves": [
+        "Qxh2+",
+        "Bxh2",
+        "Nf2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Uma variação: aqui o bispo guarda f2. Tire-o dali.",
+        "en": "You play Black. A variation: here the bishop guards f2. Pull it away."
+      },
+      "explain": {
+        "pt": "O bispo capturou em h2, tapou a saída do rei e largou f2.",
+        "en": "The bishop captured on h2, blocked its king's exit and let go of f2."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "smotheredMate"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Procure o rei cercado pelas próprias peças.",
+        "en": "Look for a king surrounded by its own pieces."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "1rbq1rk1/5Nbp/6p1/2n5/1n1p4/1Q1P2P1/1B3PBP/2R1R1K1 w - - 0 22",
+      "moves": [
+        "Nh6+",
+        "Kh8",
+        "Qg8+",
+        "Rxg8",
+        "Nf7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Cavalo em f7, dama na diagonal. Mate em três.",
+        "en": "Knight on f7, queen on the diagonal. Mate in three."
+      },
+      "explain": {
+        "pt": "A torre tapou g8, e o cavalo voltou a f7 com mate.",
+        "en": "The rook blocked g8, and the knight returned to f7 with mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b4r/b4kp1/p1pp3p/1P2p3/4P1n1/B1PP1N2/2QN1qPP/R3R2K b - - 3 17",
+      "moves": [
+        "Qg1+",
+        "Nxg1",
+        "Nf2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O cavalo branco de f3 pode ser desviado. Mate em dois.",
+        "en": "You play Black. The white f3 knight can be lured away. Mate in two."
+      },
+      "explain": {
+        "pt": "O cavalo capturou em g1 e tapou a própria casa de fuga.",
+        "en": "The knight captured on g1 and blocked its own king's escape."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que o defensor podia ter feito para evitar o padrão de Philidor?",
+        "en": "What could the defender have done to avoid Philidor's pattern?"
+      },
+      "options": [
+        {
+          "pt": "Tirar o rei da diagonal da dama antes",
+          "en": "Move the king off the queen's diagonal earlier"
+        },
+        {
+          "pt": "Trocar o bispo de casas escuras",
+          "en": "Trade the dark-squared bishop"
+        },
+        {
+          "pt": "Avançar os peões da outra ala",
+          "en": "Push the pawns on the other side"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Sem o xeque descoberto na diagonal, a combinação não começa.",
+        "en": "Without the discovered check on the diagonal, the combination does not start."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6rk/6pp/8/4N3/8/8/8/6K1 w - - 0 1",
+      "answer": [
+        "f7"
+      ],
+      "text": {
+        "pt": "O rei de h8 está cercado pela torre e pelos peões. Toque na casa de onde o cavalo de e5 dá mate.",
+        "en": "The h8 king is surrounded by its rook and pawns. Tap the square from which the e5 knight gives mate."
+      },
+      "explain": {
+        "pt": "De f7 o cavalo ataca h8, e nada captura o cavalo.",
+        "en": "From f7 the knight attacks h8, and nothing captures it."
+      }
+    }
+  ]
+}

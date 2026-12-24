@@ -1,0 +1,280 @@
+{
+  "id": "n2-04-raio-x-e-sobrecarga",
+  "level": 2,
+  "order": 4,
+  "title": { "pt": "Raio-x e sobrecarga", "en": "X-ray and overload" },
+  "summary": {
+    "pt": "Raio-x: uma peça de linha atua através de outra peça. Sobrecarga: um defensor com duas tarefas não dá conta das duas.",
+    "en": "X-ray: a line piece acts through another piece. Overload: a defender with two jobs cannot do both."
+  },
+  "minutes": 12,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Duas ideias sobre contar atacantes e defensores. Raio-x: dama, torre e bispo continuam valendo atrás de outra peça que esteja na mesma linha. Quando a peça da frente captura ou é capturada, a de trás entra em ação. Quem conta só os ataques diretos erra a conta. Sobrecarga: uma peça que defende duas coisas ao mesmo tempo só consegue cumprir uma tarefa. Você cobra uma e leva a outra.",
+        "en": "Two ideas about counting attackers and defenders. X-ray: a queen, rook or bishop still counts behind another piece standing on the same line. When the piece in front captures or is captured, the one behind comes into play. If you count only direct attacks, you count wrong. Overload: a piece that defends two things at once can only do one job. You cash in one and collect the other."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "1bQ2q1k/p5pp/8/1pp5/7B/2P2r2/PP4P1/5R1K w - - 2 34",
+      "arrows": ["c8f8", "f1f8", "f3f8"],
+      "squares": ["f8"],
+      "text": {
+        "pt": "Conte quem atua sobre f8. Das brancas: a dama de c8 e, pela coluna f, a torre de f1. Entre a torre e f8 está a torre preta de f3, mas isso não importa: se a torre preta capturar em f8, ela mesma sai da frente. A torre branca ataca f8 em raio-x, através da torre inimiga. São dois atacantes contra um defensor.",
+        "en": "Count who acts on f8. For White: the queen on c8 and, along the f-file, the rook on f1. Between that rook and f8 stands the black rook on f3, but that does not matter: if the black rook captures on f8, it gets out of the way by itself. The white rook attacks f8 by x-ray, through the enemy rook. Two attackers against one defender."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1bQ2q1k/p5pp/8/1pp5/7B/2P2r2/PP4P1/5R1K w - - 2 34",
+      "moves": ["Qxf8+", "Rxf8", "Rxf8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Use o raio-x da torre de f1 e dê mate em dois lances.",
+        "en": "Use the x-ray of the rook on f1 and mate in two moves."
+      },
+      "explain": {
+        "pt": "A dama capturou em f8, a torre preta recapturou e abriu a coluna. A torre branca, que estava atrás, capturou com mate na última fileira.",
+        "en": "The queen captured on f8, the black rook recaptured and opened the file. The white rook, which was behind, captured with mate on the back rank."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5p1k/4q1p1/7p/7P/1Q3RP1/5P1K/r7 w - - 4 49",
+      "moves": ["Rxf7+", "Qxf7", "Qxf7+"],
+      "text": {
+        "pt": "O raio-x também funciona em diagonal. A sua dama de b3 olha para f7 através da dama preta. Aproveite.",
+        "en": "The x-ray works on diagonals too. Your queen on b3 looks at f7 through the black queen. Make use of it."
+      },
+      "hint": {
+        "pt": "Conte os atacantes de f7: a torre e, em raio-x, a dama.",
+        "en": "Count the attackers of f7: the rook and, by x-ray, the queen."
+      },
+      "explain": {
+        "pt": "A torre capturou em f7 com xeque. A dama preta teve de tomar a torre, e a sua dama, que esperava atrás na mesma diagonal, recapturou. Você trocou uma torre por uma dama.",
+        "en": "The rook captured on f7 with check. The black queen had to take the rook, and your queen, waiting behind on the same diagonal, recaptured. You traded a rook for a queen."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/p2q2kp/6p1/1p1QRr2/2p5/2P4P/PP3PP1/6K1 b - - 0 30",
+      "arrows": ["d7d5", "f5d5"],
+      "squares": ["d5"],
+      "text": {
+        "pt": "As pretas jogam. A dama branca em d5 é defendida pela torre de e5. Quantas peças pretas atacam d5, contando o raio-x?",
+        "en": "Black to move. The white queen on d5 is defended by the rook on e5. How many black pieces attack d5, counting x-rays?"
+      },
+      "options": [
+        { "pt": "Uma: só a dama de d7", "en": "One: only the queen on d7" },
+        { "pt": "Duas: a dama de d7 e a torre de f5, através da torre branca", "en": "Two: the queen on d7 and the rook on f5, through the white rook" },
+        { "pt": "Nenhuma, a dama branca está segura", "en": "None, the white queen is safe" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre de f5 está na mesma fileira que e5 e d5. Quando a torre branca recapturar em d5, ela mesma chega à casa que a torre preta ataca.",
+        "en": "The rook on f5 is on the same rank as e5 and d5. When the white rook recaptures on d5, it lands on the very square the black rook attacks."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p2q2kp/6p1/1p1QRr2/2p5/2P4P/PP3PP1/6K1 b - - 0 30",
+      "moves": ["Qxd5", "Rxd5", "Rxd5"],
+      "text": {
+        "pt": "Faça as capturas em d5 e fique com uma torre a mais.",
+        "en": "Make the captures on d5 and come out a rook ahead."
+      },
+      "explain": {
+        "pt": "Dois atacantes contra um defensor: as damas foram trocadas e a torre branca ficou de graça. Quem não viu o raio-x achou que a dama estava bem defendida.",
+        "en": "Two attackers against one defender: the queens were traded and the white rook was won for free. Anyone who missed the x-ray thought the queen was well defended."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/1p1q2pp/2p5/r1Pn2N1/3Q1n1P/8/1B2RP2/6K1 w - - 3 34",
+      "arrows": ["d7g7", "d7e8", "d4g7", "e2e8"],
+      "squares": ["d7"],
+      "text": {
+        "pt": "Agora a sobrecarga. A dama branca, apoiada pelo bispo de b2, ameaça capturar em g7 com mate. Só a dama preta de d7 impede, vigiando g7 pela sétima fileira. Mas essa mesma dama é a única peça que cobre a casa e8, na última fileira. Duas tarefas para uma peça só. Um xeque em e8 obriga a dama a escolher.",
+        "en": "Now overload. The white queen, backed by the bishop on b2, threatens to capture on g7 with mate. Only the black queen on d7 prevents it, watching g7 along the seventh rank. But that same queen is the only piece covering e8, on the back rank. Two jobs for a single piece. A check on e8 forces the queen to choose."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/1p1q2pp/2p5/r1Pn2N1/3Q1n1P/8/1B2RP2/6K1 w - - 3 34",
+      "moves": ["Re8+", "Qxe8", "Qxg7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Explore a dama sobrecarregada e dê mate em dois lances.",
+        "en": "Exploit the overloaded queen and mate in two moves."
+      },
+      "explain": {
+        "pt": "A dama teve de capturar a torre em e8 e abandonou a sétima fileira. A casa g7 ficou sem defesa.",
+        "en": "The queen had to capture the rook on e8 and left the seventh rank. The g7 square lost its defender."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2qr1k1/1b3p1p/p2p1bpB/1p1P4/8/5Q2/PPB2PPP/R3R1K1 w - - 3 19",
+      "answer": ["d8"],
+      "text": {
+        "pt": "A sua torre ataca a torre de e8 e a sua dama ataca o bispo de f6. Toque na peça preta que defende as duas coisas.",
+        "en": "Your rook attacks the rook on e8 and your queen attacks the bishop on f6. Tap the black piece that defends both."
+      },
+      "explain": {
+        "pt": "A dama de d8 defende a torre de e8 e o bispo de f6. Ela está sobrecarregada.",
+        "en": "The queen on d8 defends the rook on e8 and the bishop on f6. It is overloaded."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2qr1k1/1b3p1p/p2p1bpB/1p1P4/8/5Q2/PPB2PPP/R3R1K1 w - - 3 19",
+      "moves": ["Rxe8+", "Qxe8", "Qxf6"],
+      "text": {
+        "pt": "Cobre uma das tarefas da dama e leve a outra.",
+        "en": "Cash in one of the queen's jobs and collect the other."
+      },
+      "explain": {
+        "pt": "A dama recapturou em e8 e largou o bispo. Você ganhou uma peça e ainda ameaça mate em g7, com a dama apoiada pelo bispo de h6.",
+        "en": "The queen recaptured on e8 and dropped the bishop. You won a piece and also threaten mate on g7, with the queen backed by the bishop on h6."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/1q3p1p/Q5p1/8/8/4PN2/5PPP/RrR3K1 b - - 2 24",
+      "moves": ["Rxc1+", "Rxc1", "Qxa6"],
+      "text": {
+        "pt": "As pretas jogam. A torre branca de a1 defende a dama de a6 e a torre de c1. Mostre que ela não dá conta.",
+        "en": "Black to move. The white rook on a1 defends the queen on a6 and the rook on c1. Show that it cannot cope."
+      },
+      "explain": {
+        "pt": "A troca em c1 foi com xeque. A torre de a1 recapturou e a dama de a6 ficou sem defesa.",
+        "en": "The exchange on c1 came with check. The a1 rook recaptured and the queen on a6 was left undefended."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Uma peça adversária defende duas coisas ao mesmo tempo. Como aproveitar?",
+        "en": "An enemy piece defends two things at once. How do you take advantage?"
+      },
+      "options": [
+        { "pt": "Atacar essa peça com um peão e esperar", "en": "Attack that piece with a pawn and wait" },
+        { "pt": "Trocar todas as peças menores primeiro", "en": "Trade all the minor pieces first" },
+        { "pt": "Capturar ou dar xeque em um dos pontos: ao responder, ela abandona o outro", "en": "Capture or check on one of the points: when it answers, it abandons the other" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A sobrecarga se cobra com um lance forçado em um dos pontos defendidos. Comece pelo ponto em que a resposta é obrigatória, de preferência com xeque.",
+        "en": "An overload is cashed in with a forcing move on one of the defended points. Start with the point where the answer is compulsory, preferably with check."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["xRayAttack"],
+      "rating": [1000, 1500],
+      "count": 5,
+      "text": {
+        "pt": "Pratique o raio-x. Em cada problema, conte atacantes e defensores da casa decisiva, incluindo as peças que estão atrás de outras.",
+        "en": "Practise the x-ray. In each puzzle count the attackers and defenders of the key square, including the pieces standing behind others."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "4r1k1/p4ppp/8/1Q1p1q2/4rP2/1P4P1/7P/2R1R1K1 w - - 0 26",
+      "moves": ["Qxe8+", "Rxe8", "Rxe8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois lances. A torre de e1 enxerga através da torre preta de e4.",
+        "en": "Mate in two moves. The rook on e1 sees through the black rook on e4."
+      },
+      "explain": {
+        "pt": "Dois atacantes em e8 (dama e torre em raio-x) contra um defensor. A torre preta recapturou e a torre branca deu mate.",
+        "en": "Two attackers on e8 (queen and x-raying rook) against one defender. The black rook recaptured and the white rook mated."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/6pp/p2rqp2/1pR1p3/1P4QP/P4P2/6PK/8 w - - 6 36",
+      "moves": ["Rc8+", "Qxc8", "Qxc8+"],
+      "text": {
+        "pt": "A sua dama de g4 olha para c8 através da dama preta. Ganhe a dama.",
+        "en": "Your queen on g4 looks at c8 through the black queen. Win the queen."
+      },
+      "explain": {
+        "pt": "A torre deu xeque em c8, apoiada em raio-x pela dama. A dama preta capturou e foi capturada.",
+        "en": "The rook checked on c8, supported by the queen's x-ray. The black queen captured and was captured."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/Rrq1bpp1/3ppn1p/1b6/4P3/4B1PP/1PQ2PBK/3R4 w - - 0 22",
+      "moves": ["Qxc7", "Rxc7", "Rxc7"],
+      "text": {
+        "pt": "A dama preta de c7 é defendida pela torre de b7. Conte de novo, com o raio-x da sua torre de a7.",
+        "en": "The black queen on c7 is defended by the rook on b7. Count again, with the x-ray of your rook on a7."
+      },
+      "explain": {
+        "pt": "A torre de a7 atacava c7 através da torre de b7. Quando a torre preta recapturou em c7, a sua torre a tomou.",
+        "en": "The rook on a7 attacked c7 through the rook on b7. When the black rook recaptured on c7, your rook took it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "k2q2r1/pb3Q2/1p1bp1n1/8/5P2/8/P3N1PP/2RR2K1 w - - 1 21",
+      "moves": ["Rxd6", "Qxd6", "Qxg8+"],
+      "text": {
+        "pt": "A dama preta de d8 defende o bispo de d6 e a torre de g8. Explore a sobrecarga.",
+        "en": "The black queen on d8 defends the bishop on d6 and the rook on g8. Exploit the overload."
+      },
+      "explain": {
+        "pt": "A torre tomou o bispo. Se a dama recaptura, ela larga a torre de g8, que cai com xeque.",
+        "en": "The rook took the bishop. When the queen recaptures, it lets go of the g8 rook, which falls with check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2qr2k/pp3pp1/2n2b1p/3N1B2/8/8/PPP2PPP/1R1QR1K1 b - - 0 15",
+      "moves": ["Rxe1+", "Qxe1", "Qxd5"],
+      "text": {
+        "pt": "As pretas jogam. A dama branca defende a torre de e1 e o cavalo de d5. Ganhe uma peça.",
+        "en": "Black to move. The white queen defends the rook on e1 and the knight on d5. Win a piece."
+      },
+      "explain": {
+        "pt": "Troca em e1 com xeque, a dama recaptura e o cavalo de d5 fica sem defesa.",
+        "en": "Exchange on e1 with check, the queen recaptures and the knight on d5 is left undefended."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/pp3ppp/2n5/3Q4/2B3b1/2q2N2/P4PPP/4R1K1 w - - 1 19",
+      "moves": ["Qxf7+", "Rxf7", "Re8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois lances. A torre de f8 defende o peão de f7 e a última fileira.",
+        "en": "Mate in two moves. The rook on f8 defends the f7 pawn and the back rank."
+      },
+      "explain": {
+        "pt": "A torre recapturou em f7 e saiu da última fileira. Lá ela ainda ficou cravada pelo bispo de c4, então não pôde voltar para cobrir o xeque em e8.",
+        "en": "The rook recaptured on f7 and left the back rank. There it was also pinned by the bishop on c4, so it could not come back to block the check on e8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que é um ataque em raio-x?",
+        "en": "What is an x-ray attack?"
+      },
+      "options": [
+        { "pt": "Um ataque de cavalo que pula por cima de outras peças", "en": "A knight attack that jumps over other pieces" },
+        { "pt": "A ação de uma dama, torre ou bispo através de outra peça que está na mesma linha", "en": "The action of a queen, rook or bishop through another piece standing on the same line" },
+        { "pt": "Um xeque dado por duas peças ao mesmo tempo", "en": "A check given by two pieces at once" }
+      ],
+      "answer": 1
+    }
+  ]
+}

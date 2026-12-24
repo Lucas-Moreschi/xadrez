@@ -1,0 +1,174 @@
+{
+  "id": "n1-31-garfo-de-peao",
+  "level": 1,
+  "order": 31,
+  "title": {
+    "pt": "O garfo de peão",
+    "en": "The pawn fork"
+  },
+  "summary": {
+    "pt": "O atacante mais barato do tabuleiro ataca duas peças na diagonal.",
+    "en": "The cheapest attacker on the board hits two pieces diagonally."
+  },
+  "minutes": 7,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/8/8/2n1n3/8/3P4/5PPP/6K1 w - - 0 1",
+      "arrows": [
+        "d3d4"
+      ],
+      "text": {
+        "pt": "Um peão ataca duas casas: as diagonais à frente. Se há uma peça em cada uma, ele ataca as duas. Como o peão vale 1, nem adianta defender as peças. Aqui, com um passo, o peão de d3 ataca os dois cavalos.",
+        "en": "A pawn attacks two squares: the diagonals ahead. If there is a piece on each, it attacks both. Since the pawn is worth 1, defending the pieces does not even help. Here, with one step, the d3 pawn attacks both knights."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/8/8/2n1n3/8/3P4/5PPP/6K1 w - - 0 1",
+      "solutions": [
+        "d4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Dê o garfo.",
+        "en": "Give the fork."
+      },
+      "explain": {
+        "pt": "Os cavalos não capturam o peão e só um deles consegue fugir.",
+        "en": "The knights cannot take the pawn and only one of them can get away."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1r4p1/5pk1/2pP4/2P1R1KP/3P4/8/8 b - - 0 40",
+      "moves": [
+        "f5+",
+        "Kf4",
+        "fxe4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei e a torre brancos estão lado a lado, com uma casa entre eles.",
+        "en": "You play Black. The white king and rook stand side by side, with one square between them."
+      },
+      "explain": {
+        "pt": "Em f5 o peão ataca g4 e e4. O rei sai, e a torre cai.",
+        "en": "On f5 the pawn attacks g4 and e4. The king leaves, and the rook falls."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/4kp2/4p3/3pK3/3N4/8/8 b - - 7 57",
+      "moves": [
+        "f5+",
+        "Kf3",
+        "e4+",
+        "Ke2",
+        "exd3+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Você tem dois peões que avançam com xeque. Use os dois.",
+        "en": "You play Black. You have two pawns that can push with check. Use both."
+      },
+      "explain": {
+        "pt": "O primeiro xeque empurrou o rei para f3. Dali, o peão em e4 atacou o rei e o cavalo.",
+        "en": "The first check pushed the king to f3. There, the pawn on e4 hit both king and knight."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Suas duas peças estão a uma casa de distância, na mesma fileira, com um peão inimigo por perto. O que conferir?",
+        "en": "Two of your pieces are one square apart on the same rank, with an enemy pawn nearby. What should you check?"
+      },
+      "options": [
+        {
+          "pt": "Se o peão pode avançar para o meio, logo abaixo delas",
+          "en": "Whether the pawn can step up between and just in front of them"
+        },
+        {
+          "pt": "Se as peças estão defendidas",
+          "en": "Whether the pieces are defended"
+        },
+        {
+          "pt": "Se dá para trocar as damas",
+          "en": "Whether the queens can be traded"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "É o desenho do garfo de peão. Defender não resolve, porque o peão vale só 1.",
+        "en": "That is the pawn fork pattern. Defending does not help, because the pawn is worth only 1."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/7p/6p1/5pk1/8/4R1KP/8/8 b - - 3 47",
+      "moves": [
+        "f4+",
+        "Kg2",
+        "fxe3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Garfo de peão. Ganhe a torre.",
+        "en": "You play Black. Pawn fork. Win the rook."
+      },
+      "explain": {
+        "pt": "Em f4 o peão ataca g3 e e3.",
+        "en": "On f4 the pawn attacks g3 and e3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6p1/7p/3kp3/3p3P/3N1KP1/8/8 b - - 0 50",
+      "moves": [
+        "e4+",
+        "Kf2",
+        "exd3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Garfo de peão. Ganhe o cavalo.",
+        "en": "You play Black. Pawn fork. Win the knight."
+      },
+      "explain": {
+        "pt": "Em e4 o peão ataca f3 e d3, e o seu rei o defende.",
+        "en": "On e4 the pawn attacks f3 and d3, and your king defends it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/pppn1k1P/8/4PP2/P2K4/8 w - - 1 42",
+      "moves": [
+        "e4+",
+        "Kf4",
+        "exd5"
+      ],
+      "text": {
+        "pt": "Agora com as brancas: um avanço, dois alvos.",
+        "en": "Now with White: one push, two targets."
+      },
+      "explain": {
+        "pt": "Em e4 o peão ataca o rei de f5 e o cavalo de d5, e o rei preto não pode capturá-lo: o peão de f3 o defende.",
+        "en": "On e4 the pawn attacks the f5 king and the d5 knight, and the black king cannot take it: the f3 pawn defends it."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/pp3ppp/8/2r1r3/8/8/PP1P1PPP/6K1 w - - 0 1",
+      "answer": [
+        "d4"
+      ],
+      "text": {
+        "pt": "O peão de d2 pode andar duas casas. Toque na casa onde ele ataca as duas torres.",
+        "en": "The d2 pawn can move two squares. Tap the square where it attacks both rooks."
+      },
+      "explain": {
+        "pt": "De d4 o peão ataca c5 e e5.",
+        "en": "From d4 the pawn attacks c5 and e5."
+      }
+    }
+  ]
+}

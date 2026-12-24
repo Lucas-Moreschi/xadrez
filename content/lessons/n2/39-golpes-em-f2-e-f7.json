@@ -1,0 +1,202 @@
+{
+  "id": "n2-39-golpes-em-f2-e-f7",
+  "level": 2,
+  "order": 39,
+  "title": {
+    "pt": "Golpes em f2 e f7 que ganham a dama",
+    "en": "Blows on f2 and f7 that win the queen"
+  },
+  "summary": {
+    "pt": "O sacrifício em f7 puxa o rei para longe da defesa da dama.",
+    "en": "The sacrifice on f7 pulls the king away from defending the queen."
+  },
+  "minutes": 9,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkb1r/4pppp/p4n2/1p2p3/3Q4/1B6/PPP2PPP/RNB1K2R w KQkq - 0 1",
+      "arrows": [
+        "b3f7",
+        "d4d8"
+      ],
+      "text": {
+        "pt": "Quando a coluna d está aberta, a única defesa da dama preta em d8 costuma ser o próprio rei. O bispo captura em f7 com xeque, o rei recaptura e larga a dama. Sempre que as damas se olham pela coluna d, procure esse golpe, dos dois lados.",
+        "en": "When the d-file is open, the only defender of the black queen on d8 is often her own king. The bishop captures on f7 with check, the king recaptures and abandons the queen. Whenever the queens face each other on the d-file, look for this blow, for both sides."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkb1r/4pppp/p4n2/1p2p3/3Q4/1B6/PPP2PPP/RNB1K2R w KQkq - 0 10",
+      "moves": [
+        "Bxf7+",
+        "Kxf7",
+        "Qxd8"
+      ],
+      "text": {
+        "pt": "As damas se olham na coluna d. Aproveite.",
+        "en": "The queens face each other on the d-file. Take advantage."
+      },
+      "explain": {
+        "pt": "O rei saiu da defesa de d8, e a dama caiu.",
+        "en": "The king stopped defending d8, and the queen fell."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqk1nr/p4p1p/2N1p1p1/8/3bP3/8/PP3PPP/R1BQK1NR b KQkq - 0 10",
+      "moves": [
+        "Bxf2+",
+        "Kxf2",
+        "Qxd1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Agora com as pretas, em f2.",
+        "en": "You play Black. Now with Black, on f2."
+      },
+      "explain": {
+        "pt": "A mesma ideia: o rei branco defendia d1.",
+        "en": "The same idea: the white king was defending d1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1rb1k2r/p1qnbp2/8/3Bp1N1/8/3Q4/PPP2PPP/R4RK1 w k - 1 16",
+      "moves": [
+        "Bxf7+",
+        "Kf8",
+        "Ne6+",
+        "Kxf7",
+        "Nxc7"
+      ],
+      "text": {
+        "pt": "Aqui a dama preta está em c7. O sacrifício prepara um garfo.",
+        "en": "Here the black queen is on c7. The sacrifice prepares a fork."
+      },
+      "explain": {
+        "pt": "O cavalo entrou em e6 com xeque e atacou c7.",
+        "en": "The knight went to e6 with check and attacked c7."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem o rei em e8 e a dama em d8, com a coluna d aberta. Como evitar o golpe?",
+        "en": "Your king is on e8 and queen on d8, with the d-file open. How do you avoid this blow?"
+      },
+      "options": [
+        {
+          "pt": "Defender a dama com outra peça ou rocar",
+          "en": "Defend the queen with another piece or castle"
+        },
+        {
+          "pt": "Avançar o peão h",
+          "en": "Push the h-pawn"
+        },
+        {
+          "pt": "Nada, ele não funciona",
+          "en": "Do nothing, it does not work"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Depois do roque, a torre de f8 defende d8.",
+        "en": "After castling, the f8 rook defends d8."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "attackingF2F7"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Golpes em f2 e f7.",
+        "en": "Blows on f2 and f7."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r1b2q1r/ppp1k1pp/2p5/2b1p3/4P1n1/3P1N2/PPP2PPP/RNBQK2R b KQ - 2 9",
+      "moves": [
+        "Nxf2",
+        "Qe2",
+        "Nxh1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Um garfo clássico em f2.",
+        "en": "You play Black. A classic fork on f2."
+      },
+      "explain": {
+        "pt": "O cavalo atacou a dama em d1 e a torre em h1, com o bispo de c5 apoiando.",
+        "en": "The knight attacked the queen on d1 and the rook on h1, backed by the c5 bishop."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3k2r/pppb2pp/4N3/2b2P2/4PqP1/3Q3P/PPP2P2/R3KB1R b KQkq - 2 15",
+      "moves": [
+        "Qxf2+",
+        "Kd1",
+        "Bxe6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Uma peça branca está em e6. Antes de recapturar, faça algo melhor.",
+        "en": "You play Black. A white piece is on e6. Before recapturing, do something better."
+      },
+      "explain": {
+        "pt": "O xeque em f2 tirou o rei do lugar, e o bispo recuperou a peça em seguida.",
+        "en": "The check on f2 displaced the king, and the bishop won the piece back next."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2qk2r/pp3ppp/1bn2N2/8/4P1b1/1N4P1/PP3PBP/R1BQK2R b KQkq - 0 12",
+      "moves": [
+        "Qxf6",
+        "Qxg4",
+        "Qxf2+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. As brancas capturaram em f6 com xeque. Recapture do jeito ativo.",
+        "en": "You play Black. White captured on f6 with check. Recapture the active way."
+      },
+      "explain": {
+        "pt": "A dama saiu para f6 mirando f2. O bispo de b6 apoia o xeque.",
+        "en": "The queen came to f6 aiming at f2. The b6 bishop supports the check."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que f7 é o ponto mais fraco no começo da partida?",
+        "en": "Why is f7 the weakest point at the start of the game?"
+      },
+      "options": [
+        {
+          "pt": "Porque fica na borda",
+          "en": "Because it is on the edge"
+        },
+        {
+          "pt": "Porque só o rei o defende",
+          "en": "Because only the king defends it"
+        },
+        {
+          "pt": "Porque o cavalo o ataca",
+          "en": "Because the knight attacks it"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Depois do roque, a torre também passa a defendê-lo.",
+        "en": "After castling, the rook defends it too."
+      }
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "id": "n4-06-espremer-vantagens-pequenas",
+  "level": 4,
+  "order": 6,
+  "title": { "pt": "Espremer vantagens pequenas", "en": "Squeezing small advantages" },
+  "summary": {
+    "pt": "Pressionar posições quase iguais sem correr risco, criar a segunda fraqueza e, do outro lado, defender com atividade e com as trocas certas.",
+    "en": "Pressing almost equal positions without risk, creating the second weakness and, on the other side, defending with activity and the right trades."
+  },
+  "minutes": 20,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Muitas partidas entre jogadores fortes se decidem em posições que o motor chama de iguais. Espremer é jogar essas posições até o fim: nenhum risco para você, um problema novo para o adversário a cada lance. Você não precisa de vantagem objetiva. Precisa de uma posição em que os seus lances são fáceis e os dele são difíceis. Quem defende por quarenta lances acaba errando um, e um basta.",
+        "en": "Many games between strong players are decided in positions the engine calls equal. Squeezing means playing those positions to the end: no risk for you, a new problem for the opponent on every move. You do not need an objective advantage. You need a position where your moves are easy and theirs are hard. A player who defends for forty moves ends up missing one, and one is enough."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2r3k1/pp1b1ppp/4p3/3p4/3P4/3NP3/PP3PPP/2R2K2 w - - 0 1",
+      "squares": ["d7", "d5", "e6"],
+      "text": {
+        "pt": "Estrutura simétrica, material igual, e o motor dá 0.00. O bispo preto está atrás dos próprios peões de d5 e e6, e o cavalo branco tem boas casas. Com as brancas, qual é a atitude certa?",
+        "en": "A symmetrical structure, equal material, and the engine says 0.00. The black bishop sits behind its own pawns on d5 and e6, and the white knight has good squares. As White, what is the right attitude?"
+      },
+      "options": [
+        { "pt": "Propor empate: 0.00 é 0.00", "en": "Offer a draw: 0.00 is 0.00" },
+        { "pt": "Lançar os peões da ala do rei ao ataque para desequilibrar", "en": "Throw the kingside pawns forward to unbalance the game" },
+        { "pt": "Jogar sem risco: rei ao centro, cavalo na melhor casa, peões que fixam os dele na cor do bispo, e perguntas a cada lance", "en": "Play on without risk: king to the centre, knight to its best square, pawns that fix his on the bishop's colour, and questions on every move" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O motor dá igualdade porque as pretas se defendem com jogo exato. Mas só um lado pode melhorar a posição, e esse lado não corre risco nenhum. O ataque de peões criaria fraquezas próprias e o empate imediato jogaria fora uma tarde de pressão grátis.",
+        "en": "The engine says equal because Black holds with exact play. But only one side can improve its position, and that side runs no risk at all. The pawn attack would create weaknesses of your own, and an immediate draw would throw away an afternoon of free pressure."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Por que um 0.2 do motor ainda perde partidas entre humanos? Porque o número supõe a melhor defesa em todos os lances. Numa posição passiva, o defensor tem em cada lance um ou dois bons e vários naturais que pioram um pouco. Quem pressiona tem muitos lances bons. Para espremer: mantenha peças no tabuleiro, porque cada troca diminui os problemas do defensor. Faça lances pequenos que melhoram algo e escondem uma ameaça. E não force nada antes da hora: a pressa é a única aliada de quem defende.",
+        "en": "Why does an engine 0.2 still lose games between humans? Because the number assumes the best defence on every move. In a passive position the defender has, on each move, one or two good moves and several natural ones that make things slightly worse. The side pressing has many good moves. To squeeze: keep pieces on the board, because each trade reduces the defender's problems. Play small moves that improve something and hide a threat. And force nothing before its time: haste is the defender's only ally."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem mais espaço e peças um pouco mais ativas, sem nada concreto. O adversário, apertado, oferece a troca de um par de peças menores. Em geral, o que fazer?",
+        "en": "You have more space and slightly more active pieces, with nothing concrete. The cramped opponent offers to trade a pair of minor pieces. In general, what should you do?"
+      },
+      "options": [
+        { "pt": "Evitar a troca quando isso não custa nada: com menos peças, a posição apertada respira", "en": "Avoid the trade when that costs nothing: with fewer pieces, the cramped position breathes" },
+        { "pt": "Aceitar: trocas sempre favorecem quem está melhor", "en": "Accept: trades always favour the better side" },
+        { "pt": "Aceitar e propor mais trocas, para chegar logo ao final", "en": "Accept and offer more trades, to reach the ending quickly" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Trocas favorecem quem tem material a mais, não quem tem espaço a mais. Quem tem menos espaço quer trocar, porque as peças dele se atrapalham. A exceção é trocar o melhor defensor dele ou a única peça ativa.",
+        "en": "Trades favour the side with more material, not the side with more space. The side with less space wants to trade, because its pieces get in each other's way. The exception is trading off their best defender or their only active piece."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r7/5pk1/6p1/P6p/7P/6P1/R4PK1/8 w - - 0 1",
+      "arrows": ["g2f3", "f3e4"],
+      "squares": ["a8", "f7"],
+      "text": {
+        "pt": "O princípio das duas fraquezas. Uma fraqueza só, quase sempre se defende. Aqui a primeira é o peão passado de a5: ele prende a torre preta em a8. Sozinho, ele não ganha, porque o rei preto pode vir ajudar. Mas, se o rei preto for à ala da dama, os peões f7 e g6 ficam sem dono. Essa é a segunda fraqueza. O defensor não cobre as duas ao mesmo tempo, e o atacante alterna entre elas mais rápido.",
+        "en": "The principle of two weaknesses. A single weakness can nearly always be defended. Here the first one is the passed pawn on a5: it ties the black rook to a8. Alone it does not win, because the black king can come to help. But if the black king goes to the queenside, the f7 and g6 pawns are left without a guardian. That is the second weakness. The defender cannot cover both at once, and the attacker switches between them faster."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r7/8/3k2p1/P4p1p/3K1P1P/6P1/R7/8 w - - 0 1",
+      "arrows": ["d6c6", "d4e5"],
+      "squares": ["g6"],
+      "text": {
+        "pt": "A mesma ideia, alguns lances depois. O rei preto está pronto para ir a c6 e b5 buscar o peão a. Se ele for, qual é o plano das brancas?",
+        "en": "The same idea, a few moves later. The black king is ready to go to c6 and b5 to collect the a-pawn. If it goes, what is White's plan?"
+      },
+      "options": [
+        { "pt": "Seguir o rei preto e defender o peão a com o rei", "en": "Follow the black king and defend the a-pawn with the king" },
+        { "pt": "Entrar com o rei por e5 e atacar g6: o peão a serviu de isca", "en": "Walk in with the king via e5 and attack g6: the a-pawn has served as bait" },
+        { "pt": "Tirar a torre da coluna a para dar xeques ao rei preto", "en": "Take the rook off the a-file to check the black king" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A primeira fraqueza não precisa ser ganha: ela precisa ocupar o defensor. Enquanto o rei preto gasta lances para tomar o peão a, o rei branco come g6 e os peões da ala do rei decidem. Trocar uma vantagem por outra no momento certo é o fim natural de todo aperto.",
+        "en": "The first weakness does not have to be won: it has to keep the defender busy. While the black king spends moves taking the a-pawn, the white king eats g6 and the kingside pawns decide. Trading one advantage for another at the right moment is the natural end of every squeeze."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r4k2/3r1ppp/p4n2/3pR3/1P6/3B1P2/P5PP/2R3K1 b - - 1 23",
+      "answer": ["a6", "d5"],
+      "text": {
+        "pt": "Fischer contra Petrosian, 1971. Material igual. Toque nos dois peões pretos que são fraquezas fixas e prendem as peças pretas à defesa.",
+        "en": "Fischer against Petrosian, 1971. Equal material. Tap the two black pawns that are fixed weaknesses and tie the black pieces to their defence."
+      },
+      "explain": {
+        "pt": "Os peões de a6 e d5 estão isolados e em colunas abertas. As torres pretas ficam presas a eles, e as brancas usaram essa passividade para entrar na sétima fileira pela coluna c. Duas fraquezas distantes e uma terceira frente aberta.",
+        "en": "The a6 and d5 pawns are isolated and on open files. The black rooks are tied to them, and White used that passivity to enter the seventh rank down the c-file. Two distant weaknesses and a third front opened."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Agora o outro lado. Defender uma posição um pouco pior pede duas coisas. Atividade: uma peça passiva que só defende um peão costuma perder a partida inteira, e uma peça ativa, mesmo ao custo desse peão, costuma empatar. E as trocas certas: quem tem peão a menos troca peões e mantém as peças que dão contrajogo. Procure os finais que perdoam, como os de torres e os de bispos de cores opostas, e fuja do final de peões que você não calculou.",
+        "en": "Now the other side. Defending a slightly worse position asks for two things. Activity: a passive piece that only defends a pawn tends to lose the whole game, and an active piece, even at the cost of that pawn, tends to draw. And the right trades: the side a pawn down trades pawns and keeps the pieces that give counterplay. Look for the forgiving endings, such as rook endings and opposite-coloured bishops, and stay away from the pawn ending you have not calculated."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/7p/8/3P2k1/1p2K3/1P6/P1P5/8 b - - 0 44",
+      "moves": ["Kf6", "Kd4", "h5", "Kc5", "Ke7"],
+      "text": {
+        "pt": "Com as pretas, dois peões a menos. O peão branco de d5 ameaça correr e o seu trunfo é o peão h. Só uma ordem de lances funciona. Três lances seus.",
+        "en": "As Black, two pawns down. White's d5 pawn threatens to run and your trump is the h-pawn. Only one move order works. Three moves of yours."
+      },
+      "hint": {
+        "pt": "Primeiro o rei entra no quadrado do peão d. O peão h só avança depois.",
+        "en": "First the king steps into the square of the d-pawn. The h-pawn advances only afterwards."
+      },
+      "explain": {
+        "pt": "O rei segura o peão d, e o peão h obriga o rei branco a escolher: se ele vai buscar b4, o peão h promove muito antes dos peões brancos, e se ele volta para detê-lo, o rei preto toma d5. A defesa ativa não só salvou: virou a partida. É parar a ameaça principal e criar a sua própria.",
+        "en": "The king holds the d-pawn, and the h-pawn forces the white king to choose: if it goes for b4 the h-pawn promotes long before the white pawns, and if it returns to stop it the black king takes d5. Active defence did more than save the game: it turned it around. Stop the main threat and create one of your own."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6R1/pk2p1p1/3p2P1/P4q2/1P2p3/2R5/1K6 w - - 0 44",
+      "moves": ["a5+", "Kxa5", "Rb7"],
+      "text": {
+        "pt": "As brancas têm duas torres contra a dama e três peões, e o peão de e3 vai promover. Defesa passiva perde. Ache o recurso ativo: dois lances.",
+        "en": "White has two rooks against the queen and three pawns, and the e3 pawn is about to promote. Passive defence loses. Find the active resource: two moves."
+      },
+      "hint": {
+        "pt": "Um peão pode ser dado para trazer o rei preto para a beira do tabuleiro.",
+        "en": "A pawn can be given to drag the black king to the edge of the board."
+      },
+      "explain": {
+        "pt": "Com o rei preto em a5 e a torre em b7, a outra torre ameaça mate na coluna a. As pretas não têm tempo para o peão: para evitar o mate precisam entregar a dama por uma torre. As torres, que defendendo perdiam, atacando ganham.",
+        "en": "With the black king on a5 and the rook on b7, the other rook threatens mate on the a-file. Black has no time for the pawn: to avoid mate they have to give the queen for a rook. The rooks that were losing in defence win in attack."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem um peão a menos num meio-jogo com damas, torres e bispos de cores opostas. Quais trocas ajudam a sua defesa?",
+        "en": "You are a pawn down in a middlegame with queens, rooks and opposite-coloured bishops. Which trades help your defence?"
+      },
+      "options": [
+        { "pt": "Todas: quanto menos peças, mais fácil o empate", "en": "All of them: the fewer pieces, the easier the draw" },
+        { "pt": "Nenhuma: quem está pior não deve trocar nada", "en": "None: the worse side should not trade anything" },
+        { "pt": "Peões, e as damas e torres desde que os bispos de cores opostas fiquem: esse final costuma empatar com um peão a menos", "en": "Pawns, and queens and rooks as long as the opposite-coloured bishops stay: that ending often draws a pawn down" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A troca certa depende do final a que ela leva. Com bispos de cores opostas, o final puro é o refúgio clássico. Com as peças pesadas no tabuleiro, os mesmos bispos favorecem quem ataca.",
+        "en": "The right trade depends on the ending it leads to. With opposite-coloured bishops, the pure ending is the classic refuge. With heavy pieces on the board, the same bishops favour the attacker."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/5pp1/p3p3/1p2P2k/1P6/P7/2PK4/8 w - - 0 32",
+      "moves": ["c4", "bxc4", "a4"],
+      "text": {
+        "pt": "As brancas têm dois peões a menos e o rei preto vai comer e5. Esperar perde. Crie o seu próprio trunfo na ala da dama: dois lances.",
+        "en": "White is two pawns down and the black king is about to eat e5. Waiting loses. Create your own trump on the queenside: two moves."
+      },
+      "explain": {
+        "pt": "A ruptura entrega mais um peão para criar um peão passado distante: em seguida o peão vai a b5 e um deles promove, com o rei preto longe demais. A atividade virou a partida inteira.",
+        "en": "The break gives up one more pawn to create a distant passed pawn: next the pawn goes to b5 and one of them promotes, with the black king too far away. Activity turned the whole game around."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4k3/4R3/p3rP2/6P1/1p1p4/8/P4K1P/8 b - - 3 35",
+      "moves": ["Rxe7", "fxe7", "a5", "Ke2", "a4"],
+      "text": {
+        "pt": "Com as pretas, um peão a menos e em xeque. Fugir com o rei perde a torre. Calcule a troca e o que vem depois: três lances seus.",
+        "en": "As Black, a pawn down and in check. Running with the king loses the rook. Calculate the trade and what comes after: three moves of yours."
+      },
+      "explain": {
+        "pt": "Depois da troca, o peão de e7 não foge e os três peões pretos da ala da dama são o contrajogo: com o peão em a4, o peão b rompe em b3 e um deles promove. A troca certa foi a que deixou o lado pior com os peões mais perigosos.",
+        "en": "After the trade the e7 pawn is not going anywhere and Black's three queenside pawns are the counterplay: with the pawn on a4, the b-pawn breaks on b3 and one of them promotes. The right trade was the one that left the worse side with the more dangerous pawns."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que diz o princípio das duas fraquezas?",
+        "en": "What does the principle of two weaknesses say?"
+      },
+      "options": [
+        { "pt": "Que é preciso ganhar a primeira fraqueza antes de criar a segunda", "en": "That you must win the first weakness before creating the second" },
+        { "pt": "Que uma fraqueza costuma ser defensável, e por isso se cria uma segunda, longe da primeira, para sobrecarregar a defesa", "en": "That one weakness is usually defensible, so you create a second one, far from the first, to overload the defence" },
+        { "pt": "Que duas fraquezas próprias se compensam", "en": "That two weaknesses of your own cancel each other out" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "fen": "r7/5pk1/6p1/P6p/7P/6P1/R4PK1/8 w - - 0 1",
+      "squares": ["a8"],
+      "text": {
+        "pt": "As brancas têm um peão a mais, a torre atrás dele, e a torre preta está passiva em a8. Qual é o primeiro passo do plano?",
+        "en": "White is a pawn up with the rook behind it, and the black rook is passive on a8. What is the first step of the plan?"
+      },
+      "options": [
+        { "pt": "Trazer o rei para o centro, de onde ele pode ir para qualquer das duas alas", "en": "Bring the king to the centre, from where it can go to either wing" },
+        { "pt": "Avançar os peões da ala do rei para abrir linhas", "en": "Advance the kingside pawns to open lines" },
+        { "pt": "Tirar a torre de trás do peão para atacar f7", "en": "Take the rook from behind the pawn to attack f7" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A torre já está no lugar ideal e a torre preta não pode sair. A peça que ainda pode melhorar é o rei. Do centro ele ameaça as duas alas, e o rei preto só pode cobrir uma.",
+        "en": "The rook is already on its ideal square and the black rook cannot leave. The piece that can still improve is the king. From the centre it threatens both wings, and the black king can only cover one."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O motor avalia a sua posição em +0.2 e o adversário precisa achar lances exatos para manter isso. Qual é a leitura prática?",
+        "en": "The engine rates your position at +0.2 and the opponent needs exact moves to keep it there. What is the practical reading?"
+      },
+      "options": [
+        { "pt": "Empate certo: não vale o esforço de continuar", "en": "A certain draw: not worth the effort of playing on" },
+        { "pt": "Vantagem decisiva: o ponto está garantido", "en": "A decisive advantage: the point is guaranteed" },
+        { "pt": "Boas chances práticas: a avaliação supõe defesa perfeita por muitos lances, e você não corre risco ao testar", "en": "Good practical chances: the evaluation assumes perfect defence for many moves, and you risk nothing by testing it" }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Num final de torres você tem um peão a menos. A sua torre pode ficar passiva, defendendo o último peão fraco, ou entregá-lo e ficar ativa atrás do peão passado adversário. Qual é a regra prática?",
+        "en": "In a rook ending you are a pawn down. Your rook can stay passive, defending the last weak pawn, or give it up and become active behind the enemy passed pawn. What is the rule of thumb?"
+      },
+      "options": [
+        { "pt": "Torre passiva: material é o que conta no final", "en": "Passive rook: material is what counts in the ending" },
+        { "pt": "Torre ativa: em finais de torres a atividade costuma valer mais que um peão", "en": "Active rook: in rook endings activity is usually worth more than a pawn" },
+        { "pt": "Trocar as torres o quanto antes", "en": "Trade the rooks as soon as possible" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre passiva deixa o rei adversário entrar sem resistência. A torre ativa dá xeques, ataca peões e prende o rei dele. É a regra mais antiga dos finais de torres, e continua valendo.",
+        "en": "The passive rook lets the enemy king walk in unopposed. The active rook gives checks, attacks pawns and ties down their king. It is the oldest rule in rook endings, and it still holds."
+      }
+    }
+  ]
+}

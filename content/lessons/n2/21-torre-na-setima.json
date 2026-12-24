@@ -1,0 +1,213 @@
+{
+  "id": "n2-21-torre-na-setima",
+  "level": 2,
+  "order": 21,
+  "title": {
+    "pt": "A torre na sétima",
+    "en": "The rook on the seventh"
+  },
+  "summary": {
+    "pt": "Na sétima fileira, a torre ataca os peões que não andaram e prende o rei na última. Duas torres ali costumam ganhar.",
+    "en": "On the seventh rank, a rook attacks unmoved pawns and locks the king on the back rank. Two rooks there usually win."
+  },
+  "minutes": 9,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3r2k1/1R3ppp/p7/8/8/8/5PPP/6K1",
+      "arrows": [
+        "b7f7"
+      ],
+      "text": {
+        "pt": "A torre branca em b7 corta o rei na última fileira e olha para f7. Peões que ficaram em casa são alvos pela lateral, onde nenhum outro peão os defende. Do lado das pretas, a sétima fileira é a segunda. A regra: coluna aberta serve para entrar na sétima.",
+        "en": "The white rook on b7 cuts the king off on the back rank and looks at f7. Pawns still at home are targets from the side, where no other pawn defends them. For Black, the seventh rank is the second. The rule: an open file is for entering the seventh."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/pp3ppp/8/8/8/8/PP3PPP/3R2K1 b - - 0 1",
+      "solutions": [
+        "Kf8"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. A torre branca quer entrar em d7. Que lance do rei prepara a expulsão dela?",
+        "en": "You play Black. The white rook wants to enter on d7. Which king move prepares to chase it away?"
+      },
+      "explain": {
+        "pt": "Se a torre entrar em d7, o rei vai a e8 e a ataca. Centralizar o rei a tempo é a defesa contra a sétima.",
+        "en": "If the rook enters on d7, the king goes to e8 and attacks it. Centralizing the king in time is the defense against the seventh."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/1R1R2pp/8/8/8/8/6PP/6K1 w - - 0 1",
+      "moves": [
+        "Rxg7+",
+        "Kh8",
+        "Rxh7+",
+        "Kg8",
+        "Rbg7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Duas torres na sétima. Dê mate.",
+        "en": "Two rooks on the seventh. Give mate."
+      },
+      "explain": {
+        "pt": "As torres comem os peões com xeque e se protegem. A torre preta em f8 só atrapalha o próprio rei.",
+        "en": "The rooks eat the pawns with check and protect each other. The black rook on f8 only gets in its own king's way."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3r2k1/1R3ppp/p7/8/8/8/5PPP/6K1 w - - 0 1",
+      "text": {
+        "pt": "A torre preta ameaça mate em d1. O que as brancas devem fazer primeiro?",
+        "en": "The black rook threatens mate on d1. What should White do first?"
+      },
+      "options": [
+        {
+          "pt": "Capturar em f7",
+          "en": "Capture on f7"
+        },
+        {
+          "pt": "Abrir uma janela, como [h3]",
+          "en": "Open a window, like [h3]"
+        },
+        {
+          "pt": "Trocar as torres em b8",
+          "en": "Trade rooks on b8"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre ativa só vale se o seu rei estiver seguro. Uma janela resolve para o resto da partida.",
+        "en": "An active rook only matters if your king is safe. One window solves it for the rest of the game."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/8/1p6/8/1P3P2/r1R3PP/7K w - - 0 1",
+      "solutions": [
+        "Rc8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "As torres estão frente a frente na segunda fileira. Antes de trocar, olhe a última.",
+        "en": "The rooks face each other on the second rank. Before trading, look at the back rank."
+      },
+      "explain": {
+        "pt": "A torre preta foi à sua segunda fileira e largou o rei sozinho. Quem invade precisa ter a própria casa protegida.",
+        "en": "The black rook went to your second rank and left its king alone. Whoever invades must have their own home protected."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "rookEndgame"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Finais de torre. Procure a atividade: sétima fileira, xeques laterais, peões atacados por trás.",
+        "en": "Rook endings. Look for activity: the seventh rank, side checks, pawns attacked from behind."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "6k1/6pp/8/8/8/8/1r1r2PP/5RK1 b - - 0 1",
+      "moves": [
+        "Rxg2+",
+        "Kh1",
+        "Rxh2+",
+        "Kg1",
+        "Rbg2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Termine com as duas torres.",
+        "en": "You play Black. Finish with both rooks."
+      },
+      "explain": {
+        "pt": "O mesmo desenho, na segunda fileira.",
+        "en": "The same picture, on the second rank."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/pR3ppp/8/8/8/8/5PPP/6K1",
+      "answer": [
+        "a7",
+        "f7"
+      ],
+      "text": {
+        "pt": "Marque os peões pretos que a torre de b7 ataca.",
+        "en": "Mark the black pawns the rook on b7 attacks."
+      },
+      "explain": {
+        "pt": "Ela ataca para os dois lados e para no primeiro obstáculo de cada um.",
+        "en": "It attacks in both directions and stops at the first obstacle on each side."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Para que serve dominar uma coluna aberta?",
+        "en": "What is the point of controlling an open file?"
+      },
+      "options": [
+        {
+          "pt": "Para dar xeques de longe",
+          "en": "To give checks from afar"
+        },
+        {
+          "pt": "Para entrar na sétima ou na oitava fileira",
+          "en": "To enter the seventh or eighth rank"
+        },
+        {
+          "pt": "Para proteger os peões",
+          "en": "To protect the pawns"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A coluna é o caminho. O destino é a sétima.",
+        "en": "The file is the road. The seventh is the destination."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3r2k1/1R3ppp/p7/8/8/8/5PPP/6K1 w - - 0 1",
+      "text": {
+        "pt": "As brancas jogam [Rxf7]. O que acontece?",
+        "en": "White plays [Rxf7]. What happens?"
+      },
+      "options": [
+        {
+          "pt": "Ganham um peão",
+          "en": "They win a pawn"
+        },
+        {
+          "pt": "Perdem a torre: o rei captura, e ela não tinha apoio",
+          "en": "They lose the rook: the king takes it, and it had no support"
+        },
+        {
+          "pt": "É mate",
+          "en": "It is mate"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O peão de f7 é defendido pelo rei. Os alvos bons são os que o rei não alcança, ou quando há uma segunda torre apoiando.",
+        "en": "The f7 pawn is defended by the king. Good targets are the ones the king cannot reach, or when a second rook supports."
+      }
+    }
+  ]
+}

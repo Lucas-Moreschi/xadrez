@@ -1,0 +1,198 @@
+{
+  "id": "n2-34-mate-do-gancho",
+  "level": 2,
+  "order": 34,
+  "title": {
+    "pt": "O gancho: torre, cavalo e peão",
+    "en": "The hook: rook, knight and pawn"
+  },
+  "summary": {
+    "pt": "Um peão defende o cavalo, o cavalo defende a torre, a torre dá mate.",
+    "en": "A pawn defends the knight, the knight defends the rook, the rook mates."
+  },
+  "minutes": 9,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4R3/4kp2/5Np1/4PpPp/5P1P/5b2/p1PK4/8 b - - 0 1",
+      "orientation": "w",
+      "arrows": [
+        "g5f6",
+        "f6e8"
+      ],
+      "text": {
+        "pt": "Este desenho se chama mate do gancho. O peão de g5 segura o cavalo em f6. O cavalo segura a torre em e8 e ainda cobre d7. O peão de e5 cobre d6. Cada peça apoia a próxima, como elos de uma corrente.",
+        "en": "This pattern is called the hook mate. The g5 pawn holds the knight on f6. The knight holds the rook on e8 and also covers d7. The e5 pawn covers d6. Each piece supports the next, like links in a chain."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/r4p2/5Np1/2R1PpPp/5P1P/5b2/p1PK4/8 w - - 2 39",
+      "moves": [
+        "Rc8+",
+        "Ke7",
+        "Re8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Construa o gancho.",
+        "en": "Build the hook."
+      },
+      "explain": {
+        "pt": "O rei teve uma única casa, e ali o mate já estava pronto.",
+        "en": "The king had a single square, and there the mate was ready."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2R1Nk2/5p2/4p1np/3pP1p1/3b2P1/3r1N2/5PKP/8 w - - 2 40",
+      "moves": [
+        "Nf6+",
+        "Ke7",
+        "Re8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Agora é o cavalo que começa, com xeque descoberto.",
+        "en": "Now the knight starts, with a discovered check."
+      },
+      "explain": {
+        "pt": "O cavalo saiu de e8, abriu a fileira para a torre e cobriu e8 e d7.",
+        "en": "The knight left e8, opened the rank for the rook and covered e8 and d7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6pk/3R3p/P3p3/1p2P3/n4PBP/P1r3P1/K7 b - - 1 34",
+      "moves": [
+        "Rc1+",
+        "Kb2",
+        "Rb1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O gancho deitado: peão em b4, cavalo em a3.",
+        "en": "You play Black. The hook sideways: pawn on b4, knight on a3."
+      },
+      "explain": {
+        "pt": "O cavalo de a3 defende a torre em b1 e cobre c2. O peão de b4 cobre c3.",
+        "en": "The a3 knight defends the rook on b1 and covers c2. The b4 pawn covers c3."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "No gancho, qual peça some se você tirar o peão?",
+        "en": "In the hook, which piece loses its support if you remove the pawn?"
+      },
+      "options": [
+        {
+          "pt": "A torre",
+          "en": "The rook"
+        },
+        {
+          "pt": "O rei",
+          "en": "The king"
+        },
+        {
+          "pt": "O cavalo",
+          "en": "The knight"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Sem o peão, o rei captura o cavalo e a corrente inteira cai.",
+        "en": "Without the pawn, the king takes the knight and the whole chain falls."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "hookMate"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Procure a corrente: peão, cavalo, torre.",
+        "en": "Look for the chain: pawn, knight, rook."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "6k1/p1pR2p1/1bp2pNp/3p1P2/7P/6P1/5r2/6K1 w - - 0 35",
+      "moves": [
+        "Rd8+",
+        "Kf7",
+        "Rf8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O cavalo de g6 já espera. Mate em dois.",
+        "en": "The g6 knight is already waiting. Mate in two."
+      },
+      "explain": {
+        "pt": "O cavalo defende a torre em f8, e o peão de f5 defende o cavalo.",
+        "en": "The knight defends the rook on f8, and the f5 pawn defends the knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/4Qp1k/5Pp1/8/8/2P2qP1/1P1KR3/5r2 b - - 10 46",
+      "moves": [
+        "Qd5+",
+        "Ke3",
+        "Rf3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Outra dupla: dama e torre. Mate em dois.",
+        "en": "You play Black. Another pair: queen and rook. Mate in two."
+      },
+      "explain": {
+        "pt": "De d5 a dama defende a torre em f3 e cobre d2, d3, d4 e e4.",
+        "en": "From d5 the queen defends the rook on f3 and covers d2, d3, d4 and e4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4b1k1/8/B1p2r2/3p4/3Pp1p1/4PqP1/1R3P2/4Q1K1 b - - 5 31",
+      "moves": [
+        "Rh6",
+        "Bf1",
+        "Rh1#|Qh1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Sem xeque no primeiro lance. Traga a torre.",
+        "en": "You play Black. No check on the first move. Bring the rook."
+      },
+      "explain": {
+        "pt": "A dama já cobria g2. A torre em h1 fechou a primeira fileira.",
+        "en": "The queen already covered g2. The rook on h1 closed the first rank."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "4R3/4kp2/5Np1/4PpPp/5P1P/5b2/p1PK4/8 b - - 0 1",
+      "answer": [
+        "g5",
+        "e5"
+      ],
+      "orientation": "w",
+      "text": {
+        "pt": "Toque nos dois peões brancos que defendem o cavalo de f6.",
+        "en": "Tap the two white pawns that defend the f6 knight."
+      },
+      "explain": {
+        "pt": "Os dois capturam em f6 na diagonal.",
+        "en": "Both capture on f6 diagonally."
+      }
+    }
+  ]
+}

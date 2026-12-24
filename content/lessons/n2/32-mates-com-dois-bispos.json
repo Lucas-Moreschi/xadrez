@@ -1,0 +1,179 @@
+{
+  "id": "n2-32-mates-com-dois-bispos",
+  "level": 2,
+  "order": 32,
+  "title": {
+    "pt": "Os dois bispos dão mate",
+    "en": "The two bishops give mate"
+  },
+  "summary": {
+    "pt": "Diagonais cruzadas em volta do roque grande: o mate de Boden e primos.",
+    "en": "Crossing diagonals around the long castle: Boden's mate and its cousins."
+  },
+  "minutes": 10,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2kr4/pp1nbpp1/2p1p3/2P5/1P1PQ3/Pq4Br/4BP2/R4RK1 w - - 0 1",
+      "arrows": [
+        "g3b8",
+        "e2a6"
+      ],
+      "text": {
+        "pt": "Dois bispos cobrem diagonais de cores diferentes. Contra o roque grande isso é mortal: um bispo cobre b8 e c7, e o outro entra em a6. Falta só tirar o peão de b7 do caminho. O sacrifício em c6 faz isso, porque o peão precisa recapturar.",
+        "en": "Two bishops cover diagonals of different colors. Against the long castle this is deadly: one bishop covers b8 and c7, and the other comes to a6. You only need the b7 pawn out of the way. The sacrifice on c6 does it, because the pawn must recapture."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2kr4/pp1nbpp1/2p1p3/2P5/1P1PQ3/Pq4Br/4BP2/R3RK2 w - - 7 27",
+      "moves": [
+        "Qxc6+",
+        "bxc6",
+        "Ba6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Execute o mate de Boden.",
+        "en": "Execute Boden's mate."
+      },
+      "explain": {
+        "pt": "O peão b saiu de b7 e abriu a6 para o bispo. As peças pretas em d7 e d8 tapam a fuga.",
+        "en": "The b-pawn left b7 and opened a6 for the bishop. Black's pieces on d7 and d8 block the escape."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2r1kbnr/ppB1pppp/8/8/4N3/5P2/PP1K1P1P/n4B1R w k - 1 13",
+      "solutions": [
+        "Bb5#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Um bispo já está em c7. E o outro?",
+        "en": "One bishop is already on c7. What about the other?"
+      },
+      "explain": {
+        "pt": "De b5 o bispo dá xeque por d7, e o de c7 cobre d8.",
+        "en": "From b5 the bishop checks through d7, and the c7 bishop covers d8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "k6r/p4p2/2p2p2/q2b4/3p1B2/5B1r/PP4KP/R1Q4n w - - 0 31",
+      "moves": [
+        "Qxc6+",
+        "Bxc6",
+        "Bxc6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O seu rei está sob ataque, mas você tem mate. Ache a casa de entrada.",
+        "en": "Your king is under fire, but you have mate. Find the breakthrough square."
+      },
+      "explain": {
+        "pt": "Depois das trocas em c6, os dois bispos cobrem b7 e b8, e o peão de a7 prende o rei.",
+        "en": "After the trades on c6, the two bishops cover b7 and b8, and the a7 pawn traps the king."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário rocou grande e jogou o peão c para c6. O que isso abre?",
+        "en": "Your opponent castled long and pushed the c-pawn to c6. What does that open?"
+      },
+      "options": [
+        {
+          "pt": "Nada, reforça o roque",
+          "en": "Nothing, it strengthens the castle"
+        },
+        {
+          "pt": "A coluna c para as torres",
+          "en": "The c-file for the rooks"
+        },
+        {
+          "pt": "A diagonal h2-b8 e o sacrifício em c6",
+          "en": "The h2-b8 diagonal and the sacrifice on c6"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Se um bispo seu já está nessa diagonal, procure c6 na hora.",
+        "en": "If your bishop is already on that diagonal, look at c6 right away."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "2kr3r/pp1np3/2b2p1p/1B4p1/4p3/4P1B1/PP1K1PPP/R1R5 w - - 4 19",
+      "moves": [
+        "Rxc6+",
+        "bxc6",
+        "Ba6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "A mesma ideia, mas quem entra em c6 é a torre.",
+        "en": "The same idea, but the rook goes to c6."
+      },
+      "explain": {
+        "pt": "O bispo de g3 cobre b8 e c7, e o outro dá mate em a6.",
+        "en": "The g3 bishop covers b8 and c7, and the other mates on a6."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/p4p1p/2b2Q2/3qPP2/6P1/4bN2/P6P/3R1R1K b - - 4 24",
+      "moves": [
+        "Qxf3+",
+        "Rxf3",
+        "Bxf3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Agora contra o roque pequeno. O bispo de e3 cobre g1.",
+        "en": "You play Black. Now against the short castle. The e3 bishop covers g1."
+      },
+      "explain": {
+        "pt": "A dama limpou f3, e o bispo de c6 recapturou com mate na diagonal longa.",
+        "en": "The queen cleared f3, and the c6 bishop recaptured with mate on the long diagonal."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2kr3r/pp1n1pp1/2p1pn1p/8/3q1B2/1P1B1Q1P/P1P2PP1/2R2RK1 w - - 0 17",
+      "moves": [
+        "Qxc6+",
+        "bxc6",
+        "Ba6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você tem mate em dois. Ache.",
+        "en": "You have mate in two. Find it."
+      },
+      "explain": {
+        "pt": "De novo c6 e a6, com o bispo de f4 cobrindo b8 e c7.",
+        "en": "Again c6 and a6, with the f4 bishop covering b8 and c7."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "2kr4/pp1n1ppp/2p5/8/5B2/3B4/PP3PPP/2K5 w - - 0 1",
+      "answer": [
+        "b8",
+        "c7"
+      ],
+      "text": {
+        "pt": "Toque nas duas casas ao lado do rei preto que o bispo de f4 controla.",
+        "en": "Tap the two squares next to the black king that the f4 bishop controls."
+      },
+      "explain": {
+        "pt": "A diagonal passa por e5, d6, c7 e b8.",
+        "en": "The diagonal goes through e5, d6, c7 and b8."
+      }
+    }
+  ]
+}

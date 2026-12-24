@@ -1,0 +1,236 @@
+{
+  "id": "n1-28-nao-afogar",
+  "level": 1,
+  "order": 28,
+  "title": {
+    "pt": "Ganhar sem afogar",
+    "en": "Winning without stalemate"
+  },
+  "summary": {
+    "pt": "Com muita vantagem, o maior perigo é deixar o adversário sem lances e empatar. E, se você estiver perdido, é a sua última chance.",
+    "en": "When you are far ahead, the biggest danger is leaving your opponent with no moves and drawing. And if you are lost, it is your last chance."
+  },
+  "minutes": 8,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1",
+      "squares": [
+        "b8",
+        "a7",
+        "b7"
+      ],
+      "text": {
+        "pt": "O rei preto não está em xeque, mas não tem nenhuma casa. As pretas não têm outra peça para mover. Isso é afogamento: empate na hora, mesmo com uma dama a mais. Antes de cada lance numa posição ganha, pergunte: ele tem algum lance depois disto?",
+        "en": "The black king is not in check, but has no square to go to. Black has no other piece to move. This is stalemate: an immediate draw, even with an extra queen. Before every move in a won position, ask: does my opponent have a move after this?"
+      }
+    },
+    {
+      "type": "move",
+      "fen": "k7/8/1K6/8/8/8/8/3Q4 w - - 0 1",
+      "solutions": [
+        "Qd8#"
+      ],
+      "verify": "mate",
+      "wrong": {
+        "Qc2": {
+          "pt": "Não afoga, mas também não termina. Procure o xeque na última fileira.",
+          "en": "It does not stalemate, but it does not finish either. Look for the check on the back rank."
+        },
+        "Qd7": {
+          "pt": "O rei ainda escapa para b8. Há mate direto.",
+          "en": "The king still slips to b8. There is a direct mate."
+        }
+      },
+      "text": {
+        "pt": "Dê mate. Cuidado: um lance de dama que não dá xeque pode afogar.",
+        "en": "Give mate. Careful: a queen move without check can be stalemate."
+      },
+      "explain": {
+        "pt": "A dama dá xeque pela última fileira, e o seu rei cobre a7 e b7.",
+        "en": "The queen checks along the back rank, and your king covers a7 and b7."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+      "text": {
+        "pt": "Um destes lances dá mate. Qual?",
+        "en": "One of these moves is mate. Which?"
+      },
+      "options": [
+        {
+          "pt": "[Qg6]",
+          "en": "[Qg6]"
+        },
+        {
+          "pt": "[Kf7]",
+          "en": "[Kf7]"
+        },
+        {
+          "pt": "[Qg7#]",
+          "en": "[Qg7#]"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "[Qg6] deixa o rei sem casas e sem xeque: afogado. Com o rei em f6, a dama em g7 tem apoio e dá mate.",
+        "en": "[Qg6] leaves the king with no squares and no check: stalemate. With the king on f6, the queen on g7 is supported and gives mate."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Três hábitos evitam o afogamento. Dê xeques quando o rei dele já tem poucas casas. Mantenha outro lance possível para ele, como um peão solto que ainda anda. E não corra para fazer uma segunda dama: uma dama e o rei bastam.",
+        "en": "Three habits prevent stalemate. Give checks when the enemy king already has few squares. Leave another possible move for them, like a stray pawn that can still advance. And do not rush for a second queen: one queen and the king are enough."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/8/3k4/8/8/8/6QP/6K1 w - - 0 1",
+      "goal": "mate",
+      "maxMoves": 20,
+      "text": {
+        "pt": "Dê mate no motor com dama e rei, sem afogar. Aproxime o seu rei.",
+        "en": "Checkmate the engine with queen and king, without stalemating. Bring your king closer."
+      },
+      "explain": {
+        "pt": "Tire casas do rei com a dama a distância de cavalo, traga o seu rei e só então dê o mate com apoio.",
+        "en": "Take squares away with the queen a knight's move from the king, bring your own king, and only then mate with support."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7k/8/8/8/8/6q1/8/R6K w - - 0 1",
+      "moves": [
+        "Ra8+",
+        "Kg7",
+        "Rg8+"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Agora o outro lado. Você está perdido, mas o seu rei não tem nenhum lance. Se a torre sumir, é empate. Dê xeque e ofereça a torre em g8.",
+        "en": "Now the other side. You are lost, but your king has no moves. If the rook disappears, it is a draw. Give check and offer the rook on g8."
+      },
+      "explain": {
+        "pt": "Se o rei captura, as brancas não têm lance e não estão em xeque: empate. Se ele foge, você continua oferecendo a torre com xeque.",
+        "en": "If the king captures, White has no move and is not in check: a draw. If it runs, you keep offering the rook with check."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "k7/8/1K6/8/8/8/8/6R1 w - - 0 1",
+      "solutions": [
+        "Rg8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em um.",
+        "en": "Mate in one."
+      },
+      "explain": {
+        "pt": "A torre dá xeque na última fileira. O seu rei cobre a7 e b7.",
+        "en": "The rook checks on the back rank. The king covers a7 and b7."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1",
+      "text": {
+        "pt": "Pretas jogam. Qual é o resultado?",
+        "en": "Black to move. What is the result?"
+      },
+      "options": [
+        {
+          "pt": "Empate por afogamento",
+          "en": "Draw by stalemate"
+        },
+        {
+          "pt": "Vitória das brancas",
+          "en": "White wins"
+        },
+        {
+          "pt": "As pretas passam a vez",
+          "en": "Black passes"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Não há xeque nem lance legal.",
+        "en": "There is no check and no legal move."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+      "text": {
+        "pt": "Qual lance estraga a vitória?",
+        "en": "Which move throws away the win?"
+      },
+      "options": [
+        {
+          "pt": "[Qh1+]",
+          "en": "[Qh1+]"
+        },
+        {
+          "pt": "[Qg6]",
+          "en": "[Qg6]"
+        },
+        {
+          "pt": "[Qg7#]",
+          "en": "[Qg7#]"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A dama em g6 cobre g7, g8 e h7 sem dar xeque.",
+        "en": "The queen on g6 covers g7, g8 and h7 without giving check."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5k2/5P2/4K3/8/8/8/8/7R w - - 0 1",
+      "solutions": [
+        "Rh8+"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Cuidado: o rei preto está quase sem casas. Ganhe com xeque.",
+        "en": "Careful: the black king has almost no squares. Win with a check."
+      },
+      "explain": {
+        "pt": "O rei vai para g7 e ataca a torre, mas o peão promove. Lances quietos também poderiam ganhar, só que o xeque não corre risco de afogar.",
+        "en": "The king goes to g7 and attacks the rook, but the pawn promotes. The check carries no stalemate risk."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem dama e três peões contra rei sozinho. O que é mais seguro?",
+        "en": "You have a queen and three pawns against a lone king. What is safest?"
+      },
+      "options": [
+        {
+          "pt": "Promover todos os peões",
+          "en": "Promote all the pawns"
+        },
+        {
+          "pt": "Capturar tempo dando xeques sem plano",
+          "en": "Give checks with no plan"
+        },
+        {
+          "pt": "Trazer o rei e dar mate com a dama, conferindo se ele tem lance",
+          "en": "Bring the king and mate with the queen, checking that they always have a move"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Mais damas cobrem mais casas e aumentam o risco de afogar.",
+        "en": "More queens cover more squares and raise the risk of stalemate."
+      }
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "id": "n2-49-pretas-contra-londres",
+  "level": 2,
+  "order": 49,
+  "title": {
+    "pt": "De pretas contra o Londres",
+    "en": "Black against the London"
+  },
+  "summary": {
+    "pt": "Ataque b2 e d4 cedo, antes de as brancas montarem a casa.",
+    "en": "Hit b2 and d4 early, before White finishes the setup."
+  },
+  "minutes": 9,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bqkb1r/pp2pppp/2n2n2/2pp4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R b KQkq - 0 1",
+      "arrows": [
+        "d8b6",
+        "b6b2",
+        "c5d4"
+      ],
+      "text": {
+        "pt": "No Londres o bispo branco sai cedo para f4. Isso deixa b2 sem defesa. O plano das pretas é simples: peão a c5 para pressionar d4, cavalo em c6 e dama em b6. As brancas precisam se defender em vez de atacar o seu roque.",
+        "en": "In the London the white bishop leaves early for f4. That leaves b2 undefended. Black's plan is simple: pawn to c5 to press d4, knight to c6 and queen to b6. White has to defend instead of attacking your castle."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "d5",
+        "Bf4",
+        "c5",
+        "e3",
+        "Nc6",
+        "c3",
+        "Qb6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Monte a pressão: peão d, peão c, cavalo e dama.",
+        "en": "You play Black. Build the pressure: d-pawn, c-pawn, knight and queen."
+      },
+      "explain": {
+        "pt": "A dama ataca b2 e soma pressão em d4.",
+        "en": "The queen attacks b2 and adds pressure on d4."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As brancas defendem b2 oferecendo a troca de damas em b3. O que costuma ser bom?",
+        "en": "White defends b2 by offering a queen trade on b3. What is usually good?"
+      },
+      "options": [
+        {
+          "pt": "Trocar sempre",
+          "en": "Always trade"
+        },
+        {
+          "pt": "Voltar com a dama para d8",
+          "en": "Bring the queen back to d8"
+        },
+        {
+          "pt": "Avançar o peão para c4, atacando a dama",
+          "en": "Push the pawn to c4, attacking the queen"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Você ganha espaço na ala da dama com tempo.",
+        "en": "You gain queenside space with tempo."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 0 1",
+      "moves": [
+        "Nf6",
+        "e3",
+        "e6",
+        "Nf3",
+        "Bd6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. A alternativa tranquila: desenvolva e ofereça a troca do bispo de f4.",
+        "en": "You play Black. The quiet alternative: develop and offer to trade the f4 bishop."
+      },
+      "explain": {
+        "pt": "Sem esse bispo, o ataque branco perde força.",
+        "en": "Without that bishop, White's attack loses strength."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnb1kbnr/pp2pppp/1q6/2pp4/3P1B2/2N1P3/PPP2PPP/R2QKBNR b KQkq - 0 1",
+      "text": {
+        "pt": "O cavalo branco está em c3. Vale capturar em b2 agora?",
+        "en": "The white knight is on c3. Is it worth taking on b2 now?"
+      },
+      "options": [
+        {
+          "pt": "Sim, peão é peão",
+          "en": "Yes, a pawn is a pawn"
+        },
+        {
+          "pt": "Não, o cavalo captura em d5 com ameaça em c7",
+          "en": "No, the knight takes on d5 threatening c7"
+        },
+        {
+          "pt": "Sim, porque ataca a torre",
+          "en": "Yes, because it attacks the rook"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Com c3 livre de peão, o cavalo salta. O golpe em c7 atinge o rei e a torre de a8.",
+        "en": "With no pawn on c3, the knight jumps. The blow on c7 hits the king and the a8 rook."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR b KQkq - 0 1",
+      "moves": [
+        "c5",
+        "e3",
+        "Nc6",
+        "Nf3",
+        "Nf6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Comece a pressão em d4 e desenvolva os cavalos.",
+        "en": "You play Black. Start the pressure on d4 and develop your knights."
+      },
+      "explain": {
+        "pt": "As duas peças atacam o centro.",
+        "en": "Both pieces hit the center."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bqkb1r/pp2pppp/2n2n2/2pp4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R b KQkq - 0 1",
+      "answer": [
+        "b2"
+      ],
+      "text": {
+        "pt": "Toque no peão branco que ficou sem defesa depois que o bispo saiu de c1.",
+        "en": "Tap the white pawn left without a defender after the bishop left c1."
+      },
+      "explain": {
+        "pt": "De c1 o bispo defendia b2. Agora ninguém defende.",
+        "en": "From c1 the bishop defended b2. Now nobody does."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Para que serve o peão em c5?",
+        "en": "What is the c5 pawn for?"
+      },
+      "options": [
+        {
+          "pt": "Pressionar d4 e abrir b6 para a dama",
+          "en": "Press d4 and make b6 useful for the queen"
+        },
+        {
+          "pt": "Atacar o bispo de f4",
+          "en": "Attack the f4 bishop"
+        },
+        {
+          "pt": "Preparar o roque grande",
+          "en": "Prepare long castling"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "É o lance que tira o Londres do piloto automático.",
+        "en": "It is the move that takes the London off autopilot."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As brancas atacam o seu roque com bispo em d3 e cavalo em e5. Qual troca mais ajuda?",
+        "en": "White attacks your castle with a bishop on d3 and knight on e5. Which trade helps most?"
+      },
+      "options": [
+        {
+          "pt": "Trocar as torres",
+          "en": "Trade rooks"
+        },
+        {
+          "pt": "Trocar os peões da ala da dama",
+          "en": "Trade queenside pawns"
+        },
+        {
+          "pt": "Trocar as peças que atacam, como o cavalo de e5",
+          "en": "Trade the attackers, such as the e5 knight"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Cada atacante a menos é uma ameaça a menos.",
+        "en": "Each attacker gone is one threat less."
+      }
+    }
+  ]
+}

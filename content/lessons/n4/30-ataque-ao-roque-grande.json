@@ -1,0 +1,251 @@
+{
+  "id": "n4-30-ataque-ao-roque-grande",
+  "level": 4,
+  "order": 30,
+  "title": {
+    "pt": "Atacar o roque grande",
+    "en": "Attacking the queenside castle"
+  },
+  "summary": {
+    "pt": "O rei em c1 ou c8 tem mais casas abertas. Mates e sacrifícios típicos contra ele.",
+    "en": "The king on c1 or c8 has more open squares around it. Typical mates and sacrifices against it."
+  },
+  "minutes": 15,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O roque grande protege menos: a casa a2 (ou a7) fica sem o apoio do rei, e a coluna c costuma abrir. Os alvos são b2, c2 e a2, ou b7, c7 e a7. Quando o rei foge para b1 ou a1, ele troca uma linha de ataque por um canto sem saída.",
+        "en": "Queenside castling protects less: the a2 (or a7) square lacks the king's support, and the c-file often opens. The targets are b2, c2 and a2, or b7, c7 and a7. When the king runs to b1 or a1, it trades a line of attack for a corner with no way out."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1k6/ppp3Q1/2n5/1N2p3/1PP4r/P6P/3r1qP1/2R4K w - - 0 1",
+      "moves": [
+        "Qxc7+",
+        "Ka8",
+        "Qc8+",
+        "Nb8",
+        "Nc7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "As pretas estão atacando. Seja mais rápido.",
+        "en": "Black is attacking. Be faster."
+      },
+      "explain": {
+        "pt": "Mate sufocado no canto, com o próprio cavalo tapando b8.",
+        "en": "A smothered mate in the corner, with Black's own knight blocking b8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3rrnk1/pp3p1p/5R1Q/4q1P1/8/P1N5/1PP5/2K4R b - - 0 1",
+      "moves": [
+        "Qe1+",
+        "Rxe1",
+        "Rxe1+",
+        "Nd1",
+        "Rexd1#|Rdxd1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Os peões prendem o rei branco. Use a primeira fileira.",
+        "en": "You play Black. The pawns box in the white king. Use the first rank."
+      },
+      "explain": {
+        "pt": "A dama abriu a coluna para a dupla de torres.",
+        "en": "The queen opened the way for the pair of rooks."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r4k/3P3p/p5p1/2r5/1p6/2P5/1P1R1PPP/qQKR4 b - - 0 1",
+      "moves": [
+        "Rxc3+",
+        "bxc3",
+        "Rxc3+",
+        "Rc2",
+        "Rxc2+",
+        "Kxc2",
+        "Qc3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Abra a coluna c à força.",
+        "en": "You play Black. Force the c-file open."
+      },
+      "explain": {
+        "pt": "As torres foram entregues para atrair o rei a c2.",
+        "en": "The rooks were given up to lure the king to c2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1k6/2p2p1p/Bp1p1n2/P3b3/4P3/1R2Q2P/4KP2/6rq w - - 0 1",
+      "moves": [
+        "Rxb6+",
+        "Ka8",
+        "Rb8+",
+        "Kxb8",
+        "Qb3+",
+        "Ka7",
+        "Qb7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Entregue a torre duas vezes.",
+        "en": "Offer the rook twice."
+      },
+      "explain": {
+        "pt": "O bispo de a6 protege b7 e tira c8 do rei.",
+        "en": "The bishop on a6 protects b7 and takes c8 from the king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2kr3r/p1p2p2/1qQ2N2/1p1P3p/5p2/P7/1P4PP/2R4K w - - 0 1",
+      "moves": [
+        "Qa8+",
+        "Qb8",
+        "Rxc7+",
+        "Kxc7",
+        "Qc6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "A dama preta vai ter que voltar.",
+        "en": "The black queen will have to go back."
+      },
+      "explain": {
+        "pt": "Dama e torre pretas ocuparam as fugas do próprio rei.",
+        "en": "Black's queen and rook occupied their own king's escape squares."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r7/kp6/6Rp/1Qb1B3/p6P/4P3/qPPN1r2/2KR4 b - - 0 1",
+      "moves": [
+        "Qa1+",
+        "Nb1",
+        "Bxe3+",
+        "Rd2",
+        "Bxd2+",
+        "Kd1",
+        "Qxb1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Quatro lances, todos com xeque.",
+        "en": "You play Black. Four moves, all of them checks."
+      },
+      "explain": {
+        "pt": "O bispo entrou pela diagonal c1-e3 e eliminou a defesa.",
+        "en": "The bishop came in along the e3-c1 diagonal and removed the defense."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "queensideAttack"
+      ],
+      "rating": [
+        1700,
+        2400
+      ],
+      "count": 5,
+      "text": {
+        "pt": "O rei está na ala da dama. Procure b2, c2 e a2, ou b7, c7 e a7.",
+        "en": "The king is on the queenside. Look at b2, c2 and a2, or b7, c7 and a7."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "3r2k1/1R3R2/5p2/4pP2/4P1p1/1pp3Pp/1rP4P/2KB4 b - - 0 1",
+      "moves": [
+        "Rb1+",
+        "Kxb1",
+        "Rxd1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. As brancas estão prestes a atacar o seu rei. Dê mate antes.",
+        "en": "You play Black. White is about to attack your king. Mate first."
+      },
+      "explain": {
+        "pt": "A atração tirou o rei da defesa do bispo.",
+        "en": "The lure pulled the king away from defending the bishop."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5r1k/2N2Ppp/p7/3Q3P/nr3b2/7B/1PP5/1K1RR3 b - - 0 1",
+      "moves": [
+        "Nc3+",
+        "Ka1",
+        "Ra4+",
+        "Qa2",
+        "Rxa2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O peão b está cravado.",
+        "en": "You play Black. The b-pawn is pinned."
+      },
+      "explain": {
+        "pt": "O cavalo em c3 protege a2 e tira b1.",
+        "en": "The knight on c3 protects a2 and takes away b1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1B4k1/Q4ppp/4p3/3q2P1/2nP3P/8/PrP5/2KR1R2 b - - 0 1",
+      "moves": [
+        "Rb1+",
+        "Kxb1",
+        "Qb5+",
+        "Ka1",
+        "Qb2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Atraia o rei.",
+        "en": "You play Black. Lure the king."
+      },
+      "explain": {
+        "pt": "O cavalo de c4 apoiou a dama em b2.",
+        "en": "The knight on c4 supported the queen on b2."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que muitos jogadores jogam o rei para b1 logo depois do roque grande?",
+        "en": "Why do many players move the king to b1 soon after castling queenside?"
+      },
+      "options": [
+        {
+          "pt": "Para defender a2 e sair da coluna c e da diagonal c1-h6",
+          "en": "To defend a2 and leave the c-file and the c1-h6 diagonal"
+        },
+        {
+          "pt": "Para ativar o rei no final",
+          "en": "To activate the king for the endgame"
+        },
+        {
+          "pt": "Para liberar a torre de h1",
+          "en": "To free the h1 rook"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Custa um tempo, mas evita vários destes golpes.",
+        "en": "It costs a tempo but avoids several of these blows."
+      }
+    }
+  ]
+}

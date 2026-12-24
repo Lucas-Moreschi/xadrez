@@ -1,0 +1,220 @@
+{
+  "id": "n1-05-eliminar-o-defensor",
+  "level": 1,
+  "order": 5,
+  "title": { "pt": "Eliminar o defensor", "en": "Removing the defender" },
+  "summary": {
+    "pt": "Uma peça só está segura enquanto o defensor dela está lá. Capture, expulse ou desvie o defensor, e a peça cai.",
+    "en": "A piece is safe only while its defender is there. Capture, chase away or deflect the defender, and the piece falls."
+  },
+  "minutes": 10,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r5k1/pp3ppp/2n5/1B2b3/8/1N6/PP3PPP/4R1K1",
+      "arrows": ["e1e5", "c6e5"],
+      "squares": ["c6"],
+      "text": {
+        "pt": "A torre branca ataca o bispo de e5, mas ele está defendido pelo cavalo de c6. Capturar agora seria trocar torre por bispo. A ideia desta lição: em vez de desistir, olhe para o defensor. Se ele sumir, o bispo fica solto. Há três jeitos de tirar um defensor: capturá-lo, expulsá-lo ou desviá-lo.",
+        "en": "The white rook attacks the bishop on e5, but the knight on c6 defends it. Capturing now would give a rook for a bishop. The idea of this lesson: instead of giving up, look at the defender. If it disappears, the bishop is loose. There are three ways to remove a defender: capture it, chase it away or deflect it."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "5rk1/ppp2ppp/3b4/4n3/8/2B5/PPP2PPP/4R1K1 w - - 0 1",
+      "answer": ["d6"],
+      "text": {
+        "pt": "O bispo e a torre brancos atacam o cavalo de e5. Toque na peça preta que o defende.",
+        "en": "The white bishop and rook attack the knight on e5. Tap the black piece that defends it."
+      },
+      "explain": {
+        "pt": "O bispo de d6 é o único defensor do cavalo. O primeiro passo é sempre este: descobrir quem defende.",
+        "en": "The bishop on d6 is the knight's only defender. The first step is always this: find out who defends."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r5k1/pp3ppp/2n5/1B2b3/8/1N6/PP3PPP/4R1K1 w - - 0 1",
+      "moves": ["Bxc6", "bxc6", "Rxe5"],
+      "text": {
+        "pt": "Primeiro jeito: capturar o defensor. Tome o cavalo que defende o bispo de e5, e depois tome o bispo.",
+        "en": "First way: capture the defender. Take the knight that defends the bishop on e5, then take the bishop."
+      },
+      "hint": {
+        "pt": "O seu bispo de b5 ataca o cavalo de c6.",
+        "en": "Your bishop on b5 attacks the knight on c6."
+      },
+      "explain": {
+        "pt": "Você trocou bispo por cavalo, e o bispo de e5 ficou sem defesa. Resultado: uma peça a mais.",
+        "en": "You traded bishop for knight, and the bishop on e5 was left undefended. Result: an extra piece."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r5k1/pp3ppp/2n5/4b3/1P6/7B/P3RPPP/5NK1",
+      "arrows": ["b4b5", "c6e5"],
+      "text": {
+        "pt": "Segundo jeito: expulsar o defensor. Ataque-o com um peão. Ele precisa sair, e muitas vezes não encontra outra casa de onde continue defendendo.",
+        "en": "Second way: chase the defender away. Attack it with a pawn. It has to move, and often it finds no other square from which it still defends."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r5k1/pp3ppp/2n5/4b3/1P6/7B/P3RPPP/5NK1 w - - 0 1",
+      "solutions": ["b5"],
+      "text": {
+        "pt": "O cavalo de c6 defende o bispo de e5. Expulse o cavalo com um peão.",
+        "en": "The knight on c6 defends the bishop on e5. Chase the knight away with a pawn."
+      },
+      "wrong": {
+        "Rxe5": {
+          "pt": "O cavalo recaptura. Você daria uma torre por um bispo.",
+          "en": "The knight takes back. You would give a rook for a bishop."
+        }
+      },
+      "explain": {
+        "pt": "O cavalo atacado tem de sair, e de nenhuma casa ele continua defendendo e5. Se ele ficar, o peão o captura. De um jeito ou de outro, as brancas ganham uma peça.",
+        "en": "The attacked knight has to move, and from no square does it still defend e5. If it stays, the pawn takes it. One way or another, White wins a piece."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "5q2/1r4k1/5pp1/8/8/Q7/5PP1/6KR",
+      "arrows": ["a3f8", "g7f8"],
+      "text": {
+        "pt": "Terceiro jeito: desviar o defensor. Você dá um xeque ou oferece uma peça, e o defensor é obrigado a sair do posto. A peça que ele defendia fica sozinha. Aqui a dama branca ataca a dama preta, e o único defensor dela é o próprio rei.",
+        "en": "Third way: deflect the defender. You give a check or offer a piece, and the defender is forced to leave its post. The piece it was defending is left alone. Here the white queen attacks the black queen, and its only defender is the king itself."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5q2/1r4k1/5pp1/8/8/Q7/5PP1/6KR w - - 0 1",
+      "moves": ["Rh7+", "Kxh7", "Qxf8"],
+      "text": {
+        "pt": "Desvie o rei preto com um sacrifício de torre e capture a dama. Sacrifício é entregar material de propósito para ganhar mais em seguida.",
+        "en": "Deflect the black king with a rook sacrifice and capture the queen. A sacrifice means giving up material on purpose to win more right after."
+      },
+      "hint": {
+        "pt": "Dê um xeque de torre encostado no rei.",
+        "en": "Give a rook check right next to the king."
+      },
+      "explain": {
+        "pt": "O rei capturou a torre e abandonou a dama. Você deu uma torre e ganhou uma dama.",
+        "en": "The king captured the rook and abandoned the queen. You gave a rook and won a queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3q1rk1/ppp2ppp/5n2/8/4Q3/3B4/PPP3PP/5RK1 w - - 0 1",
+      "moves": ["Rxf6", "Qxf6", "Qxh7#"],
+      "text": {
+        "pt": "O defensor também pode estar guardando uma casa de mate. A dama e o bispo miram h7, e é o cavalo de f6 que segura essa casa. Elimine o cavalo.",
+        "en": "A defender may also be guarding a mating square. The queen and bishop aim at h7, and the knight on f6 is what holds that square. Remove the knight."
+      },
+      "hint": {
+        "pt": "A torre de f1 ataca o cavalo.",
+        "en": "The rook on f1 attacks the knight."
+      },
+      "explain": {
+        "pt": "Sem o cavalo, a dama entra em h7 apoiada pelo bispo: mate. As pretas poderiam evitar o mate avançando o peão para g6, mas ficariam com um cavalo a menos.",
+        "en": "Without the knight, the queen lands on h7 backed by the bishop: mate. Black could avoid the mate by pushing the pawn to g6, but would be a knight down."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Um cavalo adversário defende uma peça que você ataca, e você não tem como capturar esse cavalo. Qual é a próxima ideia a procurar?",
+        "en": "An enemy knight defends a piece you are attacking, and you cannot capture that knight. What is the next idea to look for?"
+      },
+      "options": [
+        { "pt": "Capturar a peça defendida assim mesmo", "en": "Capture the defended piece anyway" },
+        { "pt": "Atacar o cavalo com um peão, para expulsá-lo", "en": "Attack the knight with a pawn, to chase it away" },
+        { "pt": "Esquecer essa peça", "en": "Forget about that piece" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Capturar, expulsar, desviar: teste as três ideias nessa ordem. Capturar uma peça defendida sem cuidar do defensor é o erro mais comum.",
+        "en": "Capture, chase away, deflect: try the three ideas in that order. Taking a defended piece without dealing with the defender is the most common mistake."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["capturingDefender"],
+      "rating": [600, 1100],
+      "count": 5,
+      "text": {
+        "pt": "Problemas de partidas reais. Em todos, uma peça importante depende de um único defensor. Descubra quem é e elimine-o.",
+        "en": "Puzzles from real games. In each one, an important piece depends on a single defender. Find it and remove it."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "6k1/pp3ppp/4b3/3r4/8/8/PP3PPP/3R2K1 w - - 0 1",
+      "answer": ["e6"],
+      "text": {
+        "pt": "A torre branca ataca a torre de d5. Toque na peça preta que a defende.",
+        "en": "The white rook attacks the rook on d5. Tap the black piece that defends it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/ppp2ppp/2n5/8/1b6/5B1N/P1P2PPP/1R4K1 w - - 0 1",
+      "moves": ["Bxc6", "bxc6", "Rxb4"],
+      "text": {
+        "pt": "A torre ataca o bispo de b4, que é defendido pelo cavalo. Elimine o defensor e ganhe o bispo.",
+        "en": "The rook attacks the bishop on b4, which the knight defends. Remove the defender and win the bishop."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r5k1/ppp2ppp/5n2/3b4/6P1/8/PP1R1P1P/1N3BK1 w - - 0 1",
+      "solutions": ["g5"],
+      "text": {
+        "pt": "O cavalo de f6 defende o bispo de d5, que a torre ataca. Expulse o defensor.",
+        "en": "The knight on f6 defends the bishop on d5, which the rook attacks. Chase the defender away."
+      },
+      "explain": {
+        "pt": "O peão ataca o cavalo. Se o cavalo sai, a torre toma o bispo. Se o bispo foge, o peão toma o cavalo.",
+        "en": "The pawn attacks the knight. If the knight moves, the rook takes the bishop. If the bishop runs, the pawn takes the knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5qk1/5ppp/8/8/1Q6/3B3P/r4PP1/6K1 w - - 0 1",
+      "moves": ["Bxh7+", "Kxh7", "Qxf8"],
+      "text": {
+        "pt": "A dama preta só é defendida pelo rei. Desvie o rei com um xeque e capture a dama.",
+        "en": "The black queen is defended only by the king. Deflect the king with a check and capture the queen."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3q1rk1/ppp2ppp/5n2/8/3PP3/3Q4/PPB2PPP/3R2K1 w - - 0 1",
+      "solutions": ["e5"],
+      "text": {
+        "pt": "A dama e o bispo miram h7, e o cavalo de f6 defende essa casa. Expulse o defensor.",
+        "en": "The queen and bishop aim at h7, and the knight on f6 defends that square. Chase the defender away."
+      },
+      "explain": {
+        "pt": "Se o cavalo sair, [Qxh7#]. Se as pretas fecharem a diagonal com o peão em g6, o peão de e5 captura o cavalo.",
+        "en": "If the knight moves, [Qxh7#]. If Black closes the diagonal with the pawn on g6, the e5 pawn captures the knight."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quais são os três jeitos de tirar um defensor?",
+        "en": "What are the three ways to remove a defender?"
+      },
+      "options": [
+        { "pt": "Capturar, expulsar ou desviar", "en": "Capture, chase away or deflect" },
+        { "pt": "Cravar, espetar ou dar garfo", "en": "Pin, skewer or fork" },
+        { "pt": "Rocar, promover ou empatar", "en": "Castle, promote or draw" }
+      ],
+      "answer": 0
+    }
+  ]
+}

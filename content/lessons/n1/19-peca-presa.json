@@ -1,0 +1,246 @@
+{
+  "id": "n1-19-peca-presa",
+  "level": 1,
+  "order": 19,
+  "title": {
+    "pt": "A peça presa",
+    "en": "The trapped piece"
+  },
+  "summary": {
+    "pt": "Uma peça sem casa segura para fugir está perdida, mesmo valendo mais do que o peão que a ataca.",
+    "en": "A piece with no safe square to run to is lost, even if it is worth more than the pawn attacking it."
+  },
+  "minutes": 9,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/ppp2ppp/8/8/8/1P6/b1P2PPP/2K5",
+      "squares": [
+        "a2",
+        "b1",
+        "b3"
+      ],
+      "arrows": [
+        "c1b2"
+      ],
+      "text": {
+        "pt": "O bispo preto comeu um peão em a2 e o peão branco foi para b3. Repare: b1 é vigiada pelo rei, e b3 é protegida pelo peão de c2. O bispo não tem saída, e o rei vai buscá-lo em b2. Uma peça sem casas seguras está presa. Nem precisa atacá-la na hora: primeiro feche as saídas.",
+        "en": "The black bishop took a pawn on a2 and the white pawn went to b3. Notice: b1 is guarded by the king, and b3 is protected by the c2 pawn. The bishop has no way out, and the king comes for it on b2. A piece with no safe squares is trapped. You do not even need to attack it right away: close the exits first."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3B4/1p3kpp/p1p3b1/3p4/1P1P1PP1/2P2K2/1P6/8 w - - 5 38",
+      "moves": [
+        "f5",
+        "Bxf5",
+        "gxf5"
+      ],
+      "text": {
+        "pt": "O bispo de g6 está cercado pelos próprios peões. Ataque-o com um peão.",
+        "en": "The bishop on g6 is hemmed in by its own pawns. Attack it with a pawn."
+      },
+      "explain": {
+        "pt": "O bispo não tinha para onde ir. Ele levou um peão antes de cair, e você ficou com uma peça a mais.",
+        "en": "The bishop had nowhere to go. It grabbed a pawn before falling, and you ended up a piece ahead."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1b5/pp3k2/4p1pR/5p2/7P/5B2/PP3PP1/6K1 b - - 0 24",
+      "answer": [
+        "g7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A torre branca de h6 só pode andar pela coluna h ou capturar em g6. Em que casa o seu rei a ataca e já cobre h7 e h8?",
+        "en": "You play Black. The white rook on h6 can only move along the h-file or capture on g6. On which square does your king attack it while covering h7 and h8?"
+      },
+      "explain": {
+        "pt": "De g7 o rei ataca h6 e vigia h7 e h8. Em h5 a torre cai para o peão de g6. Ela está presa.",
+        "en": "From g7 the king attacks h6 and guards h7 and h8. On h5 the rook falls to the g6 pawn. It is trapped."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1N1k1ppp/1p6/1K2p3/P2b4/1P3P2/6PP/8 b - - 9 31",
+      "moves": [
+        "Kc7",
+        "Nd8",
+        "Kxd8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Cavalo na borda tem poucas casas. Ataque-o com o rei.",
+        "en": "You play Black. A knight on the edge has few squares. Attack it with the king."
+      },
+      "explain": {
+        "pt": "O peão de b6 vigia a5 e c5, e o rei cobre d6 e d8. Todas as saídas do cavalo estão tomadas.",
+        "en": "The pawn on b6 guards a5 and c5, and the king covers d6 and d8. All the knight's exits are taken."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8",
+      "moves": [
+        "c5",
+        "Qd5",
+        "Be6",
+        "Qc6+",
+        "Bd7",
+        "Qd5",
+        "c4"
+      ],
+      "verify": "none",
+      "hint": {
+        "pt": "Primeiro ataque a dama com o peão c. O avanço para c4 vem no fim.",
+        "en": "First attack the queen with the c-pawn. The push to c4 comes last."
+      },
+      "text": {
+        "pt": "Uma armadilha antiga da Ruy Lopez, com você de pretas. Os seus peões vão prender o bispo de b3: ganhe tempo atacando a dama e feche a porta.",
+        "en": "An old trap in the Ruy Lopez, with you as Black. Your pawns will trap the bishop on b3: gain time by attacking the queen, then shut the door."
+      },
+      "explain": {
+        "pt": "O bispo de b3 ficou cercado pelos próprios peões e pelos seus. Quando os peões pretos avançam em a6, b5 e c5, olhe sempre para o bispo de b3.",
+        "en": "The bishop on b3 is boxed in by its own pawns and yours. When the black pawns advance to a6, b5 and c5, always look at the bishop on b3."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual hábito evita perder peças presas?",
+        "en": "Which habit keeps you from getting pieces trapped?"
+      },
+      "options": [
+        {
+          "pt": "Nunca passar da metade do tabuleiro",
+          "en": "Never cross the middle of the board"
+        },
+        {
+          "pt": "Capturar todo peão que aparecer",
+          "en": "Take every pawn on offer"
+        },
+        {
+          "pt": "Antes de entrar no campo inimigo, ver por onde a peça volta",
+          "en": "Before entering enemy territory, check how the piece gets back"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Peões distantes costumam ser isca. Pergunte: se atacarem esta peça, para onde ela vai?",
+        "en": "Faraway pawns are often bait. Ask: if they attack this piece, where does it go?"
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "trappedPiece"
+      ],
+      "rating": [
+        700,
+        1200
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Quatro posições reais. Conte as casas de fuga da peça antes de atacar.",
+        "en": "Four real positions. Count the piece's escape squares before attacking."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/pp1k2p1/3p2r1/6P1/5PR1/P7/8/2K5 w - - 0 43",
+      "moves": [
+        "f5",
+        "Re6",
+        "fxe6+"
+      ],
+      "text": {
+        "pt": "Ganhe a torre preta.",
+        "en": "Win the black rook."
+      },
+      "explain": {
+        "pt": "A torre de g6 não tem casa segura: qualquer lugar da sexta fileira é atingido por peão, e em g5 a sua torre captura.",
+        "en": "The rook on g6 has no safe square: the pawns cover its rank, and on g5 your rook captures it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/pp2kpp1/5bp1/3p4/3P2P1/4B2P/PP3P2/5K2 w - - 5 26",
+      "moves": [
+        "g5",
+        "Bxg5",
+        "Bxg5+"
+      ],
+      "text": {
+        "pt": "O bispo de f6 está preso atrás dos peões. Aproveite.",
+        "en": "The bishop on f6 is stuck among its pawns. Take advantage."
+      },
+      "explain": {
+        "pt": "O peão ataca o bispo com apoio do seu bispo. Ele não tem diagonal livre e segura.",
+        "en": "The pawn attacks the bishop with your bishop's support. It has no free and safe diagonal."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6p1/2bk4/1p3p1p/p2Kp2P/R3P1P1/PP3P2/8 b - - 1 31",
+      "moves": [
+        "b4",
+        "Rxa4",
+        "Bxa4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Uma torre também pode ficar presa.",
+        "en": "You play Black. A rook can be trapped too."
+      },
+      "explain": {
+        "pt": "Com o peão em b4, a torre de a3 não tem para onde ir. Ela leva um peão e cai.",
+        "en": "With the pawn on b4, the rook on a3 has nowhere to go. It takes a pawn and falls."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "k7/1pb2p2/p4p2/2p5/4P3/4n1P1/P5KP/2R5 w - - 2 31",
+      "moves": [
+        "Kf3",
+        "Nc4",
+        "Rxc4"
+      ],
+      "text": {
+        "pt": "O cavalo deu xeque em e3. Saia do xeque atacando o cavalo.",
+        "en": "The knight gave check on e3. Leave the check while attacking the knight."
+      },
+      "explain": {
+        "pt": "O cavalo só tinha c4, d1, f1 e casas que você controla. A torre de c1 vigiava as saídas.",
+        "en": "The knight only had squares you control. The rook on c1 was watching its exits."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/ppp2ppp/8/8/8/1P6/b1P2PPP/2K5 w - - 0 1",
+      "text": {
+        "pt": "O bispo de a2 está preso. Como ganhá-lo?",
+        "en": "The bishop on a2 is trapped. How do you win it?"
+      },
+      "options": [
+        {
+          "pt": "[Kb2]",
+          "en": "[Kb2]"
+        },
+        {
+          "pt": "[b4]",
+          "en": "[b4]"
+        },
+        {
+          "pt": "[c4]",
+          "en": "[c4]"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O rei ataca o bispo e continua cobrindo b1. Avançar os peões abriria uma saída pela diagonal.",
+        "en": "The king attacks the bishop and keeps covering b1. Pushing the pawns would open a way out along the diagonal."
+      }
+    }
+  ]
+}

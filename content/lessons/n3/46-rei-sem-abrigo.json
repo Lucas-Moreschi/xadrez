@@ -1,0 +1,207 @@
+{
+  "id": "n3-46-rei-sem-abrigo",
+  "level": 3,
+  "order": 46,
+  "title": {
+    "pt": "Rei sem abrigo: xeques que ganham",
+    "en": "King without shelter: checks that win"
+  },
+  "summary": {
+    "pt": "Com o rei exposto, encadeie xeques que recolhem material.",
+    "en": "With the king exposed, chain checks that collect material."
+  },
+  "minutes": 12,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Rei exposto não significa mate certo. Muitas vezes o ganho é material: cada xeque obriga uma resposta, e alguma peça fica sem defesa no caminho. Antes de dar o primeiro xeque, marque as peças soltas dele. O xeque bom é o que termina numa delas.",
+        "en": "An exposed king does not mean certain mate. Often the gain is material: each check forces a reply, and some piece is left undefended along the way. Before the first check, mark their loose pieces. The good check is the one that ends on one of them."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b1k2r/ppp2ppp/2p5/6q1/4P2P/2NPn3/PPPQ2P1/R3KB1R b KQkq - 0 10",
+      "moves": [
+        "Qg3+",
+        "Qf2",
+        "Nxc2+",
+        "Kd2",
+        "Qxf2+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama preta está atacada pelo peão. Saia com xeque.",
+        "en": "You play Black. The black queen is attacked by the pawn. Leave with check."
+      },
+      "explain": {
+        "pt": "O cavalo em c2 tirou o rei da defesa de f2, e a dama branca caiu.",
+        "en": "The knight on c2 pulled the king away from defending f2, and the white queen fell."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4k2r/pp2r1pp/n3Qpq1/2p2n2/P7/2P3P1/2P2P1P/R1B1R1K1 w k - 0 22",
+      "moves": [
+        "Qc8+",
+        "Kf7",
+        "Rxe7+",
+        "Nxe7",
+        "Qxh8"
+      ],
+      "text": {
+        "pt": "O rei preto está em e8 e a torre de h8, solta. Que caminho leva até ela?",
+        "en": "The black king is on e8 and the h8 rook is loose. Which path leads to it?"
+      },
+      "explain": {
+        "pt": "A captura em e7 levou uma torre, e a dama pegou a outra em h8.",
+        "en": "The capture on e7 won one rook, and the queen took the other on h8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2rr2k1/p4pp1/1p6/8/3Pp1Qp/4P2P/PP1KBqP1/2R4R b - - 5 22",
+      "moves": [
+        "Rxd4+",
+        "exd4",
+        "Qxd4+",
+        "Ke1",
+        "Rxc1+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está em d2, no meio do tabuleiro.",
+        "en": "You play Black. The white king is on d2, in the middle of the board."
+      },
+      "explain": {
+        "pt": "A torre se entregou em d4, a dama recapturou com xeque, e c1 caiu.",
+        "en": "The rook gave itself up on d4, the queen recaptured with check, and c1 fell."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem xeques, mas nenhum ganha nada. O que costuma ser melhor?",
+        "en": "You have checks, but none wins anything. What is usually better?"
+      },
+      "options": [
+        {
+          "pt": "Dar todos os xeques",
+          "en": "Give all the checks"
+        },
+        {
+          "pt": "Trocar as damas",
+          "en": "Trade queens"
+        },
+        {
+          "pt": "Trazer mais uma peça para o ataque",
+          "en": "Bring another piece into the attack"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Xeque sem objetivo só ajuda o rei a achar abrigo.",
+        "en": "Aimless checks only help the king find shelter."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "exposedKing"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Rei exposto. Marque as peças soltas antes do primeiro xeque.",
+        "en": "Exposed king. Mark the loose pieces before the first check."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r4rk1/p1ppqpbp/b1p3p1/4P3/2P2B2/1P6/P3BQPP/RN2K2R b KQ - 2 13",
+      "moves": [
+        "Bxe5",
+        "Qe3",
+        "Qb4+",
+        "Qd2",
+        "Qxd2+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Capture no centro e use o rei exposto em e1.",
+        "en": "You play Black. Capture in the center and use the exposed king on e1."
+      },
+      "explain": {
+        "pt": "O xeque em b4 forçou as coisas, e você saiu ganhando.",
+        "en": "The check on b4 forced matters, and you came out ahead."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1p2BR1p/1p2B1pk/8/3b3P/P2pp3/6P1/4K3 b - - 0 34",
+      "moves": [
+        "Bc3+",
+        "Kf1",
+        "e2+",
+        "Kf2",
+        "e1=Q+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Dois peões passados e um bispo contra o rei em e1.",
+        "en": "You play Black. Two passed pawns and a bishop against the king on e1."
+      },
+      "explain": {
+        "pt": "O bispo e o peão deram xeques até a promoção em e1.",
+        "en": "Bishop and pawn gave checks until the promotion on e1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/p2R1p1p/2p2Qp1/6n1/2PNp2P/1P2P1P1/P4P1K/4q3 b - - 0 30",
+      "moves": [
+        "Nf3+",
+        "Nxf3",
+        "Qxf2+",
+        "Kh3",
+        "exf3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Cavalo e dama. Comece com o xeque em f3.",
+        "en": "You play Black. Knight and queen. Start with the check on f3."
+      },
+      "explain": {
+        "pt": "O cavalo branco foi desviado para f3, e a dama entrou em f2 com xeque.",
+        "en": "The white knight was lured to f3, and the queen entered on f2 with check."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o primeiro passo ao ver um rei exposto?",
+        "en": "What is the first step when you see an exposed king?"
+      },
+      "options": [
+        {
+          "pt": "Dar o xeque mais longe",
+          "en": "Give the farthest check"
+        },
+        {
+          "pt": "Listar peças soltas e casas de fuga",
+          "en": "List loose pieces and escape squares"
+        },
+        {
+          "pt": "Oferecer empate",
+          "en": "Offer a draw"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Com essas duas listas, os xeques ganham direção.",
+        "en": "With those two lists, checks gain direction."
+      }
+    }
+  ]
+}

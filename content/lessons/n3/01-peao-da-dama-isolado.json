@@ -1,0 +1,355 @@
+{
+  "id": "n3-01-peao-da-dama-isolado",
+  "level": 3,
+  "order": 1,
+  "title": {
+    "pt": "O peão da dama isolado",
+    "en": "The isolated queen's pawn"
+  },
+  "summary": {
+    "pt": "Com o peão isolado em d4 você joga pela atividade e pelo ataque; contra ele, você bloqueia em d5, troca peças e ganha o peão no final.",
+    "en": "With the isolated pawn on d4 you play for activity and attack; against it, you blockade on d5, trade pieces and win the pawn in the endgame."
+  },
+  "minutes": 14,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 4 10",
+      "squares": [
+        "d4",
+        "d5"
+      ],
+      "text": {
+        "pt": "O peão de d4 está isolado: não há peão branco nas colunas c e e para defendê-lo. Só peças podem protegê-lo, e a casa d5, na frente dele, nunca será atacada por um peão branco. Em troca, as brancas têm mais espaço, as colunas c e e para as torres e diagonais livres para os dois bispos. Essa estrutura aparece no Gambito da Dama, na Nimzoíndia, na Caro-Kann e na Siciliana Alapin.",
+        "en": "The d4 pawn is isolated: there is no white pawn on the c- or e-file to defend it. Only pieces can protect it, and the d5 square in front of it will never be attacked by a white pawn. In return, White has more space, the c- and e-files for the rooks and open diagonals for both bishops. This structure arises from the Queen's Gambit, the Nimzo-Indian, the Caro-Kann and the Alapin Sicilian."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 4 10",
+      "answer": [
+        "c5",
+        "e5"
+      ],
+      "text": {
+        "pt": "O peão isolado também trabalha: ele apoia dois postos avançados para os cavalos brancos. Toque nas duas casas que o peão de d4 controla.",
+        "en": "The isolated pawn also does a job: it supports two outposts for White's knights. Tap the two squares the d4 pawn controls."
+      },
+      "explain": {
+        "pt": "A casa e5 é a mais importante. Um cavalo em e5 olha para f7 e d7 e abre caminho para a dama e a torre irem à ala do rei.",
+        "en": "The e5 square matters most. A knight on e5 eyes f7 and d7 and clears the way for the queen and a rook to reach the kingside."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r2q1rk1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 b - - 3 13",
+      "arrows": [
+        "d3h7",
+        "c1g5",
+        "f3e5"
+      ],
+      "squares": [
+        "h7"
+      ],
+      "text": {
+        "pt": "O plano de quem tem o peão isolado: manter as peças no tabuleiro e atacar. A bateria de bispo em c2 e dama em d3 mira h7. O bispo vai a g5 para incomodar o cavalo de f6, que é o defensor de h7. O cavalo sonha com e5. Aqui as pretas já precisam jogar [g6], porque a ameaça é real.",
+        "en": "The plan for the side with the isolated pawn: keep pieces on the board and attack. The battery of bishop on c2 and queen on d3 aims at h7. The bishop goes to g5 to bother the f6 knight, the defender of h7. The knight dreams of e5. Here Black already has to play [g6], because the threat is real."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2rq1rk1/1b2bppp/p1n1pn2/1p4B1/3P4/2NQ1N2/PPB2PPP/R3R1K1 w - - 4 14",
+      "solutions": [
+        "Bxf6"
+      ],
+      "text": {
+        "pt": "As pretas desenvolveram a torre e esqueceram a bateria. Castigue.",
+        "en": "Black developed the rook and forgot about the battery. Punish it."
+      },
+      "hint": {
+        "pt": "Qual peça preta defende h7? Elimine-a.",
+        "en": "Which black piece defends h7? Remove it."
+      },
+      "explain": {
+        "pt": "Depois de [Bxf6], retomar com o bispo ou com o peão permite [Qxh7#]. As pretas precisam jogar [g6] e ficam com uma peça a menos.",
+        "en": "After [Bxf6], recapturing with the bishop or the pawn allows [Qxh7#]. Black has to play [g6] and remains a piece down."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "2rq1rk1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 4 14",
+      "arrows": [
+        "d4d5"
+      ],
+      "text": {
+        "pt": "A segunda arma é a ruptura [d5]. Quando as suas peças estão mais ativas, avançar o peão isolado abre a coluna e e as diagonais de uma vez, e a fraqueza desaparece numa troca. A regra prática: se as pretas não controlam d5 com peças suficientes, calcule [d5] em todo lance. Aqui as pretas acabaram de jogar a torre para c8 em vez de [g6].",
+        "en": "The second weapon is the [d5] break. When your pieces are more active, pushing the isolated pawn opens the e-file and the diagonals at once, and the weakness disappears in a trade. The practical rule: if Black does not control d5 with enough pieces, calculate [d5] on every move. Here Black has just played the rook to c8 instead of [g6]."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2rq1rk1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 4 14",
+      "moves": [
+        "d5",
+        "exd5",
+        "Bg5",
+        "g6",
+        "Rxe7",
+        "Qxe7",
+        "Nxd5"
+      ],
+      "text": {
+        "pt": "Jogue a ruptura e continue o ataque. São quatro lances seus.",
+        "en": "Play the break and keep the attack going. Four moves of yours."
+      },
+      "hint": {
+        "pt": "Depois da ruptura, ameace mate em h7 com o bispo. Em seguida, o defensor do cavalo de f6 está na coluna da sua torre.",
+        "en": "After the break, threaten mate on h7 with the bishop. Then notice that the defender of the f6 knight sits on your rook's file."
+      },
+      "explain": {
+        "pt": "O cavalo de f6 está cravado e atacado duas vezes. As brancas recuperam o material com juros. Repare que tudo começou com o peão isolado avançando.",
+        "en": "The f6 knight is pinned and attacked twice. White wins the material back with interest. Notice that it all started with the isolated pawn moving forward."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "3r2k1/pp3pp1/4p2p/3n4/3P4/1P4P1/P2B1P1P/3R2K1 b - - 0 1",
+      "squares": [
+        "d5",
+        "d4"
+      ],
+      "arrows": [
+        "d8d4"
+      ],
+      "text": {
+        "pt": "Agora o outro lado. Contra o peão isolado o plano tem três partes: bloquear o peão com uma peça em d5, de preferência um cavalo; trocar peças menores e damas para acabar com o ataque; e, no final, cercar o peão. Neste final o cavalo de d5 não pode ser expulso, o bispo branco está preso à defesa de d4 e o rei preto vai entrar pelas casas brancas.",
+        "en": "Now the other side. Against the isolated pawn the plan has three parts: blockade the pawn with a piece on d5, ideally a knight; trade minor pieces and queens to kill the attack; and, in the endgame, surround the pawn. In this ending the d5 knight cannot be driven away, White's bishop is tied to defending d4 and the black king will walk in on the light squares."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bqr1k1/pp2bpp1/2n2n1p/3p4/3N4/2N1B1P1/PP2PPBP/R2Q1RK1 w - - 2 12",
+      "answer": [
+        "d4"
+      ],
+      "text": {
+        "pt": "Defesa Tarrasch: agora são as pretas que têm o peão isolado. Toque na casa de bloqueio das brancas.",
+        "en": "Tarrasch Defence: now Black is the one with the isolated pawn. Tap White's blockading square."
+      },
+      "explain": {
+        "pt": "A casa d4, na frente do peão. O cavalo ali não pode ser atacado por peões, e o bispo de g2 pressiona d5 por trás dele.",
+        "en": "The d4 square, in front of the pawn. The knight there cannot be attacked by pawns, and the g2 bishop presses on d5 from behind it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqr1k1/pp2bpp1/2n2n1p/3p4/3N4/2N1B1P1/PP2PPBP/R2Q1RK1 w - - 2 12",
+      "text": {
+        "pt": "As brancas jogam contra o peão isolado de d5. Qual política de trocas combina com a posição?",
+        "en": "White is playing against the isolated d5 pawn. Which trading policy fits the position?"
+      },
+      "options": [
+        {
+          "pt": "Evitar todas as trocas para manter a tensão",
+          "en": "Avoid all trades to keep the tension"
+        },
+        {
+          "pt": "Trocar peças menores, porque cada troca reduz a atividade das pretas e deixa o peão mais fraco",
+          "en": "Trade minor pieces, because each trade reduces Black's activity and leaves the pawn weaker"
+        },
+        {
+          "pt": "Trocar o peão de e2 pelo de d5 o quanto antes",
+          "en": "Trade the e2 pawn for the d5 pawn as soon as possible"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A atividade das peças é a compensação pelo peão isolado. Com menos peças menores, sobra só a fraqueza. Trocar o próprio peão isolado seria fazer um favor às pretas.",
+        "en": "Piece activity is the compensation for the isolated pawn. With fewer minor pieces, only the weakness remains. Trading off the isolated pawn itself would be doing Black a favour."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3r2k1/pp3pp1/4pb1p/5n2/N2P4/5N2/PP3PPP/3R1K2 b - - 0 1",
+      "solutions": [
+        "Nxd4"
+      ],
+      "text": {
+        "pt": "No final, conte atacantes e defensores de d4. Jogue pelas pretas.",
+        "en": "In the endgame, count the attackers and defenders of d4. Play for Black."
+      },
+      "hint": {
+        "pt": "Três peças pretas atacam d4. Quantas peças brancas defendem?",
+        "en": "Three black pieces attack d4. How many white pieces defend it?"
+      },
+      "explain": {
+        "pt": "Cavalo, bispo e torre atacam d4; só o cavalo de f3 e a torre defendem. O peão cai. No final, o peão isolado precisa de uma peça de guarda para cada atacante.",
+        "en": "Knight, bishop and rook attack d4; only the f3 knight and the rook defend it. The pawn falls. In the endgame the isolated pawn needs one guard for every attacker."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem o peão isolado, ainda não tem ataque, e o adversário oferece a troca de damas. Em geral, o que fazer?",
+        "en": "You have the isolated pawn, no attack yet, and your opponent offers a queen trade. In general, what should you do?"
+      },
+      "options": [
+        {
+          "pt": "Aceitar: com menos peças o peão fica mais fácil de defender",
+          "en": "Accept: with fewer pieces the pawn is easier to defend"
+        },
+        {
+          "pt": "Aceitar só se der para trocar as torres também",
+          "en": "Accept only if you can trade the rooks too"
+        },
+        {
+          "pt": "Recusar, se for possível: cada troca aproxima o final, onde o peão é só uma fraqueza",
+          "en": "Decline if you can: each trade brings the endgame closer, where the pawn is just a weakness"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O erro mais comum com o peão isolado é trocar peças sem necessidade. O meio-jogo é seu; o final é do adversário.",
+        "en": "The most common mistake with the isolated pawn is trading pieces without need. The middlegame is yours; the endgame is your opponent's."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "r1b2rk1/pp2bppp/2nqpn2/8/3P4/P1NB1N2/1P3PPP/R1BQR1K1 b - - 0 11",
+      "answer": [
+        "d5"
+      ],
+      "text": {
+        "pt": "Siciliana Alapin com peão isolado. Você joga de pretas. Toque na casa onde quer instalar um cavalo bloqueador.",
+        "en": "Alapin Sicilian with an isolated pawn. You are Black. Tap the square where you want to settle a blockading knight."
+      },
+      "explain": {
+        "pt": "A casa d5: nenhum peão branco pode atacá-la, e dali o cavalo fecha a coluna d e trava o peão.",
+        "en": "The d5 square: no white pawn can attack it, and from there the knight closes the d-file and stops the pawn."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2rq1rk1/pb2bppp/1pn1pn2/6B1/3P4/P1NQ1N2/1PB2PPP/R3R1K1 b - - 5 14",
+      "solutions": [
+        "g6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas contra a bateria. Só um lance segura a posição.",
+        "en": "You are Black, facing the battery. Only one move holds the position."
+      },
+      "hint": {
+        "pt": "A ameaça é capturar em f6 e dar mate em h7. Feche a diagonal.",
+        "en": "The threat is to capture on f6 and mate on h7. Close the diagonal."
+      },
+      "explain": {
+        "pt": "[g6] fecha a diagonal do bispo de c2. Qualquer outro lance perde material para [Bxf6], com a ameaça [Qxh7#].",
+        "en": "[g6] closes the diagonal of the c2 bishop. Any other move loses material to [Bxf6], with the threat of [Qxh7#]."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2rq1rk1/pb1n1ppp/1p2pn2/6B1/1bBP4/2N2N2/PP3PPP/2RQR1K1 w - - 6 13",
+      "arrows": [
+        "c4d3",
+        "f3e5"
+      ],
+      "text": {
+        "pt": "Nimzoíndia: as brancas têm o peão isolado e todas as peças no tabuleiro. Qual plano combina com a estrutura?",
+        "en": "Nimzo-Indian: White has the isolated pawn and all the pieces on the board. Which plan fits the structure?"
+      },
+      "options": [
+        {
+          "pt": "Trocar damas e levar o rei ao centro",
+          "en": "Trade queens and bring the king to the centre"
+        },
+        {
+          "pt": "Avançar os peões da ala da dama com b4 e a4",
+          "en": "Push the queenside pawns with b4 and a4"
+        },
+        {
+          "pt": "Bispo em d3, cavalo em e5 e peças pesadas para a ala do rei, de olho na ruptura em d5",
+          "en": "Bishop to d3, knight to e5 and heavy pieces toward the kingside, with an eye on the d5 break"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O peão isolado pede atividade. As peças vão para a ala do rei, e a ruptura em d5 fica na manga para quando as pretas perderem o controle dessa casa.",
+        "en": "The isolated pawn calls for activity. The pieces head for the kingside, and the d5 break stays in reserve for when Black loses control of that square."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "3r2k1/pp2bpp1/5n1p/3p4/8/2N1PB1P/PP3PP1/3R2K1 w - - 0 1",
+      "answer": [
+        "c3",
+        "f3",
+        "d1"
+      ],
+      "text": {
+        "pt": "As pretas têm o peão isolado e o final chegou. Toque em todas as peças brancas que atacam d5.",
+        "en": "Black has the isolated pawn and the endgame has arrived. Tap every white piece that attacks d5."
+      },
+      "explain": {
+        "pt": "Cavalo, bispo e torre: três atacantes. As pretas defendem só com o cavalo e a torre, porque o bispo de e7 anda pelas casas pretas. O peão cai depois de [Bxd5].",
+        "en": "Knight, bishop and rook: three attackers. Black defends only with the knight and the rook, because the e7 bishop runs on dark squares. The pawn falls after [Bxd5]."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3r2k1/pp3pp1/4p2p/3n4/3P4/1P4P1/P2B1P1P/3R2K1 b - - 0 1",
+      "text": {
+        "pt": "Quem está melhor neste final, e por quê?",
+        "en": "Who is better in this endgame, and why?"
+      },
+      "options": [
+        {
+          "pt": "As pretas: o cavalo bloqueia em d5 e o bispo branco fica passivo, defendendo d4",
+          "en": "Black: the knight blockades on d5 and White's bishop is passive, defending d4"
+        },
+        {
+          "pt": "As brancas: bispo vale mais que cavalo em posição aberta",
+          "en": "White: a bishop is worth more than a knight in an open position"
+        },
+        {
+          "pt": "As brancas: o peão de d4 tem mais espaço e vai avançar",
+          "en": "White: the d4 pawn has more space and will advance"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O peão de d4 está em casa preta, a cor do bispo, e não avança porque d5 está bloqueada. O cavalo domina e as pretas jogam sem risco.",
+        "en": "The d4 pawn stands on a dark square, the colour of the bishop, and cannot advance because d5 is blockaded. The knight dominates and Black plays without risk."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quando a ruptura d4-d5 costuma funcionar para quem tem o peão isolado?",
+        "en": "When does the d4-d5 break usually work for the side with the isolated pawn?"
+      },
+      "options": [
+        {
+          "pt": "Sempre que o peão estiver defendido",
+          "en": "Whenever the pawn is defended"
+        },
+        {
+          "pt": "Quando as peças estão mais ativas que as do adversário e ele não controla d5 o bastante",
+          "en": "When your pieces are more active than your opponent's and they do not control d5 enough"
+        },
+        {
+          "pt": "Só no final, com poucas peças",
+          "en": "Only in the endgame, with few pieces left"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A ruptura abre linhas. Linhas abertas favorecem quem tem as peças mais ativas, e isso acontece no meio-jogo.",
+        "en": "The break opens lines. Open lines favour the side with the more active pieces, and that happens in the middlegame."
+      }
+    }
+  ]
+}

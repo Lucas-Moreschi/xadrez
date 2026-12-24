@@ -1,0 +1,266 @@
+{
+  "id": "n1-02-cravada",
+  "level": 1,
+  "order": 2,
+  "title": { "pt": "A cravada", "en": "The pin" },
+  "summary": {
+    "pt": "Uma peça cravada não pode sair do lugar, porque atrás dela há uma peça mais valiosa. Ataque-a de novo e ela cai.",
+    "en": "A pinned piece cannot leave its square, because a more valuable piece stands behind it. Attack it again and it falls."
+  },
+  "minutes": 10,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4k3/8/2n5/1B6/8/8/8/4K3",
+      "arrows": ["b5e8"],
+      "squares": ["c6"],
+      "text": {
+        "pt": "Cravada é quando uma peça não pode sair do lugar porque atrás dela, na mesma linha, está uma peça mais valiosa. Aqui o bispo de b5 mira o rei preto, e o cavalo de c6 está no meio. Se o cavalo saísse, o rei ficaria em xeque, o que é proibido. O cavalo está cravado. Só bispo, torre e dama conseguem cravar, porque atacam em linha.",
+        "en": "A pin is when a piece cannot leave its square because a more valuable piece stands behind it on the same line. Here the bishop on b5 aims at the black king, and the knight on c6 is in between. If the knight moved, the king would be in check, which is not allowed. The knight is pinned. Only bishops, rooks and queens can pin, because they attack along lines."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "4k3/ppp2ppp/8/4n3/5b2/8/PPP2PPP/4R1K1 w - - 0 1",
+      "answer": ["e5"],
+      "text": {
+        "pt": "Uma das peças pretas está cravada pela torre branca. Toque nela.",
+        "en": "One of the black pieces is pinned by the white rook. Tap it."
+      },
+      "explain": {
+        "pt": "O cavalo de e5 está entre a torre de e1 e o rei de e8. Ele não pode se mover. O bispo de f4 não está na coluna e, então está livre.",
+        "en": "The knight on e5 stands between the rook on e1 and the king on e8. It cannot move. The bishop on f4 is not on the e-file, so it is free."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r3k3/ppp2ppp/3p4/4n3/8/8/PPP2PPP/2B1R1K1 w - - 0 1",
+      "arrows": ["e1e8", "f2f4"],
+      "squares": ["e5"],
+      "text": {
+        "pt": "A cravada no rei se chama cravada absoluta: mover a peça cravada é ilegal. Como ela não pode fugir, a receita é simples: ataque a peça cravada mais uma vez. O melhor atacante é o peão, porque vale menos que qualquer peça. Não adianta a peça cravada estar defendida: o peão a captura assim mesmo.",
+        "en": "A pin against the king is called an absolute pin: moving the pinned piece is illegal. Since it cannot run away, the recipe is simple: attack the pinned piece once more. The best attacker is a pawn, because it is worth less than any piece. It does not help that the pinned piece is defended: the pawn takes it anyway."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r3k3/ppp2ppp/3p4/4n3/8/8/PPP2PPP/2B1R1K1 w - - 0 1",
+      "solutions": ["f4"],
+      "text": {
+        "pt": "O cavalo de e5 está cravado e defendido pelo peão de d6. Ataque-o com um peão.",
+        "en": "The knight on e5 is pinned and defended by the d6 pawn. Attack it with a pawn."
+      },
+      "wrong": {
+        "Rxe5+": {
+          "pt": "O peão de d6 recaptura. Você trocaria uma torre por um cavalo.",
+          "en": "The d6 pawn takes back. You would give a rook for a knight."
+        }
+      },
+      "explain": {
+        "pt": "O cavalo não pode sair de e5. No próximo lance o peão o captura, e as brancas ganham um cavalo em troca de um peão.",
+        "en": "The knight cannot leave e5. Next move the pawn captures it, and White wins a knight for a pawn."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "3qk3/8/5n2/6B1/8/8/8/4K3",
+      "arrows": ["g5d8"],
+      "squares": ["f6"],
+      "text": {
+        "pt": "Quando atrás da peça cravada está a dama ou uma torre, e não o rei, a cravada é relativa. O cavalo de f6 pode se mover, o lance é legal. Mas aí o bispo captura a dama. Na prática o cavalo também está preso.",
+        "en": "When the piece behind is the queen or a rook, not the king, the pin is relative. The knight on f6 may move, the move is legal. But then the bishop captures the queen. In practice the knight is stuck too."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3qk3/ppp2ppp/5n2/6B1/8/8/PPP2PPP/4K3 b - - 0 1",
+      "orientation": "w",
+      "arrows": ["g5d8"],
+      "text": {
+        "pt": "As pretas jogam o cavalo de f6 para e4. O que acontece?",
+        "en": "Black moves the knight from f6 to e4. What happens?"
+      },
+      "options": [
+        { "pt": "O lance é ilegal", "en": "The move is illegal" },
+        { "pt": "O bispo captura a dama em d8", "en": "The bishop captures the queen on d8" },
+        { "pt": "Nada, o cavalo estava livre", "en": "Nothing, the knight was free" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A cravada é relativa: o lance é permitido, mas custa a dama. A cravada absoluta, no rei, proíbe o lance. A relativa, na dama ou na torre, só o torna ruim.",
+        "en": "The pin is relative: the move is allowed, but it costs the queen. An absolute pin, against the king, forbids the move. A relative pin, against the queen or a rook, only makes it bad."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/6pp/8/3q4/8/8/PPB3PP/5RK1 w - - 0 1",
+      "solutions": ["Bb3"],
+      "text": {
+        "pt": "A cravada também ganha a peça cravada quando ela vale mais que o atacante. A dama e o rei pretos estão na mesma diagonal. Crave a dama.",
+        "en": "A pin also wins the pinned piece when it is worth more than the attacker. The black queen and king are on the same diagonal. Pin the queen."
+      },
+      "hint": {
+        "pt": "O bispo precisa entrar na diagonal da dama e do rei em uma casa protegida por um peão.",
+        "en": "The bishop must step onto the diagonal of the queen and king, on a square protected by a pawn."
+      },
+      "explain": {
+        "pt": "A dama não pode sair da diagonal, porque o rei ficaria em xeque. Ela só pode capturar o bispo, e o peão de a2 recaptura. As brancas ganham a dama por um bispo. Rei e dama na mesma linha: procure a cravada.",
+        "en": "The queen cannot leave the diagonal, because the king would be in check. All it can do is capture the bishop, and the a2 pawn takes back. White wins the queen for a bishop. King and queen on the same line: look for the pin."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r5k1/5ppp/5n2/8/8/8/1B3P1P/6RK w - - 0 1",
+      "solutions": ["Bxf6"],
+      "text": {
+        "pt": "O cavalo de f6 parece defendido pelo peão de g7. Olhe de novo: a torre de g1 crava esse peão no rei. Aproveite.",
+        "en": "The knight on f6 looks defended by the g7 pawn. Look again: the rook on g1 pins that pawn to the king. Take advantage."
+      },
+      "explain": {
+        "pt": "O peão de g7 não pode capturar em f6, porque abriria a coluna g e deixaria o rei em xeque. Uma peça cravada não defende nada. As brancas ganham um cavalo de graça.",
+        "en": "The g7 pawn cannot capture on f6, because that would open the g-file and leave the king in check. A pinned piece defends nothing. White wins a knight for free."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3k3/pppp1ppp/8/4b3/8/8/PPP2PPP/1N1R2K1 w - - 0 1",
+      "moves": ["Re1", "d6", "f4"],
+      "text": {
+        "pt": "Dois lances: primeiro crave o bispo no rei, depois ataque-o com um peão.",
+        "en": "Two moves: first pin the bishop to the king, then attack it with a pawn."
+      },
+      "hint": {
+        "pt": "A torre vai para a coluna do rei preto.",
+        "en": "The rook goes to the black king's file."
+      },
+      "explain": {
+        "pt": "O bispo ficou preso na coluna e. As pretas o defenderam com um peão, mas contra ataque de peão a defesa não adianta: o bispo cai em troca de um peão.",
+        "en": "The bishop got stuck on the e-file. Black defended it with a pawn, but against a pawn attack a defender does not help: the bishop falls for a pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quais peças conseguem cravar?",
+        "en": "Which pieces can pin?"
+      },
+      "options": [
+        { "pt": "Qualquer peça", "en": "Any piece" },
+        { "pt": "Só a dama", "en": "Only the queen" },
+        { "pt": "Bispo, torre e dama, que atacam em linha", "en": "Bishop, rook and queen, which attack along lines" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A cravada precisa de uma linha: atacante, peça cravada e peça valiosa atrás. Cavalo, peão e rei não atacam em linha, então não cravam.",
+        "en": "A pin needs a line: attacker, pinned piece and valuable piece behind. Knights, pawns and kings do not attack along lines, so they cannot pin."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["pin"],
+      "rating": [600, 1100],
+      "count": 5,
+      "text": {
+        "pt": "Problemas de partidas reais. Em todos há uma cravada: às vezes você crava, às vezes aproveita uma peça que já está cravada.",
+        "en": "Puzzles from real games. Each one has a pin: sometimes you create it, sometimes you exploit a piece that is already pinned."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "6k1/pp3rpp/2n5/8/2B5/8/PP3PPP/6K1 w - - 0 1",
+      "answer": ["f7"],
+      "text": {
+        "pt": "Toque na peça preta que está cravada.",
+        "en": "Tap the black piece that is pinned."
+      },
+      "explain": {
+        "pt": "A torre de f7 está entre o bispo de c4 e o rei de g8. Ela não pode sair da diagonal.",
+        "en": "The rook on f7 stands between the bishop on c4 and the king on g8. It cannot leave the diagonal."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "1n1k4/ppp2ppp/3b4/8/4P3/8/PPP2PPP/3R2K1 w - - 0 1",
+      "solutions": ["e5"],
+      "text": {
+        "pt": "O bispo de d6 está cravado pela torre. Ganhe-o.",
+        "en": "The bishop on d6 is pinned by the rook. Win it."
+      },
+      "wrong": {
+        "Rxd6+": {
+          "pt": "O peão de c7 recaptura. Você trocaria uma torre por um bispo.",
+          "en": "The c7 pawn takes back. You would give a rook for a bishop."
+        }
+      },
+      "explain": {
+        "pt": "O peão ataca o bispo cravado, que não pode fugir nem capturar o peão. No próximo lance o peão o toma.",
+        "en": "The pawn attacks the pinned bishop, which can neither run nor take the pawn. Next move the pawn captures it."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r4k2/ppp2ppp/3b4/8/4Q3/8/PPP2PPP/4K3 b - - 0 1",
+      "solutions": ["Re8"],
+      "text": {
+        "pt": "Pretas jogam. A dama e o rei brancos estão na mesma coluna. Crave a dama.",
+        "en": "Black to move. The white queen and king are on the same file. Pin the queen."
+      },
+      "explain": {
+        "pt": "A dama não pode sair da coluna e. O melhor que ela faz é capturar a torre, e o rei recaptura: as pretas ganham a dama por uma torre.",
+        "en": "The queen cannot leave the e-file. The best it can do is take the rook, and the king takes back: Black wins the queen for a rook."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3q2k1/ppp2ppp/8/3n4/8/8/PPP2PPP/3R2K1 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "O cavalo preto de d5 está entre a torre branca e a dama preta. Ele pode se mover?",
+        "en": "The black knight on d5 stands between the white rook and the black queen. Can it move?"
+      },
+      "options": [
+        { "pt": "Não, o lance é ilegal", "en": "No, the move is illegal" },
+        { "pt": "Pode, mas a torre captura a dama", "en": "Yes, but then the rook captures the queen" },
+        { "pt": "Pode, sem nenhum problema", "en": "Yes, with no problem at all" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Atrás do cavalo está a dama, não o rei. É uma cravada relativa: o lance é legal, mas perde a dama.",
+        "en": "Behind the knight is the queen, not the king. It is a relative pin: the move is legal, but it loses the queen."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r5k1/5pp1/6np/8/8/1B4RP/5PP1/6K1 w - - 0 1",
+      "solutions": ["Rxg6"],
+      "text": {
+        "pt": "O cavalo de g6 parece defendido pelo peão de f7. Está mesmo? Jogue o melhor lance.",
+        "en": "The knight on g6 looks defended by the f7 pawn. Is it really? Play the best move."
+      },
+      "explain": {
+        "pt": "O bispo de b3 crava o peão de f7 no rei. Uma peça cravada não defende: a torre captura o cavalo de graça.",
+        "en": "The bishop on b3 pins the f7 pawn to the king. A pinned piece does not defend: the rook takes the knight for free."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Um cavalo preto está cravado no rei e defendido por um peão. Qual é a melhor maneira de ganhá-lo?",
+        "en": "A black knight is pinned to its king and defended by a pawn. What is the best way to win it?"
+      },
+      "options": [
+        { "pt": "Atacá-lo com um peão", "en": "Attack it with a pawn" },
+        { "pt": "Capturá-lo logo com a torre", "en": "Capture it at once with the rook" },
+        { "pt": "Tirar a peça que crava", "en": "Move the pinning piece away" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A peça cravada não foge. Um peão que a ataca vai capturá-la no lance seguinte, e trocar peão por cavalo é ótimo.",
+        "en": "A pinned piece cannot run. A pawn that attacks it will capture it next move, and a pawn for a knight is a great trade."
+      }
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "id": "n1-13-primeiros-lances",
+  "level": 1,
+  "order": 13,
+  "title": { "pt": "Os primeiros lances", "en": "The first moves" },
+  "summary": {
+    "pt": "As ideias por trás dos primeiros lances com o peão do rei (Abertura Italiana) e com o peão da dama (Gambito da Dama), sem decoreba.",
+    "en": "The ideas behind the first moves with the king's pawn (Italian Game) and with the queen's pawn (Queen's Gambit), without memorising."
+  },
+  "minutes": 12,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "squares": ["d4", "e4", "d5", "e5"],
+      "text": {
+        "pt": "A abertura são os primeiros lances da partida, e ela tem três tarefas. Um: ocupar ou atacar o centro, que são as casas d4, e4, d5 e e5. Dois: desenvolver, isto é, tirar cavalos e bispos da fileira de trás. Três: fazer o roque para guardar o rei. Você não precisa decorar lances. Precisa saber qual dessas tarefas cada lance cumpre.",
+        "en": "The opening is the first moves of the game, and it has three jobs. One: occupy or attack the centre, which is the squares d4, e4, d5 and e5. Two: develop, that is, get knights and bishops off the back rank. Three: castle to tuck the king away. You do not need to memorise moves. You need to know which of these jobs each move does."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue os três primeiros lances da Abertura Italiana: [e4] ocupa o centro, [Nf3] desenvolve o cavalo atacando o peão de e5, e [Bc4] desenvolve o bispo.",
+        "en": "Play the first three moves of the Italian Game: [e4] occupies the centre, [Nf3] develops the knight attacking the e5 pawn, and [Bc4] develops the bishop."
+      },
+      "explain": {
+        "pt": "Três lances, três tarefas cumpridas: um peão no centro, duas peças em jogo e o caminho livre para o roque pequeno.",
+        "en": "Three moves, three jobs done: a pawn in the centre, two pieces in play and the way clear for kingside castling."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "orientation": "w",
+      "arrows": ["c4f7"],
+      "text": {
+        "pt": "Por que o bispo vai para c4, e não para outra casa?",
+        "en": "Why does the bishop go to c4, and not to another square?"
+      },
+      "options": [
+        { "pt": "Porque de lá ele defende o peão de e4", "en": "Because from there it defends the e4 pawn" },
+        { "pt": "Porque de lá ele mira a casa f7, o ponto fraco das pretas", "en": "Because from there it aims at f7, Black's weak point" },
+        { "pt": "Porque de lá ele ataca o cavalo de c6", "en": "Because from there it attacks the knight on c6" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O peão de f7 só é defendido pelo rei. O bispo em c4 fica de olho nele e também vigia a casa d5, no centro.",
+        "en": "The f7 pawn is defended only by the king. The bishop on c4 keeps an eye on it and also watches the d5 square, in the centre."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "moves": ["e5", "Nf3", "Nc6", "Bc4", "Bc5"],
+      "verify": "none",
+      "text": {
+        "pt": "Agora de pretas, com a mesma receita: [e5] ocupa o centro, [Nc6] defende o peão atacado e desenvolve, e [Bc5] põe o bispo numa boa diagonal.",
+        "en": "Now as Black, with the same recipe: [e5] occupies the centre, [Nc6] defends the attacked pawn and develops, and [Bc5] puts the bishop on a good diagonal."
+      },
+      "explain": {
+        "pt": "O bispo preto em c5 mira f2, o ponto fraco das brancas, e vigia a casa d4. Os dois lados estão prontos para o roque.",
+        "en": "Black's bishop on c5 aims at f2, White's weak point, and watches the d4 square. Both sides are ready to castle."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "arrows": ["c2c3", "d2d4"],
+      "squares": ["d4"],
+      "text": {
+        "pt": "A briga agora é pela casa d4. As brancas querem pôr um segundo peão no centro, ao lado do de e4. Mas d4 está vigiada três vezes: pelo peão de e5, pelo cavalo de c6 e pelo bispo de c5. Por isso as brancas preparam o avanço com o peão de c3. Assim, quando as pretas capturarem em d4, um peão recaptura e o centro continua de pé.",
+        "en": "The fight now is for the d4 square. White wants a second pawn in the centre, next to the one on e4. But d4 is watched three times: by the e5 pawn, the c6 knight and the c5 bishop. So White prepares the advance with the pawn on c3. Then, when Black captures on d4, a pawn recaptures and the centre stays standing."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "moves": ["c3", "Nf6", "d4", "exd4", "cxd4"],
+      "verify": "none",
+      "text": {
+        "pt": "Monte o centro: prepare com [c3], avance com [d4] e, quando as pretas capturarem, recapture com o peão.",
+        "en": "Build the centre: prepare with [c3], advance with [d4] and, when Black captures, recapture with the pawn."
+      },
+      "explain": {
+        "pt": "Dois peões lado a lado no centro, e o bispo preto de c5 está atacado e precisa se mexer. Nem sempre dá tempo de fazer isso, mas a ideia é esta: preparar o avanço antes de avançar.",
+        "en": "Two pawns side by side in the centre, and Black's bishop on c5 is attacked and has to move. There is not always time for this, but the idea is: prepare the advance before you advance."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "arrows": ["f3g5"],
+      "text": {
+        "pt": "Na mesma posição, um iniciante quer atacar f7 já, levando o cavalo de f3 para g5. O que acontece?",
+        "en": "In the same position, a beginner wants to attack f7 right away, taking the knight from f3 to g5. What happens?"
+      },
+      "options": [
+        { "pt": "As pretas perdem o peão de f7", "en": "Black loses the f7 pawn" },
+        { "pt": "A dama preta captura o cavalo de graça", "en": "The black queen captures the knight for free" },
+        { "pt": "As pretas precisam fazer o roque", "en": "Black has to castle" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A dama preta enxerga g5 pela diagonal. Mexer a mesma peça duas vezes na abertura só vale a pena com um motivo forte. Sem motivo, desenvolva uma peça nova ou faça o roque.",
+        "en": "The black queen sees g5 along the diagonal. Moving the same piece twice in the opening is only worth it for a strong reason. Without one, develop a new piece or castle."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "orientation": "w",
+      "arrows": ["c4d5", "d1d4"],
+      "text": {
+        "pt": "Agora o peão da dama. Depois de [d4] e [d5], o peão de d4 já nasce defendido pela dama, e o jogo costuma ser mais lento. O lance típico é [c4], o Gambito da Dama. O peão de c4 ataca o peão de d5 pelo lado. A ideia é tirar esse peão do centro para depois jogar o peão do rei para e4.",
+        "en": "Now the queen's pawn. After [d4] and [d5], the d4 pawn is defended by the queen from the start, and the game is usually slower. The typical move is [c4], the Queen's Gambit. The c4 pawn attacks the d5 pawn from the side. The idea is to pull that pawn away from the centre and later play the king's pawn to e4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": ["d4", "d5", "c4", "e6", "Nc3"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue o Gambito da Dama: [d4], [c4] e depois [Nc3]. As pretas vão segurar o peão de d5 com o peão de e6.",
+        "en": "Play the Queen's Gambit: [d4], [c4] and then [Nc3]. Black will support the d5 pawn with the pawn on e6."
+      },
+      "explain": {
+        "pt": "O cavalo em c3 é mais uma peça atacando d5. As pretas defenderam com um peão para que, se as brancas capturarem em d5, outro peão ocupe o lugar. Toda a abertura gira em torno dessa casa.",
+        "en": "The knight on c3 is one more piece attacking d5. Black defended with a pawn so that, if White captures on d5, another pawn takes its place. The whole opening turns around that square."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "arrows": ["e2e3", "f1c4"],
+      "text": {
+        "pt": "Gambito é uma abertura que entrega um peão para ganhar tempo ou espaço. O Gambito da Dama tem esse nome, mas não é um gambito de verdade. Se as pretas capturarem em c4, as brancas avançam o peão do rei uma casa, o bispo de f1 passa a atacar c4 e o peão volta. Tentar segurar o peão a mais custa caro, como você vai ver.",
+        "en": "A gambit is an opening that gives up a pawn to gain time or space. The Queen's Gambit has the name, but it is not a real gambit. If Black captures on c4, White advances the king's pawn one square, the bishop on f1 attacks c4 and the pawn comes back. Trying to hold on to the extra pawn is costly, as you are about to see."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "moves": ["e3", "Nf6", "Bxc4"],
+      "verify": "none",
+      "text": {
+        "pt": "Recupere o peão: abra a diagonal do bispo com [e3] e capture em c4.",
+        "en": "Win the pawn back: open the bishop's diagonal with [e3] and capture on c4."
+      },
+      "explain": {
+        "pt": "Material igual de novo. As brancas têm um peão no centro e o bispo já desenvolvido. As pretas não erraram, só não ganharam nada com a captura.",
+        "en": "Material is level again. White has a pawn in the centre and the bishop already developed. Black did nothing wrong, but gained nothing from the capture."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      "solutions": ["Qf3"],
+      "text": {
+        "pt": "Aqui as pretas teimaram em segurar o peão de c4 com o peão de b5. As brancas atacaram esse peão com o peão da torre, houve trocas em b5, e a grande diagonal até a8 ficou aberta. Castigue.",
+        "en": "Here Black stubbornly held on to the c4 pawn with the pawn on b5. White attacked that pawn with the rook pawn, there were trades on b5, and the long diagonal to a8 opened up. Punish it."
+      },
+      "hint": {
+        "pt": "A dama vai para uma casa de onde ataca a torre de a8.",
+        "en": "The queen goes to a square from which it attacks the rook on a8."
+      },
+      "explain": {
+        "pt": "A dama ataca a torre de a8, e a torre não tem para onde fugir. Para não perdê-la, as pretas precisam entregar uma peça. Por isso ninguém tenta segurar o peão do Gambito da Dama.",
+        "en": "The queen attacks the rook on a8, and the rook has nowhere to run. To avoid losing it, Black has to give up a piece. That is why nobody tries to hold on to the Queen's Gambit pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual destes planos é o melhor para os dez primeiros lances de uma partida?",
+        "en": "Which of these plans is the best for the first ten moves of a game?"
+      },
+      "options": [
+        { "pt": "Sair logo com a dama e procurar um mate rápido", "en": "Bring the queen out at once and look for a quick mate" },
+        { "pt": "Avançar os peões das torres para ganhar espaço nas bordas", "en": "Push the rook pawns to gain space on the edges" },
+        { "pt": "Um ou dois peões no centro, cavalos e bispos para fora, roque", "en": "One or two pawns in the centre, knights and bishops out, castle" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Centro, desenvolvimento, roque. A dama que sai cedo vira alvo, e peões na borda não ajudam a controlar o centro.",
+        "en": "Centre, development, castling. A queen that comes out early becomes a target, and pawns on the edge do not help control the centre."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue os três primeiros lances da Abertura Italiana com as brancas: peão do rei, cavalo do rei, bispo do rei.",
+        "en": "Play the first three moves of the Italian Game as White: king's pawn, king's knight, king's bishop."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "arrows": ["f3e5"],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo ataca o seu peão de e5. Qual é a melhor maneira de defendê-lo?",
+        "en": "You are Black. The knight attacks your e5 pawn. What is the best way to defend it?"
+      },
+      "options": [
+        { "pt": "Peão para f6", "en": "Pawn to f6" },
+        { "pt": "Dama para f6", "en": "Queen to f6" },
+        { "pt": "Cavalo para c6", "en": "Knight to c6" },
+        { "pt": "Bispo para d6", "en": "Bishop to d6" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O cavalo em c6 defende o peão e é uma peça desenvolvida. O peão em f6 enfraquece o rei, a dama sai cedo demais e ocupa a casa do cavalo, e o bispo em d6 trava o próprio peão de d7.",
+        "en": "The knight on c6 defends the pawn and is a developed piece. The pawn on f6 weakens the king, the queen comes out too early and takes the knight's square, and the bishop on d6 blocks its own d7 pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R b KQkq - 0 4",
+      "orientation": "w",
+      "arrows": ["c3d4"],
+      "text": {
+        "pt": "Na Abertura Italiana, as brancas acabaram de jogar o peão para c3. Qual é a ideia?",
+        "en": "In the Italian Game, White has just played the pawn to c3. What is the idea?"
+      },
+      "options": [
+        { "pt": "Preparar o avanço do peão para d4 e montar um centro de dois peões", "en": "To prepare the pawn advance to d4 and build a two-pawn centre" },
+        { "pt": "Abrir caminho para a dama dar xeque em a4", "en": "To open the way for the queen to check on a4" },
+        { "pt": "Defender o bispo de c4", "en": "To defend the bishop on c4" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A casa d4 está vigiada por três peças pretas. Com o peão em c3, as brancas podem avançar para d4 e recapturar com peão.",
+        "en": "The d4 square is watched by three black pieces. With the pawn on c3, White can advance to d4 and recapture with a pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "orientation": "w",
+      "arrows": ["c4d5"],
+      "text": {
+        "pt": "No Gambito da Dama, o que o peão de c4 está fazendo?",
+        "en": "In the Queen's Gambit, what is the c4 pawn doing?"
+      },
+      "options": [
+        { "pt": "Defendendo o peão de d4", "en": "Defending the d4 pawn" },
+        { "pt": "Abrindo espaço para o roque grande", "en": "Making room for queenside castling" },
+        { "pt": "Atacando o peão de d5 para tirá-lo do centro", "en": "Attacking the d5 pawn to pull it away from the centre" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O peão de c4 ataca o centro das pretas pelo lado. Se o peão de d5 capturar, ele sai do centro, e as brancas recuperam o peão depois.",
+        "en": "The c4 pawn attacks Black's centre from the side. If the d5 pawn captures, it leaves the centre, and White wins the pawn back later."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkbnr/2p1pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      "solutions": ["Rxa8"],
+      "text": {
+        "pt": "As pretas capturaram em c4, seguraram o peão com b5 e trocaram os peões da coluna a. Elas acabaram de recapturar em b5 com o peão de a6. Castigue.",
+        "en": "Black captured on c4, held the pawn with b5 and traded the a-pawns. Black has just recaptured on b5 with the pawn from a6. Punish it."
+      },
+      "hint": {
+        "pt": "A coluna a ficou aberta. O que a sua torre enxerga?",
+        "en": "The a-file has opened. What can your rook see?"
+      },
+      "explain": {
+        "pt": "A coluna a se abriu e a torre de a8 ficou sem defesa. Segurar o peão do gambito enfraquece a ala da dama das pretas, de um jeito ou de outro.",
+        "en": "The a-file opened and the rook on a8 was left undefended. Holding the gambit pawn weakens Black's queenside, one way or another."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "text": {
+        "pt": "Cada lado desenvolveu um cavalo e um bispo. Qual destes lances das brancas segue as tarefas da abertura?",
+        "en": "Each side has developed a knight and a bishop. Which of these White moves follows the jobs of the opening?"
+      },
+      "options": [
+        { "pt": "Peão da torre para h4", "en": "Rook pawn to h4" },
+        { "pt": "Roque pequeno", "en": "Castle kingside" },
+        { "pt": "Cavalo de f3 para g5", "en": "Knight from f3 to g5" },
+        { "pt": "Bispo de c4 para d5", "en": "Bishop from c4 to d5" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O roque guarda o rei e põe a torre em jogo. O peão em h4 não ajuda o centro, o cavalo em g5 é capturado pela dama, e o bispo em d5 mexe de novo uma peça já desenvolvida.",
+        "en": "Castling tucks the king away and brings the rook into play. The pawn on h4 does not help the centre, the knight on g5 gets captured by the queen, and the bishop to d5 moves an already developed piece again."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que se diz que o Gambito da Dama não é um gambito de verdade?",
+        "en": "Why do people say the Queen's Gambit is not a real gambit?"
+      },
+      "options": [
+        { "pt": "Porque as pretas são obrigadas a capturar o peão", "en": "Because Black is forced to capture the pawn" },
+        { "pt": "Porque o peão de c4 está defendido desde o começo", "en": "Because the c4 pawn is defended from the start" },
+        { "pt": "Porque, se as pretas capturarem, as brancas recuperam o peão sem dificuldade", "en": "Because, if Black captures, White wins the pawn back without difficulty" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Depois da captura em c4, o peão do rei avança, o bispo ataca c4 e o peão volta. Quem tenta segurá-lo se enrola.",
+        "en": "After the capture on c4, the king's pawn advances, the bishop attacks c4 and the pawn comes back. Anyone who tries to hold it gets into trouble."
+      }
+    }
+  ]
+}

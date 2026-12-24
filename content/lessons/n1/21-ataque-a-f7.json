@@ -1,0 +1,235 @@
+{
+  "id": "n1-21-ataque-a-f7",
+  "level": 1,
+  "order": 21,
+  "title": {
+    "pt": "O ponto fraco: f7 e f2",
+    "en": "The weak spot: f7 and f2"
+  },
+  "summary": {
+    "pt": "No começo da partida, f7 e f2 só são protegidas pelo rei. Aprenda a atacar e a defender essas casas.",
+    "en": "At the start of the game, f7 and f2 are protected only by the king. Learn to attack and defend them."
+  },
+  "minutes": 10,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "squares": [
+        "f7",
+        "f2"
+      ],
+      "text": {
+        "pt": "Olhe quem protege cada peão na posição inicial. O de f7 e o de f2 só têm o rei. Por isso muitos ataques rápidos miram ali: se duas peças suas atacam f7 e só o rei defende, a captura costuma ganhar material ou dar mate.",
+        "en": "Look at who protects each pawn in the starting position. The ones on f7 and f2 only have the king. That is why many quick attacks aim there: if two of your pieces attack f7 and only the king defends, capturing usually wins material or gives mate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r2qk2r/ppp2ppp/8/4p3/2Bn4/5Q2/PP1N1PP1/R3K2R w KQkq - 0 15",
+      "solutions": [
+        "Qxf7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O cavalo preto ataca a sua dama. Mas quantas peças suas atacam f7?",
+        "en": "The black knight attacks your queen. But how many of your pieces attack f7?"
+      },
+      "explain": {
+        "pt": "Dama e bispo contra o rei sozinho: a dama captura protegida pelo bispo, e é mate.",
+        "en": "Queen and bishop against the king alone: the queen captures protected by the bishop, and it is mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3k2r/1pp2pp1/p2b3p/2pPN2Q/2P1q3/8/PP3PPP/R5K1 w kq - 0 18",
+      "moves": [
+        "Qxf7+",
+        "Kd8",
+        "Qd7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Aqui o apoio vem do cavalo de e5. Ataque f7 e termine.",
+        "en": "Here the support comes from the knight on e5. Attack f7 and finish."
+      },
+      "explain": {
+        "pt": "O cavalo protege a dama em f7 e depois em d7.",
+        "en": "The knight protects the queen on f7 and then on d7."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+      "text": {
+        "pt": "Você joga de pretas, e as brancas ameaçam mate em f7. Qual lance NÃO defende?",
+        "en": "You play Black, and White threatens mate on f7. Which move does NOT defend?"
+      },
+      "options": [
+        {
+          "pt": "[g6]",
+          "en": "[g6]"
+        },
+        {
+          "pt": "[Qe7]",
+          "en": "[Qe7]"
+        },
+        {
+          "pt": "[Nf6]",
+          "en": "[Nf6]"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "[Nf6] ataca a dama, mas ela captura em f7 e dá mate. Atacar não é defender. Com [g6] ou [Qe7] a ameaça acaba.",
+        "en": "[Nf6] attacks the queen, but it captures on f7 with mate. Attacking is not defending. With [g6] or [Qe7] the threat is over."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 1 4",
+      "solutions": [
+        "Nf6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "As brancas recuaram a dama e ameaçam f7 de novo. Bloqueie desenvolvendo uma peça.",
+        "en": "White pulled the queen back and threatens f7 again. Block it while developing a piece."
+      },
+      "explain": {
+        "pt": "O cavalo tapa a coluna f e entra no jogo. A dama branca saiu cedo e agora só perde tempo.",
+        "en": "The knight blocks the f-file and joins the game. White's queen came out early and now only loses time."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6",
+      "moves": [
+        "Nxf7",
+        "Kxf7",
+        "Qf3+"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Este é o ataque Fegatello, muito comum entre iniciantes. Sacrifique o cavalo em f7 e traga a dama para f3 com xeque.",
+        "en": "This is the Fried Liver attack, very common among beginners. Sacrifice the knight on f7 and bring the queen to f3 with check."
+      },
+      "explain": {
+        "pt": "O rei preto precisa ir para o centro para segurar o cavalo de d5, e as brancas têm um ataque forte. De pretas, evite a posição: em vez de capturar em d5 com o cavalo, jogue o outro cavalo para a5.",
+        "en": "The black king must go to the center to hold the d5 knight, and White has a strong attack. As Black, avoid this position: instead of recapturing on d5 with the knight, play the other knight to a5."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "attackingF2F7"
+      ],
+      "rating": [
+        600,
+        1000
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Problemas em f7 e f2. Conte atacantes e defensores.",
+        "en": "Puzzles on f7 and f2. Count attackers and defenders."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "r2qk2r/3nppb1/p2P2p1/1p6/8/3B1Q2/PPP3Pn/RNB2R1K w kq - 0 15",
+      "solutions": [
+        "Qxf7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O cavalo preto ataca duas peças suas. O que você faz?",
+        "en": "The black knight attacks two of your pieces. What do you do?"
+      },
+      "explain": {
+        "pt": "A dama tem o apoio da torre de f1. Ameaça de mate vale mais do que peça atacada.",
+        "en": "The queen is supported by the rook on f1. Mate matters more than an attacked piece."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1b1k3/pppp1p1p/1b3q2/8/4P3/2N5/PPP2PPP/R2QKB1R b KQq - 1 10",
+      "solutions": [
+        "Qxf2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Faça o mesmo em f2.",
+        "en": "You play Black. Do the same on f2."
+      },
+      "explain": {
+        "pt": "O bispo de b6 protege a dama em f2. O rei branco não tem para onde ir.",
+        "en": "The bishop on b6 protects the queen on f2. The white king has nowhere to go."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r1kb1r/pp3ppp/4P3/3pq3/1n4P1/1P3Q2/P6P/1N2NR1K w k - 0 20",
+      "moves": [
+        "Qxf7+",
+        "Kd8",
+        "Qd7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Use o peão avançado como apoio.",
+        "en": "Use the advanced pawn as support."
+      },
+      "explain": {
+        "pt": "O peão de e6 protege a dama em f7 e em d7.",
+        "en": "The pawn on e6 protects the queen on f7 and on d7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnb2q2/pp5R/2k1N1Q1/3p4/3Pn1p1/8/PPP1PP2/R3KB2 b Q - 0 20",
+      "moves": [
+        "Qxf2+",
+        "Kd1",
+        "Qxf1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. A dama de f8 enxerga longe.",
+        "en": "You play Black. The queen on f8 sees far."
+      },
+      "explain": {
+        "pt": "O cavalo de e4 protege a dama em f2. Depois ela captura em f1 com mate.",
+        "en": "The knight on e4 protects the queen on f2. Then it captures on f1 with mate."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que f7 e f2 são os pontos fracos no início?",
+        "en": "Why are f7 and f2 the weak spots at the start?"
+      },
+      "options": [
+        {
+          "pt": "Ficam no centro do tabuleiro",
+          "en": "They are in the center of the board"
+        },
+        {
+          "pt": "Só o rei as protege",
+          "en": "Only the king protects them"
+        },
+        {
+          "pt": "São casas claras",
+          "en": "They are light squares"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Depois do roque a torre também passa a proteger f7 ou f2. É mais um motivo para rocar cedo.",
+        "en": "After castling the rook also protects f7 or f2. One more reason to castle early."
+      }
+    }
+  ]
+}

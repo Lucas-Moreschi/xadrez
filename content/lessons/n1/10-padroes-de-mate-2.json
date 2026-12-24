@@ -1,0 +1,284 @@
+{
+  "id": "n1-10-padroes-de-mate-2",
+  "level": 1,
+  "order": 10,
+  "title": { "pt": "Padrões de mate 2", "en": "Mating patterns 2" },
+  "summary": {
+    "pt": "Mais quatro desenhos de mate: Anastasia, o mate árabe, o beijo da morte e o mate de Boden.",
+    "en": "Four more mating pictures: Anastasia's mate, the Arabian mate, the kiss of death and Boden's mate."
+  },
+  "minutes": 12,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Mais quatro desenhos de mate para guardar na memória. Em todos eles duas peças trabalham juntas: uma dá o xeque e a outra tira as casas de fuga ou protege quem dá o xeque. Olhe sempre para as duas coisas: quem dá o xeque e por que o rei não escapa.",
+        "en": "Four more mating pictures to keep in your memory. In all of them two pieces work together: one gives the check and the other takes away the escape squares or protects the checking piece. Always look at both things: who gives the check and why the king cannot escape."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "5r2/4Nppk/8/8/8/8/1K6/7R b - - 0 1",
+      "orientation": "w",
+      "arrows": ["h1h7", "e7g8", "e7g6"],
+      "squares": ["g8", "g6"],
+      "text": {
+        "pt": "O mate de Anastasia: torre e cavalo contra um rei na borda. A torre dá xeque pela coluna h. O cavalo em e7 tira as casas g8 e g6, e o peão preto de g7 fecha a outra saída. O rei fica preso na coluna da torre.",
+        "en": "Anastasia's mate: rook and knight against a king on the edge. The rook checks along the h-file. The knight on e7 takes away g8 and g6, and Black's own g7 pawn closes the other exit. The king is stuck on the rook's file."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5r2/4Nppk/8/8/8/8/1K6/3R4 w - - 0 1",
+      "solutions": ["Rh1#"],
+      "verify": "mate",
+      "text": { "pt": "Dê o mate de Anastasia em um lance.", "en": "Deliver Anastasia's mate in one move." },
+      "explain": {
+        "pt": "A torre ataca a coluna h inteira, e o cavalo vigia g8 e g6. O rei não tem casa.",
+        "en": "The rook attacks the whole h-file, and the knight watches g8 and g6. The king has no square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5r1k/4Nppp/8/7Q/8/4R3/8/6K1 w - - 0 1",
+      "moves": ["Qxh7+", "Kxh7", "Rh3#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O peão de h7 atrapalha a torre. Abra a coluna h à força: entregue a dama em h7 e depois dê o mate de Anastasia.",
+        "en": "The h7 pawn is in the rook's way. Open the h-file by force: give up the queen on h7 and then deliver Anastasia's mate."
+      },
+      "hint": {
+        "pt": "A dama captura em h7 com xeque. O rei é obrigado a capturar, e a torre vai para a coluna h.",
+        "en": "The queen captures on h7 with check. The king has to take, and the rook goes to the h-file."
+      },
+      "explain": {
+        "pt": "A dama puxou o rei para h7 e abriu a coluna. Com o cavalo em e7, a torre na coluna h é mate.",
+        "en": "The queen dragged the king to h7 and opened the file. With the knight on e7, the rook on the h-file is mate."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "7k/7R/5N2/8/8/8/8/6K1 b - - 0 1",
+      "orientation": "w",
+      "arrows": ["f6h7", "f6g8"],
+      "squares": ["g8"],
+      "text": {
+        "pt": "O mate árabe: torre e cavalo contra um rei no canto. A torre dá xeque encostada no rei, em h7. O cavalo em f6 protege a torre e tira a casa g8. É um dos mates mais antigos que se conhecem.",
+        "en": "The Arabian mate: rook and knight against a king in the corner. The rook checks right next to the king, on h7. The knight on f6 protects the rook and takes away g8. It is one of the oldest known checkmates."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5bk1/R7/8/8/6N1/8/8/6K1 w - - 0 1",
+      "moves": ["Nf6+", "Kh8", "Rh7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Monte o mate árabe em dois lances: primeiro o cavalo dá xeque e empurra o rei para o canto.",
+        "en": "Set up the Arabian mate in two moves: first the knight checks and drives the king into the corner."
+      },
+      "hint": {
+        "pt": "O cavalo vai para f6 com xeque. Depois a torre desliza pela fileira 7.",
+        "en": "The knight goes to f6 with check. Then the rook slides along the 7th rank."
+      },
+      "explain": {
+        "pt": "O rei só tinha o canto. A torre em h7 está protegida pelo cavalo, e o mesmo cavalo vigia g8.",
+        "en": "The king only had the corner. The rook on h7 is protected by the knight, and the same knight watches g8."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "5rk1/5pQp/8/8/8/8/1B6/6K1 b - - 0 1",
+      "orientation": "w",
+      "arrows": ["b2g7"],
+      "squares": ["g7"],
+      "text": {
+        "pt": "O beijo da morte: a dama dá xeque colada no rei, numa casa protegida por outra peça. O rei não pode capturar a dama, e ela mesma tira quase todas as casas em volta. Aqui o bispo de b2 protege a dama. O apoio pode vir de qualquer peça, até de um peão ou do rei.",
+        "en": "The kiss of death: the queen checks right next to the king, on a square protected by another piece. The king cannot capture the queen, and the queen itself takes away almost every square around it. Here the bishop on b2 protects the queen. The support can come from any piece, even a pawn or the king."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/5ppp/8/8/6Q1/8/1B6/6K1 w - - 0 1",
+      "solutions": ["Qxg7#"],
+      "verify": "mate",
+      "text": { "pt": "Dê o beijo da morte.", "en": "Deliver the kiss of death." },
+      "explain": {
+        "pt": "A dama captura em g7 com o apoio do bispo. O rei não pode capturá-la nem fugir.",
+        "en": "The queen captures on g7 with the bishop's support. The king cannot take it or run away."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "5rk1/5ppp/8/8/6Q1/8/8/6K1 w - - 0 1",
+      "arrows": ["g4g7"],
+      "text": {
+        "pt": "Quase a mesma posição, mas sem o bispo. A dama captura em g7 com xeque. É mate?",
+        "en": "Almost the same position, but without the bishop. The queen captures on g7 with check. Is it mate?"
+      },
+      "options": [
+        { "pt": "Sim, o rei não tem casa de fuga", "en": "Yes, the king has no escape square" },
+        { "pt": "Não, o rei captura a dama", "en": "No, the king captures the queen" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Sem apoio, a dama colada no rei é só uma dama perdida. Antes de dar o xeque, confira qual peça protege a casa.",
+        "en": "Without support, a queen next to the king is just a lost queen. Before giving the check, make sure which piece protects the square."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5p1p/5PpQ/8/8/8/8/6K1 w - - 0 1",
+      "solutions": ["Qg7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Agora o apoio vem de um peão. Dê mate em um lance.",
+        "en": "Now the support comes from a pawn. Checkmate in one move."
+      },
+      "explain": {
+        "pt": "O peão de f6 protege a casa g7. Um peão avançado perto do rei adversário vale muito num ataque.",
+        "en": "The pawn on f6 protects the g7 square. An advanced pawn near the enemy king is worth a lot in an attack."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "2kr4/p2n4/B1p5/8/5B2/8/8/6K1 b - - 0 1",
+      "orientation": "w",
+      "arrows": ["a6c8", "f4b8"],
+      "squares": ["b7", "b8", "c7"],
+      "text": {
+        "pt": "O mate de Boden: dois bispos em diagonais cruzadas. O bispo de a6 dá o xeque e vigia b7. O bispo de f4 tira b8 e c7. A torre e o cavalo das pretas fecham d8 e d7. Acontece muito contra quem fez o roque grande.",
+        "en": "Boden's mate: two bishops on crossing diagonals. The bishop on a6 gives the check and watches b7. The bishop on f4 takes away b8 and c7. Black's own rook and knight close d8 and d7. It happens a lot against a king that castled queenside."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2kr4/pp1n1ppp/2p5/8/5B2/5Q2/4BPPP/6K1 w - - 0 1",
+      "moves": ["Qxc6+", "bxc6", "Ba6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O bispo de e2 quer dar xeque em a6, mas o peão de b7 tapa a diagonal de a6 até o rei. Tire esse peão dali com um sacrifício de dama e dê o mate de Boden.",
+        "en": "The bishop on e2 wants to check on a6, but the b7 pawn blocks the diagonal from a6 to the king. Drag that pawn away with a queen sacrifice and deliver Boden's mate."
+      },
+      "hint": {
+        "pt": "A dama captura em c6 com xeque. O rei não pode ir para b8, então o peão de b7 tem que capturar.",
+        "en": "The queen captures on c6 with check. The king cannot go to b8, so the b7 pawn has to capture."
+      },
+      "explain": {
+        "pt": "O peão saiu de b7, e o bispo em a6 dá xeque sem nada no caminho. Os dois bispos cruzados fazem o resto.",
+        "en": "The pawn left b7, and the bishop on a6 checks with nothing in the way. The two crossing bishops do the rest."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["anastasiaMate", "arabianMate", "bodenMate"],
+      "rating": [600, 1500],
+      "count": 5,
+      "text": {
+        "pt": "Cinco problemas com os mates de Anastasia, árabe e de Boden. Antes de jogar, diga para si mesmo qual é o desenho.",
+        "en": "Five puzzles with Anastasia's, the Arabian and Boden's mates. Before you move, tell yourself which picture it is."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "k7/8/2N5/8/8/8/8/1R4K1 w - - 0 1",
+      "solutions": ["Rb8#"],
+      "verify": "mate",
+      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." },
+      "explain": {
+        "pt": "Mate árabe no outro canto: o cavalo de c6 protege a torre em b8 e tira a casa a7.",
+        "en": "The Arabian mate in the other corner: the knight on c6 protects the rook on b8 and takes away a7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/8/3r4/8/7q/8/4n1PP/5R1K b - - 0 1",
+      "moves": ["Qxh2+", "Kxh2", "Rh6#"],
+      "verify": "mate",
+      "text": { "pt": "Você joga de pretas. Dê mate em dois lances.", "en": "You are Black. Checkmate in two moves." },
+      "hint": {
+        "pt": "O cavalo em e2 já vigia g1 e g3. Falta abrir a coluna h para a torre.",
+        "en": "The knight on e2 already watches g1 and g3. All that is missing is an open h-file for the rook."
+      },
+      "explain": {
+        "pt": "Mate de Anastasia: a dama se entrega em h2, o rei captura, e a torre dá mate pela coluna h.",
+        "en": "Anastasia's mate: the queen gives itself up on h2, the king takes, and the rook mates along the h-file."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "k7/1p6/8/8/8/8/1Q6/1R4K1 w - - 0 1",
+      "solutions": ["Qxb7#"],
+      "verify": "mate",
+      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." },
+      "explain": {
+        "pt": "Beijo da morte: a dama captura em b7 colada no rei, com o apoio da torre de b1.",
+        "en": "The kiss of death: the queen captures on b7 right next to the king, supported by the rook on b1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/4bppp/5q2/5b2/8/2P5/PP1N4/2KR4 b - - 0 1",
+      "moves": ["Qxc3+", "bxc3", "Ba3#"],
+      "verify": "mate",
+      "text": { "pt": "Você joga de pretas. Dê mate em dois lances.", "en": "You are Black. Checkmate in two moves." },
+      "hint": {
+        "pt": "O bispo de f5 já vigia b1 e c2. Falta tirar o peão de b2, que tapa a diagonal de a3 até o rei.",
+        "en": "The bishop on f5 already watches b1 and c2. All that is missing is to remove the b2 pawn, which blocks the diagonal from a3 to the king."
+      },
+      "explain": {
+        "pt": "Mate de Boden: a dama tira o peão de b2 do caminho, e os bispos de a3 e f5 dão mate em diagonais cruzadas.",
+        "en": "Boden's mate: the queen drags the b2 pawn out of the way, and the bishops on a3 and f5 mate on crossing diagonals."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/8/8/6n1/8/8/r7/5BK1 b - - 0 1",
+      "moves": ["Nf3+", "Kh1", "Rh2#"],
+      "verify": "mate",
+      "text": { "pt": "Você joga de pretas. Dê mate em dois lances.", "en": "You are Black. Checkmate in two moves." },
+      "explain": {
+        "pt": "Mate árabe: o cavalo empurra o rei para o canto, e a torre dá mate em h2 protegida pelo cavalo.",
+        "en": "The Arabian mate: the knight drives the king into the corner, and the rook mates on h2 protected by the knight."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "k7/1p6/8/8/8/8/1Q6/6K1 w - - 0 1",
+      "arrows": ["b2b7"],
+      "text": {
+        "pt": "A dama branca pode capturar em b7 com xeque. O que acontece?",
+        "en": "The white queen can capture on b7 with check. What happens?"
+      },
+      "options": [
+        { "pt": "É mate, a dama está colada no rei", "en": "It is mate, the queen is right next to the king" },
+        { "pt": "O rei foge para a7", "en": "The king escapes to a7" },
+        { "pt": "O rei captura a dama, porque nada a protege", "en": "The king captures the queen, because nothing protects it" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O beijo da morte precisa de uma segunda peça protegendo a dama. Sozinha, ela é capturada pelo rei.",
+        "en": "The kiss of death needs a second piece protecting the queen. On its own, it gets captured by the king."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Em qual desses mates uma torre dá xeque pela coluna da borda enquanto um cavalo tira as duas casas de fuga ao lado?",
+        "en": "In which of these mates does a rook check along the edge file while a knight takes away the two escape squares beside it?"
+      },
+      "options": [
+        { "pt": "Mate de Boden", "en": "Boden's mate" },
+        { "pt": "Mate de Anastasia", "en": "Anastasia's mate" },
+        { "pt": "Beijo da morte", "en": "Kiss of death" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Anastasia: torre na coluna da borda e cavalo vigiando as casas de fuga. Boden usa dois bispos, e o beijo da morte usa a dama colada no rei.",
+        "en": "Anastasia: rook on the edge file and knight watching the escape squares. Boden's uses two bishops, and the kiss of death uses the queen next to the king."
+      }
+    }
+  ]
+}

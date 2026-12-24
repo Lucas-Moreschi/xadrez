@@ -1,0 +1,284 @@
+{
+  "id": "n3-10-presente-grego",
+  "level": 3,
+  "order": 10,
+  "title": { "pt": "O presente grego", "en": "The Greek gift" },
+  "summary": {
+    "pt": "O sacrifício do bispo em h7: as condições para funcionar, as três fugas do rei e os sacrifícios parentes em g7 e f7.",
+    "en": "The bishop sacrifice on h7: the conditions that make it work, the king's three retreats, and the related sacrifices on g7 and f7."
+  },
+  "minutes": 16,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbq1rk1/ppp1nppp/4p3/4P3/2pP4/3B1N2/P1PB1PPP/R2QK2R w KQ - 0 10",
+      "arrows": ["d3h7", "f3g5", "d1h5"],
+      "squares": ["f6"],
+      "text": {
+        "pt": "O presente grego é o sacrifício [Bxh7+], seguido de [Ng5+] e da dama em h5. Confira quatro condições: o cavalo chega a g5 e não pode ser capturado ali; a dama chega a h5; nenhuma peça preta consegue defender h7 (um cavalo em f6, um bispo em f5); e a casa f6 está controlada, quase sempre pelo peão de e5. Aqui estão todas presentes.",
+        "en": "The Greek gift is the sacrifice [Bxh7+], followed by [Ng5+] and the queen coming to h5. Check four conditions: the knight reaches g5 and cannot be captured there; the queen reaches h5; no black piece can defend h7 (a knight on f6, a bishop on f5); and f6 is under control, nearly always by the e5 pawn. Here all of them hold."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "rnbq1rk1/ppp1nppp/4p3/4P3/2pP4/3B1N2/P1PB1PPP/R2QK2R w KQ - 0 10",
+      "answer": ["g5", "h5"],
+      "text": {
+        "pt": "Toque nas duas casas de onde o cavalo e a dama vão atacar depois do sacrifício em h7.",
+        "en": "Tap the two squares from which the knight and the queen will attack after the sacrifice on h7."
+      },
+      "explain": {
+        "pt": "O cavalo em g5 ataca h7 e f7, e a dama em h5 ameaça mate em h7. Antes de sacrificar, veja se as peças pretas alcançam essas duas casas.",
+        "en": "The knight on g5 attacks h7 and f7, and the queen on h5 threatens mate on h7. Before sacrificing, check whether Black's pieces can reach those two squares."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbq1rk1/ppp1nppp/4p3/4P3/2pP4/3B1N2/P1PB1PPP/R2QK2R w KQ - 0 10",
+      "moves": ["Bxh7+", "Kxh7", "Ng5+"],
+      "text": {
+        "pt": "As pretas acabam de capturar um peão em c4 e deixaram o bispo de d3 apontando para h7. Jogue o sacrifício e o lance seguinte.",
+        "en": "Black has just taken a pawn on c4 and left the d3 bishop aiming at h7. Play the sacrifice and the follow-up."
+      },
+      "explain": {
+        "pt": "Agora o rei tem três fugas: g8, g6 e h6. Cada uma pede uma resposta diferente, e você precisa conhecer as três antes de entregar o bispo. Se as pretas recusam com o rei em h8, o bispo recua e você ficou com um peão a mais e o roque preto destruído.",
+        "en": "Now the king has three retreats: g8, g6 and h6. Each needs a different answer, and you must know all three before giving up the bishop. If Black declines with the king to h8, the bishop retreats and you are a pawn up with Black's castled position wrecked."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbq1rk1/ppp1npp1/4p3/4P1N1/2pP4/8/P1PB1PPP/R2QK2R w KQ - 2 12",
+      "solutions": ["Qh5"],
+      "text": {
+        "pt": "Primeira fuga: o rei voltou para g8. Qual é o lance?",
+        "en": "First retreat: the king went back to g8. What is the move?"
+      },
+      "explain": {
+        "pt": "A dama ameaça mate em h7. As pretas só evitam o mate imediato com [Re8], abrindo f8 para o rei, e aí entra [Qxf7+] com ataque decisivo. Note que nenhuma peça preta consegue cobrir h7.",
+        "en": "The queen threatens mate on h7. Black can only avoid immediate mate with [Re8], clearing f8 for the king, and then [Qxf7+] comes in with a decisive attack. Note that no black piece can cover h7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqr1k1/pp1n1pp1/2n1p3/2ppP1NQ/3P4/2P5/PP3PPP/RNB2RK1 w - - 0 1",
+      "moves": ["Qxf7+", "Kh8", "Qh5+", "Kg8", "Qh7+", "Kf8", "Qh8+", "Ke7", "Qxg7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O final clássico depois de [Re8]. A ordem importa: primeiro a dama captura em f7, depois volta para a coluna h. Dê mate em cinco lances.",
+        "en": "The classic finish after [Re8]. The order matters: first the queen takes on f7, then she returns to the h-file. Mate in five."
+      },
+      "hint": {
+        "pt": "Comece capturando em f7 com xeque. Sem o peão de f7, a sétima fileira fica aberta para o lance final.",
+        "en": "Start by taking on f7 with check. Without the f7 pawn, the seventh rank is open for the final move."
+      },
+      "explain": {
+        "pt": "Sem o peão de f7 a dama dá mate em g7 pela sétima fileira. O peão de e5 tira d6 e f6 do rei, e as peças pretas em d7, d8 e e8 fecham o resto. Vale decorar esta sequência.",
+        "en": "Without the f7 pawn the queen mates on g7 along the seventh rank. The e5 pawn takes d6 and f6 from the king, and Black's pieces on d7, d8 and e8 seal the rest. This sequence is worth memorising."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbq1r2/ppp1npp1/4p1k1/4P1N1/2pP4/8/P1PB1PPP/R2QK2R w KQ - 2 12",
+      "solutions": ["h4"],
+      "text": {
+        "pt": "Segunda fuga: o rei saiu para g6, a defesa mais resistente. Aqui o melhor lance não é um xeque. Qual é?",
+        "en": "Second retreat: the king came out to g6, the toughest defence. Here the best move is not a check. What is it?"
+      },
+      "hint": {
+        "pt": "Um peão vai dar xeque em h5 e empurrar o rei para longe do cavalo de g5.",
+        "en": "A pawn will give check on h5 and drive the king away from the g5 knight."
+      },
+      "wrong": {
+        "Qg4": {
+          "pt": "É a ideia mais comum e mantém alguma vantagem, mas depois de [f5] as pretas resistem. O peão h é bem mais forte.",
+          "en": "This is the most common idea and keeps some advantage, but after [f5] Black fights on. The h-pawn is much stronger."
+        }
+      },
+      "explain": {
+        "pt": "A ameaça é h5 com xeque: o rei em h6 leva xeque descoberto do bispo de d2, e em f5 fica no meio do tabuleiro. Contra o rei em g6 as armas são o peão h e a dama em g4 ou d3. Calcule qual funciona na posição.",
+        "en": "The threat is h5 with check: on h6 the king runs into a discovered check from the d2 bishop, and on f5 it stands in the middle of the board. Against the king on g6 the weapons are the h-pawn and the queen on g4 or d3. Calculate which one works in the position."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbq1r2/ppp1npp1/4p2k/4P1N1/2pP4/8/P1PB1PPP/R2QK2R w KQ - 2 12",
+      "moves": ["Qg4", "Rh8", "Nxe6+"],
+      "text": {
+        "pt": "Terceira fuga: o rei foi para h6 e ficou na diagonal do bispo de d2. Qualquer salto do cavalo será xeque descoberto. Prepare o melhor salto.",
+        "en": "Third retreat: the king went to h6 and now stands on the d2 bishop's diagonal. Any knight jump will be a discovered check. Prepare the best one."
+      },
+      "hint": {
+        "pt": "Primeiro traga a dama para a coluna g, sem xeque. Depois o cavalo salta.",
+        "en": "First bring the queen to the g-file, without check. Then the knight jumps."
+      },
+      "explain": {
+        "pt": "A dama em g4 tira g6 e g5 do rei, e o xeque descoberto leva ao mate em poucos lances. O rei em h6 quase sempre perde quando o bispo de casas pretas ainda está na diagonal c1-h6.",
+        "en": "The queen on g4 takes g6 and g5 from the king, and the discovered check leads to mate in a few moves. The king on h6 almost always loses when the dark-squared bishop is still on the c1-h6 diagonal."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/pp1nbppp/2p1p3/3pP3/3P4/3B1N2/PPP2PPP/R1BQ1RK1 w - - 0 9",
+      "arrows": ["d3h7", "f3g5", "e7g5"],
+      "text": {
+        "pt": "A estrutura é parecida e o sacrifício em h7 tenta. Aqui ele falha. Por quê?",
+        "en": "The structure looks similar and the sacrifice on h7 is tempting. Here it fails. Why?"
+      },
+      "options": [
+        { "pt": "O rei preto foge por g6 e fica seguro", "en": "The black king escapes via g6 and is safe" },
+        { "pt": "A dama branca não chega a h5", "en": "The white queen cannot reach h5" },
+        { "pt": "O bispo de e7 captura o cavalo quando ele chega a g5", "en": "The bishop on e7 captures the knight when it lands on g5" },
+        { "pt": "A torre de f8 defende h7", "en": "The rook on f8 defends h7" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Depois do sacrifício e do xeque do cavalo, o bispo captura em g5. As brancas recuperam uma peça, mas ficam com um bispo a menos por um peão e sem ataque. Com o bispo em e7, o sacrifício só funciona se um peão em h4 apoia o cavalo e abre a coluna h.",
+        "en": "After the sacrifice and the knight check, the bishop takes on g5. White wins a piece back but stays a bishop down for a pawn with no attack. With the bishop on e7 the sacrifice only works if a pawn on h4 supports the knight and opens the h-file."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O roque tem mais dois pontos fracos. Em g7, o sacrifício arranca o peão que cobre o rei e funciona quando a dama e outra peça entram em seguida pela coluna g ou pelas casas f6 e h6. Em f7, o alvo é o peão defendido só pelo rei, ou pela torre que acabou de sair de f8. Nos três casos a conta é a mesma: quantas peças suas chegam ao rei e quantas dele chegam para defender.",
+        "en": "The castled king has two more weak points. On g7, the sacrifice rips away the pawn that covers the king and works when the queen and another piece follow up along the g-file or via f6 and h6. On f7, the target is the pawn defended only by the king, or by the rook that has just left f8. In all three cases the count is the same: how many of your pieces reach the king, and how many of theirs arrive to defend."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1br2rk1/2q2ppp/p3p3/1p1p4/8/2N2Q1P/PPP2P2/3R2RK w - - 2 25",
+      "moves": ["Rxg7+", "Kxg7", "Rg1+", "Kh8", "Qf6#"],
+      "text": {
+        "pt": "As pretas ameaçam mate em h2, mas a vez é sua. A coluna g está aberta e a dama olha para f6. Sacrifique em g7.",
+        "en": "Black threatens mate on h2, but it is your move. The g-file is open and the queen eyes f6. Sacrifice on g7."
+      },
+      "hint": {
+        "pt": "Depois da captura, a outra torre dá xeque na coluna g.",
+        "en": "After the capture, the other rook checks on the g-file."
+      },
+      "explain": {
+        "pt": "Sem o peão de g7 o rei fica entre a coluna g e a casa f6. Se o rei vai para h6, a dama dá xeque em f6 e mate no lance seguinte. A única forma de evitar o mate era entregar a dama em g3.",
+        "en": "Without the g7 pawn the king is caught between the g-file and the f6 square. If the king goes to h6, the queen checks on f6 and mates next move. The only way to avoid mate was to give up the queen on g3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn1qr1kb/pbp1pp1p/1p4pB/8/2B5/2nP1N1Q/PPP2PPP/R4RK1 w - - 0 12",
+      "moves": ["Bxf7+", "Kxf7", "Ng5+", "Kg8", "Qe6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "As pretas capturaram um cavalo em c3 e esperam a recaptura. O ponto f7 só tem o rei na defesa. Dê mate em três lances.",
+        "en": "Black took a knight on c3 and expects the recapture. The f7 point has only the king defending it. Mate in three."
+      },
+      "hint": {
+        "pt": "Bispo em f7, cavalo em g5, e a dama entra pela diagonal h3-e6.",
+        "en": "Bishop on f7, knight on g5, and the queen comes in along the h3-e6 diagonal."
+      },
+      "explain": {
+        "pt": "O mesmo trio do presente grego, bispo, cavalo e dama, agora contra f7. O bispo de h6 tira g7 e f8 do rei.",
+        "en": "The same trio as in the Greek gift, bishop, knight and queen, now against f7. The bishop on h6 takes g7 and f8 from the king."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r4rk1/ppqbnppp/2nNp3/3pP3/3P4/3B1N2/2P2PPP/R2QK2R w KQ - 7 12",
+      "moves": ["Bxh7+", "Kxh7", "Ng5+"],
+      "text": {
+        "pt": "Confira as condições e jogue os dois primeiros lances da combinação.",
+        "en": "Check the conditions and play the first two moves of the combination."
+      },
+      "explain": {
+        "pt": "O cavalo chega a g5, a dama chega a h5, o peão de e5 controla f6 e nenhuma peça preta cobre h7.",
+        "en": "The knight reaches g5, the queen reaches h5, the e5 pawn controls f6 and no black piece covers h7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bq1rk1/1p3ppp/2n1p3/p1b1P3/2Pp3n/P2B1N2/1P3PP1/RNBQR1K1 w - - 0 13",
+      "moves": ["Bxh7+", "Kxh7", "Ng5+", "Kg8", "Qh5"],
+      "text": {
+        "pt": "As pretas capturaram um peão em h4 com o cavalo. Jogue o presente grego até a ameaça de mate.",
+        "en": "Black has taken a pawn on h4 with the knight. Play the Greek gift up to the mate threat."
+      },
+      "explain": {
+        "pt": "Recapturar o cavalo em h4 só igualava o material. Contra o rei em g8, a dama em h5 é sempre o lance.",
+        "en": "Recapturing the knight on h4 would only level the material. Against the king on g8, the queen to h5 is always the move."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2qk2r/pp3ppp/2nb1n2/5b2/2BPp3/4P3/PP1N1PPP/RNBQ1RK1 b kq - 5 9",
+      "moves": ["Bxh2+", "Kxh2", "Ng4+"],
+      "text": {
+        "pt": "O presente grego também existe para as pretas, em h2. As brancas acabam de rocar. Jogue os dois primeiros lances.",
+        "en": "The Greek gift exists for Black too, on h2. White has just castled. Play the first two moves."
+      },
+      "explain": {
+        "pt": "O peão de e4 faz o papel do peão de e5: tira f3 do cavalo defensor. A dama preta chega a h4.",
+        "en": "The e4 pawn plays the role of the e5 pawn: it takes f3 from the defending knight. The black queen reaches h4."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/ppp2ppp/1nn5/3pP3/1b1P4/2NB1N2/PP3PPP/R1BQK2R w KQ - 0 9",
+      "arrows": ["d3h7", "c8f5"],
+      "text": {
+        "pt": "As brancas pensam em sacrificar o bispo em h7. Qual detalhe estraga a combinação?",
+        "en": "White is thinking about sacrificing the bishop on h7. Which detail spoils the combination?"
+      },
+      "options": [
+        { "pt": "Com a dama branca em h5, o bispo de c8 vai a f5 e defende h7", "en": "With the white queen on h5, the c8 bishop goes to f5 and defends h7" },
+        { "pt": "O bispo de b4 captura o cavalo em g5", "en": "The b4 bishop captures the knight on g5" },
+        { "pt": "O rei branco ainda não rocou", "en": "The white king has not castled yet" },
+        { "pt": "Nada: o sacrifício ganha", "en": "Nothing: the sacrifice wins" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Sem peão preto em e6, a diagonal c8-h3 está aberta. O bispo em f5 cobre h7 e o ataque acaba com uma peça a menos.",
+        "en": "With no black pawn on e6, the c8-h3 diagonal is open. The bishop on f5 covers h7 and the attack ends a piece down."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4brk1/R5p1/2p1p1Pp/2p1P2Q/3pq3/7P/3B2P1/6K1 w - - 1 30",
+      "moves": ["Rxg7+", "Kxg7", "Qxh6+", "Kg8", "Qh7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O peão de g6 já está encostado no rei. Sacrifique em g7 e dê mate em três lances.",
+        "en": "The g6 pawn is already next to the king. Sacrifice on g7 and mate in three."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn2kbnr/ppq1pppp/2p5/8/2B1P1b1/5N2/PPP2PPP/RNBQK2R w KQkq - 3 6",
+      "moves": ["Bxf7+", "Kxf7", "Ng5+", "Ke8", "Qxg4"],
+      "text": {
+        "pt": "O bispo de g4 só está defendido por estar cravando o cavalo. O ponto f7 resolve isso.",
+        "en": "The g4 bishop is only safe because it pins the knight. The f7 point takes care of that."
+      },
+      "explain": {
+        "pt": "O sacrifício em f7 tira o rei do lugar, o cavalo sai da cravada com xeque e a dama recupera a peça com um peão a mais.",
+        "en": "The sacrifice on f7 dislodges the king, the knight leaves the pin with check and the queen wins the piece back with an extra pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Depois do sacrifício em h7 e do xeque do cavalo em g5, qual fuga do rei costuma ser a defesa mais resistente?",
+        "en": "After the sacrifice on h7 and the knight check on g5, which king retreat is usually the toughest defence?"
+      },
+      "options": [
+        { "pt": "Rei em g8", "en": "King to g8" },
+        { "pt": "Rei em h6", "en": "King to h6" },
+        { "pt": "Rei em g6", "en": "King to g6" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Em g8 a dama entra em h5 com ameaça de mate. Em h6 o rei costuma cair no xeque descoberto do bispo. Em g6 o atacante precisa calcular: peão h, dama em g4 ou dama em d3.",
+        "en": "On g8 the queen comes to h5 with a mate threat. On h6 the king usually runs into the bishop's discovered check. On g6 the attacker has to calculate: h-pawn, queen to g4 or queen to d3."
+      }
+    }
+  ]
+}

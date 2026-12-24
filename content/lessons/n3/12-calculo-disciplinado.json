@@ -1,0 +1,289 @@
+{
+  "id": "n3-12-calculo-disciplinado",
+  "level": 3,
+  "order": 12,
+  "title": { "pt": "Cálculo disciplinado", "en": "Disciplined calculation" },
+  "summary": {
+    "pt": "Liste os candidatos, calcule cada linha até a posição ficar calma, elimine o que não funciona e compare os resultados antes de jogar.",
+    "en": "List the candidates, calculate each line until the position is quiet, eliminate what does not work and compare the results before you move."
+  },
+  "minutes": 16,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Calcular bem não é ver muito longe: é ter método. Primeiro liste os lances candidatos, começando pelos forçantes: xeques, capturas e ameaças. Depois calcule um candidato de cada vez, até o fim, sem pular de uma linha para outra. No fim de cada linha, avalie: quem ficou com o quê. Só então compare e escolha.",
+        "en": "Calculating well is not about seeing very far: it is about method. First list the candidate moves, starting with the forcing ones: checks, captures and threats. Then calculate one candidate at a time, to the end, without hopping from line to line. At the end of each line, evaluate: who is left with what. Only then compare and choose."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r3k2r/pp3ppp/1np1p3/4Pn2/2q5/4QN2/1P1B1PPP/R4RK1 w kq - 6 16",
+      "arrows": ["e3b6", "a7b6", "a1a8"],
+      "text": {
+        "pt": "Visualizar é atualizar o tabuleiro na cabeça a cada lance: qual peça saiu, qual linha abriu, qual casa ficou sem defesa. Aqui a dama pode capturar o cavalo de b6. Se o peão recaptura, ele sai da coluna a. Veja a posição nova antes de continuar: a torre de a1 agora enxerga a torre de a8.",
+        "en": "Visualising means updating the board in your head after every move: which piece left, which line opened, which square lost its defender. Here the queen can capture the knight on b6. If the pawn recaptures, it leaves the a-file. See the new position before going on: the a1 rook now looks at the a8 rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3k2r/pp3ppp/1np1p3/4Pn2/2q5/4QN2/1P1B1PPP/R4RK1 w kq - 6 16",
+      "moves": ["Qxb6", "axb6", "Rxa8+", "Kd7", "Rxh8"],
+      "text": {
+        "pt": "Jogue a linha inteira. Antes de tocar na dama, veja de cabeça a posição depois do terceiro lance.",
+        "en": "Play the whole line. Before touching the queen, see in your head the position after the third move."
+      },
+      "hint": {
+        "pt": "A dama captura em b6. Com a coluna a aberta, a torre captura com xeque em a8.",
+        "en": "The queen takes on b6. With the a-file open, the rook captures on a8 with check."
+      },
+      "explain": {
+        "pt": "A conta final: você deu a dama e levou um cavalo e duas torres. A linha só aparece para quem enxerga a coluna a aberta dois lances antes.",
+        "en": "The final count: you gave the queen and took a knight and two rooks. The line only shows up for those who see the a-file open two moves ahead."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q1rk1/pp2ppbp/2npb1p1/8/2nNP3/2P1B2P/PPNQBPP1/R4RK1 w - - 7 14",
+      "moves": ["Nxe6", "Nxd2", "Nxd8", "Nxf1", "Nxc6"],
+      "text": {
+        "pt": "O cavalo preto de c4 ataca a sua dama e o bispo de e3. Em vez de recuar, entre na série de capturas. Conte as peças só no fim.",
+        "en": "The black knight on c4 attacks your queen and the e3 bishop. Instead of retreating, go into the string of captures. Count the pieces only at the end."
+      },
+      "hint": {
+        "pt": "O cavalo de d4 captura o bispo de e6 e passa a atacar a dama preta.",
+        "en": "The d4 knight captures the bishop on e6 and now attacks the black queen."
+      },
+      "explain": {
+        "pt": "Os dois cavalos capturaram tudo o que podiam. Quando a série acaba, o cavalo preto de f1 também cai, e as brancas ficam com duas peças menores por uma torre. Em séries assim, não avalie no meio: vá até a última captura e conte.",
+        "en": "Both knights took everything they could. When the series ends the black knight on f1 falls too, and White has two minor pieces for a rook. In strings like this, do not evaluate halfway: go to the last capture and count."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O método de eliminação economiza tempo quando você tem poucas opções, por exemplo em xeque. Se dois dos três lances possíveis perdem de forma clara, o terceiro é o lance, e você não precisa calculá-lo até o fim antes de jogar. O cuidado é outro: não elimine um lance só porque ele permite um xeque assustador. Calcule o xeque.",
+        "en": "The method of elimination saves time when you have few options, for instance when in check. If two of the three possible moves clearly lose, the third is the move, and you do not need to calculate it to the end before playing it. The care goes elsewhere: do not eliminate a move just because it allows a scary check. Calculate the check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3rk2r/5pp1/p3Rnp1/1pqB4/8/2PQ2PP/PP3P2/3R2K1 b k - 0 22",
+      "moves": ["fxe6", "Qxg6+", "Kf8"],
+      "text": {
+        "pt": "A torre branca capturou em e6 com xeque. Você tem três respostas. Capturar a torre permite um xeque da dama em g6: calcule esse xeque antes de descartar a captura. Depois, escolha a casa do rei por eliminação.",
+        "en": "The white rook captured on e6 with check. You have three replies. Taking the rook allows a queen check on g6: calculate that check before discarding the capture. Then choose the king's square by elimination."
+      },
+      "hint": {
+        "pt": "Capture a torre. Depois do xeque em g6, só uma das três casas do rei não perde.",
+        "en": "Take the rook. After the check on g6, only one of the king's three squares does not lose."
+      },
+      "explain": {
+        "pt": "Depois do xeque em g6, o rei em e7 ou d7 entra no fogo da dama, do bispo e da torre de d1. Em f8 os xeques acabam e você tem uma torre a mais. Dois lances eliminados, o terceiro é jogado.",
+        "en": "After the check on g6, the king on e7 or d7 walks into the fire of the queen, the bishop and the d1 rook. On f8 the checks run out and you are a rook up. Two moves eliminated, the third gets played."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "1r1q1r1k/1pb3p1/p1np3p/2pBp2Q/2P3N1/P3P2P/1P3P2/R1B2bK1 w - - 0 19",
+      "arrows": ["g1f1", "g4h6"],
+      "text": {
+        "pt": "As pretas acabam de capturar uma torre em f1. A mão quer recapturar com o rei. O que a disciplina manda fazer antes?",
+        "en": "Black has just captured a rook on f1. Your hand wants to recapture with the king. What does discipline tell you to do first?"
+      },
+      "options": [
+        { "pt": "Recapturar logo: material vem primeiro", "en": "Recapture at once: material comes first" },
+        { "pt": "Listar os lances forçantes, como a captura em h6, e comparar com a recaptura", "en": "List the forcing moves, such as the capture on h6, and compare them with the recapture" },
+        { "pt": "Recuar a dama, que está exposta", "en": "Retreat the queen, which is exposed" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O bispo de f1 não foge: ele pode ser capturado depois. A recaptura automática dá às pretas o tempo de oferecer a troca das damas e ficar com material a mais. Comparar variantes é isso: um lance bom não basta enquanto você não olhou os outros candidatos.",
+        "en": "The f1 bishop is not running away: it can be captured later. The automatic recapture gives Black the time to offer a queen trade and stay ahead in material. That is what comparing variations means: a good move is not enough until you have looked at the other candidates."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r1q1r1k/1pb3p1/p1np3p/2pBp2Q/2P3N1/P3P2P/1P3P2/R1B2bK1 w - - 0 19",
+      "moves": ["Nxh6", "g6", "Nf7+", "Kg7", "Qh6+"],
+      "text": {
+        "pt": "Agora calcule e jogue o lance forçante. As pretas respondem atacando a dama com o peão g.",
+        "en": "Now calculate and play the forcing move. Black answers by attacking the queen with the g-pawn."
+      },
+      "hint": {
+        "pt": "Depois do avanço do peão g, o cavalo dá xeque em f7 e a dama entra em h6.",
+        "en": "After the g-pawn advances, the knight checks on f7 and the queen comes in on h6."
+      },
+      "explain": {
+        "pt": "O cavalo em f7 dá xeque e ataca a dama de d8, e o rei preto não tem casa segura. A recaptura em f1 perdia esta chance.",
+        "en": "The knight on f7 gives check and attacks the queen on d8, and the black king has no safe square. Recapturing on f1 would have thrown this chance away."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Quando parar de calcular? Quando a posição ficar calma: nenhum xeque, nenhuma captura e nenhuma ameaça direta sobrando, para os dois lados. O erro mais comum é parar um lance antes, logo depois da sua última captura, sem olhar a resposta forçante do adversário. Se no fim da linha ainda há um xeque dele, a linha não acabou.",
+        "en": "When do you stop calculating? When the position is quiet: no checks, no captures and no direct threats left, for either side. The most common error is stopping one move early, right after your own last capture, without looking at the opponent's forcing reply. If at the end of the line they still have a check, the line is not over."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/3q1ppp/1bp2n2/p2p4/P2P3Q/B1N4P/5PP1/1R4K1 w - - 1 28",
+      "moves": ["Rxb6", "Re1+", "Kh2", "Qc7+", "f4"],
+      "text": {
+        "pt": "O bispo de b6 está sem defesa, mas a captura deixa a primeira fileira e as pretas ganham dois xeques. Calcule até os xeques acabarem.",
+        "en": "The b6 bishop is undefended, but capturing it abandons the back rank and Black gets two checks. Calculate until the checks run out."
+      },
+      "hint": {
+        "pt": "O segundo xeque ataca também a torre de b6. Um lance de peão cobre o xeque e fecha a diagonal.",
+        "en": "The second check also attacks the b6 rook. A pawn move blocks the check and closes the diagonal."
+      },
+      "explain": {
+        "pt": "Quem para no primeiro xeque joga com medo. Quem para no segundo acha que perde a torre. Só no quinto meio-lance a posição fica calma, e aí dá para avaliar: um bispo a mais.",
+        "en": "Stop at the first check and you play scared. Stop at the second and you think the rook is lost. Only at the fifth half-move is the position quiet, and then you can evaluate: a bishop up."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r5k1/ppq1p2p/2ppPrpQ/5p2/5P2/2PR4/P4P1P/bN4K1 w - - 1 21",
+      "moves": ["Rh3", "Rf7", "exf7+", "Kxf7", "Qxh7+"],
+      "text": {
+        "pt": "Nem todo candidato é xeque ou captura. Aqui o primeiro lance é calmo, mas cria uma ameaça de mate que as pretas só param devolvendo material. Jogue a linha.",
+        "en": "Not every candidate is a check or a capture. Here the first move is quiet, but it creates a mate threat that Black can only stop by returning material. Play the line."
+      },
+      "hint": {
+        "pt": "A torre de d3 vai para a coluna h e reforça a dama contra h7.",
+        "en": "The d3 rook goes to the h-file and backs up the queen against h7."
+      },
+      "explain": {
+        "pt": "Ameaças entram na lista de candidatos junto com xeques e capturas. A ameaça em h7 forçou a torre a voltar para f7, onde o peão de e6 a captura com xeque.",
+        "en": "Threats go on the candidate list together with checks and captures. The threat on h7 forced the rook back to f7, where the e6 pawn captures it with check."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você calculou uma linha de quatro lances que termina com a sua captura de uma peça. O adversário ainda tem um xeque nessa posição final. O que fazer?",
+        "en": "You calculated a four-move line that ends with you capturing a piece. The opponent still has a check in that final position. What do you do?"
+      },
+      "options": [
+        { "pt": "Avaliar já: ganhei uma peça", "en": "Evaluate now: I have won a piece" },
+        { "pt": "Descartar a linha: xeque é perigoso", "en": "Discard the line: a check is dangerous" },
+        { "pt": "Continuar a linha até não haver mais xeques nem capturas, e só então avaliar", "en": "Carry the line on until there are no more checks or captures, and only then evaluate" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A avaliação só vale numa posição calma. O xeque pode não ser nada, ou pode ser o começo da refutação. Você só sabe calculando.",
+        "en": "An evaluation only counts in a quiet position. The check may be nothing, or it may be the start of the refutation. You only know by calculating."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["long"],
+      "rating": [1400, 1900],
+      "count": 5,
+      "text": {
+        "pt": "Cinco problemas de três lances. Calcule a linha inteira antes de fazer o primeiro lance.",
+        "en": "Five three-move problems. Calculate the whole line before playing the first move."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "4qrk1/ppR2r1p/4Q1p1/5p2/1n6/1B6/5PPP/6K1 w - - 2 34",
+      "moves": ["Qxe8", "Rxe8", "Bxf7+", "Kf8", "Bxe8"],
+      "text": {
+        "pt": "A torre de f7 está cravada duas vezes. Calcule a série de trocas até o fim e jogue.",
+        "en": "The f7 rook is pinned twice over. Calculate the exchanges to the end and play."
+      },
+      "explain": {
+        "pt": "Trocadas as damas, o bispo captura em f7 com xeque e depois em e8. No fim, um bispo e uma torre contra um cavalo.",
+        "en": "With the queens off, the bishop takes on f7 with check and then on e8. In the end, a bishop and a rook against a knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r2k/p6p/1pq2p2/6p1/5P2/P4nRP/P3QP1K/2B1R3 w - - 3 31",
+      "moves": ["Qxf3", "Qxf3", "Rxe8+", "Rxe8", "Rxf3"],
+      "text": {
+        "pt": "Você está em xeque do cavalo de f3. Há duas capturas possíveis. Uma delas ganha uma peça graças a um lance intermediário.",
+        "en": "You are in check from the knight on f3. There are two possible captures. One of them wins a piece thanks to an in-between move."
+      },
+      "explain": {
+        "pt": "Depois da troca das damas em f3 você não recaptura logo: primeiro a torre captura em e8 com xeque. Capturar o cavalo com a torre no primeiro lance perdia a dama.",
+        "en": "After the queen trade on f3 you do not recapture at once: first the rook takes on e8 with check. Taking the knight with the rook on move one would lose the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b5/pppkp1Q1/5n2/3pn1N1/3p1q2/6P1/PPP2P1P/RN2R1K1 b - - 2 16",
+      "moves": ["Qxg5", "Qxg5", "Nf3+", "Kg2", "Nxg5"],
+      "text": {
+        "pt": "A sua dama está atacada pelo peão de g3. Calcule três lances e saia com material a mais.",
+        "en": "Your queen is attacked by the g3 pawn. Calculate three moves and come out ahead in material."
+      },
+      "explain": {
+        "pt": "A dama captura o cavalo e atrai a dama branca para g5, onde o garfo de cavalo em f3 a recupera.",
+        "en": "The queen takes the knight and lures the white queen to g5, where the knight fork on f3 wins her back."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/1p3r1p/p5p1/2p2q2/3Pp3/PP3r2/1B2QPR1/4K1R1 b - - 0 32",
+      "moves": ["e3", "fxe3", "Qb1+", "Kd2", "Qxb2+"],
+      "text": {
+        "pt": "O primeiro lance não é xeque nem captura: ele abre uma linha. Jogue a sequência.",
+        "en": "The first move is neither a check nor a capture: it opens a line. Play the sequence."
+      },
+      "explain": {
+        "pt": "O peão libera a diagonal da dama até b1 e ameaça capturar em f2. Depois do xeque, o bispo de b2 cai com mais um xeque.",
+        "en": "The pawn clears the queen's diagonal to b1 and threatens to capture on f2. After the check, the b2 bishop falls with another check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q1rk1/pp2N1p1/6p1/2P5/1P2n1p1/P3Pp1P/1B1Q1P2/2KR3R b - - 0 22",
+      "moves": ["Qxe7", "Qd5+", "Rf7"],
+      "text": {
+        "pt": "Xeque do cavalo em e7. Você tem quatro respostas. Elimine as que perdem e calcule o xeque que vem depois.",
+        "en": "Knight check on e7. You have four replies. Eliminate the losing ones and calculate the check that follows."
+      },
+      "explain": {
+        "pt": "Os lances de rei para a coluna h levam mate quando essa coluna se abre, e o rei em f7 perde a dama. Capturar o cavalo permite um xeque em d5, mas a torre cobre em f7 e a vantagem é sua.",
+        "en": "The king moves to the h-file get mated when that file opens, and the king on f7 loses the queen. Taking the knight allows a check on d5, but the rook blocks on f7 and the advantage is yours."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a ordem certa do cálculo?",
+        "en": "What is the right order of calculation?"
+      },
+      "options": [
+        { "pt": "Calcular o primeiro lance que vier à cabeça e jogar se parecer bom", "en": "Calculate the first move that comes to mind and play it if it looks good" },
+        { "pt": "Listar candidatos, calcular um de cada vez até a posição calma, comparar e jogar", "en": "List candidates, calculate one at a time down to a quiet position, compare and play" },
+        { "pt": "Calcular um pouco de cada linha e voltar várias vezes às mesmas", "en": "Calculate a bit of each line and keep returning to the same ones" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está em xeque e tem três lances legais. Dois perdem a dama na hora. O que o método de eliminação permite?",
+        "en": "You are in check and have three legal moves. Two lose the queen on the spot. What does the method of elimination allow?"
+      },
+      "options": [
+        { "pt": "Jogar o terceiro lance sem precisar calculá-lo até o fim", "en": "Playing the third move without having to calculate it to the end" },
+        { "pt": "Abandonar, porque a posição deve estar perdida", "en": "Resigning, because the position must be lost" },
+        { "pt": "Escolher qualquer um dos três", "en": "Choosing any of the three" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Se não há alternativa, o tempo gasto calculando o único lance é desperdício. Jogue e calcule no tempo do adversário.",
+        "en": "If there is no alternative, time spent calculating the only move is wasted. Play it and calculate on the opponent's time."
+      }
+    }
+  ]
+}

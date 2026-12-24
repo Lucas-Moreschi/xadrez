@@ -1,0 +1,230 @@
+{
+  "id": "n4-42-berlinense",
+  "level": 4,
+  "order": 42,
+  "title": {
+    "pt": "Defesa Berlinense: o final sem damas",
+    "en": "Berlin Defense: the queenless middlegame"
+  },
+  "summary": {
+    "pt": "Por que trocar as damas no lance oito pode ser bom para os dois lados.",
+    "en": "Why trading queens on move eight can suit both sides."
+  },
+  "minutes": 13,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "line",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1",
+      "moves": [
+        "O-O",
+        "Nxe4",
+        "d4",
+        "Nd6",
+        "Bxc6",
+        "dxc6",
+        "dxe5",
+        "Nf5",
+        "Qxd8+"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "De brancas, chegue à posição mais conhecida da Berlinense.",
+        "en": "As White, reach the best known position of the Berlin."
+      },
+      "explain": {
+        "pt": "As damas saem e o rei preto perde o roque. A luta agora é de estrutura.",
+        "en": "Queens come off and the black king loses castling. The fight is now about structure."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bk1b1r/ppp2ppp/2p5/4Pn2/8/5N2/PPP2PPP/RNB2RK1 w - - 0 1",
+      "squares": [
+        "e5",
+        "c7",
+        "c6"
+      ],
+      "text": {
+        "pt": "As brancas têm quatro peões contra três na ala do rei e podem criar um passado. Os peões dobrados das pretas dificultam que elas façam o mesmo do outro lado. Em troca, as pretas têm os dois bispos e nenhuma fraqueza fácil de atacar. O rei preto no centro, sem damas, é mais peça do que alvo.",
+        "en": "White has four pawns against three on the kingside and can create a passer. Black's doubled pawns make it hard to do the same on the other side. In return, Black has both bishops and no weakness that is easy to attack. With queens off, the black king in the center is more a piece than a target."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bk1b1r/ppp2ppp/2p5/4Pn2/8/5N2/PPP2PPP/RNB2RK1 w - - 0 1",
+      "text": {
+        "pt": "Se todas as peças fossem trocadas, sobrando reis e peões, quem estaria melhor?",
+        "en": "If all the pieces were traded, leaving kings and pawns, who would be better?"
+      },
+      "options": [
+        {
+          "pt": "As brancas, pela maioria saudável",
+          "en": "White, thanks to the healthy majority"
+        },
+        {
+          "pt": "As pretas",
+          "en": "Black"
+        },
+        {
+          "pt": "Igualdade completa",
+          "en": "Full equality"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Por isso as brancas gostam de trocas, e as pretas escolhem com cuidado.",
+        "en": "That is why White likes trades, and Black chooses carefully."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bk1b1r/ppp2ppp/2p5/4Pn2/8/5N2/PPP2PPP/RNB2RK1 b - - 0 1",
+      "text": {
+        "pt": "O que as pretas querem manter?",
+        "en": "What does Black want to keep?"
+      },
+      "options": [
+        {
+          "pt": "O cavalo em f5 a todo custo",
+          "en": "The knight on f5 at all costs"
+        },
+        {
+          "pt": "O peão de h7 parado",
+          "en": "The h7 pawn unmoved"
+        },
+        {
+          "pt": "O par de bispos e o controle das casas claras na frente dos peões brancos",
+          "en": "The bishop pair and control of the light squares in front of White's pawns"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O bloqueio em e6 é a defesa clássica contra a maioria branca.",
+        "en": "The blockade on e6 is the classic defense against White's majority."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bk1b1r/ppp2ppp/2p5/4Pn2/8/5N2/PPP2PPP/RNB2RK1 w - - 0 1",
+      "answer": [
+        "e5",
+        "f2",
+        "g2",
+        "h2"
+      ],
+      "text": {
+        "pt": "Toque nos quatro peões da maioria branca.",
+        "en": "Tap the four pawns of White's majority."
+      },
+      "explain": {
+        "pt": "O de e5 já passou do meio. Os outros o apoiam mais tarde.",
+        "en": "The one on e5 is already past the middle. The others support it later."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "Nf6",
+        "O-O",
+        "Nxe4",
+        "d4",
+        "Nd6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Agora de pretas: monte a Berlinense desde o primeiro lance.",
+        "en": "You play Black. Now as Black: set up the Berlin from the first move."
+      },
+      "explain": {
+        "pt": "De d6 o cavalo ataca o bispo de b5 e segue depois para f5.",
+        "en": "From d6 the knight attacks the b5 bishop and later heads to f5."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que perder o roque não é grave nessa linha?",
+        "en": "Why is losing castling not serious in this line?"
+      },
+      "options": [
+        {
+          "pt": "Porque o rei volta para e8 e roca",
+          "en": "Because the king returns to e8 and castles"
+        },
+        {
+          "pt": "Porque sem damas o rei corre menos perigo no centro",
+          "en": "Because without queens the king is in less danger in the center"
+        },
+        {
+          "pt": "Porque as torres já estão ligadas",
+          "en": "Because the rooks are already connected"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Ainda assim, as torres pretas demoram a se ligar, e isso é o preço.",
+        "en": "Still, Black's rooks take time to connect, and that is the price."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual plano combina com as brancas a longo prazo?",
+        "en": "Which plan suits White in the long run?"
+      },
+      "options": [
+        {
+          "pt": "Atacar o rei com sacrifícios",
+          "en": "Attack the king with sacrifices"
+        },
+        {
+          "pt": "Dobrar os peões da ala da dama",
+          "en": "Double the queenside pawns"
+        },
+        {
+          "pt": "Avançar a maioria da ala do rei com apoio das peças",
+          "en": "Advance the kingside majority with piece support"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O avanço precisa de preparo, porque deixa casas para os bispos.",
+        "en": "The advance needs preparation, because it leaves squares for the bishops."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você joga blitz e gosta de posições táticas. O que faz sentido de brancas contra a Berlinense?",
+        "en": "You play blitz and like tactical positions. What makes sense as White against the Berlin?"
+      },
+      "options": [
+        {
+          "pt": "Manter as damas com o peão a d3",
+          "en": "Keep queens on with the pawn to d3"
+        },
+        {
+          "pt": "Sempre ir para o final",
+          "en": "Always go into the ending"
+        },
+        {
+          "pt": "Abandonar a Espanhola",
+          "en": "Give up the Ruy Lopez"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Com d3 as brancas defendem e4, e o jogo segue com todas as peças.",
+        "en": "With d3 White defends e4, and the game goes on with all the pieces."
+      }
+    }
+  ]
+}

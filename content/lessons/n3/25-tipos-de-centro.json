@@ -1,0 +1,251 @@
+{
+  "id": "n3-25-tipos-de-centro",
+  "level": 3,
+  "order": 25,
+  "title": {
+    "pt": "O centro manda no plano",
+    "en": "The center decides the plan"
+  },
+  "summary": {
+    "pt": "Aberto, fechado, móvel ou em tensão: antes de escolher um plano, dê nome ao centro.",
+    "en": "Open, closed, mobile or in tension: before choosing a plan, name the center."
+  },
+  "minutes": 10,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp3ppp/2n2n2/2b5/8/2N2N2/PPP1BPPP/R1BQ1RK1",
+      "text": {
+        "pt": "Centro aberto: sem peões em d e e. As peças mandam: desenvolvimento, colunas, bispos e segurança do rei valem mais do que qualquer avanço de peão na ala. Cada tempo perdido custa caro.",
+        "en": "Open center: no pawns on d and e. Pieces rule: development, files, bishops and king safety are worth more than any pawn advance on the wing. Every lost tempo is expensive."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/pp3ppp/2n2n2/2b5/8/2N2N2/PPP1BPPP/R1BQ1RK1 w - - 0 1",
+      "text": {
+        "pt": "Centro aberto. Qual ideia combina com ele?",
+        "en": "Open center. Which idea fits it?"
+      },
+      "options": [
+        {
+          "pt": "Avançar g4 e h4 contra o rei",
+          "en": "Pushing g4 and h4 at the king"
+        },
+        {
+          "pt": "Terminar o desenvolvimento e pôr torres nas colunas d e e",
+          "en": "Finishing development and putting rooks on the d and e files"
+        },
+        {
+          "pt": "Levar o cavalo de c3 para b1 e d2",
+          "en": "Rerouting the c3 knight via b1 to d2"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Ataque de ala com centro aberto costuma ser punido no centro.",
+        "en": "A wing attack with an open center is usually punished in the center."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1",
+      "arrows": [
+        "e4d5",
+        "e5d6"
+      ],
+      "text": {
+        "pt": "Centro fechado: os peões se travam e ninguém passa pelo meio. Há tempo para manobrar, os cavalos crescem, e o jogo vai para as alas. Cada lado ataca onde a sua cadeia de peões aponta.",
+        "en": "Closed center: the pawns are locked and nobody gets through the middle. There is time to maneuver, knights grow stronger, and the play moves to the wings. Each side attacks where its pawn chain points."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Com o centro fechado, um ataque de peões contra o rei adversário é:",
+        "en": "With a closed center, a pawn attack against the enemy king is:"
+      },
+      "options": [
+        {
+          "pt": "Arriscado demais, sempre",
+          "en": "Always too risky"
+        },
+        {
+          "pt": "Natural: o adversário não consegue responder pelo meio",
+          "en": "Natural: the opponent cannot respond through the middle"
+        },
+        {
+          "pt": "Ilegal depois do roque",
+          "en": "Illegal after castling"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O contragolpe clássico no centro não existe se ele está travado.",
+        "en": "The classic counterblow in the center does not exist if it is locked."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbq1rk1/ppp1ppbp/5np1/3n4/2BPP3/5N2/PP3PPP/RNBQK2R",
+      "squares": [
+        "d4",
+        "e4"
+      ],
+      "text": {
+        "pt": "Centro móvel: um lado tem peões em d e e que podem avançar. Quem tem os peões quer avançá-los com apoio. Quem não tem precisa atacá-los logo, com peças e com avanços como c5 ou e5, antes que andem.",
+        "en": "Mobile center: one side has d and e pawns that can advance. The side with the pawns wants to push them with support. The other side must attack them soon, with pieces and with breaks like c5 or e5, before they start rolling."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Os peões se encaram no centro e podem se capturar. O que costuma ser melhor?",
+        "en": "Pawns face each other in the center and can capture. What is usually better?"
+      },
+      "options": [
+        {
+          "pt": "Trocar imediatamente",
+          "en": "Trade immediately"
+        },
+        {
+          "pt": "Manter a tensão até a troca favorecer você",
+          "en": "Keep the tension until the trade favors you"
+        },
+        {
+          "pt": "Avançar sempre",
+          "en": "Always push"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Trocar cedo costuma ajudar o desenvolvimento do outro. Resolva a tensão quando ganhar algo com isso.",
+        "en": "Trading early usually helps the other side develop. Resolve the tension when you gain something from it."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "middlegame",
+        "advantage"
+      ],
+      "rating": [
+        1400,
+        1800
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Antes de calcular cada posição, diga em voz alta que tipo de centro ela tem.",
+        "en": "Before calculating each position, say out loud what type of center it has."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/pp1nbppp/4pn2/2ppP3/3P1P2/2N1BN2/PPP3PP/R2QKB1R w KQ - 0 1",
+      "text": {
+        "pt": "Que centro é este?",
+        "en": "What kind of center is this?"
+      },
+      "options": [
+        {
+          "pt": "Aberto",
+          "en": "Open"
+        },
+        {
+          "pt": "Fechado, com uma cadeia de peões atacada",
+          "en": "Closed, with a pawn chain under attack"
+        },
+        {
+          "pt": "Sem peões",
+          "en": "Without pawns"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Os peões d5 e e5 se travam. As pretas já batem na base com c5.",
+        "en": "The d5 and e5 pawns are locked. Black is already hitting the base with c5."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário ataca com g4 e h4, e o centro ainda pode ser aberto. Qual é a reação clássica?",
+        "en": "Your opponent attacks with g4 and h4, and the center can still be opened. What is the classic reaction?"
+      },
+      "options": [
+        {
+          "pt": "Responder na mesma ala",
+          "en": "Respond on the same wing"
+        },
+        {
+          "pt": "Contragolpe no centro",
+          "en": "A counterblow in the center"
+        },
+        {
+          "pt": "Trocar todos os peões da ala da dama",
+          "en": "Trade all queenside pawns"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Com o centro aberto, o rei dele também fica exposto.",
+        "en": "With the center open, their king is exposed too."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Em posição fechada, qual peça ganha valor?",
+        "en": "In a closed position, which piece gains value?"
+      },
+      "options": [
+        {
+          "pt": "O cavalo",
+          "en": "The knight"
+        },
+        {
+          "pt": "O bispo",
+          "en": "The bishop"
+        },
+        {
+          "pt": "A torre",
+          "en": "The rook"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Ele não precisa de linhas abertas.",
+        "en": "It does not need open lines."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem o centro móvel. Quando avançar?",
+        "en": "You have the mobile center. When should you push?"
+      },
+      "options": [
+        {
+          "pt": "Assim que puder, sem apoio",
+          "en": "As soon as possible, without support"
+        },
+        {
+          "pt": "Quando as peças apoiam, e o avanço ganha tempo ou espaço",
+          "en": "When pieces support it, and the push gains time or space"
+        },
+        {
+          "pt": "Nunca",
+          "en": "Never"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Peões avançados sem apoio viram alvos.",
+        "en": "Pawns pushed without support become targets."
+      }
+    }
+  ]
+}

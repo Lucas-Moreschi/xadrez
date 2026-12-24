@@ -1,0 +1,223 @@
+{
+  "id": "n0-06-cavalo",
+  "level": 0,
+  "order": 6,
+  "title": { "pt": "O cavalo", "en": "The knight" },
+  "summary": {
+    "pt": "O cavalo anda em L, pula por cima das outras peças e troca de cor de casa a cada lance.",
+    "en": "The knight moves in an L shape, jumps over other pieces and changes square color with every move."
+  },
+  "minutes": 7,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/3N4/8/8/8",
+      "arrows": ["d4d6", "d6e6"],
+      "squares": ["b3", "b5", "c2", "c6", "e2", "e6", "f3", "f5"],
+      "text": {
+        "pt": "O cavalo anda em L: duas casas em linha reta e depois uma para o lado. Do meio do tabuleiro ele alcança as oito casas destacadas. As setas mostram um dos caminhos: duas casas para cima e uma para a direita, até e6.",
+        "en": "The knight moves in an L shape: two squares in a straight line and then one to the side. From the middle of the board it reaches the eight highlighted squares. The arrows show one of the paths: two squares up and one to the right, to e6."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/4N3/8/8/8",
+      "answer": ["c3", "c5", "d2", "d6", "f2", "f6", "g3", "g5"],
+      "text": {
+        "pt": "O cavalo agora está em e4. Toque em todas as casas para onde ele pode ir.",
+        "en": "The knight is now on e4. Tap every square it can move to."
+      },
+      "explain": {
+        "pt": "São oito casas: d6 e f6, c5 e g5, c3 e g3, d2 e f2. Sempre duas casas numa direção e uma para o lado.",
+        "en": "Eight squares: d6 and f6, c5 and g5, c3 and g3, d2 and f2. Always two squares one way and one to the side."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "N",
+      "at": "b1",
+      "targets": ["c3", "e4"],
+      "maxMoves": 2,
+      "text": {
+        "pt": "Capture os dois peões com o cavalo em dois lances. O cavalo captura na casa onde ele pousa.",
+        "en": "Capture both pawns with the knight in two moves. The knight captures on the square where it lands."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "arrows": ["g1f3", "b1c3"],
+      "text": {
+        "pt": "O cavalo é a única peça que pula por cima das outras, suas ou do adversário. No começo da partida, com tudo fechado atrás dos peões, os cavalos já conseguem sair. Só a casa de chegada importa: ela não pode ter uma peça sua.",
+        "en": "The knight is the only piece that jumps over others, yours or the opponent's. At the start of the game, with everything shut in behind the pawns, the knights can already come out. Only the landing square matters: it cannot hold one of your own pieces."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/2PPPP2/2PNP3/1pPPP3/8/8",
+      "answer": ["b3", "b5", "c2", "c6", "e2", "e6", "f3"],
+      "text": {
+        "pt": "O cavalo está cercado pelos próprios peões. Toque em todas as casas para onde ele pode ir.",
+        "en": "The knight is surrounded by its own pawns. Tap every square it can move to."
+      },
+      "explain": {
+        "pt": "Ele pula os peões em volta sem problema. Só não pode ir para f5, onde há um peão seu. Em b3 ele captura o peão preto.",
+        "en": "It jumps over the pawns around it with no trouble. It just cannot go to f5, where one of your own pawns stands. On b3 it captures the black pawn."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/3N4/8/8/8",
+      "squares": ["b3", "b5", "c2", "c6", "e2", "e6", "f3", "f5"],
+      "text": {
+        "pt": "Repare na cor das casas. O cavalo está numa casa escura, e as oito casas que ele alcança são claras. A cada lance o cavalo troca de cor: de escura para clara, de clara para escura.",
+        "en": "Look at the color of the squares. The knight is on a dark square, and the eight squares it reaches are light. With every move the knight changes color: from dark to light, from light to dark."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/8/8/8/6N1",
+      "squares": ["g3"],
+      "text": {
+        "pt": "O cavalo está em g1. Quantos lances ele precisa, no mínimo, para chegar a g3?",
+        "en": "The knight is on g1. What is the fewest moves it needs to reach g3?"
+      },
+      "options": [
+        { "pt": "Um", "en": "One" },
+        { "pt": "Dois", "en": "Two" },
+        { "pt": "Três", "en": "Three" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Dois: por exemplo, de g1 até e2 e de e2 até g3. As casas g1 e g3 são da mesma cor, e o cavalo troca de cor a cada lance, então em um lance só é impossível.",
+        "en": "Two: for example, g1 to e2 and then e2 to g3. The squares g1 and g3 are the same color, and the knight changes color with every move, so a single move is impossible."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "N",
+      "at": "g1",
+      "targets": ["f3", "e5", "c6"],
+      "maxMoves": 3,
+      "text": {
+        "pt": "Três peões, três lances. Veja a ordem certa antes de mover.",
+        "en": "Three pawns, three moves. Work out the right order before you move."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "N",
+      "at": "b1",
+      "targets": ["c3", "d5"],
+      "blocks": ["a2", "b2", "c2", "d2"],
+      "maxMoves": 2,
+      "text": {
+        "pt": "Seus peões formam um muro na frente do cavalo. Para ele isso não é problema: pule o muro e capture os dois peões pretos em dois lances.",
+        "en": "Your pawns form a wall in front of the knight. That is no problem for it: jump over the wall and capture both black pawns in two moves."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/8/8/8/N7",
+      "squares": ["b3", "c2"],
+      "text": {
+        "pt": "No canto o cavalo fica fraco: de a1 ele só alcança duas casas. No meio do tabuleiro ele alcança oito. Por isso os cavalos gostam de ficar perto do centro.",
+        "en": "In the corner the knight is weak: from a1 it reaches only two squares. In the middle of the board it reaches eight. That is why knights like to stay near the center."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "7N/8/8/8/8/8/8/8",
+      "answer": ["f7", "g6"],
+      "text": {
+        "pt": "O cavalo está no canto h8. Toque em todas as casas para onde ele pode ir.",
+        "en": "The knight is in the h8 corner. Tap every square it can move to."
+      },
+      "explain": {
+        "pt": "Do canto só há dois saltos: f7 e g6.",
+        "en": "From the corner there are only two jumps: f7 and g6."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/3P4/2p5/4N3/8/5P2/8/8",
+      "answer": ["c4", "c6", "d3", "f7", "g4", "g6"],
+      "text": {
+        "pt": "Toque em todas as casas para onde este cavalo pode ir.",
+        "en": "Tap every square this knight can move to."
+      },
+      "explain": {
+        "pt": "Em d7 e f3 há peões seus, então o cavalo não pode pousar ali. Em c6 ele captura o peão preto. As outras casas são c4, d3, f7, g4 e g6.",
+        "en": "Your own pawns are on d7 and f3, so the knight cannot land there. On c6 it captures the black pawn. The other squares are c4, d3, f7, g4 and g6."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "text": {
+        "pt": "No começo da partida, o cavalo de g1 pode sair mesmo com os peões na frente dele?",
+        "en": "At the start of the game, can the knight on g1 come out even with the pawns in front of it?"
+      },
+      "options": [
+        { "pt": "Sim, ele pula por cima dos peões", "en": "Yes, it jumps over the pawns" },
+        { "pt": "Não, primeiro um peão precisa abrir caminho", "en": "No, a pawn has to open the way first" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O cavalo pula. De g1 ele pode ir para f3 ou h3 logo no primeiro lance.",
+        "en": "The knight jumps. From g1 it can go to f3 or h3 on the very first move."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/4N3/8/8/8/8",
+      "text": {
+        "pt": "O cavalo está em e5, uma casa escura. Depois de um lance, em que cor de casa ele vai estar?",
+        "en": "The knight is on e5, a dark square. After one move, what color square will it be on?"
+      },
+      "options": [
+        { "pt": "Escura", "en": "Dark" },
+        { "pt": "Clara", "en": "Light" },
+        { "pt": "Depende do lance", "en": "It depends on the move" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O cavalo sempre troca de cor. De uma casa escura ele só vai para casas claras.",
+        "en": "The knight always changes color. From a dark square it only goes to light squares."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/3pp3/1p6/3N1p2/4p3/2p5/8",
+      "answer": ["b5", "e6", "c2"],
+      "text": {
+        "pt": "Toque em todos os peões pretos que o cavalo pode capturar neste lance.",
+        "en": "Tap every black pawn the knight can capture this move."
+      },
+      "explain": {
+        "pt": "Os peões de b5, e6 e c2 estão a um salto em L do cavalo. Os de d6, f4 e e3 estão perto, mas não em L.",
+        "en": "The pawns on b5, e6 and c2 are one L-shaped jump away from the knight. The ones on d6, f4 and e3 are close, but not an L away."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/8/5P2/8/6N1",
+      "text": {
+        "pt": "O cavalo de g1 pode ir para f3, onde está o peão branco?",
+        "en": "Can the knight on g1 move to f3, where the white pawn is?"
+      },
+      "options": [
+        { "pt": "Sim, o cavalo pula qualquer peça", "en": "Yes, the knight jumps over any piece" },
+        { "pt": "Não: ele pula peças, mas não pode pousar numa casa com uma peça sua", "en": "No: it jumps over pieces, but it cannot land on a square holding one of your own pieces" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Pular é passar por cima. A casa de chegada precisa estar vazia ou ter uma peça adversária para capturar.",
+        "en": "Jumping means going over. The landing square must be empty or hold an enemy piece to capture."
+      }
+    }
+  ]
+}

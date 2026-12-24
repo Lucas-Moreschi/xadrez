@@ -1,0 +1,291 @@
+{
+  "id": "n0-11-roque",
+  "level": 0,
+  "order": 11,
+  "title": { "pt": "O roque", "en": "Castling" },
+  "summary": {
+    "pt": "O único lance em que duas peças andam juntas: o rei vai para um canto seguro e a torre entra no jogo.",
+    "en": "The only move where two pieces move together: the king goes to a safe corner and the rook comes into play."
+  },
+  "minutes": 8,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1",
+      "arrows": ["e1g1", "h1f1"],
+      "text": {
+        "pt": "O roque é um lance especial: o rei anda duas casas na direção de uma torre, e a torre pula para o outro lado dele. Tudo isso conta como um lance só. Ele serve para duas coisas: o rei sai do centro e fica protegido atrás dos peões, e a torre sai do canto e entra no jogo.",
+        "en": "Castling is a special move: the king goes two squares toward a rook, and the rook jumps to the other side of it. All of this counts as a single move. It does two jobs: the king leaves the centre and hides behind its pawns, and the rook leaves the corner and comes into play."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "solutions": ["O-O"],
+      "verify": "none",
+      "text": {
+        "pt": "Faça o roque pequeno, que é o roque do lado do rei. Mova o rei de e1 para g1 e a torre vai sozinha. Na escrita ele é [O-O].",
+        "en": "Castle short, which is castling on the king's side. Move the king from e1 to g1 and the rook goes by itself. It is written [O-O]."
+      },
+      "hint": {
+        "pt": "Pegue o rei e leve duas casas para a direita, até g1.",
+        "en": "Pick up the king and take it two squares to the right, to g1."
+      },
+      "explain": {
+        "pt": "O rei ficou em g1, atrás dos três peões, e a torre foi para f1, mais perto do centro.",
+        "en": "The king is on g1, behind three pawns, and the rook went to f1, closer to the centre."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1",
+      "arrows": ["e1c1", "a1d1"],
+      "text": {
+        "pt": "Também dá para rocar para o outro lado, o lado da dama. É o roque grande, escrito [O-O-O]. O rei anda as mesmas duas casas e para em c1. A torre de a1 pula por cima dele e para em d1. O nome é grande porque a torre anda mais.",
+        "en": "You can also castle to the other side, the queen's side. This is castling long, written [O-O-O]. The king goes the same two squares and stops on c1. The rook from a1 jumps over it and stops on d1. It is called long because the rook travels further."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2k5/ppp5/8/8/8/8/PPP5/R3K3 w Q - 0 1",
+      "solutions": ["O-O-O"],
+      "verify": "none",
+      "text": {
+        "pt": "Faça o roque grande: mova o rei de e1 para c1.",
+        "en": "Castle long: move the king from e1 to c1."
+      },
+      "hint": {
+        "pt": "O rei anda duas casas para a esquerda. A torre vai sozinha para d1.",
+        "en": "The king goes two squares to the left. The rook goes to d1 by itself."
+      },
+      "explain": {
+        "pt": "Rei em c1, torre em d1. O rei sempre anda duas casas, para qualquer um dos lados.",
+        "en": "King on c1, rook on d1. The king always goes two squares, to either side."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "4k3/8/8/8/8/8/PPPPPPPP/R3K1NR w KQ - 0 1",
+      "squares": ["g1"],
+      "arrows": ["e1c1"],
+      "text": {
+        "pt": "O roque tem condições. As duas primeiras: o rei e a torre do roque ainda não podem ter se movido na partida, e as casas entre eles precisam estar vazias. Aqui o cavalo em g1 impede o roque pequeno. O roque grande pode, porque b1, c1 e d1 estão vazias.",
+        "en": "Castling has conditions. The first two: the king and the castling rook must not have moved yet in the game, and the squares between them must be empty. Here the knight on g1 stops castling short. Castling long is fine, because b1, c1 and d1 are empty."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4k3/8/8/8/8/8/PPPPPPPP/R3KB1R w KQ - 0 1",
+      "text": {
+        "pt": "O rei e as torres brancas ainda não se moveram. Qual roque as brancas podem fazer agora?",
+        "en": "The white king and rooks have not moved yet. Which way can White castle right now?"
+      },
+      "options": [
+        { "pt": "Só o pequeno", "en": "Only short" },
+        { "pt": "Só o grande", "en": "Only long" },
+        { "pt": "Os dois", "en": "Both" },
+        { "pt": "Nenhum", "en": "Neither" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O bispo em f1 está entre o rei e a torre de h1, então o roque pequeno não pode. Do outro lado o caminho está vazio.",
+        "en": "The bishop on f1 stands between the king and the h1 rook, so castling short is not allowed. On the other side the way is empty."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "4kr2/8/8/8/8/8/PPPPP1PP/R3K2R w KQ - 0 1",
+      "arrows": ["f8f1"],
+      "squares": ["f1"],
+      "text": {
+        "pt": "As outras três condições protegem o rei. Ele não pode rocar se está em xeque. Não pode passar por uma casa atacada. E não pode parar numa casa atacada. Aqui a torre preta ataca f1, a casa por onde o rei passaria. O roque pequeno é proibido. O roque grande continua valendo.",
+        "en": "The other three conditions protect the king. It cannot castle while in check. It cannot pass through an attacked square. And it cannot land on an attacked square. Here the black rook attacks f1, the square the king would pass through. Castling short is forbidden. Castling long is still allowed."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4k3/8/8/8/1b6/8/PP3PPP/R3K2R w KQ - 0 1",
+      "arrows": ["b4e1"],
+      "text": {
+        "pt": "O rei e as torres não se moveram e o caminho está vazio. As brancas podem rocar agora?",
+        "en": "The king and rooks have not moved and the way is empty. Can White castle now?"
+      },
+      "options": [
+        { "pt": "Não, o rei está em xeque", "en": "No, the king is in check" },
+        { "pt": "Sim, para qualquer lado", "en": "Yes, to either side" },
+        { "pt": "Só o roque pequeno", "en": "Only short" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O bispo de b4 dá xeque, e não se sai de um xeque rocando. Cuidado: se o rei andar para sair do xeque, o roque acaba para o resto da partida.",
+        "en": "The bishop on b4 gives check, and you cannot castle out of check. Careful: if the king moves to get out of check, castling is gone for the rest of the game."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4k3/1b6/8/8/8/8/PPPPPP1P/R3K2R w KQ - 0 1",
+      "arrows": ["b7h1"],
+      "text": {
+        "pt": "O bispo preto ataca a torre de h1. As brancas podem fazer o roque pequeno?",
+        "en": "The black bishop attacks the rook on h1. Can White castle short?"
+      },
+      "options": [
+        { "pt": "Não, a torre está atacada", "en": "No, the rook is attacked" },
+        { "pt": "Sim, as regras de ataque valem só para o rei", "en": "Yes, the attack rules are only about the king" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O que importa são as casas do rei: e1, f1 e g1. Nenhuma está atacada. A torre pode estar atacada, e no roque grande pode até passar por uma casa atacada.",
+        "en": "What matters are the king's squares: e1, f1 and g1. None is attacked. The rook may be attacked, and when castling long it may even pass through an attacked square."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2k3r1/8/8/8/8/8/PPP2P1P/R3K2R w KQ - 0 1",
+      "solutions": ["O-O-O"],
+      "verify": "none",
+      "text": {
+        "pt": "Só um dos roques é permitido aqui. Olhe o que a torre preta ataca e faça o roque que pode.",
+        "en": "Only one way of castling is allowed here. Look at what the black rook attacks and castle the legal way."
+      },
+      "hint": {
+        "pt": "A torre de g8 ataca g1, onde o rei pararia no roque pequeno.",
+        "en": "The rook on g8 attacks g1, where the king would land when castling short."
+      },
+      "explain": {
+        "pt": "O rei não pode parar em g1, que está atacada. Do lado da dama, c1 e d1 estão livres de ataque.",
+        "en": "The king cannot land on g1, which is attacked. On the queen's side, c1 and d1 are free from attack."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "No começo da partida o seu rei foi de e1 para e2 e depois voltou para e1. As torres não se moveram. Você ainda pode rocar?",
+        "en": "Early in the game your king went from e1 to e2 and later came back to e1. The rooks have not moved. Can you still castle?"
+      },
+      "options": [
+        { "pt": "Sim, o rei está na casa inicial", "en": "Yes, the king is on its starting square" },
+        { "pt": "Só o roque grande", "en": "Only long" },
+        { "pt": "Não, rei que já andou nunca mais faz roque", "en": "No, a king that has moved can never castle again" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Voltar para a casa inicial não devolve o direito. Se só uma torre já andou, você perde o roque daquele lado, mas ainda pode rocar com a outra. Por isso, faça o roque cedo, antes que algo atrapalhe.",
+        "en": "Going back to the starting square does not give the right back. If only one rook has moved, you lose castling on that side but can still castle with the other. So castle early, before something gets in the way."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 0 5",
+      "solutions": ["O-O"],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga com as pretas. Faça o roque pequeno.",
+        "en": "You are Black. Castle short."
+      },
+      "explain": {
+        "pt": "Para as pretas é igual: o rei vai de e8 para g8 e a torre de h8 para f8.",
+        "en": "It works the same for Black: the king goes from e8 to g8 and the rook from h8 to f8."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r3kbnr/pppq1ppp/2npb3/4p3/4P3/2NPB3/PPPQ1PPP/R3KBNR w KQkq - 0 6",
+      "solutions": ["O-O-O"],
+      "verify": "none",
+      "text": {
+        "pt": "Faça o roque grande com as brancas.",
+        "en": "Castle long with White."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4k3/8/8/8/8/8/PPPPPPPP/RN2K2R w KQ - 0 1",
+      "text": {
+        "pt": "O rei e as torres não se moveram. As brancas podem fazer o roque grande agora?",
+        "en": "The king and rooks have not moved. Can White castle long now?"
+      },
+      "options": [
+        { "pt": "Não, o cavalo em b1 está entre o rei e a torre", "en": "No, the knight on b1 is between the king and the rook" },
+        { "pt": "Sim, o rei não passa por b1", "en": "Yes, the king does not pass over b1" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Todas as casas entre o rei e a torre precisam estar vazias, mesmo aquelas por onde o rei não passa.",
+        "en": "Every square between the king and the rook must be empty, even the ones the king does not cross."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3rk3/8/8/8/8/8/PPP1PPPP/R3K2R w KQ - 0 1",
+      "arrows": ["d8d1"],
+      "text": {
+        "pt": "O rei e as torres não se moveram. Qual roque as brancas podem fazer?",
+        "en": "The king and rooks have not moved. Which way can White castle?"
+      },
+      "options": [
+        { "pt": "Os dois", "en": "Both" },
+        { "pt": "Só o grande", "en": "Only long" },
+        { "pt": "Só o pequeno", "en": "Only short" },
+        { "pt": "Nenhum", "en": "Neither" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A torre preta ataca d1, e o rei passaria por d1 no roque grande. No roque pequeno ele passa por f1 e para em g1, que estão livres.",
+        "en": "The black rook attacks d1, and the king would pass over d1 when castling long. Castling short it crosses f1 and lands on g1, which are free."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "4k3/8/8/8/8/8/PPPPPPPP/R3K2R w KQ - 0 1",
+      "answer": ["g1", "f1"],
+      "text": {
+        "pt": "Toque nas duas casas onde o rei e a torre brancos ficam depois do roque pequeno.",
+        "en": "Tap the two squares where the white king and rook stand after castling short."
+      },
+      "explain": {
+        "pt": "O rei para em g1 e a torre em f1.",
+        "en": "The king lands on g1 and the rook on f1."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "1r2k3/8/8/8/8/8/P1PPPPPP/R3K2R w KQ - 0 1",
+      "arrows": ["b8b1"],
+      "text": {
+        "pt": "A torre preta ataca a casa b1. As brancas podem fazer o roque grande?",
+        "en": "The black rook attacks the b1 square. Can White castle long?"
+      },
+      "options": [
+        { "pt": "Sim, o rei só usa e1, d1 e c1", "en": "Yes, the king only uses e1, d1 and c1" },
+        { "pt": "Não, nenhuma casa do caminho pode estar atacada", "en": "No, no square on the way may be attacked" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A regra do ataque vale para as casas do rei. Só a torre passa por b1, e isso é permitido.",
+        "en": "The attack rule is about the king's squares. Only the rook passes over b1, and that is allowed."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual destas situações NÃO impede o roque?",
+        "en": "Which of these does NOT prevent castling?"
+      },
+      "options": [
+        { "pt": "O rei está em xeque", "en": "The king is in check" },
+        { "pt": "O rei já se moveu antes", "en": "The king has moved before" },
+        { "pt": "O rei já levou xeque antes, mas nunca se moveu", "en": "The king was in check earlier but has never moved" },
+        { "pt": "Há uma peça entre o rei e a torre", "en": "There is a piece between the king and the rook" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Ter levado xeque no passado não tira o roque. O que tira é o rei ou a torre terem se movido.",
+        "en": "Having been in check in the past does not take castling away. What does is the king or the rook having moved."
+      }
+    }
+  ]
+}

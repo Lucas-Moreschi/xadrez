@@ -1,0 +1,232 @@
+{
+  "id": "n3-22-finais-de-peoes-contar",
+  "level": 3,
+  "order": 22,
+  "title": {
+    "pt": "Finais de peões: contar certo",
+    "en": "Pawn endings: counting right"
+  },
+  "summary": {
+    "pt": "Nos finais de peões não há opinião, há conta. Treine as três contas: corrida, tempo de reserva e entrada do rei.",
+    "en": "Pawn endings are not about opinion, they are about counting. Train the three counts: the race, the spare tempo and the king's entry."
+  },
+  "minutes": 13,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Três contas resolvem quase tudo. Corrida: quem promove antes, e a promoção dá xeque? Tempo de reserva: quem ainda tem lances de peão quando os reis travam? Entrada: por qual lado o meu rei passa? Faça as contas lance a lance, sem pular a vez do adversário.",
+        "en": "Three counts solve almost everything. The race: who promotes first, and does it promote with check? The spare tempo: who still has pawn moves when the kings lock? The entry: which side can my king get through? Count move by move, without skipping your opponent's turn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6p1/1P1k4/1K6/2p4p/5P2/8/8 w - - 0 1",
+      "moves": [
+        "Ka6",
+        "c3",
+        "b7"
+      ],
+      "text": {
+        "pt": "Corrida. O rei preto está perto do seu peão: abra caminho.",
+        "en": "A race. The black king is near your pawn: clear the way."
+      },
+      "explain": {
+        "pt": "O rei escolta o peão até b8. Avançar já deixaria o rei preto chegar a b8.",
+        "en": "The king escorts the pawn to b8. Pushing at once lets the black king reach b8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/4k3/pp6/6PP/P4K2/8/8 b - - 0 1",
+      "moves": [
+        "b4",
+        "axb4",
+        "a4",
+        "g5",
+        "a3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Dois peões contra dois. O seu precisa ser o primeiro.",
+        "en": "You play Black. Two pawns against two. Yours has to be first."
+      },
+      "explain": {
+        "pt": "Entregando o peão b, o peão a ficou livre e longe do rei branco.",
+        "en": "By giving up the b-pawn, the a-pawn got free and far from the white king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/1p2Kp2/p4Pk1/PP6/8/8/8 w - - 0 1",
+      "moves": [
+        "b5",
+        "Kf4",
+        "Kxf6"
+      ],
+      "text": {
+        "pt": "Não troque os peões. Trave-os e ganhe o outro lado.",
+        "en": "Do not trade the pawns. Lock them and win on the other side."
+      },
+      "explain": {
+        "pt": "Com a ala da dama travada, o rei preto teve que sair, e f6 caiu.",
+        "en": "With the queenside locked, the black king had to move away, and f6 fell."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/1p2k2p/1P3p1P/5K2/6P1/8 b - - 0 1",
+      "moves": [
+        "Kf5",
+        "Ke2",
+        "Kg4",
+        "Kf2",
+        "Kxh4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Passe a vez para o rei branco.",
+        "en": "You play Black. Hand the move to the white king."
+      },
+      "explain": {
+        "pt": "É zugzwang: o rei branco teve que ceder o caminho de g4.",
+        "en": "It is zugzwang: the white king had to give up the way to g4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/k2p4/pp1P4/P2K4/1P6/8/8 b - - 0 1",
+      "moves": [
+        "Kb6",
+        "axb5",
+        "Kxb5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Capturar já ou esperar?",
+        "en": "You play Black. Capture now or wait?"
+      },
+      "explain": {
+        "pt": "Retomando com o rei, ele fica ativo e as brancas ficam sem bons lances.",
+        "en": "By recapturing with the king, it gets active and White runs out of good moves."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5k2/5p2/5p1p/5K2/5PP1/8/8 w - - 0 1",
+      "moves": [
+        "Kxf5",
+        "Kg7",
+        "Ke6",
+        "Kg6",
+        "f4"
+      ],
+      "text": {
+        "pt": "Tome o peão e tire a oposição do rei preto.",
+        "en": "Take the pawn and win the opposition battle."
+      },
+      "explain": {
+        "pt": "O peão em f4 controla g5 e e5, e o peão de f6 vai cair.",
+        "en": "The pawn on f4 controls g5 and e5, and the f6 pawn will fall."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "pawnEndgame"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Conte antes de mover. Diga o número de lances de cada lado.",
+        "en": "Count before moving. Say how many moves each side needs."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/1p2k2p/p6P/P4K2/1P6/8/8 b - - 0 1",
+      "moves": [
+        "Kf6",
+        "Ke4",
+        "Kg5",
+        "Kd5",
+        "Kxh5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Qual caminho o seu rei escolhe?",
+        "en": "You play Black. Which path does your king choose?"
+      },
+      "explain": {
+        "pt": "O peão h vai promover antes que o rei branco acabe do outro lado.",
+        "en": "The h-pawn will promote before the white king finishes on the other side."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/1p6/pP6/Pk2K3/8/5P2/8 b - - 0 1",
+      "moves": [
+        "Kxa4",
+        "f4",
+        "Kxb5",
+        "f5",
+        "Kc6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Coma dois peões e volte a tempo.",
+        "en": "You play Black. Eat two pawns and return in time."
+      },
+      "explain": {
+        "pt": "De c6 o rei entra no quadrado do peão f.",
+        "en": "From c6 the king enters the square of the f-pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/1p2k3/p4pK1/P7/1P4P1/8/8 b - - 0 1",
+      "moves": [
+        "Ke5",
+        "Kg6",
+        "f4",
+        "gxf4+",
+        "Kxf4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Escolha o momento do avanço.",
+        "en": "You play Black. Choose the moment to push."
+      },
+      "explain": {
+        "pt": "Seu rei ficou mais perto da ala da dama.",
+        "en": "Your king ended up closer to the queenside."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Os reis estão frente a frente e nenhum quer mover. O que decide?",
+        "en": "The kings face each other and neither wants to move. What decides?"
+      },
+      "options": [
+        {
+          "pt": "Quem tem mais peões",
+          "en": "Who has more pawns"
+        },
+        {
+          "pt": "Quem tem lances de peão de reserva",
+          "en": "Who has spare pawn moves"
+        },
+        {
+          "pt": "Quem deu o último xeque",
+          "en": "Who gave the last check"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Por isso não gaste lances de peão à toa.",
+        "en": "That is why you should not waste pawn moves."
+      }
+    }
+  ]
+}

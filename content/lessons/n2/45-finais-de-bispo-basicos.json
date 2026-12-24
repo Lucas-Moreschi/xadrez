@@ -1,0 +1,199 @@
+{
+  "id": "n2-45-finais-de-bispo-basicos",
+  "level": 2,
+  "order": 45,
+  "title": {
+    "pt": "Finais de bispo: primeiras ideias",
+    "en": "Bishop endings: first ideas"
+  },
+  "summary": {
+    "pt": "Espetos na diagonal, rei que toma a casa do bispo e peões que ninguém alcança.",
+    "en": "Diagonal skewers, a king that takes the bishop's square and pawns nobody can catch."
+  },
+  "minutes": 9,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O bispo é rápido, mas só vê metade do tabuleiro. Em finais de bispo, pergunte de que cor é a casa importante. Se o seu bispo não a alcança, o rei precisa fazer esse trabalho. E ponha os seus peões na cor em que o bispo adversário não anda.",
+        "en": "The bishop is fast but sees only half the board. In bishop endings, ask what color the important square is. If your bishop cannot reach it, the king must do that job. And put your pawns on the color the enemy bishop does not use."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/pp3b2/7p/6p1/3PK1P1/P7/1PB2P2/8 b - - 3 39",
+      "moves": [
+        "Bg6+",
+        "Ke5",
+        "Bxc2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Rei em e4, bispo em c2. Que diagonal é essa?",
+        "en": "You play Black. King on e4, bishop on c2. Which diagonal is that?"
+      },
+      "explain": {
+        "pt": "É a diagonal g6-c2. O rei saiu e o bispo caiu.",
+        "en": "It is the g6-c2 diagonal. The king moved and the bishop fell."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/p6B/8/4p3/P4pk1/8/4K3 b - - 1 51",
+      "moves": [
+        "f2+",
+        "Ke2",
+        "Kg2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O bispo de h6 não chega a tempo se o seu rei ajudar.",
+        "en": "You play Black. The h6 bishop will not make it if your king helps."
+      },
+      "explain": {
+        "pt": "De g2 o rei cobre f1, a casa de promoção.",
+        "en": "From g2 the king covers f1, the promotion square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/Pb6/1P1k3p/8/3K1pB1/8/8/8 w - - 1 58",
+      "moves": [
+        "Bc8",
+        "Kc6",
+        "Bxb7+"
+      ],
+      "text": {
+        "pt": "O bispo preto segura a8. Ataque-o de surpresa.",
+        "en": "The black bishop holds a8. Hit it by surprise."
+      },
+      "explain": {
+        "pt": "Trocado o bispo, os peões a7 e b6 se defendem e um deles promove.",
+        "en": "With the bishop gone, the a7 and b6 pawns support each other and one will promote."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Seu bispo anda nas casas claras. Em que cor pôr os seus peões, em geral?",
+        "en": "Your bishop moves on light squares. On which color should your pawns go, in general?"
+      },
+      "options": [
+        {
+          "pt": "Escuras, para não tapar o bispo",
+          "en": "Dark, so they do not block the bishop"
+        },
+        {
+          "pt": "Claras, para o bispo defendê-los",
+          "en": "Light, so the bishop defends them"
+        },
+        {
+          "pt": "Tanto faz",
+          "en": "It does not matter"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Assim bispo e peões dividem o trabalho e cobrem as duas cores.",
+        "en": "That way bishop and pawns share the work and cover both colors."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "bishopEndgame"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de bispo.",
+        "en": "Bishop endings."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/4BKP1/k7/2b5/1p6/8/8 b - - 1 52",
+      "moves": [
+        "Bxe6",
+        "Kxe6",
+        "b2",
+        "Kf7",
+        "b1=Q"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Capture o bispo e conte a corrida.",
+        "en": "You play Black. Capture the bishop and count the race."
+      },
+      "explain": {
+        "pt": "O rei branco parou para recapturar, e o seu peão b promoveu.",
+        "en": "The white king stopped to recapture, and your b-pawn queened."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/4p3/3pB3/pPkP4/P2b4/3K4/8 w - - 7 49",
+      "moves": [
+        "b5",
+        "Kxb5",
+        "Kxd3"
+      ],
+      "text": {
+        "pt": "O bispo preto de d3 só tem o rei como defensor.",
+        "en": "The black bishop on d3 is defended only by its king."
+      },
+      "explain": {
+        "pt": "O avanço ameaçava promover. O rei capturou e largou o bispo.",
+        "en": "The push threatened to promote. The king captured and let go of the bishop."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5B2/8/p1k1p2p/2P1K1b1/2P5/P7/8 b - - 0 56",
+      "moves": [
+        "h4",
+        "Kxe5",
+        "h3",
+        "Kf4",
+        "h2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Deixe o peão e5 cair e corra com o h.",
+        "en": "You play Black. Let the e5 pawn fall and run with the h-pawn."
+      },
+      "explain": {
+        "pt": "O peão está a um passo de promover. Se o bispo branco mirar h1, o seu pode bloquear em f3.",
+        "en": "The pawn is one step from queening. If the white bishop aims at h1, yours can block on f3."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Bispos de cores opostas e um peão a mais. O que costuma acontecer?",
+        "en": "Opposite-colored bishops and one extra pawn. What usually happens?"
+      },
+      "options": [
+        {
+          "pt": "Vitória fácil",
+          "en": "An easy win"
+        },
+        {
+          "pt": "Derrota",
+          "en": "A loss"
+        },
+        {
+          "pt": "Boa chance de empate",
+          "en": "A good chance of a draw"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O defensor bloqueia numa cor que o seu bispo nunca ataca.",
+        "en": "The defender blocks on a color your bishop never attacks."
+      }
+    }
+  ]
+}

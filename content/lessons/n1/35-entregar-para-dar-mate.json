@@ -1,0 +1,201 @@
+{
+  "id": "n1-35-entregar-para-dar-mate",
+  "level": 1,
+  "order": 35,
+  "title": {
+    "pt": "Entregar uma peça para dar mate",
+    "en": "Giving up a piece to mate"
+  },
+  "summary": {
+    "pt": "Se a captura é forçada e o lance seguinte é mate, o preço não importa.",
+    "en": "If the capture is forced and the next move is mate, the price does not matter."
+  },
+  "minutes": 9,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Sacrifício é entregar material de propósito. No nível em que você está, só faça um quando conseguir ver o fim. A conta é simples: dou xeque, ele só tem uma resposta, e o próximo lance é mate. Se aparecer um \"talvez\", não entregue nada.",
+        "en": "A sacrifice is giving up material on purpose. At your level, only do it when you can see the end. The test is simple: I give check, there is only one reply, and the next move is mate. If a \"maybe\" shows up, do not give anything away."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r5k1/5ppp/1pp5/p3Q3/P2P4/2P2q2/1P3P2/4R1K1 w - - 0 27",
+      "moves": [
+        "Qe8+",
+        "Rxe8",
+        "Rxe8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "A torre preta de a8 é a única que guarda a última fileira. Tire-a de lá.",
+        "en": "The black rook on a8 is the only guard of the back rank. Drag it away."
+      },
+      "explain": {
+        "pt": "A dama forçou a torre a capturar em e8, e a sua torre capturou de volta com mate.",
+        "en": "The queen forced the rook to take on e8, and your rook recaptured with mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3k3r/pBNnpp1p/6p1/8/8/P7/1b1r1PPP/2R2RK1 w - - 0 20",
+      "moves": [
+        "Ne6+",
+        "fxe6",
+        "Rc8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O cavalo de c7 tapa a coluna da sua torre. Saia com xeque.",
+        "en": "The c7 knight blocks your rook's file. Leave with check."
+      },
+      "explain": {
+        "pt": "O cavalo abriu a coluna c. O bispo de b7 defende a torre em c8.",
+        "en": "The knight opened the c-file. The b7 bishop defends the rook on c8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6rk/1p5p/p2pP1r1/2pPp3/2P1P3/5PqP/PP2Q2R/R6K b - - 2 35",
+      "moves": [
+        "Qg1+",
+        "Rxg1",
+        "Rxg1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Você tem duas torres atrás da dama na coluna g. Como usá-las?",
+        "en": "You play Black. Two of your rooks stand on the g-file behind the queen. How do you use them?"
+      },
+      "explain": {
+        "pt": "A dama puxou a torre branca para g1, e a sua torre capturou com mate, defendida pela outra.",
+        "en": "The queen pulled the white rook to g1, and your rook captured with mate, defended by the other one."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você vê um sacrifício de dama com xeque, mas o rei tem duas respostas. O que fazer?",
+        "en": "You see a queen sacrifice with check, but the king has two replies. What do you do?"
+      },
+      "options": [
+        {
+          "pt": "Jogar, xeque é sempre bom",
+          "en": "Play it, check is always good"
+        },
+        {
+          "pt": "Só jogar se houver mate contra as duas",
+          "en": "Only play it if there is a mate against both"
+        },
+        {
+          "pt": "Desistir da ideia sem olhar",
+          "en": "Drop the idea without looking"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cada resposta precisa ser calculada. Uma que escape basta para perder a dama à toa.",
+        "en": "Every reply must be calculated. One that escapes is enough to lose the queen for nothing."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "mateIn2"
+      ],
+      "rating": [
+        600,
+        950
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Mates em dois. Comece pelos xeques, mesmo os que parecem absurdos.",
+        "en": "Mates in two. Start with the checks, even the absurd-looking ones."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r3r1k1/p3Rppp/8/qp1P1N2/2n3Q1/1R6/P1P2PPP/6K1 b - - 3 21",
+      "moves": [
+        "Qe1+",
+        "Rxe1",
+        "Rxe1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. A torre branca de e7 deixou a primeira fileira. Mate em dois.",
+        "en": "You play Black. The white rook on e7 left the first rank. Mate in two."
+      },
+      "explain": {
+        "pt": "A dama atraiu a torre para e1, e a torre de e8 capturou com mate.",
+        "en": "The queen lured the rook to e1, and the e8 rook captured with mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r2k2/p4p2/3p2nR/1q2pN2/3pP3/P2P2P1/1Pr2PK1/7R w - - 1 27",
+      "moves": [
+        "Rh8+",
+        "Nxh8",
+        "Rxh8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O cavalo de f5 já cobre e7 e g7. Mate em dois.",
+        "en": "The f5 knight already covers e7 and g7. Mate in two."
+      },
+      "explain": {
+        "pt": "A primeira torre tirou o cavalo de g6, e a segunda deu mate em h8.",
+        "en": "The first rook pulled the g6 knight away, and the second gave mate on h8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7Q/1p1kr3/p3q3/3p1r2/3P4/b1P1B3/P1PK1P1P/3R3R b - - 2 24",
+      "moves": [
+        "Rxf2+",
+        "Bxf2",
+        "Qe2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O bispo de e3 tapa a coluna e. Tire-o de lá. Mate em dois.",
+        "en": "You play Black. The e3 bishop blocks the e-file. Lure it away. Mate in two."
+      },
+      "explain": {
+        "pt": "Com o bispo em f2, a coluna e ficou livre para a dama, apoiada pela torre de e7.",
+        "en": "With the bishop on f2, the e-file was free for the queen, supported by the e7 rook."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a pergunta que decide se o sacrifício está certo?",
+        "en": "Which question decides whether the sacrifice is right?"
+      },
+      "options": [
+        {
+          "pt": "Depois da captura, tenho mate ou ganho mais do que dei?",
+          "en": "After the capture, do I have mate or win more than I gave?"
+        },
+        {
+          "pt": "A peça vale muito?",
+          "en": "Is the piece worth a lot?"
+        },
+        {
+          "pt": "O adversário vai se assustar?",
+          "en": "Will my opponent get scared?"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Sacrifício é conta, não coragem.",
+        "en": "A sacrifice is arithmetic, not courage."
+      }
+    }
+  ]
+}

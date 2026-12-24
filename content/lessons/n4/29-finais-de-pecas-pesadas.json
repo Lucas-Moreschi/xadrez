@@ -1,0 +1,240 @@
+{
+  "id": "n4-29-finais-de-pecas-pesadas",
+  "level": 4,
+  "order": 29,
+  "title": {
+    "pt": "Finais de dama e torre",
+    "en": "Queen and rook endings"
+  },
+  "summary": {
+    "pt": "Com peças pesadas, a segurança do rei vale mais do que os peões. Espetos, trocas forçadas e corridas.",
+    "en": "With heavy pieces, king safety is worth more than pawns. Skewers, forced trades and races."
+  },
+  "minutes": 15,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Com damas e torres no tabuleiro, o final ainda é meio-jogo: o rei exposto perde mesmo com peões a mais. Duas torres coordenadas costumam valer uma dama ou um pouco mais. Soltas, valem menos, porque a dama ataca as duas. Antes de tudo, veja xeques e alinhamentos.",
+        "en": "With queens and rooks on the board, the ending is still a middlegame: an exposed king loses even with extra pawns. Two coordinated rooks are usually worth a queen or slightly more. Loose, they are worth less, because the queen attacks both. Before anything else, look at checks and alignments."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/7q/p3k1p1/8/2RR1P2/8/1K6 w - - 0 1",
+      "moves": [
+        "Rc5+",
+        "Kf4",
+        "Rc4+",
+        "Kg3",
+        "f4+",
+        "Kf2",
+        "Rc2+"
+      ],
+      "text": {
+        "pt": "Torres coordenadas contra a dama. Empurre o rei.",
+        "en": "Coordinated rooks against the queen. Push the king."
+      },
+      "explain": {
+        "pt": "Cada torre protege a outra ou fecha uma fileira.",
+        "en": "Each rook closes off a rank while the other checks."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3Q4/p7/6k1/2RKP1p1/6P1/4r3/5p2/8 b - - 0 1",
+      "moves": [
+        "Rd3+",
+        "Ke4",
+        "Rxd8",
+        "Rc6+",
+        "Kg7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. As brancas promoveram. Ganhe a dama e escolha a casa do rei.",
+        "en": "You play Black. White has promoted. Win the queen and choose the king square."
+      },
+      "explain": {
+        "pt": "O espeto ganhou a dama, e o peão f ainda vai promover.",
+        "en": "The skewer won the queen, and the f-pawn is still about to promote."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5RR1/7p/p2q3k/8/1p4PP/7K/8 w - - 0 1",
+      "moves": [
+        "Rf5+",
+        "Qxf5",
+        "g4+",
+        "Qxg4",
+        "hxg4+"
+      ],
+      "text": {
+        "pt": "Entregue torre e peão. Conte o final depois.",
+        "en": "Give up a rook and a pawn. Count the ending afterwards."
+      },
+      "explain": {
+        "pt": "A dama caiu, e sobrou uma torre contra peões.",
+        "en": "The queen fell, leaving a rook against pawns."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/3Q3p/1kp1PK2/r7/4P1P1/7r/8 b - - 0 1",
+      "moves": [
+        "Rf2+",
+        "Ke6",
+        "Ra6",
+        "Ke7",
+        "Rxd6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Leve o rei branco para trás da própria dama.",
+        "en": "You play Black. Bring the white king behind its own queen."
+      },
+      "explain": {
+        "pt": "A dama ficou cravada na sexta fileira.",
+        "en": "The queen was pinned on the sixth rank."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/p7/6Q1/2P5/8/8/r3r1PK/8 b - - 0 1",
+      "moves": [
+        "Rxg2+",
+        "Qxg2",
+        "Rxg2+",
+        "Kxg2",
+        "a5",
+        "Kf1",
+        "a4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Troque tudo e corra. O seu rei alcança o peão c?",
+        "en": "You play Black. Trade everything and run. Does your king catch the c-pawn?"
+      },
+      "explain": {
+        "pt": "O rei preto está no quadrado do peão c, e o branco está fora do quadrado do peão a.",
+        "en": "The black king is inside the c-pawn's square, and the white one is outside the a-pawn's."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r2k3/5p2/6p1/4P2p/p7/1p6/1K6/3Q4 b - - 0 1",
+      "moves": [
+        "a3+",
+        "Kb1",
+        "a2+",
+        "Kb2",
+        "Ra8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Peões ligados e torre contra a dama.",
+        "en": "You play Black. Connected pawns and a rook against the queen."
+      },
+      "explain": {
+        "pt": "A torre apoia o peão de trás, e o rei branco não pode tomá-lo.",
+        "en": "The rook supports the pawn from behind, and White is tied down."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "queenRookEndgame"
+      ],
+      "rating": [
+        1800,
+        2400
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Primeiro os reis, depois os peões.",
+        "en": "Kings first, pawns later."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/k7/p6r/5K2/8/2P3Q1/Pr6/8 w - - 0 1",
+      "moves": [
+        "Qg7+",
+        "Kb6",
+        "Qxh6+"
+      ],
+      "text": {
+        "pt": "Torres soltas. Ataque duas coisas.",
+        "en": "Loose rooks. Attack two things."
+      },
+      "explain": {
+        "pt": "Em g7 a dama deu xeque e atacou h6 e b2.",
+        "en": "From g7 the queen gave check and attacked h6 and b2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/7p/4p3/4Pp2/2Q1p3/3rP3/1P3r2/2K5 w - - 0 1",
+      "moves": [
+        "Qxe6+",
+        "Kf8",
+        "Qf6+",
+        "Ke8",
+        "e6"
+      ],
+      "text": {
+        "pt": "Você não precisa de xeque perpétuo.",
+        "en": "You do not need a perpetual check."
+      },
+      "explain": {
+        "pt": "O peão em e6 cria uma rede de mate com a dama.",
+        "en": "The pawn on e6 builds a mating net with the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/4Qpkp/4p3/3r2P1/8/7p/1P3P2/1K6 b - - 0 1",
+      "moves": [
+        "h2",
+        "Qf6+",
+        "Kg8",
+        "Qf3",
+        "Rxg5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O seu peão está a dois passos de promover. A torre ajuda.",
+        "en": "You play Black. Your pawn is two steps from promoting. The rook helps."
+      },
+      "explain": {
+        "pt": "A dama ficou presa à defesa de h1, e a torre vai chegar a g1.",
+        "en": "The queen is tied to defending h1, and the rook is heading for g1."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quando duas torres costumam superar a dama?",
+        "en": "When do two rooks usually beat the queen?"
+      },
+      "options": [
+        {
+          "pt": "Quando o rei delas está exposto",
+          "en": "When their own king is exposed"
+        },
+        {
+          "pt": "Quando se protegem e atacam o mesmo peão",
+          "en": "When they protect each other and attack the same pawn"
+        },
+        {
+          "pt": "Quando há muitos xeques possíveis",
+          "en": "When there are many possible checks"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A dama sozinha não consegue defender um ponto atacado duas vezes.",
+        "en": "The queen alone cannot defend a point attacked twice."
+      }
+    }
+  ]
+}

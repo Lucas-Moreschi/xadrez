@@ -1,0 +1,248 @@
+{
+  "id": "n4-28-cacada-ao-rei",
+  "level": 4,
+  "order": 28,
+  "title": {
+    "pt": "Caçada ao rei",
+    "en": "The king hunt"
+  },
+  "summary": {
+    "pt": "Com o rei fora do abrigo, o problema é não deixá-lo escapar. Corte fugas antes de dar xeques.",
+    "en": "Once the king is out of its shelter, the problem is not letting it escape. Cut off escapes before giving checks."
+  },
+  "minutes": 15,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Na caçada, pense em rede e não em xeque: quais casas o rei ainda tem? Prefira o lance que reduz esse número. Empurre o rei para a borda ou para perto das suas peças, nunca para o abrigo dele. E, a cada passo, confira se existe um mate mais curto.",
+        "en": "In a king hunt, think of a net and not of checks: which squares does the king still have? Prefer the move that reduces that number. Push the king toward the edge or toward your pieces, never toward its shelter. And at each step, check whether there is a shorter mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "b1R5/5k1p/3R4/1p2pPp1/8/6P1/q7/5K2 w - - 0 1",
+      "moves": [
+        "Rd7+",
+        "Kf6",
+        "Rf8+",
+        "Qf7",
+        "Rdxf7#|Rfxf7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Duas torres e um peão bastam.",
+        "en": "Two rooks and a pawn are enough."
+      },
+      "explain": {
+        "pt": "O peão de f5 tirou e6 e g6 do rei.",
+        "en": "The f5 pawn took e6 and g6 from the king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4k3/1R4p1/6Pp/3pK2P/3Pp3/5p2/5r2/8 w - - 0 1",
+      "moves": [
+        "Kd6",
+        "Rc2",
+        "Rb8+",
+        "Rc8",
+        "Rxc8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "As pretas têm um peão perigoso. Use o seu rei na rede.",
+        "en": "Black has a dangerous pawn. Use your king in the net."
+      },
+      "explain": {
+        "pt": "O rei tirou d7 e e7. A oitava fileira decidiu.",
+        "en": "The king took away d7 and e7. The eighth rank decided."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r5r/p3Q1p1/4p1k1/8/7R/8/P2q1P1P/6K1 w - - 0 1",
+      "moves": [
+        "Qxe6+",
+        "Kg5",
+        "Rg4+",
+        "Kh5",
+        "Qg6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Tome com xeque e feche a saída.",
+        "en": "Take with check and close the exit."
+      },
+      "explain": {
+        "pt": "A torre foi protegida pela dama enquanto fechava a coluna g.",
+        "en": "The rook was protected by the queen while closing the g-file."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2k5/p5p1/Pp1K3p/2p5/2PpP3/4r3/8/1R6 w - - 0 1",
+      "moves": [
+        "Rf1",
+        "Rxe4",
+        "Rf8+",
+        "Re8",
+        "Rxe8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Um lance calmo com a torre ameaça mate.",
+        "en": "A quiet rook move threatens mate."
+      },
+      "explain": {
+        "pt": "O rei preto não tem d7 nem c7, e b7 está coberta pelo peão.",
+        "en": "The black king has neither d7 nor c7, and b7 is covered by the pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/7p/8/P1p3p1/2P3k1/1P1p1qP1/3Q3P/4K3 b - - 0 1",
+      "moves": [
+        "Qh1+",
+        "Kf2",
+        "Qxh2+",
+        "Ke3",
+        "Qxg3+",
+        "Ke4",
+        "Qf3+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A sua dama caça e come peões ao mesmo tempo.",
+        "en": "You play Black. Your queen hunts and eats pawns at the same time."
+      },
+      "explain": {
+        "pt": "Com o rei em e4, o xeque em f3 o afasta do peão d.",
+        "en": "With the king on e4, the check on f3 drives it away from the d-pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5RR1/3p3k/r3pp2/7P/r5P1/P2p1PK1/8 w - - 0 1",
+      "moves": [
+        "Rh7+",
+        "Kg6",
+        "h5+",
+        "Kg5",
+        "Rfg7+",
+        "Kf6",
+        "Rg6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "As pretas vão promover. Todo lance precisa ser xeque.",
+        "en": "Black is about to promote. Every move must be a check."
+      },
+      "explain": {
+        "pt": "O peão de h5 protegeu a torre em g6.",
+        "en": "The h5 pawn protected the rook on g6."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "exposedKing"
+      ],
+      "rating": [
+        1800,
+        2400
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Conte as casas de fuga antes de cada xeque.",
+        "en": "Count the escape squares before each check."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "6R1/2k5/Q3p3/3p4/2pbn3/7q/P4P2/6K1 w - - 0 1",
+      "moves": [
+        "Rc8+",
+        "Kd7",
+        "Qb7+",
+        "Kd6",
+        "Qc7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em três.",
+        "en": "Mate in three."
+      },
+      "explain": {
+        "pt": "Os peões e peças pretas taparam as fugas do próprio rei.",
+        "en": "Black's own pawns and pieces blocked their king's escape."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/1q5p/5p2/1p3Np1/p2Q4/6PK/5P1P/2r5 w - - 0 1",
+      "moves": [
+        "Qd8+",
+        "Kf7",
+        "Nd6+",
+        "Ke6",
+        "Nxb7"
+      ],
+      "text": {
+        "pt": "A caçada nem sempre termina em mate.",
+        "en": "A hunt does not always end in mate."
+      },
+      "explain": {
+        "pt": "O garfo ganhou a dama.",
+        "en": "The fork won the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4k3/7R/1Bb2P1N/6P1/1K2p3/5r1P/8/3q4 w - - 0 1",
+      "moves": [
+        "Rh8+",
+        "Kd7",
+        "Rd8+",
+        "Ke6",
+        "Rxd1"
+      ],
+      "text": {
+        "pt": "As pretas acabaram de fazer uma dama. Alinhe o rei com ela.",
+        "en": "Black just made a queen. Line the king up with her."
+      },
+      "explain": {
+        "pt": "O bispo de b6 protege d8, e o rei teve que sair da coluna.",
+        "en": "The bishop on b6 protects d8, and the king had to leave the file."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você pode dar xeque ou tirar a última casa de fuga. Qual costuma ser melhor?",
+        "en": "You can give check or take away the last escape square. Which is usually better?"
+      },
+      "options": [
+        {
+          "pt": "O xeque, sempre",
+          "en": "The check, always"
+        },
+        {
+          "pt": "Tirar a fuga, se ele não tiver defesa nem xeques",
+          "en": "Taking the escape, if they have no defense or checks"
+        },
+        {
+          "pt": "Tanto faz",
+          "en": "It makes no difference"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Xeque que empurra o rei para o abrigo ajuda o defensor.",
+        "en": "A check that pushes the king into shelter helps the defender."
+      }
+    }
+  ]
+}

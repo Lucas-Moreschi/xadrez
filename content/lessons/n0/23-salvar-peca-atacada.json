@@ -1,0 +1,218 @@
+{
+  "id": "n0-23-salvar-peca-atacada",
+  "level": 0,
+  "order": 23,
+  "title": {
+    "pt": "Quatro jeitos de salvar uma peça",
+    "en": "Four ways to save a piece"
+  },
+  "summary": {
+    "pt": "Sua peça foi atacada? Capture o atacante, fuja, defenda ou bloqueie.",
+    "en": "Your piece is attacked? Capture the attacker, run, defend or block."
+  },
+  "minutes": 8,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Quando atacam uma peça sua, há quatro respostas. Capturar o atacante, que costuma ser a melhor. Fugir para uma casa segura. Defender, para capturar de volta. Ou bloquear, pondo algo no caminho. Olhe as quatro antes de escolher.",
+        "en": "When one of your pieces is attacked, there are four answers. Capture the attacker, often the best. Run to a safe square. Defend, so you can recapture. Or block, putting something in the way. Look at all four before choosing."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/8/8/3N4/2b5/1P3PPP/6K1 w - - 0 1",
+      "solutions": [
+        "bxc3"
+      ],
+      "text": {
+        "pt": "O bispo preto ataca o seu cavalo. Qual das quatro respostas é a melhor aqui?",
+        "en": "The black bishop attacks your knight. Which of the four answers is best here?"
+      },
+      "explain": {
+        "pt": "O peão captura o atacante de graça. O problema sumiu e você ganhou uma peça.",
+        "en": "The pawn captures the attacker for free. The problem is gone and you won a piece."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4r1k1/5ppp/8/8/4N3/8/3B1PPP/6K1 w - - 0 1",
+      "solutions": [
+        "f3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "A torre preta ataca o cavalo de e4. Defenda o cavalo com um peão.",
+        "en": "The black rook attacks the e4 knight. Defend the knight with a pawn."
+      },
+      "explain": {
+        "pt": "Agora, se a torre capturar o cavalo, o peão captura a torre. As pretas dariam 5 por 3.",
+        "en": "Now if the rook takes the knight, the pawn takes the rook. Black would give 5 for 3."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5pbp/6p1/8/8/8/P1PB1PPP/R5K1 w - - 0 1",
+      "solutions": [
+        "c3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "O bispo de g7 ataca a sua torre de a1 pela diagonal. Bloqueie com um peão.",
+        "en": "The g7 bishop attacks your a1 rook along the diagonal. Block with a pawn."
+      },
+      "explain": {
+        "pt": "O peão fecha a diagonal, e o bispo de d2 o defende.",
+        "en": "The pawn closes the diagonal, and the d2 bishop defends it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/8/4b3/8/8/5PPP/R4RK1 w - - 0 1",
+      "text": {
+        "pt": "O bispo preto ataca a torre de a1, e a torre de f1 a defende. Isso basta?",
+        "en": "The black bishop attacks the a1 rook, and the f1 rook defends it. Is that enough?"
+      },
+      "options": [
+        {
+          "pt": "Sim, porque eu capturo de volta",
+          "en": "Yes, because I recapture"
+        },
+        {
+          "pt": "Não, porque a torre vale 5 e o bispo vale 3",
+          "en": "No, because the rook is worth 5 and the bishop 3"
+        },
+        {
+          "pt": "Sim, porque são duas torres",
+          "en": "Yes, because there are two rooks"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Defender só resolve se o atacante vale igual ou mais. Aqui você perderia 5 e ganharia 3. Tire a torre.",
+        "en": "Defending only works if the attacker is worth as much or more. Here you would lose 5 and win 3. Move the rook."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/5ppp/8/3b4/4N3/3B4/5PPP/4R1K1 w - - 0 1",
+      "answer": [
+        "d3",
+        "e1"
+      ],
+      "text": {
+        "pt": "O bispo preto ataca o cavalo de e4. Toque em todas as peças brancas que defendem esse cavalo.",
+        "en": "The black bishop attacks the e4 knight. Tap every white piece that defends that knight."
+      },
+      "explain": {
+        "pt": "O bispo de d3 defende pela diagonal e a torre de e1 pela coluna. Os peões não alcançam e4.",
+        "en": "The d3 bishop defends along the diagonal and the e1 rook along the file. The pawns do not reach e4."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/8/3n4/1BP5/8/5PPP/6K1 w - - 0 1",
+      "solutions": [
+        "cxd5"
+      ],
+      "text": {
+        "pt": "O cavalo preto ataca o seu bispo. Qual é a melhor resposta?",
+        "en": "The black knight attacks your bishop. What is the best answer?"
+      },
+      "explain": {
+        "pt": "Capturar o atacante com o peão ganha uma peça inteira.",
+        "en": "Capturing the attacker with the pawn wins a whole piece."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/1b3ppp/8/8/4N3/8/3P1PPP/6K1 w - - 0 1",
+      "solutions": [
+        "d3",
+        "f3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "O bispo de b7 ataca o cavalo. Defenda o cavalo com um peão.",
+        "en": "The b7 bishop attacks the knight. Defend the knight with a pawn."
+      },
+      "explain": {
+        "pt": "Os dois avanços servem: o peão passa a cobrir e4 na diagonal.",
+        "en": "Both pushes work: the pawn now covers e4 on the diagonal."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/6pp/5p2/4N3/3P4/8/5PPP/6K1 w - - 0 1",
+      "text": {
+        "pt": "Um peão ataca o seu cavalo, que já está defendido pelo peão de d4. O que fazer?",
+        "en": "A pawn attacks your knight, which is already defended by the d4 pawn. What should you do?"
+      },
+      "options": [
+        {
+          "pt": "Tirar o cavalo dali",
+          "en": "Move the knight away"
+        },
+        {
+          "pt": "Nada, ele está defendido",
+          "en": "Nothing, it is defended"
+        },
+        {
+          "pt": "Defender mais uma vez",
+          "en": "Defend it once more"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Você trocaria 3 pontos por 1. Contra o ataque de um peão, a peça quase sempre sai.",
+        "en": "You would trade 3 points for 1. Against a pawn attack, the piece almost always leaves."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Um cavalo ataca a sua torre. Qual resposta não existe?",
+        "en": "A knight attacks your rook. Which answer is impossible?"
+      },
+      "options": [
+        {
+          "pt": "Capturar o cavalo",
+          "en": "Capture the knight"
+        },
+        {
+          "pt": "Fugir com a torre",
+          "en": "Move the rook away"
+        },
+        {
+          "pt": "Bloquear o ataque",
+          "en": "Block the attack"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O cavalo pula por cima das peças. Não há caminho para fechar.",
+        "en": "The knight jumps over pieces. There is no path to close."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/5ppp/2n5/8/3B4/2P1B3/5PPP/3R2K1 w - - 0 1",
+      "answer": [
+        "c3",
+        "e3",
+        "d1"
+      ],
+      "text": {
+        "pt": "O cavalo preto ataca o bispo de d4. Toque em todas as peças e peões brancos que o defendem.",
+        "en": "The black knight attacks the d4 bishop. Tap every white piece and pawn that defends it."
+      },
+      "explain": {
+        "pt": "O peão de c3 e o bispo de e3 defendem na diagonal, e a torre pela coluna d.",
+        "en": "The c3 pawn and the e3 bishop defend on the diagonal, and the rook along the d-file."
+      }
+    }
+  ]
+}

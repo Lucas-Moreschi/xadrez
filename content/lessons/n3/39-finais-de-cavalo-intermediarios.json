@@ -1,0 +1,201 @@
+{
+  "id": "n3-39-finais-de-cavalo-intermediarios",
+  "level": 3,
+  "order": 39,
+  "title": {
+    "pt": "Finais de cavalo: corrida e desvio",
+    "en": "Knight endings: race and deflection"
+  },
+  "summary": {
+    "pt": "O cavalo chega a tempo? Conte em saltos, não em casas.",
+    "en": "Will the knight get there in time? Count jumps, not squares."
+  },
+  "minutes": 12,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Regra de bolso: dois saltos bastam para chegar a uma casa próxima, mas atravessar o tabuleiro custa quatro ou cinco. Se você tem um peão passado longe, troque o que puder e corra. Se é o seu cavalo que defende, aproxime-o antes que o peão saia.",
+        "en": "Rule of thumb: two jumps are enough for a nearby square, but crossing the board costs four or five. If you have a distant passed pawn, trade what you can and run. If your knight is the defender, bring it closer before the pawn starts running."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/2n5/8/3PK1k1/1pP5/7p/1P6/8 w - - 1 54",
+      "moves": [
+        "d6",
+        "h2",
+        "d7",
+        "h1=Q",
+        "d8=Q+"
+      ],
+      "text": {
+        "pt": "Os dois lados promovem. Quem chega com xeque?",
+        "en": "Both sides promote. Who arrives with check?"
+      },
+      "explain": {
+        "pt": "A sua promoção em d8 veio com xeque, e é a sua iniciativa.",
+        "en": "Your promotion on d8 came with check, and you have the initiative."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/7N/2p3p1/5kn1/P2K4/2P5/8 w - - 0 49",
+      "moves": [
+        "Nxg4",
+        "Kxg4",
+        "a4",
+        "Kf4",
+        "a5"
+      ],
+      "text": {
+        "pt": "Entregue o cavalo e corra com o peão a.",
+        "en": "Give up the knight and run with the a-pawn."
+      },
+      "explain": {
+        "pt": "O rei preto recapturou longe do peão a e não entra mais no quadrado dele.",
+        "en": "The black king recaptured far from the a-pawn and can no longer enter its square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/5p2/3n4/8/pPNK1P2/8/8/8 w - - 3 46",
+      "moves": [
+        "Nxd6",
+        "a3",
+        "Kc3"
+      ],
+      "text": {
+        "pt": "Capture e volte com o rei para o peão a.",
+        "en": "Capture and bring the king back to the a-pawn."
+      },
+      "explain": {
+        "pt": "De c3 o rei alcança o peão a, e você ficou com uma peça a mais.",
+        "en": "From c3 the king catches the a-pawn, and you are a piece up."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O cavalo está a quatro saltos da casa de promoção e o peão a três lances. Quem ganha a corrida?",
+        "en": "The knight is four jumps from the queening square and the pawn three moves away. Who wins the race?"
+      },
+      "options": [
+        {
+          "pt": "O cavalo",
+          "en": "The knight"
+        },
+        {
+          "pt": "Depende da cor da casa",
+          "en": "It depends on the square color"
+        },
+        {
+          "pt": "O peão",
+          "en": "The pawn"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Conte também se algum salto do cavalo vem com xeque.",
+        "en": "Also count whether any knight jump comes with check."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "knightEndgame"
+      ],
+      "rating": [
+        1450,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de cavalo.",
+        "en": "Knight endings."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/1k6/5N2/PPK5/7p/6n1/8 b - - 0 49",
+      "moves": [
+        "Ne3+",
+        "Nxe3",
+        "h2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo branco de f5 vigia o peão h. Desvie-o com xeque.",
+        "en": "You play Black. The white f5 knight watches the h-pawn. Deflect it with check."
+      },
+      "explain": {
+        "pt": "O cavalo capturou em e3 e ficou longe de h1.",
+        "en": "The knight captured on e3 and ended up too far from h1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/3n1NK1/6p1/5kPp/7P/8/8/8 w - - 11 67",
+      "moves": [
+        "Nh6+",
+        "Kf4",
+        "Kxg6"
+      ],
+      "text": {
+        "pt": "Rei preto em f5. Expulse-o e recolha g6.",
+        "en": "Black king on f5. Chase it and collect g6."
+      },
+      "explain": {
+        "pt": "Em h6 o cavalo deu xeque, e o rei preto largou g6.",
+        "en": "On h6 the knight gave check, and the black king let go of g6."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/4p1p1/2p1P1P1/nkP2P2/3K1N2/8 b - - 21 57",
+      "moves": [
+        "Nb1+",
+        "Ke1",
+        "Nxc3",
+        "f4",
+        "exf4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O peão de c3 é o alvo. Chegue nele com xeque.",
+        "en": "You play Black. The c3 pawn is the target. Reach it with check."
+      },
+      "explain": {
+        "pt": "De b1 o cavalo atacou d2 e c3.",
+        "en": "From b1 the knight attacked d2 and c3."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Contra rei e peão passado, por que o garfo é tão importante para o cavalo?",
+        "en": "Against king and passed pawn, why is the fork so important for the knight?"
+      },
+      "options": [
+        {
+          "pt": "Porque dá mate",
+          "en": "Because it gives mate"
+        },
+        {
+          "pt": "Porque ganha o tempo que falta para alcançar o peão",
+          "en": "Because it gains the tempo needed to catch the pawn"
+        },
+        {
+          "pt": "Porque troca as peças",
+          "en": "Because it trades pieces"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Um xeque no caminho equivale a um salto de graça.",
+        "en": "A check on the way is like a free jump."
+      }
+    }
+  ]
+}

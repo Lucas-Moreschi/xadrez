@@ -1,0 +1,243 @@
+{
+  "id": "n1-24-italiana-por-ideias",
+  "level": 1,
+  "order": 24,
+  "title": {
+    "pt": "A Italiana, por ideias",
+    "en": "The Italian Game, by ideas"
+  },
+  "summary": {
+    "pt": "Uma abertura sólida e natural para quem joga 1.e4. Cada lance tem um motivo, e é o motivo que você vai guardar.",
+    "en": "A solid, natural opening for 1.e4 players. Every move has a reason, and the reason is what you will remember."
+  },
+  "minutes": 9,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue a Italiana: peão no centro, cavalo atacando o peão de e5, bispo mirando f7.",
+        "en": "Play the Italian: a pawn in the center, a knight attacking the e5 pawn, a bishop aiming at f7."
+      },
+      "explain": {
+        "pt": "Em três lances você tem um peão no centro, duas peças desenvolvidas e já pode rocar.",
+        "en": "In three moves you have a pawn in the center, two developed pieces, and you are ready to castle."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "arrows": [
+        "c4f7",
+        "f3e5",
+        "c2c3",
+        "d2d4"
+      ],
+      "text": {
+        "pt": "O bispo em c4 olha para f7, o ponto mais fraco das pretas, e controla d5. O cavalo em f3 pressiona e5. O plano das brancas é simples: rocar, apoiar o centro com c3, e abrir o jogo com d4 quando as peças estiverem prontas.",
+        "en": "The bishop on c4 looks at f7, Black's weakest point, and controls d5. The knight on f3 presses e5. White's plan is simple: castle, support the center with c3, and open the game with d4 once the pieces are ready."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "moves": [
+        "c3",
+        "Nf6",
+        "d3",
+        "d6",
+        "O-O"
+      ],
+      "verify": "none",
+      "hint": {
+        "pt": "Primeiro c3, depois d3, depois o roque pequeno.",
+        "en": "First c3, then d3, then castle short."
+      },
+      "text": {
+        "pt": "As pretas espelham com o bispo em c5. Jogue a versão tranquila: apoie o centro, proteja e4 e roque.",
+        "en": "Black mirrors you with the bishop on c5. Play the quiet version: support the center, protect e4 and castle."
+      },
+      "explain": {
+        "pt": "O peão de c3 prepara d4. O de d3 protege e4 e libera o bispo de c1. O rei está seguro.",
+        "en": "The pawn on c3 prepares d4. The one on d3 protects e4 and frees the c1 bishop. The king is safe."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "text": {
+        "pt": "Para que serve o lance [c3]?",
+        "en": "What is the move [c3] for?"
+      },
+      "options": [
+        {
+          "pt": "Dar espaço para a dama ir a c2",
+          "en": "Give the queen room on c2"
+        },
+        {
+          "pt": "Apoiar o avanço [d4], para ter dois peões no centro",
+          "en": "Support the push [d4], to have two pawns in the center"
+        },
+        {
+          "pt": "Proteger o bispo de c4",
+          "en": "Protect the bishop on c4"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Se as pretas trocarem em d4, você retoma com o peão de c3 e continua com o centro.",
+        "en": "If Black trades on d4, you take back with the c3 pawn and keep the center."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 6",
+      "arrows": [
+        "f1e1",
+        "b1d2",
+        "d2f1",
+        "f1g3"
+      ],
+      "text": {
+        "pt": "Depois do roque, a manobra típica é levar o cavalo de b1 até g3: ele passa por d2 e f1, e de g3 vigia f5 e apoia o ataque ao rei. A torre vai para e1 para proteger e4 e deixar f1 livre para o cavalo.",
+        "en": "After castling, the typical maneuver is bringing the b1 knight to g3: it goes through d2 and f1, and from g3 it watches f5 and supports the attack on the king. The rook goes to e1 to protect e4 and leave f1 free for the knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 6",
+      "moves": [
+        "Re1",
+        "O-O",
+        "Nbd2",
+        "a6",
+        "Nf1",
+        "Ba7",
+        "Ng3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Faça a manobra completa: torre em e1 e cavalo de b1 até g3.",
+        "en": "Do the whole maneuver: rook to e1 and the b1 knight to g3."
+      },
+      "explain": {
+        "pt": "O cavalo saiu de uma casa sem futuro para uma das melhores da posição. Esta manobra aparece em muitas aberturas com 1.e4.",
+        "en": "The knight went from a square with no future to one of the best in the position. This maneuver appears in many 1.e4 openings."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Bc5",
+        "c3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue a Italiana desde o início, até preparar o avanço do peão d.",
+        "en": "Play the Italian from the start, up to preparing the push of the d-pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "text": {
+        "pt": "Qual ponto o bispo de c4 pressiona?",
+        "en": "Which point does the bishop on c4 press?"
+      },
+      "options": [
+        {
+          "pt": "A casa f7",
+          "en": "The f7 square"
+        },
+        {
+          "pt": "O cavalo de c6",
+          "en": "The knight on c6"
+        },
+        {
+          "pt": "A casa h7",
+          "en": "The h7 square"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "f7 só é defendida pelo rei.",
+        "en": "f7 is defended only by the king."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqk1nr/pppp1Bpp/2n5/2b1p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 4",
+      "solutions": [
+        "Kxf7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. As brancas capturaram em f7 com o bispo, sem apoio. O que fazer?",
+        "en": "You play Black. White captured on f7 with the bishop, without support. What do you do?"
+      },
+      "explain": {
+        "pt": "Um atacante só não basta. As pretas ganham uma peça por um peão, e o rei encontra abrigo depois.",
+        "en": "One attacker is not enough. Black wins a piece for a pawn, and the king finds shelter later."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1 w kq - 0 6",
+      "answer": [
+        "d2",
+        "f1",
+        "g3"
+      ],
+      "text": {
+        "pt": "Marque as três casas do caminho do cavalo de b1 na manobra típica.",
+        "en": "Mark the three squares on the b1 knight's path in the typical maneuver."
+      },
+      "explain": {
+        "pt": "b1, d2, f1, g3. A torre precisa sair de f1 antes.",
+        "en": "b1, d2, f1, g3. The rook must leave f1 first."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As pretas jogam um lance que você não conhece no lance 5. O que fazer?",
+        "en": "Black plays a move you do not know on move 5. What do you do?"
+      },
+      "options": [
+        {
+          "pt": "Atacar f7 na hora",
+          "en": "Attack f7 at once"
+        },
+        {
+          "pt": "Ver se há ameaça e seguir o plano: desenvolver, rocar, preparar [d4]",
+          "en": "Check for a threat and follow the plan: develop, castle, prepare [d4]"
+        },
+        {
+          "pt": "Repetir lances",
+          "en": "Repeat moves"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Quem sabe as ideias não se perde quando a teoria acaba.",
+        "en": "If you know the ideas, you do not get lost when theory ends."
+      }
+    }
+  ]
+}

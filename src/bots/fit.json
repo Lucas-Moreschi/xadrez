@@ -1,0 +1,177 @@
+{
+ "note": "Gerado por tools/fit-bots-solve.mjs a partir de partidas de blitz do Lichess. Não editar à mão.",
+ "positions": {
+  "600": 593,
+  "800": 595,
+  "1000": 593,
+  "1200": 596,
+  "1400": 600,
+  "1600": 599,
+  "1800": 595,
+  "2000": 599,
+  "2200": 599,
+  "2400": 599
+ },
+ "rows": [
+  {
+   "lichess": 700,
+   "depth": 3,
+   "temp": {
+    "open": 6.75,
+    "mid": 9.1,
+    "end": 7.84
+   },
+   "check": {
+    "loss": 8.56,
+    "humanLoss": 9.5,
+    "blunder": 0.13,
+    "humanBlunder": 0.17,
+    "agree": 0.15
+   }
+  },
+  {
+   "lichess": 900,
+   "depth": 3,
+   "temp": {
+    "open": 5.89,
+    "mid": 7.93,
+    "end": 6.82
+   },
+   "check": {
+    "loss": 7.52,
+    "humanLoss": 7.22,
+    "blunder": 0.1,
+    "humanBlunder": 0.1,
+    "agree": 0.17
+   }
+  },
+  {
+   "lichess": 1100,
+   "depth": 5,
+   "temp": {
+    "open": 5.22,
+    "mid": 7,
+    "end": 6.89
+   },
+   "check": {
+    "loss": 6.65,
+    "humanLoss": 7.22,
+    "blunder": 0.08,
+    "humanBlunder": 0.11,
+    "agree": 0.17
+   }
+  },
+  {
+   "lichess": 1300,
+   "depth": 5,
+   "temp": {
+    "open": 4.44,
+    "mid": 6.44,
+    "end": 5.46
+   },
+   "check": {
+    "loss": 5.84,
+    "humanLoss": 5.16,
+    "blunder": 0.06,
+    "humanBlunder": 0.07,
+    "agree": 0.19
+   }
+  },
+  {
+   "lichess": 1500,
+   "depth": 7,
+   "temp": {
+    "open": 4.32,
+    "mid": 6.4,
+    "end": 6.08
+   },
+   "check": {
+    "loss": 5.06,
+    "humanLoss": 4.6,
+    "blunder": 0.04,
+    "humanBlunder": 0.05,
+    "agree": 0.21
+   }
+  },
+  {
+   "lichess": 1700,
+   "depth": 8,
+   "temp": {
+    "open": 3.68,
+    "mid": 5.76,
+    "end": 6.4
+   },
+   "check": {
+    "loss": 4.57,
+    "humanLoss": 4.68,
+    "blunder": 0.03,
+    "humanBlunder": 0.05,
+    "agree": 0.21
+   }
+  },
+  {
+   "lichess": 1900,
+   "depth": 8,
+   "temp": {
+    "open": 2.92,
+    "mid": 5.06,
+    "end": 6.55
+   },
+   "check": {
+    "loss": 4.04,
+    "humanLoss": 4.39,
+    "blunder": 0.02,
+    "humanBlunder": 0.05,
+    "agree": 0.23
+   }
+  },
+  {
+   "lichess": 2100,
+   "depth": 8,
+   "temp": {
+    "open": 2.41,
+    "mid": 4.49,
+    "end": 5.66
+   },
+   "check": {
+    "loss": 3.53,
+    "humanLoss": 3.6,
+    "blunder": 0.02,
+    "humanBlunder": 0.03,
+    "agree": 0.26
+   }
+  },
+  {
+   "lichess": 2300,
+   "depth": 8,
+   "temp": {
+    "open": 1.88,
+    "mid": 3.93,
+    "end": 5.01
+   },
+   "check": {
+    "loss": 3.21,
+    "humanLoss": 3.21,
+    "blunder": 0.01,
+    "humanBlunder": 0.04,
+    "agree": 0.27
+   }
+  },
+  {
+   "lichess": 2500,
+   "depth": 8,
+   "temp": {
+    "open": 1.57,
+    "mid": 3.39,
+    "end": 4.15
+   },
+   "check": {
+    "loss": 2.88,
+    "humanLoss": 2.9,
+    "blunder": 0.01,
+    "humanBlunder": 0.03,
+    "agree": 0.27
+   }
+  }
+ ]
+}

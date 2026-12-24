@@ -1,0 +1,209 @@
+{
+  "id": "n1-41-corrida-de-peoes",
+  "level": 1,
+  "order": 41,
+  "title": {
+    "pt": "Corrida de peões",
+    "en": "Pawn race"
+  },
+  "summary": {
+    "pt": "Conte os lances até a promoção, dos dois lados, antes de empurrar.",
+    "en": "Count the moves to promotion, on both sides, before pushing."
+  },
+  "minutes": 8,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/3k4/4p1K1/6P1/3p3P/8/8/8 b - - 0 1",
+      "arrows": [
+        "d4d1",
+        "g5g8"
+      ],
+      "text": {
+        "pt": "Numa corrida, conte quantos lances cada peão precisa para virar dama e veja de quem é a vez. Aqui o peão de d4 precisa de três, e a vez é das pretas. O peão de g5 também precisa de três, mais um para o rei sair da frente. As pretas chegam bem antes.",
+        "en": "In a race, count how many moves each pawn needs to queen and note whose turn it is. Here the d4 pawn needs three, and it is Black to move. The g5 pawn also needs three, plus one for its king to step aside. Black arrives well ahead."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/3k4/4p1K1/6P1/3p3P/8/8/8 b - - 0 45",
+      "moves": [
+        "d3",
+        "Kh6",
+        "d2",
+        "g6",
+        "d1=Q"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Conte e corra.",
+        "en": "You play Black. Count and run."
+      },
+      "explain": {
+        "pt": "Você promoveu quando o peão branco ainda estava em g6.",
+        "en": "You promoted while the white pawn was still on g6."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "K7/7p/P7/8/1p4k1/8/7P/8 b - - 1 50",
+      "moves": [
+        "b3",
+        "a7",
+        "b2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está em a8. O que isso faz com o peão dele?",
+        "en": "You play Black. The white king is on a8. What does that do to its pawn?"
+      },
+      "explain": {
+        "pt": "O rei tapa a casa de promoção do próprio peão. O seu corre livre.",
+        "en": "The king blocks its own pawn's queening square. Yours runs free."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5pp1/7p/4PP1P/3k4/8/K7/8 w - - 1 59",
+      "moves": [
+        "e6",
+        "fxe6",
+        "fxe6",
+        "Ke5",
+        "e7"
+      ],
+      "text": {
+        "pt": "Rei preto por perto. Abra caminho com os peões.",
+        "en": "The black king is near. Open the way with your pawns."
+      },
+      "explain": {
+        "pt": "A troca em e6 criou um peão passado que o rei não alcança.",
+        "en": "The trade on e6 created a passed pawn the king cannot catch."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Os dois lados promovem no mesmo número de lances e a vez é sua. O que ainda falta olhar?",
+        "en": "Both sides promote in the same number of moves and it is your turn. What else should you look at?"
+      },
+      "options": [
+        {
+          "pt": "Se a sua promoção dá xeque ou cobre a casa de promoção dele",
+          "en": "Whether your promotion gives check or covers their queening square"
+        },
+        {
+          "pt": "Quem tem mais peões na outra ala",
+          "en": "Who has more pawns on the other side"
+        },
+        {
+          "pt": "Nada, você ganhou",
+          "en": "Nothing, you have won"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Chegar um lance antes só ganha se a nova dama aproveitar esse lance.",
+        "en": "Arriving one move earlier only wins if the new queen can use that move."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "promotion"
+      ],
+      "rating": [
+        600,
+        950
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Conte antes de empurrar.",
+        "en": "Count before you push."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/2p5/3p4/1K1Pp1P1/1P3p2/P4k2/8/8 w - - 0 56",
+      "moves": [
+        "g6",
+        "Ke4",
+        "g7"
+      ],
+      "text": {
+        "pt": "O seu peão g está livre. Conte.",
+        "en": "Your g-pawn is free. Count."
+      },
+      "explain": {
+        "pt": "O rei preto não entra no caminho a tempo.",
+        "en": "The black king does not get in the way in time."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/1p3K2/1P1pp3/4kP2/8/8/8 w - - 0 62",
+      "moves": [
+        "fxe5",
+        "d4",
+        "e6",
+        "d3",
+        "e7"
+      ],
+      "text": {
+        "pt": "Capture e corra. O seu rei já ajuda.",
+        "en": "Capture and run. Your king already helps."
+      },
+      "explain": {
+        "pt": "O seu rei em f6 cobre e7, e o peão chega antes do adversário.",
+        "en": "Your king on f6 covers e7, and the pawn gets there before the other one."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1p6/p7/5P2/3k4/P3pK2/1P6/8 b - - 1 48",
+      "moves": [
+        "Kd3",
+        "f6",
+        "e2",
+        "Kf2",
+        "Kd2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O peão branco de f5 também corre. Traga o rei antes de empurrar.",
+        "en": "You play Black. The white f5 pawn is also running. Bring the king before pushing."
+      },
+      "explain": {
+        "pt": "De d2 o rei cobre e1, e o peão promove.",
+        "en": "From d2 the king covers e1, and the pawn queens."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/P7/8/8/6pK/k7 b - - 0 1",
+      "text": {
+        "pt": "É a vez das pretas. O peão de g2 pode promover em segurança?",
+        "en": "It is Black to move. Can the g2 pawn promote safely?"
+      },
+      "options": [
+        {
+          "pt": "Sim, em g1",
+          "en": "Yes, on g1"
+        },
+        {
+          "pt": "Não, o rei branco cobre g1",
+          "en": "No, the white king covers g1"
+        },
+        {
+          "pt": "Não, o peão está cravado",
+          "en": "No, the pawn is pinned"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O rei de h2 captura em g1. Peão sem apoio na penúltima fileira costuma cair.",
+        "en": "The h2 king captures on g1. An unsupported pawn on the second-to-last rank usually falls."
+      }
+    }
+  ]
+}

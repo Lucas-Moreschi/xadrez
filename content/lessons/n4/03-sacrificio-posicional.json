@@ -1,0 +1,269 @@
+{
+  "id": "n4-03-sacrificio-posicional",
+  "level": 4,
+  "order": 3,
+  "title": { "pt": "O sacrifício posicional", "en": "The positional sacrifice" },
+  "summary": {
+    "pt": "Dar material sem ganho forçado, por compensação duradoura: par de bispos, casas, domínio, rei exposto. E como julgar se ela basta.",
+    "en": "Giving material with no forced gain, for lasting compensation: bishop pair, squares, domination, exposed king. And how to judge whether it is enough."
+  },
+  "minutes": 22,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Num sacrifício tático você calcula até recuperar o material ou dar mate. Num sacrifício posicional não há nada para calcular até o fim: você entrega material e recebe vantagens que duram, como peças mais ativas, casas fortes, um rei adversário sem abrigo ou peças inimigas sem jogo. A pergunta deixa de ser o que eu ganho e passa a ser o que cada peça consegue fazer nos próximos vinte lances.",
+        "en": "In a tactical sacrifice you calculate until you win the material back or give mate. In a positional sacrifice there is nothing to calculate to the end: you hand over material and receive advantages that last, such as more active pieces, strong squares, an enemy king without shelter or enemy pieces with no play. The question stops being what do I win and becomes what can each piece do over the next twenty moves."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1b1k2r/pp2nppp/4p3/3pP3/q2n4/P2B1N2/2PB1PPP/1R1QK2R b Kkq - 1 12",
+      "arrows": ["d2b4", "b4e7"],
+      "squares": ["d6", "f6", "g7"],
+      "text": {
+        "pt": "Francesa Winawer. As brancas deixaram o peão de d4 cair e o motor ainda prefere a posição delas. O que elas têm: o par de bispos, vantagem de desenvolvimento e, principalmente, as casas pretas. As pretas trocaram o bispo de casas pretas em c3 e nada mais defende d6, f6 e g7. O bispo de d2 vai a b4 e o rei preto não encontra um lugar seguro. Um peão pelo par de bispos e por um complexo de casas.",
+        "en": "The French Winawer. White has let the d4 pawn go and the engine still prefers White. What White has: the bishop pair, a lead in development and, above all, the dark squares. Black traded the dark-squared bishop on c3 and nothing defends d6, f6 and g7 any more. The d2 bishop goes to b4 and the black king finds no safe place. A pawn for the bishop pair and a colour complex."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Para julgar a compensação, faça quatro perguntas. Atividade: as minhas peças fazem mais que as dele, e isso vai durar? Rei: o rei dele está pior que o meu? Estrutura: há casas fortes ou fraquezas fixas, que não somem com trocas? Devolução: ele consegue devolver o material para se livrar da pressão? Se devolver for fácil, a compensação vale pouco. E desconfie de trocas: quem está com material a menos quase sempre quer manter as peças, sobretudo as damas.",
+        "en": "To judge compensation, ask four questions. Activity: do my pieces do more than theirs, and will that last? King: is their king worse than mine? Structure: are there strong squares or fixed weaknesses that trades will not remove? Return: can they give the material back to shake off the pressure? If returning it is easy, the compensation is worth little. And be wary of trades: the side that is down material nearly always wants to keep pieces on, above all the queens."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r2qk2r/1b3ppp/p2p1b2/2nNp3/1R2P3/2P5/1PN2PPP/3QKB1R w Kkq - 3 17",
+      "arrows": ["b4b7"],
+      "squares": ["d5"],
+      "text": {
+        "pt": "Kasparov contra Shirov, 1994. As brancas jogaram [Rxb7], dando a torre pelo bispo, sem recuperar nada à força. Qual é a ideia?",
+        "en": "Kasparov against Shirov, 1994. White played [Rxb7], giving the rook for the bishop with nothing won back by force. What is the idea?"
+      },
+      "options": [
+        { "pt": "Ganhar o peão de a6 em seguida e ficar com dois peões pela qualidade", "en": "Winning the a6 pawn next and getting two pawns for the exchange" },
+        { "pt": "Eliminar a única peça que disputava d5 e, com o peão em b4, deixar o cavalo preto preso em b7", "en": "Removing the only piece that fought for d5 and, with the pawn on b4, leaving the black knight stuck on b7" },
+        { "pt": "Abrir a coluna b para um ataque direto ao rei", "en": "Opening the b-file for a direct attack on the king" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O bispo de b7 era a única peça preta capaz de trocar o cavalo de d5. Depois de [Nxb7] e [b4], o cavalo preto não tem casas, o bispo de f6 bate no próprio peão de e5 e as casas brancas pertencem às brancas. O motor considera o sacrifício tão bom quanto qualquer lance calmo.",
+        "en": "The b7 bishop was the only black piece able to trade off the d5 knight. After [Nxb7] and [b4], the black knight has no squares, the f6 bishop bites on its own e5 pawn and the light squares belong to White. The engine rates the sacrifice as good as any quiet move."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2qk2r/1n3ppp/p2p1b2/3Np3/1P2P3/2P5/2N2PPP/3QKB1R b Kkq - 0 18",
+      "answer": ["b7", "f6"],
+      "text": {
+        "pt": "A posição depois do sacrifício. As pretas têm uma torre por um bispo. Toque nas duas peças menores pretas que quase não têm jogo.",
+        "en": "The position after the sacrifice. Black has a rook for a bishop. Tap the two black minor pieces that have almost no play."
+      },
+      "explain": {
+        "pt": "O cavalo de b7 não tem nenhuma casa útil: a5, c5 e d8 estão vigiadas ou não levam a nada. O bispo de f6 está atrás do peão de e5. Contar material engana quando duas peças não jogam: na prática, as brancas têm mais peças em ação.",
+        "en": "The b7 knight has no useful square: a5, c5 and d8 are guarded or lead nowhere. The f6 bishop sits behind the e5 pawn. Counting material misleads when two pieces are not playing: in practice White has more pieces in action."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3rr1k1/pp3p2/5q1p/2bNpbp1/2Pn4/3P1NP1/PP3PBP/R2Q1RK1 b - - 3 15",
+      "moves": ["Rxd5", "cxd5", "Bg4"],
+      "text": {
+        "pt": "Sua vez, com as pretas. O cavalo branco de d5 é a única peça boa das brancas e ataca a sua dama. Elimine-o e aperte a cravada. Dois lances.",
+        "en": "Your turn, as Black. The white knight on d5 is White's only good piece and it attacks your queen. Remove it and tighten the pin. Two moves."
+      },
+      "hint": {
+        "pt": "A torre de d8 vale menos que o cavalo de d5 nesta posição.",
+        "en": "The d8 rook is worth less than the d5 knight in this position."
+      },
+      "explain": {
+        "pt": "Sem o cavalo de d5, o cavalo preto de d4 domina o tabuleiro e o cavalo de f3 está cravado e atacado três vezes. As brancas têm uma qualidade a mais e nenhum lance útil. Aqui o motor não tem dúvida: a qualidade era o preço certo.",
+        "en": "Without the d5 knight, Black's knight on d4 rules the board and the f3 knight is pinned and attacked three times. White is an exchange up and has no useful move. Here the engine has no doubt: the exchange was the right price."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3rq1k1/4rppp/2n3b1/pp2P3/2pP1QB1/P1P1R3/1B4PP/4R1K1 b - - 3 25",
+      "arrows": ["e7e6", "c6e7", "e7d5"],
+      "squares": ["d5"],
+      "text": {
+        "pt": "Reshevsky contra Petrosian, 1953. As brancas ameaçam avançar os peões centrais com [e6] ou [d5]. Petrosian jogou [Re6], pondo a torre onde o bispo de g4 pode tomá-la. Por quê?",
+        "en": "Reshevsky against Petrosian, 1953. White threatens to roll the centre pawns with [e6] or [d5]. Petrosian played [Re6], putting the rook where the g4 bishop can take it. Why?"
+      },
+      "options": [
+        { "pt": "É um erro de cálculo: as pretas perdem a qualidade sem nada em troca", "en": "It is a miscalculation: Black loses the exchange for nothing" },
+        { "pt": "Para atacar o peão de e5 e ganhá-lo em seguida", "en": "To attack the e5 pawn and win it next" },
+        { "pt": "Para bloquear os peões nas casas brancas e liberar e7 para o cavalo, que vai a d5", "en": "To blockade the pawns on the light squares and free e7 for the knight, which heads for d5" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "É um sacrifício de defesa. Com a torre em e6 os peões param. Se o bispo a toma, as brancas perdem o bispo das casas brancas, e o cavalo instalado em d5 com o bispo de g6 dominam essas casas. O bispo de b2 fica atrás dos próprios peões. A partida terminou empatada.",
+        "en": "It is a defensive sacrifice. With the rook on e6 the pawns stop. If the bishop takes it, White loses the light-squared bishop, and the knight settled on d5 together with the g6 bishop rule those squares. The b2 bishop stays behind its own pawns. The game ended in a draw."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rn1qk2r/pp3ppp/2p1pn2/4Nb2/PbpPP3/2N2P2/1P4PP/R1BQKB1R b KQkq - 0 8",
+      "arrows": ["f5e4"],
+      "text": {
+        "pt": "Defesa Eslava. O bispo de f5 está atacado e recuar deixa as brancas com o centro e o peão de c4 de volta. A teoria joga [Bxe4]: depois de [fxe4] e [Nxe4] as pretas somam três peões pela peça, e o rei branco perde o direito de rocar. Peça por três peões é igualdade na contagem. O que decide é o resto: a segurança dos reis e a velocidade dos peões.",
+        "en": "The Slav Defence. The f5 bishop is attacked and retreating leaves White with the centre and the c4 pawn back. Theory plays [Bxe4]: after [fxe4] and [Nxe4] Black collects three pawns for the piece, and the white king loses the right to castle. A piece for three pawns is equal on the count. The rest decides: the safety of the kings and the speed of the pawns."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2kr3r/pp3ppp/n1p1p3/3q4/P1N5/8/1PK1Q1PP/R4B1R w - - 1 16",
+      "squares": ["c2"],
+      "text": {
+        "pt": "A mesma linha, oito lances depois. As brancas têm um cavalo e um bispo contra três peões, e o rei em c2. O que as brancas devem procurar?",
+        "en": "The same line, eight moves later. White has a knight and a bishop against three pawns, with the king on c2. What should White aim for?"
+      },
+      "options": [
+        { "pt": "A troca das damas: sem elas o rei de c2 deixa de ser alvo e a peça a mais joga", "en": "A queen trade: without queens the c2 king stops being a target and the extra piece plays" },
+        { "pt": "Um ataque rápido ao rei preto, antes que os peões avancem", "en": "A quick attack on the black king, before the pawns advance" },
+        { "pt": "Manter as damas e levar o rei de volta para o lado do rei", "en": "Keeping queens on and walking the king back to the kingside" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O motor oferece a troca de damas de imediato, com [Qe3] ou [Qe5]. A compensação das pretas depende do rei branco exposto. Quem sacrificou quer manter as damas. Quem recebeu o material quer trocá-las e chegar a um final em que a peça vale mais que os peões.",
+        "en": "The engine offers the queen trade at once, with [Qe3] or [Qe5]. Black's compensation depends on the exposed white king. The side that sacrificed wants to keep queens on. The side that took the material wants to trade them and reach an ending where the piece is worth more than the pawns."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "2rqr1k1/5p2/p2b1n1p/3P1bp1/Np6/1P1n1BB1/P2Q1PPP/1N1R1RK1 w - - 0 22",
+      "answer": ["a4", "b1"],
+      "text": {
+        "pt": "Karpov contra Kasparov, 1985. As pretas deram um peão na abertura e nunca o recuperaram. Toque nas duas peças brancas que não têm para onde ir.",
+        "en": "Karpov against Kasparov, 1985. Black gave a pawn in the opening and never won it back. Tap the two white pieces that have nowhere to go."
+      },
+      "explain": {
+        "pt": "Os cavalos de a4 e b1 estão dominados pelo peão de b4 e pelo cavalo de d3, que também corta as torres brancas. O peão a mais, em d5, não faz nada. As brancas nem conseguem devolvê-lo para se soltar. O motor dá vantagem clara às pretas, e Kasparov ganhou.",
+        "en": "The knights on a4 and b1 are dominated by the b4 pawn and the d3 knight, which also cuts off the white rooks. The extra pawn, on d5, does nothing. White cannot even give it back to break free. The engine gives Black a clear advantage, and Kasparov won."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você sacrificou a qualidade por um cavalo dominante e pressão. O adversário pode devolver a qualidade tomando esse cavalo com a torre, e a posição fica igual. Como isso entra na sua avaliação antes de sacrificar?",
+        "en": "You sacrificed the exchange for a dominant knight and pressure. The opponent can return the exchange by taking that knight with a rook, and the position becomes equal. How does that enter your evaluation before you sacrifice?"
+      },
+      "options": [
+        { "pt": "Não entra: ninguém devolve material de propósito", "en": "It does not: nobody gives material back on purpose" },
+        { "pt": "É o limite do sacrifício: ele rende no máximo o que sobra depois da devolução", "en": "It is the ceiling of the sacrifice: it yields at most what remains after the return" },
+        { "pt": "Mostra que o sacrifício é incorreto e não deve ser jogado", "en": "It shows the sacrifice is unsound and should not be played" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Bons defensores devolvem material no momento certo. Antes de sacrificar, veja a posição depois da devolução. Se ela ainda for boa para você, o sacrifício quase não tem risco. Se a devolução for impossível, como na partida de Kasparov, a compensação é a mais forte que existe.",
+        "en": "Good defenders return material at the right moment. Before you sacrifice, look at the position after the return. If it is still good for you, the sacrifice carries almost no risk. If no return is possible, as in Kasparov's game, the compensation is the strongest there is."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "fen": "r1b2rk1/p1q1ppbp/6p1/3Q4/8/4BP2/PPP3PP/2KR1B1R w - - 1 14",
+      "arrows": ["g7b2", "c7c2"],
+      "squares": ["b2"],
+      "text": {
+        "pt": "Siciliana Dragão. As pretas deixaram o peão de d5 cair e acabaram de jogar a dama a c7, oferecendo até a torre de a8. O motor dá igualdade. O que as pretas têm pelo peão?",
+        "en": "The Sicilian Dragon. Black let the d5 pawn fall and has just played the queen to c7, even offering the a8 rook. The engine says equal. What does Black have for the pawn?"
+      },
+      "options": [
+        { "pt": "As colunas b e c abertas e a grande diagonal preta, todas apontadas para o rei branco", "en": "The open b- and c-files and the long dark diagonal, all aimed at the white king" },
+        { "pt": "Uma estrutura de peões melhor para o final", "en": "A better pawn structure for the ending" },
+        { "pt": "O par de bispos contra dois cavalos", "en": "The bishop pair against two knights" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Sem os peões b e c, as torres pretas têm duas colunas abertas contra o roque grande, e o bispo de g7 mira b2. O rei preto está seguro. Atividade e segurança dos reis pesam mais que o peão.",
+        "en": "With the b- and c-pawns gone, the black rooks have two open files against the queenside castle, and the g7 bishop eyes b2. The black king is safe. Activity and king safety outweigh the pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q1r2/ppp3pk/2npQ1np/b3P3/3PN3/B4N2/P4PPP/R4RK1 b - - 2 15",
+      "moves": ["Rxf3", "gxf3", "Nxd4"],
+      "text": {
+        "pt": "As brancas têm a dama plantada em e6 e ameaçam xeques de cavalo em g5. Com as pretas, dê a qualidade para mudar o caráter da posição. Dois lances.",
+        "en": "White has the queen planted on e6 and threatens knight checks on g5. As Black, give the exchange to change the character of the position. Two moves."
+      },
+      "explain": {
+        "pt": "A torre elimina o cavalo que sustentava o ataque e o centro. O cavalo preto entra em d4 atacando a dama e o peão de f3, e o rei branco fica sem os peões que o protegiam. Qualidade por peão, rei exposto e um cavalo central.",
+        "en": "The rook removes the knight that held up both the attack and the centre. The black knight lands on d4 hitting the queen and the f3 pawn, and the white king is left without its pawn cover. The exchange for a pawn, an exposed king and a central knight."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rr4k1/3nppbp/3p1np1/q1pP4/4P3/2N2NPP/PP3PK1/R1BQR3 w - - 3 14",
+      "arrows": ["a8a2", "b8b2"],
+      "text": {
+        "pt": "Gambito Benko. As pretas têm um peão a menos desde o lance 3 e não atacam o rei. Por que a posição delas é jogável?",
+        "en": "The Benko Gambit. Black has been a pawn down since move 3 and is not attacking the king. Why is Black's position playable?"
+      },
+      "options": [
+        { "pt": "Porque o peão a mais das brancas é dobrado", "en": "Because White's extra pawn is doubled" },
+        { "pt": "Porque as torres nas colunas a e b e o bispo de g7 pressionam a2 e b2 por muito tempo, até no final", "en": "Because the rooks on the a- and b-files and the g7 bishop press on a2 and b2 for a long time, even in the ending" },
+        { "pt": "Porque as pretas recuperam o peão à força em poucos lances", "en": "Because Black wins the pawn back by force in a few moves" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "É compensação de estrutura e atividade: pressão duradoura sobre dois peões, sem fraquezas próprias. Ela não some com a troca das damas, e por isso o Benko é um sacrifício posicional puro.",
+        "en": "It is compensation in structure and activity: lasting pressure on two pawns, with no weaknesses of Black's own. It does not vanish when queens come off, which is why the Benko is a pure positional sacrifice."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqk1r1/1p3p2/p2pp3/7p/3BPPnb/2N5/PPP1B1PP/R2Q1R1K b q - 2 14",
+      "moves": ["Nxh2", "Kxh2", "Bg3+", "Kg1", "Qh4"],
+      "text": {
+        "pt": "Com as pretas: uma peça pelo abrigo do rei branco. A torre de g8 e o peão h já estão prontos. Três lances seus.",
+        "en": "As Black: a piece for the white king's shelter. The g8 rook and the h-pawn are already in place. Three moves of yours."
+      },
+      "explain": {
+        "pt": "O cavalo arranca o peão de h2, o bispo entra em g3 com xeque e a dama chega a h4 com ameaça de mate em h2. Rei exposto e três peças atacando valem mais que a peça. Se as brancas recusam o cavalo e tomam em h5, as pretas ganham a qualidade em f1.",
+        "en": "The knight rips off the h2 pawn, the bishop lands on g3 with check and the queen reaches h4 threatening mate on h2. An exposed king and three attacking pieces outweigh the piece. If White declines the knight and takes on h5, Black wins the exchange on f1."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r2q1rk1/pp2p2p/4bpp1/n2P4/4P3/3BBP2/P3N1PP/Q4RK1 w - - 0 16",
+      "arrows": ["e3h6", "a1d4"],
+      "text": {
+        "pt": "Grünfeld. As brancas deram a torre de a1 pelo bispo de g7. O motor dá igualdade. Qual fator sustenta a compensação?",
+        "en": "The Grunfeld. White gave the a1 rook for the g7 bishop. The engine says equal. Which factor holds the compensation up?"
+      },
+      "options": [
+        { "pt": "As brancas recuperam a qualidade à força", "en": "White wins the exchange back by force" },
+        { "pt": "As pretas têm peões dobrados", "en": "Black has doubled pawns" },
+        { "pt": "Sem o bispo de g7, as casas pretas em volta do rei preto ficam fracas, e as brancas têm os dois bispos e o centro", "en": "Without the g7 bishop the dark squares around the black king are weak, and White has both bishops and the centre" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O bispo do fianqueto era o defensor do rei. Sem ele, a dama e o bispo brancos usam a grande diagonal e h6, e o cavalo preto de a5 está longe de tudo. Qualidade pelo par de bispos e por um complexo de casas.",
+        "en": "The fianchetto bishop was the king's defender. Without it, the white queen and bishop use the long diagonal and h6, and the black knight on a5 is far from everything. The exchange for the bishop pair and a colour complex."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem um peão a menos, com peças mais ativas e o rei adversário um pouco exposto. O adversário oferece a troca das damas. Em geral, o que fazer?",
+        "en": "You are a pawn down, with more active pieces and the enemy king slightly exposed. The opponent offers a queen trade. In general, what should you do?"
+      },
+      "options": [
+        { "pt": "Aceitar: com menos peças é mais fácil empatar", "en": "Accept: with fewer pieces a draw is easier" },
+        { "pt": "Evitar a troca, se possível: a compensação por atividade e rei exposto precisa das damas", "en": "Avoid the trade if possible: compensation based on activity and an exposed king needs the queens" },
+        { "pt": "Tanto faz: a compensação não depende das peças no tabuleiro", "en": "It makes no difference: compensation does not depend on the pieces on the board" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Sem damas, o rei exposto vira um rei ativo e o peão a mais começa a contar. Só a compensação de estrutura, como a do Benko, sobrevive bem à troca das damas.",
+        "en": "Without queens, the exposed king becomes an active king and the extra pawn starts to count. Only structural compensation, like the Benko's, survives a queen trade well."
+      }
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "id": "n2-18-finais-de-torre-e-bispo",
+  "level": 2,
+  "order": 18,
+  "title": { "pt": "Finais de torre e de bispo", "en": "Rook and bishop endings" },
+  "summary": {
+    "pt": "Torre atrás do peão passado, bispos de cores opostas, cavalo contra bispo e o peão da torre com o bispo errado.",
+    "en": "Rook behind the passed pawn, opposite-coloured bishops, knight against bishop and the rook pawn with the wrong bishop."
+  },
+  "minutes": 14,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r7/5pkp/6p1/P7/8/6P1/5PKP/R7 w - - 0 1",
+      "arrows": ["a1a5"],
+      "text": {
+        "pt": "Torres ficam atrás dos peões passados. Atrás do seu peão, a torre ganha espaço a cada avanço dele; a torre adversária, na frente, perde espaço e acaba sem lances. Atrás do peão passado do adversário, a sua torre o ataca o tempo todo e nunca atrapalha o próprio jogo. Vale para os seus peões e para os dele.",
+        "en": "Rooks belong behind passed pawns. Behind your own pawn, the rook gains room with every step the pawn takes; the enemy rook, in front, loses room and ends up with no moves. Behind the opponent's passed pawn, your rook attacks it all the time and never gets in its own way. It holds for your pawns and for his."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/5pkp/6p1/8/Pr6/6P1/5P1P/2R3K1 w - - 0 1",
+      "solutions": ["Ra1"],
+      "text": {
+        "pt": "A torre preta ataca o seu peão passado. Defenda-o do jeito certo.",
+        "en": "The black rook attacks your passed pawn. Defend it the right way."
+      },
+      "wrong": {
+        "a5": {
+          "pt": "Agora é a torre preta que vai para trás do peão, em a4, e a sua terá de defendê-lo de lado.",
+          "en": "Now the black rook gets behind the pawn, on a4, and yours will have to defend it from the side."
+        }
+      },
+      "explain": {
+        "pt": "Atrás do peão a torre o defende e o empurra. A cada avanço ela ganha mais casas na coluna a, e a torre preta terá de ficar na frente dele, parada.",
+        "en": "Behind the pawn the rook defends it and pushes it. With every advance it gains more squares on the a-file, and the black rook will have to stand in front of it, stuck."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/4Rppk/7p/8/8/pr4P1/5P1P/6K1 w - - 0 1",
+      "text": {
+        "pt": "Agora o peão passado é das pretas, em a3. Onde a torre branca deve ficar?",
+        "en": "Now the passed pawn is Black's, on a3. Where should the white rook go?"
+      },
+      "options": [
+        { "pt": "[Re1], esperando o peão na primeira fileira", "en": "[Re1], waiting for the pawn on the first rank" },
+        { "pt": "[Ra7], atrás do peão", "en": "[Ra7], behind the pawn" },
+        { "pt": "[Re3], oferecendo a troca de torres", "en": "[Re3], offering a rook trade" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O peão preto anda para baixo, então atrás dele é a parte de cima da coluna. De a7 a torre o ataca sempre, e a torre preta fica presa à defesa. Na frente do peão a sua torre ficaria passiva. E trocar as torres deixa o peão correr sozinho.",
+        "en": "The black pawn moves down the board, so behind it means higher up the file. From a7 the rook attacks it all the time, and the black rook is tied to its defence. In front of the pawn your rook would be passive. And trading rooks lets the pawn run by itself."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/2b5/3k4/1P1P4/2K5/5B2/8/8 w - - 0 1",
+      "squares": ["b6", "d6"],
+      "text": {
+        "pt": "Bispos de cores opostas: um anda nas casas claras, o outro nas escuras, e eles nunca se encontram. O defensor monta um bloqueio nas casas da cor do seu bispo e o atacante não tem peça para quebrá-lo. Aqui as brancas têm dois peões a mais e não ganham: o rei preto segura d6 e o bispo segura b6, duas casas escuras.",
+        "en": "Opposite-coloured bishops: one moves on light squares, the other on dark, and they never meet. The defender sets up a blockade on the squares of his bishop's colour and the attacker has no piece to break it. Here White is two pawns up and cannot win: the black king holds d6 and the bishop holds b6, two dark squares."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está com um peão a menos e pode escolher o final. Qual oferece a melhor chance de empate?",
+        "en": "You are a pawn down and can choose the ending. Which gives the best drawing chance?"
+      },
+      "options": [
+        { "pt": "Final só de reis e peões", "en": "A pure king and pawn ending" },
+        { "pt": "Bispos da mesma cor", "en": "Same-coloured bishops" },
+        { "pt": "Bispos de cores opostas", "en": "Opposite-coloured bishops" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Com bispos de cores opostas um peão a mais, e às vezes dois, não basta. O final de peões é o contrário: ali um peão a mais quase sempre decide. Com vantagem, evite os bispos de cores opostas; em desvantagem, procure-os.",
+        "en": "With opposite-coloured bishops one extra pawn, sometimes two, is not enough. The pawn ending is the opposite: there an extra pawn nearly always decides. When ahead, avoid opposite-coloured bishops; when behind, look for them."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Cavalo ou bispo? Depende dos peões. O bispo gosta de tabuleiro aberto e de peões nas duas alas: ele atravessa o tabuleiro em um lance e vigia os dois lados. O cavalo gosta de posição fechada e de postos avançados: é lento, mas pula por cima dos peões e alcança casas das duas cores.",
+        "en": "Knight or bishop? It depends on the pawns. The bishop likes an open board and pawns on both wings: it crosses the board in one move and watches both sides. The knight likes closed positions and outposts: it is slow, but it jumps over pawns and reaches squares of both colours."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/p4ppp/1p6/n7/8/5B2/PP3PPP/6K1 w - - 0 1",
+      "solutions": ["Bd5"],
+      "text": {
+        "pt": "Tabuleiro aberto: o bispo pode dominar o cavalo. Tire todas as casas do cavalo de a5.",
+        "en": "An open board: the bishop can dominate the knight. Take every square away from the knight on a5."
+      },
+      "hint": {
+        "pt": "O cavalo pode ir a b7, c6, c4 e b3. De qual casa o bispo vigia as quatro?",
+        "en": "The knight can go to b7, c6, c4 and b3. From which square does the bishop watch all four?"
+      },
+      "explain": {
+        "pt": "De d5 o bispo vigia b7, c6, c4 e b3. O cavalo não tem lance seguro, e [b4] vai atacá-lo no lance seguinte. Cavalo na borda do tabuleiro é presa fácil para o bispo.",
+        "en": "From d5 the bishop watches b7, c6, c4 and b3. The knight has no safe move, and [b4] will attack it next move. A knight on the edge of the board is easy prey for a bishop."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/pp1bkp2/4p1p1/3pP1Pp/3N1P1P/2P2K2/PP6/8 w - - 0 1",
+      "text": {
+        "pt": "Posição fechada. Qual peça menor é melhor aqui?",
+        "en": "A closed position. Which minor piece is better here?"
+      },
+      "options": [
+        { "pt": "O cavalo: tem um posto avançado em d4 e os peões pretos estão presos na cor do bispo", "en": "The knight: it has an outpost on d4 and the black pawns are stuck on the bishop's colour" },
+        { "pt": "O bispo: bispo sempre vale mais que cavalo", "en": "The bishop: a bishop is always worth more than a knight" },
+        { "pt": "São iguais", "en": "They are equal" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O bispo de d7 bate nos próprios peões de e6, d5, g6 e h5 e não ataca nada. O cavalo em d4 não pode ser expulso e dali alcança as casas escuras, onde o bispo não manda.",
+        "en": "The bishop on d7 runs into its own pawns on e6, d5, g6 and h5 and attacks nothing. The knight on d4 cannot be driven away and from there reaches the dark squares, where the bishop has no say."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "7k/8/6KP/8/8/3B4/8/8 b - - 0 1",
+      "squares": ["h8"],
+      "text": {
+        "pt": "O peão da torre com o bispo errado. Bispo e peão a mais deveriam ganhar, mas há uma exceção: peão na coluna a ou h com um bispo que não controla a casa de promoção. Aqui h8 é casa escura e o bispo anda nas claras. O rei preto fica no canto, ninguém consegue tirá-lo de lá, e qualquer tentativa termina em afogamento. Empate.",
+        "en": "The rook pawn with the wrong bishop. A bishop and pawn up should win, but there is one exception: a pawn on the a- or h-file with a bishop that does not control the queening square. Here h8 is a dark square and the bishop moves on light ones. The black king sits in the corner, nobody can get it out, and every attempt ends in stalemate. Draw."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5k2/8/4B3/6KP/8/8/8/8 b - - 0 1",
+      "solutions": ["Kg7"],
+      "text": {
+        "pt": "Jogam as pretas. O bispo branco é o errado para o peão de h. Só um lance empata.",
+        "en": "Black to move. The white bishop is the wrong one for the h-pawn. Only one move draws."
+      },
+      "hint": {
+        "pt": "Corra para o canto h8.",
+        "en": "Run for the h8 corner."
+      },
+      "explain": {
+        "pt": "O rei chega a g7 e depois a h8, e de lá não sai. Qualquer outro lance deixaria o rei branco entrar em g6 e cortar o caminho para o canto.",
+        "en": "The king gets to g7 and then h8, and never leaves. Any other move would let the white king into g6 and cut off the way to the corner."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/P7/1K6/8/8/3k4",
+      "text": {
+        "pt": "As brancas têm um peão em a5 e ainda um bispo, que não aparece no diagrama. A casa de promoção, a8, é clara. Com qual bispo as brancas ganham sempre?",
+        "en": "White has a pawn on a5 and also a bishop, not shown in the diagram. The queening square, a8, is light. With which bishop does White always win?"
+      },
+      "options": [
+        { "pt": "Com o de casas escuras", "en": "The dark-squared one" },
+        { "pt": "Com o de casas claras, que controla a8", "en": "The light-squared one, which controls a8" },
+        { "pt": "Com qualquer um", "en": "Either one" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O bispo certo é o que controla a casa de promoção: ele expulsa o rei defensor do canto. Antes de trocar peças num final com peão da torre, confira a cor do canto.",
+        "en": "The right bishop is the one that controls the queening square: it drives the defending king out of the corner. Before trading pieces in an ending with a rook pawn, check the colour of the corner."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["rookEndgame"],
+      "rating": [1000, 1500],
+      "count": 5,
+      "text": {
+        "pt": "Cinco finais de torre tirados de partidas reais. Procure a torre ativa, o peão passado e a torre atrás dele.",
+        "en": "Five rook endings from real games. Look for the active rook, the passed pawn and the rook behind it."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "8/pkp5/1p6/8/6rP/1P6/P1P5/1K3R2 w - - 0 1",
+      "solutions": ["Rh1"],
+      "text": {
+        "pt": "A torre preta ataca o seu peão passado de h4. Qual é a melhor defesa?",
+        "en": "The black rook attacks your passed pawn on h4. What is the best defence?"
+      },
+      "explain": {
+        "pt": "Torre atrás do peão passado: ela o defende agora e o empurra depois.",
+        "en": "Rook behind the passed pawn: it defends it now and pushes it later."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário tem um peão passado e a torre dele está na frente do peão. Onde fica melhor a sua torre?",
+        "en": "Your opponent has a passed pawn and his rook is in front of it. Where is your rook best placed?"
+      },
+      "options": [
+        { "pt": "Atrás do peão, atacando-o", "en": "Behind the pawn, attacking it" },
+        { "pt": "Ao lado do seu rei", "en": "Next to your king" },
+        { "pt": "Na frente do peão também", "en": "In front of the pawn as well" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/4k3/3p1p2/3K4/4B3/8/5b2 w - - 0 1",
+      "text": {
+        "pt": "As pretas têm dois peões a mais. Qual é o resultado provável?",
+        "en": "Black is two pawns up. What is the likely result?"
+      },
+      "options": [
+        { "pt": "As pretas ganham com facilidade", "en": "Black wins easily" },
+        { "pt": "Empate: bispos de cores opostas, com o rei e o bispo brancos bloqueando d4 e f4", "en": "Draw: opposite-coloured bishops, with White's king and bishop blockading d4 and f4" },
+        { "pt": "As brancas ganham", "en": "White wins" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Os peões precisam passar por d4 e f4, casas escuras. O bispo preto anda nas claras e não ajuda a conquistá-las.",
+        "en": "The pawns have to get past d4 and f4, dark squares. Black's bishop moves on light squares and cannot help win them."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/pp3ppp/8/4n3/8/1B6/PP3PPP/6K1 w - - 0 1",
+      "text": {
+        "pt": "Tabuleiro aberto, peões nas duas alas. Qual peça menor é melhor?",
+        "en": "An open board, pawns on both wings. Which minor piece is better?"
+      },
+      "options": [
+        { "pt": "O cavalo: está centralizado", "en": "The knight: it is centralised" },
+        { "pt": "São iguais", "en": "They are equal" },
+        { "pt": "O bispo: de longe ele vigia as duas alas ao mesmo tempo", "en": "The bishop: from a distance it watches both wings at once" }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "move",
+      "fen": "1k6/ppp4p/6p1/7n/8/2B5/PPP3PP/1K6 w - - 0 1",
+      "solutions": ["Be5"],
+      "text": {
+        "pt": "O cavalo preto está na borda. Domine-o com o bispo.",
+        "en": "The black knight is on the edge. Dominate it with the bishop."
+      },
+      "explain": {
+        "pt": "De e5 o bispo vigia g7, f6, f4 e g3. O cavalo ficou sem casas, e o peão de g vai atacá-lo.",
+        "en": "From e5 the bishop watches g7, f6, f4 and g3. The knight has no squares left, and the g-pawn will attack it."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2k5/8/3B4/PK6/8/8/8/8 b - - 0 1",
+      "solutions": ["Kb7"],
+      "text": {
+        "pt": "Jogam as pretas. O bispo branco anda nas casas escuras e a8 é clara. Só um lance empata.",
+        "en": "Black to move. The white bishop moves on dark squares and a8 is light. Only one move draws."
+      },
+      "explain": {
+        "pt": "O rei corre para o canto a8. Bispo errado e peão da torre: empate.",
+        "en": "The king runs for the a8 corner. Wrong bishop and rook pawn: draw."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Peão em h5, promoção em h8, que é casa escura. O rei defensor já está no canto. Com qual bispo o lado do peão não consegue ganhar?",
+        "en": "A pawn on h5, queening on h8, which is a dark square. The defending king is already in the corner. With which bishop can the side with the pawn not win?"
+      },
+      "options": [
+        { "pt": "Com o de casas escuras", "en": "The dark-squared one" },
+        { "pt": "Com o de casas claras", "en": "The light-squared one" },
+        { "pt": "Ganha com os dois", "en": "It wins with both" }
+      ],
+      "answer": 1
+    }
+  ]
+}

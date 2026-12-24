@@ -1,0 +1,240 @@
+{
+  "id": "n2-26-torre-atras-do-peao",
+  "level": 2,
+  "order": 26,
+  "title": {
+    "pt": "Torre atrás do peão passado",
+    "en": "Rook behind the passed pawn"
+  },
+  "summary": {
+    "pt": "A regra mais útil dos finais de torre, para atacar e para defender. E dois truques que aparecem toda semana.",
+    "en": "The most useful rule in rook endings, for attack and defense. Plus two tricks you will see every week."
+  },
+  "minutes": 9,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r5k1/5ppp/8/P7/8/8/5PPP/R5K1",
+      "arrows": [
+        "a1a5"
+      ],
+      "text": {
+        "pt": "Torre atrás do peão passado, seu ou do adversário: é a regra de Tarrasch. Atrás do seu próprio peão, a torre ganha espaço a cada passo dele. Na frente, ela perde. Aqui a torre branca empurra de trás, em a1, e a preta está na frente, em a8, presa ao trabalho de bloquear.",
+        "en": "Rook behind the passed pawn, yours or your opponent's: this is Tarrasch's rule. Behind your own pawn, the rook gains room with every step the pawn takes. In front of it, the rook loses room. Here the white rook pushes from behind, on a1, and the black one is in front, on a8, tied to the job of blocking."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "R7/P4k2/8/8/8/8/r7/6K1 w - - 0 1",
+      "moves": [
+        "Rh8",
+        "Rxa7",
+        "Rh7+"
+      ],
+      "text": {
+        "pt": "A sua torre está na frente do peão, presa. Mas o rei preto está em f7. Encontre o truque.",
+        "en": "Your rook is in front of the pawn, stuck. But the black king is on f7. Find the trick."
+      },
+      "explain": {
+        "pt": "Se a torre toma em a7, o xeque em h7 é um espeto: o rei sai e a torre cai. Por isso, defendendo, o rei fica em g7 ou h7.",
+        "en": "If the rook takes on a7, the check on h7 is a skewer: the king moves and the rook falls. That is why the defending king stays on g7 or h7."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "R7/P5k1/8/8/8/8/r7/6K1 w - - 0 1",
+      "text": {
+        "pt": "Agora o rei preto está em g7. O truque com [Rh8] funciona?",
+        "en": "Now the black king is on g7. Does the [Rh8] trick work?"
+      },
+      "options": [
+        {
+          "pt": "Sim, do mesmo jeito",
+          "en": "Yes, just the same"
+        },
+        {
+          "pt": "Não: o rei captura a torre em h8",
+          "en": "No: the king takes the rook on h8"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Em g7 ou h7 o rei está seguro, e a posição é empate: a torre preta fica atrás do peão para sempre.",
+        "en": "On g7 or h7 the king is safe, and the position is a draw: the black rook stays behind the pawn forever."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/3r4/3P1R2/8/2pK4/1k6/8 b - - 1 57",
+      "moves": [
+        "c2",
+        "Rf2",
+        "Rxd5+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O peão avança, a torre branca crava. E agora?",
+        "en": "You play Black. The pawn advances, the white rook pins it. Now what?"
+      },
+      "explain": {
+        "pt": "O xeque tira o rei branco de perto, e o peão promove.",
+        "en": "The check drives the white king away, and the pawn promotes."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/2r5/5KP1/1Pk5/P7/8/8/8 w - - 1 65",
+      "moves": [
+        "g7",
+        "Rc8",
+        "Kf7"
+      ],
+      "text": {
+        "pt": "Avance o peão com apoio do rei.",
+        "en": "Push the pawn with the king's support."
+      },
+      "explain": {
+        "pt": "O rei cobre g8, e a torre preta vai ter que se entregar pelo peão.",
+        "en": "The king covers g8, and the black rook will have to give itself up for the pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/6k1/8/6rp/2R2K2/6P1/8 b - - 1 67",
+      "moves": [
+        "Rg3+",
+        "Ke2",
+        "Rxc3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. As duas torres e o rei branco estão perto demais. Encontre o xeque.",
+        "en": "You play Black. The two rooks and the white king are too close together. Find the check."
+      },
+      "explain": {
+        "pt": "A torre em g3 é protegida pelo peão de h4 e ataca o rei e a torre na mesma fileira. É um espeto.",
+        "en": "The rook on g3 is protected by the h4 pawn and attacks the king and the rook on the same rank. It is a skewer."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "rookEndgame"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de torre. Antes de mover, pergunte onde a sua torre fica mais ativa.",
+        "en": "Rook endings. Before moving, ask where your rook is most active."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "R7/P4k2/8/8/8/8/r7/6K1 w - - 0 1",
+      "moves": [
+        "Rh8",
+        "Rxa7",
+        "Rh7+"
+      ],
+      "text": {
+        "pt": "O rei preto está mal colocado. Ganhe.",
+        "en": "The black king is badly placed. Win."
+      },
+      "explain": {
+        "pt": "Espeto pela sétima fileira.",
+        "en": "A skewer along the seventh rank."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7r/4RP2/8/3k4/8/8/7p/7K w - - 0 62",
+      "moves": [
+        "Re8",
+        "Rf8",
+        "Rxf8"
+      ],
+      "text": {
+        "pt": "A torre preta vigia a promoção pela última fileira. Desafie-a.",
+        "en": "The black rook guards the promotion along the back rank. Challenge it."
+      },
+      "explain": {
+        "pt": "A torre preta não consegue segurar f8, e o peão está garantido.",
+        "en": "The black rook cannot hold f8, and the pawn is safe."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário tem um peão passado. Onde a sua torre fica melhor?",
+        "en": "Your opponent has a passed pawn. Where does your rook stand best?"
+      },
+      "options": [
+        {
+          "pt": "Na frente dele",
+          "en": "In front of it"
+        },
+        {
+          "pt": "Atrás dele",
+          "en": "Behind it"
+        },
+        {
+          "pt": "Ao lado do seu rei",
+          "en": "Next to your king"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Atrás, ela ataca o peão e continua ativa. Na frente, só espera.",
+        "en": "Behind it, the rook attacks the pawn and stays active. In front, it only waits."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/5k2/7P/6P1/5P2/2R2K2/7r b - - 2 57",
+      "moves": [
+        "Rh2+",
+        "Kg3",
+        "Rxc2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A torre branca está na mesma fileira do rei.",
+        "en": "You play Black. The white rook is on the same rank as its king."
+      },
+      "explain": {
+        "pt": "Espeto: o rei sai, a torre cai.",
+        "en": "Skewer: the king moves, the rook falls."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "R7/P5k1/8/8/8/8/r7/6K1 b - - 0 1",
+      "text": {
+        "pt": "Você defende de pretas. O que fazer?",
+        "en": "You are defending as Black. What should you do?"
+      },
+      "options": [
+        {
+          "pt": "Correr com o rei para o peão, por f7",
+          "en": "Run with the king toward the pawn, via f7"
+        },
+        {
+          "pt": "Manter o rei em g7 ou h7 e a torre atrás do peão",
+          "en": "Keep the king on g7 or h7 and the rook behind the pawn"
+        },
+        {
+          "pt": "Trocar as torres",
+          "en": "Trade rooks"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Em f7 o rei cai no espeto.",
+        "en": "On f7 the king falls into the skewer."
+      }
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "id": "n3-20-peao-avancado-no-ataque",
+  "level": 3,
+  "order": 20,
+  "title": {
+    "pt": "O peão avançado como arma",
+    "en": "The advanced pawn as a weapon"
+  },
+  "summary": {
+    "pt": "Um peão na sexta ou na sétima muda as contas de toda troca. Aprenda a calcular com ele.",
+    "en": "A pawn on the sixth or seventh rank changes the math of every trade. Learn to calculate with it."
+  },
+  "minutes": 12,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4r1k1/5p2/P3r1p1/1Q3n2/1P6/2P3q1/5RP1/4R1K1",
+      "arrows": [
+        "a6a8"
+      ],
+      "squares": [
+        "e8",
+        "e6"
+      ],
+      "text": {
+        "pt": "Um peão perto de promover é uma peça escondida: ele vale quase uma dama se o adversário não tiver tempo de pará-lo. Por isso, trocas que parecem ruins funcionam. Olhe esta posição e conte: a dama por duas torres, e depois o peão a corre.",
+        "en": "A pawn close to promoting is a hidden piece: it is worth almost a queen if your opponent has no time to stop it. That is why trades that look bad work. Look at this position and count: queen for two rooks, and then the a-pawn runs."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/5p2/P3r1p1/1Q3n2/1P6/2P3q1/5RP1/4R1K1 w - - 0 1",
+      "moves": [
+        "Qxe8+",
+        "Rxe8",
+        "Rxe8+",
+        "Kg7",
+        "a7",
+        "Qxc3",
+        "a8=Q"
+      ],
+      "text": {
+        "pt": "Troque tudo o que segura o peão a.",
+        "en": "Trade off everything that holds the a-pawn."
+      },
+      "explain": {
+        "pt": "Uma torre vigiava a8 e a outra atacava o peão. Sem elas, ele correu.",
+        "en": "One rook guarded a8 and the other attacked the pawn. Without them, it ran."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3rr2k/8/6p1/7p/2B2pP1/5P1Q/P2qp2P/2R1R2K b - - 0 1",
+      "moves": [
+        "Qxc1",
+        "Rxc1",
+        "Rd1+",
+        "Rxd1",
+        "exd1=Q+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O seu peão está em e2. Limpe a primeira fileira.",
+        "en": "You play Black. Your pawn is on e2. Clear the first rank."
+      },
+      "explain": {
+        "pt": "Dama e torre se foram, e uma dama nova nasceu com xeque.",
+        "en": "Queen and rook are gone, and a new queen was born with check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2k2b1r/2P3pp/2bP1p2/R3p3/1p5n/8/1P3P1P/3R2K1 w - - 0 1",
+      "moves": [
+        "Ra8+",
+        "Bxa8",
+        "d7+",
+        "Kxc7",
+        "d8=Q+"
+      ],
+      "text": {
+        "pt": "Dois peões juntos na sexta e na sétima. Quem está bloqueando?",
+        "en": "Two pawns together on the sixth and seventh. Who is blocking?"
+      },
+      "explain": {
+        "pt": "O bispo saiu de c6 e deixou de vigiar d7.",
+        "en": "The bishop left c6 and stopped guarding d7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2k5/1r6/6b1/8/2pB4/2Pp4/P4PPP/3R2K1 b - - 0 1",
+      "moves": [
+        "d2",
+        "Be3",
+        "Bc2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Avance e depois tire a peça que bloqueia.",
+        "en": "You play Black. Push, and then remove the blocker."
+      },
+      "explain": {
+        "pt": "O bispo ataca a torre, a última defensora de d1.",
+        "en": "The bishop attacks the rook, the last defender of d1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3k2rr/pB6/4p3/8/1QPp4/P2P2q1/7p/1R3R1K b - - 0 1",
+      "moves": [
+        "Qg1+",
+        "Rxg1",
+        "hxg1=Q#|hxg1=R#|hxg1=B#|hxg1=N#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O peão de h2 está bloqueado pelo rei. Mude isso.",
+        "en": "You play Black. The h2 pawn is blocked by the king. Change that."
+      },
+      "explain": {
+        "pt": "O peão captura e promove, e abre a coluna h para a torre: xeque duplo e mate.",
+        "en": "The pawn captures and promotes, and opens the h-file for the rook: double check and mate."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "advancedPawn"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Em cada posição há um peão decisivo. Ache-o primeiro.",
+        "en": "Each position has a decisive pawn. Find it first."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "3N4/p1k5/8/8/PP2QP2/2K5/2P3p1/6q1 b - - 0 1",
+      "moves": [
+        "Qa1+",
+        "Kb3",
+        "g1=Q"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A sua própria dama bloqueia o peão.",
+        "en": "You play Black. Your own queen is blocking the pawn."
+      },
+      "explain": {
+        "pt": "A dama saiu com xeque, e o peão promoveu.",
+        "en": "The queen left with check, and the pawn promoted."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r6k/pp5n/3p2PB/2nN1R2/2Pp4/8/P3K3/7r w - - 0 1",
+      "moves": [
+        "g7+",
+        "Kg8",
+        "Ne7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois com ajuda do peão.",
+        "en": "Mate in two with the pawn's help."
+      },
+      "explain": {
+        "pt": "O peão de g7, apoiado pelo bispo, tira f8 e h8 do rei.",
+        "en": "The g7 pawn, supported by the bishop, takes f8 and h8 from the king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/2R2P2/6P1/7K/2pk3P/5r2 b - - 0 1",
+      "moves": [
+        "Rf3+",
+        "Kh4",
+        "Rc3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A torre branca segura o seu peão pela coluna c.",
+        "en": "You play Black. The white rook holds your pawn along the c-file."
+      },
+      "explain": {
+        "pt": "A sua torre corta a coluna, e o peão promove.",
+        "en": "Your rook cuts the file, and the pawn promotes."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem um peão na sétima fileira e ele tem uma torre bloqueando. Quanto vale essa torre para ele?",
+        "en": "You have a pawn on the seventh and they have a rook blocking it. What is that rook worth to them?"
+      },
+      "options": [
+        {
+          "pt": "Cinco pontos, como sempre",
+          "en": "Five points, as always"
+        },
+        {
+          "pt": "Menos: ela não pode sair dali sem perder a partida",
+          "en": "Less: it cannot leave without losing the game"
+        },
+        {
+          "pt": "Mais do que uma dama",
+          "en": "More than a queen"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Peça presa ao bloqueio não participa do resto. Você joga com uma peça a mais no outro lado.",
+        "en": "A piece tied to the blockade takes no part elsewhere. You play with an extra piece on the other side."
+      }
+    }
+  ]
+}

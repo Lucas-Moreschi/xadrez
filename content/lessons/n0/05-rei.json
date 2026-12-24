@@ -1,0 +1,231 @@
+{
+  "id": "n0-05-rei",
+  "level": 0,
+  "order": 5,
+  "title": { "pt": "O rei", "en": "The king" },
+  "summary": {
+    "pt": "O rei anda uma casa em qualquer direção, captura do mesmo jeito e nunca pode ir para uma casa atacada.",
+    "en": "The king moves one square in any direction, captures the same way and can never step onto an attacked square."
+  },
+  "minutes": 6,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/3K4/8/8/8",
+      "arrows": ["d4d5", "d4d3", "d4c4", "d4e4", "d4c5", "d4e5", "d4c3", "d4e3"],
+      "text": {
+        "pt": "O rei anda uma casa por vez, em qualquer direção: para a frente, para trás, para os lados e na diagonal. Ele é lento, mas é a peça mais importante: o objetivo do xadrez é prender o rei do adversário.",
+        "en": "The king moves one square at a time, in any direction: forward, backward, sideways and diagonally. It is slow, but it is the most important piece: the goal of chess is to trap the opponent's king."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "K",
+      "at": "d6",
+      "targets": ["d5", "e4"],
+      "maxMoves": 2,
+      "text": {
+        "pt": "Capture os dois peões com o rei em dois lances. O rei captura do mesmo jeito que anda: uma casa, em qualquer direção.",
+        "en": "Capture both pawns with the king in two moves. The king captures the same way it moves: one square, in any direction."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "K",
+      "at": "b6",
+      "targets": ["c5", "d5", "e4"],
+      "maxMoves": 3,
+      "text": {
+        "pt": "Três peões, três lances. Use um lance na diagonal, um para o lado e outro na diagonal.",
+        "en": "Three pawns, three moves. Use one diagonal move, one sideways move and another diagonal move."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/3K4/8/8/4r3",
+      "arrows": ["e1e8"],
+      "squares": ["e3", "e4", "e5"],
+      "text": {
+        "pt": "A regra mais importante do rei: ele nunca pode ir para uma casa atacada. Uma casa atacada é uma casa onde uma peça adversária poderia capturar no lance seguinte. A torre preta ataca toda a coluna e. Por isso o rei não pode pisar em e3, e4 nem e5.",
+        "en": "The king's most important rule: it can never move onto an attacked square. An attacked square is one where an enemy piece could capture on the next move. The black rook attacks the whole e-file. So the king cannot step onto e3, e4 or e5."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/3K4/8/8/4r3",
+      "answer": ["c3", "c4", "c5", "d3", "d5"],
+      "text": {
+        "pt": "Toque em todas as casas para onde o rei pode ir.",
+        "en": "Tap every square the king can move to."
+      },
+      "explain": {
+        "pt": "Das oito casas em volta do rei, três ficam na coluna da torre e são proibidas. Sobram c3, c4, c5, d3 e d5.",
+        "en": "Of the eight squares around the king, three are on the rook's file and are forbidden. That leaves c3, c4, c5, d3 and d5."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "1b6/8/8/8/4K3/8/8/8",
+      "answer": ["d3", "d4", "d5", "e3", "f3", "f5"],
+      "text": {
+        "pt": "Agora quem vigia é um bispo preto. Toque em todas as casas para onde o rei pode ir.",
+        "en": "Now a black bishop is on watch. Tap every square the king can move to."
+      },
+      "explain": {
+        "pt": "A diagonal do bispo desce de b8 e passa por e5 e f4. O rei não pode ir para essas duas casas. As outras seis estão livres.",
+        "en": "The bishop's diagonal comes down from b8 and runs through e5 and f4. The king cannot go to those two squares. The other six are free."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/3n4/3K4/8/8",
+      "arrows": ["d3d4"],
+      "text": {
+        "pt": "O rei também captura peças adversárias que estejam ao lado dele. Aqui ele pode capturar o cavalo de d4, porque ninguém protege o cavalo. Proteger uma peça é ter outra peça pronta para capturar de volta na casa dela.",
+        "en": "The king also captures enemy pieces that stand next to it. Here it can capture the knight on d4, because nobody protects the knight. To protect a piece is to have another piece ready to capture back on its square."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4r3/8/8/4n3/4K3/8/8/8",
+      "arrows": ["e8e5"],
+      "text": {
+        "pt": "O rei branco pode capturar o cavalo de e5?",
+        "en": "Can the white king capture the knight on e5?"
+      },
+      "options": [
+        { "pt": "Sim, o cavalo está ao lado do rei", "en": "Yes, the knight is next to the king" },
+        { "pt": "Não, a torre de e8 protege o cavalo", "en": "No, the rook on e8 protects the knight" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Se o rei capturasse em e5, ficaria numa casa atacada pela torre. Isso é proibido. O rei só captura peças que ninguém protege.",
+        "en": "If the king captured on e5, it would stand on a square attacked by the rook. That is not allowed. The king only captures pieces that nobody protects."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/3k4/8/3K4/8/8",
+      "squares": ["c4", "d4", "e4"],
+      "text": {
+        "pt": "Os dois reis nunca ficam lado a lado. O rei preto ataca todas as casas em volta dele, e o seu rei não pode entrar nelas. Aqui as casas c4, d4 e e4 ficam entre os dois reis e são proibidas para ambos.",
+        "en": "The two kings never stand next to each other. The black king attacks every square around it, and your king cannot enter them. Here the squares c4, d4 and e4 lie between the two kings and are forbidden to both."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/2k5/8/2K5/8",
+      "answer": ["b1", "c1", "d1", "b2", "d2"],
+      "text": {
+        "pt": "O rei branco está em c2 e o rei preto em c4. Toque em todas as casas para onde o rei branco pode ir.",
+        "en": "The white king is on c2 and the black king is on c4. Tap every square the white king can move to."
+      },
+      "explain": {
+        "pt": "As casas b3, c3 e d3 estão ao lado do rei preto, então são proibidas. Sobram b1, c1, d1, b2 e d2.",
+        "en": "The squares b3, c3 and d3 are next to the black king, so they are forbidden. That leaves b1, c1, d1, b2 and d2."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "8/8/r7/4K3/8/8/8/8",
+      "answer": ["d4", "e4", "f4", "d5", "f5"],
+      "text": {
+        "pt": "Toque em todas as casas para onde o rei pode ir.",
+        "en": "Tap every square the king can move to."
+      },
+      "explain": {
+        "pt": "A torre preta ataca toda a fileira 6. O rei não pode ir para d6, e6 nem f6. Sobram d4, e4, f4, d5 e f5.",
+        "en": "The black rook attacks the whole 6th rank. The king cannot go to d6, e6 or f6. That leaves d4, e4, f4, d5 and f5."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/8/K7",
+      "answer": ["a2", "b1", "b2"],
+      "text": {
+        "pt": "O rei está no canto. Toque em todas as casas para onde ele pode ir.",
+        "en": "The king is in the corner. Tap every square it can move to."
+      },
+      "explain": {
+        "pt": "No canto o rei só tem três casas: a2, b1 e b2.",
+        "en": "In the corner the king has only three squares: a2, b1 and b2."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/6b1/8/8/3r4/2K5/8/8",
+      "text": {
+        "pt": "O rei branco pode capturar a torre de d4?",
+        "en": "Can the white king capture the rook on d4?"
+      },
+      "options": [
+        { "pt": "Não, o bispo de g7 protege a torre", "en": "No, the bishop on g7 protects the rook" },
+        { "pt": "Sim, a torre está ao lado do rei", "en": "Yes, the rook is next to the king" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A diagonal do bispo chega até d4. Se o rei capturasse a torre, ficaria numa casa atacada, e isso é proibido.",
+        "en": "The bishop's diagonal reaches d4. If the king captured the rook, it would stand on an attacked square, and that is not allowed."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/4k3/8/4K3",
+      "answer": ["d1", "f1"],
+      "text": {
+        "pt": "O rei branco está em e1 e o rei preto em e3. Toque em todas as casas para onde o rei branco pode ir.",
+        "en": "The white king is on e1 and the black king is on e3. Tap every square the white king can move to."
+      },
+      "explain": {
+        "pt": "As casas d2, e2 e f2 ficam ao lado do rei preto. Os reis nunca se encostam, então só sobram d1 e f1.",
+        "en": "The squares d2, e2 and f2 are next to the black king. Kings never touch, so only d1 and f1 are left."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Como o rei anda?",
+        "en": "How does the king move?"
+      },
+      "options": [
+        { "pt": "Quantas casas quiser, como a dama", "en": "As many squares as it wants, like the queen" },
+        { "pt": "Uma casa, mas nunca na diagonal", "en": "One square, but never diagonally" },
+        { "pt": "Uma casa, em qualquer direção", "en": "One square, in any direction" }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/8/5K2/5b2/8",
+      "text": {
+        "pt": "O rei branco pode capturar o bispo de f2?",
+        "en": "Can the white king capture the bishop on f2?"
+      },
+      "options": [
+        { "pt": "Sim, ninguém protege o bispo", "en": "Yes, nobody protects the bishop" },
+        { "pt": "Não, o rei não captura peças", "en": "No, the king does not capture pieces" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O rei captura como anda. O bispo está ao lado dele e não tem proteção, então pode ser capturado.",
+        "en": "The king captures the way it moves. The bishop is next to it and has no protection, so it can be captured."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/3q4/7K",
+      "answer": ["g1"],
+      "text": {
+        "pt": "A dama preta vigia o rei branco. Toque em todas as casas para onde o rei pode ir.",
+        "en": "The black queen is watching the white king. Tap every square the king can move to."
+      },
+      "explain": {
+        "pt": "A dama ataca toda a fileira 2, então g2 e h2 são proibidas. Só sobra g1.",
+        "en": "The queen attacks the whole 2nd rank, so g2 and h2 are forbidden. Only g1 is left."
+      }
+    }
+  ]
+}

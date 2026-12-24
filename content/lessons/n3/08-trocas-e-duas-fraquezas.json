@@ -1,0 +1,240 @@
+{
+  "id": "n3-08-trocas-e-duas-fraquezas",
+  "level": 3,
+  "order": 8,
+  "title": { "pt": "Trocas e as duas fraquezas", "en": "Trades and the two weaknesses" },
+  "summary": {
+    "pt": "Troque a sua peça ruim pela boa do adversário, guarde os atacantes, elimine o defensor. E, quando uma fraqueza não basta, crie a segunda na outra ala.",
+    "en": "Trade your bad piece for their good one, keep the attackers, remove the defender. And when one weakness is not enough, create a second on the other wing."
+  },
+  "minutes": 13,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Uma troca nunca é neutra. O que importa não é o que sai do tabuleiro, e sim o que fica. Três perguntas resolvem quase todos os casos. Qual das duas peças trabalha mais? Troque a sua pior pela melhor dele. Quem está atacando? O atacante guarda as peças, o defensor troca. E qual peça adversária defende as casas ou os peões que você quer? Essa é a que deve sair.",
+        "en": "A trade is never neutral. What matters is not what leaves the board but what stays. Three questions settle almost every case. Which of the two pieces does more work? Trade your worst for their best. Who is attacking? The attacker keeps pieces, the defender trades. And which enemy piece defends the squares or pawns you want? That is the one that should go."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "rnb1kbnr/pp3ppp/1q2p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 2 5",
+      "answer": ["c8"],
+      "text": {
+        "pt": "Francesa. Você joga de pretas e os seus peões centrais estão em casas brancas. Toque no seu bispo ruim.",
+        "en": "French Defence. You are Black and your central pawns stand on light squares. Tap your bad bishop."
+      },
+      "explain": {
+        "pt": "O bispo de c8. Ele anda em casas brancas, as mesmas dos peões de e6 e d5, que travam as diagonais dele. Um bispo preso atrás dos próprios peões é a peça que você mais quer trocar.",
+        "en": "The c8 bishop. It runs on light squares, the same as the e6 and d5 pawns, which block its diagonals. A bishop shut in behind its own pawns is the piece you most want to trade."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rn2kbnr/pp3ppp/1q2p3/1bppP3/3P4/2P2N2/PP2BPPP/RNBQK2R w KQkq - 5 7",
+      "arrows": ["b5e2"],
+      "text": {
+        "pt": "A solução conhecida: o bispo sai por d7 e vai a b5, oferecendo a troca pelo bispo bom das brancas. O bispo de e2 é bom porque os peões brancos do centro estão em casas pretas e não o atrapalham. Se a troca acontece, as pretas se livram da pior peça e as brancas perdem um defensor das casas brancas. Custou dois lances, e valeu.",
+        "en": "The well-known solution: the bishop comes out via d7 and goes to b5, offering itself for White's good bishop. The e2 bishop is good because White's centre pawns stand on dark squares and do not get in its way. If the trade happens, Black gets rid of the worst piece and White loses a defender of the light squares. It cost two moves and was worth it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2r3k1/pp1b1ppp/4p3/3p4/3N4/4P3/PP3PPP/2R3K1 w - - 0 1",
+      "text": {
+        "pt": "Final com cavalo contra bispo. Os peões pretos de e6 e d5 estão na cor do bispo. Qual troca favorece as brancas?",
+        "en": "An ending with knight against bishop. Black's e6 and d5 pawns are on the bishop's colour. Which trade favours White?"
+      },
+      "options": [
+        { "pt": "Trocar as torres: sobra o cavalo bom contra o bispo ruim", "en": "Trading rooks: what is left is the good knight against the bad bishop" },
+        { "pt": "Trocar o cavalo pelo bispo assim que possível", "en": "Trading the knight for the bishop as soon as possible" },
+        { "pt": "Nenhuma: as brancas devem evitar qualquer troca", "en": "None: White should avoid every trade" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O que fica é o que conta. Sem torres, o cavalo de d4 domina e o rei branco entra pelas casas pretas, que o bispo não defende. Trocar o cavalo pelo bispo seria trocar a sua melhor peça pela pior dele.",
+        "en": "What stays is what counts. Without rooks, the d4 knight dominates and the white king walks in on the dark squares, which the bishop cannot defend. Trading the knight for the bishop would be giving your best piece for their worst."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está atacando o rei com dama, torre e duas peças menores. O adversário oferece a troca de damas. Em geral, o que fazer?",
+        "en": "You are attacking the king with queen, rook and two minor pieces. Your opponent offers a queen trade. In general, what should you do?"
+      },
+      "options": [
+        { "pt": "Aceitar: troca de damas é sempre segura", "en": "Accept: a queen trade is always safe" },
+        { "pt": "Recusar: o ataque precisa das peças, e cada troca ajuda quem se defende", "en": "Decline: the attack needs the pieces, and every trade helps the defender" },
+        { "pt": "Aceitar se a dama dele estiver mais ativa", "en": "Accept if their queen is more active" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Um ataque se mede pelo número de atacantes contra o de defensores. Quem se defende troca para diminuir a pressão; quem ataca guarda as peças, a não ser que a troca elimine um defensor importante.",
+        "en": "An attack is measured by the number of attackers against the number of defenders. The defender trades to reduce the pressure; the attacker keeps the pieces, unless the trade removes an important defender."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["capturingDefender"],
+      "rating": [1400, 1900],
+      "count": 4,
+      "text": {
+        "pt": "A terceira pergunta na prática: elimine o defensor. Em cada problema, ache a peça que segura a posição adversária e troque-a ou capture-a.",
+        "en": "The third question in practice: remove the defender. In each puzzle, find the piece that holds the enemy position together and trade it off or capture it."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/5ppp/8/1k6/8/P1K5/5PPP/8 w - - 0 1",
+      "squares": ["a3", "f7", "g7", "h7"],
+      "text": {
+        "pt": "O princípio das duas fraquezas. Uma fraqueza só costuma ser defensável: o adversário junta as peças em volta dela e segura. Com duas, em alas diferentes, a defesa não chega a tempo, porque o atacante troca de ala mais rápido. Aqui o peão passado da coluna a é a primeira preocupação do rei preto. Os peões da ala do rei são a segunda. O rei preto não pode estar nos dois lugares.",
+        "en": "The principle of two weaknesses. A single weakness can usually be defended: the opponent gathers the pieces around it and holds. With two, on different wings, the defence cannot arrive in time, because the attacker switches wings faster. Here the passed a-pawn is the black king's first worry. The kingside pawns are the second. The black king cannot be in both places."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/5ppp/8/1k6/8/P1K5/5PPP/8 w - - 0 1",
+      "goal": "promote",
+      "text": {
+        "pt": "Ganhe este final contra o computador. Use o peão a como isca: quando o rei preto for buscá-lo, leve o seu rei para os peões da ala do rei e promova um peão lá.",
+        "en": "Win this ending against the computer. Use the a-pawn as a decoy: when the black king goes after it, take your king to the kingside pawns and promote a pawn there."
+      },
+      "explain": {
+        "pt": "O peão a não precisava promover. Ele só precisava puxar o rei preto para longe. A partida foi decidida na outra ala.",
+        "en": "The a-pawn did not need to promote. It only had to drag the black king far away. The game was decided on the other wing."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/r4pkp/p5p1/R7/8/4P1P1/5PKP/8 w - - 0 1",
+      "squares": ["a6"],
+      "text": {
+        "pt": "Final de torres. O peão de a6 é fraco, mas a torre preta o defende e as brancas não têm como atacá-lo mais vezes. Como as brancas progridem?",
+        "en": "A rook ending. The a6 pawn is weak, but the black rook defends it and White has no way to attack it more times. How does White make progress?"
+      },
+      "options": [
+        { "pt": "Trocando as torres", "en": "By trading rooks" },
+        { "pt": "Deixando a torre em a5 e esperando um erro", "en": "By leaving the rook on a5 and waiting for a mistake" },
+        { "pt": "Mantendo a torre preta presa a a6 e avançando rei e peões na ala do rei para criar um segundo alvo", "en": "By keeping the black rook tied to a6 and advancing king and pawns on the kingside to create a second target" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A primeira fraqueza já fez o serviço: prendeu a torre preta. Agora as brancas abrem uma segunda frente onde essa torre não pode ajudar. Trocar as torres soltaria as pretas.",
+        "en": "The first weakness has done its job: it has tied down the black rook. Now White opens a second front where that rook cannot help. Trading rooks would set Black free."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você pressiona um peão fraco com todas as peças e o adversário defende com todas as dele. Nada cai. Qual é o erro mais comum aqui?",
+        "en": "You press on a weak pawn with all your pieces and your opponent defends with all of theirs. Nothing falls. What is the most common mistake here?"
+      },
+      "options": [
+        { "pt": "Insistir no mesmo alvo, em vez de procurar um segundo na outra ala", "en": "Insisting on the same target instead of looking for a second one on the other wing" },
+        { "pt": "Manter a pressão enquanto se prepara outra frente", "en": "Keeping up the pressure while preparing another front" },
+        { "pt": "Melhorar a posição do rei", "en": "Improving the king's position" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "As peças que defendem uma fraqueza estão presas a ela. Essa é a sua vantagem: você pode mudar de ala e elas não. Use a primeira fraqueza para amarrar e a segunda para ganhar.",
+        "en": "The pieces defending a weakness are tied to it. That is your advantage: you can switch wings and they cannot. Use the first weakness to tie them down and the second to win."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "rnbqk2r/pp4pp/2pbpn2/3p1p2/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w kq - 2 7",
+      "orientation": "b",
+      "answer": ["c8"],
+      "text": {
+        "pt": "Holandesa Stonewall. Os peões pretos estão em c6, d5, e6 e f5. Toque no bispo ruim das pretas.",
+        "en": "Stonewall Dutch. Black's pawns are on c6, d5, e6 and f5. Tap Black's bad bishop."
+      },
+      "explain": {
+        "pt": "O bispo de c8, de casas brancas, está atrás de quatro peões da mesma cor. O de d6 é o bispo bom.",
+        "en": "The light-squared c8 bishop sits behind four pawns of its own colour. The one on d6 is the good bishop."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bq1rk1/pp1n1pbp/3p1np1/3Pp3/4P3/2N1BP2/PP1Q2PP/R3KBNR w KQ - 1 11",
+      "answer": ["g7"],
+      "text": {
+        "pt": "Índia do Rei. Você joga de brancas e quer atacar o rei. Toque na peça preta que você quer trocar, porque ela defende as casas pretas em volta do rei.",
+        "en": "King's Indian. You are White and want to attack the king. Tap the black piece you want to trade off, because it defends the dark squares around the king."
+      },
+      "explain": {
+        "pt": "O bispo de g7. As brancas levam o bispo a h6 para trocá-lo. Sem ele, f6 e h6 ficam sem defensor.",
+        "en": "The g7 bishop. White takes the bishop to h6 to trade it. Without it, f6 and h6 have no defender."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2r3k1/pp3ppp/4pn2/3p4/3P4/2P1B3/PP3PPP/2R3K1 b - - 0 1",
+      "text": {
+        "pt": "Você joga de pretas. Os peões brancos de c3 e d4 estão na cor do bispo branco. As brancas oferecem a troca das torres. Aceitar?",
+        "en": "You are Black. White's c3 and d4 pawns are on the colour of White's bishop. White offers a rook trade. Accept?"
+      },
+      "options": [
+        { "pt": "Não: com torres o cavalo joga melhor", "en": "No: the knight plays better with rooks on" },
+        { "pt": "Tanto faz", "en": "It makes no difference" },
+        { "pt": "Sim: fica o cavalo bom contra o bispo ruim, e isso favorece as pretas", "en": "Yes: what remains is the good knight against the bad bishop, and that favours Black" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Depois da troca, o cavalo vai para e4 ou c4 e o bispo fica defendendo os próprios peões. Olhe sempre para o que sobra no tabuleiro.",
+        "en": "After the trade, the knight heads for e4 or c4 and the bishop is left defending its own pawns. Always look at what remains on the board."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você se defende de um ataque forte no seu rei. Qual política de trocas ajuda?",
+        "en": "You are defending against a strong attack on your king. Which trading policy helps?"
+      },
+      "options": [
+        { "pt": "Evitar trocas para manter os defensores", "en": "Avoid trades to keep the defenders" },
+        { "pt": "Trocar as peças atacantes, principalmente a dama", "en": "Trade off the attacking pieces, above all the queen" },
+        { "pt": "Trocar só peões", "en": "Trade only pawns" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cada atacante que sai diminui o ataque. O defensor procura trocas; o atacante as evita.",
+        "en": "Each attacker that leaves makes the attack smaller. The defender seeks trades; the attacker avoids them."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/5ppp/k7/P1K2PPP/8/8/8 w - - 0 1",
+      "answer": ["a4"],
+      "text": {
+        "pt": "Final de peões, as brancas jogam. Toque no peão branco que vai servir de isca para afastar o rei preto.",
+        "en": "A pawn ending, White to move. Tap the white pawn that will serve as a decoy to draw the black king away."
+      },
+      "explain": {
+        "pt": "O peão de a4. Enquanto o rei preto cuida dele, o rei branco vai para a ala do rei, onde está a segunda fraqueza: os peões que ficaram sem o rei.",
+        "en": "The a4 pawn. While the black king deals with it, the white king goes to the kingside, where the second weakness is: the pawns left without their king."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que uma segunda fraqueza, na outra ala, costuma decidir a partida?",
+        "en": "Why does a second weakness, on the other wing, usually decide the game?"
+      },
+      "options": [
+        { "pt": "Porque duas fraquezas valem dois peões", "en": "Because two weaknesses are worth two pawns" },
+        { "pt": "Porque o defensor é obrigado a trocar peças", "en": "Because the defender is forced to trade pieces" },
+        { "pt": "Porque quem ataca muda de ala mais rápido do que as peças presas à defesa conseguem acompanhar", "en": "Because the attacker switches wings faster than the pieces tied to defence can follow" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Uma fraqueza prende as peças do defensor. A segunda pede essas mesmas peças em outro lugar. Elas não chegam.",
+        "en": "One weakness ties down the defender's pieces. The second asks for those same pieces somewhere else. They do not get there."
+      }
+    }
+  ]
+}

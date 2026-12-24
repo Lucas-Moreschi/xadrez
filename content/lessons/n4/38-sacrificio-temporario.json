@@ -1,0 +1,215 @@
+{
+  "id": "n4-38-sacrificio-temporario",
+  "level": 4,
+  "order": 38,
+  "title": {
+    "pt": "O sacrifício temporário",
+    "en": "The temporary sacrifice"
+  },
+  "summary": {
+    "pt": "Entregue agora e recupere mais em até quatro lances.",
+    "en": "Give now and win back more within four moves."
+  },
+  "minutes": 14,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Um sacrifício temporário não pede fé, pede conta. Escreva mentalmente o saldo no fim da linha, com o adversário capturando sempre o máximo. Se a última captura é sua e nenhuma peça sua fica pendurada, o saldo vale. O erro comum é parar a conta uma captura antes.",
+        "en": "A temporary sacrifice does not ask for faith, it asks for counting. Write the balance at the end of the line in your mind, with the opponent always taking the maximum. If the last capture is yours and none of your pieces hangs, the balance holds. The common mistake is stopping one capture too soon."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7k/6p1/pB2Q2p/8/1P2n3/4qNPP/1br2PK1/5R2 b - - 1 45",
+      "moves": [
+        "Qxf3+",
+        "Kxf3",
+        "Ng5+",
+        "Kg2",
+        "Nxe6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Entregue a dama. Onde está o garfo?",
+        "en": "You play Black. Give up the queen. Where is the fork?"
+      },
+      "explain": {
+        "pt": "Em g5 o cavalo atacou f3 e e6. Saldo: um cavalo inteiro.",
+        "en": "On g5 the knight attacked f3 and e6. Balance: a full knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r1k1/1pp2ppp/p7/3P1qn1/1P1Q4/N4PP1/P3PK1P/R2R4 b - - 2 21",
+      "moves": [
+        "Rxe2+",
+        "Kxe2",
+        "Re8+",
+        "Kd2",
+        "Nxf3+",
+        "Kc1",
+        "Nxd4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco e a dama branca podem cair no mesmo garfo.",
+        "en": "You play Black. White's king and queen can fall into the same fork."
+      },
+      "explain": {
+        "pt": "O segundo xeque de torre levou o rei a d2, e o cavalo de f3 atacou d2 e d4.",
+        "en": "The second rook check drove the king to d2, and the knight on f3 attacked d2 and d4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q2k1/ppb2ppp/2p5/1PPp2r1/P3b3/2B1PP2/4B1PP/R2Q1RK1 b - - 0 17",
+      "moves": [
+        "Rxg2+",
+        "Kxg2",
+        "Qg5+",
+        "Kh1",
+        "Qh4",
+        "Rf2",
+        "Qxf2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Abra o rei e termine com um lance calmo.",
+        "en": "You play Black. Open up the king and finish with a quiet move."
+      },
+      "explain": {
+        "pt": "Em h4 a dama ameaça mate em h2, com o bispo de c7. As brancas não têm tempo de capturar em e4.",
+        "en": "On h4 the queen threatens mate on h2, backed by the c7 bishop. White has no time to take on e4."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Onde a conta de um sacrifício deve parar?",
+        "en": "Where should the calculation of a sacrifice stop?"
+      },
+      "options": [
+        {
+          "pt": "Depois de três lances",
+          "en": "After three moves"
+        },
+        {
+          "pt": "Quando você recupera a peça",
+          "en": "When you win the piece back"
+        },
+        {
+          "pt": "Quando não há mais xeques, capturas ou ameaças diretas",
+          "en": "When there are no more checks, captures or direct threats"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Isso se chama posição calma. Só nela se compara o material.",
+        "en": "That is called a quiet position. Only there do you compare material."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "sacrifice"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Sacrifique só com o saldo contado.",
+        "en": "Sacrifice only once the balance is counted."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "5rk1/p2R2pp/2Q5/2b1ppq1/2P1P3/5BP1/Pr3P1P/5RK1 b - - 0 21",
+      "moves": [
+        "Bxf2+",
+        "Rxf2",
+        "Qe3",
+        "Qd5+",
+        "Kh8",
+        "Qd2",
+        "Rxd2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Abra f2 e crave a torre no rei.",
+        "en": "You play Black. Open up f2 and pin the rook to the king."
+      },
+      "explain": {
+        "pt": "De e3 a dama cravou f2. A dama branca voltou para d2 e foi capturada.",
+        "en": "From e3 the queen pinned f2. The white queen returned to d2 and was captured."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r2rk1/pb2qppp/1pnQ4/4p3/4P3/PP2BP2/1P4PP/1K1R1B1R b - - 2 16",
+      "moves": [
+        "Rfd8",
+        "Qxe7",
+        "Rxd1+",
+        "Kc2",
+        "Rxf1",
+        "Qxf7+",
+        "Kxf7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. As brancas podem tomar a sua dama. Deixe.",
+        "en": "You play Black. White can take your queen. Let them."
+      },
+      "explain": {
+        "pt": "A torre entrou em d1 com xeque e recolheu f1. A dama branca se entregou em f7.",
+        "en": "The rook entered on d1 with check and collected f1. The white queen gave herself up on f7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r5/pp4pk/4Br1p/2b2Pn1/5N1q/P2Q3P/1PP4K/R4R2 b - - 2 29",
+      "moves": [
+        "Bd6",
+        "Bxc8",
+        "Bxf4+",
+        "Rxf4",
+        "Qxf4+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A sua torre de c8 está atacada. Há algo maior?",
+        "en": "You play Black. Your c8 rook is attacked. Is there something bigger?"
+      },
+      "explain": {
+        "pt": "O bispo em d6 mirou f4 e o rei em h2. A torre foi, e f4 caiu com xeque.",
+        "en": "The bishop on d6 aimed at f4 and the king on h2. The rook went, and f4 fell with check."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário não é obrigado a aceitar. O que calcular também?",
+        "en": "Your opponent does not have to accept. What else must you calculate?"
+      },
+      "options": [
+        {
+          "pt": "A recusa mais forte",
+          "en": "The strongest refusal"
+        },
+        {
+          "pt": "Só a aceitação",
+          "en": "Only the acceptance"
+        },
+        {
+          "pt": "O tempo de relógio",
+          "en": "The clock"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Se a recusa deixa você pior, o sacrifício ainda não funciona.",
+        "en": "If the refusal leaves you worse, the sacrifice does not work yet."
+      }
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "id": "n1-07-atacantes-e-defensores",
+  "level": 1,
+  "order": 7,
+  "title": { "pt": "Atacantes e defensores", "en": "Attackers and defenders" },
+  "summary": {
+    "pt": "Antes de capturar, conte quantas peças suas atacam a casa e quantas do adversário a defendem. Comece sempre pela peça de menor valor.",
+    "en": "Before you capture, count how many of your pieces attack the square and how many enemy pieces defend it. Always start with the least valuable piece."
+  },
+  "minutes": 12,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Antes de capturar uma peça defendida, faça a conta. Conte os atacantes: quantas peças suas podem capturar naquela casa. Conte os defensores: quantas peças do adversário podem recapturar ali. Lembre os valores: peão 1, cavalo 3, bispo 3, torre 5, dama 9. Com essa conta você sabe, sem adivinhar, quem sai ganhando de uma sequência de capturas na mesma casa.",
+        "en": "Before you capture a defended piece, do the count. Count the attackers: how many of your pieces can capture on that square. Count the defenders: how many enemy pieces can recapture there. Remember the values: pawn 1, knight 3, bishop 3, rook 5, queen 9. With this count you know, without guessing, who comes out ahead from a series of captures on the same square."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/8/4p3/3p4/8/8/8/3R2K1 w - - 0 1",
+      "text": {
+        "pt": "A torre pode capturar o peão de d5 sem perder nada?",
+        "en": "Can the rook capture the pawn on d5 without losing anything?"
+      },
+      "options": [
+        { "pt": "Sim, é um peão de graça", "en": "Yes, it is a free pawn" },
+        { "pt": "Não, o peão de e6 recaptura: torre por peão", "en": "No, the e6 pawn takes back: a rook for a pawn" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Um atacante contra um defensor: quem captura perde a sua peça em seguida. Só vale a pena se a peça capturada valer tanto quanto a sua, ou mais.",
+        "en": "One attacker against one defender: whoever captures loses that piece next. It is only worth it if the captured piece is worth as much as yours, or more."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/pp3ppp/8/3n4/8/2N3P1/PP3PBP/3R2K1 w - - 0 1",
+      "answer": ["c3", "d1", "g2"],
+      "text": {
+        "pt": "Toque em todas as peças brancas que atacam o cavalo de d5.",
+        "en": "Tap every white piece that attacks the knight on d5."
+      },
+      "explain": {
+        "pt": "O cavalo de c3, a torre pela coluna d e o bispo pela diagonal: três atacantes. Peças de longo alcance contam mesmo de longe, desde que o caminho esteja livre.",
+        "en": "The knight on c3, the rook along the d-file and the bishop along the diagonal: three attackers. Long-range pieces count even from far away, as long as the path is clear."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "A regra: se você tem mais atacantes do que o adversário tem defensores, a peça cai. Se os números são iguais, quem começa a capturar perde a última peça. E um cuidado: capture sempre primeiro com a peça de menor valor. Assim as suas peças valiosas só entram no fim, quando já não sobra ninguém para recapturar.",
+        "en": "The rule: if you have more attackers than your opponent has defenders, the piece falls. If the numbers are equal, whoever starts capturing loses the last piece. And one caution: always capture first with the least valuable piece. That way your valuable pieces only come in at the end, when nobody is left to recapture."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r5k1/pb3ppp/1p6/3n4/8/2N5/PP3PPP/3R1BK1 w - - 0 1",
+      "solutions": ["Nxd5"],
+      "text": {
+        "pt": "O cavalo preto de d5 é atacado duas vezes, pelo cavalo e pela torre, e defendido uma vez, pelo bispo de b7. Dois contra um: capture. Com qual peça primeiro?",
+        "en": "The black knight on d5 is attacked twice, by the knight and the rook, and defended once, by the bishop on b7. Two against one: capture. With which piece first?"
+      },
+      "wrong": {
+        "Rxd5": {
+          "pt": "O bispo toma a torre. Você acabaria dando uma torre por duas peças menores, em vez de ganhar uma peça limpa. Comece pela peça de menor valor.",
+          "en": "The bishop takes the rook. You would end up giving a rook for two minor pieces, instead of winning a clean piece. Start with the least valuable piece."
+        }
+      },
+      "explain": {
+        "pt": "Cavalo por cavalo, e se o bispo recapturar, a torre toma o bispo. Você ganha uma peça inteira.",
+        "en": "Knight for knight, and if the bishop takes back, the rook takes the bishop. You win a whole piece."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/ppp2ppp/4pn2/3p4/8/2N3P1/PP3PBP/6K1 w - - 0 1",
+      "text": {
+        "pt": "O peão de d5 é atacado pelo cavalo e pelo bispo, e defendido pelo peão de e6 e pelo cavalo de f6. As brancas ganham o peão se capturarem?",
+        "en": "The d5 pawn is attacked by the knight and the bishop, and defended by the e6 pawn and the f6 knight. Does White win the pawn by capturing?"
+      },
+      "options": [
+        { "pt": "Sim, dois atacantes bastam", "en": "Yes, two attackers are enough" },
+        { "pt": "Não: dois contra dois, e quem começa perde a última peça", "en": "No: two against two, and whoever starts loses the last piece" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cavalo toma, peão retoma, bispo toma, cavalo retoma. As brancas entregariam cavalo e bispo por dois peões. Com números iguais, não comece.",
+        "en": "Knight takes, pawn takes back, bishop takes, knight takes back. White would give knight and bishop for two pawns. With equal numbers, do not start."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/5ppp/2p5/3p4/8/8/3R1PPP/3Q2K1",
+      "arrows": ["d2d5", "c6d5"],
+      "text": {
+        "pt": "Contar não é tudo: olhe também os valores. Aqui a torre e a dama atacam o peão de d5, e só um peão o defende. Dois contra um, mas capturar seria um desastre: a torre toma o peão, o peão de c6 toma a torre, a dama toma o peão. Você deu uma torre por dois peões. Um peão que defende vale ouro, porque ninguém quer trocar uma peça por ele.",
+        "en": "Counting is not everything: look at the values too. Here the rook and queen attack the d5 pawn, and only a pawn defends it. Two against one, but capturing would be a disaster: the rook takes the pawn, the c6 pawn takes the rook, the queen takes the pawn. You gave a rook for two pawns. A defending pawn is worth gold, because nobody wants to trade a piece for it."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/pb3ppp/1p3n2/3n4/8/1BN5/PP3PPP/2BR2K1 w - - 0 1",
+      "solutions": ["Nxd5", "Bxd5"],
+      "text": {
+        "pt": "O cavalo de d5 é atacado três vezes (cavalo, bispo de b3 e torre) e defendido duas (bispo de b7 e cavalo de f6). Três contra dois: comece a sequência de capturas.",
+        "en": "The knight on d5 is attacked three times (knight, b3 bishop and rook) and defended twice (b7 bishop and f6 knight). Three against two: start the series of captures."
+      },
+      "hint": {
+        "pt": "A torre é a sua peça mais valiosa ali. Ela deve ser a última a capturar.",
+        "en": "The rook is your most valuable piece there. It should be the last to capture."
+      },
+      "wrong": {
+        "Rxd5": {
+          "pt": "A torre é a mais valiosa das três. Se ela entrar primeiro, um bispo ou cavalo a captura e a conta fica ruim.",
+          "en": "The rook is the most valuable of the three. If it goes in first, a bishop or knight captures it and the count turns bad."
+        }
+      },
+      "explain": {
+        "pt": "Uma peça menor toma, eles retomam, a outra peça menor toma, eles retomam, e a torre captura por último, sem ninguém para recapturar. Saldo: três peças pretas por duas brancas.",
+        "en": "One minor piece takes, they take back, the other minor piece takes, they take back, and the rook captures last, with nobody left to recapture. Result: three black pieces for two white ones."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4rbk1/ppp2ppp/5n2/8/4N3/3B4/PPP2PPP/R5K1 b - - 0 1",
+      "solutions": ["Nxe4"],
+      "text": {
+        "pt": "Pretas jogam. Conte os atacantes e os defensores do cavalo branco de e4 e capture com a peça certa.",
+        "en": "Black to move. Count the attackers and defenders of the white knight on e4 and capture with the right piece."
+      },
+      "wrong": {
+        "Rxe4": {
+          "pt": "O bispo toma a torre. Comece pela peça de menor valor: o cavalo.",
+          "en": "The bishop takes the rook. Start with the least valuable piece: the knight."
+        }
+      },
+      "explain": {
+        "pt": "Dois atacantes (cavalo e torre) contra um defensor (bispo de d3). Cavalo toma cavalo, bispo retoma, torre toma bispo: uma peça a mais.",
+        "en": "Two attackers (knight and rook) against one defender (the d3 bishop). Knight takes knight, bishop takes back, rook takes bishop: an extra piece."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r5k1/ppp2ppp/2n2b2/8/3N4/8/PPP2PPP/2BR2K1 w - - 0 1",
+      "text": {
+        "pt": "O seu cavalo de d4 é atacado duas vezes, pelo bispo e pelo cavalo, e defendido uma vez, pela torre. O que fazer?",
+        "en": "Your knight on d4 is attacked twice, by the bishop and the knight, and defended once, by the rook. What should you do?"
+      },
+      "options": [
+        { "pt": "Nada, ele está defendido", "en": "Nothing, it is defended" },
+        { "pt": "Defendê-lo mais uma vez ou tirá-lo de lá", "en": "Defend it once more or move it away" },
+        { "pt": "Avançar um peão do outro lado", "en": "Push a pawn on the other side" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A conta vale para os dois lados. Dois atacantes contra um defensor: se nada mudar, as pretas ganham o cavalo. O peão em c3, por exemplo, dá um segundo defensor, e um defensor que vale só um peão.",
+        "en": "The count works both ways. Two attackers against one defender: if nothing changes, Black wins the knight. The pawn to c3, for example, adds a second defender, and one that is worth only a pawn."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["hangingPiece"],
+      "rating": [600, 1100],
+      "count": 5,
+      "text": {
+        "pt": "Problemas de partidas reais. Em todos há uma peça mal defendida. Conte atacantes e defensores e capture o que estiver sobrando.",
+        "en": "Puzzles from real games. Each one has a badly defended piece. Count attackers and defenders and capture what is left hanging."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/3p4/4p3/8/5N2/5PPP/6K1 w - - 0 1",
+      "text": {
+        "pt": "O cavalo pode capturar o peão de e5 com lucro?",
+        "en": "Can the knight capture the pawn on e5 at a profit?"
+      },
+      "options": [
+        { "pt": "Sim, ganha um peão", "en": "Yes, it wins a pawn" },
+        { "pt": "Não, o peão de d6 recaptura: cavalo por peão", "en": "No, the d6 pawn takes back: a knight for a pawn" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "move",
+      "fen": "r5k1/ppp2ppp/2n5/4b3/8/5N2/PPP2PPP/2B1R1K1 w - - 0 1",
+      "solutions": ["Nxe5"],
+      "text": {
+        "pt": "O bispo de e5 é atacado duas vezes e defendido uma. Capture com a peça certa.",
+        "en": "The bishop on e5 is attacked twice and defended once. Capture with the right piece."
+      },
+      "explain": {
+        "pt": "Cavalo toma bispo, cavalo retoma, torre toma cavalo. Começando pela torre, você daria uma torre por duas peças menores.",
+        "en": "Knight takes bishop, knight takes back, rook takes knight. Starting with the rook, you would give a rook for two minor pieces."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3r2k1/ppp2ppp/4b3/3n4/8/2N5/PP3PPP/2BR2K1 w - - 0 1",
+      "text": {
+        "pt": "O cavalo de d5 é atacado pelo cavalo e pela torre, e defendido pelo bispo e pela torre. As brancas ganham material capturando em d5?",
+        "en": "The knight on d5 is attacked by the knight and the rook, and defended by the bishop and the rook. Does White win material by capturing on d5?"
+      },
+      "options": [
+        { "pt": "Não: dois atacantes contra dois defensores, não sobra nada", "en": "No: two attackers against two defenders, nothing is left over" },
+        { "pt": "Sim, ganham uma peça", "en": "Yes, White wins a piece" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Cavalo por cavalo é só uma troca. Se depois a torre tomar o bispo, a torre preta a recaptura e as brancas saem perdendo.",
+        "en": "Knight for knight is just a trade. If the rook then takes the bishop, the black rook takes it back and White comes out behind."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/ppp2ppp/2nb4/4b3/8/5N2/PBP2PPP/4RBK1 w - - 0 1",
+      "solutions": ["Nxe5", "Bxe5"],
+      "text": {
+        "pt": "Três atacantes contra dois defensores em e5. Comece a sequência com a peça certa.",
+        "en": "Three attackers against two defenders on e5. Start the series with the right piece."
+      },
+      "explain": {
+        "pt": "As duas peças menores capturam primeiro, e a torre entra por último. As brancas ficam com uma peça a mais.",
+        "en": "The two minor pieces capture first, and the rook goes in last. White ends up a piece ahead."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/3p4/4p3/8/8/4RPPP/4Q1K1 w - - 0 1",
+      "text": {
+        "pt": "A torre e a dama atacam o peão de e5, defendido só pelo peão de d6. Vale a pena capturar?",
+        "en": "The rook and queen attack the e5 pawn, defended only by the d6 pawn. Is it worth capturing?"
+      },
+      "options": [
+        { "pt": "Sim, são dois contra um", "en": "Yes, it is two against one" },
+        { "pt": "Sim, mas só com a dama", "en": "Yes, but only with the queen" },
+        { "pt": "Não: a torre seria trocada por dois peões", "en": "No: the rook would be traded for two pawns" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A conta de atacantes fecha, mas os valores não: o primeiro a capturar vale muito mais que o peão.",
+        "en": "The attacker count works, but the values do not: the first capturer is worth far more than the pawn."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2r3k1/pp3ppp/6b1/4n3/2B5/8/PP1N1PPP/R5K1 b - - 0 1",
+      "solutions": ["Nxc4"],
+      "text": {
+        "pt": "Pretas jogam. Conte atacantes e defensores do bispo de c4 e capture com a peça certa.",
+        "en": "Black to move. Count the attackers and defenders of the bishop on c4 and capture with the right piece."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "3r2k1/pb3ppp/1p3n2/3n4/8/8/PP3PPP/3R2K1 w - - 0 1",
+      "answer": ["b7", "f6", "d8"],
+      "text": {
+        "pt": "Toque em todas as peças pretas que defendem o cavalo de d5.",
+        "en": "Tap every black piece that defends the knight on d5."
+      },
+      "explain": {
+        "pt": "O bispo de b7 pela diagonal, o cavalo de f6 e a torre de d8 pela coluna: três defensores.",
+        "en": "The bishop on b7 along the diagonal, the knight on f6 and the rook on d8 along the file: three defenders."
+      }
+    }
+  ]
+}

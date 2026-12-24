@@ -1,0 +1,294 @@
+{
+  "id": "n4-01-calculo-avancado",
+  "level": 4,
+  "order": 1,
+  "title": { "pt": "Cálculo avançado", "en": "Advanced calculation" },
+  "summary": {
+    "pt": "Linhas forçadas longas, lances calmos no meio da combinação e o hábito de procurar a melhor defesa do adversário antes de jogar.",
+    "en": "Long forcing lines, quiet moves inside a combination and the habit of finding the opponent's best defence before you play."
+  },
+  "minutes": 25,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Calcular bem neste nível não é ver mais longe: é ver com mais ordem. Liste os lances candidatos. Em cada linha, comece pelas respostas forçadas: xeques, capturas e ameaças. Antes de se comprometer, troque de lado e procure a melhor defesa do adversário. Só pare de calcular numa posição calma, e avalie essa posição final. Uma linha de sete lances vale o que vale o seu lance mais fraco.",
+        "en": "Calculating well at this level is not about seeing further: it is about seeing in better order. List the candidate moves. In each line, start with the forcing replies: checks, captures and threats. Before you commit, switch sides and look for the opponent's best defence. Stop calculating only in a quiet position, and evaluate that final position. A seven-move line is worth as much as its weakest move."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/p3q1kp/1p2Pnp1/3pQ3/2pP4/1nP3N1/1B4PP/6K1 w - - 5 30",
+      "arrows": ["b2a3", "g3h5"],
+      "squares": ["e7", "f6"],
+      "text": {
+        "pt": "Botvinnik contra Capablanca, 1938. O peão de e6 está a duas casas da promoção, mas a dama de e7 o bloqueia e ainda defende o cavalo de f6. As brancas precisam tirar essa dama dali. O bispo de b2 parece a pior peça do tabuleiro, e é ele quem começa uma linha forçada com dois sacrifícios. Ela precisa estar calculada até o fim antes do primeiro lance, porque depois dele não há volta.",
+        "en": "Botvinnik against Capablanca, 1938. The e6 pawn is two squares from promotion, but the queen on e7 blocks it and also defends the knight on f6. White needs to drag that queen away. The bishop on b2 looks like the worst piece on the board, and it is the one that starts a forcing line with two sacrifices. The line has to be calculated to the end before the first move, because after it there is no way back."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p3q1kp/1p2Pnp1/3pQ3/2pP4/1nP3N1/1B4PP/6K1 w - - 5 30",
+      "moves": ["Ba3", "Qxa3", "Nh5+", "gxh5", "Qg5+", "Kf8", "Qxf6+"],
+      "text": {
+        "pt": "Jogue a combinação: desvie a dama preta, destrua a defesa do cavalo de f6 e entre com a dama. São quatro lances seus.",
+        "en": "Play the combination: deflect the black queen, destroy the defence of the f6 knight and break in with the queen. Four moves of yours."
+      },
+      "hint": {
+        "pt": "Comece oferecendo o bispo em a3. Depois o cavalo se sacrifica com xeque em h5.",
+        "en": "Start by offering the bishop on a3. Then the knight sacrifices itself with check on h5."
+      },
+      "explain": {
+        "pt": "Sem a dama em e7 e sem o peão de g6, o cavalo de f6 cai com xeque. Depois de [Kg8], o avanço [e7] ameaça promover. Se as pretas recusam o bispo com [Qe8], as brancas ganham com [Qc7+] e a entrada do bispo em e7.",
+        "en": "Without the queen on e7 and the pawn on g6, the f6 knight falls with check. After [Kg8], the advance [e7] threatens to promote. If Black declines the bishop with [Qe8], White wins with [Qc7+] and the bishop coming to e7."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/p3P2p/1p3Q2/3p3p/2pPq2K/1nP5/6PP/8 w - - 7 38",
+      "solutions": ["Kxh5"],
+      "text": {
+        "pt": "O recurso escondido das pretas: xeques sem parar. A dama preta já deu quatro e o rei branco veio até h4. Botvinnik precisou ver esta posição oito lances antes. Para onde vai o rei?",
+        "en": "Black's hidden resource: endless checks. The black queen has already given four and the white king has walked to h4. Botvinnik had to see this position eight moves earlier. Where does the king go?"
+      },
+      "hint": {
+        "pt": "Uma das casas deixa as pretas tomarem em g2 com xeque. A outra tira um peão do tabuleiro.",
+        "en": "One square lets Black take on g2 with check. The other removes a pawn from the board."
+      },
+      "wrong": {
+        "Kg5": {
+          "pt": "As pretas tomam em g2 com xeque e o rei não escapa mais dos xeques: empate.",
+          "en": "Black takes on g2 with check and the king never escapes the checks: a draw."
+        }
+      },
+      "explain": {
+        "pt": "Em h5 o rei toma um peão e os xeques acabam: depois de [Qe2+], [Kh4] e [Qe4+], o peão interpõe com [g4], e após [Qe1+] o rei volta a h5. O peão de e7 promove. Uma combinação só está calculada quando o recurso do adversário também está.",
+        "en": "On h5 the king takes a pawn and the checks run out: after [Qe2+], [Kh4] and [Qe4+], the pawn interposes with [g4], and after [Qe1+] the king returns to h5. The e7 pawn promotes. A combination is calculated only when the opponent's resource is calculated too."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Falsear a própria ideia é o hábito que separa o cálculo forte do cálculo esperançoso. Achou uma linha que ganha? Sente-se do outro lado e tente refutá-la. Procure primeiro o que você menos quer ver: um xeque intermediário, um contra-sacrifício, uma troca de damas, um lance calmo de defesa. Se a ideia sobrevive, jogue. Se não sobrevive, muitas vezes basta um lance de preparação que elimine o recurso.",
+        "en": "Falsifying your own idea is the habit that separates strong calculation from hopeful calculation. Found a winning line? Sit on the other side and try to refute it. Look first for what you least want to see: an in-between check, a counter-sacrifice, a queen trade, a calm defensive move. If the idea survives, play it. If it does not, a preparatory move that removes the resource is often enough."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4r1k1/pp2pp1p/2bp1npQ/q2N4/4PN2/5P2/PPP5/2K4R w - - 3 24",
+      "arrows": ["d5f6", "f4h5"],
+      "squares": ["g7"],
+      "text": {
+        "pt": "Karpov contra Korchnoi, 1974. A ideia das brancas: [Nxf6+], as pretas retomam com [exf6], e [Nh5] ameaça mate em g7. Antes de jogar, falseie. Qual é a defesa das pretas contra [Nh5]?",
+        "en": "Karpov against Korchnoi, 1974. White's idea: [Nxf6+], Black recaptures with [exf6], and [Nh5] threatens mate on g7. Before playing it, falsify. What is Black's defence against [Nh5]?"
+      },
+      "options": [
+        { "pt": "Tomar o cavalo de h5 com o peão", "en": "Taking the h5 knight with the pawn" },
+        { "pt": "Recuar o rei para h8", "en": "Stepping back with the king to h8" },
+        { "pt": "Xeque de dama em g5, forçando a troca das damas", "en": "A queen check on g5, forcing the queens off" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A dama de a5 enxerga g5 pela quinta fileira. Depois de [Qg5+] as damas saem e o ataque acaba. Tomar o cavalo perde, porque a torre dá xeque em g1. A ideia é boa, mas falta um detalhe: fechar a quinta fileira.",
+        "en": "The queen on a5 sees g5 along the fifth rank. After [Qg5+] the queens come off and the attack is over. Taking the knight loses, because the rook checks on g1. The idea is good but one detail is missing: closing the fifth rank."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/pp2pp1p/2bp1npQ/q2N4/4PN2/5P2/PPP5/2K4R w - - 3 24",
+      "moves": ["e5", "Bxd5", "exf6", "exf6", "Qxh7+", "Kf8", "Qh8+"],
+      "text": {
+        "pt": "Elimine o recurso antes de executar a ideia. Feche a quinta fileira com um lance de peão e siga com o ataque: quatro lances seus.",
+        "en": "Remove the resource before you carry out the idea. Close the fifth rank with a pawn move and go on with the attack: four moves of yours."
+      },
+      "hint": {
+        "pt": "O peão de e4 avança e corta o caminho da dama preta até g5.",
+        "en": "The e4 pawn advances and cuts the black queen's path to g5."
+      },
+      "explain": {
+        "pt": "Com o peão em e5, a dama de a5 não chega mais a g5. Se as pretas tomam esse peão com [dxe5], a ideia original funciona: [Nxf6+], [exf6], [Nh5] e mate. Na partida, depois de [Qh8+] Korchnoi abandonou: o rei vai a e7, o cavalo toma em d5 com xeque e a torre entra em e1.",
+        "en": "With the pawn on e5, the queen on a5 no longer reaches g5. If Black takes that pawn with [dxe5], the original idea works: [Nxf6+], [exf6], [Nh5] and mate. In the game, Korchnoi resigned after [Qh8+]: the king goes to e7, the knight takes on d5 with check and the rook comes to e1."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r2qrbk1/2p2ppp/p1p4B/3pP3/8/2P5/PPP3QP/R4R1K w - - 1 16",
+      "arrows": ["h6g7", "f1g1"],
+      "squares": ["g7"],
+      "text": {
+        "pt": "O lance mais difícil de ver numa combinação é o que não dá xeque nem captura. Aqui as brancas tomam em g7 e as pretas retomam com o bispo. Não há xeque que ganhe. O lance é calmo: torre a g1. O bispo de g7 fica cravado e vai cair, e fugir com o rei para f8 só adia a perda. Quando os xeques acabarem, pergunte: qual peça minha ainda não participa do ataque?",
+        "en": "The hardest move to see in a combination is the one that neither checks nor captures. Here White takes on g7 and Black recaptures with the bishop. No check wins. The move is quiet: rook to g1. The bishop on g7 is pinned and will fall, and running with the king to f8 only delays the loss. When the checks run out, ask: which of my pieces is not in the attack yet?"
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2b2r1k/r4pb1/p2q4/1p1Pp1Pp/7P/3P4/PP2QRB1/5RK1 w - - 0 26",
+      "moves": ["Qxh5+", "Kg8", "Be4", "f5", "gxf6"],
+      "text": {
+        "pt": "Sua vez. Um xeque, depois um lance calmo que traz a última peça, e a defesa das pretas desaba. Três lances seus.",
+        "en": "Your turn. One check, then a quiet move that brings the last piece, and Black's defence collapses. Three moves of yours."
+      },
+      "hint": {
+        "pt": "Depois do xeque em h5, o bispo de g2 procura a diagonal que leva a h7.",
+        "en": "After the check on h5, the g2 bishop looks for the diagonal that leads to h7."
+      },
+      "explain": {
+        "pt": "[Be4] ameaça mate em h7 sem dar xeque. A única defesa é [f5], e a captura en passant [gxf6] abre a coluna f e mantém a diagonal. As pretas perdem material decisivo.",
+        "en": "[Be4] threatens mate on h7 without giving check. The only defence is [f5], and the en passant capture [gxf6] opens the f-file and keeps the diagonal. Black loses decisive material."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Os recursos escondidos do adversário têm poucas formas, e vale ter a lista de cor: lance intermediário em vez da retomada, contra-sacrifício que devolve material, xeque perpétuo, afogamento, defesa por cravada e o lance calmo que cria uma ameaça maior que a sua. Passe por essa lista no fim de cada linha, principalmente quando a linha parece ganhar tudo.",
+        "en": "The opponent's hidden resources come in few shapes, and the list is worth knowing by heart: an in-between move instead of the recapture, a counter-sacrifice that returns material, perpetual check, stalemate, defence by a pin, and the quiet move that creates a bigger threat than yours. Run through this list at the end of every line, above all when the line seems to win everything."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r4rk1/pQ3p2/1p1Np1pp/2p1b3/2B3nq/2PP3P/PP4P1/R1B2RK1 w - - 1 18",
+      "arrows": ["d6f7"],
+      "text": {
+        "pt": "As brancas têm uma peça a mais e querem liquidar com o cavalo tomando em f7, que parece atacar tudo. Falseie a ideia: qual resposta das pretas vira a partida?",
+        "en": "White is a piece up and wants to finish with the knight taking on f7, which seems to attack everything. Falsify the idea: which black reply turns the game around?"
+      },
+      "options": [
+        { "pt": "A torre toma o cavalo em f7", "en": "The rook takes the knight on f7" },
+        { "pt": "Dama a g3, ameaçando mate em h2", "en": "Queen to g3, threatening mate on h2" },
+        { "pt": "Bispo a h2 com xeque", "en": "Bishop to h2 with check" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Depois de [Qg3] a ameaça é mate em h2. Se as brancas tomam o cavalo com [hxg4], vem [Qh2+], o rei vai a f2 e a torre toma em f7 com xeque, ganhando a dama. O lance certo era trocar o bispo atacante com [Bf4]. No próximo passo você joga a refutação com as pretas.",
+        "en": "After [Qg3] the threat is mate on h2. If White takes the knight with [hxg4], then [Qh2+] follows, the king goes to f2 and the rook takes on f7 with check, winning the queen. The right move was to trade off the attacking bishop with [Bf4]. In the next step you play the refutation as Black."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/pQ3N2/1p2p1pp/2p1b3/2B3nq/2PP3P/PP4P1/R1B2RK1 b - - 0 18",
+      "moves": ["Qg3", "hxg4", "Qh2+", "Kf2", "Rxf7+"],
+      "text": {
+        "pt": "As brancas tomaram em f7. Com as pretas, jogue a refutação: um lance calmo, um xeque e o golpe final.",
+        "en": "White took on f7. As Black, play the refutation: a quiet move, a check and the final blow."
+      },
+      "hint": {
+        "pt": "A dama e o bispo de e5 olham para a mesma casa: h2.",
+        "en": "The queen and the e5 bishop look at the same square: h2."
+      },
+      "explain": {
+        "pt": "A torre toma com xeque e a dama branca de b7 fica atacada. Se ela toma em f7, o rei retoma. As brancas calcularam só os próprios lances.",
+        "en": "The rook takes with check and the white queen on b7 is attacked. If it takes on f7, the king recaptures. White calculated only their own moves."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["veryLong", "quietMove"],
+      "rating": [1800, 2600],
+      "count": 5,
+      "text": {
+        "pt": "Cinco problemas longos ou com lance calmo. Não mexa na peça antes de ver a linha inteira e a melhor defesa.",
+        "en": "Five puzzles that are long or contain a quiet move. Do not touch a piece before you see the whole line and the best defence."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "2rr2k1/1p3pP1/p2p3p/4qQ1N/4P2n/P7/6P1/3RR2K w - - 1 36",
+      "moves": ["Nf6+", "Kxg7", "Qh7+", "Kxf6", "Rf1+", "Kg5", "Rd5"],
+      "text": {
+        "pt": "As brancas jogam e ganham. Calcule até o fim antes de tocar na peça: são quatro lances seus, e o último não é xeque.",
+        "en": "White to play and win. Calculate to the end before touching a piece: four moves of yours, and the last one is not a check."
+      },
+      "explain": {
+        "pt": "O rei preto foi puxado até g5, na mesma fileira da dama. [Rd5] crava a dama de e5 contra o rei e ela cai.",
+        "en": "The black king was dragged to g5, on the same rank as its queen. [Rd5] pins the e5 queen against the king and wins it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b4k/pp2qBp1/4P1Qp/2pn4/3n4/8/P5PP/3R1R1K w - - 1 22",
+      "moves": ["Bg8", "Kxg8", "Rf7", "Qf6", "Rxf6"],
+      "text": {
+        "pt": "As brancas jogam e ganham material. Os dois primeiros lances não dão xeque.",
+        "en": "White to play and win material. The first two moves are not checks."
+      },
+      "explain": {
+        "pt": "[Bg8] ameaça mate em h7 e libera a casa f7. Depois de [Kxg8], a torre entra em f7 e ameaça mate em g7. As pretas precisam entregar a dama.",
+        "en": "[Bg8] threatens mate on h7 and clears the f7 square. After [Kxg8], the rook lands on f7 and threatens mate on g7. Black has to give up the queen."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2rqr3/pb3pk1/1p2p1Pp/4R3/3p4/2PQ4/PPB3PP/4R1K1 b - - 0 20",
+      "arrows": ["d4c3"],
+      "text": {
+        "pt": "As pretas querem tomar em c3, abrindo o ataque da dama de d8 sobre a dama branca. Falseie a ideia: o que as brancas respondem?",
+        "en": "Black wants to take on c3, opening the d8 queen's attack on the white queen. Falsify the idea: how does White reply?"
+      },
+      "options": [
+        { "pt": "Trocam as damas em d8 e ficam um pouco melhor", "en": "They trade queens on d8 and stand a little better" },
+        { "pt": "Tomam em f7 com o peão, atacando a torre de e8 e deixando a dama onde está", "en": "They take on f7 with the pawn, attacking the e8 rook and leaving the queen where it is" },
+        { "pt": "Retomam em c3 com o peão e a posição fica igual", "en": "They recapture on c3 with the pawn and the position is equal" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "[gxf7] é um lance intermediário. Se as pretas tomam a dama, o peão toma a torre de e8 e promove a cavalo com xeque, e só depois o bispo retoma a dama. O lance certo das pretas era [f6].",
+        "en": "[gxf7] is an in-between move. If Black takes the queen, the pawn takes the e8 rook and promotes to a knight with check, and only then does the bishop recapture the queen. Black's right move was [f6]."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2rqr3/pb3pk1/1p2p1Pp/4R3/8/2pQ4/PPB3PP/4R1K1 w - - 0 21",
+      "moves": ["gxf7", "Qxd3", "fxe8=N+", "Rxe8", "Bxd3"],
+      "text": {
+        "pt": "As pretas tomaram em c3 mesmo assim. Jogue a refutação até recuperar a dama.",
+        "en": "Black took on c3 anyway. Play the refutation until you win the queen back."
+      },
+      "explain": {
+        "pt": "A promoção a cavalo dá xeque e ganha o tempo de que as brancas precisavam. Uma dama em e8 não daria xeque, e as pretas salvariam a própria dama.",
+        "en": "Promoting to a knight gives check and wins the tempo White needed. A queen on e8 would not give check, and Black would save their own queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4r1k/1pp3p1/p6p/3Pp2q/3nQp2/1B3P2/PP3P1P/2KR2R1 w - - 2 22",
+      "moves": ["Rxd4", "exd4", "Bc2"],
+      "text": {
+        "pt": "O cavalo preto de d4 ameaça um garfo em e2 e a captura em b3. As brancas têm um recurso que defende e ataca ao mesmo tempo. Jogue os dois lances.",
+        "en": "The black knight on d4 threatens a fork on e2 and the capture on b3. White has a resource that defends and attacks at once. Play both moves."
+      },
+      "explain": {
+        "pt": "A qualidade elimina o cavalo, e o lance calmo [Bc2] monta a bateria na diagonal: a ameaça é mate em h7. As pretas só escapam entregando a dama.",
+        "en": "The exchange removes the knight, and the quiet move [Bc2] sets up the battery on the diagonal: the threat is mate on h7. Black escapes only by giving up the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p6p/R5p1/1B2k3/N5P1/5PK1/P2r3P/6b1 b - - 6 44",
+      "moves": ["Bxh2+", "Kh4", "Bf4", "g5", "Rh2+"],
+      "text": {
+        "pt": "Você está com as pretas e tem uma peça a menos. Ache o recurso escondido: três lances seus, e o do meio não dá xeque.",
+        "en": "You are Black and a piece down. Find the hidden resource: three moves of yours, and the middle one is not a check."
+      },
+      "explain": {
+        "pt": "[Bf4] ameaça mate em h2 e as brancas só o evitam com [g5]. Depois de [Rh2+] e [Kg4], vem [h5+]: mesmo com a captura en passant, o peão preto chega a g5 e fecha a rede de mate. Com poucas peças, um rei exposto vale mais que a peça a mais.",
+        "en": "[Bf4] threatens mate on h2 and White can only stop it with [g5]. After [Rh2+] and [Kg4] comes [h5+]: even after the en passant capture, the black pawn gets to g5 and closes the mating net. With few pieces left, an exposed king matters more than the extra piece."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r1k2/ppp1qp2/2n3p1/2b1p1n1/8/2P4P/PPQNNPP1/R3K2R b KQ - 4 18",
+      "moves": ["Bxf2+", "Kxf2", "Rxd2", "Qxd2", "Ne4+", "Ke1", "Nxd2"],
+      "text": {
+        "pt": "As pretas jogam e ganham. O rei branco ainda está no centro. Calcule os quatro lances antes de começar.",
+        "en": "Black to play and win. The white king is still in the centre. Calculate all four moves before you start."
+      },
+      "explain": {
+        "pt": "O bispo atrai o rei para f2, a torre atrai a dama para d2 e o cavalo dá o garfo em e4. Se o rei recusa o bispo e vai a f1, o avanço [e4] mantém um ataque ganhador.",
+        "en": "The bishop drags the king to f2, the rook drags the queen to d2 and the knight forks on e4. If the king declines the bishop and goes to f1, the advance [e4] keeps a winning attack."
+      }
+    }
+  ]
+}

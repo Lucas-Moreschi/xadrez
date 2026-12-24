@@ -1,0 +1,202 @@
+{
+  "id": "n1-45-sistema-londres",
+  "level": 1,
+  "order": 45,
+  "title": {
+    "pt": "O Sistema Londres",
+    "en": "The London System"
+  },
+  "summary": {
+    "pt": "Uma abertura de brancas com o mesmo desenho contra quase tudo.",
+    "en": "A White opening with the same setup against almost everything."
+  },
+  "minutes": 10,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R b KQkq - 0 1",
+      "text": {
+        "pt": "No Londres você sempre monta a mesma casa: peões em d4, e3 e c3, bispo em f4, cavalos em f3 e d2, o outro bispo em d3 e roque. O segredo é tirar o bispo para f4 antes de jogar o peão para e3. Senão ele fica preso atrás do peão.",
+        "en": "In the London you always build the same house: pawns on d4, e3 and c3, a bishop on f4, knights on f3 and d2, the other bishop on d3, and castle. The secret is to bring the bishop to f4 before playing the pawn to e3. Otherwise it gets stuck behind the pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "d4",
+        "d5",
+        "Bf4",
+        "Nf6",
+        "e3",
+        "e6",
+        "Nf3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Comece a montagem: peão d, bispo para fora, peão e, cavalo.",
+        "en": "Start the setup: d-pawn, bishop out, e-pawn, knight."
+      },
+      "explain": {
+        "pt": "O bispo já está do lado de fora da corrente de peões.",
+        "en": "The bishop is already outside the pawn chain."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqk2r/ppp2ppp/3bpn2/3p4/3P1B2/4PN2/PPP2PPP/RN1QKB1R w KQkq - 0 1",
+      "moves": [
+        "Bg3",
+        "O-O",
+        "Bd3",
+        "c5",
+        "c3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "As pretas oferecem a troca de bispos. Recue, desenvolva o outro bispo e apoie d4.",
+        "en": "Black offers a bishop trade. Step back, develop the other bishop and support d4."
+      },
+      "explain": {
+        "pt": "Se as pretas capturarem em g3, o peão h recaptura e a sua torre ganha a coluna.",
+        "en": "If Black captures on g3, the h-pawn recaptures and your rook gets the file."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbq1rk1/pp3ppp/3bpn2/2pp4/3P4/2PBPNB1/PP3PPP/RN1QK2R w KQ - 0 1",
+      "text": {
+        "pt": "Para onde aponta o bispo de d3?",
+        "en": "Where does the d3 bishop point?"
+      },
+      "options": [
+        {
+          "pt": "Para o peão de a7",
+          "en": "At the a7 pawn"
+        },
+        {
+          "pt": "Para h7, na frente do rei preto",
+          "en": "At h7, in front of the black king"
+        },
+        {
+          "pt": "Para lugar nenhum",
+          "en": "Nowhere"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "É por isso que os ataques do Londres costumam ir para cima do roque.",
+        "en": "That is why London attacks usually go against the castled king."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbq1rk1/pp3ppp/3bpn2/2pp4/3P4/2PBPNB1/PP3PPP/RN1QK2R w KQ - 0 1",
+      "solutions": [
+        "Nbd2"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Desenvolva o último cavalo para a casa típica do sistema.",
+        "en": "Develop the last knight to the system's typical square."
+      },
+      "explain": {
+        "pt": "De d2 ele defende o cavalo de f3 e prepara o avanço do peão e.",
+        "en": "From d2 it defends the f3 knight and prepares the e-pawn push."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "d4",
+        "Nf6",
+        "Bf4",
+        "g6",
+        "e3",
+        "Bg7",
+        "Nf3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "As pretas mudam a montagem. Você, não: peão d, bispo, peão e, cavalo.",
+        "en": "Black changes the setup. You do not: d-pawn, bishop, e-pawn, knight."
+      },
+      "explain": {
+        "pt": "O sistema serve contra quase qualquer resposta.",
+        "en": "The system works against almost any reply."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que o bispo sai antes do peão ir para e3?",
+        "en": "Why does the bishop come out before the pawn goes to e3?"
+      },
+      "options": [
+        {
+          "pt": "Porque o peão em e3 fecharia a diagonal dele",
+          "en": "Because the pawn on e3 would close its diagonal"
+        },
+        {
+          "pt": "Porque ele ataca f7",
+          "en": "Because it attacks f7"
+        },
+        {
+          "pt": "Porque o roque exige",
+          "en": "Because castling requires it"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "De c1 até f4 o caminho passa por d2 e e3.",
+        "en": "From c1 to f4 the path goes through d2 and e3."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnb1kbnr/pp2pppp/8/2pp4/3P1B2/2N1P3/PqP2PPP/R2QKBNR w KQkq - 0 1",
+      "solutions": [
+        "Nxd5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "As pretas foram buscar o peão de b2 com a dama. Castigue: que captura cria uma ameaça terrível em c7?",
+        "en": "Black went for the b2 pawn with the queen. Punish it: which capture creates a terrible threat on c7?"
+      },
+      "explain": {
+        "pt": "O cavalo ameaça o xeque em c7, que ataca o rei e a torre de a8, com o bispo de f4 apoiando.",
+        "en": "The knight threatens the check on c7, hitting the king and the a8 rook, backed by the f4 bishop."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a maior armadilha de jogar sempre o mesmo sistema?",
+        "en": "What is the biggest trap of always playing the same system?"
+      },
+      "options": [
+        {
+          "pt": "O sistema é proibido",
+          "en": "The system is illegal"
+        },
+        {
+          "pt": "Ele perde à força",
+          "en": "It loses by force"
+        },
+        {
+          "pt": "Jogar no automático e não ver a ameaça dele",
+          "en": "Playing on autopilot and missing their threat"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O desenho é o mesmo, mas a pergunta sobre a ameaça vale em todo lance.",
+        "en": "The setup is the same, but the question about the threat applies on every move."
+      }
+    }
+  ]
+}

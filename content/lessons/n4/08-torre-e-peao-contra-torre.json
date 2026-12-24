@@ -1,0 +1,337 @@
+{
+  "id": "n4-08-torre-e-peao-contra-torre",
+  "level": 4,
+  "order": 8,
+  "title": { "pt": "Torre e peão contra torre", "en": "Rook and pawn against rook" },
+  "summary": {
+    "pt": "O sistema completo: Philidor e Lucena, a defesa da última fileira, lado curto e lado longo, xeques frontais e os casos do peão da torre.",
+    "en": "The whole system: Philidor and Lucena, the back-rank defence, short side and long side, frontal checks and the rook pawn cases."
+  },
+  "minutes": 25,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Torre e peão contra torre é o final mais frequente do xadrez. Quase tudo depende do rei defensor. Na frente do peão, ele empata com Philidor. Cortado para longe, perde para a ponte de Lucena. Entre os dois extremos há quatro defesas que você precisa saber de cor: a última fileira, o lado curto, os xeques frontais e, contra o peão da torre, a posição de Vancura.",
+        "en": "Rook and pawn against rook is the most frequent ending in chess. Almost everything depends on the defending king. In front of the pawn, it draws with Philidor. Cut off far away, it loses to the Lucena bridge. Between the two extremes there are four defences you must know by heart: the back rank, the short side, frontal checks and, against the rook pawn, the Vancura position."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "4k3/R7/8/4PK2/8/8/8/1r6 b - - 0 1",
+      "goal": "draw",
+      "maxMoves": 15,
+      "text": {
+        "pt": "Philidor, para lembrar. Seu rei está na casa de promoção. Ponha a torre na sexta fileira para barrar o rei branco. Quando o peão avançar a e6, o rei branco perde o abrigo: desça a torre até o fundo e dê xeques por trás. Segure o empate.",
+        "en": "Philidor, as a reminder. Your king is on the queening square. Put the rook on the sixth rank to bar the white king. When the pawn advances to e6, the white king loses its shelter: drop the rook to the far end and check from behind. Hold the draw."
+      },
+      "explain": {
+        "pt": "Sexta fileira primeiro, xeques por trás depois. Se a torre sai da sexta cedo demais, o rei branco entra em f6 ou d6 com ameaça de mate e a defesa fica muito mais difícil.",
+        "en": "Sixth rank first, checks from behind later. If the rook leaves the sixth too early, the white king enters f6 or d6 with a mate threat and the defence becomes far harder."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+      "goal": "promote",
+      "maxMoves": 16,
+      "text": {
+        "pt": "Lucena, para lembrar. Seu rei está na frente do peão, preso pela torre preta. Afaste o rei preto com um xeque, leve a torre à quarta fileira e saia com o rei. Quando os xeques chegarem, a torre cobre na coluna b: é a ponte. Promova o peão.",
+        "en": "Lucena, as a reminder. Your king is in front of the pawn, boxed in by the black rook. Push the black king away with a check, bring the rook to the fourth rank and step out with the king. When the checks come, the rook blocks on the b-file: that is the bridge. Promote the pawn."
+      },
+      "explain": {
+        "pt": "A torre na quarta fileira é o que transforma os xeques em nada. Sem a ponte, o rei não consegue sair da frente do peão.",
+        "en": "The rook on the fourth rank is what turns the checks into nothing. Without the bridge, the king can never leave the front of its pawn."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "1r4k1/R7/6PK/8/8/8/8/8 w - - 0 1",
+      "arrows": ["a7g7", "g8h8"],
+      "squares": ["h8"],
+      "text": {
+        "pt": "Defesa da última fileira: rei na casa de promoção, torre passiva na oitava. Contra o peão do cavalo (b ou g) e o da torre, isso empata. Aqui, depois do xeque em g7 o rei vai para o canto, e as brancas não têm coluna à direita do peão para a torre dar a volta. Contra peão do bispo ou central a mesma defesa perde: a torre atacante passa para o outro lado e ameaça mate.",
+        "en": "The back-rank defence: king on the queening square, rook passive on the eighth. Against a knight pawn (b or g) and a rook pawn, this draws. Here, after the check on g7 the king goes to the corner, and White has no file to the right of the pawn for the rook to swing around. Against a bishop pawn or a central pawn the same defence loses: the attacking rook switches to the other side and threatens mate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "1r4k1/6R1/6PK/8/8/8/8/8 b - - 0 1",
+      "solutions": ["Kh8"],
+      "text": {
+        "pt": "Xeque em g7. Só uma casa do rei empata.",
+        "en": "Check on g7. Only one king square draws."
+      },
+      "wrong": {
+        "Kf8": {
+          "pt": "Agora o rei branco entra em h7, a torre sai da frente com xeque em f7 e o peão avança. As brancas ganham.",
+          "en": "Now the white king enters h7, the rook steps aside with a check on f7 and the pawn advances. White wins."
+        }
+      },
+      "explain": {
+        "pt": "No canto o rei fica na frente do peão. Depois de [Rh7+] ele volta a g8, e as brancas não têm como progredir: falta tabuleiro do lado direito.",
+        "en": "In the corner the king stays in front of the pawn. After [Rh7+] it returns to g8, and White cannot make progress: the board ends on the right."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "5k2/R7/5K2/5P2/8/8/8/5r2 b - - 0 1",
+      "arrows": ["f8g8", "a7a8"],
+      "squares": ["g8", "h7"],
+      "text": {
+        "pt": "Philidor falhou: o rei branco chegou à sexta e ameaça mate em a8. O rei defensor tem de sair da frente do peão. Regra: o rei vai para o lado curto do peão e a torre fica com o lado longo, de onde dá xeques laterais de longe. A torre precisa de pelo menos três colunas livres entre ela e o peão. Com o peão em f, o lado curto são as colunas g e h.",
+        "en": "Philidor has failed: the white king has reached the sixth and threatens mate on a8. The defending king must leave the front of the pawn. Rule: the king goes to the short side of the pawn and the rook keeps the long side, from where it gives side checks from a distance. The rook needs at least three empty files between itself and the pawn. With the pawn on f, the short side is the g- and h-files."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5k2/R7/5K2/5P2/8/8/8/5r2 b - - 0 1",
+      "solutions": ["Kg8"],
+      "text": {
+        "pt": "As brancas ameaçam mate em a8. Para que lado vai o rei?",
+        "en": "White threatens mate on a8. Which way does the king go?"
+      },
+      "hint": {
+        "pt": "O rei no lado curto, a torre no lado longo.",
+        "en": "King to the short side, rook to the long side."
+      },
+      "wrong": {
+        "Ke8": {
+          "pt": "É o lado longo. Depois de [Ra8+] e [Kd7] o seu rei ocupa o lado de onde a torre daria os xeques, e as brancas ganham.",
+          "en": "That is the long side. After [Ra8+] and [Kd7] your king occupies the side your rook needed for its checks, and White wins."
+        }
+      },
+      "explain": {
+        "pt": "Depois de [Ra8+] e [Kh7] a torre preta fica pronta para passar à coluna a e dar xeques de lado, na sexta e na sétima. A distância é grande demais para o rei branco se aproximar dela sem largar o peão. Empate.",
+        "en": "After [Ra8+] and [Kh7] the black rook is ready to switch to the a-file and check from the side, along the sixth and seventh ranks. The distance is too great for the white king to approach it without abandoning the pawn. Draw."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "4r3/8/6k1/8/4P3/4K3/8/5R2 w - - 0 1",
+      "arrows": ["e8e4", "f1f8"],
+      "text": {
+        "pt": "Xeques frontais. O rei defensor está cortado, mas o peão ainda não passou da quarta fileira. A torre defende pela frente, na oitava: se o rei atacante avança para apoiar o peão, leva xeque de frente e tem de voltar. Regra do cinco, para peão até a quarta: some a fileira do peão com o número de colunas entre o peão e o rei defensor. Até cinco, empate; mais que cinco, o atacante ganha. Aqui, 4 + 1 = 5. É uma regra prática, com exceções.",
+        "en": "Frontal checks. The defending king is cut off, but the pawn has not passed the fourth rank. The rook defends from the front, on the eighth: if the attacking king advances to support the pawn, it is checked from the front and must go back. The rule of five, for a pawn up to the fourth rank: add the pawn's rank to the number of files between the pawn and the defending king. Up to five, a draw; more than five, the attacker wins. Here, 4 + 1 = 5. It is a rule of thumb, with exceptions."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3r4/8/4K1k1/8/4P3/8/8/5R2 b - - 0 1",
+      "solutions": ["Re8+"],
+      "text": {
+        "pt": "O rei branco passou à frente do peão e quer jogar e5. Só um lance empata.",
+        "en": "The white king has stepped in front of its pawn and wants to play e5. Only one move draws."
+      },
+      "hint": {
+        "pt": "A torre trabalha pela frente do peão.",
+        "en": "The rook works from in front of the pawn."
+      },
+      "explain": {
+        "pt": "O xeque frontal tira o rei da frente do peão antes de e5. Depois a torre continua a incomodar o rei e o peão pela frente, e as brancas não progridem. Todos os outros lances perdem: o peão avança a e5 com o rei na frente dele.",
+        "en": "The frontal check drives the king away from the front of its pawn before e5. After that the rook keeps harassing the king and the pawn from the front, and White makes no progress. Every other move loses: the pawn advances to e5 with the king in front of it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4r3/8/7k/8/4P3/4K3/8/6R1 w - - 0 1",
+      "arrows": ["g1g8"],
+      "text": {
+        "pt": "Agora a torre branca corta o rei preto pela coluna g: há duas colunas entre o peão e o rei. As brancas jogam. O que diz a regra do cinco?",
+        "en": "Now the white rook cuts the black king off along the g-file: there are two files between the pawn and the king. White is to move. What does the rule of five say?"
+      },
+      "options": [
+        { "pt": "4 + 2 = 6: as brancas ganham", "en": "4 + 2 = 6: White wins" },
+        { "pt": "Empate: os xeques frontais sempre bastam", "en": "Draw: frontal checks are always enough" },
+        { "pt": "Empate: só conta a fileira do peão", "en": "Draw: only the pawn's rank counts" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Com o rei preto uma coluna mais longe, o rei branco tem tempo de avançar pelo lado e fugir dos xeques frontais. A tabela de finais confirma: as brancas ganham.",
+        "en": "With the black king one file further away, the white king has time to advance on the side and escape the frontal checks. The endgame tablebase confirms it: White wins."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "K7/P3k3/8/8/8/8/1r6/7R w - - 0 1",
+      "arrows": ["h1h8", "h8b8", "e7c7"],
+      "squares": ["c7"],
+      "text": {
+        "pt": "Peão da torre na sétima, rei branco preso em a8, torre preta na coluna b. As brancas só ganham se a torre delas chegar a b8 para soltar o rei antes de o rei preto chegar a c7. Se ele chega a c7, o rei branco não sai nunca mais: empate. Regra: com o rei preto cortado a quatro colunas do peão ou mais (da coluna f em diante), as brancas ganham.",
+        "en": "Rook pawn on the seventh, white king stuck on a8, black rook on the b-file. White only wins if its rook reaches b8 to free the king before the black king reaches c7. If it gets to c7, the white king never comes out: draw. Rule: with the black king cut off four files or more from the pawn (on the f-file or beyond), White wins."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "K7/P3k3/8/8/8/8/1r6/7R w - - 0 1",
+      "solutions": ["Rh8"],
+      "text": {
+        "pt": "O rei preto está na coluna e, a dois lances de c7. As brancas jogam e ganham por um tempo. Qual é o lance?",
+        "en": "The black king is on the e-file, two moves from c7. White is to move and wins by one tempo. What is the move?"
+      },
+      "hint": {
+        "pt": "A torre precisa chegar a b8. Qual é o caminho que não perde tempo?",
+        "en": "The rook must reach b8. Which route loses no time?"
+      },
+      "explain": {
+        "pt": "A torre vai a h8 e depois a b8. O rei preto chega só a d7 ou d6, o rei branco sai por b7 e foge dos xeques pela oitava fileira. Se fossem as pretas a jogar, [Kd7] e depois c7 empatavam.",
+        "en": "The rook goes to h8 and then to b8. The black king only gets to d7 or d6, the white king comes out via b7 and escapes the checks along the eighth rank. With Black to move, [Kd7] followed by c7 would draw."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "R7/6k1/P4r2/8/1K6/8/8/8 w - - 0 1",
+      "arrows": ["f6a6", "f6f4"],
+      "squares": ["g7", "h7"],
+      "text": {
+        "pt": "Vancura. Peão da torre na sexta, com a torre atacante na frente dele, em a8. A defesa: a torre preta ataca o peão de lado, pela sexta fileira, e o rei fica em g7 ou h7. A torre branca não pode sair de a8 sem largar o peão. Se o rei branco vem defender o peão, leva xeques laterais e a torre volta à sexta. Se o peão avança a a7, a torre preta vai para trás dele, na coluna a, e o rei não sai de g7 e h7.",
+        "en": "Vancura. Rook pawn on the sixth, with the attacking rook in front of it, on a8. The defence: the black rook attacks the pawn from the side, along the sixth rank, and the king stays on g7 or h7. The white rook cannot leave a8 without dropping the pawn. If the white king comes to defend the pawn, it gets side checks and the rook returns to the sixth. If the pawn advances to a7, the black rook goes behind it, on the a-file, and the king never leaves g7 and h7."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1",
+      "solutions": ["Rf5+"],
+      "text": {
+        "pt": "O rei branco defendeu o peão e a torre de a8 está livre para sair. Só um lance empata.",
+        "en": "The white king has defended the pawn and the a8 rook is free to leave. Only one move draws."
+      },
+      "hint": {
+        "pt": "Xeque lateral, e depois a torre volta à sexta fileira.",
+        "en": "A side check, and then the rook returns to the sixth rank."
+      },
+      "explain": {
+        "pt": "Depois de [Rf5+] o rei branco não tem abrigo: em b6 leva [Rf6+], e quando ele se afasta do peão a torre volta à sexta e o ataca de novo. Um lance de espera permitia à torre branca sair de a8 com ganho.",
+        "en": "After [Rf5+] the white king has no shelter: on b6 it gets [Rf6+], and when it walks away from the pawn the rook returns to the sixth and attacks it again. A waiting move would let the white rook leave a8 and win."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "3k4/7R/3P2r1/2K5/8/8/8/8 b - - 0 1",
+      "solutions": ["Rg1", "Rg2", "Rg3", "Rg4"],
+      "text": {
+        "pt": "Philidor: o peão acaba de avançar a d6. Para onde vai a torre?",
+        "en": "Philidor: the pawn has just advanced to d6. Where does the rook go?"
+      },
+      "explain": {
+        "pt": "Para longe, por trás. Com o peão em d6 o rei branco não tem mais onde se esconder dos xeques na coluna.",
+        "en": "Far away, behind. With the pawn on d6 the white king has nowhere left to hide from checks along the file."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "1k4r1/1R6/KP6/8/8/8/8/8 b - - 0 1",
+      "solutions": ["Ka8"],
+      "text": {
+        "pt": "Defesa da última fileira contra o peão b. Xeque em b7: para onde vai o rei?",
+        "en": "The back-rank defence against the b-pawn. Check on b7: where does the king go?"
+      },
+      "explain": {
+        "pt": "Para o canto, na frente do peão. Em c8 o rei branco entraria em a7 e o peão passava.",
+        "en": "To the corner, in front of the pawn. On c8 the white king would enter a7 and the pawn would get through."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "1r4k1/R7/5PK1/8/8/8/8/8 b - - 0 1",
+      "text": {
+        "pt": "A mesma defesa passiva na última fileira, agora contra o peão f. As pretas jogam. Qual é o resultado?",
+        "en": "The same passive back-rank defence, now against the f-pawn. Black is to move. What is the result?"
+      },
+      "options": [
+        { "pt": "Empate, como contra o peão g", "en": "Draw, as against the g-pawn" },
+        { "pt": "As brancas ganham: a torre dá xeque em g7 e passa a h7", "en": "White wins: the rook checks on g7 and switches to h7" },
+        { "pt": "Empate, se a torre preta ficar em b8", "en": "Draw, if the black rook stays on b8" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Contra o peão do bispo existe uma coluna a mais do outro lado. A torre branca a usa para ameaçar mate em h8, e a defesa passiva desaba.",
+        "en": "Against a bishop pawn there is one more file on the other side. The white rook uses it to threaten mate on h8, and the passive defence collapses."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2k5/7R/2K5/2P5/8/8/8/2r5 b - - 0 1",
+      "solutions": ["Kb8"],
+      "text": {
+        "pt": "As brancas ameaçam mate em h8. Para que lado vai o rei?",
+        "en": "White threatens mate on h8. Which way does the king go?"
+      },
+      "explain": {
+        "pt": "Para o lado curto, que com o peão c são as colunas a e b. A torre fica com o lado longo para os xeques laterais.",
+        "en": "To the short side, which with a c-pawn is the a- and b-files. The rook keeps the long side for its side checks."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4r3/8/7k/8/8/4P3/4K3/6R1 w - - 0 1",
+      "text": {
+        "pt": "Peão na terceira fileira, duas colunas entre o peão e o rei preto, torre preta na frente. O que diz a regra do cinco?",
+        "en": "Pawn on the third rank, two files between the pawn and the black king, black rook in front. What does the rule of five say?"
+      },
+      "options": [
+        { "pt": "3 + 2 = 5: empate com xeques frontais", "en": "3 + 2 = 5: a draw with frontal checks" },
+        { "pt": "As brancas ganham: duas colunas de corte sempre bastam", "en": "White wins: a two-file cut is always enough" },
+        { "pt": "As brancas ganham: o peão ainda tem o lance duplo", "en": "White wins: the pawn still has its double step" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Quanto mais atrás o peão, mais longe o rei defensor precisa estar cortado. A soma dá cinco e a posição é empate.",
+        "en": "The further back the pawn, the further away the defending king must be cut off. The sum is five and the position is a draw."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "7R/1k6/2r4P/6K1/8/8/8/8 b - - 0 1",
+      "solutions": ["Rc5+"],
+      "text": {
+        "pt": "Vancura com o peão h. O rei branco acaba de defender o peão. Só um lance empata.",
+        "en": "Vancura with the h-pawn. The white king has just defended the pawn. Only one move draws."
+      },
+      "explain": {
+        "pt": "Xeque lateral na hora. Quando o rei se afastar do peão, a torre volta à sexta fileira.",
+        "en": "A side check at once. When the king walks away from the pawn, the rook returns to the sixth rank."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "R7/P5k1/8/8/8/4K3/8/r7 b - - 0 1",
+      "squares": ["g7", "h7"],
+      "text": {
+        "pt": "O peão chegou a a7 e a torre branca está presa em a8. Onde o rei preto precisa ficar?",
+        "en": "The pawn has reached a7 and the white rook is stuck on a8. Where must the black king stay?"
+      },
+      "options": [
+        { "pt": "No centro, perto do peão, por exemplo em e7", "en": "In the centre, near the pawn, for example on e7" },
+        { "pt": "Em f7 ou f6, para ajudar a torre", "en": "On f7 or f6, to help the rook" },
+        { "pt": "Em g7 ou h7, e em nenhuma outra casa", "en": "On g7 or h7, and nowhere else" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Em qualquer outra casa da sétima a torre branca dá xeque ou vai a h8 e, depois da captura em a7, ganha a torre com xeque na sétima. Em g7 e h7 o rei está fora desse truque.",
+        "en": "On any other square of the seventh the white rook checks or goes to h8 and, after the capture on a7, wins the rook with a check on the seventh. On g7 and h7 the king is out of reach of that trick."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "K7/P4k2/8/8/8/8/1r6/4R3 w - - 0 1",
+      "text": {
+        "pt": "Peão em a7, rei branco em a8, rei preto cortado na coluna f. As brancas jogam. Qual é o resultado?",
+        "en": "Pawn on a7, white king on a8, black king cut off on the f-file. White is to move. What is the result?"
+      },
+      "options": [
+        { "pt": "Empate: o rei branco nunca sai de a8", "en": "Draw: the white king never gets out of a8" },
+        { "pt": "As brancas ganham: a torre chega a b8 antes de o rei preto chegar a c7", "en": "White wins: the rook reaches b8 before the black king reaches c7" },
+        { "pt": "As pretas ganham o peão", "en": "Black wins the pawn" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Quatro colunas de corte bastam. A torre vai à coluna c, depois a c8 e b8, e o rei branco sai.",
+        "en": "A four-file cut is enough. The rook goes to the c-file, then to c8 and b8, and the white king comes out."
+      }
+    }
+  ]
+}

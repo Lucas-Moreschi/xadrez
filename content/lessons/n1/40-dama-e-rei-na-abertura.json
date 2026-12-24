@@ -1,0 +1,180 @@
+{
+  "id": "n1-40-dama-e-rei-na-abertura",
+  "level": 1,
+  "order": 40,
+  "title": {
+    "pt": "Dama e rei na mesma linha",
+    "en": "Queen and king on the same line"
+  },
+  "summary": {
+    "pt": "Na abertura, a dama que sai cedo cai em cravadas e garfos perto do próprio rei.",
+    "en": "In the opening, a queen that comes out early falls to pins and forks near her own king."
+  },
+  "minutes": 8,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Muita partida de blitz acaba antes do lance 12 porque a dama foi passear. O perigo é ela parar numa linha onde também está o rei. Quando a dama adversária sair, trace a linha entre ela e o rei e veja se alguma peça sua entra ali.",
+        "en": "Many blitz games end before move 12 because the queen went for a walk. The danger is stopping on a line that also holds her king. When the enemy queen comes out, draw the line between her and the king and see whether a piece of yours can enter it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbq1rk1/1p2bppp/p2p4/8/4PQ2/1NN5/PPP3PP/2KR1B1R b - - 0 12",
+      "moves": [
+        "Bg5",
+        "Qxg5",
+        "Qxg5+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca está em f4 e o rei em c1. Que diagonal é essa?",
+        "en": "You play Black. The white queen is on f4 and the king on c1. Which diagonal is that?"
+      },
+      "explain": {
+        "pt": "O bispo crava a dama, e a sua dama o defende. Uma peça por uma dama.",
+        "en": "The bishop pins the queen, and your queen defends it. A piece for a queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqk1nr/pp2b1pp/4p3/3pPp2/2pP1P2/2P3QN/PP2B1PP/RNB1K2R b KQkq - 1 9",
+      "moves": [
+        "Bh4",
+        "Qxh4",
+        "Qxh4+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O peão f saiu de f2. Dama em g3, rei em e1.",
+        "en": "You play Black. The f-pawn left f2. Queen on g3, king on e1."
+      },
+      "explain": {
+        "pt": "Sem o peão em f2, a diagonal h4-e1 está aberta.",
+        "en": "Without the pawn on f2, the h4-e1 diagonal is open."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b1k2r/pp1n1ppp/8/q1bQ4/5B2/2P2N2/PP3PPP/R3KB1R b KQkq - 0 10",
+      "moves": [
+        "Bxf2+",
+        "Kxf2",
+        "Qxd5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O seu bispo de c5 está entre as duas damas. Tire-o com xeque.",
+        "en": "You play Black. Your c5 bishop stands between the two queens. Move it with check."
+      },
+      "explain": {
+        "pt": "O rei teve que cuidar do xeque, e a sua dama capturou a outra.",
+        "en": "The king had to deal with the check, and your queen took the other one."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Seu adversário tirou a dama no lance 3. Qual é a melhor atitude?",
+        "en": "Your opponent brought out the queen on move 3. What is the best approach?"
+      },
+      "options": [
+        {
+          "pt": "Tirar a sua também",
+          "en": "Bring yours out too"
+        },
+        {
+          "pt": "Desenvolver peças que a ataquem, sem inventar",
+          "en": "Develop pieces that attack her, nothing fancy"
+        },
+        {
+          "pt": "Correr atrás dela com os peões",
+          "en": "Chase her with pawns"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cada ataque à dama com uma peça nova é um lance de graça para você.",
+        "en": "Every attack on the queen with a new piece is a free move for you."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqk2r/ppp1bppp/3pp3/8/3PPQ2/2N5/PPP2PPP/2KR1BNR b kq - 2 7",
+      "moves": [
+        "Bg5",
+        "Qxg5",
+        "Qxg5+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. As brancas rocaram grande e puseram a dama em f4.",
+        "en": "You play Black. White castled long and put the queen on f4."
+      },
+      "explain": {
+        "pt": "É a mesma diagonal, de g5 até c1.",
+        "en": "It is the same diagonal, from g5 to c1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3kb1r/1b1ppppp/p3qn2/1ppN4/3nP3/3P1Q2/PP2BPPP/R1B1K1NR w KQkq - 3 12",
+      "moves": [
+        "Nc7+",
+        "Kd8",
+        "Nxe6+"
+      ],
+      "text": {
+        "pt": "Rei em e8, dama em e6. Que peça ataca as duas casas?",
+        "en": "King on e8, queen on e6. Which piece attacks both squares?"
+      },
+      "explain": {
+        "pt": "Em c7 o cavalo ataca e8 e e6 e, de quebra, a8.",
+        "en": "On c7 the knight attacks e8 and e6 and, as a bonus, a8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkb1Q/pppp1p1p/8/8/4n3/5P2/PPPP3P/RNB1KBNR b KQq - 0 8",
+      "moves": [
+        "Qh4+",
+        "Kd1",
+        "Nf2+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca foi buscar a torre em h8 e deixou o rei sozinho.",
+        "en": "You play Black. The white queen went for the h8 rook and left her king alone."
+      },
+      "explain": {
+        "pt": "Com o rei em d1, o cavalo em f2 ataca o rei e a torre de h1.",
+        "en": "With the king on d1, the knight on f2 attacks the king and the h1 rook."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Antes de tirar a dama na abertura, o que conferir?",
+        "en": "Before moving your queen out in the opening, what should you check?"
+      },
+      "options": [
+        {
+          "pt": "Se ela fica bonita no centro",
+          "en": "Whether she looks good in the center"
+        },
+        {
+          "pt": "Se dá para capturar um peão da torre",
+          "en": "Whether she can take a rook pawn"
+        },
+        {
+          "pt": "Se alguma peça dele a ataca ou a crava no rei",
+          "en": "Whether an enemy piece can attack her or pin her to the king"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Um minuto de cuidado aqui vale uma partida.",
+        "en": "A moment of care here is worth a game."
+      }
+    }
+  ]
+}

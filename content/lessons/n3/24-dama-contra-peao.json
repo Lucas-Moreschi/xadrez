@@ -1,0 +1,214 @@
+{
+  "id": "n3-24-dama-contra-peao",
+  "level": 3,
+  "order": 24,
+  "title": {
+    "pt": "Dama contra peão na sétima",
+    "en": "Queen against a pawn on the seventh"
+  },
+  "summary": {
+    "pt": "A dama ganha quase sempre, com um método simples. As exceções são quatro colunas, e valem meio ponto.",
+    "en": "The queen almost always wins, with a simple method. The exceptions are four files, and they are worth half a point."
+  },
+  "minutes": 11,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/1K6/8/8/7Q/8/3pk3/8",
+      "squares": [
+        "d1"
+      ],
+      "text": {
+        "pt": "As pretas vão promover. O método: dê xeques e cravadas até o rei preto ser obrigado a ficar na frente do próprio peão. Nesse momento o peão não anda, e o seu rei dá um passo. Repita até o seu rei chegar.",
+        "en": "Black is about to promote. The method: give checks and pins until the black king has to stand in front of its own pawn. At that moment the pawn cannot move, and your king takes a step. Repeat until your king arrives."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1K6/8/8/7Q/8/3pk3/8 w - - 0 1",
+      "moves": [
+        "Qe4+",
+        "Kf2",
+        "Qd3",
+        "Ke1",
+        "Qe3+",
+        "Kd1",
+        "Kc6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Faça o método uma vez: aproxime a dama e ganhe um lance de rei.",
+        "en": "Run the method once: bring the queen closer and win one king move."
+      },
+      "explain": {
+        "pt": "O rei preto entrou em d1 e tapou o peão. O seu rei avançou de graça.",
+        "en": "The black king entered d1 and blocked the pawn. Your king advanced for free."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/1K6/8/8/7Q/8/3pk3/8 w - - 0 1",
+      "goal": "mate",
+      "maxMoves": 35,
+      "text": {
+        "pt": "Agora ganhe do motor até o mate.",
+        "en": "Now beat the engine all the way to mate."
+      },
+      "explain": {
+        "pt": "Dama aproxima, rei preto entope o peão, rei branco anda.",
+        "en": "The queen comes closer, the black king blocks the pawn, the white king walks."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/2K5/8/8/8/1Q6/p7/1k6",
+      "squares": [
+        "a1"
+      ],
+      "text": {
+        "pt": "Com peão na coluna a, o truque falha: quando o rei preto vai para a1, ele fica sem lances. Se você gastar um lance com o seu rei, é afogado. A coluna h funciona igual. Só dá para ganhar se o seu rei já estiver perto.",
+        "en": "With a pawn on the a-file the trick fails: when the black king goes to a1, it has no moves. If you spend a move with your king, it is stalemate. The h-file works the same way. You can only win if your king is already close."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/2K5/8/8/8/1Q6/2p5/1k6 b - - 0 1",
+      "text": {
+        "pt": "Peão na coluna c e xeque da dama. Qual é a defesa das pretas?",
+        "en": "Pawn on the c-file and a queen check. What is Black's defense?"
+      },
+      "options": [
+        {
+          "pt": "[Kc1], na frente do peão",
+          "en": "[Kc1], in front of the pawn"
+        },
+        {
+          "pt": "[Ka1]: se a dama tomar o peão, é afogado",
+          "en": "[Ka1]: if the queen takes the pawn, it is stalemate"
+        },
+        {
+          "pt": "Não há defesa",
+          "en": "There is no defense"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O peão do bispo também empata, por causa do afogado no canto.",
+        "en": "The bishop's pawn also draws, because of stalemate in the corner."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/pppppppp/8",
+      "answer": [
+        "a2",
+        "c2",
+        "f2",
+        "h2"
+      ],
+      "text": {
+        "pt": "O rei branco está longe. Marque os peões que garantem o empate contra a dama.",
+        "en": "The white king is far away. Mark the pawns that guarantee a draw against the queen."
+      },
+      "explain": {
+        "pt": "Colunas a, c, f e h empatam. Colunas b, d, e e g perdem.",
+        "en": "The a, c, f and h files draw. The b, d, e and g files lose."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Dama contra peão na sétima, coluna d, seu rei longe. Resultado com jogo correto?",
+        "en": "Queen against a pawn on the seventh, d-file, your king far away. Result with correct play?"
+      },
+      "options": [
+        {
+          "pt": "Empate",
+          "en": "Draw"
+        },
+        {
+          "pt": "A dama ganha",
+          "en": "The queen wins"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "No centro, o rei preto é obrigado a tapar o próprio peão.",
+        "en": "In the center, the black king is forced to block its own pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Mesma situação, peão na coluna h. Resultado?",
+        "en": "Same situation, pawn on the h-file. Result?"
+      },
+      "options": [
+        {
+          "pt": "Empate, por afogado",
+          "en": "Draw, by stalemate"
+        },
+        {
+          "pt": "A dama ganha",
+          "en": "The queen wins"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O rei em h1 fica sem lances quando a dama controla a coluna g.",
+        "en": "The king on h1 has no moves when the queen controls the g-file."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1K6/8/8/7Q/8/4pk2/8 w - - 0 1",
+      "moves": [
+        "Qf4+",
+        "Kg2",
+        "Qe3",
+        "Kf1",
+        "Qf3+",
+        "Ke1",
+        "Kc6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Faça o método contra o peão e.",
+        "en": "Run the method against the e-pawn."
+      },
+      "explain": {
+        "pt": "A dama se aproxima com xeque e cravada, e o rei branco ganha um passo.",
+        "en": "The queen approaches with checks and a pin, and the white king gains a step."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Numa corrida de peões, você promove primeiro e o dele chega à sétima. O que conferir antes de entrar na linha?",
+        "en": "In a pawn race, you promote first and theirs reaches the seventh. What should you check before going into the line?"
+      },
+      "options": [
+        {
+          "pt": "Em que coluna está o peão dele e onde está o seu rei",
+          "en": "Which file their pawn is on and where your king is"
+        },
+        {
+          "pt": "Quantos peões foram trocados",
+          "en": "How many pawns were traded"
+        },
+        {
+          "pt": "A cor da casa de promoção",
+          "en": "The color of the promotion square"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A coluna diz se a dama ganha. A distância do rei diz se há exceção.",
+        "en": "The file tells you whether the queen wins. The king's distance tells you if there is an exception."
+      }
+    }
+  ]
+}

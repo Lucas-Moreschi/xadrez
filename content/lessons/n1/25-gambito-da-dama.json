@@ -1,0 +1,223 @@
+{
+  "id": "n1-25-gambito-da-dama",
+  "level": 1,
+  "order": 25,
+  "title": {
+    "pt": "O Gambito da Dama, por ideias",
+    "en": "The Queen's Gambit, by ideas"
+  },
+  "summary": {
+    "pt": "Para quem prefere 1.d4: ofereça o peão c para ganhar o centro. E veja por que as pretas não conseguem ficar com ele.",
+    "en": "For 1.d4 players: offer the c-pawn to win the center. And see why Black cannot keep it."
+  },
+  "minutes": 9,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "d4",
+        "d5",
+        "c4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue o Gambito da Dama: peão da dama ao centro e o peão c atacando d5.",
+        "en": "Play the Queen's Gambit: queen's pawn to the center and the c-pawn attacking d5."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "arrows": [
+        "c4d5"
+      ],
+      "text": {
+        "pt": "O peão de c4 ataca d5. Se as pretas capturam, deixam o centro e você avança o peão e. Se defendem, você continua a pressão com cavalos e bispo. Apesar do nome, quase não é gambito: o peão de c4 volta para as suas mãos sem esforço.",
+        "en": "The pawn on c4 attacks d5. If Black captures, they give up the center and you push the e-pawn. If they defend, you keep up the pressure with knights and bishop. Despite the name it is hardly a gambit: the c4 pawn comes back to you with no effort."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/p1p1pppp/8/1p6/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq - 0 4",
+      "moves": [
+        "a4",
+        "c6",
+        "axb5",
+        "cxb5",
+        "Qf3"
+      ],
+      "verify": "none",
+      "hint": {
+        "pt": "Ataque b5, capture, e depois leve a dama para a diagonal de a8.",
+        "en": "Attack b5, capture, and then bring the queen to the a8 diagonal."
+      },
+      "text": {
+        "pt": "As pretas se agarraram ao peão com b5. Quebre a corrente com o peão a e veja o que acontece com a grande diagonal.",
+        "en": "Black clung to the pawn with b5. Break the chain with the a-pawn and see what happens to the long diagonal."
+      },
+      "explain": {
+        "pt": "A dama ataca a torre de a8, e nada consegue bloquear sem perder material. Por isso não vale a pena segurar o peão de c4.",
+        "en": "The queen attacks the rook on a8, and nothing can block without losing material. That is why holding on to the c4 pawn is not worth it."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 1 4",
+      "arrows": [
+        "g5f6",
+        "c3d5"
+      ],
+      "text": {
+        "pt": "Quando as pretas defendem com e6, o plano é natural: cavalo em c3 atacando d5, bispo em g5 cravando o cavalo de f6, que defende d5. Depois e3, bispo em d3, cavalo em f3 e roque. O bispo sai antes de e3, para não ficar preso atrás do peão.",
+        "en": "When Black defends with e6, the plan is natural: knight to c3 attacking d5, bishop to g5 pinning the f6 knight, which defends d5. Then e3, bishop to d3, knight to f3 and castling. The bishop comes out before e3, so it does not get stuck behind the pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "moves": [
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "Be7",
+        "e3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Monte a posição: cavalo, bispo para fora, e só então o peão e.",
+        "en": "Set up the position: knight, bishop out, and only then the e-pawn."
+      },
+      "explain": {
+        "pt": "O bispo de casas escuras ficou ativo. Se o peão e andasse antes, ele ficaria trancado em c1.",
+        "en": "The dark-squared bishop is active. If the e-pawn had moved first, it would be locked in on c1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+      "moves": [
+        "Nxd5",
+        "Bxd8",
+        "Bb4+",
+        "Qd2",
+        "Kxd8"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Agora de pretas. As brancas capturaram em d5 achando que o cavalo de f6 estava cravado. Mostre que não estava.",
+        "en": "Now as Black. White captured on d5 thinking the f6 knight was pinned. Show that it was not."
+      },
+      "explain": {
+        "pt": "A dama se perde, mas o xeque em b4 obriga as brancas a devolverem a delas. As pretas ficam com uma peça a mais. É a armadilha do Elefante.",
+        "en": "The queen is lost, but the check on b4 forces White to give theirs back. Black ends up a piece ahead. This is the Elephant Trap."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/ppp1pppp/8/8/2pP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "text": {
+        "pt": "As pretas capturaram em c4. Qual é o plano?",
+        "en": "Black captured on c4. What is the plan?"
+      },
+      "options": [
+        {
+          "pt": "Ocupar o centro com o peão e, e recuperar c4 com o bispo",
+          "en": "Occupy the center with the e-pawn and win c4 back with the bishop"
+        },
+        {
+          "pt": "Defender o peão de d4 com a dama e esperar",
+          "en": "Defend the d4 pawn with the queen and wait"
+        },
+        {
+          "pt": "Avançar os peões da ala do rei",
+          "en": "Push the kingside pawns"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O bispo de f1 captura em c4 assim que o peão e se mover.",
+        "en": "The f1 bishop captures on c4 as soon as the e-pawn moves."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      "solutions": [
+        "Qf3"
+      ],
+      "text": {
+        "pt": "As pretas insistiram em segurar o peão. Ganhe material.",
+        "en": "Black insisted on holding the pawn. Win material."
+      },
+      "explain": {
+        "pt": "A torre de a8 não tem defesa pela diagonal aberta.",
+        "en": "The rook on a8 has no defense along the open diagonal."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que tirar o bispo de c1 antes de jogar [e3]?",
+        "en": "Why bring out the c1 bishop before playing [e3]?"
+      },
+      "options": [
+        {
+          "pt": "Porque o roque grande exige",
+          "en": "Because castling long requires it"
+        },
+        {
+          "pt": "Porque o peão em e3 fecha a diagonal dele",
+          "en": "Because a pawn on e3 closes its diagonal"
+        },
+        {
+          "pt": "Porque ele protege d4",
+          "en": "Because it protects d4"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Mesma lógica das pretas: com e6, o bispo de c8 fica difícil de desenvolver.",
+        "en": "Same logic for Black: with e6, the c8 bishop becomes hard to develop."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e6",
+        "Nc3",
+        "Nf6",
+        "Bg5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue a linha principal desde o início.",
+        "en": "Play the main line from the start."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+      "moves": [
+        "Nxd5",
+        "Bxd8",
+        "Bb4+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo parece cravado. Está mesmo?",
+        "en": "You play Black. The knight looks pinned. Is it really?"
+      },
+      "explain": {
+        "pt": "As brancas precisam bloquear em d2 com a dama, e você recupera tudo com lucro.",
+        "en": "White has to block on d2 with the queen, and you win everything back with profit."
+      }
+    }
+  ]
+}

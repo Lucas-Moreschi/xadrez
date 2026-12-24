@@ -1,0 +1,199 @@
+{
+  "id": "n1-42-xeque-perpetuo",
+  "level": 1,
+  "order": 42,
+  "title": {
+    "pt": "Xeque perpétuo: o empate que salva",
+    "en": "Perpetual check: the draw that saves you"
+  },
+  "summary": {
+    "pt": "Está perdendo? Uma sequência de xeques sem fim vale meio ponto.",
+    "en": "Losing? An endless series of checks is worth half a point."
+  },
+  "minutes": 8,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/6p1/8/7Q/8/1q6/1r6/7K w - - 0 1",
+      "text": {
+        "pt": "Xeque perpétuo é dar xeque atrás de xeque sem que o rei consiga escapar. A posição se repete três vezes e a partida empata. Se você está muito atrás no material, isso é ótimo negócio. Aqui as brancas têm uma torre a menos e o preto ameaça mate.",
+        "en": "Perpetual check means giving check after check with no escape for the king. The position repeats three times and the game is drawn. If you are far behind in material, that is a great deal. Here White is a rook down and Black threatens mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/6p1/8/7Q/8/1q6/1r6/7K w - - 0 1",
+      "moves": [
+        "Qe8+",
+        "Kh7",
+        "Qh5+"
+      ],
+      "text": {
+        "pt": "Salve a partida com xeques.",
+        "en": "Save the game with checks."
+      },
+      "explain": {
+        "pt": "O rei só vai de g8 para h7 e volta. O peão de g7 tapa a saída dele.",
+        "en": "The king only goes from g8 to h7 and back. Its own g7 pawn blocks the exit."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3Q4/5pkp/8/8/8/1q6/1r6/7K w - - 0 1",
+      "moves": [
+        "Qg5+",
+        "Kf8",
+        "Qd8+"
+      ],
+      "text": {
+        "pt": "Outro abrigo furado: falta o peão g. Dê os xeques certos.",
+        "en": "Another leaky shelter: the g-pawn is missing. Give the right checks."
+      },
+      "explain": {
+        "pt": "As casas g5 e d8 se revezam. Um xeque em d4 seria bloqueado pelo peão f.",
+        "en": "The squares g5 and d8 take turns. A check on d4 would be blocked by the f-pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quando você deve procurar o xeque perpétuo?",
+        "en": "When should you look for a perpetual check?"
+      },
+      "options": [
+        {
+          "pt": "Quando está ganhando",
+          "en": "When you are winning"
+        },
+        {
+          "pt": "Na abertura",
+          "en": "In the opening"
+        },
+        {
+          "pt": "Quando está pior e o rei adversário está exposto",
+          "en": "When you are worse and the enemy king is exposed"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "E, se é você quem está ganhando, cuide do seu rei para não dar essa chance.",
+        "en": "And if you are the one winning, look after your king so you do not allow it."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "No xeque perpétuo, o que de fato encerra a partida?",
+        "en": "In a perpetual check, what actually ends the game?"
+      },
+      "options": [
+        {
+          "pt": "O décimo xeque",
+          "en": "The tenth check"
+        },
+        {
+          "pt": "A mesma posição pela terceira vez, ou acordo",
+          "en": "The same position for the third time, or agreement"
+        },
+        {
+          "pt": "O tempo do adversário",
+          "en": "The opponent's clock"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Online, o site costuma declarar a repetição sozinho. No tabuleiro, é preciso pedir.",
+        "en": "Online, the site usually declares the repetition by itself. Over the board, you must claim it."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "7k/1R6/1Q6/8/q7/8/1P6/1K6 b - - 0 1",
+      "moves": [
+        "Qd1+",
+        "Ka2",
+        "Qa4+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. As brancas têm uma torre a mais e ameaçam mate. Salve-se.",
+        "en": "You play Black. White has an extra rook and threatens mate. Save yourself."
+      },
+      "explain": {
+        "pt": "O rei vai de b1 para a2 e volta. O peão de b2 tapa a fuga.",
+        "en": "The king goes from b1 to a2 and back. The b2 pawn blocks the escape."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "k7/6R1/6Q1/8/8/8/PKP5/4q3 b - - 0 1",
+      "moves": [
+        "Qb4+",
+        "Kc1",
+        "Qe1+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. De novo atrás no material. Ache os dois xeques.",
+        "en": "You play Black. Behind in material again. Find the two checks."
+      },
+      "explain": {
+        "pt": "As casas b4 e e1 se revezam até a posição repetir.",
+        "en": "The squares b4 and e1 take turns until the position repeats."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem uma dama a mais e o adversário começa um perpétuo. O que tentar?",
+        "en": "You are a queen up and your opponent starts a perpetual. What should you try?"
+      },
+      "options": [
+        {
+          "pt": "Bloquear um xeque com uma peça, mesmo devolvendo material",
+          "en": "Block a check with a piece, even giving some material back"
+        },
+        {
+          "pt": "Repetir para ganhar tempo",
+          "en": "Repeat to gain time"
+        },
+        {
+          "pt": "Oferecer empate",
+          "en": "Offer a draw"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Devolver um pouco e seguir ganhando é melhor que empatar.",
+        "en": "Giving a little back and still winning beats a draw."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual peça dá xeque perpétuo com mais facilidade?",
+        "en": "Which piece gives perpetual check most easily?"
+      },
+      "options": [
+        {
+          "pt": "O bispo",
+          "en": "The bishop"
+        },
+        {
+          "pt": "O peão",
+          "en": "The pawn"
+        },
+        {
+          "pt": "A dama",
+          "en": "The queen"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Ela dá xeque por linhas e diagonais, e quase sempre há o próximo.",
+        "en": "She checks along lines and diagonals, and there is almost always a next one."
+      }
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "id": "n2-46-caro-kann",
+  "level": 2,
+  "order": 46,
+  "title": {
+    "pt": "Caro-Kann: solidez de pretas",
+    "en": "Caro-Kann: solid with Black"
+  },
+  "summary": {
+    "pt": "Uma alternativa a 1...e5 que solta o bispo antes de fechar o centro.",
+    "en": "An alternative to 1...e5 that frees the bishop before closing the center."
+  },
+  "minutes": 11,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 1",
+      "text": {
+        "pt": "A Caro-Kann começa com o peão em c6 para apoiar d5. A diferença para a Francesa é o bispo de c8: aqui ele sai para f5 ou g4 antes de o peão ir para e6. Você fica com uma posição firme e poucas armadilhas para decorar.",
+        "en": "The Caro-Kann starts with the pawn on c6 to support d5. The difference from the French is the c8 bishop: here it comes out to f5 or g4 before the pawn goes to e6. You get a firm position and few traps to memorize."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "c6",
+        "d4",
+        "d5",
+        "Nc3",
+        "dxe4",
+        "Nxe4",
+        "Bf5",
+        "Ng3",
+        "Bg6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. A linha clássica. Capture em e4, tire o bispo atacando o cavalo e recue.",
+        "en": "You play Black. The classical line. Capture on e4, bring the bishop out attacking the knight, and step back."
+      },
+      "explain": {
+        "pt": "O bispo de g6 está fora da corrente de peões. Agora pode vir o peão a e6.",
+        "en": "The g6 bishop is outside the pawn chain. Now the pawn can go to e6."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pp2pppp/2p5/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e5",
+        "Bf5",
+        "Nf3",
+        "e6",
+        "Be2",
+        "c5",
+        "O-O"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Um instante de brancas: a Variante do Avanço. Ganhe espaço e desenvolva.",
+        "en": "A moment as White: the Advance Variation. Gain space and develop."
+      },
+      "explain": {
+        "pt": "As pretas atacam d4 com o peão c, como na Francesa, mas com o bispo bom na rua.",
+        "en": "Black attacks d4 with the c-pawn, as in the French, but with the good bishop out."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/pp3ppp/2p1p3/3pPb2/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 1",
+      "text": {
+        "pt": "Compare com a Francesa. Qual é a grande diferença a favor das pretas?",
+        "en": "Compare with the French. What is the big difference in Black's favor?"
+      },
+      "options": [
+        {
+          "pt": "O rei já está rocado",
+          "en": "The king is already castled"
+        },
+        {
+          "pt": "O bispo de casas claras está fora dos peões",
+          "en": "The light-squared bishop is outside the pawns"
+        },
+        {
+          "pt": "Há um peão a mais",
+          "en": "There is an extra pawn"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Na Francesa esse bispo fica preso em c8 atrás do peão de e6.",
+        "en": "In the French this bishop stays stuck on c8 behind the e6 pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pp2pppp/2p5/8/3Pp3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 1",
+      "moves": [
+        "Nxe4",
+        "Nd7",
+        "Nf3",
+        "Ngf6",
+        "Nxf6+",
+        "Nxf6",
+        "Bc4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Outra vista de brancas: as pretas trocam cavalos com calma. Recapture e desenvolva.",
+        "en": "Another view as White: Black calmly trades knights. Recapture and develop."
+      },
+      "explain": {
+        "pt": "A posição fica simples, que é o que as pretas querem.",
+        "en": "The position becomes simple, which is what Black wants."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "c6",
+        "d4",
+        "d5",
+        "e5",
+        "Bf5",
+        "Nf3",
+        "e6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. As brancas avançaram o peão e. Qual peça sai antes de o seu peão ir para e6?",
+        "en": "You play Black. White pushed the e-pawn. Which piece comes out before your pawn goes to e6?"
+      },
+      "explain": {
+        "pt": "Primeiro o bispo, depois o peão. A ordem é tudo.",
+        "en": "First the bishop, then the pawn. The order is everything."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pp2pppp/2p5/3P4/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "cxd5",
+        "Nf3",
+        "Nc6",
+        "Bd3",
+        "Nf6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Variante das Trocas: recapture com o peão e desenvolva os cavalos.",
+        "en": "You play Black. Exchange Variation: recapture with the pawn and develop your knights."
+      },
+      "explain": {
+        "pt": "Os seus cavalos atacam d4 e controlam e4.",
+        "en": "Your knights attack d4 and control e4."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rn1qkbnr/pp2pppp/2p5/5b2/3P4/6N1/PPP2PPP/R1BQKBNR b KQkq - 0 1",
+      "text": {
+        "pt": "O cavalo ataca o seu bispo de f5. Qual é o lance normal?",
+        "en": "The knight attacks your f5 bishop. What is the normal move?"
+      },
+      "options": [
+        {
+          "pt": "Bispo para g6",
+          "en": "Bishop to g6"
+        },
+        {
+          "pt": "Bispo de volta para c8",
+          "en": "Bishop back to c8"
+        },
+        {
+          "pt": "Deixar trocar",
+          "en": "Let it be traded"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Em g6 o bispo continua ativo e protege o lado do rei.",
+        "en": "On g6 the bishop stays active and guards the kingside."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Para que serve o peão em c6?",
+        "en": "What is the c6 pawn for?"
+      },
+      "options": [
+        {
+          "pt": "Atacar d4",
+          "en": "To attack d4"
+        },
+        {
+          "pt": "Abrir a dama",
+          "en": "To open the queen"
+        },
+        {
+          "pt": "Apoiar d5, para manter um peão no centro",
+          "en": "To support d5, keeping a pawn in the center"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Se as brancas capturam em d5, o peão c recaptura e o centro continua ocupado.",
+        "en": "If White captures on d5, the c-pawn recaptures and the center stays occupied."
+      }
+    }
+  ]
+}

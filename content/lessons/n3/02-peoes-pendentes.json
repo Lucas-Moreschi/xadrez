@@ -1,0 +1,351 @@
+{
+  "id": "n3-02-peoes-pendentes",
+  "level": 3,
+  "order": 2,
+  "title": {
+    "pt": "Peões pendentes",
+    "en": "Hanging pawns"
+  },
+  "summary": {
+    "pt": "Dois peões lado a lado em c e d, sem vizinhos: fortes quando avançam na hora certa, fracos quando são pressionados e bloqueados.",
+    "en": "Two pawns side by side on the c- and d-files with no neighbours: strong when they advance at the right moment, weak when pressed and blockaded."
+  },
+  "minutes": 13,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2rq1rk1/pb2bppp/1pn1pn2/8/2PP4/3B1N2/PB1NQPPP/2R2RK1 b - - 0 13",
+      "squares": [
+        "c4",
+        "d4"
+      ],
+      "text": {
+        "pt": "Peões pendentes são dois peões lado a lado, em geral em c4 e d4, sem peões amigos nas colunas b e e. Nenhum peão pode defendê-los, e eles ficam em colunas semiabertas para as torres adversárias. Por outro lado, dão espaço e controlam o centro. Eles nascem muitas vezes de um peão isolado: aqui as pretas trocaram em c4 e as brancas retomaram com o peão b.",
+        "en": "Hanging pawns are two pawns side by side, usually on c4 and d4, with no friendly pawns on the b- and e-files. No pawn can defend them, and they stand on files that are half-open for the enemy rooks. On the other hand, they give space and control the centre. They often grow out of an isolated pawn: here Black traded on c4 and White recaptured with the b-pawn."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "2rq1rk1/pb2bppp/1pn1pn2/8/2PP4/3B1N2/PB1NQPPP/2R2RK1 b - - 0 13",
+      "answer": [
+        "b5",
+        "c5",
+        "d5",
+        "e5"
+      ],
+      "text": {
+        "pt": "Toque nas quatro casas da quinta fileira que os peões pendentes controlam.",
+        "en": "Tap the four squares on the fifth rank that the hanging pawns control."
+      },
+      "explain": {
+        "pt": "Lado a lado, os dois peões tiram b5, c5, d5 e e5 das peças pretas. Essa é a força deles, e é por isso que o dono dos peões quer mantê-los na mesma fileira.",
+        "en": "Side by side, the two pawns take b5, c5, d5 and e5 away from Black's pieces. That is their strength, and it is why their owner wants to keep them on the same rank."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "2rr2k1/pbq1bppp/1pn1pn2/8/2PP4/5N2/PB1NQPPP/1BRR2K1 b - - 4 15",
+      "arrows": [
+        "d4d5",
+        "b1h7",
+        "b2f6"
+      ],
+      "text": {
+        "pt": "O lado dinâmico. Quem tem os peões pendentes joga como quem tem o peão isolado: mantém as peças, coloca as torres atrás dos peões e aponta os bispos para o rei. A grande ameaça é a ruptura [d5]: ela abre a diagonal do bispo de b2, a coluna e e a diagonal do bispo de b1 de uma vez. As pretas precisam vigiar esse avanço em todo lance.",
+        "en": "The dynamic side. The owner of the hanging pawns plays like the owner of an isolated pawn: keep the pieces, put the rooks behind the pawns and aim the bishops at the king. The big threat is the [d5] break: it opens the b2 bishop's diagonal, the e-file and the b1 bishop's diagonal all at once. Black has to watch that advance on every move."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2rr1bk1/pbq2ppp/1pn1pn2/8/2PP4/5N2/PB1NQPPP/1BRR2K1 w - - 5 16",
+      "moves": [
+        "d5",
+        "exd5",
+        "Bxf6"
+      ],
+      "text": {
+        "pt": "As pretas recuaram o bispo para f8 e tiraram um defensor do rei. Jogue a ruptura e o lance seguinte.",
+        "en": "Black retreated the bishop to f8 and took a defender away from the king. Play the break and the follow-up."
+      },
+      "hint": {
+        "pt": "Avance o peão d. Depois, o bispo de b2 ganhou uma diagonal até f6.",
+        "en": "Push the d-pawn. After that, the b2 bishop has gained a diagonal all the way to f6."
+      },
+      "explain": {
+        "pt": "Depois de [Bxf6] as pretas precisam retomar com o peão g, e a dama entra em d3 com ameaça de mate em h7. O rei preto ficou sem abrigo. Os peões pendentes fizeram o seu trabalho: abriram as linhas.",
+        "en": "After [Bxf6] Black has to recapture with the g-pawn, and the queen comes to d3 threatening mate on h7. The black king has no shelter left. The hanging pawns did their job: they opened the lines."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnr3k1/4qpp1/p3b2p/1Bpp4/8/Q3PN2/PP3PPP/2R2RK1 b - - 1 16",
+      "arrows": [
+        "c1c5",
+        "a3c5",
+        "f1d1"
+      ],
+      "squares": [
+        "c5",
+        "d5"
+      ],
+      "text": {
+        "pt": "O lado estático. Esta é a sexta partida do match Fischer contra Spassky, de 1972, e agora os peões pendentes são das pretas. As brancas tratam os peões como alvos: torre e dama pressionam c5, a outra torre vai para a coluna d, e as peças pretas ficam amarradas à defesa. Sem ataque para compensar, os peões pendentes são só duas fraquezas.",
+        "en": "The static side. This is game six of the 1972 Fischer against Spassky match, and now the hanging pawns belong to Black. White treats the pawns as targets: rook and queen press on c5, the other rook goes to the d-file, and Black's pieces are tied to defence. With no attack to compensate, hanging pawns are just two weaknesses."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2r3k1/r2nqpp1/p3b2p/2pp4/3N4/Q3P3/PP2BPPP/2R2RK1 b - - 5 18",
+      "arrows": [
+        "a3e7"
+      ],
+      "text": {
+        "pt": "Fischer acabou de colocar o cavalo em d4, atacado pelo peão de c5. Por que as pretas não podem capturá-lo?",
+        "en": "Fischer has just put the knight on d4, attacked by the c5 pawn. Why can't Black capture it?"
+      },
+      "options": [
+        {
+          "pt": "Porque o peão de e3 retoma e fica com um peão passado",
+          "en": "Because the e3 pawn recaptures and becomes a passed pawn"
+        },
+        {
+          "pt": "Porque o peão de c5 está cravado: se ele sair, a dama de a3 captura a dama em e7",
+          "en": "Because the c5 pawn is pinned: if it leaves, the queen on a3 takes the queen on e7"
+        },
+        {
+          "pt": "Porque a torre de c1 daria xeque em c8",
+          "en": "Because the c1 rook would give check on c8"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A pressão nas colunas e diagonais cria cravadas. O cavalo vai trocar o bispo de e6, que é o defensor de d5, e os peões ficam ainda mais fracos.",
+        "en": "Pressure on files and diagonals creates pins. The knight will trade off the e6 bishop, the defender of d5, and the pawns become even weaker."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "2rr2k1/pb2bppp/1q3n2/3p4/2pN4/2N3P1/PP1QPPBP/2RR2K1 w - - 0 1",
+      "squares": [
+        "d4",
+        "d5"
+      ],
+      "arrows": [
+        "g2d5",
+        "c3d5"
+      ],
+      "text": {
+        "pt": "O objetivo da pressão é provocar um avanço. Se o peão c avança para c4, a casa d4 vira um posto avançado eterno para as brancas e o peão de d5 fica atrasado, atacado na coluna e na diagonal. Se é o peão d que avança, a casa na frente do peão c fica para o bloqueio. Nos dois casos os peões perdem a mobilidade, e peões pendentes parados são alvos.",
+        "en": "The aim of the pressure is to provoke an advance. If the c-pawn goes to c4, the d4 square becomes a permanent outpost for White and the d5 pawn is left backward, attacked on the file and on the diagonal. If the d-pawn is the one that advances, the square in front of the c-pawn is free for a blockade. In both cases the pawns lose their mobility, and hanging pawns that cannot move are targets."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2q1rk1/pb1nbppp/5n2/2p5/N2p1B2/6P1/PP1NPPBP/2RQ1RK1 b - - 1 13",
+      "orientation": "w",
+      "answer": [
+        "c4",
+        "d3"
+      ],
+      "text": {
+        "pt": "As pretas avançaram o peão d até d4. Toque nas duas casas de bloqueio das brancas, uma na frente de cada peão.",
+        "en": "Black has pushed the d-pawn to d4. Tap White's two blockading squares, one in front of each pawn."
+      },
+      "explain": {
+        "pt": "As casas c4 e d3. Um cavalo ali não pode ser expulso por peões. Em c4 ele trava a dupla; em d3 ele bloqueia o peão d e ataca o peão de c5.",
+        "en": "The squares c4 and d3. A knight there cannot be driven off by pawns. On c4 it freezes the duo; on d3 it blockades the d-pawn and attacks the c5 pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2r2qk1/r2n2p1/p3p2p/2pp4/8/Q3P3/PP2BPPP/2R2RK1 w - - 0 20",
+      "text": {
+        "pt": "De volta a Fischer contra Spassky. O bispo de e6 foi trocado e as pretas retomaram com o peão f. Qual lance de peão ataca a dupla c5 e d5 pela base?",
+        "en": "Back to Fischer against Spassky. The e6 bishop was traded and Black recaptured with the f-pawn. Which pawn move strikes at the c5 and d5 duo?"
+      },
+      "options": [
+        {
+          "pt": "O avanço do peão e até e4",
+          "en": "Pushing the e-pawn to e4"
+        },
+        {
+          "pt": "O avanço do peão h até h4",
+          "en": "Pushing the h-pawn to h4"
+        },
+        {
+          "pt": "O avanço do peão a até a4",
+          "en": "Pushing the a-pawn to a4"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Fischer jogou [e4]. Se as pretas capturam, sobram peões isolados em c5, e6 e e4. Se avançam o peão d, os peões ficam bloqueados em casas pretas e o bispo branco domina as casas brancas. Spassky avançou e perdeu a partida.",
+        "en": "Fischer played [e4]. If Black captures, isolated pawns are left on c5, e6 and e4. If the d-pawn advances, the pawns are blockaded on dark squares and White's bishop rules the light squares. Spassky advanced and lost the game."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem os peões pendentes. Quando deve avançar um deles?",
+        "en": "You have the hanging pawns. When should you advance one of them?"
+      },
+      "options": [
+        {
+          "pt": "Assim que ele for atacado, para sair da pressão",
+          "en": "As soon as it is attacked, to escape the pressure"
+        },
+        {
+          "pt": "Nunca: eles só servem lado a lado",
+          "en": "Never: they are only useful side by side"
+        },
+        {
+          "pt": "Só quando o avanço traz algo concreto: abre linhas para um ataque ou cria um peão passado forte",
+          "en": "Only when the advance achieves something concrete: it opens lines for an attack or creates a strong passed pawn"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Avançar por medo entrega uma casa de bloqueio. Avançar com cálculo, como na ruptura em d5, decide partidas. Entre uma coisa e outra, defenda os peões com peças e mantenha-os lado a lado.",
+        "en": "Advancing out of fear hands over a blockading square. Advancing with calculation, as in the d5 break, decides games. Until then, defend the pawns with pieces and keep them side by side."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "rn1q1rk1/p4pp1/2b2b1p/3p4/2p5/2N1PN2/PPQ1BPPP/R2R2K1 b - - 1 15",
+      "orientation": "w",
+      "answer": [
+        "d4"
+      ],
+      "text": {
+        "pt": "As pretas avançaram o peão c até c4. Toque na casa que virou posto avançado permanente para um cavalo branco.",
+        "en": "Black has pushed the c-pawn to c4. Tap the square that became a permanent outpost for a white knight."
+      },
+      "explain": {
+        "pt": "A casa d4. Nenhum peão preto pode mais atacá-la, e o peão de d5, atrás dela, ficou atrasado na coluna aberta.",
+        "en": "The d4 square. No black pawn can attack it any more, and the d5 pawn behind it is now backward on the open file."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2rq1rk1/pb2bppp/1p2pn2/n7/2PP4/3B1N2/PB1NQPPP/2R1R1K1 w - - 1 14",
+      "solutions": [
+        "d5"
+      ],
+      "text": {
+        "pt": "O cavalo preto foi para a5 atacar c4 e largou o centro. Qual é o melhor lance das brancas?",
+        "en": "Black's knight went to a5 to attack c4 and let go of the centre. What is White's best move?"
+      },
+      "hint": {
+        "pt": "Quantas peças pretas controlam d5 agora? E o que acontece na coluna e se ela abrir?",
+        "en": "How many black pieces control d5 now? And what happens on the e-file if it opens?"
+      },
+      "explain": {
+        "pt": "A ruptura [d5] não pode ser capturada: depois de [exd5] a coluna e abre e [Qxe7] ganha o bispo, atacado duas vezes e defendido uma. O peão segue vivo, o bispo de b2 ganhou a diagonal e o cavalo de a5 ficou fora do jogo.",
+        "en": "The [d5] break cannot be captured: after [exd5] the e-file opens and [Qxe7] wins the bishop, attacked twice and defended once. The pawn lives on, the b2 bishop has gained its diagonal and the a5 knight is out of play."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r2q1rk1/pb1nbppp/5n2/2pp4/5B2/2N2NP1/PP2PPBP/2RQ1RK1 w - - 0 12",
+      "arrows": [
+        "g2d5",
+        "c1c5"
+      ],
+      "text": {
+        "pt": "Índia da Dama: as pretas têm os peões pendentes. Qual plano combina com a posição das brancas?",
+        "en": "Queen's Indian: Black has the hanging pawns. Which plan fits White's position?"
+      },
+      "options": [
+        {
+          "pt": "Atacar na ala do rei com h4 e h5",
+          "en": "Attack on the kingside with h4 and h5"
+        },
+        {
+          "pt": "Pressionar c5 e d5 com torres e peças menores até provocar um avanço, e então bloquear",
+          "en": "Press on c5 and d5 with rooks and minor pieces until one of them advances, then blockade"
+        },
+        {
+          "pt": "Fechar o centro com e3 e esperar",
+          "en": "Close the centre with e3 and wait"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Os peões são alvos nas colunas c e d e na diagonal do bispo de g2. A pressão obriga as pretas a defender ou a avançar, e cada avanço entrega uma casa de bloqueio.",
+        "en": "The pawns are targets on the c- and d-files and on the g2 bishop's diagonal. The pressure forces Black to defend or to advance, and each advance hands over a blockading square."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2r2rk1/pbq1bppp/1pn1pn2/8/2PP4/3B1N2/PB1NQPPP/2R2RK1 w - - 1 14",
+      "text": {
+        "pt": "Você joga de brancas, com os peões pendentes. Em geral, você quer trocar peças?",
+        "en": "You are White, with the hanging pawns. In general, do you want to trade pieces?"
+      },
+      "options": [
+        {
+          "pt": "Sim: com menos peças os peões ficam mais fáceis de defender",
+          "en": "Yes: with fewer pieces the pawns are easier to defend"
+        },
+        {
+          "pt": "Não: as peças dão força à ruptura e ao ataque; sem elas os peões viram alvos",
+          "en": "No: the pieces give power to the break and the attack; without them the pawns become targets"
+        },
+        {
+          "pt": "Tanto faz, a estrutura não muda",
+          "en": "It makes no difference, the structure stays the same"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A compensação pela fraqueza é dinâmica: espaço e peças ativas. Cada troca tira dinamismo e aproxima um final em que os peões só dão trabalho.",
+        "en": "The compensation for the weakness is dynamic: space and active pieces. Each trade removes dynamism and brings closer an endgame in which the pawns are only a burden."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "2rr2k1/pb2bppp/1q3n2/3p4/2pN4/2N3P1/PP1QPPBP/2RR2K1 b - - 0 1",
+      "orientation": "w",
+      "answer": [
+        "d5"
+      ],
+      "text": {
+        "pt": "O peão c das pretas já avançou. Toque no peão preto que ficou atrasado e virou o alvo das brancas.",
+        "en": "Black's c-pawn has already advanced. Tap the black pawn that was left backward and became White's target."
+      },
+      "explain": {
+        "pt": "O peão de d5 não pode mais ser defendido por outro peão nem avançar, porque d4 está bloqueada. Bispo, cavalo e torre já olham para ele.",
+        "en": "The d5 pawn can no longer be defended by another pawn or advance, because d4 is blockaded. Bishop, knight and rook are already looking at it."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que os peões pendentes valem mais lado a lado?",
+        "en": "Why are hanging pawns worth more side by side?"
+      },
+      "options": [
+        {
+          "pt": "Porque assim um defende o outro",
+          "en": "Because that way one defends the other"
+        },
+        {
+          "pt": "Porque juntos controlam quatro casas à frente e nenhum dos dois fica atrasado",
+          "en": "Because together they control four squares ahead and neither of them is backward"
+        },
+        {
+          "pt": "Porque assim não podem ser atacados por torres",
+          "en": "Because that way rooks cannot attack them"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Lado a lado, um não defende o outro, mas os dois tiram casas do adversário. Quando um avança, aparece uma casa de bloqueio e o outro fica atrasado.",
+        "en": "Side by side, neither defends the other, but both take squares from the opponent. When one advances, a blockading square appears and the other is left backward."
+      }
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "id": "n3-18-atrair-o-rei",
+  "level": 3,
+  "order": 18,
+  "title": {
+    "pt": "Atrair o rei para fora",
+    "en": "Luring the king out"
+  },
+  "summary": {
+    "pt": "Um sacrifício que obriga o rei a capturar muda a casa dele, e com isso o ataque ganha um tempo.",
+    "en": "A sacrifice that forces the king to capture changes its square, and that gains a tempo for the attack."
+  },
+  "minutes": 12,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/5p1p/5BpQ/8/8/3R4/6PP/6K1",
+      "arrows": [
+        "h6h7",
+        "d3h3",
+        "h3h8"
+      ],
+      "text": {
+        "pt": "O bispo domina g7 e h8, mas o rei não está ao alcance da torre. A ideia é entregar a dama em h7: o rei captura, a torre dá xeque em h3 e depois mate em h8. Atração é isto: pagar caro para pôr o rei na casa errada, sempre com xeques do começo ao fim.",
+        "en": "The bishop dominates g7 and h8, but the king is out of the rook's reach. The idea is to give the queen on h7: the king captures, the rook checks on h3 and then mates on h8. That is attraction: paying a high price to put the king on the wrong square, with checks from start to finish."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r2n1k1/3q1p1p/2p1pBpQ/p3P3/p1PP4/3R4/6PP/6K1 w - - 0 1",
+      "moves": [
+        "Qxh7+",
+        "Kxh7",
+        "Rh3+",
+        "Kg8",
+        "Rh8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Agora na partida completa.",
+        "en": "Now in the full position."
+      },
+      "explain": {
+        "pt": "Todos os lances pretos eram forçados.",
+        "en": "Every Black move was forced."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1k1rr3/ppR5/4q3/Q2p4/3P2b1/1P4Pp/P6P/2R3K1 w - - 0 1",
+      "moves": [
+        "Rxb7+",
+        "Kxb7",
+        "Rc7+",
+        "Kb8",
+        "Qxa7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "A sua dama vê a7. Traga o rei para mais perto dela.",
+        "en": "Your queen eyes a7. Bring the king closer to her."
+      },
+      "explain": {
+        "pt": "A segunda torre entrou em c7 com xeque porque o rei foi obrigado a capturar a primeira.",
+        "en": "The second rook entered c7 with check because the king was forced to take the first."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r2rk1/6pp/3p4/1P6/1P2B3/2q3P1/K2Q2PP/3R1R2 b - - 0 1",
+      "moves": [
+        "Ra8+",
+        "Bxa8",
+        "Rxa8+",
+        "Kb1",
+        "Ra1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está na coluna a. Você tem duas torres.",
+        "en": "You play Black. The white king is on the a-file. You have two rooks."
+      },
+      "explain": {
+        "pt": "A primeira torre tirou o bispo da diagonal que defendia o rei.",
+        "en": "The first rook pulled the bishop off the diagonal that defended the king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2k3r1/pp3p1p/8/8/3npq2/7P/PP3P1N/R3QB1K b - - 0 1",
+      "moves": [
+        "Qxh2+",
+        "Kxh2",
+        "Nf3+",
+        "Kh1",
+        "Rg1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Torre na coluna g e cavalo a um lance de f3. Que mate é esse?",
+        "en": "You play Black. Rook on the g-file and knight one jump from f3. Which mate is that?"
+      },
+      "explain": {
+        "pt": "É o mate árabe. A dama só serviu para levar o rei até h2.",
+        "en": "It is the Arabian mate. The queen only served to bring the king to h2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3Q1bk1/pq3p2/4p1pp/1pr1P3/5P1B/2P5/P5PP/3R2K1 w - - 0 1",
+      "moves": [
+        "Qxf8+",
+        "Kxf8",
+        "Rd8+",
+        "Kg7",
+        "Bf6+",
+        "Kh7",
+        "Rh8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em quatro, todos com xeque.",
+        "en": "Mate in four, all with check."
+      },
+      "explain": {
+        "pt": "Depois de atraído, o rei foi empurrado até h7 e a torre fechou em h8.",
+        "en": "Once lured, the king was driven to h7 and the rook finished on h8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Antes de sacrificar a dama para atrair o rei, o que é indispensável conferir?",
+        "en": "Before sacrificing the queen to lure the king, what must you check?"
+      },
+      "options": [
+        {
+          "pt": "Se o sacrifício é bonito",
+          "en": "Whether the sacrifice is pretty"
+        },
+        {
+          "pt": "O que acontece se ele não capturar, e se os lances seguintes são forçados",
+          "en": "What happens if they do not capture, and whether the next moves are forced"
+        },
+        {
+          "pt": "Quantos peões você tem",
+          "en": "How many pawns you have"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Se em algum momento ele tem um lance livre, o cálculo precisa incluí-lo.",
+        "en": "If at any point they have a free move, your calculation has to include it."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "attraction"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Atração. Procure o sacrifício que força a captura.",
+        "en": "Attraction. Look for the sacrifice that forces a capture."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r4r1k/4Nppp/p5n1/1p5R/5R2/3pq1P1/PP4KP/3Q4 w - - 0 1",
+      "moves": [
+        "Rxh7+",
+        "Kxh7",
+        "Qh5#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois.",
+        "en": "Mate in two."
+      },
+      "explain": {
+        "pt": "O cavalo de e7 controla g8.",
+        "en": "The knight on e7 controls g8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1n6/2b3k1/2pq4/3p1pp1/3P3r/1Q2PB2/PPR2PP1/2R3K1 b - - 0 1",
+      "moves": [
+        "Rh1+",
+        "Kxh1",
+        "Qh2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em dois.",
+        "en": "You play Black. Mate in two."
+      },
+      "explain": {
+        "pt": "O bispo de c7 protege a dama em h2.",
+        "en": "The bishop on c7 protects the queen on h2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/1pp4R/2n3P1/4P3/3P4/P4p2/qPpQ1B2/2K5 w - - 0 1",
+      "moves": [
+        "Rh8+",
+        "Kxh8",
+        "Qh6+",
+        "Kg8",
+        "Qh7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em três.",
+        "en": "Mate in three."
+      },
+      "explain": {
+        "pt": "O peão de g6 protege a dama em h7.",
+        "en": "The g6 pawn protects the queen on h7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/1p2q2p/pb1p2p1/3P4/PP5R/2BQr1P1/7P/5R1K w - - 0 1",
+      "moves": [
+        "Qxg6+",
+        "hxg6",
+        "Rh8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois.",
+        "en": "Mate in two."
+      },
+      "explain": {
+        "pt": "O bispo de c3 protege a torre em h8 pela grande diagonal.",
+        "en": "The bishop on c3 protects the rook on h8 along the long diagonal."
+      }
+    }
+  ]
+}

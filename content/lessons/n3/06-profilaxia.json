@@ -1,0 +1,251 @@
+{
+  "id": "n3-06-profilaxia",
+  "level": 3,
+  "order": 6,
+  "title": { "pt": "Profilaxia", "en": "Prophylaxis" },
+  "summary": {
+    "pt": "Antes de seguir o seu plano, pergunte o que o adversário quer fazer. Se a ideia dele é boa, impeça primeiro.",
+    "en": "Before carrying on with your plan, ask what your opponent wants to do. If the idea is a good one, stop it first."
+  },
+  "minutes": 13,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Profilaxia é jogar contra o plano do adversário antes que ele aconteça. O método é uma pergunta, feita em todo lance: o que o meu adversário quer jogar agora? Se a resposta for uma ideia forte, como uma cravada, uma ruptura de peão ou um salto de cavalo, você procura um lance que a impeça e que, de preferência, também ajude a sua posição. Só depois continua o seu plano.",
+        "en": "Prophylaxis means playing against your opponent's plan before it happens. The method is a question, asked on every move: what does my opponent want to play now? If the answer is a strong idea, such as a pin, a pawn break or a knight jump, you look for a move that stops it and, ideally, also helps your position. Only then do you carry on with your plan."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N2/PP1P1PPP/RNBQR1K1 w - - 1 9",
+      "arrows": ["d2d4"],
+      "text": {
+        "pt": "Ruy Lopez. As brancas prepararam o avanço do peão d até d4 para dominar o centro. Se ele for jogado já, qual é a resposta mais incômoda das pretas?",
+        "en": "Ruy Lopez. White has prepared the advance of the d-pawn to d4 to take over the centre. If it is played at once, what is Black's most annoying reply?"
+      },
+      "options": [
+        { "pt": "Trocar os peões em d4", "en": "Trading pawns on d4" },
+        { "pt": "Avançar o peão b até b4", "en": "Pushing the b-pawn to b4" },
+        { "pt": "Bispo em g4, cravando o cavalo que defende d4", "en": "Bishop to g4, pinning the knight that defends d4" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O cavalo de f3 é o principal defensor de d4. Com ele cravado, o centro fica sob pressão. Por isso o lance clássico aqui é [h3]: ele tira a casa g4 do bispo, e só no lance seguinte o peão d avança. Um lance de peão na borda, a serviço do plano no centro.",
+        "en": "The f3 knight is the main defender of d4. With it pinned, the centre comes under pressure. That is why the classic move here is [h3]: it takes the g4 square from the bishop, and the d-pawn advances only on the next move. A pawn move on the edge, in the service of the plan in the centre."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbq1rk1/1p3pbp/p2p1np1/2pP4/4P3/2N5/PP1NBPPP/R1BQK2R w KQ - 0 10",
+      "arrows": ["b7b5"],
+      "squares": ["a6"],
+      "text": {
+        "pt": "Benoni Moderna. As pretas têm três peões contra dois na ala da dama, e o último lance delas foi o peão a até a6. Ele não ameaça nada sozinho. Ele prepara o avanço do peão b, que ganharia espaço e expulsaria o cavalo de c3. Reconhecer o lance de preparação é metade da profilaxia.",
+        "en": "Modern Benoni. Black has three pawns against two on the queenside, and Black's last move was the a-pawn to a6. It threatens nothing by itself. It prepares the advance of the b-pawn, which would gain space and drive away the c3 knight. Recognising the preparatory move is half of prophylaxis."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "rnbq1rk1/1p3pbp/p2p1np1/2pP4/4P3/2N5/PP1NBPPP/R1BQK2R w KQ - 0 10",
+      "answer": ["b5"],
+      "text": {
+        "pt": "Toque na casa que o peão b das pretas quer alcançar.",
+        "en": "Tap the square Black's b-pawn wants to reach."
+      },
+      "explain": {
+        "pt": "A casa b5. Hoje ela é defendida pelo peão de a6 e atacada pelo cavalo de c3 e pelo bispo de e2. Falta um atacante para o avanço não funcionar.",
+        "en": "The b5 square. Right now it is defended by the a6 pawn and attacked by the c3 knight and the e2 bishop. One more attacker is needed for the advance not to work."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbq1rk1/1p3pbp/p2p1np1/2pP4/4P3/2N5/PP1NBPPP/R1BQK2R w KQ - 0 10",
+      "solutions": ["a4"],
+      "text": {
+        "pt": "Impeça o plano das pretas.",
+        "en": "Stop Black's plan."
+      },
+      "hint": {
+        "pt": "Um peão seu pode vigiar b5.",
+        "en": "One of your pawns can watch b5."
+      },
+      "explain": {
+        "pt": "Depois de [a4] o avanço do peão b simplesmente perde um peão. As pretas ficam sem o seu plano mais fácil, e as brancas voltam ao próprio plano no centro.",
+        "en": "After [a4] the b-pawn's advance simply loses a pawn. Black is left without the easiest plan, and White goes back to the plan in the centre."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbq1rk1/1p2bppp/p2ppn2/8/3NPP2/2N5/PPP1B1PP/R1BQ1R1K b - - 2 9",
+      "arrows": ["d8b6", "b6g1"],
+      "squares": ["h1"],
+      "text": {
+        "pt": "Profilaxia com o rei. As brancas avançaram o peão f e abriram a diagonal de a7 até g1. Com o rei em g1, uma dama preta em b6 cravaria o cavalo de d4 e criaria ameaças com ganho de tempo. O lance de rei para h1 tira o rei da diagonal antes que o problema apareça. Não ataca nada, mas todas as táticas pretas nessa diagonal deixam de existir.",
+        "en": "Prophylaxis with the king. White pushed the f-pawn and opened the diagonal from a7 to g1. With the king on g1, a black queen on b6 would pin the d4 knight and create threats with gain of time. The king move to h1 takes the king off the diagonal before the problem appears. It attacks nothing, but all of Black's tactics on that diagonal cease to exist."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnb2rk1/1p2bppp/pq1ppn2/8/3NPP2/2N2B2/PPP3PP/R1BQ1RK1 w - - 3 10",
+      "arrows": ["b6g1"],
+      "text": {
+        "pt": "Aqui as brancas não tiraram o rei da diagonal, e a dama preta chegou a b6. O que as pretas ameaçam?",
+        "en": "Here White did not take the king off the diagonal, and the black queen has arrived on b6. What is Black threatening?"
+      },
+      "options": [
+        { "pt": "Avançar o peão e até e5, atacando o cavalo cravado", "en": "Pushing the e-pawn to e5, attacking the pinned knight" },
+        { "pt": "Dar mate em g1", "en": "Mate on g1" },
+        { "pt": "Trocar as damas em b2", "en": "Trading queens on b2" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O cavalo de d4 não pode sair, porque atrás dele está o rei. Um peão que o ataca ganha a peça. Agora as brancas precisam gastar um lance com o rei ou com o bispo em e3, sob pressão. Um lance de profilaxia antes teria poupado o aperto.",
+        "en": "The d4 knight cannot move, because the king is behind it. A pawn that attacks it wins the piece. Now White has to spend a move on the king or on a bishop to e3, under pressure. One prophylactic move earlier would have avoided the trouble."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bqr1k1/1p1n1pbp/p2p1np1/2pP4/P3P3/2N5/1P1NBPPP/R1BQ1RK1 w - - 3 12",
+      "orientation": "b",
+      "answer": ["e5"],
+      "text": {
+        "pt": "A Benoni de novo, agora do lado das pretas. O plano das brancas é a ruptura do peão e, apoiada pelo peão f. As pretas colocaram a torre em e8 e o cavalo em d7 por profilaxia. Toque na casa que essas peças vigiam para segurar a ruptura.",
+        "en": "The Benoni again, now from Black's side. White's plan is the e-pawn break, supported by the f-pawn. Black put the rook on e8 and the knight on d7 as prophylaxis. Tap the square those pieces watch in order to hold the break back."
+      },
+      "explain": {
+        "pt": "A casa e5. Peão de d6, cavalo de d7, bispo de g7 e torre de e8 olham para ela. Conter a ruptura do adversário é a forma mais comum de profilaxia: você não espera o avanço, você reforça a casa antes.",
+        "en": "The e5 square. The d6 pawn, the d7 knight, the g7 bishop and the e8 rook all look at it. Restraining the opponent's break is the most common form of prophylaxis: you do not wait for the advance, you reinforce the square beforehand."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["defensiveMove"],
+      "rating": [1400, 1900],
+      "count": 4,
+      "text": {
+        "pt": "Agora com ameaças concretas. Em cada problema, descubra primeiro o que o adversário ameaça. O lance certo é o que desarma essa ameaça.",
+        "en": "Now with concrete threats. In each puzzle, first work out what your opponent is threatening. The right move is the one that defuses that threat."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual destes lances é profilaxia de verdade?",
+        "en": "Which of these moves is real prophylaxis?"
+      },
+      "options": [
+        { "pt": "Jogar o peão h uma casa em toda partida, por hábito", "en": "Pushing the h-pawn one square in every game, out of habit" },
+        { "pt": "Um lance que impede uma ideia concreta do adversário e não atrapalha o seu plano", "en": "A move that stops a concrete idea of your opponent's and does not get in the way of your plan" },
+        { "pt": "Recuar as peças para defender tudo", "en": "Retreating the pieces to defend everything" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Profilaxia não é passividade nem hábito. Se você não sabe dizer qual lance do adversário está impedindo, o lance é só perda de tempo.",
+        "en": "Prophylaxis is neither passivity nor habit. If you cannot say which move of your opponent's you are stopping, the move is just a waste of time."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "r1b2rk1/1p2bppp/pqnppn2/8/P2NPP2/2N2B2/1PP3PP/R1BQ1RK1 w - - 3 11",
+      "solutions": ["Be3"],
+      "text": {
+        "pt": "A dama preta cravou o cavalo de d4, e o cavalo de c6 também o ataca. Só um lance mantém a posição das brancas.",
+        "en": "The black queen has pinned the d4 knight, and the c6 knight attacks it as well. Only one move holds White's position."
+      },
+      "hint": {
+        "pt": "O cavalo não pode se mexer. Defenda-o e feche a diagonal ao mesmo tempo.",
+        "en": "The knight cannot move. Defend it and close the diagonal at the same time."
+      },
+      "explain": {
+        "pt": "[Be3] defende o cavalo e fecha a diagonal entre a dama e o rei. Qualquer outro lance perde material em d4.",
+        "en": "[Be3] defends the knight and closes the diagonal between the queen and the king. Any other move loses material on d4."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R b KQkq - 2 5",
+      "arrows": ["c1g5", "c3d5"],
+      "text": {
+        "pt": "Italiana. Você joga de pretas. As brancas querem cravar o cavalo de f6 com o bispo e depois saltar com o cavalo para d5. Qual lance é a profilaxia contra essa ideia?",
+        "en": "Italian Game. You are Black. White wants to pin the f6 knight with the bishop and then jump with the knight to d5. Which move is the prophylaxis against that idea?"
+      },
+      "options": [
+        { "pt": "O peão a até a6", "en": "The a-pawn to a6" },
+        { "pt": "O cavalo de c6 até d4", "en": "The c6 knight to d4" },
+        { "pt": "O peão h até h6", "en": "The h-pawn to h6" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O peão em h6 tira a casa g5 do bispo. A cravada não acontece, e o salto do cavalo para d5 perde a força.",
+        "en": "The pawn on h6 takes the g5 square away from the bishop. The pin never happens, and the knight's jump to d5 loses its sting."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2q1rk1/2p1bppp/p1np1n2/1p2p3/3PP1b1/1BP2N2/PP3PPP/RNBQR1K1 w - - 1 10",
+      "answer": ["d4"],
+      "text": {
+        "pt": "Ruy Lopez: as brancas avançaram o peão d sem o lance de preparação na coluna h, e o bispo preto cravou o cavalo. Toque no peão branco que ficou sob pressão.",
+        "en": "Ruy Lopez: White pushed the d-pawn without the preparatory move on the h-file, and Black's bishop has pinned the knight. Tap the white pawn that has come under pressure."
+      },
+      "explain": {
+        "pt": "O peão de d4. O cavalo de f3, que o defendia, está cravado, e as pretas ameaçam trocar em f3 e capturar em d4.",
+        "en": "The d4 pawn. The f3 knight that defended it is pinned, and Black threatens to trade on f3 and capture on d4."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbq1rk1/1p2bppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQ1R1K b - - 5 9",
+      "orientation": "w",
+      "arrows": ["f2f4"],
+      "text": {
+        "pt": "Siciliana. As brancas querem avançar o peão f e, antes disso, jogaram o rei para h1. Para que serve esse lance?",
+        "en": "Sicilian. White wants to push the f-pawn and, before that, played the king to h1. What is that move for?"
+      },
+      "options": [
+        { "pt": "Tirar o rei da diagonal que o avanço do peão f vai abrir", "en": "To take the king off the diagonal the f-pawn's advance will open" },
+        { "pt": "Liberar a casa g1 para a torre atacar", "en": "To free the g1 square for the rook to attack" },
+        { "pt": "Perder um tempo de propósito", "en": "To lose a tempo on purpose" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Depois do avanço do peão f, a diagonal de a7 até g1 fica aberta. Com o rei em h1, os xeques e as cravadas nessa diagonal não existem.",
+        "en": "After the f-pawn advances, the diagonal from a7 to g1 is open. With the king on h1, the checks and pins on that diagonal do not exist."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem um plano de ataque que leva três lances. O adversário tem uma ruptura de peão que funciona em um lance. O que fazer?",
+        "en": "You have an attacking plan that takes three moves. Your opponent has a pawn break that works in one move. What should you do?"
+      },
+      "options": [
+        { "pt": "Seguir o ataque: quem ataca primeiro ganha", "en": "Carry on with the attack: whoever attacks first wins" },
+        { "pt": "Impedir ou esvaziar a ruptura primeiro, e depois retomar o plano", "en": "Stop or defuse the break first, then resume the plan" },
+        { "pt": "Trocar todas as peças", "en": "Trade all the pieces" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O plano mais rápido chega primeiro. Um lance de profilaxia custa um tempo; ignorar a ideia do adversário pode custar a partida.",
+        "en": "The faster plan gets there first. A prophylactic move costs one tempo; ignoring your opponent's idea can cost the game."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+      "answer": ["b5"],
+      "text": {
+        "pt": "Najdorf. O lance do peão a até a6 é profilaxia das pretas. Toque na casa que ele tira dos cavalos e do bispo das brancas.",
+        "en": "Najdorf. The a-pawn's move to a6 is prophylaxis by Black. Tap the square it takes away from White's knights and bishop."
+      },
+      "explain": {
+        "pt": "A casa b5. Sem ela, os cavalos brancos não saltam para b5 e o bispo não dá xeque dali. De quebra, o peão b preto ganha apoio para avançar.",
+        "en": "The b5 square. Without it, White's knights cannot jump to b5 and the bishop cannot check from there. As a bonus, Black's b-pawn gets support to advance."
+      }
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "id": "n4-41-interferencia-e-intermediarios",
+  "level": 4,
+  "order": 41,
+  "title": {
+    "pt": "Interferência e lances intermediários",
+    "en": "Interference and in-between moves"
+  },
+  "summary": {
+    "pt": "Corte a linha entre duas peças, ou jogue uma ameaça maior antes de recapturar.",
+    "en": "Cut the line between two pieces, or play a bigger threat before recapturing."
+  },
+  "minutes": 14,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "A interferência corta a ligação entre uma peça e o que ela defende, colocando algo no meio. O lance intermediário faz algo parecido com o tempo: em vez da resposta esperada, você insere uma ameaça maior. Nos dois casos, a pergunta é a mesma: o que a peça dele deixa de fazer depois do meu lance?",
+        "en": "Interference cuts the link between a piece and what it defends by putting something in between. The in-between move does something similar with time: instead of the expected reply, you insert a bigger threat. In both cases, the question is the same: what does their piece stop doing after my move?"
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r1rk1/2p1bp1p/p5p1/1p1R4/1P3P2/4q3/1BQ3PP/3R3K w - - 2 23",
+      "moves": [
+        "Re5",
+        "Qxf4",
+        "Rxe7",
+        "Rxd1+",
+        "Qxd1"
+      ],
+      "text": {
+        "pt": "A dama preta de e3 defende o bispo de e7 pela coluna. Corte a linha.",
+        "en": "The black queen on e3 defends the e7 bishop along the file. Cut the line."
+      },
+      "explain": {
+        "pt": "A torre em e5 se colocou no meio, e e7 ficou sem defesa.",
+        "en": "The rook on e5 stepped in between, and e7 lost its defense."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/5ppp/2b5/2R5/4p1Pq/Q6P/1PP2P2/3R2K1 b - - 0 27",
+      "moves": [
+        "e3",
+        "Rf1",
+        "Qxh3",
+        "Rxc6",
+        "exf2+",
+        "Kxf2",
+        "Qh2+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca de a3 defende h3 pela terceira fileira. Corte a linha.",
+        "en": "You play Black. The white queen on a3 defends h3 along the third rank. Cut the line."
+      },
+      "explain": {
+        "pt": "O peão em e3 fechou a fileira. A dama entrou em h3, e o bispo de c6 ameaçava ajudar em g2.",
+        "en": "The pawn on e3 closed the rank. The queen entered on h3, and the c6 bishop threatened to help on g2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1p6/4k3/K1PbP3/8/1p2R3/8/8 b - - 3 52",
+      "moves": [
+        "b2",
+        "Re1",
+        "Be4",
+        "Kb6",
+        "Kxe5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O peão b quer promover, e a torre branca o vigia. Que casa serve para tudo?",
+        "en": "You play Black. The b-pawn wants to queen, and the white rook watches it. Which square does everything?"
+      },
+      "explain": {
+        "pt": "Em e4 o bispo cobre b1 e fecha a coluna e. O peão de e5 perdeu a defesa.",
+        "en": "On e4 the bishop covers b1 and closes the e-file. The e5 pawn lost its defense."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a diferença entre desvio e interferência?",
+        "en": "What is the difference between deflection and interference?"
+      },
+      "options": [
+        {
+          "pt": "Nenhuma",
+          "en": "None"
+        },
+        {
+          "pt": "O desvio é sempre xeque",
+          "en": "Deflection is always a check"
+        },
+        {
+          "pt": "No desvio a peça sai do lugar; na interferência ela fica, mas perde a linha",
+          "en": "In deflection the piece leaves its place; in interference it stays but loses its line"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Por isso só damas, torres e bispos sofrem interferência.",
+        "en": "That is why only queens, rooks and bishops can suffer interference."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "interference"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 3,
+      "text": {
+        "pt": "Corte a linha certa.",
+        "en": "Cut the right line."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "intermezzo"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 3,
+      "text": {
+        "pt": "Procure a ameaça maior antes da recaptura.",
+        "en": "Look for the bigger threat before recapturing."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "5r1k/p1p4p/Q1nq1pp1/5b2/2BP4/4PN2/Pr3PPP/R4RK1 b - - 4 19",
+      "moves": [
+        "Rb6",
+        "Qa4",
+        "Rb4",
+        "Qd1",
+        "Rxc4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Atacar a dama duas vezes para alcançar outra peça.",
+        "en": "You play Black. Attack the queen twice to reach another piece."
+      },
+      "explain": {
+        "pt": "A dama precisava defender c4 e fugir. Em b4 a torre atacou os dois.",
+        "en": "The queen had to defend c4 and run. On b4 the rook attacked both."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r1k1/3n1p1p/p1pp2pB/1p2n3/3QP1BP/q1P5/P1P2P2/1K1R3R w - - 0 21",
+      "moves": [
+        "Bxd7",
+        "c5",
+        "Qxd6",
+        "Nc4",
+        "Bc1",
+        "Nxd6",
+        "Bxa3"
+      ],
+      "text": {
+        "pt": "As duas damas vão ficar atacadas ao mesmo tempo. Qual lance resolve?",
+        "en": "Both queens will be under attack at the same time. Which move solves it?"
+      },
+      "explain": {
+        "pt": "O bispo voltou a c1 e atacou a dama de a3. A troca deixou você com uma peça a mais.",
+        "en": "The bishop returned to c1 and hit the queen on a3. The trade left you a piece up."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r6r/1p2k1bp/2bN4/p3PQ2/3P4/1qP5/7P/4R1K1 w - - 1 33",
+      "moves": [
+        "Qg5+",
+        "Bf6",
+        "Qxf6+",
+        "Kd7",
+        "Qg7+",
+        "Kd8",
+        "Qxh8+",
+        "Kc7",
+        "Qxa8"
+      ],
+      "text": {
+        "pt": "As pretas bloqueiam em f6. O que esse bloqueio abandona?",
+        "en": "Black blocks on f6. What does that block abandon?"
+      },
+      "explain": {
+        "pt": "Sem o bispo em g7, a torre de h8 caiu, e a de a8 também.",
+        "en": "Without the bishop on g7, the h8 rook fell, and so did the one on a8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário acabou de capturar uma peça sua. Antes de recapturar, o que verificar?",
+        "en": "Your opponent just captured a piece. Before recapturing, what should you check?"
+      },
+      "options": [
+        {
+          "pt": "Se você tem mais tempo",
+          "en": "Whether you have more time"
+        },
+        {
+          "pt": "Se existe um xeque ou uma ameaça maior para inserir",
+          "en": "Whether there is a check or bigger threat to insert"
+        },
+        {
+          "pt": "Se a peça era boa",
+          "en": "Whether the piece was good"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "E faça a mesma pergunta pelo lado dele antes de iniciar trocas.",
+        "en": "And ask the same question from their side before starting trades."
+      }
+    }
+  ]
+}

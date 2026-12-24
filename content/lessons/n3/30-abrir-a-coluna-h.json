@@ -1,0 +1,211 @@
+{
+  "id": "n3-30-abrir-a-coluna-h",
+  "level": 3,
+  "order": 30,
+  "title": {
+    "pt": "Abrir a coluna h",
+    "en": "Opening the h-file"
+  },
+  "summary": {
+    "pt": "Sacrifique em h7 ou h2 para trazer o rei até a coluna onde a sua torre espera.",
+    "en": "Sacrifice on h7 or h2 to bring the king onto the file where your rook waits."
+  },
+  "minutes": 12,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Contra o roque pequeno, a coluna h é a estrada mais curta. O desenho: dama ou torre se entrega em h7, o rei captura, e a outra peça pesada dá xeque na coluna. Falta sempre a mesma pergunta: quem cobre g8 e g6? Se um bispo ou cavalo faz isso, calcule até o fim.",
+        "en": "Against the short castle, the h-file is the shortest road. The pattern: queen or rook gives itself up on h7, the king captures, and the other heavy piece checks on the file. The same question always remains: who covers g8 and g6? If a bishop or knight does, calculate to the end."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r6k/2q1rBpp/5b2/p3p2Q/1p6/B1PR4/PP3PPP/2K5 w - - 2 25",
+      "moves": [
+        "Qxh7+",
+        "Kxh7",
+        "Rh3+",
+        "Bh4",
+        "Rxh4#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O bispo de f7 já cobre g8 e g6. Mate em três.",
+        "en": "The f7 bishop already covers g8 and g6. Mate in three."
+      },
+      "explain": {
+        "pt": "A torre passou de d3 para h3, e o bloqueio em h4 só adiou.",
+        "en": "The rook swung from d3 to h3, and the block on h4 only delayed it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r5k1/pQp2ppp/5q2/2P5/7r/P3B3/1P2nPPP/R4R1K b - - 0 19",
+      "moves": [
+        "Rxh2+",
+        "Kxh2",
+        "Qh4#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. A sua torre já está na coluna h. O cavalo de e2 cobre g1 e g3.",
+        "en": "You play Black. Your rook is already on the h-file. The e2 knight covers g1 and g3."
+      },
+      "explain": {
+        "pt": "A torre abriu caminho e a dama ocupou o lugar dela.",
+        "en": "The rook cleared the way and the queen took its place."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2r2k1/pp2bp2/2pqp1pQ/4R3/6n1/1P6/PBPP1PPP/R5K1 w - - 2 19",
+      "moves": [
+        "Qh8+",
+        "Kxh8",
+        "Rh5+",
+        "Kg8",
+        "Rh8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Dama em h6, bispo em b2, torre em e5. Mate em três.",
+        "en": "Queen on h6, bishop on b2, rook on e5. Mate in three."
+      },
+      "explain": {
+        "pt": "Em h8 o rei recebeu xeque duplo, da torre e do bispo. Depois, o bispo defendeu a torre no mate.",
+        "en": "On h8 the king got a double check, from rook and bishop. Then the bishop defended the rook in the mate."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "A dama pode se sacrificar em h7, mas nada cobre g8. Em geral:",
+        "en": "The queen can sacrifice on h7, but nothing covers g8. In general:"
+      },
+      "options": [
+        {
+          "pt": "O rei volta para g8 e o ataque acaba",
+          "en": "The king returns to g8 and the attack ends"
+        },
+        {
+          "pt": "É mate do mesmo jeito",
+          "en": "It is mate anyway"
+        },
+        {
+          "pt": "O rei não pode capturar",
+          "en": "The king cannot capture"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Primeiro traga a peça que fecha g8, depois sacrifique.",
+        "en": "First bring the piece that closes g8, then sacrifice."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "kingsideAttack"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Ataques contra o roque pequeno.",
+        "en": "Attacks against the short castle."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r3kb1r/pp2qpp1/4p3/3pP3/N2N1P2/1P1Q2p1/P2B2P1/R4RK1 b kq - 1 18",
+      "moves": [
+        "Rh1+",
+        "Kxh1",
+        "Qh4+",
+        "Kg1",
+        "Qh2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O peão de g3 já cobre f2 e h2. Mate em três.",
+        "en": "You play Black. The g3 pawn already covers f2 and h2. Mate in three."
+      },
+      "explain": {
+        "pt": "A torre atraiu o rei para h1, a dama ganhou o tempo do xeque e deu mate em h2.",
+        "en": "The rook lured the king to h1, and the queen gained time with check and mated on h2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r3k1/pbqn1Npn/1p5p/2ppN3/3P4/2P3P1/PPQ2PP1/4R1K1 w - - 0 22",
+      "moves": [
+        "Nxh6+",
+        "gxh6",
+        "Qg6+",
+        "Kh8",
+        "Nf7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Dois cavalos e a dama. Comece por h6. Mate em três.",
+        "en": "Two knights and the queen. Start with h6. Mate in three."
+      },
+      "explain": {
+        "pt": "Sem o peão g, a dama entrou em g6, e o outro cavalo deu mate em f7.",
+        "en": "Without the g-pawn, the queen entered on g6, and the other knight mated on f7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7k/3r1p1p/pp1p1pqQ/2pP1Nr1/2P1P3/5KP1/PP6/7R w - - 17 38",
+      "moves": [
+        "Qf8+",
+        "Qg8",
+        "Rxh7+",
+        "Kxh7",
+        "Qh6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "A sua dama está em h6 e a torre em h1. Mate em três.",
+        "en": "Your queen is on h6 and your rook on h1. Mate in three."
+      },
+      "explain": {
+        "pt": "O primeiro xeque trouxe a dama preta para g8, onde ela tapa o próprio rei. O cavalo cobre g7.",
+        "en": "The first check brought the black queen to g8, where she blocks her own king. The knight covers g7."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual lance defensivo costuma quebrar esse ataque?",
+        "en": "Which defensive move usually breaks this attack?"
+      },
+      "options": [
+        {
+          "pt": "Avançar o peão g para g5",
+          "en": "Push the g-pawn to g5"
+        },
+        {
+          "pt": "Levar o rei para a coluna f antes do sacrifício",
+          "en": "Move the king to the f-file before the sacrifice"
+        },
+        {
+          "pt": "Capturar um peão do outro lado",
+          "en": "Capture a pawn on the other side"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O rei em f8 não está mais na ponta da coluna h.",
+        "en": "A king on f8 is no longer at the end of the h-file."
+      }
+    }
+  ]
+}

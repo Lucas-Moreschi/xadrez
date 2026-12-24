@@ -1,0 +1,279 @@
+{
+  "id": "n1-17-seguranca-do-rei",
+  "level": 1,
+  "order": 17,
+  "title": { "pt": "Segurança do rei", "en": "King safety" },
+  "summary": {
+    "pt": "Faça o roque cedo, não mexa nos peões do roque sem motivo e conheça os ataques simples contra o rei rocado.",
+    "en": "Castle early, do not touch the castled pawns without a reason and know the simple attacks against the castled king."
+  },
+  "minutes": 12,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Enquanto há damas no tabuleiro, o rei precisa de um abrigo. As regras são três. Faça o roque cedo, antes de o centro abrir. Deixe quietos os três peões na frente do rei rocado: eles são o muro. E desconfie de toda coluna ou diagonal aberta que aponta para o seu rei, porque é por ali que as peças adversárias chegam.",
+        "en": "While there are queens on the board, the king needs a shelter. There are three rules. Castle early, before the centre opens. Leave the three pawns in front of the castled king alone: they are the wall. And be wary of any open file or diagonal pointing at your king, because that is how the enemy pieces get in."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "solutions": ["O-O"],
+      "verify": "none",
+      "text": {
+        "pt": "O cavalo e o bispo já saíram. Faça o roque pequeno.",
+        "en": "The knight and the bishop are already out. Castle kingside."
+      },
+      "hint": {
+        "pt": "Mova o rei duas casas em direção à torre de h1.",
+        "en": "Move the king two squares towards the rook on h1."
+      },
+      "explain": {
+        "pt": "Em um lance o rei foi para trás de três peões e a torre entrou no jogo. Em geral, faça o roque antes do décimo lance.",
+        "en": "In one move the king went behind three pawns and the rook came into play. As a rule, castle before move ten."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1b1kb1r/ppppqppp/8/8/8/8/PPPP1PPP/RNBQ1RK1 w kq - 0 1",
+      "arrows": ["f1e1", "e1e8"],
+      "text": {
+        "pt": "O perigo do rei no centro. Os peões da coluna e foram trocados, e a coluna ficou aberta. Coluna aberta é uma coluna sem peões, por onde as torres passam. O rei branco já fez o roque. O rei preto ainda está em e8, com a dama na frente dele, bem na coluna aberta.",
+        "en": "The danger of a king in the centre. The e-pawns have been traded, and the file is open. An open file is a file with no pawns, where the rooks get through. The white king has already castled. The black king is still on e8, with the queen in front of it, right on the open file."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1b1kb1r/ppppqppp/8/8/8/8/PPPP1PPP/RNBQ1RK1 w kq - 0 1",
+      "solutions": ["Re1"],
+      "text": {
+        "pt": "Castigue o rei no centro: ponha a torre na coluna aberta.",
+        "en": "Punish the king in the centre: put the rook on the open file."
+      },
+      "explain": {
+        "pt": "A torre ataca a dama, e a dama não pode sair da coluna porque o rei está atrás dela. As pretas perdem a dama em troca de uma torre. Com o roque feito, isso não aconteceria.",
+        "en": "The rook attacks the queen, and the queen cannot leave the file because the king is behind it. Black loses the queen for a rook. Had Black castled, this would not happen."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r4rk1/ppp2ppp/8/8/8/3Q4/PPB2PPP/6K1 w - - 0 1",
+      "arrows": ["c2h7", "d3h7"],
+      "squares": ["h7"],
+      "text": {
+        "pt": "O ataque mais simples contra o roque: dama e bispo na mesma diagonal, apontando para h7. Duas peças enfileiradas na mesma linha formam uma bateria. O peão de h7 só é defendido pelo rei. A dama captura em h7 com o apoio do bispo, e é mate. Quem costuma defender h7 é um cavalo em f6.",
+        "en": "The simplest attack against the castled king: queen and bishop on the same diagonal, aiming at h7. Two pieces lined up on the same line form a battery. The h7 pawn is defended only by the king. The queen captures on h7 supported by the bishop, and it is mate. The usual defender of h7 is a knight on f6."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r4rk1/ppp2ppp/8/8/8/3Q4/PPB2PPP/6K1 w - - 0 1",
+      "solutions": ["Qxh7#"],
+      "verify": "mate",
+      "text": { "pt": "Dê mate com a bateria.", "en": "Deliver mate with the battery." },
+      "explain": {
+        "pt": "O bispo protege a dama, e a torre de f8 tira a única casa de fuga do rei.",
+        "en": "The bishop protects the queen, and the rook on f8 takes away the king's only escape square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/ppp2ppp/5n2/6B1/8/3Q4/PPB2PPP/6K1 w - - 0 1",
+      "moves": ["Bxf6", "gxf6", "Qxh7#"],
+      "text": {
+        "pt": "Agora o cavalo de f6 defende h7. Elimine o defensor e dê o mate.",
+        "en": "Now the knight on f6 defends h7. Remove the defender and deliver the mate."
+      },
+      "hint": {
+        "pt": "O bispo de g5 captura o cavalo. Depois a bateria funciona.",
+        "en": "The bishop on g5 captures the knight. Then the battery works."
+      },
+      "explain": {
+        "pt": "Sem o cavalo, ninguém defende h7. As pretas podiam evitar o mate avançando o peão de g, mas ficariam com uma peça a menos. Antes de atacar, conte os defensores e veja se dá para tirar um.",
+        "en": "Without the knight, nothing defends h7. Black could avoid the mate by pushing the g-pawn, but would be a piece down. Before attacking, count the defenders and see whether you can remove one."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/ppp2ppp/8/6NQ/8/8/PPP2PPP/6K1 w - - 0 1",
+      "solutions": ["Qxh7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Outra dupla perigosa: dama e cavalo. O cavalo em g5 também aponta para h7. Dê mate em um lance.",
+        "en": "Another dangerous pair: queen and knight. The knight on g5 aims at h7 too. Checkmate in one move."
+      },
+      "explain": {
+        "pt": "O cavalo protege a dama em h7. Dama em h5 e cavalo em g5 contra um roque sem cavalo em f6: sinal de alerta.",
+        "en": "The knight protects the queen on h7. Queen on h5 and knight on g5 against a castled king with no knight on f6: a warning sign."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "5rk1/ppp2ppp/8/6NQ/8/8/PPP2PPP/6K1 b - - 0 1",
+      "arrows": ["h5h7", "g5h7"],
+      "text": {
+        "pt": "A mesma posição, mas a vez é das pretas. Qual é a melhor defesa contra a ameaça em h7?",
+        "en": "The same position, but it is Black's move. What is the best defence against the threat on h7?"
+      },
+      "options": [
+        { "pt": "Peão para g6, atacando a dama", "en": "Pawn to g6, attacking the queen" },
+        { "pt": "Peão para h6, tirando o peão do ataque", "en": "Pawn to h6, taking the pawn out of the attack" },
+        { "pt": "Torre para e8, abrindo a casa f8 para o rei", "en": "Rook to e8, opening the f8 square for the king" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Com o peão em h6, a casa h7 fica vigiada só pelo rei, mas a dama não chega lá com apoio: o cavalo está atacado e precisa sair. Com o peão em g6, a dama captura em h7 com mate do mesmo jeito. Com a torre em e8, a dama captura em h7 com xeque e o ataque continua. Aqui mexer num peão do roque tem um bom motivo: evitar o mate.",
+        "en": "With the pawn on h6, the h7 square is guarded only by the king, but the queen no longer gets there with support: the knight is attacked and has to leave. With the pawn on g6, the queen takes on h7 with mate all the same. With the rook on e8, the queen takes on h7 with check and the attack goes on. Here moving a castled pawn has a good reason: stopping mate."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "5rk1/5p1p/6p1/8/8/5Q2/1B3PPP/6K1 w - - 0 1",
+      "arrows": ["b2h8"],
+      "squares": ["f6", "g7", "h6", "h8"],
+      "text": {
+        "pt": "Por que não mexer nos peões do roque sem motivo? Cada peão que avança deixa casas sem dono. Aqui o peão foi para g6, e as casas f6, h6 e g7 ficaram fracas: nenhum peão preto as defende mais. Além disso a grande diagonal do bispo de b2 aponta para o rei. Peão não anda para trás, então a fraqueza fica para sempre.",
+        "en": "Why not move the castled pawns without a reason? Every pawn that advances leaves squares with no owner. Here the pawn went to g6, and the squares f6, h6 and g7 became weak: no black pawn defends them any more. On top of that, the long diagonal of the bishop on b2 points at the king. Pawns do not move backwards, so the weakness stays for good."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/5p1p/6p1/8/8/5Q2/1B3PPP/6K1 w - - 0 1",
+      "moves": ["Qf6", "h5", "Qg7#|Qh8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Use as casas fracas: entre com a dama em f6 e dê mate no lance seguinte.",
+        "en": "Use the weak squares: bring the queen in on f6 and mate on the next move."
+      },
+      "hint": {
+        "pt": "De f6, a dama e o bispo miram juntos as casas g7 e h8.",
+        "en": "From f6, the queen and the bishop aim together at g7 and h8."
+      },
+      "explain": {
+        "pt": "Com o peão ainda em g7, a dama nunca entraria em f6. O buraco deixado pelo peão virou a porta de entrada do mate.",
+        "en": "With the pawn still on g7, the queen would never get to f6. The hole left by the pawn became the mate's way in."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["kingsideAttack"],
+      "rating": [600, 1200],
+      "count": 5,
+      "text": {
+        "pt": "Cinco ataques contra o rei rocado. Procure as baterias, os defensores que podem ser eliminados e as casas fracas.",
+        "en": "Five attacks against the castled king. Look for the batteries, the defenders that can be removed and the weak squares."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "6k1/ppb2ppp/3q4/8/8/8/PPP2PPP/R4RK1 b - - 0 1",
+      "solutions": ["Qxh2#"],
+      "verify": "mate",
+      "text": { "pt": "Você joga de pretas. Dê mate em um lance.", "en": "You are Black. Checkmate in one move." },
+      "explain": {
+        "pt": "Bateria de dama e bispo na diagonal que aponta para h2. A torre de f1 tira a casa de fuga do rei.",
+        "en": "A queen and bishop battery on the diagonal pointing at h2. The rook on f1 takes away the king's escape square."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/ppp2ppp/8/8/6nq/8/PPP2PPP/5RK1 b - - 0 1",
+      "solutions": ["Qxh2#"],
+      "verify": "mate",
+      "text": { "pt": "Você joga de pretas. Dê mate em um lance.", "en": "You are Black. Checkmate in one move." },
+      "explain": {
+        "pt": "Dama e cavalo: o cavalo de g4 protege a dama em h2.",
+        "en": "Queen and knight: the knight on g4 protects the queen on h2."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbq1rk1/pppp1ppp/8/8/8/8/PPPPQPPP/RNB1KB1R b KQ - 0 1",
+      "solutions": ["Re8"],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco ficou no centro, atrás da dama, numa coluna aberta. Castigue.",
+        "en": "You are Black. The white king stayed in the centre, behind the queen, on an open file. Punish it."
+      },
+      "explain": {
+        "pt": "A torre ataca a dama, que não pode sair da coluna porque o rei está atrás dela. As brancas perdem a dama por uma torre.",
+        "en": "The rook attacks the queen, which cannot leave the file because the king is behind it. White loses the queen for a rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/1b3ppp/5q2/8/8/6P1/5P1P/5RK1 b - - 0 1",
+      "moves": ["Qf3", "h4", "Qg2#|Qh1#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O peão branco avançou para g3 e deixou buracos em volta do rei. Dê mate em dois lances.",
+        "en": "You are Black. The white pawn advanced to g3 and left holes around the king. Checkmate in two moves."
+      },
+      "hint": {
+        "pt": "A dama entra na casa fraca f3, na diagonal do bispo.",
+        "en": "The queen enters the weak square f3, on the bishop's diagonal."
+      },
+      "explain": {
+        "pt": "A dama em f3 e o bispo de b7 miram g2 e h1. Sem o peão em g2, não há defesa.",
+        "en": "The queen on f3 and the bishop on b7 aim at g2 and h1. Without the pawn on g2, there is no defence."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r4rk1/ppp2ppp/5n2/8/8/3Q4/PPB2PPP/6K1 b - - 0 1",
+      "orientation": "b",
+      "arrows": ["d3h7"],
+      "text": {
+        "pt": "Você joga de pretas. Dama e bispo brancos apontam para h7. Qual peça sua está impedindo o mate?",
+        "en": "You are Black. White's queen and bishop aim at h7. Which of your pieces is stopping the mate?"
+      },
+      "options": [
+        { "pt": "A torre de f8", "en": "The rook on f8" },
+        { "pt": "O cavalo de f6", "en": "The knight on f6" },
+        { "pt": "O peão de g7", "en": "The pawn on g7" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O cavalo em f6 defende h7. Enquanto a bateria estiver ali, esse cavalo não deve sair nem ser trocado sem cuidado.",
+        "en": "The knight on f6 defends h7. As long as the battery is there, that knight should not leave or be traded carelessly."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você fez o roque pequeno e não há nenhuma ameaça contra o seu rei. O que fazer com os peões de f, g e h?",
+        "en": "You have castled kingside and there is no threat against your king. What do you do with the f-, g- and h-pawns?"
+      },
+      "options": [
+        { "pt": "Avançá-los para ganhar espaço", "en": "Push them to gain space" },
+        { "pt": "Deixá-los onde estão, eles são o abrigo do rei", "en": "Leave them where they are, they are the king's shelter" },
+        { "pt": "Trocá-los para abrir colunas para as torres", "en": "Trade them to open files for the rooks" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cada avanço deixa casas fracas e abre linhas para as peças adversárias. Mexa nesses peões só com um motivo concreto, como evitar um mate.",
+        "en": "Each advance leaves weak squares and opens lines for the enemy pieces. Move those pawns only for a concrete reason, such as stopping a mate."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Os peões do centro vão ser trocados e as colunas vão abrir. O seu rei ainda está em e1. Qual é a prioridade?",
+        "en": "The centre pawns are about to be traded and the files will open. Your king is still on e1. What is the priority?"
+      },
+      "options": [
+        { "pt": "Fazer o roque", "en": "Castle" },
+        { "pt": "Capturar um peão na ala da dama", "en": "Capture a pawn on the queenside" },
+        { "pt": "Sair com a dama para atacar", "en": "Bring the queen out to attack" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Rei no centro com colunas abertas é alvo das torres e da dama. Primeiro o roque, depois o resto.",
+        "en": "A king in the centre with open files is a target for the rooks and the queen. Castle first, then the rest."
+      }
+    }
+  ]
+}

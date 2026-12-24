@@ -1,0 +1,269 @@
+{
+  "id": "n4-02-iniciativa",
+  "level": 4,
+  "order": 2,
+  "title": { "pt": "A iniciativa", "en": "The initiative" },
+  "summary": {
+    "pt": "Ameaças que exigem resposta, tempo contra material, quando dar um peão por desenvolvimento e quando cobrar em material.",
+    "en": "Threats that demand an answer, time versus material, when to give a pawn for development and when to cash in."
+  },
+  "minutes": 22,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Ter a iniciativa é fazer ameaças que o adversário precisa responder. Enquanto ele responde, quem escolhe o rumo da partida é você: ele não desenvolve o que quer, não troca o que quer e não executa o próprio plano. A iniciativa não aparece na contagem de material e muitas vezes vale mais que um peão. Mas é uma vantagem temporária. Ou vira algo permanente, como material, ataque decisivo ou uma estrutura melhor, ou desaparece.",
+        "en": "Having the initiative means making threats the opponent has to answer. While they answer, you are the one choosing where the game goes: they do not develop what they want, trade what they want or carry out their own plan. The initiative does not show in the material count and is often worth more than a pawn. But it is a temporary advantage. Either it becomes something permanent, such as material, a decisive attack or a better structure, or it disappears."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r2q1rk1/pp2ppbp/1np2np1/2Q3B1/3PP1b1/2N2N2/PP3PPP/3RKB1R b K - 6 11",
+      "squares": ["e1", "c5"],
+      "text": {
+        "pt": "Byrne contra Fischer, 1956. As brancas têm o centro, mas o rei delas ainda está em e1, o bispo de f1 não saiu e a dama passeia em c5. As pretas já rocaram e têm todas as peças menores em jogo. Vantagem de desenvolvimento é vantagem de tempo, e tempo não se guarda: ou vira ameaças agora, ou some em dois lances, quando as brancas rocarem.",
+        "en": "Byrne against Fischer, 1956. White has the centre, but the king is still on e1, the f1 bishop has not moved and the queen is wandering on c5. Black has castled and has every minor piece in play. A lead in development is a lead in time, and time cannot be saved up: either it becomes threats now, or it is gone in two moves, when White castles."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r2q1rk1/pp2ppbp/1np2np1/2Q3B1/3PP1b1/2N2N2/PP3PPP/3RKB1R b K - 6 11",
+      "solutions": ["Na4"],
+      "text": {
+        "pt": "Jogue o lance que cria uma ameaça à qual as brancas são obrigadas a responder.",
+        "en": "Play the move that creates a threat White is forced to answer."
+      },
+      "hint": {
+        "pt": "O cavalo de b6 pode atacar a dama de uma casa onde parece simplesmente perdido.",
+        "en": "The b6 knight can attack the queen from a square where it simply looks lost."
+      },
+      "explain": {
+        "pt": "O cavalo ataca a dama e não pode ser tomado: depois de [Nxa4], [Nxe4] ataca a dama e o bispo de g5 ao mesmo tempo, com o rei branco ainda no centro. As brancas têm de mover a dama outra vez. Fischer tinha 13 anos.",
+        "en": "The knight attacks the queen and cannot be taken: after [Nxa4], [Nxe4] hits the queen and the g5 bishop at the same time, with the white king still in the centre. White has to move the queen yet again. Fischer was 13 years old."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r3r1k1/pp3pbp/1qp3p1/2B5/2BP2b1/Q1n2N2/P4PPP/3R1K1R b - - 3 17",
+      "solutions": ["Be6"],
+      "text": {
+        "pt": "Seis lances depois. O bispo de c5 ataca a dama preta. Recuar a dama dá às brancas o tempo de que elas precisam. Qual lance mantém a iniciativa?",
+        "en": "Six moves later. The c5 bishop attacks the black queen. Retreating the queen gives White the time they need. Which move keeps the initiative?"
+      },
+      "hint": {
+        "pt": "Deixe a dama onde está. O bispo de c4 é a peça que protege o rei branco.",
+        "en": "Leave the queen where it is. The c4 bishop is the piece that shields the white king."
+      },
+      "wrong": {
+        "Qc7": {
+          "pt": "A dama se salva, mas as brancas tomam o cavalo de c3 e ficam com uma peça a mais.",
+          "en": "The queen is saved, but White takes the c3 knight and is a piece up."
+        }
+      },
+      "explain": {
+        "pt": "[Be6] oferece a dama. Se as brancas tomam o bispo com [Bxe6], vem [Qb5+] e mate em poucos lances. Se tomam a dama, o bispo toma em c4 com xeque e o cavalo começa uma série de xeques descobertos. É o que você joga agora.",
+        "en": "[Be6] offers the queen. If White takes the bishop with [Bxe6], then [Qb5+] follows with mate in a few moves. If White takes the queen, the bishop takes on c4 with check and the knight starts a series of discovered checks. That is what you play next."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r1k1/pp3pbp/1Bp1b1p1/8/2BP4/Q1n2N2/P4PPP/3R1K1R b - - 0 18",
+      "moves": ["Bxc4+", "Kg1", "Ne2+"],
+      "text": {
+        "pt": "As brancas tomaram a dama. Cobre o preço: xeque com o bispo e depois com o cavalo.",
+        "en": "White took the queen. Collect the price: check with the bishop and then with the knight."
+      },
+      "explain": {
+        "pt": "O rei só tem f1 e g1, e cada saída do cavalo é um xeque descoberto do bispo de c4. As pretas tomam o peão de d4, voltam a e2 e vão a c3, de onde o cavalo ataca a torre de d1. As brancas não tiveram um único lance livre.",
+        "en": "The king only has f1 and g1, and every knight move is a discovered check from the c4 bishop. Black takes the d4 pawn, returns to e2 and goes to c3, from where the knight attacks the d1 rook. White has not had a single free move."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r3r1k1/pp3pbp/1Bp3p1/8/2b5/Q1n2N2/P4PPP/3R2KR b - - 5 23",
+      "squares": ["b6", "d1"],
+      "text": {
+        "pt": "A série de xeques rendeu um peão e o rei branco continua preso. Agora é hora de cobrar em material: o bispo de b6 e a torre de d1 estão atacados. Como cobrar?",
+        "en": "The series of checks won a pawn and the white king is still boxed in. Now it is time to cash in: the b6 bishop and the d1 rook are both attacked. How?"
+      },
+      "options": [
+        { "pt": "[Nxd1]: a torre vale mais que o bispo", "en": "[Nxd1]: the rook is worth more than the bishop" },
+        { "pt": "[axb6]: a torre de a8 passa a atacar a dama, e a torre de d1 não foge", "en": "[axb6]: the a8 rook now attacks the queen, and the d1 rook is not going anywhere" },
+        { "pt": "Mais um xeque em e2, para manter a pressão", "en": "One more check on e2, to keep up the pressure" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cobrar também se faz com ganho de tempo. Depois de [axb6] a dama branca está atacada e precisa sair, [Ra4] a persegue de novo e só então o cavalo toma a torre. Fischer ficou com torre, dois bispos e peão pela dama, e a torre branca de h1 nunca chegou a jogar.",
+        "en": "Cashing in is also done with tempo. After [axb6] the white queen is attacked and has to move, [Ra4] chases it again and only then does the knight take the rook. Fischer ended up with a rook, two bishops and a pawn for the queen, and the white rook on h1 never got to play."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Tempo contra material. Um peão a mais só conta se a partida chegar ao final. Uma peça a mais em jogo conta agora. Dar um peão por desenvolvimento e linhas abertas costuma valer a pena quando o rei adversário ainda está no centro ou mal defendido, quando a posição está aberta ou você consegue abri-la, quando você ganha pelo menos dois lances úteis e quando o adversário não consegue devolver o peão para terminar o desenvolvimento. Em posição fechada e sem alvo, o peão quase sempre vence o tempo.",
+        "en": "Time versus material. An extra pawn only counts if the game reaches an ending. An extra piece in play counts now. Giving a pawn for development and open lines is usually worth it when the enemy king is still in the centre or poorly defended, when the position is open or you can open it, when you gain at least two useful moves and when the opponent cannot return the pawn to finish development. In a closed position with no target, the pawn nearly always beats the time."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r3r1k1/p2q1ppp/1p3n2/3p4/P1pP4/1nP1PPN1/1BQ3PP/4RRK1 w - - 1 19",
+      "arrows": ["d7a4"],
+      "squares": ["a4"],
+      "text": {
+        "pt": "Botvinnik contra Capablanca, onze lances antes da combinação da lição de cálculo. A dama preta ataca o peão de a4, que só se defende com uma torre passiva em a1. O que as brancas fazem?",
+        "en": "Botvinnik against Capablanca, eleven moves before the combination from the calculation lesson. The black queen attacks the a4 pawn, which can only be defended by a passive rook on a1. What does White do?"
+      },
+      "options": [
+        { "pt": "[Ra1]: material primeiro, o centro pode esperar", "en": "[Ra1]: material first, the centre can wait" },
+        { "pt": "[Ba3]: ativar o bispo ruim antes de tudo", "en": "[Ba3]: activate the bad bishop before anything else" },
+        { "pt": "[e4]: deixar o peão e avançar no centro, onde estão as peças brancas", "en": "[e4]: let the pawn go and advance in the centre, where the white pieces are" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Para tomar em a4 a dama preta sai do jogo, e o cavalo de b3 já estava longe. As brancas ganham tempo para [e5] e para o avanço do peão f. Um peão por tempo, no lado do tabuleiro onde as pretas têm menos peças: assim nasceu o ataque que terminou com o bispo em a3.",
+        "en": "To take on a4 the black queen leaves the game, and the b3 knight was already far away. White gains time for [e5] and for the advance of the f-pawn. A pawn for time, on the side of the board where Black has fewer pieces: that is how the attack that ended with the bishop on a3 was born."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4rrk1/5ppp/p1pb4/1p1n4/3P2b1/1BPQB1Pq/PP1N1P1P/R3R1K1 b - - 6 17",
+      "squares": ["f3", "g2", "h3"],
+      "text": {
+        "pt": "Ataque Marshall da Espanhola. As pretas entregaram o peão de e5 há oito lances e o motor diz que a posição está igual. O que elas têm pelo peão?",
+        "en": "The Marshall Attack in the Ruy Lopez. Black gave up the e5 pawn eight moves ago and the engine calls the position equal. What does Black have for the pawn?"
+      },
+      "options": [
+        { "pt": "Nada de concreto: precisam recuperar o peão logo ou perdem o final", "en": "Nothing concrete: they must win the pawn back soon or lose the ending" },
+        { "pt": "O par de bispos, que sozinho já vale um peão", "en": "The bishop pair, which alone is worth a pawn" },
+        { "pt": "Todas as peças apontadas para o rei, casas brancas fracas em volta dele e a torre de a1 fora do jogo", "en": "Every piece aimed at the king, weak light squares around it and the a1 rook out of play" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A compensação é tempo e atividade, não material: os dois lados têm o par de bispos. Ela dura enquanto houver ameaças, como a torre indo a e6 e h6 ou o avanço do peão f. Com dois lances sem ameaça, as brancas trocam peças, ativam a torre de a1 e o peão a mais começa a pesar.",
+        "en": "The compensation is time and activity, not material: both sides have the bishop pair. It lasts as long as there are threats, such as the rook going to e6 and h6 or the f-pawn advancing. After two moves without a threat, White trades pieces, activates the a1 rook and the extra pawn starts to tell."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "A iniciativa é combustível: queima. Ela morre de três jeitos. Um lance lento, sem ameaça. Um peão comido que dá ao adversário o tempo de se organizar. Ou a troca das suas peças ativas. Em cada lance pergunte: tenho uma ameaça? Se não, qual peça entra em jogo ganhando tempo? Cobre em material quando o ganho for decisivo ou quando as ameaças estiverem acabando, e de preferência com ganho de tempo, como Fischer fez.",
+        "en": "The initiative is fuel: it burns. It dies in three ways. A slow move with no threat. A pawn grab that gives the opponent time to get organised. Or the trade of your active pieces. On every move ask: do I have a threat? If not, which piece can join the game with tempo? Cash in when the gain is decisive or when the threats are running out, and preferably with tempo, as Fischer did."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2qrk2/pbp1n1p1/1p2Pn1p/8/3P4/BBP5/P1P3PP/R2QR1K1 w - - 1 17",
+      "moves": ["Rf1", "Kg8", "Rxf6", "gxf6", "Qh5"],
+      "text": {
+        "pt": "As brancas deram uma peça por dois peões e pelo ataque. O bispo de a3 crava o cavalo de e7. Mantenha a iniciativa: traga mais uma peça criando outra cravada e siga com o ataque. Três lances seus.",
+        "en": "White gave a piece for two pawns and the attack. The a3 bishop pins the e7 knight. Keep the initiative: bring one more piece, creating another pin, and go on with the attack. Three moves of yours."
+      },
+      "hint": {
+        "pt": "A coluna f está aberta e o rei preto está nela.",
+        "en": "The f-file is open and the black king is on it."
+      },
+      "explain": {
+        "pt": "[Rf1] não dá xeque nem captura, mas crava o cavalo de f6 e ameaça tomá-lo. Depois de [Kg8], a torre toma em f6, destrói a proteção do rei e a dama entra por h5. Quem tem a iniciativa procura a peça que ainda não joga e a traz com uma ameaça.",
+        "en": "[Rf1] neither checks nor captures, but it pins the f6 knight and threatens to take it. After [Kg8], the rook takes on f6, wrecks the king's cover and the queen comes in via h5. The side with the initiative looks for the piece that is not playing yet and brings it in with a threat."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual frase descreve melhor a iniciativa?",
+        "en": "Which sentence best describes the initiative?"
+      },
+      "options": [
+        { "pt": "Ter mais material que o adversário", "en": "Having more material than the opponent" },
+        { "pt": "Fazer ameaças que obrigam o adversário a responder, de modo que você decide o rumo da partida", "en": "Making threats the opponent has to answer, so that you decide where the game goes" },
+        { "pt": "Ter mais espaço no centro", "en": "Having more space in the centre" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "line",
+      "fen": "r3k1nr/ppp1qppp/2n1b3/4P3/3NP3/2N5/PPP2PPP/R2QKB1R b KQkq - 0 8",
+      "moves": ["O-O-O", "Nxc6", "Rxd1+", "Rxd1", "bxc6"],
+      "text": {
+        "pt": "As brancas acabaram de tomar um peão em d4 com o cavalo. Ache o lance de desenvolvimento que ganha tempo e jogue a linha: três lances seus.",
+        "en": "White has just taken a pawn on d4 with the knight. Find the developing move that gains time and play the line: three moves of yours."
+      },
+      "explain": {
+        "pt": "O roque grande põe a torre em d8 e crava o cavalo de d4 contra a dama. Se o cavalo toma em c6, a torre toma a dama com xeque. Um lance de desenvolvimento que cria uma ameaça vale por dois.",
+        "en": "Castling long puts the rook on d8 and pins the d4 knight against the queen. If the knight takes on c6, the rook takes the queen with check. A developing move that creates a threat counts double."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqk2r/pppp1ppp/1bP5/3QN3/8/2P5/PP3nPP/RNB1KB1R b KQkq - 0 8",
+      "moves": ["O-O", "cxb7", "Bxb7"],
+      "text": {
+        "pt": "As brancas ameaçam mate em f7 e o peão de c6 ataca b7 e d7. O seu cavalo de f2 ataca a torre de h1. O que vem primeiro, material ou tempo? Jogue dois lances.",
+        "en": "White threatens mate on f7 and the c6 pawn attacks b7 and d7. Your knight on f2 attacks the h1 rook. What comes first, material or time? Play two moves."
+      },
+      "explain": {
+        "pt": "O roque defende f7 e põe a torre em jogo. O bispo retoma em b7 atacando a dama e, se ela tomar o bispo, [Re8] crava o cavalo de e5 contra o rei que ficou no centro. A torre de h1 continua lá para ser tomada depois.",
+        "en": "Castling defends f7 and brings the rook into play. The bishop recaptures on b7 hitting the queen and, if the queen takes the bishop, [Re8] pins the e5 knight against the king stuck in the centre. The h1 rook is still there to be taken later."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/2p1n3/p5qp/1p3rP1/3PB1Q1/1P2P2P/P6K/R4R2 b - - 0 25",
+      "moves": ["Qd6+", "Kg2", "Rxg5"],
+      "text": {
+        "pt": "A sua torre de f5 está cravada contra a dama e atacada duas vezes. Saia da cravada ganhando tempo. Dois lances.",
+        "en": "Your rook on f5 is pinned against the queen and attacked twice. Get out of the pin with tempo. Two moves."
+      },
+      "explain": {
+        "pt": "O xeque tira a dama da cravada sem perder um tempo. Com o rei em g2, a torre toma em g5 e crava a dama branca. Se as brancas interpõem a torre em f4, as pretas tomam duas vezes ali e depois ganham o bispo de e4.",
+        "en": "The check takes the queen out of the pin without losing a tempo. With the king on g2, the rook takes on g5 and pins the white queen. If White interposes the rook on f4, Black takes twice there and then wins the e4 bishop."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/7p/5kp1/2pBp3/1p6/6PP/6K1/8 b - - 2 43",
+      "moves": ["e4", "Bxe4", "Ke5", "Kf3", "Kd4"],
+      "text": {
+        "pt": "Final com peões pretos contra o bispo. Tempo contra material também vale aqui: o rei preto precisa chegar aos seus peões antes que o rei branco os bloqueie. Três lances seus.",
+        "en": "An ending with black pawns against the bishop. Time versus material applies here too: the black king must reach its pawns before the white king blockades them. Three moves of yours."
+      },
+      "explain": {
+        "pt": "O peão de e5 atrapalhava o próprio rei. Entregue em e4, ele dá ao rei a casa e5 com ataque ao bispo, e em seguida d4. Um peão por dois tempos: os peões b e c avançam escoltados.",
+        "en": "The e5 pawn was in its own king's way. Given up on e4, it hands the king the e5 square with an attack on the bishop, and then d4. A pawn for two tempi: the b- and c-pawns advance with an escort."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rn2kb1r/p3qppp/2p2n2/1p2p1B1/2B1P3/1QN5/PPP2PPP/R3K2R w KQkq - 0 10",
+      "solutions": ["Nxb5"],
+      "text": {
+        "pt": "Morphy, 1858. As pretas atacaram o bispo de c4 com o peão b. Recuar dá a elas o tempo de desenvolver o lado do rei. Mantenha a iniciativa.",
+        "en": "Morphy, 1858. Black has attacked the c4 bishop with the b-pawn. Retreating gives them time to develop the kingside. Keep the initiative."
+      },
+      "explain": {
+        "pt": "[Nxb5] troca um cavalo por dois peões e por tempo. Depois de [cxb5] e [Bxb5+], o rei preto fica no centro, as torres brancas entram pela coluna d e as peças pretas do lado do rei nunca chegam a jogar.",
+        "en": "[Nxb5] trades a knight for two pawns and time. After [cxb5] and [Bxb5+], the black king stays in the centre, the white rooks come in on the d-file and Black's kingside pieces never get to play."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você deu um peão por vantagem de desenvolvimento. O adversário precisa de dois lances calmos para rocar e completar o desenvolvimento. O que a posição pede?",
+        "en": "You gave a pawn for a lead in development. The opponent needs two calm moves to castle and complete development. What does the position call for?"
+      },
+      "options": [
+        { "pt": "Melhorar a posição do seu rei e esperar o erro", "en": "Improving your king's position and waiting for a mistake" },
+        { "pt": "Trocar as damas para diminuir o risco", "en": "Trading queens to reduce the risk" },
+        { "pt": "Ameaças imediatas ou a abertura de uma linha agora, mesmo ao custo de mais material", "en": "Immediate threats or opening a line now, even at the cost of more material" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A compensação por tempo tem prazo. Se o adversário completa o desenvolvimento, sobra só o peão a menos. É agora que as linhas precisam abrir.",
+        "en": "Compensation in time has a deadline. If the opponent completes development, all that remains is the missing pawn. The lines have to open now."
+      }
+    }
+  ]
+}

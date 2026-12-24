@@ -1,0 +1,210 @@
+{
+  "id": "n2-31-corredor-com-sacrificio",
+  "level": 2,
+  "order": 31,
+  "title": {
+    "pt": "Mate do corredor com sacrifício",
+    "en": "Back-rank mate with a sacrifice"
+  },
+  "summary": {
+    "pt": "A última fileira está defendida? Troque ou desvie os defensores com xeque.",
+    "en": "Is the back rank defended? Trade off or drag away the defenders with check."
+  },
+  "minutes": 10,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r3r2k/1p4pp/3p4/7Q/p3PR2/P2pq2P/6P1/5R1K w - - 0 1",
+      "text": {
+        "pt": "No mate do corredor simples, ninguém guarda a última fileira. Na vida real quase sempre há um guarda. Conte: quantas peças suas chegam à fileira 8 e quantas dele a defendem? Se você tem uma a mais, pode começar entregando a mais cara. Aqui são três contra duas.",
+        "en": "In a simple back-rank mate, nobody guards the last rank. In real games there is almost always a guard. Count: how many of your pieces reach the 8th rank, and how many of theirs defend it? If you have one more, you can start by giving up the most expensive one. Here it is three against two."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r2k/1p4pp/3p4/7Q/p3PR2/P2pq2P/6P1/5R1K w - - 0 27",
+      "moves": [
+        "Qxe8+",
+        "Rxe8",
+        "Rf8+",
+        "Rxf8",
+        "Rxf8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Três atacantes contra dois defensores. Execute.",
+        "en": "Three attackers against two defenders. Execute."
+      },
+      "explain": {
+        "pt": "Cada captura removeu um guarda, e a última torre ficou sozinha na fileira.",
+        "en": "Each capture removed a guard, and the last rook was left alone on the rank."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r5/5pkp/5qp1/8/4Q3/6P1/PP2R1PP/2r1R2K b - - 2 32",
+      "moves": [
+        "Qf1+",
+        "Rxf1",
+        "Rxf1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Do lado branco, uma torre guarda a primeira fileira. Atraia-a.",
+        "en": "You play Black. On White's side, one rook guards the first rank. Lure it."
+      },
+      "explain": {
+        "pt": "A dama puxou a torre para f1, e a sua torre de c1 capturou com mate.",
+        "en": "The queen pulled the rook to f1, and your c1 rook captured with mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r3k1/p4rpp/8/8/6B1/4n1qP/P5P1/2R4K w - - 0 27",
+      "moves": [
+        "Rxc8+",
+        "Rf8",
+        "Be6+",
+        "Kh8",
+        "Rxf8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "A torre preta vai bloquear. Que xeque aproveita isso?",
+        "en": "The black rook will block. Which check exploits that?"
+      },
+      "explain": {
+        "pt": "O bispo cobriu g8 com xeque, e a torre de f8 ficou sem o apoio do rei.",
+        "en": "The bishop covered g8 with check, and the f8 rook lost its king's support."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o jeito mais simples de nunca levar esse mate?",
+        "en": "What is the simplest way to never suffer this mate?"
+      },
+      "options": [
+        {
+          "pt": "Deixar a dama na última fileira",
+          "en": "Keep the queen on the back rank"
+        },
+        {
+          "pt": "Abrir uma casa de fuga para o rei, com um peão da frente dele",
+          "en": "Give the king an escape square by moving a pawn in front of it"
+        },
+        {
+          "pt": "Trocar os peões do roque",
+          "en": "Trade the castled pawns"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Um lance de peão na hora calma vale mais que duas torres presas na defesa.",
+        "en": "One pawn move at a calm moment is worth more than two rooks tied to defense."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "backRankMate"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Conte atacantes e defensores da última fileira.",
+        "en": "Count attackers and defenders of the back rank."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "6k1/1p3rpp/p3p3/8/4Q1P1/P7/1q5P/3R3K w - - 0 26",
+      "moves": [
+        "Rd8+",
+        "Rf8",
+        "Qxe6+",
+        "Kh8",
+        "Rxf8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em três. A torre preta de f7 vai bloquear em f8.",
+        "en": "Mate in three. The black f7 rook will block on f8."
+      },
+      "explain": {
+        "pt": "A dama deu xeque na diagonal e cobriu g8 no fim.",
+        "en": "The queen checked on the diagonal and covered g8 at the end."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2q2bk1/6pp/4p3/3p4/2rP2N1/4PQ2/6PP/5RK1 w - - 4 28",
+      "moves": [
+        "Qf7+",
+        "Kh8",
+        "Qxf8+",
+        "Qxf8",
+        "Rxf8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O bispo de f8 está defendido uma vez. Quantas vezes você o ataca?",
+        "en": "The f8 bishop is defended. How many times can you hit f8?"
+      },
+      "explain": {
+        "pt": "Dama e torre contra dama: a dama preta recapturou, e a sua torre deu mate.",
+        "en": "Queen and rook against the queen: the black queen recaptured, and your rook gave mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "k2rR3/pp4p1/2p1Q2p/2P3qP/P2r4/6P1/1P6/K4R2 w - - 0 36",
+      "moves": [
+        "Qc8+",
+        "Rxc8",
+        "Rxc8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto está em a8, com os peões em casa.",
+        "en": "The black king is on a8, with its pawns at home."
+      },
+      "explain": {
+        "pt": "A dama atraiu a torre para c8, e a sua torre capturou com mate.",
+        "en": "The queen lured the rook to c8, and your rook captured with mate."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem dama e torre na coluna, e ele defende f8 só com uma torre. Quem captura primeiro em f8?",
+        "en": "You have queen and rook on the file, and they defend f8 with just one rook. Who captures on f8 first?"
+      },
+      "options": [
+        {
+          "pt": "A que deixa o mate no fim, mesmo que seja a dama",
+          "en": "Whichever leaves mate at the end, even the queen"
+        },
+        {
+          "pt": "Sempre a torre",
+          "en": "Always the rook"
+        },
+        {
+          "pt": "Nenhuma, é arriscado",
+          "en": "Neither, it is risky"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Se a última captura é mate, o valor das peças não conta.",
+        "en": "If the last capture is mate, piece values do not count."
+      }
+    }
+  ]
+}

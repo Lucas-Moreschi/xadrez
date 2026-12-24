@@ -1,0 +1,266 @@
+{
+  "id": "n2-02-interferencia-e-desobstrucao",
+  "level": 2,
+  "order": 2,
+  "title": { "pt": "Interferência e desobstrução", "en": "Interference and clearance" },
+  "summary": {
+    "pt": "Interferência: fechar a linha entre o defensor e o que ele defende. Desobstrução: tirar a sua própria peça do caminho, ganhando tempo.",
+    "en": "Interference: close the line between a defender and what it defends. Clearance: get your own piece out of the way, with tempo."
+  },
+  "minutes": 12,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Dama, torre e bispo defendem de longe, ao longo de uma linha. Isso dá duas ideias táticas. Na interferência, você coloca uma peça no meio da linha do adversário: o defensor continua no lugar, mas não enxerga mais o que defendia. Na desobstrução é o contrário: uma peça sua está atrapalhando a sua própria linha ou ocupando a casa de que outra peça precisa, e você a tira dali com um lance forçado.",
+        "en": "Queens, rooks and bishops defend from far away, along a line. That gives two tactical ideas. In an interference, you put a piece in the middle of the opponent's line: the defender stays where it is, but no longer sees what it was guarding. Clearance is the opposite: one of your pieces is blocking your own line, or sitting on the square another piece needs, and you move it away with a forcing move."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "2b3r1/4pk2/p2p2p1/1p1PP3/3B1P2/1B3KRr/P7/8 w - - 1 46",
+      "arrows": ["c8h3", "e5e6"],
+      "squares": ["h3"],
+      "text": {
+        "pt": "A torre branca de g3 ataca a torre preta de h3. Ela é defendida de longe pelo bispo de c8, pela diagonal que passa por e6. Se uma peça branca parar em e6, essa defesa some. O peão de e5 pode avançar para lá, e com xeque, então as pretas não têm tempo de salvar a torre.",
+        "en": "The white rook on g3 attacks the black rook on h3. It is defended from afar by the bishop on c8, along the diagonal that runs through e6. If a white piece lands on e6, that defence disappears. The e5 pawn can step there, and with check, so Black has no time to save the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2b3r1/4pk2/p2p2p1/1p1PP3/3B1P2/1B3KRr/P7/8 w - - 1 46",
+      "moves": ["e6+", "Ke8", "Rxh3"],
+      "text": {
+        "pt": "Feche a diagonal do bispo com xeque e capture a torre.",
+        "en": "Close the bishop's diagonal with check and take the rook."
+      },
+      "explain": {
+        "pt": "O peão em e6 cortou a linha entre c8 e h3. Se o bispo capturasse o peão, o outro peão recapturaria com xeque e a torre cairia do mesmo jeito.",
+        "en": "The pawn on e6 cut the line between c8 and h3. Had the bishop taken the pawn, the other pawn would recapture with check and the rook would fall all the same."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "3r1rk1/1q3pp1/p6p/8/2PpR3/1P6/P1Q2PPP/3R2K1 b - - 0 23",
+      "answer": ["c2"],
+      "text": {
+        "pt": "As pretas jogam. A dama de b7 ataca a torre de e4. Toque na peça branca que defende essa torre.",
+        "en": "Black to move. The queen on b7 attacks the rook on e4. Tap the white piece that defends that rook."
+      },
+      "explain": {
+        "pt": "Só a dama de c2 defende e4, pela diagonal que passa por d3. Repare que o peão preto de d4 pode avançar justamente para d3.",
+        "en": "Only the queen on c2 defends e4, along the diagonal through d3. Notice that the black pawn on d4 can advance exactly to d3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r1rk1/1q3pp1/p6p/8/2PpR3/1P6/P1Q2PPP/3R2K1 b - - 0 23",
+      "moves": ["d3", "Qd2", "Qxe4"],
+      "text": {
+        "pt": "Corte a defesa da torre de e4 com um lance que também ataca a dama.",
+        "en": "Cut the defence of the e4 rook with a move that also attacks the queen."
+      },
+      "explain": {
+        "pt": "O peão em d3 atacou a dama e fechou a diagonal dela ao mesmo tempo. A dama precisou fugir e a torre ficou sem defesa. Capturar o peão com a torre não ajudava: a própria torre branca ficaria em d3, tapando a diagonal.",
+        "en": "The pawn on d3 attacked the queen and closed its diagonal at the same time. The queen had to run and the rook was left undefended. Taking the pawn with the rook did not help: the white rook itself would stand on d3, blocking the diagonal."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r1rk1/5pp1/p1R2q1p/4p1n1/3P2P1/P1P1B2P/5PQ1/3R2K1 b - - 2 24",
+      "moves": ["Nf3+", "Kh1", "Qxc6"],
+      "text": {
+        "pt": "As pretas jogam. A torre de c6 ataca a sua dama e é defendida pela dama branca de g2, pela grande diagonal. Feche essa diagonal com xeque.",
+        "en": "Black to move. The rook on c6 attacks your queen and is defended by the white queen on g2, along the long diagonal. Close that diagonal with check."
+      },
+      "hint": {
+        "pt": "A diagonal de g2 até c6 passa por f3.",
+        "en": "The diagonal from g2 to c6 runs through f3."
+      },
+      "explain": {
+        "pt": "O cavalo em f3 deu xeque e ficou no meio da diagonal. O rei precisou sair do xeque e a torre de c6 caiu. Se a dama capturasse o cavalo, a sua dama a capturaria em f3: dama por cavalo.",
+        "en": "The knight on f3 gave check and sat in the middle of the diagonal. The king had to leave the check and the c6 rook fell. Had the queen taken the knight, your queen would take it on f3: a queen for a knight."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "2b2rk1/1p2qpp1/2p4p/1p1p2N1/r3N2P/8/PPQ2PP1/5RK1 w - - 0 22",
+      "arrows": ["c2h7", "e4f6"],
+      "squares": ["e4", "h7"],
+      "text": {
+        "pt": "Agora a desobstrução. A dama de c2 mira h7, onde daria mate com o apoio do cavalo de g5. O problema é o seu próprio cavalo em e4, parado no meio da diagonal. Um lance qualquer de cavalo daria tempo às pretas de se defender. A solução é tirar o cavalo com xeque: qualquer resposta deixa a diagonal aberta.",
+        "en": "Now clearance. The queen on c2 aims at h7, where it would mate with the support of the knight on g5. The problem is your own knight on e4, standing in the middle of the diagonal. An ordinary knight move would give Black time to defend. The solution is to move the knight away with check: any reply leaves the diagonal open."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2b2rk1/1p2qpp1/2p4p/1p1p2N1/r3N2P/8/PPQ2PP1/5RK1 w - - 0 22",
+      "moves": ["Nf6+", "gxf6", "Qh7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Abra a diagonal da dama com xeque e dê mate.",
+        "en": "Open the queen's diagonal with check and give mate."
+      },
+      "explain": {
+        "pt": "O cavalo se entregou só para sair da frente. Não importa como as pretas respondem ao xeque: a dama chega a h7.",
+        "en": "The knight gave itself up just to get out of the way. However Black answers the check, the queen reaches h7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b3k1/ppN2pp1/7p/2b1r2n/8/3B1P2/PPPB2PP/R4R1K b - - 0 16",
+      "moves": ["Ng3+", "hxg3", "Rh5#"],
+      "verify": "mate",
+      "text": {
+        "pt": "As pretas jogam. A torre de e5 quer dar xeque em h5, mas o seu cavalo ocupa essa casa. Libere a casa com xeque.",
+        "en": "Black to move. The rook on e5 wants to check on h5, but your knight sits on that square. Vacate the square with check."
+      },
+      "explain": {
+        "pt": "O cavalo liberou h5 e, de quebra, obrigou o peão a abrir a coluna h. O bispo de c5 vigia g1, e a torre dá mate.",
+        "en": "The knight vacated h5 and, as a bonus, forced the pawn to open the h-file. The bishop on c5 watches g1, and the rook mates."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7k/p1p2p1p/1p6/8/P5RP/n7/2rBr1P1/K2R4 w - - 5 35",
+      "moves": ["Bc3+", "Rxc3", "Rd8+", "Re8", "Rxe8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em três. A torre de d1 quer chegar a d8, mas o seu bispo está na frente. Tire o bispo da coluna com xeque.",
+        "en": "Mate in three. The rook on d1 wants to reach d8, but your bishop is in front of it. Move the bishop off the file with check."
+      },
+      "hint": {
+        "pt": "O bispo pode dar xeque na grande diagonal.",
+        "en": "The bishop can give check on the long diagonal."
+      },
+      "explain": {
+        "pt": "O xeque do bispo não deu tempo para nada: as pretas tiveram de capturá-lo, e a coluna d ficou livre. A torre de g4 fecha a coluna g, e a última fileira decide.",
+        "en": "The bishop check left no time for anything: Black had to capture it, and the d-file was clear. The rook on g4 closes the g-file, and the back rank decides."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Uma peça sua está tapando a linha de ataque da sua dama. Qual é a melhor maneira de tirá-la do caminho?",
+        "en": "One of your pieces is blocking your queen's line of attack. What is the best way to get it out of the way?"
+      },
+      "options": [
+        { "pt": "Recuar a peça para uma casa segura e atacar no lance seguinte", "en": "Retreat the piece to a safe square and attack next move" },
+        { "pt": "Movê-la com xeque, captura ou ameaça forte, mesmo que ela se perca", "en": "Move it with a check, a capture or a strong threat, even if it is lost" },
+        { "pt": "Trocar as damas antes", "en": "Trade queens first" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A desobstrução precisa ganhar tempo. Um recuo tranquilo dá ao adversário um lance para se defender. Um lance forçado abre a linha e ele não consegue fazer mais nada.",
+        "en": "Clearance has to gain time. A quiet retreat gives the opponent a move to defend. A forcing move opens the line and he cannot do anything else."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["interference", "clearance"],
+      "rating": [1000, 1500],
+      "count": 5,
+      "text": {
+        "pt": "Pratique com problemas dos dois temas. Procure as linhas: qual linha do adversário você pode fechar? Qual linha sua está tapada por uma peça sua?",
+        "en": "Practise with puzzles on both themes. Look for lines: which enemy line can you close? Which of your lines is blocked by your own piece?"
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r5k1/p6p/1p2p1p1/2ppb2q/5r2/2P2P2/PP2BPRP/R5QK w - - 4 21",
+      "moves": ["Rg5", "Qh4", "Rxe5"],
+      "text": {
+        "pt": "O bispo preto de e5 é defendido só pela dama de h5, pela quinta fileira. Corte essa linha atacando a dama.",
+        "en": "The black bishop on e5 is defended only by the queen on h5, along the fifth rank. Cut that line while attacking the queen."
+      },
+      "explain": {
+        "pt": "A torre em g5 atacou a dama e ficou entre ela e o bispo. A dama fugiu e o bispo caiu.",
+        "en": "The rook on g5 attacked the queen and stood between it and the bishop. The queen ran and the bishop fell."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1kr1r3/pp1q4/6p1/5p2/1P1P3p/1Q1Nb3/6PP/3R1R1K w - - 0 36",
+      "moves": ["Ne5", "Qe7", "Qxe3"],
+      "text": {
+        "pt": "A sua dama ataca o bispo de e3, que é defendido pela torre de e8. Feche a coluna e com ganho de tempo.",
+        "en": "Your queen attacks the bishop on e3, which is defended by the rook on e8. Close the e-file with tempo."
+      },
+      "explain": {
+        "pt": "O cavalo em e5 atacou a dama e tapou a coluna e. Depois que a dama saiu, o bispo estava sem defesa.",
+        "en": "The knight on e5 attacked the queen and blocked the e-file. Once the queen moved, the bishop had no defender."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1rb2rk1/1p3pqp/p5p1/3Pn3/4N3/PQ3RPP/1P2R1K1/8 w - - 1 29",
+      "moves": ["Nf6+", "Kh8", "Rxe5"],
+      "text": {
+        "pt": "O cavalo preto de e5 é defendido pela dama de g7. O seu cavalo de e4 tapa a sua torre de e2. Resolva as duas coisas com um xeque.",
+        "en": "The black knight on e5 is defended by the queen on g7. Your knight on e4 blocks your rook on e2. Solve both things with one check."
+      },
+      "explain": {
+        "pt": "Um lance, duas ideias: o cavalo abriu a coluna e para a torre (desobstrução) e fechou a diagonal da dama até e5 (interferência).",
+        "en": "One move, two ideas: the knight opened the e-file for the rook (clearance) and closed the queen's diagonal to e5 (interference)."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "k2r1b1r/pp3ppp/5n2/2Pq4/NP1n1B2/P2P1bPB/5P1P/R2Q1RK1 w - - 4 16",
+      "moves": ["Nb6+", "axb6", "Qa4#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois lances. A dama precisa da casa a4.",
+        "en": "Mate in two moves. The queen needs the a4 square."
+      },
+      "explain": {
+        "pt": "O cavalo liberou a4 com xeque e obrigou o peão a abrir a coluna a. O bispo de f4 vigia b8.",
+        "en": "The knight vacated a4 with check and forced the pawn to open the a-file. The bishop on f4 watches b8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6rk/1p2bpRp/p3pn1B/3p4/1P6/P4r1P/8/6RK w - - 5 32",
+      "moves": ["Rxg8+", "Nxg8", "Bg7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois lances. O bispo de h6 quer a casa g7.",
+        "en": "Mate in two moves. The bishop on h6 wants the g7 square."
+      },
+      "explain": {
+        "pt": "A torre saiu de g7 capturando com xeque. O cavalo que recapturou tirou a última casa do próprio rei, e o bispo deu mate apoiado pela outra torre.",
+        "en": "The rook left g7 by capturing with check. The knight that recaptured took the last square from its own king, and the bishop mated with the other rook's support."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r4/1p3p1p/3p2kb/1p2n2N/6PP/1P3N2/2r5/1R3R1K w - - 1 25",
+      "moves": ["Nxe5+", "dxe5", "Rf6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois lances. O cavalo de f3 tapa a coluna da torre.",
+        "en": "Mate in two moves. The knight on f3 blocks the rook's file."
+      },
+      "explain": {
+        "pt": "O cavalo abriu a coluna f capturando com xeque. A torre chegou a f6, protegida pelo cavalo de h5, e o rei não tinha casas.",
+        "en": "The knight opened the f-file by capturing with check. The rook reached f6, protected by the knight on h5, and the king had no squares."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que é uma interferência?",
+        "en": "What is an interference?"
+      },
+      "options": [
+        { "pt": "Capturar a peça que defende outra", "en": "Capturing the piece that defends another" },
+        { "pt": "Atacar duas peças ao mesmo tempo", "en": "Attacking two pieces at once" },
+        { "pt": "Colocar uma peça na linha entre o defensor e o que ele defende", "en": "Placing a piece on the line between a defender and what it defends" }
+      ],
+      "answer": 2
+    }
+  ]
+}

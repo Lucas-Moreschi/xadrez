@@ -1,0 +1,305 @@
+{
+  "id": "n4-12-finais-de-dama-e-de-cavalo",
+  "level": 4,
+  "order": 12,
+  "title": { "pt": "Finais de dama e de cavalo", "en": "Queen endings and knight endings" },
+  "summary": {
+    "pt": "Nos finais de dama mandam o peão passado e o abrigo do rei; nos de cavalo valem as regras dos finais de peões. No fim, os bispos da mesma cor.",
+    "en": "In queen endings the passed pawn and king shelter rule; knight endings follow pawn-ending rules. Then same-coloured bishops."
+  },
+  "minutes": 20,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "No final de dama, contar peões engana. Três coisas decidem: quão avançado está o peão passado, se o seu rei tem abrigo contra os xeques e se a sua dama está centralizada. Um único peão na sétima, com o rei abrigado, costuma valer mais que dois ou três peões parados. Para quem defende, a arma principal é o xeque perpétuo.",
+        "en": "In a queen ending, counting pawns misleads. Three things decide: how far the passed pawn has advanced, whether your king has shelter from checks, and whether your queen is centralised. A single pawn on the seventh with a sheltered king is usually worth more than two or three pawns standing still. For the defender, the main weapon is perpetual check."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "1K6/P4pk1/2Q3p1/4q3/7p/8/8/8 w - - 3 72",
+      "solutions": ["Kc8"],
+      "text": {
+        "pt": "As brancas têm um peão contra três, mas ele está em a7. As pretas acabam de dar xeque em e5. Ache a casa do rei que acaba com os xeques.",
+        "en": "White has one pawn against three, but it stands on a7. Black has just checked on e5. Find the king square that ends the checks."
+      },
+      "hint": {
+        "pt": "O rei se esconde perto da própria dama. Veja para onde ele vai depois de um xeque em f5.",
+        "en": "The king hides next to its own queen. See where it goes after a check on f5."
+      },
+      "wrong": {
+        "Kb7": {
+          "pt": "Aqui o rei fica exposto: [Qe7+] e os xeques não param mais. É empate por xeque perpétuo.",
+          "en": "Here the king is exposed: [Qe7+] and the checks never stop. It is a draw by perpetual check."
+        },
+        "Qc7": {
+          "pt": "A dama sai do centro e solta a casa e8: [Qe8+] e as pretas dão xeque perpétuo.",
+          "en": "The queen leaves the centre and frees e8: [Qe8+] and Black gives perpetual check."
+        }
+      },
+      "explain": {
+        "pt": "Depois de [Kc8] o único xeque que não entrega a dama é [Qf5+], e [Kb7] esconde o rei atrás da dama: os xeques acabam e o peão promove. Os três peões pretos não entraram na conta.",
+        "en": "After [Kc8] the only check that does not lose the queen is [Qf5+], and [Kb7] hides the king behind the queen: the checks run out and the pawn promotes. Black's three pawns never counted."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/6p1/4p2p/8/P7/1P2pQ1P/2Pq2PK/8 b - - 0 33",
+      "solutions": ["e2"],
+      "text": {
+        "pt": "As brancas têm um peão a mais e ameaçam xeques em a8 e f7. Você joga de pretas. Qual é o lance?",
+        "en": "White is a pawn up and threatens checks on a8 and f7. You are Black. What is the move?"
+      },
+      "hint": {
+        "pt": "Conte os xeques das brancas antes de se defender deles. O rei preto consegue fugir?",
+        "en": "Count White's checks before defending against them. Can the black king walk away?"
+      },
+      "explain": {
+        "pt": "[e2] ganha. Os xeques acabam logo: [Qa8+], [Kf7], [Qf3+], [Ke7], [Qb7+], [Kf6], e o peão promove. O peão a uma casa da promoção vale mais que o peão a mais das brancas.",
+        "en": "[e2] wins. The checks soon run out: [Qa8+], [Kf7], [Qf3+], [Ke7], [Qb7+], [Kf6], and the pawn queens. A pawn one step from promotion outweighs White's extra pawn."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/4Q1pk/7p/8/8/7P/p5PK/2q5 w - - 0 1",
+      "arrows": ["a2a1", "e7e4"],
+      "text": {
+        "pt": "O outro lado da moeda: o rei sem abrigo não escapa dos xeques. Aqui as pretas vão promover em a1 e as brancas não conseguem impedir. Mas o rei preto só tem a casa g8 e o peão g7 para se cobrir, e a dama preta está longe. Antes de abandonar um final de dama, procure sempre o xeque perpétuo.",
+        "en": "The other side of the coin: a king without shelter cannot escape the checks. Here Black is about to promote on a1 and White cannot stop it. But the black king has only g8 and the g7 pawn for cover, and the black queen is far away. Before resigning a queen ending, always look for perpetual check."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/4Q1pk/7p/8/8/7P/p5PK/2q5 w - - 0 1",
+      "solutions": ["Qe4+"],
+      "text": {
+        "pt": "Salve a partida: comece o xeque perpétuo.",
+        "en": "Save the game: start the perpetual check."
+      },
+      "hint": {
+        "pt": "Dê o xeque na diagonal do rei, de uma casa central.",
+        "en": "Check along the king's diagonal, from a central square."
+      },
+      "explain": {
+        "pt": "Depois de [Qe4+], se [Kg8] vem [Qe8+] e a dama volta a e4. Se [g6], [Qe7+] e a dama alterna entre e7 e e8. A dama preta nunca consegue cobrir o xeque. Empate.",
+        "en": "After [Qe4+], if [Kg8] then [Qe8+] and the queen returns to e4. If [g6], [Qe7+] and the queen alternates between e7 and e8. The black queen can never block a check. Draw."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Sua dama pode ir a uma casa central ou capturar um peão distante na ala. Por que a casa central costuma ser a escolha certa?",
+        "en": "Your queen can go to a central square or grab a distant pawn on the wing. Why is the central square usually the right choice?"
+      },
+      "options": [
+        { "pt": "No centro a dama fica protegida pelos peões", "en": "In the centre the queen is protected by pawns" },
+        { "pt": "Do centro ela cobre as casas de xeque, apoia o peão passado e limita a dama rival", "en": "From the centre it covers the checking squares, supports the passed pawn and limits the enemy queen" },
+        { "pt": "Porque peões da ala não têm valor no final de dama", "en": "Because wing pawns have no value in a queen ending" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A dama centralizada faz três trabalhos ao mesmo tempo. A dama na beira ganha um peão e deixa a rival ocupar o centro, de onde saem os xeques e o apoio ao peão passado.",
+        "en": "A centralised queen does three jobs at once. A queen on the edge wins a pawn and lets the rival take the centre, where the checks and the support for the passed pawn come from."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Botvinnik dizia que final de cavalo é final de peões. O cavalo é lento e não perde tempos, então valem as mesmas regras: o peão passado distante desvia o rei ou o cavalo, e o rei ativo decide. Se a troca dos cavalos leva a um final de peões ganho, troque. E lembre: o peão da torre é o pior inimigo do cavalo, que na beira tem metade dos saltos.",
+        "en": "Botvinnik said that knight endings are pawn endings. The knight is slow and cannot lose a tempo, so the same rules apply: the outside passed pawn drags away the king or the knight, and the active king decides. If trading knights leads to a won pawn ending, trade. And remember: the rook pawn is the knight's worst enemy, because on the edge the knight has half its jumps."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/4k3/p4pP1/P4n2/1P1p3P/3K4/8/8 w - - 1 54",
+      "solutions": ["b5"],
+      "text": {
+        "pt": "O cavalo preto vigia a ala do rei. Crie um peão passado que ele não alcance.",
+        "en": "The black knight watches the kingside. Create a passed pawn it cannot reach."
+      },
+      "hint": {
+        "pt": "Um peão da torre, bem longe do cavalo. Sacrifique para abrir caminho.",
+        "en": "A rook pawn, far from the knight. Sacrifice to clear its way."
+      },
+      "explain": {
+        "pt": "Depois de [b5], [axb5], [a6] o peão corre: o cavalo chega um tempo atrasado para vigiar a7 e a8. Se as pretas recusam com [Kd8], [bxa6] e o rei preto sai de perto dos peões g e h. Peão passado distante e peão da torre, as duas ideias juntas.",
+        "en": "After [b5], [axb5], [a6] the pawn runs: the knight arrives one tempo too late to guard a7 and a8. If Black declines with [Kd8], [bxa6] and the black king leaves the g- and h-pawns. Outside passed pawn and rook pawn, both ideas together."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/4k3/K7/P5Np/8/8 b - - 0 71",
+      "solutions": ["h2"],
+      "text": {
+        "pt": "O cavalo branco segura o peão h. Você joga de pretas: o que ganha, avançar o peão ou aproximar o rei primeiro?",
+        "en": "The white knight holds the h-pawn. You are Black: what wins, pushing the pawn or bringing the king first?"
+      },
+      "wrong": {
+        "Kf4": {
+          "pt": "Agora o cavalo bloqueia a tempo com [Nf1]: o peão não chega a h2 em segurança. Empate.",
+          "en": "Now the knight blockades in time with [Nf1]: the pawn cannot reach h2 safely. Draw."
+        }
+      },
+      "explain": {
+        "pt": "Com o peão em h2 o cavalo fica preso à vigia de h1. O rei vem por [Kf4] e f3 até g2 e ganha o cavalo. Contra um peão central o cavalo teria casas dos dois lados; contra o peão da torre, só de um.",
+        "en": "With the pawn on h2 the knight is tied to guarding h1. The king comes via [Kf4] and f3 to g2 and wins the knight. Against a central pawn the knight would have squares on both sides; against a rook pawn, only on one."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1N2k1p1/p2n3p/7P/1P3KP1/8/8/8 w - - 1 45",
+      "moves": ["Nxd6", "Kxd6", "Kf5"],
+      "text": {
+        "pt": "Material igual. Avalie o final de peões que surge depois da troca dos cavalos e jogue os dois primeiros lances.",
+        "en": "Material is level. Assess the pawn ending that arises after the knights come off and play the first two moves."
+      },
+      "hint": {
+        "pt": "Depois da troca, qual rei chega primeiro aos peões da ala do rei?",
+        "en": "After the trade, which king reaches the kingside pawns first?"
+      },
+      "explain": {
+        "pt": "De f5 o rei branco ameaça as duas alas. Se o rei preto defende g7 com [Ke7], vem [Ke5] com a oposição e depois a caça ao peão de a6. Se ele corre para b4, o rei branco entra em g6 e toma g7. Antes de trocar o último par de peças, calcule o final de peões: aqui o rei ativo decide.",
+        "en": "From f5 the white king threatens both wings. If the black king guards g7 with [Ke7], [Ke5] takes the opposition and then hunts the a6 pawn. If it runs to b4, the white king enters g6 and takes g7. Before trading the last pair of pieces, calculate the pawn ending: here the active king decides."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "4b3/1p2k3/1Pp2p2/2P2pp1/3K1P2/3B2P1/8/8 w - - 5 44",
+      "squares": ["b7", "c6", "f5"],
+      "text": {
+        "pt": "Bispos da mesma cor. Regra de ouro: seus peões ficam nas casas da cor oposta à do seu bispo. Assim eles não atrapalham o bispo e não viram alvo do bispo rival. Aqui os bispos são de casas claras, e os peões pretos de b7, c6 e f5 estão em casas claras: são alvos fixos, e o bispo de e8 vive para defendê-los.",
+        "en": "Same-coloured bishops. Golden rule: your pawns belong on squares of the colour opposite to your bishop. Then they do not block your bishop and are not targets for the enemy one. Here the bishops are light-squared, and the black pawns on b7, c6 and f5 stand on light squares: they are fixed targets, and the bishop on e8 lives to defend them."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4b3/1p2k3/1Pp2p2/2P2pp1/3K1P2/3B2P1/8/8 w - - 5 44",
+      "solutions": ["Ba6"],
+      "text": {
+        "pt": "O peão de b7 está fixado numa casa da cor dos bispos. Ataque esse peão da forma mais forte.",
+        "en": "The b7 pawn is fixed on a square of the bishops' colour. Attack it in the strongest way."
+      },
+      "hint": {
+        "pt": "O bispo pode se oferecer: veja o que acontece se o peão b7 capturar.",
+        "en": "The bishop can offer itself: see what happens if the b7 pawn captures."
+      },
+      "explain": {
+        "pt": "[Ba6] ganha o peão: se [bxa6], o peão branco avança a b7 e promove. Depois de [Kd7] e [Bxb7] as brancas têm um peão a mais e o peão de b6 é passado. O peão fraco na cor do bispo não tem defesa quando o atacante chega por trás.",
+        "en": "[Ba6] wins the pawn: after [bxa6] the white pawn steps to b7 and promotes. After [Kd7] and [Bxb7] White is a pawn up and the b6 pawn is passed. A weak pawn on the bishop's colour cannot be held once the attacker gets behind it."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["queenEndgame", "knightEndgame"],
+      "rating": [1800, 2600],
+      "count": 5,
+      "text": {
+        "pt": "Cinco finais de dama e de cavalo de partidas reais. Antes de cada lance, pergunte: quem tem o peão passado mais perigoso e qual rei está mais seguro ou mais ativo?",
+        "en": "Five queen and knight endings from real games. Before each move, ask: who has the more dangerous passed pawn, and which king is safer or more active?"
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "8/p7/2P5/3p3p/3k3K/8/2Q5/7q w - - 1 54",
+      "solutions": ["Kg5"],
+      "text": {
+        "pt": "As brancas têm um peão contra três e estão em xeque. Só uma casa do rei ganha.",
+        "en": "White has one pawn against three and is in check. Only one king square wins."
+      },
+      "explain": {
+        "pt": "Em g5 o rei caminha para os peões pretos, os xeques acabam e o peão segue para c7. Em g3 viria [Qg1+] com xeque perpétuo. Peão passado avançado e rei abrigado valem mais que a contagem de peões.",
+        "en": "On g5 the king walks toward the black pawns, the checks run out and the pawn goes on to c7. On g3 there would follow [Qg1+] with perpetual check. An advanced passed pawn and a sheltered king are worth more than the pawn count."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5Q2/kp5P/p7/8/8/P7/KP1q4/8 b - - 0 1",
+      "solutions": ["Qd5+"],
+      "text": {
+        "pt": "As brancas vão promover em h8. Você joga de pretas. Salve a partida.",
+        "en": "White is about to promote on h8. You are Black. Save the game."
+      },
+      "explain": {
+        "pt": "Xeque perpétuo: depois de [Qd5+], se [b3] vem [Qd2+], e se [Kb1] vem [Qd1+]. A dama branca está longe demais para cobrir.",
+        "en": "Perpetual check: after [Qd5+], if [b3] then [Qd2+], and if [Kb1] then [Qd1+]. The white queen is too far away to block."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Num final de dama, você tem um peão passado na sexta e o rei abrigado. O adversário tem dois peões a mais, todos na casa inicial, e o rei exposto. Quem está melhor?",
+        "en": "In a queen ending you have a passed pawn on the sixth and a sheltered king. Your opponent has two extra pawns, all on their starting squares, and an exposed king. Who is better?"
+      },
+      "options": [
+        { "pt": "O adversário: dois peões a mais decidem", "en": "Your opponent: two extra pawns decide" },
+        { "pt": "Está igual: uma coisa compensa a outra", "en": "It is level: one thing balances the other" },
+        { "pt": "Você: peão passado avançado e abrigo do rei pesam mais que a contagem", "en": "You: the advanced passed pawn and king shelter outweigh the count" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A dama sozinha escolta o peão até a promoção, e o rei exposto do adversário ainda cede tempos com xeques.",
+        "en": "The queen alone escorts the pawn to promotion, and the opponent's exposed king even loses tempi to checks."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/1Kpk3p/6p1/2P1n3/PP6/6P1/7P/8 w - - 3 46",
+      "solutions": ["a5"],
+      "text": {
+        "pt": "Final de cavalo contra peões. Qual peão o cavalo preto não consegue parar?",
+        "en": "Knight against pawns. Which pawn can the black knight not stop?"
+      },
+      "explain": {
+        "pt": "O peão da torre. Depois de [a5], [Nc6], [a6] ele chega a a8, porque na beira o cavalo não acha casa de bloqueio.",
+        "en": "The rook pawn. After [a5], [Nc6], [a6] it reaches a8, because on the edge the knight finds no blockading square."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/6pp/8/5k2/8/4KN2 b - - 3 55",
+      "solutions": ["h4"],
+      "text": {
+        "pt": "Você joga de pretas com dois peões contra o cavalo. Só um lance ganha.",
+        "en": "You are Black with two pawns against the knight. Only one move wins."
+      },
+      "explain": {
+        "pt": "O peão h é o que o cavalo não segura: ele vai a h3 e h2 com o rei em g2. Depois de [g4] o cavalo se sacrifica pelo peão g e o peão da torre sozinho não ganha.",
+        "en": "The h-pawn is the one the knight cannot hold: it goes to h3 and h2 with the king on g2. After [g4] the knight gives itself up for the g-pawn, and the rook pawn alone does not win."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/2b3p1/p1k3P1/4p3/1PKp4/P7/8/2B5 w - - 1 58",
+      "solutions": ["Bh6"],
+      "text": {
+        "pt": "Bispos de casas escuras. O peão de g7 está fixado numa casa escura. Ganhe-o.",
+        "en": "Dark-squared bishops. The g7 pawn is fixed on a dark square. Win it."
+      },
+      "explain": {
+        "pt": "O bispo não pode ser capturado: depois de [gxh6] o peão avança a g7 e promove. As brancas tomam em g7 e o peão passado decide.",
+        "en": "The bishop cannot be taken: after [gxh6] the pawn steps to g7 and promotes. White captures on g7 and the passed pawn decides."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem um bispo de casas claras contra outro bispo de casas claras. Onde devem ficar os seus peões?",
+        "en": "You have a light-squared bishop against another light-squared bishop. Where do your pawns belong?"
+      },
+      "options": [
+        { "pt": "Em casas escuras: livres do bispo rival e sem atrapalhar o seu", "en": "On dark squares: safe from the enemy bishop and out of your own bishop's way" },
+        { "pt": "Em casas claras: assim o seu bispo defende todos", "en": "On light squares: then your bishop defends them all" },
+        { "pt": "Tanto faz, o que conta é o número de peões", "en": "It does not matter, only the number of pawns counts" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Peões na cor do bispo viram alvos fixos e transformam o seu bispo em defensor passivo. O final costuma ser decidido por zugzwang.",
+        "en": "Pawns on the bishop's colour become fixed targets and turn your bishop into a passive defender. Such endings are usually decided by zugzwang."
+      }
+    }
+  ]
+}

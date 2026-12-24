@@ -1,0 +1,11 @@
+node_modules
+dist
+dev-dist
+*.local
+
+server/data
+.env
+.wrangler
+.dev.vars
+*.tsbuildinfo
+*.log

@@ -1,0 +1,201 @@
+{
+  "id": "n2-44-finais-de-cavalo-basicos",
+  "level": 2,
+  "order": 44,
+  "title": {
+    "pt": "Finais de cavalo: primeiras ideias",
+    "en": "Knight endings: first ideas"
+  },
+  "summary": {
+    "pt": "Tire o defensor com xeque, bloqueie no lugar certo e lembre que o cavalo é lento.",
+    "en": "Remove the defender with check, block on the right square and remember the knight is slow."
+  },
+  "minutes": 9,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Finais de cavalo se parecem com finais de peões: rei ativo e peão passado decidem. O cavalo é ótimo para bloquear um peão e para dar garfos, mas demora para trocar de ala. Um peão passado longe dele é meio caminho para ganhar.",
+        "en": "Knight endings resemble pawn endings: an active king and a passed pawn decide. The knight is great at blocking a pawn and giving forks, but slow to switch sides. A passed pawn far from it is half the win."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6p1/4np1p/1pNp1k2/3P4/4KPP1/P7/8 w - - 4 39",
+      "moves": [
+        "g4+",
+        "Kg6",
+        "Nxe6"
+      ],
+      "text": {
+        "pt": "O cavalo de e6 está defendido só pelo rei.",
+        "en": "The e6 knight is defended only by the king."
+      },
+      "explain": {
+        "pt": "O xeque do peão obrigou o rei a escolher, e o cavalo ficou solto.",
+        "en": "The pawn check forced the king to choose, and the knight was left loose."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/1k6/pP4p1/P2K2P1/3p3n/N7/8 b - - 1 38",
+      "moves": [
+        "d2",
+        "Nc3",
+        "Nf2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O peão chega à segunda e o cavalo branco bloqueia. Traga reforço.",
+        "en": "You play Black. The pawn reaches the second rank and the white knight blocks. Bring help."
+      },
+      "explain": {
+        "pt": "Em f2 o seu cavalo cobre d1. O bloqueio não segura mais.",
+        "en": "On f2 your knight covers d1. The blockade no longer holds."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/pPk1p3/n3Pp1p/2NK1P2/7P/6P1/8 b - - 1 46",
+      "moves": [
+        "Nxc4",
+        "b7",
+        "Kxb7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Capture e confira se o peão b passa.",
+        "en": "You play Black. Capture and check whether the b-pawn gets through."
+      },
+      "explain": {
+        "pt": "O rei em c6 estava ao lado e capturou o peão em b7.",
+        "en": "The king on c6 was next to it and took the pawn on b7."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Contra um cavalo, onde é melhor ter o seu peão passado?",
+        "en": "Against a knight, where is it best to have your passed pawn?"
+      },
+      "options": [
+        {
+          "pt": "Ao lado do cavalo",
+          "en": "Next to the knight"
+        },
+        {
+          "pt": "No centro",
+          "en": "In the center"
+        },
+        {
+          "pt": "Perto da borda e longe do cavalo",
+          "en": "Near the edge and far from the knight"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O cavalo leva vários lances para atravessar, e na borda tem menos casas.",
+        "en": "The knight needs several moves to cross, and has fewer squares on the edge."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "knightEndgame"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de cavalo.",
+        "en": "Knight endings."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/7N/8/4k3/5p2/4pK1P/8 b - - 1 63",
+      "moves": [
+        "Kd3",
+        "Ng4",
+        "Kd2",
+        "Kxf3",
+        "e1=Q"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O seu peão está em e2 e o rei branco o segura. Abra caminho.",
+        "en": "You play Black. Your pawn is on e2 and the white king holds it. Clear the way."
+      },
+      "explain": {
+        "pt": "O seu rei chegou a d2 e cobriu e1.",
+        "en": "Your king reached d2 and covered e1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/5P2/3p3N/7K/p1p1P2P/8/PP6/8 b - - 0 43",
+      "moves": [
+        "a3",
+        "bxa3",
+        "c3",
+        "Nf5",
+        "c2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo branco está em h6, longe. Crie um passado já.",
+        "en": "You play Black. The white knight is on h6, far away. Create a passed pawn now."
+      },
+      "explain": {
+        "pt": "O peão a desviou o peão b, e o c passou.",
+        "en": "The a-pawn lured the b-pawn away, and the c-pawn got through."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2K5/8/1kp5/2p5/2P5/5N1p/8/8 b - - 5 63",
+      "moves": [
+        "Ka5",
+        "Kd7",
+        "Kb4",
+        "Kxc6",
+        "Kxc4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Deixe o rei branco pegar c6. O que você ganha em troca?",
+        "en": "You play Black. Let the white king take c6. What do you get in return?"
+      },
+      "explain": {
+        "pt": "O seu rei entrou por b4 e ganhou c4. O cavalo branco ainda precisa vigiar h3.",
+        "en": "Your king entered via b4 and won c4. The white knight still has to watch h3."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Em finais de cavalo com um peão a mais, trocar os cavalos costuma ser:",
+        "en": "In a knight ending a pawn up, trading the knights is usually:"
+      },
+      "options": [
+        {
+          "pt": "Ruim, o cavalo defende o peão",
+          "en": "Bad, the knight defends the pawn"
+        },
+        {
+          "pt": "Bom, se o final de peões estiver ganho",
+          "en": "Good, if the pawn ending is winning"
+        },
+        {
+          "pt": "Indiferente",
+          "en": "Irrelevant"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Calcule o final de peões antes de oferecer a troca.",
+        "en": "Calculate the pawn ending before offering the trade."
+      }
+    }
+  ]
+}

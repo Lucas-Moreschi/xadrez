@@ -1,0 +1,258 @@
+{
+  "id": "n3-17-padroes-de-mate-avancados",
+  "level": 3,
+  "order": 17,
+  "title": {
+    "pt": "Padrões de mate avançados",
+    "en": "Advanced mating patterns"
+  },
+  "summary": {
+    "pt": "Boden, dragonas, gancho, Pillsbury e mate árabe: desenhos que transformam um sacrifício em lance óbvio.",
+    "en": "Boden, epaulettes, hook, Pillsbury and Arabian mate: pictures that turn a sacrifice into an obvious move."
+  },
+  "minutes": 12,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2kr4/3n4/B7/8/5B2/8/8/6K1",
+      "arrows": [
+        "a6c8",
+        "f4b8"
+      ],
+      "text": {
+        "pt": "Quem conhece o desenho final calcula de trás para a frente. Este é o mate de Boden: dois bispos em diagonais que se cruzam, e o rei preso pelas próprias peças. Nas próximas posições, pergunte sempre: quais casas o rei ainda tem, e qual peça minha tira a última?",
+        "en": "If you know the final picture, you calculate backwards. This is Boden's mate: two bishops on crossing diagonals, and a king trapped by its own pieces. In the next positions always ask: which squares does the king still have, and which of my pieces takes away the last one?"
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r5k1/p1p4p/1nQ3b1/2b5/8/P1N1q1P1/1P1NP2P/2KR3R b - - 0 1",
+      "moves": [
+        "Qxc3+",
+        "bxc3",
+        "Bxa3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Os seus bispos apontam para o rei em c1. Abra o caminho.",
+        "en": "You play Black. Your bishops point at the king on c1. Clear the way."
+      },
+      "explain": {
+        "pt": "O bispo de g6 já tirava b1 e c2. A dama se entregou para abrir a ala da dama para o outro bispo.",
+        "en": "The bishop on g6 already took away b1 and c2. The queen gave herself up to open the queenside for the other bishop."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4bk1/pp5p/2p3p1/5bP1/2PB4/5Q1P/q4PB1/3R3K w - - 0 1",
+      "moves": [
+        "Qd5+",
+        "cxd5",
+        "Bxd5+",
+        "Be6",
+        "Bxe6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Dois bispos lado a lado também dão mate. Falta abrir a diagonal para g8.",
+        "en": "Two bishops side by side also give mate. You need to open the diagonal to g8."
+      },
+      "explain": {
+        "pt": "O bispo de d4 controla g7 e h8. Com a diagonal aberta, o outro dá o golpe.",
+        "en": "The bishop on d4 controls g7 and h8. Once the diagonal opens, the other one delivers the blow."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1n4QR/1pp1kr2/3p1p2/1q6/1p2KP2/r3P3/3P4/6N1 w - - 0 1",
+      "moves": [
+        "Qd8+",
+        "Ke6",
+        "Re8+",
+        "Re7",
+        "Qxe7#|Rxe7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate das dragonas: as peças ao lado do rei viram a prisão dele.",
+        "en": "Epaulette mate: the pieces beside the king become its prison."
+      },
+      "explain": {
+        "pt": "Cada xeque deixou o rei com um lance só.",
+        "en": "Each check left the king with a single move."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k1n/p4p1p/1p3N2/2p3P1/2K5/1P6/r2r4/4R3 w - - 0 1",
+      "moves": [
+        "Re8+",
+        "Kg7",
+        "Rg8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate do gancho: a torre apoiada pelo cavalo, o cavalo apoiado pelo peão.",
+        "en": "Hook mate: the rook supported by the knight, the knight supported by the pawn."
+      },
+      "explain": {
+        "pt": "Torre em g8, cavalo em f6, peão em g5. O peão ainda tira h6 do rei.",
+        "en": "Rook on g8, knight on f6, pawn on g5. The pawn also takes h6 away from the king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b1r1k1/pp3p1p/7B/4p1P1/3Q4/8/PPP4P/2KR2Nq w - - 0 1",
+      "moves": [
+        "Qxe5",
+        "Rxe5",
+        "Rd8+",
+        "Re8",
+        "Rxe8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O bispo de h6 controla f8 e g7. O que falta na última fileira?",
+        "en": "The bishop on h6 controls f8 and g7. What is missing on the back rank?"
+      },
+      "explain": {
+        "pt": "A dama saiu da coluna d com ameaça de mate, e a torre entrou.",
+        "en": "The queen left the d-file threatening mate, and the rook came in."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/4R3/6pp/8/1P2P3/5nPP/r4rB1/5R1K b - - 0 1",
+      "moves": [
+        "Rxf1+",
+        "Bxf1",
+        "Rh2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate árabe: cavalo em f3 e torre em h2. Tire o que atrapalha.",
+        "en": "You play Black. Arabian mate: knight on f3 and rook on h2. Remove what is in the way."
+      },
+      "explain": {
+        "pt": "O cavalo protege a torre e ainda controla g1.",
+        "en": "The knight protects the rook and also controls g1."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "mateIn3"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Mates em 3. Imagine primeiro a posição final.",
+        "en": "Mates in 3. Picture the final position first."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "4r2k/5Bbp/1p1p2p1/p1p2p2/5P1B/7P/1Pq3P1/4R2K w - - 0 1",
+      "moves": [
+        "Rxe8+",
+        "Bf8",
+        "Bf6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois.",
+        "en": "Mate in two."
+      },
+      "explain": {
+        "pt": "Os dois bispos fecham todas as casas.",
+        "en": "The two bishops close every square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/1p3p1p/p5p1/q1bQ1b2/8/2P3PP/PP1N4/2KRR3 b - - 0 1",
+      "moves": [
+        "Qxc3+",
+        "bxc3",
+        "Ba3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Ache o Boden.",
+        "en": "You play Black. Find Boden's mate."
+      },
+      "explain": {
+        "pt": "O bispo de f5 cobre b1 e c2.",
+        "en": "The bishop on f5 covers b1 and c2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1R3Bpk/1p3b1p/5P2/4p3/BP2PbK1/P4P1P/3r4 b - - 0 1",
+      "moves": [
+        "Rg1+",
+        "Kf4",
+        "Rg4#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em dois.",
+        "en": "You play Black. Mate in two."
+      },
+      "explain": {
+        "pt": "O bispo de f3 protege a torre.",
+        "en": "The bishop on f3 protects the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1p2PR2/p7/8/P2k1Npp/1P6/6P1/2r2nK1 b - - 0 1",
+      "moves": [
+        "Ng3+",
+        "Kf2",
+        "Rf1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Descoberto primeiro, gancho depois.",
+        "en": "You play Black. Discovered check first, hook next."
+      },
+      "explain": {
+        "pt": "O cavalo de g3 protege a torre, e o peão de h4 protege o cavalo.",
+        "en": "The knight on g3 protects the rook, and the h4 pawn protects the knight."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "No mate de Boden, o que costuma ser sacrificado, e onde?",
+        "en": "In Boden's mate, what is usually sacrificed, and where?"
+      },
+      "options": [
+        {
+          "pt": "Um peão em h6",
+          "en": "A pawn on h6"
+        },
+        {
+          "pt": "A dama, na coluna c, contra o roque grande",
+          "en": "The queen, on the c-file, against queenside castling"
+        },
+        {
+          "pt": "Um bispo em f7",
+          "en": "A bishop on f7"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A dama captura em c3 ou c6 e abre a diagonal do segundo bispo.",
+        "en": "The queen captures on c3 or c6 and opens the diagonal for the second bishop."
+      }
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "id": "n2-07-mate-em-3",
+  "level": 2,
+  "order": 7,
+  "title": { "pt": "Mate em 3: a rede de mate", "en": "Mate in 3: the mating net" },
+  "summary": {
+    "pt": "Para dar mate em três, primeiro veja as casas de fuga do rei, depois calcule os xeques e, se faltar um, procure o lance calmo que fecha a rede.",
+    "en": "To mate in three, first see the king's flight squares, then calculate the checks and, if none works, look for the quiet move that closes the net."
+  },
+  "minutes": 14,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Um mate em três não se acha testando lances ao acaso. Siga três passos. Um: olhe para o rei adversário e conte as casas para onde ele pode ir. Quanto menos casas, mais perto está o mate. Dois: comece pelos xeques, porque as respostas a um xeque são poucas e dá para calcular todas. Três: se nenhum xeque funciona, procure um lance calmo que tire a última casa de fuga e ameace mate imediato. Em todos os casos, visualize a posição final e confira se é mate mesmo.",
+        "en": "You do not find a mate in three by trying moves at random. Follow three steps. One: look at the enemy king and count the squares it can go to. The fewer squares, the closer the mate. Two: start with the checks, because there are few answers to a check and you can calculate them all. Three: if no check works, look for a quiet move that takes away the last flight square and threatens immediate mate. In every case, visualise the final position and make sure it really is mate."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "4r1k1/pb1p1ppp/1p1P4/2n5/2N1q3/6P1/P4Q1P/5RK1 w - - 4 27",
+      "arrows": ["f2f7", "f1f8"],
+      "squares": ["f7", "f8"],
+      "text": {
+        "pt": "O rei preto está preso atrás dos próprios peões. A dama e a torre brancas estão na coluna f. O primeiro xeque é a captura em f7: o rei só tem h8. Aí vem a ideia que você já conhece da última fileira: a dama se entrega em f8, a torre preta é obrigada a capturar, e a torre branca recaptura com mate. Três lances, todos com xeque, nenhuma escolha para as pretas.",
+        "en": "The black king is stuck behind its own pawns. The white queen and rook are on the f-file. The first check is the capture on f7: the king only has h8. Then comes the idea you already know from the back rank: the queen gives itself up on f8, the black rook is forced to capture, and the white rook recaptures with mate. Three moves, all checks, no choice for Black."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/pb1p1ppp/1p1P4/2n5/2N1q3/6P1/P4Q1P/5RK1 w - - 4 27",
+      "moves": ["Qxf7+", "Kh8", "Qf8+", "Rxf8", "Rxf8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Dê mate em três lances, só com xeques.",
+        "en": "Mate in three moves, using only checks."
+      },
+      "explain": {
+        "pt": "Cada xeque tinha uma única resposta. Quando a linha é toda forçada, você consegue calcular três lances sem se perder.",
+        "en": "Each check had a single answer. When the whole line is forced, you can calculate three moves without getting lost."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r5k1/5p1p/8/p1R4p/8/B3P1PP/5n1K/8 w - - 0 35",
+      "moves": ["Rg5+", "Kh8", "Bb2+", "f6", "Bxf6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em três com torre e bispo. Antes de jogar, veja as casas do rei: quando a torre sair de c5, o bispo de a3 passa a vigiar f8.",
+        "en": "Mate in three with rook and bishop. Before you play, look at the king's squares: once the rook leaves c5, the bishop on a3 watches f8."
+      },
+      "hint": {
+        "pt": "A torre dá xeque na coluna g. Depois o bispo muda de diagonal.",
+        "en": "The rook checks on the g-file. Then the bishop switches diagonals."
+      },
+      "explain": {
+        "pt": "A torre fechou a coluna g e empurrou o rei para o canto. O bispo deu xeque na grande diagonal, o peão se interpôs e foi capturado com mate. Primeiro prender o rei, depois o xeque final.",
+        "en": "The rook closed the g-file and pushed the king into the corner. The bishop checked on the long diagonal, the pawn interposed and was captured with mate. First box the king in, then the final check."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "3r4/1n4p1/1pp3pp/4R1k1/1P4N1/2P4P/6PK/8 b - - 4 41",
+      "answer": ["f4", "h4"],
+      "text": {
+        "pt": "A torre branca acabou de dar xeque em e5. Toque em todas as casas para onde o rei preto pode ir.",
+        "en": "The white rook has just given check on e5. Tap every square the black king can go to."
+      },
+      "explain": {
+        "pt": "A torre vigia a quinta fileira inteira, o cavalo vigia f6 e é defendido pelo peão de h3, e o peão preto ocupa h6. Sobram f4 e h4. Se você sabe para onde o rei vai, consegue preparar o lance seguinte.",
+        "en": "The rook watches the whole fifth rank, the knight watches f6 and is defended by the h3 pawn, and a black pawn occupies h6. Only f4 and h4 are left. If you know where the king is going, you can prepare the next move."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r4/1n4p1/1pp3pp/6k1/1P4N1/2P4P/6PK/4R3 w - - 3 41",
+      "moves": ["Re5+", "Kf4", "g3+", "Kf3", "Re3#"],
+      "verify": "mate",
+      "text": {
+        "pt": "A mesma posição, um lance antes. O rei preto saiu para passear. Dê mate em três lances.",
+        "en": "The same position, one move earlier. The black king has gone for a walk. Mate in three moves."
+      },
+      "hint": {
+        "pt": "Depois do xeque de torre, o peão g dá o segundo xeque.",
+        "en": "After the rook check, the g-pawn gives the second check."
+      },
+      "explain": {
+        "pt": "A torre, o cavalo, os peões e o seu rei formaram uma rede: a cada xeque o rei tinha menos casas, até não sobrar nenhuma. Se o rei fosse para h4, o peão g daria mate na hora.",
+        "en": "The rook, the knight, the pawns and your king formed a net: with each check the king had fewer squares, until none was left. Had the king gone to h4, the g-pawn would mate on the spot."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "1r4k1/6P1/3p2K1/4p3/4P3/5P2/p1p5/2R5 w - - 5 50",
+      "arrows": ["c1h1", "h1h8"],
+      "squares": ["g8"],
+      "text": {
+        "pt": "O lance calmo. Aqui as pretas estão a um lance de promover, e as brancas não têm nenhum xeque. Mas olhe o rei preto: ele não tem casa nenhuma, preso pelo seu rei e pelo peão de g7. Um rei sem casas leva mate com qualquer xeque que não possa ser capturado nem bloqueado. A torre só precisa de um lance para chegar à coluna h, e as pretas não têm como impedir o xeque em h8.",
+        "en": "The quiet move. Here Black is one move from promoting, and White has no check at all. But look at the black king: it has no squares, boxed in by your king and the g7 pawn. A king with no squares is mated by any check that cannot be captured or blocked. The rook needs just one move to reach the h-file, and Black cannot prevent the check on h8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r4k1/6P1/3p2K1/4p3/4P3/5P2/p1p5/2R5 w - - 5 50",
+      "moves": ["Rh1", "d5", "Rh8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois, sem xeque no primeiro lance.",
+        "en": "Mate in two, with no check on the first move."
+      },
+      "explain": {
+        "pt": "O primeiro lance não deu xeque, mas criou uma ameaça de mate sem defesa. Quando o rei já está sem casas, o lance calmo é mais forte que qualquer xeque.",
+        "en": "The first move was not a check, but it created a mate threat with no defence. When the king already has no squares, the quiet move is stronger than any check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/ppp2pp1/6p1/3N4/5P2/1P6/P4RPP/2n4K w - - 0 28",
+      "moves": ["Ne7+", "Kh7", "Rf3", "g5", "Rh3#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em três: um xeque, um lance calmo e o mate. O cavalo começa.",
+        "en": "Mate in three: a check, a quiet move and mate. The knight starts."
+      },
+      "hint": {
+        "pt": "Com o cavalo em e7 e o rei em h7, as casas g8 e g6 estão vigiadas. Falta só um xeque na coluna h.",
+        "en": "With the knight on e7 and the king on h7, g8 and g6 are watched. All that is missing is a check on the h-file."
+      },
+      "explain": {
+        "pt": "O cavalo em e7 tirou g8 e g6. O rei ficou preso na coluna h, atrás do próprio peão de g7. A torre subiu calmamente para f3 e nada impedia o mate em h3.",
+        "en": "The knight on e7 took away g8 and g6. The king was stuck on the h-file, behind its own g7 pawn. The rook calmly stepped up to f3 and nothing could stop the mate on h3."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o erro mais comum de quem ataca o rei?",
+        "en": "What is the most common mistake when attacking the king?"
+      },
+      "options": [
+        { "pt": "Calcular os xeques antes dos outros lances", "en": "Calculating the checks before other moves" },
+        { "pt": "Dar xeques sem olhar para onde o rei vai, e acabar empurrando-o para um lugar seguro", "en": "Giving checks without looking where the king goes, and ending up driving it to safety" },
+        { "pt": "Contar as casas de fuga do rei", "en": "Counting the king's flight squares" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Xeque não é objetivo. Um xeque só serve se, depois dele, o rei tem menos casas do que antes. Antes de cada xeque, veja para onde o rei pode ir e se você tem o lance seguinte.",
+        "en": "A check is not a goal. A check is only useful if, after it, the king has fewer squares than before. Before each check, see where the king can go and whether you have the next move."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["mateIn3"],
+      "rating": [1000, 1500],
+      "count": 5,
+      "text": {
+        "pt": "Pratique mates em três. Em cada posição: casas do rei, xeques primeiro, lance calmo se precisar.",
+        "en": "Practise mates in three. In each position: the king's squares, checks first, a quiet move if needed."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r5k1/ppp3pp/1n2r3/3qP2Q/1B1n4/8/PP4PP/4RRK1 w - - 3 21",
+      "moves": ["Qf7+", "Kh8", "Qf8+", "Rxf8", "Rxf8#"],
+      "verify": "mate",
+      "text": { "pt": "Mate em três lances.", "en": "Mate in three moves." },
+      "explain": {
+        "pt": "Xeque em f7, o rei vai para o canto, e a dama se entrega em f8 para a torre dar mate na última fileira.",
+        "en": "Check on f7, the king goes to the corner, and the queen gives itself up on f8 so that the rook mates on the back rank."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/4R1pk/2p4p/1p1b1Kp1/1P4N1/2P2PbP/2r3P1/8 w - - 4 42",
+      "moves": ["Nf6+", "Kh8", "Re8+", "Bg8", "Rxg8#"],
+      "verify": "mate",
+      "text": { "pt": "Mate em três lances com torre e cavalo.", "en": "Mate in three moves with rook and knight." },
+      "explain": {
+        "pt": "O peão de g7 estava cravado pela torre e não pôde capturar o cavalo. No canto, o rei levou mate da torre em g8, protegida pelo cavalo.",
+        "en": "The g7 pawn was pinned by the rook and could not capture the knight. In the corner, the king was mated by the rook on g8, protected by the knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1k4r/1R5p/p3Nn2/3p4/4n3/4q1P1/P1P2P1P/5RK1 w - - 3 24",
+      "moves": ["Rc7+", "Kb8", "Rb1+", "Qb6", "Rxb6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "A sua torre de b7 está atacada pelo rei e a dama preta ataca o seu cavalo. Só xeques: mate em três.",
+        "en": "Your rook on b7 is attacked by the king and the black queen attacks your knight. Checks only: mate in three."
+      },
+      "explain": {
+        "pt": "A torre deu xeque em c7, protegida pelo cavalo. A outra torre entrou na coluna b, e a dama só pôde atrasar o mate por um lance.",
+        "en": "The rook checked on c7, protected by the knight. The other rook entered the b-file, and the queen could only delay the mate by one move."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/ppp3pp/4p2r/4q3/4P2r/2N4P/PP4P1/R4RQK b - - 0 22",
+      "moves": ["Rxh3+", "gxh3", "Rxh3+", "Kg2", "Qg3#"],
+      "verify": "mate",
+      "text": { "pt": "As pretas jogam e dão mate em três lances.", "en": "Black to move and mate in three moves." },
+      "explain": {
+        "pt": "Uma torre se sacrificou para abrir o rei, a outra deu o segundo xeque, e a dama deu mate em g3, protegida pela torre.",
+        "en": "One rook sacrificed itself to open up the king, the other gave the second check, and the queen mated on g3, protected by the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q1r1k/pp3p1p/3b1p1B/3pN3/3P4/8/PPP3PP/R2Q2K1 w - - 2 17",
+      "moves": ["Qg4", "f5", "Qg7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois, começando com um lance calmo. O rei preto já não tem casas.",
+        "en": "Mate in two, starting with a quiet move. The black king already has no squares."
+      },
+      "explain": {
+        "pt": "A dama ameaçou mate em g7, apoiada pelo bispo de h6, e nenhuma defesa serve. Se a torre fosse para g8 cobrir a casa, o cavalo daria mate em f7.",
+        "en": "The queen threatened mate on g7, backed by the bishop on h6, and no defence works. Had the rook gone to g8 to cover the square, the knight would mate on f7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7k/pp4p1/8/2p2r2/8/P4BbP/1PPP2P1/R1B3K1 b - - 2 28",
+      "moves": ["Re5", "Be2", "Rxe2", "b3", "Re1#"],
+      "verify": "mate",
+      "text": {
+        "pt": "As pretas jogam e dão mate em três. O seu bispo de g3 já tira f2 e h2 do rei branco. Comece com um lance calmo.",
+        "en": "Black to move and mate in three. Your bishop on g3 already takes f2 and h2 from the white king. Start with a quiet move."
+      },
+      "explain": {
+        "pt": "A torre foi para a coluna e ameaçando mate em e1. As brancas só puderam colocar o bispo no caminho, e isso atrasou o mate em um lance.",
+        "en": "The rook went to the e-file threatening mate on e1. White could only put the bishop in the way, and that delayed the mate by one move."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você procura um mate e nenhum xeque funciona. O que procurar em seguida?",
+        "en": "You are looking for a mate and no check works. What do you look for next?"
+      },
+      "options": [
+        { "pt": "Uma troca de damas", "en": "A queen trade" },
+        { "pt": "Um peão para capturar", "en": "A pawn to capture" },
+        { "pt": "Um lance calmo que tire a última casa de fuga e ameace mate", "en": "A quiet move that takes away the last flight square and threatens mate" }
+      ],
+      "answer": 2
+    }
+  ]
+}

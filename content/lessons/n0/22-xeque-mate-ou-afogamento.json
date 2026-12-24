@@ -1,0 +1,290 @@
+{
+  "id": "n0-22-xeque-mate-ou-afogamento",
+  "level": 0,
+  "order": 22,
+  "title": {
+    "pt": "É xeque, mate ou afogamento?",
+    "en": "Is it check, mate or stalemate?"
+  },
+  "summary": {
+    "pt": "Duas perguntas separam a vitória do empate.",
+    "en": "Two questions separate a win from a draw."
+  },
+  "minutes": 7,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+      "text": {
+        "pt": "Duas perguntas resolvem tudo. O rei está atacado? Existe algum lance legal? Atacado e sem lance: mate. Atacado e com lance: xeque. Não atacado e sem lance: afogamento, que é empate. Aqui as pretas jogam, o rei não está atacado e não tem para onde ir. Empate.",
+        "en": "Two questions settle everything. Is the king attacked? Is there any legal move? Attacked with no move: mate. Attacked with a move: check. Not attacked with no move: stalemate, which is a draw. Here it is Black to move, the king is not attacked and has nowhere to go. Draw."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "É a vez das pretas. O que aconteceu?",
+        "en": "It is Black to move. What happened?"
+      },
+      "options": [
+        {
+          "pt": "Xeque-mate",
+          "en": "Checkmate"
+        },
+        {
+          "pt": "Só xeque",
+          "en": "Just check"
+        },
+        {
+          "pt": "Afogamento",
+          "en": "Stalemate"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A dama ataca o rei e o rei branco a protege. Não há fuga.",
+        "en": "The queen attacks the king and the white king protects her. There is no escape."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "R5k1/5pp1/7p/8/8/8/8/6K1 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "É a vez das pretas. O que aconteceu?",
+        "en": "It is Black to move. What happened?"
+      },
+      "options": [
+        {
+          "pt": "Xeque-mate",
+          "en": "Checkmate"
+        },
+        {
+          "pt": "Só xeque",
+          "en": "Just check"
+        },
+        {
+          "pt": "Afogamento",
+          "en": "Stalemate"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O peão está em h6, então o rei escapa por h7.",
+        "en": "The pawn is on h6, so the king escapes to h7."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/2Q5/8/8/8/1K6/8/k7 w - - 0 1",
+      "solutions": [
+        "Qc1#"
+      ],
+      "verify": "mate",
+      "wrong": {
+        "Qc2": {
+          "pt": "Afogamento: o rei preto não está atacado e não tem lance. Empate.",
+          "en": "Stalemate: the black king is not attacked and has no move. Draw."
+        }
+      },
+      "text": {
+        "pt": "Uma casa dá mate e outra, bem perto, dá empate. Ache o mate.",
+        "en": "One square gives mate and another, very close, gives a draw. Find the mate."
+      },
+      "explain": {
+        "pt": "A dama ataca o rei pela fileira 1, e o seu rei cobre a2 e b2.",
+        "en": "The queen attacks the king along the 1st rank, and your king covers a2 and b2."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "k7/2Q5/7p/8/8/8/8/K7 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "É a vez das pretas. O rei preto não tem casa. O que acontece?",
+        "en": "It is Black to move. The black king has no square. What happens?"
+      },
+      "options": [
+        {
+          "pt": "Xeque-mate",
+          "en": "Checkmate"
+        },
+        {
+          "pt": "Só xeque",
+          "en": "Just check"
+        },
+        {
+          "pt": "Afogamento",
+          "en": "Stalemate"
+        },
+        {
+          "pt": "Nada disso, o jogo segue",
+          "en": "None of these, the game goes on"
+        }
+      ],
+      "answer": 3,
+      "explain": {
+        "pt": "O rei não anda, mas o peão de h6 anda. Com lance legal, não há afogamento.",
+        "en": "The king cannot move, but the h6 pawn can. With a legal move available, there is no stalemate."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Quando você está ganhando fácil, o afogamento é o maior perigo. Antes de soltar um lance que não dá xeque, pergunte: o adversário vai ter algum lance? Se a resposta for não, escolha outro.",
+        "en": "When you are winning easily, stalemate is the biggest danger. Before playing a move that is not a check, ask: will my opponent have a move? If the answer is no, choose another."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "fen": "k7/2Q5/8/8/8/8/8/K7 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "É a vez das pretas. O que aconteceu?",
+        "en": "It is Black to move. What happened?"
+      },
+      "options": [
+        {
+          "pt": "Xeque-mate",
+          "en": "Checkmate"
+        },
+        {
+          "pt": "Só xeque",
+          "en": "Just check"
+        },
+        {
+          "pt": "Afogamento",
+          "en": "Stalemate"
+        },
+        {
+          "pt": "Nada disso, o jogo segue",
+          "en": "None of these, the game goes on"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A dama cobre a7, b7 e b8, mas não ataca a8. Sem xeque e sem lance: empate.",
+        "en": "The queen covers a7, b7 and b8 but does not attack a8. No check and no move: a draw."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "R5k1/5ppp/8/8/8/3r4/8/6K1 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "É a vez das pretas. O que aconteceu?",
+        "en": "It is Black to move. What happened?"
+      },
+      "options": [
+        {
+          "pt": "Xeque-mate",
+          "en": "Checkmate"
+        },
+        {
+          "pt": "Só xeque",
+          "en": "Just check"
+        },
+        {
+          "pt": "Afogamento",
+          "en": "Stalemate"
+        },
+        {
+          "pt": "Nada disso, o jogo segue",
+          "en": "None of these, the game goes on"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre preta volta para d8 e bloqueia. É só xeque.",
+        "en": "The black rook drops back to d8 and blocks. It is just check."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "R5k1/5ppp/8/8/8/8/2r5/6K1 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "Mudou um detalhe: a torre preta está em c2. É a vez das pretas. E agora?",
+        "en": "One detail changed: the black rook is on c2. It is Black to move. What now?"
+      },
+      "options": [
+        {
+          "pt": "Xeque-mate",
+          "en": "Checkmate"
+        },
+        {
+          "pt": "Só xeque",
+          "en": "Just check"
+        },
+        {
+          "pt": "Afogamento",
+          "en": "Stalemate"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Ela bloqueia em c8. Sempre procure o bloqueio antes de comemorar.",
+        "en": "It blocks on c8. Always look for the block before celebrating."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "R5k1/5ppp/8/8/8/8/5b2/7K b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "É a vez das pretas. O que aconteceu?",
+        "en": "It is Black to move. What happened?"
+      },
+      "options": [
+        {
+          "pt": "Xeque-mate",
+          "en": "Checkmate"
+        },
+        {
+          "pt": "Só xeque",
+          "en": "Just check"
+        },
+        {
+          "pt": "Afogamento",
+          "en": "Stalemate"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O bispo de f2 não alcança b8, c8, d8, e8 nem f8 em um lance, e os peões prendem o rei.",
+        "en": "The f2 bishop cannot reach b8, c8, d8, e8 or f8 in one move, and the pawns box in the king."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a diferença entre mate e afogamento?",
+        "en": "What is the difference between checkmate and stalemate?"
+      },
+      "options": [
+        {
+          "pt": "No afogamento o rei está no canto",
+          "en": "In stalemate the king is in the corner"
+        },
+        {
+          "pt": "No mate o rei está atacado; no afogamento, não",
+          "en": "In checkmate the king is attacked; in stalemate it is not"
+        },
+        {
+          "pt": "No afogamento ainda há lances",
+          "en": "In stalemate there are still moves"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Nos dois não existe lance legal. O xeque é que decide entre vitória e empate.",
+        "en": "In both there is no legal move. The check decides between a win and a draw."
+      }
+    }
+  ]
+}

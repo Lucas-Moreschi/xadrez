@@ -1,0 +1,253 @@
+{
+  "id": "n2-03-lance-intermediario",
+  "level": 2,
+  "order": 3,
+  "title": { "pt": "O lance intermediário", "en": "The in-between move" },
+  "summary": {
+    "pt": "Antes da recaptura automática, procure um xeque ou uma ameaça maior. Muitas vezes ele muda o resultado da troca.",
+    "en": "Before the automatic recapture, look for a check or a bigger threat. It often changes the result of the exchange."
+  },
+  "minutes": 12,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O adversário captura uma peça sua e você recaptura: parece obrigatório, mas não é. O lance intermediário (os livros também usam a palavra alemã zwischenzug) é um lance forçado jogado antes da recaptura: um xeque, uma captura com xeque ou uma ameaça maior do que a dele. O adversário precisa responder, e só então você recaptura, em condições melhores.",
+        "en": "The opponent captures one of your pieces and you recapture: it looks compulsory, but it is not. The in-between move (books also use the German word zwischenzug) is a forcing move played before the recapture: a check, a capture with check or a threat bigger than his. The opponent has to answer, and only then do you recapture, on better terms."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "3r3k/6p1/pp3p1p/4p3/2P5/5q2/PP3PPP/3R2K1 w - - 0 29",
+      "arrows": ["g2f3", "d1d8"],
+      "squares": ["f3", "d8"],
+      "text": {
+        "pt": "As pretas acabaram de capturar a dama branca em f3. A mão vai sozinha para recapturar com o peão. Mas aí a torre preta toma a sua torre em d1 com xeque e as pretas ficam com uma torre a mais. Olhe antes: a dama preta em f3 não vai fugir, e a torre de d8 pode ser capturada com xeque.",
+        "en": "Black has just captured the white queen on f3. The hand goes by itself to recapture with the pawn. But then the black rook takes your rook on d1 with check and Black ends up a rook ahead. Look first: the black queen on f3 is not going anywhere, and the rook on d8 can be captured with check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r3k/6p1/pp3p1p/4p3/2P5/5q2/PP3PPP/3R2K1 w - - 0 29",
+      "moves": ["Rxd8+", "Kh7", "gxf3"],
+      "text": {
+        "pt": "Jogue o lance intermediário e só depois recapture a dama.",
+        "en": "Play the in-between move, and only then recapture the queen."
+      },
+      "explain": {
+        "pt": "Primeiro a torre com xeque, depois a dama. A mesma troca de damas, mas você saiu com uma torre a mais em vez de uma a menos.",
+        "en": "First the rook with check, then the queen. The same queen trade, but you came out a rook up instead of a rook down."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3kbnr/pp3ppp/2n1p3/4P3/3q4/5B1P/PP3PP1/RN1QK2R w KQkq - 0 12",
+      "moves": ["Bxc6+", "bxc6", "Qxd4"],
+      "text": {
+        "pt": "As pretas capturaram em d4 com a dama, contando com a troca de damas: o cavalo de c6 defende d4. Ache o lance intermediário que estraga essa conta.",
+        "en": "Black captured on d4 with the queen, counting on a queen trade: the knight on c6 defends d4. Find the in-between move that ruins that count."
+      },
+      "hint": {
+        "pt": "Capture o defensor da dama, com xeque.",
+        "en": "Capture the queen's defender, with check."
+      },
+      "explain": {
+        "pt": "O bispo tomou o cavalo com xeque. As pretas tiveram de cuidar do rei, e a dama de d4 ficou sem o defensor. Você ganhou a dama por um bispo.",
+        "en": "The bishop took the knight with check. Black had to look after the king, and the queen on d4 lost its defender. You won the queen for a bishop."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/5pp1/R3p3/8/B4P1p/2P5/2b1K1PP/r7 w - - 0 36",
+      "moves": ["Ra8+", "Kh7", "Bxc2+"],
+      "text": {
+        "pt": "O bispo preto capturou em c2 e ataca o seu bispo de a4. Se você tomar o bispo de c2 agora, a torre preta captura a sua torre em a6. Resolva isso com um lance intermediário.",
+        "en": "The black bishop captured on c2 and attacks your bishop on a4. If you take the c2 bishop now, the black rook captures your rook on a6. Solve it with an in-between move."
+      },
+      "hint": {
+        "pt": "A torre de a6 pode sair do perigo dando xeque.",
+        "en": "The rook on a6 can leave the danger zone by giving check."
+      },
+      "explain": {
+        "pt": "A torre saiu de a6 com xeque e passou a defender o bispo de a4. No lance seguinte o bispo capturou em c2, também com xeque. Você ficou com uma peça a mais.",
+        "en": "The rook left a6 with check and now defended the bishop on a4. Next move the bishop captured on c2, also with check. You ended up a piece ahead."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5p2/4p1pb/4q2p/5P1P/6K1/5P2/2Q5 w - - 0 38",
+      "arrows": ["f4e5", "h6c1"],
+      "text": {
+        "pt": "As pretas acabaram de capturar em e5 com a dama. O que acontece se as brancas recapturarem logo com o peão de f4?",
+        "en": "Black has just captured on e5 with the queen. What happens if White recaptures at once with the f4 pawn?"
+      },
+      "options": [
+        { "pt": "Nada, as brancas ficam com a dama a mais", "en": "Nothing, White is simply a queen up" },
+        { "pt": "O peão sai da frente e o bispo de h6 captura a dama em c1", "en": "The pawn steps out of the way and the bishop on h6 captures the queen on c1" },
+        { "pt": "As pretas dão mate na última fileira", "en": "Black mates on the back rank" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O peão de f4 está cravado: atrás dele, na diagonal do bispo, está a dama. Antes de recapturar, a dama precisa sair dessa diagonal sem perder tempo.",
+        "en": "The f4 pawn is pinned: behind it, on the bishop's diagonal, stands the queen. Before recapturing, the queen has to leave that diagonal without losing time."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/5p2/4p1pb/4q2p/5P1P/6K1/5P2/2Q5 w - - 0 38",
+      "moves": ["Qc8+", "Bf8", "fxe5"],
+      "text": {
+        "pt": "Tire a dama da diagonal com um lance que as pretas são obrigadas a responder. Depois capture a dama de e5.",
+        "en": "Take the queen off the diagonal with a move Black is forced to answer. Then capture the queen on e5."
+      },
+      "explain": {
+        "pt": "O xeque em c8 tirou a dama da cravada e não deu tempo de a dama preta fugir. Agora o peão captura sem problema.",
+        "en": "The check on c8 took the queen out of the pin and gave the black queen no time to run. Now the pawn captures with no problem."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "2k4r/1ppq1pp1/p1np2b1/8/B2bP1Pr/2N2P2/PP4K1/R2QRN2 w - - 0 21",
+      "arrows": ["a4c6", "d1d4"],
+      "squares": ["d7", "d4"],
+      "text": {
+        "pt": "O lance intermediário não precisa ser xeque. Basta uma ameaça maior que a do adversário. Aqui o bispo preto capturou em d4 e é defendido pelo cavalo de c6. Se a dama branca tomar o bispo, o cavalo recaptura. Mas o bispo de a4 pode capturar esse cavalo antes, atacando a dama de d7. Uma dama atacada é uma ameaça que não dá para ignorar.",
+        "en": "The in-between move does not have to be a check. A threat bigger than the opponent's is enough. Here the black bishop captured on d4 and is defended by the knight on c6. If the white queen takes the bishop, the knight recaptures. But the bishop on a4 can capture that knight first, attacking the queen on d7. An attacked queen is a threat that cannot be ignored."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2k4r/1ppq1pp1/p1np2b1/8/B2bP1Pr/2N2P2/PP4K1/R2QRN2 w - - 0 21",
+      "moves": ["Bxc6", "bxc6", "Qxd4"],
+      "text": {
+        "pt": "Capture o defensor atacando a dama, e depois tome o bispo de d4.",
+        "en": "Capture the defender while attacking the queen, then take the bishop on d4."
+      },
+      "explain": {
+        "pt": "As pretas precisaram salvar a dama recapturando em c6. O bispo de d4 ficou sem defesa e você ganhou uma peça.",
+        "en": "Black had to save the queen by recapturing on c6. The bishop on d4 was left undefended and you won a piece."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O lance intermediário também é uma arma do adversário. Antes de começar uma troca, o que você deve conferir?",
+        "en": "The in-between move is also the opponent's weapon. Before you start an exchange, what should you check?"
+      },
+      "options": [
+        { "pt": "Se o adversário é obrigado a recapturar ou se ele tem um xeque ou uma ameaça maior antes", "en": "Whether the opponent must recapture or has a check or a bigger threat first" },
+        { "pt": "Se a troca deixa você com mais peões no centro", "en": "Whether the exchange leaves you with more central pawns" },
+        { "pt": "Nada: toda captura tem de ser recapturada na hora", "en": "Nothing: every capture has to be recaptured at once" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Ao calcular uma troca, não escreva a recaptura do adversário no automático. Pergunte em cada lance: ele tem um xeque? Uma captura melhor? Uma ameaça à minha dama?",
+        "en": "When you calculate an exchange, do not write in the opponent's recapture on autopilot. Ask at every move: does he have a check? A better capture? A threat to my queen?"
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["intermezzo"],
+      "rating": [1000, 1500],
+      "count": 5,
+      "text": {
+        "pt": "Pratique. Em todos estes problemas o adversário acabou de capturar algo. Antes de recapturar, procure xeques e ameaças maiores.",
+        "en": "Practise. In all of these puzzles the opponent has just captured something. Before recapturing, look for checks and bigger threats."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "4r2k/p1q3p1/1p5p/nQB5/4P3/2P2P1P/P1Pr2P1/3R2K1 w - - 0 24",
+      "moves": ["Qxe8+", "Kh7", "Rxd2"],
+      "text": {
+        "pt": "As pretas capturaram em d2 com a torre. Antes de recapturar, veja o que a sua dama ataca.",
+        "en": "Black captured on d2 with the rook. Before you recapture, see what your queen attacks."
+      },
+      "explain": {
+        "pt": "A dama tomou a torre de e8 com xeque e, no lance seguinte, a outra torre também caiu.",
+        "en": "The queen took the e8 rook with check and, next move, the other rook fell too."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/1p1N1pp1/p3pq1p/3pR3/8/P5rP/1PP5/2K3R1 w - - 0 32",
+      "moves": ["Nxf6+", "gxf6", "Rxg3+"],
+      "text": {
+        "pt": "A torre preta capturou em g3. Ache algo melhor do que recapturar de imediato.",
+        "en": "The black rook captured on g3. Find something better than recapturing at once."
+      },
+      "explain": {
+        "pt": "O cavalo capturou a dama com xeque. A torre de g3 continuava atacada e foi capturada no lance seguinte.",
+        "en": "The knight captured the queen with check. The rook on g3 was still attacked and was captured next move."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r2k1/p4ppp/1bp2q2/8/1P3B2/PQ2P2P/3R1PP1/R5K1 b - - 0 20",
+      "moves": ["Qxa1+", "Kh2", "Rxd2"],
+      "text": {
+        "pt": "As pretas jogam. A torre branca acabou de capturar em d2. O que a sua dama pode fazer antes da recaptura?",
+        "en": "Black to move. The white rook has just captured on d2. What can your queen do before the recapture?"
+      },
+      "explain": {
+        "pt": "A dama tomou a torre de a1 com xeque. Depois a torre de d8 capturou a outra. Duas torres em vez de uma troca simples.",
+        "en": "The queen took the a1 rook with check. Then the d8 rook captured the other one. Two rooks instead of a simple trade."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r1k1/pp1Q1ppp/2p2n2/3p4/3P4/7P/PPP2PP1/RNB1R1K1 b - - 0 14",
+      "moves": ["Rxe1+", "Kh2", "Nxd7"],
+      "text": {
+        "pt": "As pretas jogam. A dama branca capturou em d7 e o seu cavalo pode recapturar. Há algo a fazer antes?",
+        "en": "Black to move. The white queen captured on d7 and your knight can recapture. Is there something to do first?"
+      },
+      "explain": {
+        "pt": "A torre de e1 estava solta e foi capturada com xeque. A dama em d7 não tinha como fugir a tempo.",
+        "en": "The rook on e1 was loose and was captured with check. The queen on d7 could not get away in time."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2b1Rrk1/p2p1ppp/2p5/2p5/2P5/1P4P1/r3RPBP/6K1 w - - 0 20",
+      "moves": ["Rxf8+", "Kxf8", "Rxa2"],
+      "text": {
+        "pt": "A torre preta capturou um peão em a2 e ataca a sua torre de e2. Ache o lance intermediário.",
+        "en": "The black rook captured a pawn on a2 and attacks your rook on e2. Find the in-between move."
+      },
+      "explain": {
+        "pt": "A troca em f8 foi com xeque. O rei recapturou, e a torre de a2 ficou de graça.",
+        "en": "The exchange on f8 came with check. The king recaptured, and the rook on a2 was free."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r1rk1/1b1N1pp1/Q2P1q1p/6b1/5p2/8/PP3PPP/4R1K1 w - - 0 24",
+      "moves": ["Nxf6+", "Bxf6", "Qxb7"],
+      "text": {
+        "pt": "As pretas capturaram em b7 com o bispo, que ataca a sua dama. Antes de tomar o bispo, veja o que o cavalo de d7 pode capturar.",
+        "en": "Black captured on b7 with the bishop, which attacks your queen. Before taking the bishop, see what the knight on d7 can capture."
+      },
+      "explain": {
+        "pt": "O cavalo tomou a dama com xeque e só depois a sua dama capturou o bispo.",
+        "en": "The knight took the queen with check, and only then did your queen capture the bishop."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual destes lances serve como lance intermediário?",
+        "en": "Which of these works as an in-between move?"
+      },
+      "options": [
+        { "pt": "Um lance de espera, para ver o que o adversário faz", "en": "A waiting move, to see what the opponent does" },
+        { "pt": "Um avanço de peão na ala oposta", "en": "A pawn advance on the other wing" },
+        { "pt": "Um xeque ou uma ameaça maior do que a ameaça do adversário", "en": "A check or a threat bigger than the opponent's threat" }
+      ],
+      "answer": 2
+    }
+  ]
+}

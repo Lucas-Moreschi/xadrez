@@ -1,0 +1,267 @@
+{
+  "id": "n1-16-vantagem-material",
+  "level": 1,
+  "order": 16,
+  "title": { "pt": "Vantagem material", "en": "Material advantage" },
+  "summary": {
+    "pt": "Com peça a mais, troque peças (não peões), simplifique e não seja guloso. Com peça a menos, evite trocas e complique.",
+    "en": "When a piece up, trade pieces (not pawns), simplify and do not get greedy. When a piece down, avoid trades and complicate."
+  },
+  "minutes": 12,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Ganhar uma peça não é ganhar a partida. Falta converter a vantagem, isto é, transformar a peça a mais em vitória. A receita tem três partes. Um: troque peças. Dois: guarde os seus peões. Três: não corra riscos e não saia caçando mais material. Quem está perdendo quer o contrário: confusão no tabuleiro.",
+        "en": "Winning a piece is not winning the game. You still have to convert the advantage, that is, turn the extra piece into a win. The recipe has three parts. One: trade pieces. Two: keep your pawns. Three: take no risks and do not go hunting for more material. The losing side wants the opposite: chaos on the board."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "3r2k1/5ppp/8/8/8/5N2/5PPP/3R2K1 w - - 0 1",
+      "arrows": ["d1d8"],
+      "text": {
+        "pt": "Por que trocar? Aqui as brancas têm torre e cavalo contra torre. A torre preta ainda pode incomodar. Depois da troca das torres, sobra um cavalo contra nada: as pretas não têm mais com o que jogar. Cada troca faz a sua peça a mais pesar mais, e tira do adversário as peças com que ele poderia atacar.",
+        "en": "Why trade? Here White has rook and knight against rook. The black rook can still be a nuisance. After the rooks are traded, it is a knight against nothing: Black has nothing left to play with. Each trade makes your extra piece count for more, and takes away the pieces your opponent could attack with."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/5k2/8/8/8/5N2/5K2/8",
+      "text": {
+        "pt": "As brancas têm um cavalo a mais, mas todos os peões foram trocados. Qual é o resultado?",
+        "en": "White is a knight up, but all the pawns have been traded. What is the result?"
+      },
+      "options": [
+        { "pt": "Vitória das brancas, peça a mais ganha", "en": "A win for White, an extra piece wins" },
+        { "pt": "Empate: rei e cavalo não conseguem dar mate", "en": "A draw: king and knight cannot give mate" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Um cavalo ou um bispo sozinho não dá mate. A peça a mais ganha porque ajuda um peão a virar dama. Por isso a regra é: com vantagem, troque peças e guarde os peões.",
+        "en": "A lone knight or bishop cannot give mate. The extra piece wins because it helps a pawn become a queen. That is why the rule is: when ahead, trade pieces and keep the pawns."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/8/4q3/8/3Q3P/P5PK/R7 w - - 0 1",
+      "solutions": ["Qg3"],
+      "text": {
+        "pt": "Você tem uma torre a mais, mas a dama preta dá xeque e ataca a torre de a1 ao mesmo tempo. Ache o lance que salva tudo e ainda oferece a troca das damas.",
+        "en": "You are a rook up, but the black queen gives check and attacks the rook on a1 at the same time. Find the move that saves everything and also offers a queen trade."
+      },
+      "hint": {
+        "pt": "Bloqueie o xeque com a dama.",
+        "en": "Block the check with the queen."
+      },
+      "wrong": {
+        "Kg1": {
+          "pt": "A dama preta captura a torre de a1 com xeque, e a sua vantagem acabou.",
+          "en": "The black queen captures the rook on a1 with check, and your advantage is gone."
+        },
+        "g3": {
+          "pt": "A dama preta dá xeque em b2 e depois captura a torre de a1.",
+          "en": "The black queen checks on b2 and then captures the rook on a1."
+        }
+      },
+      "explain": {
+        "pt": "A dama bloqueia o xeque. Se as pretas trocarem as damas, você fica com uma torre contra nada. Se a dama preta capturar a torre, a sua dama dá mate em b8. Oferecer a troca é a defesa mais simples para quem está na frente.",
+        "en": "The queen blocks the check. If Black trades queens, you are left with a rook against nothing. If the black queen takes the rook, your queen mates on b8. Offering the trade is the simplest defence for the side that is ahead."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3r4/4kp1p/6p1/8/8/6P1/PP3PKP/3R4 w - - 0 1",
+      "arrows": ["d1d8"],
+      "text": {
+        "pt": "Você tem dois peões a mais. As pretas acabaram de pôr a torre em d8. Qual é o caminho mais simples para ganhar?",
+        "en": "You are two pawns up. Black has just put the rook on d8. What is the simplest way to win?"
+      },
+      "options": [
+        { "pt": "Trocar as torres e ganhar o final de peões", "en": "Trade the rooks and win the pawn endgame" },
+        { "pt": "Fugir da troca para manter as torres", "en": "Dodge the trade to keep the rooks on" },
+        { "pt": "Avançar os peões da ala do rei para atacar", "en": "Push the kingside pawns to attack" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Sem as torres, as pretas não têm nenhuma peça para criar problemas. Os dois peões a mais na ala da dama viram um peão passado, e o rei preto não consegue cuidar dos dois lados.",
+        "en": "Without the rooks, Black has no piece left to make trouble. The two extra queenside pawns turn into a passed pawn, and the black king cannot look after both sides."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O maior inimigo de quem está ganhando é a gula. Com uma peça a mais, você não precisa de mais um peão. Precisa de segurança: rei protegido, peças defendidas, nenhuma ameaça solta. Antes de capturar qualquer coisa, pergunte o que o adversário faz depois. Um lance calmo que tira o último truque dele vale mais do que um peão.",
+        "en": "The worst enemy of the winning side is greed. With an extra piece, you do not need one more pawn. You need safety: king protected, pieces defended, no loose threats. Before capturing anything, ask what your opponent does next. A calm move that removes their last trick is worth more than a pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3r2k1/p4ppp/8/8/8/8/1B3PPP/R5K1 w - - 0 1",
+      "arrows": ["a1a7"],
+      "text": {
+        "pt": "As brancas têm um bispo a mais. O peão de a7 está sem defesa. Qual é o melhor lance?",
+        "en": "White is a bishop up. The a7 pawn is undefended. What is the best move?"
+      },
+      "options": [
+        { "pt": "Capturar o peão de a7 com a torre", "en": "Capture the a7 pawn with the rook" },
+        { "pt": "Capturar o peão de g7 com o bispo", "en": "Capture the g7 pawn with the bishop" },
+        { "pt": "Avançar o peão para g3, dando uma casa de fuga ao rei", "en": "Push the pawn to g3, giving the king an escape square" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Se a torre sair da primeira fileira, a torre preta desce a d1 e dá mate. O bispo em g7 é capturado pelo rei. Com o peão em g3, o rei tem saída, o último truque das pretas acabou, e o peão de a7 pode ser capturado depois, sem risco.",
+        "en": "If the rook leaves the first rank, the black rook comes down to d1 and gives mate. The bishop on g7 is captured by the king. With the pawn on g3, the king has a way out, Black's last trick is gone, and the a7 pawn can be captured later, without risk."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "E quando é você quem está com material a menos? Faça o contrário de tudo. Evite trocas, principalmente a das damas. Mantenha as peças no tabuleiro, crie ameaças e procure o rei adversário. Um recurso que salva muitas partidas é o xeque perpétuo: uma série de xeques que o rei não consegue evitar. A posição se repete e a partida empata.",
+        "en": "And when you are the one who is down material? Do the opposite of everything. Avoid trades, above all the queen trade. Keep the pieces on the board, create threats and go after the enemy king. One resource that saves many games is perpetual check: a series of checks the king cannot avoid. The position repeats and the game is drawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/Q4ppp/8/8/8/5q2/5P1P/R4RK1 b - - 0 1",
+      "moves": ["Qg4+", "Kh1", "Qf3+"],
+      "text": {
+        "pt": "Você joga de pretas e tem duas torres a menos. As brancas ameaçam mate na última fileira. Mas o rei branco está sem o peão de g. Salve a partida com xeque perpétuo.",
+        "en": "You are Black and two rooks down. White threatens mate on the back rank. But the white king has lost its g-pawn. Save the game with perpetual check."
+      },
+      "hint": {
+        "pt": "Dê xeque na coluna g. Quando o rei for para o canto, volte com xeque para f3.",
+        "en": "Check on the g-file. When the king goes to the corner, come back with check on f3."
+      },
+      "explain": {
+        "pt": "O rei só tem g1 e h1, e a dama dá xeque de g4 e de f3, sem parar. Empate com duas torres a menos. Quem está perdendo deve procurar sempre os xeques.",
+        "en": "The king only has g1 and h1, and the queen checks from g4 and from f3, forever. A draw while two rooks down. The losing side should always look for the checks."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3q2k1/5ppp/8/8/3Q4/5N2/5PPP/6K1 b - - 0 1",
+      "arrows": ["d4d8"],
+      "text": {
+        "pt": "Você joga de pretas e tem um cavalo a menos. A dama branca se colocou na frente da sua e oferece a troca. O que fazer?",
+        "en": "You are Black and a knight down. The white queen has placed itself opposite yours, offering a trade. What do you do?"
+      },
+      "options": [
+        { "pt": "Trocar as damas, com menos peças é mais fácil defender", "en": "Trade queens, with fewer pieces it is easier to defend" },
+        { "pt": "Fugir com a dama e manter as damas no tabuleiro", "en": "Move the queen away and keep the queens on" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Sem as damas, sobra um cavalo a mais contra peões, e as brancas ganham sem susto. Com a dama em jogo você ainda pode dar xeques e esperar um erro. A posição continua ruim, mas quem está atrás precisa de chances, não de simplicidade.",
+        "en": "Without queens, it is an extra knight against pawns, and White wins without a scare. With the queen in play you can still give checks and hope for a mistake. The position is still bad, but the side that is behind needs chances, not simplicity."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "r7/p5pk/3q3p/8/4Q3/8/5PPP/6K1 b - - 0 1",
+      "solutions": ["Qg6"],
+      "text": {
+        "pt": "Você joga de pretas e tem uma torre a mais. A dama branca dá xeque e ataca a torre de a8. Ache o melhor lance.",
+        "en": "You are Black and a rook up. The white queen gives check and attacks the rook on a8. Find the best move."
+      },
+      "hint": {
+        "pt": "Bloqueie o xeque oferecendo a troca das damas.",
+        "en": "Block the check by offering a queen trade."
+      },
+      "explain": {
+        "pt": "A dama bloqueia o xeque e oferece a troca. Se a dama branca capturar a torre, a sua dama dá mate em b1.",
+        "en": "The queen blocks the check and offers the trade. If the white queen takes the rook, your queen mates on b1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/5p1p/5Q2/8/8/8/q4PPP/6K1 w - - 0 1",
+      "moves": ["Qg5+", "Kh8", "Qf6+"],
+      "text": {
+        "pt": "Você tem duas torres a menos. Salve a partida.",
+        "en": "You are two rooks down. Save the game."
+      },
+      "hint": {
+        "pt": "O rei preto está sem o peão de g. Procure os xeques.",
+        "en": "The black king has lost its g-pawn. Look for the checks."
+      },
+      "explain": {
+        "pt": "Xeque perpétuo: a dama dá xeque de g5 e de f6, e o rei só tem g8 e h8.",
+        "en": "Perpetual check: the queen checks from g5 and from f6, and the king only has g8 and h8."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2r3k1/1b3ppp/8/8/8/8/2P2PPP/4R1K1 b - - 0 1",
+      "arrows": ["c8c2"],
+      "text": {
+        "pt": "Você joga de pretas e tem um bispo a mais. O peão de c2 está sem defesa. Qual é o melhor lance?",
+        "en": "You are Black and a bishop up. The c2 pawn is undefended. What is the best move?"
+      },
+      "options": [
+        { "pt": "Avançar o peão para h6, dando uma casa de fuga ao rei", "en": "Push the pawn to h6, giving the king an escape square" },
+        { "pt": "Capturar o peão de c2 com a torre", "en": "Capture the c2 pawn with the rook" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Se a torre sair da última fileira, a torre branca vai a e8 e dá mate. Primeiro a segurança, depois o peão.",
+        "en": "If the rook leaves the back rank, the white rook goes to e8 and gives mate. Safety first, the pawn later."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem uma peça a mais. O que vale mais a pena trocar?",
+        "en": "You are a piece up. What is it better to trade?"
+      },
+      "options": [
+        { "pt": "Peões, para abrir o tabuleiro", "en": "Pawns, to open the board" },
+        { "pt": "Peças, guardando os peões", "en": "Pieces, keeping the pawns" },
+        { "pt": "Nada, trocar sempre ajuda quem está perdendo", "en": "Nothing, trading always helps the losing side" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Trocando peças, a sua peça a mais pesa cada vez mais. Os peões ficam, porque é um deles que vai virar dama.",
+        "en": "As pieces come off, your extra piece counts for more and more. The pawns stay, because one of them is going to become a queen."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem uma torre a menos e o adversário oferece a troca das damas. Em geral, o que fazer?",
+        "en": "You are a rook down and your opponent offers a queen trade. In general, what do you do?"
+      },
+      "options": [
+        { "pt": "Aceitar, para chegar logo ao final", "en": "Accept, to reach the endgame quickly" },
+        { "pt": "Evitar a troca e procurar ameaças e xeques", "en": "Avoid the trade and look for threats and checks" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "No final simples a torre a mais ganha sem dificuldade. Com as damas no tabuleiro ainda pode aparecer um ataque ou um xeque perpétuo.",
+        "en": "In a simple endgame the extra rook wins without difficulty. With the queens on the board an attack or a perpetual check may still turn up."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3r4/pp3pkp/6p1/8/8/6P1/4KP1P/3R4 b - - 0 1",
+      "arrows": ["d8d1"],
+      "text": {
+        "pt": "Você joga de pretas e tem dois peões a mais. Qual é o caminho mais simples para ganhar?",
+        "en": "You are Black and two pawns up. What is the simplest way to win?"
+      },
+      "options": [
+        { "pt": "Tirar a torre da coluna d para evitar a troca", "en": "Move the rook off the d-file to avoid the trade" },
+        { "pt": "Avançar os peões da ala do rei", "en": "Push the kingside pawns" },
+        { "pt": "Trocar as torres e jogar o final de peões", "en": "Trade the rooks and play the pawn endgame" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Sem as torres, os dois peões a mais na ala da dama decidem sozinhos, com a ajuda do rei.",
+        "en": "Without the rooks, the two extra queenside pawns decide the game by themselves, with the king's help."
+      }
+    }
+  ]
+}

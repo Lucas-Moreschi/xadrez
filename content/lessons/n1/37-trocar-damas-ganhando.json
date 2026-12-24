@@ -1,0 +1,180 @@
+{
+  "id": "n1-37-trocar-damas-ganhando",
+  "level": 1,
+  "order": 37,
+  "title": {
+    "pt": "Xeque na sua dama? Ofereça a troca",
+    "en": "In check? Offer the queen trade"
+  },
+  "summary": {
+    "pt": "Quando você está na frente, bloquear um xeque com uma peça que ataca a dama simplifica tudo.",
+    "en": "When you are ahead, blocking a check with a piece that attacks the queen simplifies everything."
+  },
+  "minutes": 8,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Você está ganhando e o adversário começa a dar xeques de dama. Fugir com o rei só dá mais xeques a ele. Procure primeiro o bloqueio que oferece a troca de damas. Sem damas, acabam os xeques e a sua vantagem decide.",
+        "en": "You are winning and your opponent starts giving queen checks. Running with the king only gives them more checks. First look for a block that offers a queen trade. Without queens, the checks end and your advantage decides."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p4k1Q/4p3/5p1P/6q1/6P1/5PK1/8 b - - 2 58",
+      "moves": [
+        "Qg7",
+        "Qxg7+",
+        "Kxg7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Bloqueie o xeque e troque as damas.",
+        "en": "You play Black. Block the check and trade queens."
+      },
+      "explain": {
+        "pt": "Sem as damas, o seu peão a é passado e o rei branco está longe dele.",
+        "en": "Without queens, your a-pawn is passed and the white king is far from it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6k1/2q5/1p2P1Qp/8/5PK1/8/8 b - - 1 44",
+      "moves": [
+        "Qg6",
+        "Kf4",
+        "Qxg5+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Bloqueie de um jeito que a dama branca não possa ir embora.",
+        "en": "You play Black. Block so that the white queen cannot walk away."
+      },
+      "explain": {
+        "pt": "A dama branca ficou cravada: o rei dela está na mesma coluna g.",
+        "en": "The white queen became pinned: her king is on the same g-file."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1K1Q1k2/P4p1p/7P/8/8/3pr3/8 b - - 2 60",
+      "moves": [
+        "Re7",
+        "Qxe7+",
+        "Kxe7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Aqui o bloqueio é com a torre. O seu peão está quase promovendo.",
+        "en": "You play Black. Here you block with the rook. Your pawn is about to promote."
+      },
+      "explain": {
+        "pt": "A dama se trocou pela torre, e o peão de d2 está a um passo de virar dama.",
+        "en": "The queen was traded for the rook, and the d2 pawn is one step from queening."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quando oferecer a troca de damas é má ideia?",
+        "en": "When is offering a queen trade a bad idea?"
+      },
+      "options": [
+        {
+          "pt": "Quando você tem uma torre a mais",
+          "en": "When you are a rook up"
+        },
+        {
+          "pt": "Quando você tem peões a menos e precisa de ataque",
+          "en": "When you are pawns down and need an attack"
+        },
+        {
+          "pt": "Quando o seu rei está exposto",
+          "en": "When your king is exposed"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Quem está atrás precisa de complicação. Trocar damas ajuda quem está na frente.",
+        "en": "The side that is behind needs complications. Trading queens helps the side that is ahead."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/k1q5/2P5/2Q5/p3Pp2/5P1P/6P1/6K1 b - - 1 38",
+      "moves": [
+        "Qb6",
+        "Qxb6+",
+        "Kxb6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Resolva o xeque e simplifique.",
+        "en": "You play Black. Deal with the check and simplify."
+      },
+      "explain": {
+        "pt": "A dama em b6 cravou a dama branca, que tem o rei em g1 na mesma diagonal.",
+        "en": "The queen on b6 pinned the white queen, whose king on g1 is on the same diagonal."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/5p1p/p4Qp1/3pp3/3q4/5P2/3B1K2/6R1 w - - 4 29",
+      "moves": [
+        "Be3",
+        "Qxe3+",
+        "Kxe3"
+      ],
+      "text": {
+        "pt": "O seu bispo pode bloquear e atacar ao mesmo tempo.",
+        "en": "Your bishop can block and attack at once."
+      },
+      "explain": {
+        "pt": "O bispo ataca a dama em d4, e o rei o defende. A dama só levou uma peça menor.",
+        "en": "The bishop attacks the queen on d4, and the king defends it. The queen only got a minor piece."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/pp1bb3/2n3B1/q5pQ/3p1P2/4P3/PP4PP/R1B1K2R w KQ - 1 18",
+      "moves": [
+        "Bd2",
+        "Qxd2+",
+        "Kxd2"
+      ],
+      "text": {
+        "pt": "Xeque da dama em a5. Não mova o rei.",
+        "en": "Queen check from a5. Do not move the king."
+      },
+      "explain": {
+        "pt": "O bispo bloqueia e ataca a dama. Ela preferiu se entregar pelo bispo.",
+        "en": "The bishop blocks and attacks the queen. She gave herself up for the bishop."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem uma torre a mais e está em xeque da dama. O que tentar primeiro?",
+        "en": "You are a rook up and in check from the queen. What should you try first?"
+      },
+      "options": [
+        {
+          "pt": "Fugir para o centro",
+          "en": "Run to the center"
+        },
+        {
+          "pt": "Contra-atacar no outro lado",
+          "en": "Counterattack on the other side"
+        },
+        {
+          "pt": "Bloquear oferecendo a troca",
+          "en": "Block while offering a trade"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Uma troca justa quase sempre favorece quem tem mais material.",
+        "en": "An even trade almost always favors the side with more material."
+      }
+    }
+  ]
+}

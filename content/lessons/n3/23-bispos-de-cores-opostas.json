@@ -1,0 +1,233 @@
+{
+  "id": "n3-23-bispos-de-cores-opostas",
+  "level": 3,
+  "order": 23,
+  "title": {
+    "pt": "Bispos de cores opostas",
+    "en": "Opposite-colored bishops"
+  },
+  "summary": {
+    "pt": "No final, puxam para o empate. No meio-jogo, ajudam quem ataca. Saiba em qual caso você está.",
+    "en": "In the endgame they pull toward a draw. In the middlegame they help the attacker. Know which case you are in."
+  },
+  "minutes": 11,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/3k4/3P4/4K3/3B4/8/6b1",
+      "squares": [
+        "d6"
+      ],
+      "text": {
+        "pt": "O bispo branco anda pelas casas claras, e o rei preto está parado numa casa escura, na frente do peão. Nada no tabuleiro consegue tirá-lo dali. Por isso, com bispos de cores opostas, um peão a mais, e às vezes dois, não bastam para ganhar.",
+        "en": "The white bishop moves on light squares, and the black king sits on a dark square in front of the pawn. Nothing on the board can drive it away. That is why, with opposite-colored bishops, one extra pawn, and sometimes two, is not enough to win."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/8/3k4/3P4/4K3/3B4/8/6b1 b - - 0 1",
+      "goal": "draw",
+      "maxMoves": 12,
+      "text": {
+        "pt": "Você joga de pretas, com um peão a menos. Segure o bloqueio.",
+        "en": "You play Black, a pawn down. Hold the blockade."
+      },
+      "explain": {
+        "pt": "O rei bloqueia e o bispo só precisa ter lances. Nunca saia da casa escura.",
+        "en": "The king blocks and the bishop just needs moves. Never leave the dark square."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está um peão a menos num final com vários peões. Qual troca você procura?",
+        "en": "You are a pawn down in an ending with several pawns. Which trade do you look for?"
+      },
+      "options": [
+        {
+          "pt": "A que deixa bispos da mesma cor",
+          "en": "One that leaves same-colored bishops"
+        },
+        {
+          "pt": "A que deixa bispos de cores opostas",
+          "en": "One that leaves opposite-colored bishops"
+        },
+        {
+          "pt": "Trocar todas as peças",
+          "en": "Trading all pieces"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "É um dos recursos de empate mais confiáveis.",
+        "en": "It is one of the most reliable drawing resources."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4k3/5p2/P1b5/2BpK1P1/8/8/8/8 w - - 0 1",
+      "moves": [
+        "Kd6",
+        "Ba8",
+        "Kc7",
+        "f5",
+        "gxf6"
+      ],
+      "text": {
+        "pt": "Para ganhar é preciso o rei. Ataque o bispo que segura o peão.",
+        "en": "To win you need the king. Attack the bishop that holds the pawn."
+      },
+      "explain": {
+        "pt": "O rei branco domina b7 e b8, e agora há dois peões passados, longe um do outro.",
+        "en": "The white king controls b7 and b8, and now there are two passed pawns, far apart."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "A regra para ganhar: dois peões passados afastados. Um bispo só defende casas de uma cor e o rei só está em um lugar. Se os peões estão separados por duas colunas ou mais, a defesa costuma quebrar. Peões ligados e bloqueados na cor errada costumam empatar.",
+        "en": "The winning rule: two passed pawns far apart. A bishop defends squares of one color only, and the king can only be in one place. If the pawns are two or more files apart, the defense usually breaks. Connected pawns blocked on the wrong color usually draw."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "No meio-jogo, com damas e torres, bispos de cores opostas favorecem quem?",
+        "en": "In the middlegame, with queens and rooks, who do opposite-colored bishops favor?"
+      },
+      "options": [
+        {
+          "pt": "Quem defende",
+          "en": "The defender"
+        },
+        {
+          "pt": "Quem ataca: o bispo dele não defende as casas do seu",
+          "en": "The attacker: their bishop cannot defend the squares yours attacks"
+        },
+        {
+          "pt": "Quem tem mais peões",
+          "en": "The side with more pawns"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Nas casas do seu bispo, você joga com uma peça a mais.",
+        "en": "On your bishop's color, you play with an extra piece."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1b6/8/1P6/5kBp/5p1P/5K2/8/8 w - - 0 1",
+      "moves": [
+        "Bd8",
+        "Be5",
+        "Bc7",
+        "Bd4",
+        "b7"
+      ],
+      "text": {
+        "pt": "Compare: aqui os bispos são da mesma cor. Expulse o bloqueador.",
+        "en": "Compare: here the bishops are on the same color. Evict the blocker."
+      },
+      "explain": {
+        "pt": "Com a mesma cor, um bispo pode desafiar o outro. Com cores opostas, isso seria impossível.",
+        "en": "On the same color, one bishop can challenge the other. With opposite colors, that would be impossible."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "bishopEndgame"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de bispo. Primeiro veja: mesma cor ou cores opostas?",
+        "en": "Bishop endings. First look: same color or opposite colors?"
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "6B1/8/4K2P/8/p7/1Pbk4/8/8 b - - 0 1",
+      "moves": [
+        "a3",
+        "Bh7+",
+        "Kd2",
+        "Bb1",
+        "Kc1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Dois peões passados, um de cada lado. O seu é mais rápido.",
+        "en": "You play Black. Two passed pawns, one on each side. Yours is faster."
+      },
+      "explain": {
+        "pt": "O bispo branco não consegue segurar a2, porque o seu rei o expulsa.",
+        "en": "The white bishop cannot hold a2, because your king drives it away."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/3P4/2B5/8/8",
+      "answer": [
+        "c3"
+      ],
+      "text": {
+        "pt": "Marque a casa da peça que não consegue atacar um rei parado em d5.",
+        "en": "Mark the square of the piece that cannot attack a king standing on d5."
+      },
+      "explain": {
+        "pt": "O bispo de c3 anda pelas escuras, e d5 é clara.",
+        "en": "The bishop on c3 moves on dark squares, and d5 is a light square."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Bispos de cores opostas, dois peões a mais. Em qual caso a vitória é mais provável?",
+        "en": "Opposite-colored bishops, two extra pawns. In which case is a win more likely?"
+      },
+      "options": [
+        {
+          "pt": "Peões ligados e já bloqueados",
+          "en": "Connected pawns, already blocked"
+        },
+        {
+          "pt": "Peões dobrados",
+          "en": "Doubled pawns"
+        },
+        {
+          "pt": "Peões passados longe um do outro",
+          "en": "Passed pawns far from each other"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O rei defensor não consegue estar nos dois lados.",
+        "en": "The defending king cannot be on both sides."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/3P4/8/8/P2p3b/2k2Kp1/8/3B4 w - - 0 1",
+      "moves": [
+        "a5",
+        "g2",
+        "Kxg2"
+      ],
+      "text": {
+        "pt": "Use o segundo peão passado.",
+        "en": "Use the second passed pawn."
+      },
+      "explain": {
+        "pt": "O bispo preto segura d8, mas não consegue segurar também o peão a.",
+        "en": "The black bishop holds d8, but cannot also hold the a-pawn."
+      }
+    }
+  ]
+}

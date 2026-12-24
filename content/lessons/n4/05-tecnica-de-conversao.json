@@ -1,0 +1,265 @@
+{
+  "id": "n4-05-tecnica-de-conversao",
+  "level": 4,
+  "order": 5,
+  "title": { "pt": "Técnica de conversão", "en": "Conversion technique" },
+  "summary": {
+    "pt": "Ganhar o que está ganho: sem pressa, cada peça no melhor lugar, contrajogo cortado antes da ruptura e final de peões só depois de calculado.",
+    "en": "Winning what is won: no hurry, every piece on its best square, counterplay cut before the break and a pawn ending only after calculating it."
+  },
+  "minutes": 28,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Técnica é o que separa uma posição ganha de um ponto na tabela. Ela cabe em cinco regras. Não tenha pressa: o adversário não tem contrajogo, então o tempo é seu. Melhore todas as peças antes da ruptura decisiva. Corte o contrajogo primeiro e só depois avance. Pense em esquemas: onde cada peça deveria estar? E só entre num final de peões depois de calculá-lo até o fim, porque ali não existe quase ganho.",
+        "en": "Technique is what separates a won position from a point on the scoreboard. It fits in five rules. Do not hurry: the opponent has no counterplay, so time is yours. Improve every piece before the decisive break. Cut the counterplay first and only then advance. Think in schemes: where should each piece stand? And enter a pawn ending only after calculating it to the end, because nothing there is almost winning."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "1r6/5pk1/6p1/1P5p/7P/6P1/1R3PK1/8 w - - 0 1",
+      "arrows": ["g2f3", "f3e4", "e4d5", "d5c6"],
+      "squares": ["b8"],
+      "text": {
+        "pt": "Final de torres com um peão a mais e a torre ativa, atrás do peão passado. A torre preta está presa ao bloqueio em b8. O esquema: o rei branco caminha até o peão. Se o rei preto o segue, as brancas trocam o peão b pela invasão na ala do rei, onde os peões pretos ficam sem defesa. Se não o segue, o peão promove. Nenhum lance precisa ser apressado: a torre preta não pode sair de onde está.",
+        "en": "A rook ending a pawn up with the active rook, behind the passed pawn. The black rook is tied to the blockade on b8. The scheme: the white king walks to the pawn. If the black king follows, White trades the b-pawn for an invasion on the kingside, where the black pawns are left undefended. If it does not follow, the pawn promotes. No move needs to be rushed: the black rook cannot leave its post."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "1r6/5pk1/6p1/1P5p/7P/6P1/1R3PK1/8 w - - 0 1",
+      "goal": "promote",
+      "maxMoves": 40,
+      "text": {
+        "pt": "Converta contra o computador: promova um peão sem perdê-lo. Rei ao centro e à ala da dama, torre atrás do peão, e mude de ala quando o rei preto se afastar dos próprios peões.",
+        "en": "Convert against the computer: promote a pawn without losing it. King to the centre and the queenside, rook behind the pawn, and switch wings when the black king strays from its own pawns."
+      },
+      "explain": {
+        "pt": "A torre atrás do peão passado ganha força a cada avanço, enquanto a torre que bloqueia perde espaço. O rei fez o trabalho. É assim que se ganha a maioria dos finais de torre com peão a mais.",
+        "en": "A rook behind the passed pawn grows stronger with every advance, while the blockading rook loses room. The king did the work. This is how most rook endings a pawn up are won."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/5k2/4b3/p2p1p1p/P2P1P1P/1P2K3/3N4/8 w - - 0 1",
+      "arrows": ["e3d3", "d3c3", "b3b4"],
+      "squares": ["d5", "f5", "h5", "e5"],
+      "text": {
+        "pt": "Cavalo bom contra bispo ruim, com um peão a mais. Os peões pretos de d5, f5 e h5 estão em casas brancas, a cor do próprio bispo: ele os defende e não ataca nada. Pense no esquema antes dos lances. O rei vai a c3. A ruptura em b4 cria um peão passado longe do rei preto. O cavalo fica perto de e5 e g5, de onde vigia tudo. Só rompa quando o rei e o cavalo estiverem nos seus lugares.",
+        "en": "Good knight against bad bishop, a pawn up. The black pawns on d5, f5 and h5 stand on light squares, the colour of their own bishop: it defends them and attacks nothing. Think of the scheme before the moves. The king goes to c3. The break on b4 creates a passed pawn far from the black king. The knight stays near e5 and g5, watching everything. Break only when king and knight are in place."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/5k2/4b3/p2p1p1p/P2P1P1P/1P2K3/3N4/8 w - - 0 1",
+      "goal": "promote",
+      "maxMoves": 40,
+      "text": {
+        "pt": "Execute o esquema contra o computador e promova um peão. Cuidado com um detalhe: o bispo pode se sacrificar em a4 ou em b3 se você deixar os peões da ala da dama sem apoio.",
+        "en": "Carry out the scheme against the computer and promote a pawn. Watch one detail: the bishop can sacrifice itself on a4 or b3 if you leave the queenside pawns unsupported."
+      },
+      "explain": {
+        "pt": "O bispo ruim só pôde assistir. Com o esquema certo na cabeça, os lances vieram sozinhos, e o único cálculo necessário foi o da ruptura.",
+        "en": "The bad bishop could only watch. With the right scheme in mind the moves came by themselves, and the only calculation needed was the break."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Não ter pressa não quer dizer jogar lances vazios. Quer dizer usar o tempo: pôr o rei numa casa melhor, tirar um peão do alcance do adversário, fazer um lance de espera que o obriga a piorar a posição. Em finais de peões e de peças menores, o lance de espera muitas vezes é o único que ganha, porque deixa o adversário em zugzwang: qualquer lance dele perde algo.",
+        "en": "Not hurrying does not mean playing empty moves. It means using the time: putting the king on a better square, taking a pawn out of the opponent's reach, making a waiting move that forces them to worsen their position. In pawn and minor piece endings the waiting move is often the only one that wins, because it leaves the opponent in zugzwang: any move they make loses something."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/7p/6p1/3k1p2/2pP1P2/2K2P1P/8/8 b - - 0 46",
+      "solutions": ["h6"],
+      "text": {
+        "pt": "Com as pretas. Os reis se seguram um ao outro: quem tiver de mover o rei perde o seu peão central. Você tem lances de peão de reserva na ala do rei. Jogue o lance exato.",
+        "en": "As Black. The kings hold each other: whoever has to move the king loses the central pawn. You have spare pawn moves on the kingside. Play the exact move."
+      },
+      "hint": {
+        "pt": "Conte os tempos de reserva dos dois lados. O peão h pode andar uma ou duas casas, e só uma das opções deixa o último tempo com você.",
+        "en": "Count both sides' spare tempi. The h-pawn can move one square or two, and only one option leaves the last tempo with you."
+      },
+      "wrong": {
+        "h5": {
+          "pt": "Agora as brancas jogam o peão a h4 e os tempos acabaram: é você quem precisa mover o rei.",
+          "en": "Now White plays the pawn to h4 and the tempi have run out: you are the one who has to move the king."
+        }
+      },
+      "explain": {
+        "pt": "Depois de [h6], as brancas jogam [h4], você responde [h5] e elas ficam sem lances de peão. O rei branco precisa sair, o peão de d4 cai e o peão c decide. Um passo curto ganha, um passo longo perde.",
+        "en": "After [h6], White plays [h4], you answer [h5] and White is out of pawn moves. The white king has to step away, the d4 pawn falls and the c-pawn decides. A short step wins, a long step loses."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "A troca que leva a um final de peões é o lance mais definitivo da técnica. Num final de peões não há mais peças para corrigir um erro de conta: ou está ganho, ou empatado, ou perdido, e dá para saber antes. Calcule a corrida de reis, a oposição e os tempos de reserva. Se a conta fecha, troque sem medo, porque é o caminho mais curto. Se não fecha ou você não consegue terminar a conta, mantenha as peças.",
+        "en": "The trade into a pawn ending is the most final move in technique. In a pawn ending there are no pieces left to fix a miscount: it is won, drawn or lost, and you can know beforehand. Calculate the king race, the opposition and the spare tempi. If the count works, trade without fear, because it is the shortest road. If it does not, or you cannot finish the count, keep the pieces on."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1p6/p2k3p/3n4/1P5P/2N3K1/P7/8 w - - 0 37",
+      "moves": ["Nxd5", "Kxd5", "Kg4", "Ke5", "Kh5", "Kf6", "Kxh6"],
+      "text": {
+        "pt": "Material igual, final de cavalos. Calcule o final de peões depois da troca: quem chega primeiro, o seu rei em h6 ou o rei preto nos seus peões? Depois jogue os quatro lances.",
+        "en": "Equal material, a knight ending. Calculate the pawn ending after the trade: who arrives first, your king on h6 or the black king at your pawns? Then play all four moves."
+      },
+      "hint": {
+        "pt": "O rei preto está longe do peão de h6, e o seu está a dois lances dele.",
+        "en": "The black king is far from the h6 pawn, and yours is two moves away from it."
+      },
+      "explain": {
+        "pt": "O peão h vira passado e está mais adiantado que qualquer coisa que as pretas consigam na outra ala. Se o rei preto corre para os peões brancos em vez de defender, o peão h promove primeiro. A troca só foi boa porque a conta estava feita.",
+        "en": "The h-pawn becomes passed and is further advanced than anything Black can get on the other wing. If the black king runs for the white pawns instead of defending, the h-pawn promotes first. The trade was good only because the count had been done."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "5R2/8/8/4k3/6p1/6P1/1r4K1/8 w - - 13 70",
+      "arrows": ["f8f2"],
+      "text": {
+        "pt": "O outro lado da regra. Material igual, as brancas estão em xeque. Interpor a torre em f2 oferece a troca e parece o empate mais simples. É?",
+        "en": "The other side of the rule. Equal material, White is in check. Interposing the rook on f2 offers a trade and looks like the simplest draw. Is it?"
+      },
+      "options": [
+        { "pt": "Sim: rei e peão contra rei e peão, na mesma coluna, é sempre empate", "en": "Yes: king and pawn against king and pawn, on the same file, is always a draw" },
+        { "pt": "Não: no final de peões o rei preto contorna e ganha o peão de g3; o certo é mover o rei", "en": "No: in the pawn ending the black king goes around and wins the g3 pawn; the right move is a king move" },
+        { "pt": "Tanto faz: as duas opções empatam", "en": "It makes no difference: both options draw" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Com as torres, qualquer lance de rei empata. Sem elas, o rei preto está mais ativo e isso basta: ele chega a e3 ou f3 e o peão de g3 cai. Quem ofereceu a troca não calculou. No próximo passo você ganha esse final com as pretas.",
+        "en": "With rooks on, any king move draws. Without them the black king is more active and that is enough: it reaches e3 or f3 and the g3 pawn falls. The player who offered the trade did not calculate. In the next step you win this ending as Black."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/4k3/6p1/6P1/1r3RK1/8 b - - 14 70",
+      "moves": ["Rxf2+", "Kxf2", "Kd4"],
+      "text": {
+        "pt": "As brancas interpuseram a torre. Troque e jogue o lance de rei que ganha. Só um ganha.",
+        "en": "White interposed the rook. Trade and play the king move that wins. Only one does."
+      },
+      "hint": {
+        "pt": "Se o seu rei for a e4, o rei branco vai a e2 e toma a oposição. Contorne por fora.",
+        "en": "If your king goes to e4, the white king goes to e2 and takes the opposition. Go around the outside."
+      },
+      "explain": {
+        "pt": "De d4 o rei preto responde a [Ke2] com [Ke4], e é ele quem tem a oposição. O rei branco precisa ceder, o preto entra em f3 e o peão de g3 cai. Um único tempo de diferença, calculável antes da troca.",
+        "en": "From d4 the black king answers [Ke2] with [Ke4], and it is Black who has the opposition. The white king has to give way, the black king enters on f3 and the g3 pawn falls. A single tempo of difference, and it could be calculated before the trade."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1P3pk1/2K3p1/8/R4P1p/8/8/2r5 w - - 1 53",
+      "moves": ["Kb5", "Rb1+", "Rb4"],
+      "text": {
+        "pt": "O peão está a uma casa de promover e a torre preta dá xeques por trás. Corte o contrajogo antes de promover: dois lances.",
+        "en": "The pawn is one square from promotion and the black rook is checking from behind. Cut the counterplay before you promote: two moves."
+      },
+      "hint": {
+        "pt": "A torre de a4 pode servir de escudo na quarta fileira. Para onde o rei deve ir para que ela interponha?",
+        "en": "The a4 rook can serve as a shield on the fourth rank. Where should the king go so that it can interpose?"
+      },
+      "explain": {
+        "pt": "O rei desce para a quinta fileira e a torre interpõe em b4: os xeques acabam e o peão promove. Em b6 ou d5 o rei não tem abrigo contra os xeques, e o peão h preto dá contrajogo suficiente para empatar. Primeiro o contrajogo, depois o avanço.",
+        "en": "The king steps down to the fifth rank and the rook interposes on b4: the checks are over and the pawn promotes. On b6 or d5 the king has no shelter from the checks, and Black's h-pawn gives enough counterplay to draw. Counterplay first, then the advance."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/6r1/5p2/1R4Pk/8/6K1/8/8 b - - 0 59",
+      "moves": ["Rxg5+", "Rxg5+", "Kxg5", "Kf3", "Kf5"],
+      "text": {
+        "pt": "Com as pretas, um peão a mais. Há três capturas possíveis em g5 e só uma leva a um final ganho. Calcule e jogue três lances.",
+        "en": "As Black, a pawn up. There are three possible captures on g5 and only one leads to a won ending. Calculate and play three moves."
+      },
+      "explain": {
+        "pt": "A troca das torres deixa rei e peão contra rei com o rei preto na frente do peão, e [Kf5] toma a oposição. Retomar com o peão mantém as torres e o final empata.",
+        "en": "Trading rooks leaves king and pawn against king with the black king in front of the pawn, and [Kf5] takes the opposition. Recapturing with the pawn keeps rooks on and the ending is drawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p7/3k4/2R5/PK1p4/1P3r2/8/8 b - - 2 55",
+      "moves": ["Rxb3+", "Kxb3", "Kxc5"],
+      "text": {
+        "pt": "Com as pretas. A torre branca de c5 está defendida só pelo rei. Entre no final de peões ganho: dois lances.",
+        "en": "As Black. The white rook on c5 is defended only by the king. Enter the won pawn ending: two moves."
+      },
+      "explain": {
+        "pt": "A torre preta se entrega para desviar o rei, e o rei preto toma a torre de c5. No final de peões o rei preto está mais ativo: ele ganha o peão a enquanto o rei branco vigia o peão d.",
+        "en": "The black rook gives itself up to deflect the king, and the black king takes the c5 rook. In the pawn ending the black king is the more active one: it wins the a-pawn while the white king watches the d-pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/5PR1/4K3/1r6/6kp/8 b - - 1 56",
+      "moves": ["Rg3", "Rh5", "Rh3"],
+      "text": {
+        "pt": "Com as pretas, em xeque. O seu peão está a uma casa de promover. Mover o rei deixa a torre branca ir para a coluna h e empatar. Corte esse contrajogo: dois lances.",
+        "en": "As Black, in check. Your pawn is one square from promotion. Moving the king lets the white rook go to the h-file and draw. Cut that counterplay: two moves."
+      },
+      "explain": {
+        "pt": "A torre interpõe em g3 e depois em h3: nas duas vezes ela bloqueia a torre branca. Se as brancas trocam, o peão promove. A peça que parecia só defender o rei é a que decide.",
+        "en": "The rook interposes on g3 and then on h3: both times it blocks the white rook. If White trades, the pawn promotes. The piece that seemed only to shield the king is the one that decides."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/3b4/3p1kpP/1p1P1p2/1K3P2/1P6/4B3 w - - 1 43",
+      "moves": ["Bxb4", "Bxb4", "Kxb4", "g4", "fxg4+", "Kxg4", "h6"],
+      "text": {
+        "pt": "Final de bispos. Tomar em b4 troca os bispos e entra num final de peões com corrida. Calcule a corrida inteira antes do primeiro lance e jogue quatro lances.",
+        "en": "A bishop ending. Taking on b4 trades bishops and enters a pawn ending with a race. Calculate the whole race before the first move and play four moves."
+      },
+      "explain": {
+        "pt": "O peão h avançado é o trunfo. Depois da troca em g4 ele vai a h6 e promove um lance antes do peão f preto, e a nova dama branca dá o primeiro xeque. Com o rei ativo e o peão b, o final de damas está ganho.",
+        "en": "The advanced h-pawn is the trump. After the trade on g4 it goes to h6 and promotes one move before Black's f-pawn, and the new white queen gives the first check. With the active king and the b-pawn, the queen ending is won."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem um peão a mais num final de torres, o adversário não tem contrajogo e o seu rei ainda está na primeira fileira. Qual é a ordem certa?",
+        "en": "You are a pawn up in a rook ending, the opponent has no counterplay and your king is still on the first rank. What is the right order?"
+      },
+      "options": [
+        { "pt": "Avançar o peão passado o mais rápido possível, antes que o adversário se organize", "en": "Push the passed pawn as fast as possible, before the opponent gets organised" },
+        { "pt": "Trocar as torres na primeira chance, sem calcular o final de peões", "en": "Trade rooks at the first chance, without calculating the pawn ending" },
+        { "pt": "Ativar o rei e pôr a torre no melhor lugar; avançar só quando cada peça estiver pronta", "en": "Activate the king and put the rook on its best square; advance only when every piece is ready" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Sem contrajogo do outro lado, o tempo é seu. Um peão avançado sem apoio vira alvo, e um rei na primeira fileira não ajuda em nada.",
+        "en": "With no counterplay on the other side, time is yours. An advanced pawn without support becomes a target, and a king on the first rank helps with nothing."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/5k2/4b3/p2p1p1p/P2P1P1P/1P2K3/3N4/8 w - - 0 1",
+      "text": {
+        "pt": "No final de cavalo contra bispo ruim desta lição, o que significa pensar em esquemas?",
+        "en": "In this lesson's knight against bad bishop ending, what does thinking in schemes mean?"
+      },
+      "options": [
+        { "pt": "Decidir primeiro onde o rei, o cavalo e a ruptura de peão devem ficar, e só depois procurar os lances que levam até lá", "en": "Deciding first where the king, the knight and the pawn break belong, and only then looking for the moves that get there" },
+        { "pt": "Calcular todas as respostas do bispo, lance a lance, até o mate", "en": "Calculating every bishop reply, move by move, until mate" },
+        { "pt": "Decorar a sequência de lances da partida modelo", "en": "Memorising the move sequence from the model game" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Quando o adversário não tem contrajogo, a posição se resolve com um desenho e não com variantes. O cálculo fica para o momento da ruptura e das trocas.",
+        "en": "When the opponent has no counterplay, the position is solved with a picture rather than variations. Calculation is kept for the moment of the break and the trades."
+      }
+    }
+  ]
+}

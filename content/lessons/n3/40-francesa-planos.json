@@ -1,0 +1,224 @@
+{
+  "id": "n3-40-francesa-planos",
+  "level": 3,
+  "order": 40,
+  "title": {
+    "pt": "Francesa: planos dos dois lados",
+    "en": "French Defense: plans for both sides"
+  },
+  "summary": {
+    "pt": "Centro travado, brancas no lado do rei, pretas contra d4.",
+    "en": "Locked center, White on the kingside, Black against d4."
+  },
+  "minutes": 12,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "e6",
+        "d4",
+        "d5",
+        "e5",
+        "c5",
+        "c3",
+        "Nc6",
+        "Nf3",
+        "Qb6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Você joga a Variante do Avanço pelo lado das pretas. Ataque d4 com tudo.",
+        "en": "You play Black. Play the Advance Variation from Black's side. Attack d4 with everything."
+      },
+      "explain": {
+        "pt": "Peão, cavalo e dama miram d4. Esse é o plano inteiro nos primeiros lances.",
+        "en": "Pawn, knight and queen aim at d4. That is the whole plan in the first moves."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 1",
+      "squares": [
+        "d4",
+        "c8"
+      ],
+      "text": {
+        "pt": "As brancas têm mais espaço no lado do rei e jogam ali. As pretas jogam contra d4 e na ala da dama. O problema das pretas é o bispo de c8, preso atrás de e6. Trocar esse bispo por d7 e b5, ou abrir com o peão a f6, são os remédios.",
+        "en": "White has more space on the kingside and plays there. Black plays against d4 and on the queenside. Black's problem is the c8 bishop, stuck behind e6. Trading it via d7 and b5, or opening up with the pawn to f6, are the cures."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 1",
+      "answer": [
+        "c5",
+        "c6",
+        "b6"
+      ],
+      "text": {
+        "pt": "Toque nas peças e peões pretos que fazem pressão sobre d4.",
+        "en": "Tap the black pieces and pawns that put pressure on d4."
+      },
+      "explain": {
+        "pt": "O peão de c5, o cavalo de c6 e a dama de b6, por trás do peão.",
+        "en": "The c5 pawn, the c6 knight and the b6 queen, behind the pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 1",
+      "text": {
+        "pt": "As brancas querem pôr o bispo em d3. O que precisam vigiar?",
+        "en": "White wants to put the bishop on d3. What must they watch?"
+      },
+      "options": [
+        {
+          "pt": "O roque preto",
+          "en": "Black's castling"
+        },
+        {
+          "pt": "O peão de d4, porque a dama de d1 deixa de defendê-lo",
+          "en": "The d4 pawn, because the d1 queen no longer defends it"
+        },
+        {
+          "pt": "O peão de a2",
+          "en": "The a2 pawn"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O bispo em d3 tapa a coluna d. Existe um gambito assim, mas é preciso saber que o peão pode cair.",
+        "en": "The bishop on d3 blocks the d-file. There is a gambit like this, but you must know the pawn may fall."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqk1nr/ppp2ppp/4p3/3p4/1b1PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 1",
+      "text": {
+        "pt": "Na Variante Winawer, as pretas cravam o cavalo de c3. O que elas aceitam entregar em troca de estragar os peões brancos?",
+        "en": "In the Winawer Variation, Black pins the c3 knight. What do they accept giving up to damage White's pawns?"
+      },
+      "options": [
+        {
+          "pt": "O peão de d5",
+          "en": "The d5 pawn"
+        },
+        {
+          "pt": "O roque",
+          "en": "Castling"
+        },
+        {
+          "pt": "O bispo de casas escuras",
+          "en": "The dark-squared bishop"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Sem ele, as casas escuras em volta do rei preto ficam mais fracas.",
+        "en": "Without it, the dark squares around the black king get weaker."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "d5",
+        "Nc3",
+        "Bb4",
+        "e5",
+        "c5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Jogue a Winawer: peão d, cravada e o golpe em d4.",
+        "en": "You play Black. Play the Winawer: d-pawn, pin and the strike at d4."
+      },
+      "explain": {
+        "pt": "Mesmo com outro começo, o alvo continua sendo d4.",
+        "en": "Even with a different start, the target is still d4."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a peça-problema das pretas na Francesa?",
+        "en": "What is Black's problem piece in the French?"
+      },
+      "options": [
+        {
+          "pt": "O bispo de c8",
+          "en": "The c8 bishop"
+        },
+        {
+          "pt": "A torre de a8",
+          "en": "The a8 rook"
+        },
+        {
+          "pt": "O cavalo de g8",
+          "en": "The g8 knight"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Os peões de e6 e d5 estão nas casas claras, a cor desse bispo.",
+        "en": "The e6 and d5 pawns are on light squares, that bishop's color."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As pretas jogam o peão a f6. Qual é a ideia?",
+        "en": "Black plays the pawn to f6. What is the idea?"
+      },
+      "options": [
+        {
+          "pt": "Proteger o rei",
+          "en": "Protect the king"
+        },
+        {
+          "pt": "Preparar o avanço do peão g",
+          "en": "Prepare the g-pawn push"
+        },
+        {
+          "pt": "Atacar e5, a cabeça da cadeia, e abrir linhas",
+          "en": "Attack e5, the head of the chain, and open lines"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Bater na base (d4) e na cabeça (e5) são os dois rompimentos da Francesa.",
+        "en": "Hitting the base (d4) and the head (e5) are the two breaks in the French."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "De brancas no centro travado, onde está o seu jogo natural?",
+        "en": "As White in the locked center, where is your natural play?"
+      },
+      "options": [
+        {
+          "pt": "Na ala da dama",
+          "en": "On the queenside"
+        },
+        {
+          "pt": "Na ala do rei, para onde a cadeia aponta",
+          "en": "On the kingside, where the chain points"
+        },
+        {
+          "pt": "Na coluna c",
+          "en": "On the c-file"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Os peões de d4 e e5 apontam para o lado do rei e dão espaço ali.",
+        "en": "The d4 and e5 pawns point to the kingside and give space there."
+      }
+    }
+  ]
+}

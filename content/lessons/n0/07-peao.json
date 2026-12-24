@@ -1,0 +1,243 @@
+{
+  "id": "n0-07-peao",
+  "level": 0,
+  "order": 7,
+  "title": { "pt": "O peão", "en": "The pawn" },
+  "summary": {
+    "pt": "O peão anda para a frente, uma casa por vez (ou duas na primeira vez), e captura na diagonal.",
+    "en": "The pawn moves forward, one square at a time (or two the first time), and captures diagonally."
+  },
+  "minutes": 7,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/8/4P3/8/8",
+      "arrows": ["e3e4"],
+      "text": {
+        "pt": "O peão anda só para a frente, uma casa por vez, e nunca volta. Os peões brancos sobem o tabuleiro, em direção à fileira 8. Os peões pretos descem, em direção à fileira 1.",
+        "en": "The pawn only moves forward, one square at a time, and never goes back. White pawns go up the board, toward the 8th rank. Black pawns go down, toward the 1st rank."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/8/8/4P3/8",
+      "arrows": ["e2e3", "e2e4"],
+      "text": {
+        "pt": "Na casa inicial o peão pode escolher: andar uma casa ou duas. Os peões brancos começam na fileira 2. Depois que sai da casa inicial, o peão só anda de uma em uma.",
+        "en": "On its starting square the pawn has a choice: move one square or two. White pawns start on the 2nd rank. Once it has left its starting square, the pawn only moves one square at a time."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/2P5/5P2/8",
+      "answer": ["c4", "f3", "f4"],
+      "text": {
+        "pt": "Toque em todas as casas para onde estes dois peões podem ir neste lance.",
+        "en": "Tap every square these two pawns can move to this move."
+      },
+      "explain": {
+        "pt": "O peão de c3 já saiu da casa inicial: só pode ir para c4. O de f2 ainda está na fileira 2: pode ir para f3 ou f4.",
+        "en": "The pawn on c3 has already left its starting square: it can only go to c4. The one on f2 is still on the 2nd rank: it can go to f3 or f4."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/3p1p2/4P3/8/8/8",
+      "arrows": ["e4d5", "e4f5"],
+      "text": {
+        "pt": "O peão é a única peça que captura de um jeito diferente do que anda. Ele anda reto, mas captura na diagonal: uma casa para a frente e para o lado. Aqui o peão de e4 pode capturar o peão de d5 ou o de f5.",
+        "en": "The pawn is the only piece that captures differently from the way it moves. It moves straight, but it captures diagonally: one square forward and to the side. Here the pawn on e4 can capture the pawn on d5 or the one on f5."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "P",
+      "at": "b2",
+      "targets": ["c3", "d4", "c5"],
+      "maxMoves": 3,
+      "text": {
+        "pt": "Capture os três peões pretos em três lances, sempre na diagonal.",
+        "en": "Capture all three black pawns in three moves, always diagonally."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/4p3/4P3/8/8/8",
+      "squares": ["e5"],
+      "text": {
+        "pt": "O peão não captura para a frente. Se há uma peça na casa logo à frente dele, sua ou do adversário, o peão está bloqueado: não anda e não captura essa peça. Aqui nenhum dos dois peões pode se mover.",
+        "en": "The pawn does not capture straight ahead. If there is a piece on the square right in front of it, yours or the opponent's, the pawn is blocked: it cannot move and it cannot capture that piece. Here neither pawn can move."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/3ppp2/4P3/8/8/8",
+      "answer": ["d5", "f5"],
+      "text": {
+        "pt": "Toque em todas as casas para onde o peão branco pode ir neste lance.",
+        "en": "Tap every square the white pawn can move to this move."
+      },
+      "explain": {
+        "pt": "Ele pode capturar em d5 ou em f5, na diagonal. Para e5 não: o peão preto logo à frente bloqueia.",
+        "en": "It can capture on d5 or on f5, diagonally. Not e5: the black pawn right in front blocks it."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "P",
+      "at": "a2",
+      "targets": ["b5"],
+      "maxMoves": 2,
+      "text": {
+        "pt": "Capture o peão de b5 em dois lances. Lembre do que o peão pode fazer quando está na casa inicial.",
+        "en": "Capture the pawn on b5 in two moves. Remember what the pawn can do from its starting square."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/8/4n3/4P3/8",
+      "text": {
+        "pt": "O cavalo preto está logo à frente do peão de e2. O que esse peão pode fazer?",
+        "en": "The black knight is right in front of the pawn on e2. What can this pawn do?"
+      },
+      "options": [
+        { "pt": "Andar duas casas, pulando o cavalo", "en": "Move two squares, jumping over the knight" },
+        { "pt": "Capturar o cavalo", "en": "Capture the knight" },
+        { "pt": "Nada: ele está bloqueado", "en": "Nothing: it is blocked" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O peão não pula e não captura para a frente. Com uma peça em e3, ele não tem nenhum lance, nem o de duas casas.",
+        "en": "The pawn does not jump and does not capture straight ahead. With a piece on e3, it has no move at all, not even the two-square one."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/4P3/8/8/8/8/8/8",
+      "arrows": ["e7e8"],
+      "text": {
+        "pt": "Um peão que chega à última fileira é promovido: você troca o peão por uma dama, uma torre, um bispo ou um cavalo, na mesma casa. Quase sempre se escolhe a dama. Por isso um peão avançado vale muito. Você vai praticar a promoção numa lição mais à frente.",
+        "en": "A pawn that reaches the last rank is promoted: you swap the pawn for a queen, a rook, a bishop or a knight, on the same square. People almost always choose the queen. That is why a far-advanced pawn is worth a lot. You will practice promotion in a later lesson."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/3P4/8/8/8",
+      "text": {
+        "pt": "Você avançou este peão até d4 e se arrependeu. Ele pode voltar para d3?",
+        "en": "You pushed this pawn to d4 and now regret it. Can it go back to d3?"
+      },
+      "options": [
+        { "pt": "Sim, uma casa por vez", "en": "Yes, one square at a time" },
+        { "pt": "Não, o peão nunca anda para trás", "en": "No, the pawn never moves backward" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Lance de peão não tem volta. Pense bem antes de avançar um peão.",
+        "en": "A pawn move cannot be undone. Think carefully before you advance a pawn."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/2p1p3/3P4/8",
+      "answer": ["d3", "d4", "c3", "e3"],
+      "text": {
+        "pt": "Toque em todas as casas para onde o peão branco pode ir neste lance.",
+        "en": "Tap every square the white pawn can move to this move."
+      },
+      "explain": {
+        "pt": "Ele está na casa inicial e o caminho está livre: d3 ou d4. E pode capturar na diagonal, em c3 ou em e3.",
+        "en": "It is on its starting square and the way is clear: d3 or d4. And it can capture diagonally, on c3 or on e3."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/6P1/8/8/8/8",
+      "answer": ["g6"],
+      "text": {
+        "pt": "Toque em todas as casas para onde este peão pode ir neste lance.",
+        "en": "Tap every square this pawn can move to this move."
+      },
+      "explain": {
+        "pt": "Só g6. Fora da casa inicial o peão anda uma casa por vez, e não há nada para capturar.",
+        "en": "Only g6. Away from its starting square the pawn moves one square at a time, and there is nothing to capture."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/3r4/3P4/8/8",
+      "text": {
+        "pt": "O peão de d3 pode capturar a torre de d4?",
+        "en": "Can the pawn on d3 capture the rook on d4?"
+      },
+      "options": [
+        { "pt": "Não, o peão só captura na diagonal", "en": "No, the pawn only captures diagonally" },
+        { "pt": "Sim, ela está logo à frente dele", "en": "Yes, it is right in front of it" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A torre está bem na frente do peão. Ele não captura reto, então fica bloqueado.",
+        "en": "The rook is directly in front of the pawn. It does not capture straight ahead, so it is blocked."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/2p5/8/2P5/8",
+      "answer": ["c3"],
+      "text": {
+        "pt": "Toque em todas as casas para onde o peão branco pode ir neste lance.",
+        "en": "Tap every square the white pawn can move to this move."
+      },
+      "explain": {
+        "pt": "Só c3. O lance de duas casas iria para c4, mas lá está o peão preto.",
+        "en": "Only c3. The two-square move would go to c4, but the black pawn is there."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/2nbr3/3P4/8/8",
+      "answer": ["c4", "e4"],
+      "text": {
+        "pt": "Toque em todas as peças pretas que o peão de d3 pode capturar neste lance.",
+        "en": "Tap every black piece the pawn on d3 can capture this move."
+      },
+      "explain": {
+        "pt": "O cavalo de c4 e a torre de e4 estão nas diagonais do peão. O bispo de d4 está bem à frente e não pode ser capturado.",
+        "en": "The knight on c4 and the rook on e4 are on the pawn's diagonals. The bishop on d4 is directly in front and cannot be captured."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que acontece quando um peão chega à última fileira?",
+        "en": "What happens when a pawn reaches the last rank?"
+      },
+      "options": [
+        { "pt": "Ele para ali e não se move mais", "en": "It stops there and never moves again" },
+        { "pt": "Ele volta para a casa inicial", "en": "It goes back to its starting square" },
+        { "pt": "Ele é promovido: vira dama, torre, bispo ou cavalo", "en": "It is promoted: it becomes a queen, rook, bishop or knight" }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/8/5P2/8/8",
+      "text": {
+        "pt": "O peão de f3 pode andar duas casas neste lance?",
+        "en": "Can the pawn on f3 move two squares this move?"
+      },
+      "options": [
+        { "pt": "Sim, todo peão pode andar duas casas", "en": "Yes, every pawn can move two squares" },
+        { "pt": "Não: só na casa inicial, e ele já saiu dela", "en": "No: only from its starting square, and it has already left it" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O lance de duas casas só vale para o peão que ainda está na fileira 2. O de f3 só pode ir para f4.",
+        "en": "The two-square move is only for a pawn still on the 2nd rank. The one on f3 can only go to f4."
+      }
+    }
+  ]
+}

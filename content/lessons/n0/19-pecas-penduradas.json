@@ -1,0 +1,271 @@
+{
+  "id": "n0-19-pecas-penduradas",
+  "level": 0,
+  "order": 19,
+  "title": { "pt": "Peças penduradas", "en": "Hanging pieces" },
+  "summary": {
+    "pt": "Peça pendurada é peça atacada e sem defesa. Antes de cada lance, procure as do adversário para capturar e as suas para salvar.",
+    "en": "A hanging piece is attacked and not defended. Before every move, look for your opponent's to capture and your own to save."
+  },
+  "minutes": 10,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/5ppp/8/3n4/8/5B2/5PPP/6K1 w - - 0 1",
+      "arrows": ["f3d5"],
+      "text": {
+        "pt": "Uma peça está pendurada quando é atacada e nenhuma peça da mesma cor a defende. Quem captura uma peça pendurada ganha material de graça, porque ninguém captura de volta. Aqui o bispo ataca o cavalo de d5, e nada defende esse cavalo. Entre iniciantes, a maioria das partidas se decide assim: alguém deixa uma peça pendurada e o outro percebe.",
+        "en": "A piece is hanging when it is attacked and no piece of its own colour defends it. Whoever captures a hanging piece wins material for free, because nobody captures back. Here the bishop attacks the knight on d5, and nothing defends that knight. Among beginners, most games are decided this way: someone leaves a piece hanging and the other player notices."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/5ppp/4p3/3n4/8/5B2/5PPP/6K1 w - - 0 1",
+      "arrows": ["f3d5", "e6d5"],
+      "text": {
+        "pt": "Agora o peão de e6 defende o cavalo. Se o bispo capturar, o peão captura o bispo: uma troca de 3 por 3, sem lucro. O cavalo está atacado, mas não está pendurado. Um aviso: uma peça defendida ainda corre perigo quando o atacante vale menos que ela. Um peão atacando um cavalo, por exemplo.",
+        "en": "Now the pawn on e6 defends the knight. If the bishop captures, the pawn captures the bishop: a trade of 3 for 3, no profit. The knight is attacked, but it is not hanging. One warning: a defended piece is still in danger when the attacker is worth less than it. A pawn attacking a knight, for example."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/p4ppp/4p3/1r1n4/8/8/PP2BPPP/3R2K1 w - - 0 1",
+      "answer": ["b5"],
+      "text": {
+        "pt": "As brancas atacam duas peças pretas: a torre ataca o cavalo e o bispo ataca a torre. Toque na peça preta que está pendurada.",
+        "en": "White attacks two black pieces: the rook attacks the knight and the bishop attacks the rook. Tap the black piece that is hanging."
+      },
+      "explain": {
+        "pt": "A torre de b5 não tem defensor. O cavalo de d5 está defendido pelo peão de e6.",
+        "en": "The rook on b5 has no defender. The knight on d5 is defended by the pawn on e6."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/p4ppp/4p3/1r1n4/8/8/PP2BPPP/3R2K1 w - - 0 1",
+      "solutions": ["Bxb5"],
+      "text": {
+        "pt": "Capture a peça pendurada.",
+        "en": "Capture the hanging piece."
+      },
+      "wrong": {
+        "Rxd5": {
+          "pt": "O cavalo está defendido: o peão de e6 captura a sua torre. Você daria 5 pontos por 3.",
+          "en": "The knight is defended: the e6 pawn captures your rook. You would give 5 points for 3."
+        }
+      },
+      "explain": {
+        "pt": "Uma torre inteira de graça. Nenhuma peça preta consegue capturar o bispo em b5.",
+        "en": "A whole rook for free. No black piece can capture the bishop on b5."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/pp3ppp/2n5/5b2/3N4/8/PP3PPP/6K1 w - - 0 1",
+      "solutions": ["Nxf5"],
+      "text": {
+        "pt": "O seu cavalo pode capturar o cavalo de c6 ou o bispo de f5. Só uma dessas peças está pendurada. Capture essa.",
+        "en": "Your knight can capture the knight on c6 or the bishop on f5. Only one of them is hanging. Capture that one."
+      },
+      "hint": {
+        "pt": "Veja qual das duas peças tem um peão ao lado que captura de volta.",
+        "en": "See which of the two has a pawn next to it that captures back."
+      },
+      "wrong": {
+        "Nxc6": {
+          "pt": "O peão de b7 captura de volta. Foi só uma troca de cavalos. A outra peça não tem defesa.",
+          "en": "The b7 pawn captures back. That was just a trade of knights. The other piece has no defender."
+        }
+      },
+      "explain": {
+        "pt": "O bispo de f5 não tinha defensor. O cavalo de c6 estava defendido pelo peão de b7.",
+        "en": "The bishop on f5 had no defender. The knight on c6 was defended by the b7 pawn."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "3r2k1/5ppp/8/8/1b6/2NB4/PP3PPP/6K1 w - - 0 1",
+      "arrows": ["d8d3", "b4c3"],
+      "text": {
+        "pt": "A mesma regra vale contra você. Por isso, antes de cada lance, faça duas perguntas. Tem alguma peça do adversário pendurada? Tem alguma peça minha pendurada? Olhe também o último lance dele: o que essa peça ataca agora? Aqui as pretas atacam duas peças suas. Uma delas não tem defesa.",
+        "en": "The same rule works against you. So before every move, ask two questions. Is any of my opponent's pieces hanging? Is any of my pieces hanging? Look at their last move too: what does that piece attack now? Here Black attacks two of your pieces. One of them has no defender."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "3r2k1/5ppp/8/8/1b6/2NB4/PP3PPP/6K1 w - - 0 1",
+      "answer": ["d3"],
+      "text": {
+        "pt": "Você joga com as brancas. Toque na sua peça que está pendurada.",
+        "en": "You are White. Tap your piece that is hanging."
+      },
+      "explain": {
+        "pt": "A torre de d8 ataca o bispo de d3, e nada o defende. O cavalo de c3 está atacado pelo bispo, mas o peão de b2 o defende.",
+        "en": "The rook on d8 attacks the bishop on d3, and nothing defends it. The knight on c3 is attacked by the bishop, but the b2 pawn defends it."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5bk1/2p2ppp/p2p4/1p6/N3P3/8/PPP2PPP/6K1 w - - 0 1",
+      "solutions": ["Nc3"],
+      "text": {
+        "pt": "O peão de b5 ataca o seu cavalo, e ninguém o defende. Salve o cavalo: leve-o para uma casa onde ele não seja capturado.",
+        "en": "The pawn on b5 attacks your knight, and nobody defends it. Save the knight: take it to a square where it cannot be captured."
+      },
+      "hint": {
+        "pt": "As casas b6 e c5 estão atacadas por peões pretos.",
+        "en": "The squares b6 and c5 are attacked by black pawns."
+      },
+      "wrong": {
+        "Nc5": {
+          "pt": "O peão de d6 captura o cavalo em c5.",
+          "en": "The d6 pawn captures the knight on c5."
+        },
+        "Nb6": {
+          "pt": "O peão de c7 captura o cavalo em b6.",
+          "en": "The c7 pawn captures the knight on b6."
+        }
+      },
+      "explain": {
+        "pt": "Em c3 nenhuma peça preta ataca o cavalo. Para salvar uma peça pendurada você pode tirá-la do ataque, como aqui, defendê-la ou capturar a peça que ataca.",
+        "en": "On c3 no black piece attacks the knight. To save a hanging piece you can move it out of the attack, as here, defend it, or capture the attacker."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O seu adversário acabou de jogar. O que você olha primeiro?",
+        "en": "Your opponent has just moved. What do you look at first?"
+      },
+      "options": [
+        { "pt": "O plano que eu tinha pensado antes", "en": "The plan I had thought of before" },
+        { "pt": "O que o lance dele ataca e se alguma peça ficou pendurada, dele ou minha", "en": "What the move attacks and whether any piece is now hanging, theirs or mine" },
+        { "pt": "Quanto tempo falta no relógio", "en": "How much time is left on the clock" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cada lance muda o que está atacado e o que está defendido. Olhar isso primeiro evita a maior parte das peças perdidas.",
+        "en": "Every move changes what is attacked and what is defended. Looking at this first prevents most lost pieces."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["hangingPiece"],
+      "rating": [400, 800],
+      "count": 5,
+      "text": {
+        "pt": "Cinco posições de partidas reais. Em cada uma há uma peça pendurada. Encontre e capture.",
+        "en": "Five positions from real games. In each one a piece is hanging. Find it and capture it."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "6k1/p1p2ppp/n3b3/8/8/8/PPP1QPPP/6K1 w - - 0 1",
+      "answer": ["a6"],
+      "text": {
+        "pt": "A dama branca ataca o bispo e o cavalo das pretas. Toque na peça preta que está pendurada.",
+        "en": "The white queen attacks Black's bishop and knight. Tap the black piece that is hanging."
+      },
+      "explain": {
+        "pt": "O cavalo de a6 não tem defensor. O bispo de e6 está defendido pelo peão de f7.",
+        "en": "The knight on a6 has no defender. The bishop on e6 is defended by the f7 pawn."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/pp3ppp/2n5/8/R6b/8/1P3PPP/6K1 w - - 0 1",
+      "solutions": ["Rxh4"],
+      "text": {
+        "pt": "A torre branca tem duas capturas. Capture a peça pendurada.",
+        "en": "The white rook has two captures. Capture the hanging piece."
+      },
+      "wrong": {
+        "Rxa7": {
+          "pt": "O peão de a7 está defendido pelo cavalo de c6, que captura a torre.",
+          "en": "The a7 pawn is defended by the knight on c6, which captures the rook."
+        }
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/ppp2ppp/3b4/6r1/4N3/8/PPP2PPP/R5K1 w - - 0 1",
+      "solutions": ["Nxg5"],
+      "text": {
+        "pt": "O cavalo branco ataca o bispo e a torre. Encontre o melhor lance.",
+        "en": "The white knight attacks the bishop and the rook. Find the best move."
+      },
+      "wrong": {
+        "Nxd6": {
+          "pt": "O peão de c7 captura de volta: cavalo por bispo. A outra peça não tem defesa.",
+          "en": "The c7 pawn captures back: knight for bishop. The other piece has no defender."
+        }
+      },
+      "explain": {
+        "pt": "A torre de g5 estava pendurada. O bispo de d6 estava defendido pelo peão de c7.",
+        "en": "The rook on g5 was hanging. The bishop on d6 was defended by the c7 pawn."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "4r1k1/5pbp/6p1/8/4N3/1P3P2/P5PP/R5K1 w - - 0 1",
+      "answer": ["a1"],
+      "text": {
+        "pt": "Você joga com as brancas. Duas peças suas estão atacadas. Toque na que está pendurada.",
+        "en": "You are White. Two of your pieces are attacked. Tap the one that is hanging."
+      },
+      "explain": {
+        "pt": "O bispo de g7 ataca a torre de a1 pela diagonal, e nada a defende. O cavalo de e4 está defendido pelo peão de f3.",
+        "en": "The bishop on g7 attacks the rook on a1 along the diagonal, and nothing defends it. The knight on e4 is defended by the f3 pawn."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5p2/7p/6p1/7B/8/5PPP/6K1 w - - 0 1",
+      "solutions": ["Bg3"],
+      "text": {
+        "pt": "O peão de g5 ataca o seu bispo. Salve o bispo.",
+        "en": "The pawn on g5 attacks your bishop. Save the bishop."
+      },
+      "wrong": {
+        "Bxg5": {
+          "pt": "O peão de h6 captura o bispo. Você daria 3 pontos por 1.",
+          "en": "The h6 pawn captures the bishop. You would give 3 points for 1."
+        }
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que é uma peça pendurada?",
+        "en": "What is a hanging piece?"
+      },
+      "options": [
+        { "pt": "Uma peça que não pode se mover", "en": "A piece that cannot move" },
+        { "pt": "Uma peça na borda do tabuleiro", "en": "A piece on the edge of the board" },
+        { "pt": "Uma peça atacada e sem defesa", "en": "A piece that is attacked and not defended" }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/pp3ppp/2n5/8/8/5B2/5PPP/6K1 w - - 0 1",
+      "arrows": ["f3c6"],
+      "text": {
+        "pt": "O bispo branco ataca o cavalo de c6. Esse cavalo está pendurado?",
+        "en": "The white bishop attacks the knight on c6. Is that knight hanging?"
+      },
+      "options": [
+        { "pt": "Sim, ele está atacado", "en": "Yes, it is attacked" },
+        { "pt": "Não, o peão de b7 o defende", "en": "No, the b7 pawn defends it" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Atacado não é o mesmo que pendurado. Se o bispo capturar, o peão captura de volta: 3 por 3.",
+        "en": "Attacked is not the same as hanging. If the bishop captures, the pawn captures back: 3 for 3."
+      }
+    }
+  ]
+}

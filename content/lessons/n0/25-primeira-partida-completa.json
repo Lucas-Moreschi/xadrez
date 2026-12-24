@@ -1,0 +1,194 @@
+{
+  "id": "n0-25-primeira-partida-completa",
+  "level": 0,
+  "order": 25,
+  "title": {
+    "pt": "Uma partida, do começo ao mate",
+    "en": "A whole game, from start to mate"
+  },
+  "summary": {
+    "pt": "Abrir, ganhar material, simplificar e dar mate: o caminho de uma partida.",
+    "en": "Open, win material, simplify and mate: the path of a game."
+  },
+  "minutes": 12,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Uma partida simples tem quatro etapas. Tire as peças de casa e faça o roque. Espere o erro e capture o que ficar de graça. Com mais material, troque peças. No fim, dê mate com o que sobrou. Vamos passar por todas.",
+        "en": "A simple game has four stages. Bring your pieces out and castle. Wait for the mistake and capture what is free. With more material, trade pieces. In the end, checkmate with what is left. Let us go through all of them."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Bc5",
+        "O-O",
+        "Nf6",
+        "d3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Etapa 1. Peão do rei, cavalo, bispo, roque pequeno e depois o peão d uma casa.",
+        "en": "Stage 1. King's pawn, knight, bishop, castle short and then the d-pawn one square."
+      },
+      "explain": {
+        "pt": "O rei está seguro, o centro está ocupado e o bispo de c1 ganhou uma diagonal.",
+        "en": "The king is safe, the center is occupied and the c1 bishop has a diagonal."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqk2r/ppp1bppp/2np4/4p3/2B1P1n1/3P1N1P/PPP2PP1/RNBQ1RK1 w kq - 0 1",
+      "solutions": [
+        "hxg4"
+      ],
+      "text": {
+        "pt": "Etapa 2. O cavalo preto ficou parado em g4, atacado pelo seu peão. Aproveite.",
+        "en": "Stage 2. The black knight stayed on g4, attacked by your pawn. Take advantage."
+      },
+      "explain": {
+        "pt": "O bispo de c8 captura o peão de volta, mas você deu 1 e ganhou 3.",
+        "en": "The c8 bishop recaptures the pawn, but you gave 1 and won 3."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Etapa 3. Você tem uma peça a mais. Qual atitude ajuda?",
+        "en": "Stage 3. You are a piece ahead. Which approach helps?"
+      },
+      "options": [
+        {
+          "pt": "Trocar peças quando a troca for justa",
+          "en": "Trade pieces when the trade is even"
+        },
+        {
+          "pt": "Evitar toda troca",
+          "en": "Avoid every trade"
+        },
+        {
+          "pt": "Atacar com tudo, sem olhar para trás",
+          "en": "Attack with everything, never looking back"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Com menos peças no tabuleiro, a sua peça extra pesa mais e o adversário tem menos truques.",
+        "en": "With fewer pieces on the board, your extra piece weighs more and your opponent has fewer tricks."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/pp2k3/2p5/8/8/8/PP3PPP/3Q1RK1 w - - 0 1",
+      "goal": "mate",
+      "maxMoves": 20,
+      "text": {
+        "pt": "Etapa 4. Você tem dama e torre. Dê mate no computador. Use as duas juntas, uma fileira de cada vez.",
+        "en": "Stage 4. You have a queen and a rook. Checkmate the computer. Use both together, one rank at a time."
+      },
+      "explain": {
+        "pt": "Uma peça fecha uma fileira e a outra dá xeque na seguinte. É a escadinha.",
+        "en": "One piece closes a rank and the other checks on the next. It is the ladder."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a ordem certa das etapas?",
+        "en": "What is the right order of the stages?"
+      },
+      "options": [
+        {
+          "pt": "Atacar, desenvolver, rocar",
+          "en": "Attack, develop, castle"
+        },
+        {
+          "pt": "Desenvolver e rocar, ganhar material, simplificar, dar mate",
+          "en": "Develop and castle, win material, simplify, mate"
+        },
+        {
+          "pt": "Trocar tudo, desenvolver, dar mate",
+          "en": "Trade everything, develop, mate"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Primeiro as peças e o rei. O ataque vem quando há com o que atacar.",
+        "en": "Pieces and king first. The attack comes when there is something to attack with."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "d6",
+        "Bc4",
+        "Nf6",
+        "d3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Repita a etapa 1: peão do rei, cavalo, bispo do rei e o peão d uma casa, para defender e4.",
+        "en": "Repeat stage 1: king's pawn, knight, king's bishop and the d-pawn one square, to defend e4."
+      },
+      "explain": {
+        "pt": "O próximo passo natural é o roque.",
+        "en": "The natural next step is to castle."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5pPp/5P2/7P/1pP5/1P1p1b2/r2N3R/rBK5 w - - 1 36",
+      "solutions": [
+        "Nxf3"
+      ],
+      "text": {
+        "pt": "Etapa 2: há um bispo preto que você pode capturar sem perder nada. Ache.",
+        "en": "Stage 2: there is a black bishop you can capture without losing anything. Find it."
+      },
+      "explain": {
+        "pt": "O cavalo de d2 captura o bispo de f3.",
+        "en": "The d2 knight takes the f3 bishop."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você vai dar mate com dama e rei. Qual cuidado é o mais importante?",
+        "en": "You are about to mate with queen and king. What is the most important precaution?"
+      },
+      "options": [
+        {
+          "pt": "Jogar o mais rápido possível",
+          "en": "Play as fast as possible"
+        },
+        {
+          "pt": "Dar xeque em todo lance",
+          "en": "Give check on every move"
+        },
+        {
+          "pt": "Não deixar o adversário sem lances fora do xeque",
+          "en": "Not leaving your opponent without moves when not in check"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Isso seria afogamento, e a partida terminaria empatada.",
+        "en": "That would be stalemate, and the game would end in a draw."
+      }
+    }
+  ]
+}

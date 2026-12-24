@@ -1,0 +1,224 @@
+{
+  "id": "n1-27-dama-com-apoio",
+  "level": 1,
+  "order": 27,
+  "title": {
+    "pt": "Mate de dama com apoio",
+    "en": "Queen mates with support"
+  },
+  "summary": {
+    "pt": "A dama encostada no rei, protegida por outra peça, é o mate mais comum que existe. Aprenda a montar com cada peça.",
+    "en": "The queen right next to the king, protected by another piece, is the most common mate there is. Learn to build it with each piece."
+  },
+  "minutes": 8,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5rk1/5ppp/8/8/8/3Q4/2B5/6K1",
+      "arrows": [
+        "c2h7",
+        "d3h7"
+      ],
+      "text": {
+        "pt": "Sozinha, a dama encostada no rei é capturada. Com apoio, ela dá mate: cobre todas as casas em volta e o rei não pode tomá-la. O serviço é sempre o mesmo: colocar uma peça mirando a casa ao lado do rei, e levar a dama até lá. Aqui o bispo de c2 apoia a dama em h7.",
+        "en": "Alone, a queen next to the king gets captured. With support, it gives mate: it covers every square around and the king cannot take it. The job is always the same: aim a piece at the square next to the king, and bring the queen there. Here the bishop on c2 supports the queen on h7."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/5ppp/8/8/8/3Q4/2B5/6K1 w - - 0 1",
+      "solutions": [
+        "Qxh7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Dê o mate com apoio do bispo.",
+        "en": "Give mate with the bishop's support."
+      },
+      "explain": {
+        "pt": "A dama na frente e o bispo atrás formam uma bateria. A torre em f8 tira a única fuga do rei.",
+        "en": "The queen in front and the bishop behind form a battery. The rook on f8 takes away the king's only escape."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/5pp1/8/5N2/6Q1/8/8/6K1 w - - 0 1",
+      "solutions": [
+        "Qxg7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Agora o apoio é do cavalo. Em f5 ele mira g7.",
+        "en": "Now the support comes from the knight. On f5 it aims at g7."
+      },
+      "explain": {
+        "pt": "Cavalo em f5 e dama na coluna g: quando vir isso, olhe para g7.",
+        "en": "Knight on f5 and queen on the g-file: when you see this, look at g7."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/pp3p1p/5PpQ/8/8/8/8/6K1 w - - 0 1",
+      "solutions": [
+        "Qg7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Um peão também serve. O de f6 vigia g7.",
+        "en": "A pawn works too. The one on f6 guards g7."
+      },
+      "explain": {
+        "pt": "Um peão branco em f6 perto do rei preto é um perigo constante. Se a dama chegar a h6, acabou.",
+        "en": "A white pawn on f6 near the black king is a constant danger. Once the queen reaches h6, it is over."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/5ppp/8/8/8/7Q/8/6KR w - - 0 1",
+      "solutions": [
+        "Qxh7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Dama e torre na mesma coluna.",
+        "en": "Queen and rook on the same file."
+      },
+      "explain": {
+        "pt": "A torre de h1 protege a dama em h7.",
+        "en": "The rook on h1 protects the queen on h7."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/8/8/8/3Q4/2B5/6K1 w - - 0 1",
+      "text": {
+        "pt": "Igual ao primeiro exemplo, mas sem a torre em f8. [Qxh7+] ainda é mate?",
+        "en": "Same as the first example, but without the rook on f8. Is [Qxh7+] still mate?"
+      },
+      "options": [
+        {
+          "pt": "Sim, igual",
+          "en": "Yes, just the same"
+        },
+        {
+          "pt": "Não: o rei foge por f8",
+          "en": "No: the king escapes via f8"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Antes de sacrificar, confira a casa de fuga. Muitas vezes é a própria torre do adversário que a tapa.",
+        "en": "Before sacrificing, check the escape square. Often it is the opponent's own rook that blocks it."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "mateIn1"
+      ],
+      "rating": [
+        600,
+        1000
+      ],
+      "count": 6,
+      "text": {
+        "pt": "Mates em um. Procure a casa ao lado do rei onde a dama teria apoio.",
+        "en": "Mates in one. Look for the square next to the king where the queen would have support."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "5rk1/5p1p/6pP/8/8/2Q5/8/6K1 w - - 0 1",
+      "solutions": [
+        "Qg7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O peão de h6 vigia uma casa importante.",
+        "en": "The pawn on h6 guards an important square."
+      },
+      "explain": {
+        "pt": "A grande diagonal leva a dama até g7, com apoio do peão.",
+        "en": "The long diagonal takes the queen to g7, supported by the pawn."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/3pk3/3q4/6KP/4P1Q1/8/8 b - - 10 50",
+      "solutions": [
+        "Qf5#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O apoio agora é do próprio rei.",
+        "en": "You play Black. This time the support comes from your own king."
+      },
+      "explain": {
+        "pt": "O rei de e6 protege a dama em f5, e a dama branca tapa uma fuga do próprio rei.",
+        "en": "The king on e6 protects the queen on f5, and White's own queen blocks an escape."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/5p2/6qp/5k2/3Q1P1K/8 w - - 6 49",
+      "solutions": [
+        "Qe3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O seu peão de f2 vigia mais casas do que parece.",
+        "en": "Your pawn on f2 guards more squares than it seems."
+      },
+      "explain": {
+        "pt": "O peão protege a dama em e3 e também cobre g3.",
+        "en": "The pawn protects the queen on e3 and also covers g3."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4q3/7p/7K/6P1/1PQ5/8/1k6/8 b - - 4 54",
+      "solutions": [
+        "Qg6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Use o peão.",
+        "en": "You play Black. Use the pawn."
+      },
+      "explain": {
+        "pt": "O peão de h7 protege a dama em g6. O rei branco fica sem casas.",
+        "en": "The h7 pawn protects the queen on g6. The white king has no squares."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/8/6N1/8/3Q4/8/6K1 w - - 0 1",
+      "text": {
+        "pt": "A dama captura em h7 com xeque, apoiada pelo cavalo. Por que não é mate?",
+        "en": "The queen captures on h7 with check, supported by the knight. Why is it not mate?"
+      },
+      "options": [
+        {
+          "pt": "O rei captura a dama",
+          "en": "The king takes the queen"
+        },
+        {
+          "pt": "O rei vai para f8",
+          "en": "The king goes to f8"
+        },
+        {
+          "pt": "O peão de g7 bloqueia",
+          "en": "The g7 pawn blocks"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O cavalo protege a dama, mas f8 está livre.",
+        "en": "The knight protects the queen, but f8 is free."
+      }
+    }
+  ]
+}

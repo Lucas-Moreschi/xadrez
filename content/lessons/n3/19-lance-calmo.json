@@ -1,0 +1,232 @@
+{
+  "id": "n3-19-lance-calmo",
+  "level": 3,
+  "order": 19,
+  "title": {
+    "pt": "O lance calmo",
+    "en": "The quiet move"
+  },
+  "summary": {
+    "pt": "No meio do ataque, o golpe mais forte às vezes não é xeque nem captura: é um lance que cria uma ameaça sem defesa.",
+    "en": "In the middle of an attack, the strongest blow is sometimes neither a check nor a capture: it is a move that creates an unstoppable threat."
+  },
+  "minutes": 12,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r4r2/ppp1Nppk/6p1/8/5P2/1P6/P4RPP/2n4K",
+      "arrows": [
+        "f2f3",
+        "f3h3"
+      ],
+      "text": {
+        "pt": "Procurar xeques, capturas e ameaças, nessa ordem, é um bom hábito. O erro comum é parar nas capturas. O cavalo de e7 já deu xeque e tira g8 do rei. A torre só precisa chegar à coluna h, e não há xeque que faça isso: é preciso um lance calmo.",
+        "en": "Looking for checks, captures and threats, in that order, is a good habit. The usual mistake is to stop at captures. The knight on e7 has given check and takes g8 away from the king. The rook only has to reach the h-file, and no check does that: you need a quiet move."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/ppp2pp1/6p1/3N4/5P2/1P6/P4RPP/2n4K w - - 0 1",
+      "moves": [
+        "Ne7+",
+        "Kh7",
+        "Rf3",
+        "g5",
+        "Rh3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Jogue a ideia inteira.",
+        "en": "Play the whole idea."
+      },
+      "explain": {
+        "pt": "Depois de [Rf3], nada impede a torre de chegar à coluna h.",
+        "en": "After [Rf3], nothing stops the rook from reaching the h-file."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q1r1k/pp3p1p/3b1p1B/3pN3/3P4/8/PPP3PP/R2Q2K1 w - - 0 1",
+      "moves": [
+        "Qg4",
+        "f5",
+        "Qg7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O bispo de h6 espera companhia. O seu cavalo está atacado, e isso não importa.",
+        "en": "The bishop on h6 is waiting for company. Your knight is attacked, and it does not matter."
+      },
+      "explain": {
+        "pt": "A ameaça de mate vale mais do que o cavalo.",
+        "en": "The mate threat is worth more than the knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r1k1/pp2qpp1/2p1bn2/3p2N1/6PQ/P3R3/1P3P1P/5K1R w - - 0 1",
+      "moves": [
+        "Rh3",
+        "Kf8",
+        "Qh8+",
+        "Ng8",
+        "Nh7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Dama e cavalo já atacam. Quem falta?",
+        "en": "Queen and knight already attack. Who is missing?"
+      },
+      "explain": {
+        "pt": "A torre dobrou na coluna h, e o rei ficou sem casa.",
+        "en": "The rook doubled on the h-file, and the king ran out of squares."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/1p3p1p/4rQp1/p4b2/q1r5/8/3B1PPP/3R1RK1 w - - 0 1",
+      "moves": [
+        "Bh6",
+        "Rxf6",
+        "Rd8+",
+        "Qe8",
+        "Rxe8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "A sua dama está atacada. Ignore isso e crie duas ameaças de mate.",
+        "en": "Your queen is attacked. Ignore that and create two mating threats."
+      },
+      "explain": {
+        "pt": "O bispo ameaça [Qg7#] e, ao mesmo tempo, tira f8 e g7 do rei para a torre entrar em d8.",
+        "en": "The bishop threatens [Qg7#] and also takes f8 and g7 from the king so the rook can enter on d8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quando vale a pena procurar um lance calmo?",
+        "en": "When is it worth looking for a quiet move?"
+      },
+      "options": [
+        {
+          "pt": "Quando o adversário tem um xeque forte",
+          "en": "When the opponent has a strong check"
+        },
+        {
+          "pt": "Quando os xeques acabam e o rei dele continua sem casas",
+          "en": "When the checks run out and their king still has no squares"
+        },
+        {
+          "pt": "Sempre, antes de qualquer xeque",
+          "en": "Always, before any check"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Rei sem casas e adversário sem contrajogo: basta trazer mais uma peça.",
+        "en": "A king with no squares and an opponent with no counterplay: just bring one more piece."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "quietMove"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Aqui o primeiro lance pode não ser xeque nem captura.",
+        "en": "Here the first move may be neither a check nor a capture."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/p1pk2p1/1r5p/3p4/RB3p1n/P4P1P/5R1K b - - 0 1",
+      "moves": [
+        "Rg5",
+        "Bd1",
+        "Rg1+",
+        "Rxg1",
+        "Nxf2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Comece com um lance calmo.",
+        "en": "You play Black. Start with a quiet move."
+      },
+      "explain": {
+        "pt": "A torre foi entregue em g1 para tapar a casa do rei.",
+        "en": "The rook was given up on g1 to block the king's square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3KR3/6r1/3k4/6p1/8/5P1P/6P1/8 b - - 0 1",
+      "moves": [
+        "Ra7",
+        "Kc8",
+        "Ra8+",
+        "Kb7",
+        "Rxe8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Ganhe a torre branca.",
+        "en": "You play Black. Win the white rook."
+      },
+      "explain": {
+        "pt": "Com o rei preto na frente, a ameaça na oitava fileira não tem defesa.",
+        "en": "With the black king in front, the threat on the eighth rank cannot be met."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que um lance calmo precisa ter para funcionar?",
+        "en": "What does a quiet move need in order to work?"
+      },
+      "options": [
+        {
+          "pt": "Uma ameaça que não possa ser parada a tempo",
+          "en": "A threat that cannot be stopped in time"
+        },
+        {
+          "pt": "Um sacrifício",
+          "en": "A sacrifice"
+        },
+        {
+          "pt": "Um xeque escondido",
+          "en": "A hidden check"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Se ele tem um xeque ou uma defesa, o lance calmo perde a força.",
+        "en": "If they have a check or a defense, the quiet move loses its force."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q1rk1/p2n1p1n/2pbb2Q/1p2p3/3pP3/P2P1NNP/1PP2PP1/R3KB1R w KQ - 0 1",
+      "moves": [
+        "Nh5",
+        "Qf6",
+        "Nxf6+"
+      ],
+      "text": {
+        "pt": "Crie uma ameaça de mate que custa a dama.",
+        "en": "Create a mate threat that costs the queen."
+      },
+      "explain": {
+        "pt": "A ameaça era [Qg7#].",
+        "en": "The threat was [Qg7#]."
+      }
+    }
+  ]
+}

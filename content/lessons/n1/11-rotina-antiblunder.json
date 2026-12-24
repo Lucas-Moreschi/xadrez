@@ -1,0 +1,334 @@
+{
+  "id": "n1-11-rotina-antiblunder",
+  "level": 1,
+  "order": 11,
+  "title": { "pt": "A rotina contra capivaradas", "en": "The anti-blunder routine" },
+  "summary": {
+    "pt": "Antes de cada lance: o que o último lance dele ameaça? Quais são os xeques, capturas e ameaças? A casa para onde eu vou é segura?",
+    "en": "Before every move: what does their last move threaten? What are the checks, captures and threats? Is the square I am moving to safe?"
+  },
+  "minutes": 12,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Neste nível, quase toda partida é decidida por uma peça entregue de graça. Esse erro grave se chama capivarada (em inglês, blunder). O remédio é uma rotina de três perguntas antes de cada lance. Um: o que o último lance do adversário ameaça? Dois: quais são os xeques, as capturas e as ameaças, meus e dele? Três: a casa para onde eu vou é segura?",
+        "en": "At this level, almost every game is decided by a piece given away for free. That serious mistake is called a blunder. The cure is a routine of three questions before every move. One: what does my opponent's last move threaten? Two: what are the checks, captures and threats, mine and theirs? Three: is the square I am moving to safe?"
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "rnbqkbnr/ppp1pp2/7p/3p2p1/3P3B/8/PPP1PPPP/RN1QKBNR w KQkq - 0 4",
+      "arrows": ["g7g5"],
+      "answer": ["h4"],
+      "text": {
+        "pt": "Primeira pergunta: o que o último lance dele ameaça? As pretas acabaram de avançar o peão para g5. Toque na sua peça que esse peão ataca.",
+        "en": "First question: what does their last move threaten? Black has just pushed the pawn to g5. Tap your piece that this pawn attacks."
+      },
+      "explain": {
+        "pt": "O peão ataca o bispo de h4. Um bispo vale três peões, então ele não pode ficar ali.",
+        "en": "The pawn attacks the bishop on h4. A bishop is worth three pawns, so it cannot stay there."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkbnr/ppp1pp2/7p/3p2p1/3P3B/8/PPP1PPPP/RN1QKBNR w KQkq - 0 4",
+      "solutions": ["Bg3"],
+      "text": {
+        "pt": "Salve o bispo. Antes de soltar a peça, faça a terceira pergunta: a casa de destino é segura?",
+        "en": "Save the bishop. Before you let go of the piece, ask the third question: is the destination square safe?"
+      },
+      "hint": {
+        "pt": "Só existe uma casa onde nenhum peão preto captura o bispo.",
+        "en": "There is only one square where no black pawn can capture the bishop."
+      },
+      "wrong": {
+        "Bxg5": {
+          "pt": "O peão de h6 recaptura. Você troca um bispo por um peão.",
+          "en": "The h6 pawn recaptures. You trade a bishop for a pawn."
+        }
+      },
+      "explain": {
+        "pt": "Em g3 o bispo está seguro e continua na diagonal. Capturar em g5 perderia o bispo para o peão de h6.",
+        "en": "On g3 the bishop is safe and stays on its diagonal. Capturing on g5 would lose the bishop to the h6 pawn."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "2r3k1/pp3ppp/3b4/8/8/5N1P/PP3PP1/3R2K1 w - - 0 1",
+      "arrows": ["d8c8"],
+      "answer": ["d6"],
+      "text": {
+        "pt": "A rotina também acha os presentes. Uma peça está pendurada quando é atacada e ninguém a defende. As pretas acabaram de levar a torre de d8 para c8. Toque na peça preta que ficou pendurada.",
+        "en": "The routine also finds gifts. A piece is hanging when it is attacked and nothing defends it. Black has just moved the rook from d8 to c8. Tap the black piece that is now hanging."
+      },
+      "explain": {
+        "pt": "A torre defendia o bispo de d6. Quando ela saiu, o bispo ficou atacado pela sua torre e sem defensor. Todo lance deixa alguma coisa para trás: olhe o que a peça deixou de proteger.",
+        "en": "The rook was defending the bishop on d6. When it left, the bishop was attacked by your rook with no defender. Every move leaves something behind: look at what the piece stopped protecting."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2r3k1/pp3ppp/3b4/8/8/5N1P/PP3PP1/3R2K1 w - - 0 1",
+      "solutions": ["Rxd6"],
+      "text": { "pt": "Castigue o erro.", "en": "Punish the mistake." },
+      "explain": {
+        "pt": "Um bispo de graça. O xeque da torre preta em c1 não assusta: o rei tem a casa h2.",
+        "en": "A free bishop. The black rook's check on c1 is harmless: the king has the h2 square."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/pp2pppp/3p4/2p5/4n3/2P2N2/PP1PBPPP/RNBQK2R w KQkq - 0 5",
+      "arrows": ["d1a4", "a4e8", "a4e4"],
+      "text": {
+        "pt": "Segunda pergunta: xeques, capturas e ameaças, nessa ordem. São os lances forçantes, aqueles que obrigam o adversário a responder. Comece sempre pelos xeques. Aqui as pretas acabaram de capturar um peão em e4 com o cavalo. Existe um xeque de dama que também ataca esse cavalo.",
+        "en": "Second question: checks, captures and threats, in that order. These are the forcing moves, the ones your opponent has to answer. Always start with the checks. Here Black has just captured a pawn on e4 with the knight. There is a queen check that also attacks that knight."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkb1r/pp2pppp/3p4/2p5/4n3/2P2N2/PP1PBPPP/RNBQK2R w KQkq - 0 5",
+      "solutions": ["Qa4+"],
+      "text": {
+        "pt": "Dê o xeque que ganha o cavalo.",
+        "en": "Give the check that wins the knight."
+      },
+      "hint": {
+        "pt": "A dama sai pela diagonal de d1 até a4.",
+        "en": "The queen leaves along the diagonal from d1 to a4."
+      },
+      "explain": {
+        "pt": "As pretas precisam sair do xeque, e no lance seguinte a dama captura o cavalo de e4. Quem olha todos os xeques antes de jogar acha esses lances.",
+        "en": "Black has to get out of check, and next move the queen captures the knight on e4. Players who look at every check before moving find these moves."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r4rk1/ppq2ppp/2p5/8/4P1n1/2N5/PPP2PPP/R2Q1RK1 w - - 0 1",
+      "arrows": ["c7h2"],
+      "solutions": ["Qxg4"],
+      "text": {
+        "pt": "As pretas acabaram de jogar o cavalo para g4. A ameaça é séria: a dama captura em h2 com mate, apoiada pelo cavalo. Passe pela lista (xeques, capturas, ameaças) e ache a melhor resposta.",
+        "en": "Black has just played the knight to g4. The threat is serious: queen takes on h2 with mate, supported by the knight. Go through the list (checks, captures, threats) and find the best answer."
+      },
+      "hint": {
+        "pt": "Antes de pensar em defender h2, veja as capturas. Alguém defende o cavalo de g4?",
+        "en": "Before thinking about defending h2, look at the captures. Does anything defend the knight on g4?"
+      },
+      "wrong": {
+        "g3": {
+          "pt": "Defende o mate, mas deixa passar um cavalo de graça.",
+          "en": "It stops the mate, but lets a free knight go."
+        },
+        "h3": {
+          "pt": "Não defende nada: a dama entra em h2 com mate.",
+          "en": "It defends nothing: the queen lands on h2 with mate."
+        }
+      },
+      "explain": {
+        "pt": "O cavalo estava pendurado. Capturá-lo acaba com a ameaça de mate e ganha uma peça. A melhor defesa muitas vezes é capturar a peça que ataca.",
+        "en": "The knight was hanging. Capturing it ends the mate threat and wins a piece. The best defence is often to capture the attacking piece."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5rk1/pbp2ppp/8/8/8/2NQ1pPq/PPP2P1P/4R1K1 w - - 0 1",
+      "arrows": ["h3g2"],
+      "squares": ["g2"],
+      "solutions": ["Qf1"],
+      "text": {
+        "pt": "A dama preta acabou de chegar a h3. Ela ameaça mate em g2, apoiada pelo peão de f3. Aqui não dá para capturar ninguém. Ache o único lance que defende a casa g2.",
+        "en": "The black queen has just arrived on h3. It threatens mate on g2, supported by the pawn on f3. Here nothing can be captured. Find the only move that defends the g2 square."
+      },
+      "hint": {
+        "pt": "A sua dama é a única peça que chega a tempo de vigiar g2.",
+        "en": "Your queen is the only piece that gets there in time to watch g2."
+      },
+      "wrong": {
+        "Qxf3": {
+          "pt": "O bispo de b7 defende o peão e captura a sua dama.",
+          "en": "The bishop on b7 defends the pawn and captures your queen."
+        }
+      },
+      "explain": {
+        "pt": "De f1 a dama protege g2 e ainda oferece a troca das damas. Qualquer outro lance levava mate. Quem não pergunta o que o último lance ameaça só descobre a ameaça quando ela acontece.",
+        "en": "From f1 the queen protects g2 and also offers a queen trade. Any other move got mated. If you do not ask what the last move threatens, you only discover the threat when it happens."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/5k2/4R3/8/p7/3K4 w - - 0 1",
+      "solutions": ["Ra4"],
+      "text": {
+        "pt": "O rei preto acabou de atacar a sua torre. Mas há outra ameaça no tabuleiro: o peão de a2 está a um passo de virar dama. Ache o lance que resolve as duas coisas.",
+        "en": "The black king has just attacked your rook. But there is another threat on the board: the a2 pawn is one step from becoming a queen. Find the move that deals with both."
+      },
+      "hint": {
+        "pt": "A torre precisa fugir do rei e vigiar a coluna do peão.",
+        "en": "The rook has to get away from the king and watch the pawn's file."
+      },
+      "explain": {
+        "pt": "Na coluna a, a torre está longe do rei e captura o peão no lance seguinte, mesmo que ele promova. Ameaças não são só contra peças: um peão perto da promoção também é uma ameaça.",
+        "en": "On the a-file the rook is far from the king and captures the pawn next move, even if it promotes. Threats are not only against pieces: a pawn close to promotion is a threat too."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkb1r/ppp2ppp/3p1n2/4p3/2B1P3/3P4/PPP2PPP/RNBQK1NR w KQkq - 0 4",
+      "arrows": ["d1f3", "d1g4", "d1h5"],
+      "text": {
+        "pt": "Terceira pergunta: a casa para onde eu vou é segura? As brancas querem sair com a dama. Qual destas casas é segura?",
+        "en": "Third question: is the square I am moving to safe? White wants to bring the queen out. Which of these squares is safe?"
+      },
+      "options": [
+        { "pt": "g4", "en": "g4" },
+        { "pt": "f3", "en": "f3" },
+        { "pt": "h5", "en": "h5" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Em g4 a dama é capturada pelo bispo de c8 ou pelo cavalo. Em h5 o cavalo de f6 a captura. Só f3 é segura. Antes de soltar a peça, olhe quais peças adversárias chegam naquela casa.",
+        "en": "On g4 the queen is captured by the c8 bishop or by the knight. On h5 the knight on f6 takes it. Only f3 is safe. Before you let go of the piece, look at which enemy pieces reach that square."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário acabou de jogar. Qual é a primeira coisa a fazer?",
+        "en": "Your opponent has just moved. What is the first thing to do?"
+      },
+      "options": [
+        { "pt": "Continuar o plano que eu já tinha", "en": "Carry on with the plan I already had" },
+        { "pt": "Procurar um xeque para dar", "en": "Look for a check to give" },
+        { "pt": "Perguntar o que esse lance ameaça e o que ele deixou sem defesa", "en": "Ask what that move threatens and what it left undefended" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Primeiro o lance dele, depois o seu. O lance do adversário mudou a posição: pode ter criado uma ameaça ou deixado um presente. Só então venha com os seus xeques, capturas e ameaças, e confira a casa de destino.",
+        "en": "Their move first, then yours. Your opponent's move changed the position: it may have created a threat or left a gift. Only then come your own checks, captures and threats, and the check of the destination square."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "r5k1/p4ppp/1p6/8/8/6P1/5PBP/6K1 w - - 0 1",
+      "arrows": ["b7b6"],
+      "answer": ["a8"],
+      "text": {
+        "pt": "As pretas acabaram de avançar o peão de b7 para b6. Toque na peça preta que ficou pendurada.",
+        "en": "Black has just pushed the pawn from b7 to b6. Tap the black piece that is now hanging."
+      },
+      "explain": {
+        "pt": "O peão de b7 fechava a diagonal do bispo de g2. Quando ele andou, a torre de a8 ficou atacada e sem defesa.",
+        "en": "The b7 pawn was closing the diagonal of the bishop on g2. When it moved, the rook on a8 was attacked and undefended."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkb1r/pp1ppppp/2p2n2/6B1/3P4/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+      "solutions": ["Qa5+"],
+      "text": {
+        "pt": "Você joga de pretas. As brancas acabaram de jogar o peão para e3. Olhe os xeques e ganhe uma peça.",
+        "en": "You are Black. White has just played the pawn to e3. Look at the checks and win a piece."
+      },
+      "hint": {
+        "pt": "Um xeque de dama ataca também o bispo de g5, que ninguém defende.",
+        "en": "A queen check also attacks the bishop on g5, which nothing defends."
+      },
+      "explain": {
+        "pt": "A dama dá xeque em a5 e, pela fileira 5, ataca o bispo de g5. As brancas saem do xeque e você captura o bispo.",
+        "en": "The queen checks on a5 and, along the 5th rank, attacks the bishop on g5. White gets out of check and you capture the bishop."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqkbnr/2pp1ppp/p1n5/1p2p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 5",
+      "solutions": ["Bb3"],
+      "text": {
+        "pt": "As pretas acabaram de avançar o peão para b5. Responda à ameaça.",
+        "en": "Black has just pushed the pawn to b5. Answer the threat."
+      },
+      "wrong": {
+        "Bxb5": {
+          "pt": "O peão de a6 recaptura. Você troca um bispo por um peão.",
+          "en": "The a6 pawn recaptures. You trade a bishop for a pawn."
+        }
+      },
+      "explain": {
+        "pt": "O peão ataca o bispo de a4, e b3 é a única casa segura para ele.",
+        "en": "The pawn attacks the bishop on a4, and b3 is its only safe square."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4k3/7P/8/2K5/3r4/8/8/8 b - - 0 1",
+      "solutions": ["Rh4"],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco ataca a sua torre e o peão de h7 quer promover. Ache o único lance bom.",
+        "en": "You are Black. The white king attacks your rook and the h7 pawn wants to promote. Find the only good move."
+      },
+      "explain": {
+        "pt": "Na coluna h a torre escapa do rei e captura o peão no lance seguinte.",
+        "en": "On the h-file the rook escapes from the king and captures the pawn next move."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4r1k1/ppp2p1p/2nq1PpQ/8/8/8/PBP2PPP/5RK1 b - - 0 1",
+      "arrows": ["h6g7"],
+      "solutions": ["Qf8"],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca acabou de chegar a h6. Descubra a ameaça e ache o único lance que a defende.",
+        "en": "You are Black. The white queen has just arrived on h6. Work out the threat and find the only move that defends against it."
+      },
+      "hint": {
+        "pt": "A ameaça é mate em g7, com o apoio do peão de f6. Qual peça sua consegue vigiar g7?",
+        "en": "The threat is mate on g7, supported by the f6 pawn. Which of your pieces can watch g7?"
+      },
+      "explain": {
+        "pt": "De f8 a dama protege g7 e ataca a dama branca. Qualquer outro lance levava mate em g7.",
+        "en": "From f8 the queen protects g7 and attacks the white queen. Any other move got mated on g7."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/pp3pp1/3p3p/2p5/8/5N2/PPP2PPP/6K1 w - - 0 1",
+      "arrows": ["f3d4", "f3e5", "f3g5", "f3h4"],
+      "text": {
+        "pt": "As brancas têm um cavalo a mais e querem avançá-lo. Qual destas casas é segura para o cavalo?",
+        "en": "White is a knight up and wants to advance it. Which of these squares is safe for the knight?"
+      },
+      "options": [
+        { "pt": "d4", "en": "d4" },
+        { "pt": "e5", "en": "e5" },
+        { "pt": "g5", "en": "g5" },
+        { "pt": "h4", "en": "h4" }
+      ],
+      "answer": 3,
+      "explain": {
+        "pt": "Em d4, e5 e g5 um peão preto captura o cavalo. Só h4 não é atacada por ninguém.",
+        "en": "On d4, e5 and g5 a black pawn captures the knight. Only h4 is not attacked by anything."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Em que ordem você procura os lances forçantes?",
+        "en": "In what order do you look for forcing moves?"
+      },
+      "options": [
+        { "pt": "Xeques, capturas, ameaças", "en": "Checks, captures, threats" },
+        { "pt": "Ameaças, capturas, xeques", "en": "Threats, captures, checks" },
+        { "pt": "Lances de peão, lances de peça, roque", "en": "Pawn moves, piece moves, castling" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O xeque é o lance que mais obriga, depois vêm as capturas e por fim as ameaças. Olhe os três tipos para os dois lados.",
+        "en": "A check is the most forcing move, then come captures and finally threats. Look at all three kinds for both sides."
+      }
+    }
+  ]
+}

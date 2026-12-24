@@ -1,0 +1,231 @@
+{
+  "id": "n1-46-partida-da-opera",
+  "level": 1,
+  "order": 46,
+  "title": {
+    "pt": "A Partida da Ópera, lance a lance",
+    "en": "The Opera Game, move by move"
+  },
+  "summary": {
+    "pt": "Paris, 1858: Paul Morphy mostra por que desenvolver rápido ganha partidas.",
+    "en": "Paris, 1858: Paul Morphy shows why fast development wins games."
+  },
+  "minutes": 12,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/3PP1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 1",
+      "text": {
+        "pt": "Paul Morphy, dos Estados Unidos, jogou esta partida num camarote de ópera contra dois nobres que decidiam juntos. Você joga com ele. As pretas cravaram o seu cavalo cedo demais. Repare como cada lance branco traz uma peça nova.",
+        "en": "Paul Morphy, from the United States, played this game in an opera box against two noblemen who consulted each other. You play his side. Black pinned your knight too early. Notice how every white move brings a new piece."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn1qkbnr/ppp2ppp/3p4/4p3/3PP1b1/5N2/PPP2PPP/RNBQKB1R w KQkq - 0 1",
+      "moves": [
+        "dxe5",
+        "Bxf3",
+        "Qxf3",
+        "dxe5",
+        "Bc4",
+        "Nf6",
+        "Qb3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Capture no centro, recapture com a dama e ponha bispo e dama contra f7.",
+        "en": "Capture in the center, recapture with the queen and aim bishop and queen at f7."
+      },
+      "explain": {
+        "pt": "A dama em b3 ataca f7 e b7 ao mesmo tempo. As pretas não defendem tudo com conforto.",
+        "en": "The queen on b3 attacks f7 and b7 at once. Black cannot defend everything comfortably."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn2kb1r/ppp1qppp/5n2/4p3/2B1P3/1Q6/PPP2PPP/RNB1K2R w KQkq - 0 1",
+      "moves": [
+        "Nc3",
+        "c6",
+        "Bg5",
+        "b5",
+        "Nxb5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Morphy não pegou o peão de b7. Desenvolva cavalo e bispo e, quando o peão atacar, entregue o cavalo.",
+        "en": "Morphy did not take on b7. Develop knight and bishop and, when the pawn attacks, give up the knight."
+      },
+      "explain": {
+        "pt": "O rei preto está no centro e as peças dele, em casa. O sacrifício abre linhas até ele.",
+        "en": "The black king is in the center and its pieces are at home. The sacrifice opens lines toward it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn2kb1r/p3qppp/5n2/1p2p1B1/2B1P3/1Q6/PPP2PPP/R3K2R w KQkq - 0 1",
+      "moves": [
+        "Bxb5+",
+        "Nbd7",
+        "O-O-O",
+        "Rd8",
+        "Rxd7",
+        "Rxd7",
+        "Rd1"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Xeque, roque grande e tudo na coluna d. A segunda torre entra no lugar da primeira.",
+        "en": "Check, castle long and everything on the d-file. The second rook replaces the first."
+      },
+      "explain": {
+        "pt": "O roque pôs a torre em jogo com um só lance. Todas as peças brancas atacam.",
+        "en": "Castling put the rook into play in a single move. Every white piece attacks."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4kb1r/p2rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR4 b k - 0 1",
+      "moves": [
+        "Qe6",
+        "Bxd7+",
+        "Nxd7"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Um instante do lado das pretas: ofereça a troca de damas e recapture em d7 com o cavalo.",
+        "en": "You play Black. A moment on Black's side: offer the queen trade and recapture on d7 with the knight."
+      },
+      "explain": {
+        "pt": "Parece defendido. Mas o cavalo saiu de f6 e agora só ele guarda b8 e d8 fica fraca.",
+        "en": "It looks defended. But only that knight now guards b8, and d8 is weak."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1",
+      "moves": [
+        "Qb8+",
+        "Nxb8",
+        "Rd8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O final famoso. Entregue a dama e dê mate.",
+        "en": "The famous finish. Give up the queen and mate."
+      },
+      "explain": {
+        "pt": "O cavalo teve que sair da coluna d. O bispo de g5 defende a torre em d8.",
+        "en": "The knight had to leave the d-file. The g5 bishop defends the rook on d8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual foi a causa principal da derrota das pretas?",
+        "en": "What was the main cause of Black's defeat?"
+      },
+      "options": [
+        {
+          "pt": "Perderam a dama",
+          "en": "They lost the queen"
+        },
+        {
+          "pt": "O bispo de f8 e a torre de h8 nunca jogaram",
+          "en": "The f8 bishop and the h8 rook never played"
+        },
+        {
+          "pt": "Rocaram cedo demais",
+          "en": "They castled too early"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Na posição final, as duas ainda estão na casa inicial.",
+        "en": "In the final position, both are still on their starting squares."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "6k1/p1p2r1p/1p4pB/2n1p3/2P1q3/P1P4P/5P1K/3R2R1 w - - 0 25",
+      "moves": [
+        "Rd8+",
+        "Rf8",
+        "Rxf8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "A mesma dupla, torre e bispo. Mate em dois.",
+        "en": "The same pair, rook and bishop. Mate in two."
+      },
+      "explain": {
+        "pt": "O bispo de h6 defende f8 e cobre g7.",
+        "en": "The h6 bishop defends f8 and covers g7."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3rr3/p1k3pp/2p5/1p4bP/3P2P1/2PK4/P1PN4/5RR1 b - - 1 28",
+      "solutions": [
+        "Re3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em um com torre e bispo.",
+        "en": "You play Black. Mate in one with rook and bishop."
+      },
+      "explain": {
+        "pt": "O bispo de g5 defende a torre em e3. As peças brancas ocupam as próprias saídas.",
+        "en": "The g5 bishop defends the rook on e3. White's own pieces occupy the exits."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5R2/p3B1kp/6p1/4R3/3p1Pb1/P5PP/1r1N1K2 b - - 7 36",
+      "moves": [
+        "Rxd1+",
+        "Re1",
+        "Rxe1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em dois. O bispo de g3 vigia tudo.",
+        "en": "You play Black. Mate in two. The g3 bishop watches everything."
+      },
+      "explain": {
+        "pt": "O bispo cobre e1 e f2, e o peão de d3 cobre e2.",
+        "en": "The bishop covers e1 and f2, and the d3 pawn covers e2."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que mais vale copiar de Morphy nas suas partidas?",
+        "en": "What is most worth copying from Morphy in your own games?"
+      },
+      "options": [
+        {
+          "pt": "Sacrificar a dama sempre",
+          "en": "Always sacrificing the queen"
+        },
+        {
+          "pt": "Atacar no lance 3",
+          "en": "Attacking on move 3"
+        },
+        {
+          "pt": "Trazer uma peça nova a cada lance antes de atacar",
+          "en": "Bringing a new piece every move before attacking"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O sacrifício só funcionou porque todas as peças já estavam prontas.",
+        "en": "The sacrifice only worked because all the pieces were ready."
+      }
+    }
+  ]
+}

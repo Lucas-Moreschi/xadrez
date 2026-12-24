@@ -1,0 +1,214 @@
+{
+  "id": "n2-30-analisar-as-proprias-partidas",
+  "level": 2,
+  "order": 30,
+  "title": {
+    "pt": "Analisar as suas partidas",
+    "en": "Analyzing your own games"
+  },
+  "summary": {
+    "pt": "É o treino que mais rende, e quase ninguém faz direito. Um método em quatro passos, usando este app.",
+    "en": "It is the most rewarding training, and hardly anyone does it properly. A four-step method, using this app."
+  },
+  "minutes": 8,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Jogar sem analisar é repetir os mesmos erros mais rápido. O método: 1) sem motor, escreva ou diga em voz alta onde você acha que a partida virou; 2) confira com o motor; 3) para cada erro grande, descubra por que você errou, não só qual era o lance; 4) tire uma única lição por partida.",
+        "en": "Playing without analyzing is repeating the same mistakes faster. The method: 1) without the engine, write down or say out loud where you think the game turned; 2) check with the engine; 3) for each big mistake, find out why you made it, not only what the move was; 4) take a single lesson from each game."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que olhar a partida sem o motor primeiro?",
+        "en": "Why look at the game without the engine first?"
+      },
+      "options": [
+        {
+          "pt": "Porque o motor erra muito",
+          "en": "Because the engine is often wrong"
+        },
+        {
+          "pt": "Para treinar o seu julgamento e ver onde ele falha",
+          "en": "To train your judgment and see where it fails"
+        },
+        {
+          "pt": "Para economizar bateria",
+          "en": "To save battery"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Se o motor fala primeiro, você só concorda com ele. O aprendizado está na diferença entre o que você achou e o que era.",
+        "en": "If the engine speaks first, you just agree with it. The learning is in the gap between what you thought and what was true."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Os erros têm causas, e cada causa tem um remédio. Não vi a ameaça dele: rotina antes de cada lance. Não vi a minha chance: problemas de tática. Não soube o que fazer: planos e estratégia. Saí mal da abertura: revise só aquela linha. Perdi um final ganho: treino de finais. Perdi no tempo: relógio.",
+        "en": "Mistakes have causes, and each cause has a cure. I missed their threat: a routine before every move. I missed my chance: tactics puzzles. I did not know what to do: plans and strategy. I came out of the opening badly: review only that line. I lost a won ending: endgame training. I lost on time: the clock."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/pp3ppp/8/3r4/8/2P5/PP3PPP/3R2K1 w - - 0 1",
+      "moves": [
+        "Rxd5",
+        "Kf8",
+        "Rd8+"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Um exemplo real de erro: as pretas deixaram a torre em d5 sem defesa. Capture e continue.",
+        "en": "A typical mistake: Black left the rook on d5 undefended. Capture it and go on."
+      },
+      "explain": {
+        "pt": "A causa aqui não é falta de teoria. É não ter conferido o que ficou solto antes de jogar.",
+        "en": "The cause here is not lack of theory. It is not checking what was left loose before moving."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O motor diz que no lance 12 você perdeu 0,3 de vantagem, e no lance 24 perdeu uma peça. Onde gastar o tempo de estudo?",
+        "en": "The engine says you lost 0.3 of advantage on move 12, and a piece on move 24. Where should you spend your study time?"
+      },
+      "options": [
+        {
+          "pt": "No lance 12, que veio antes",
+          "en": "On move 12, which came first"
+        },
+        {
+          "pt": "Nos dois igual",
+          "en": "Equally on both"
+        },
+        {
+          "pt": "No lance 24",
+          "en": "On move 24"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Até uns 1500, diferenças pequenas não decidem partidas. Peças perdidas decidem.",
+        "en": "Up to about 1500, small differences do not decide games. Lost pieces do."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Neste app: importe as suas partidas em Analisar e deixe a análise terminar. Os seus erros viram exercícios em Treinar, em Seus erros, e voltam depois de alguns dias até você acertar. Em Evoluir você vê em que fase da partida erra mais. Escolha uma coisa por semana para melhorar.",
+        "en": "In this app: import your games in Analyze and let the analysis finish. Your mistakes become exercises under Train, in Your mistakes, and come back after a few days until you get them right. In Progress you see which phase of the game costs you most. Pick one thing per week to improve."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o primeiro passo da análise?",
+        "en": "What is the first step of the analysis?"
+      },
+      "options": [
+        {
+          "pt": "Ligar o motor",
+          "en": "Turn on the engine"
+        },
+        {
+          "pt": "Dizer, sem ajuda, onde a partida virou",
+          "en": "Say, without help, where the game turned"
+        },
+        {
+          "pt": "Estudar a abertura inteira",
+          "en": "Study the whole opening"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Primeiro o seu julgamento, depois a conferência.",
+        "en": "Your judgment first, then the check."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você perdeu porque não viu um garfo do adversário. Qual é o melhor remédio?",
+        "en": "You lost because you missed your opponent's fork. What is the best cure?"
+      },
+      "options": [
+        {
+          "pt": "Decorar mais aberturas",
+          "en": "Memorize more openings"
+        },
+        {
+          "pt": "Jogar mais rápido",
+          "en": "Play faster"
+        },
+        {
+          "pt": "Perguntar o que o último lance dele ameaça, a cada lance",
+          "en": "Ask what their last move threatens, every move"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O erro foi de atenção à ameaça. A rotina resolve isso.",
+        "en": "The mistake was not noticing the threat. The routine fixes that."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quais partidas mais ensinam?",
+        "en": "Which games teach the most?"
+      },
+      "options": [
+        {
+          "pt": "As derrotas e as que quase escaparam",
+          "en": "The losses and the close calls"
+        },
+        {
+          "pt": "Só as vitórias rápidas",
+          "en": "Only the quick wins"
+        },
+        {
+          "pt": "As de bullet",
+          "en": "The bullet ones"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "As derrotas mostram o que falta. As vitórias rápidas mostram o que faltou ao outro.",
+        "en": "Losses show what you are missing. Quick wins show what the other player was missing."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quantas lições tirar de cada partida?",
+        "en": "How many lessons should you take from each game?"
+      },
+      "options": [
+        {
+          "pt": "Todas as que o motor mostrar",
+          "en": "Every one the engine shows"
+        },
+        {
+          "pt": "Uma, a mais importante",
+          "en": "One, the most important"
+        },
+        {
+          "pt": "Nenhuma",
+          "en": "None"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Uma lição lembrada vale mais do que dez esquecidas.",
+        "en": "One lesson remembered is worth more than ten forgotten."
+      }
+    }
+  ]
+}

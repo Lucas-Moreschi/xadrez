@@ -1,0 +1,226 @@
+{
+  "id": "n4-31-prender-pecas",
+  "level": 4,
+  "order": 31,
+  "title": {
+    "pt": "Prender peças ativas",
+    "en": "Trapping active pieces"
+  },
+  "summary": {
+    "pt": "Uma peça que invade pode ficar sem volta. Antes de atacá-la, feche as saídas.",
+    "en": "A piece that invades may have no way back. Before attacking it, close its exits."
+  },
+  "minutes": 14,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Peças presas costumam ser as mais ativas: a dama que comeu um peão, a torre que entrou sozinha. O método é o contrário do instinto: primeiro conte as casas de fuga, depois feche a última, e só então ataque. Se atacar primeiro, ela sai.",
+        "en": "Trapped pieces are often the most active ones: the queen that ate a pawn, the rook that entered alone. The method is the opposite of instinct: first count the escape squares, then close the last one, and only then attack. If you attack first, it leaves."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p4kb1/1p1p4/1P2pB1p/1N2P2P/3P2K1/8/4n3 w - - 0 1",
+      "moves": [
+        "Kf2",
+        "Bf6",
+        "Kxe1"
+      ],
+      "text": {
+        "pt": "O cavalo entrou demais. Quais saídas ele tem?",
+        "en": "The knight went too deep. What exits does it have?"
+      },
+      "explain": {
+        "pt": "As suas peças controlam c2, d3, f3 e g2.",
+        "en": "Your pieces control c2, d3, f3 and g2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/4kp2/4b3/2R2p1p/3P1P2/2Pr2P1/5K1P/8 w - - 0 1",
+      "moves": [
+        "Ke2",
+        "Rxc3",
+        "Rxc3"
+      ],
+      "text": {
+        "pt": "A torre preta não tem retirada segura.",
+        "en": "The black rook has no safe retreat."
+      },
+      "explain": {
+        "pt": "Atacada pelo rei, ela só pôde se trocar por um peão.",
+        "en": "Attacked by the king, it could only be given up for a pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r6/7p/6p1/3p2k1/p2N4/1PP3rP/P2K1RP1/8 w - - 0 1",
+      "moves": [
+        "Ne2",
+        "axb3",
+        "axb3",
+        "Rxh3",
+        "gxh3"
+      ],
+      "text": {
+        "pt": "A torre de g3 está cercada pelos seus peões.",
+        "en": "The rook on g3 is surrounded by your pawns."
+      },
+      "explain": {
+        "pt": "O cavalo atacou a torre, e ela não tinha casa.",
+        "en": "The knight attacked the rook, and it had no square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r3rk1/5pb1/5npp/6B1/2R1P1P1/5q1P/2P2P2/4RQK1 w - - 0 1",
+      "moves": [
+        "Re3",
+        "Qxe3",
+        "Bxe3"
+      ],
+      "text": {
+        "pt": "A dama preta está no seu campo. O seu bispo está atacado, mas isso pode esperar.",
+        "en": "The black queen is in your camp. Your bishop is attacked, but that can wait."
+      },
+      "explain": {
+        "pt": "A dama não tinha para onde ir e teve que se entregar pela torre.",
+        "en": "The queen had nowhere to go and had to be given up for the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1k6/p1p2ppp/1p2p3/1Q1r4/5b2/3P1K2/PPP2P1q/1R3R2 w - - 0 1",
+      "moves": [
+        "Qe8+",
+        "Kb7",
+        "Rh1",
+        "Rf5",
+        "Rxh2"
+      ],
+      "text": {
+        "pt": "A sua dama está atacada. Saia com xeque e prenda a dele.",
+        "en": "Your queen is attacked. Leave with check and trap theirs."
+      },
+      "explain": {
+        "pt": "A dama preta ficou presa pelo próprio bispo.",
+        "en": "The black queen was trapped by her own bishop."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/1p3p1p/p1b1p1n1/5q2/8/P3Q3/1PP1NPPP/3B2K1 b - - 0 1",
+      "moves": [
+        "Qd5",
+        "f3",
+        "Qxd1+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Duas ameaças em um lance de dama.",
+        "en": "You play Black. Two threats in one queen move."
+      },
+      "explain": {
+        "pt": "A ameaça de mate em g2 custou o bispo de d1.",
+        "en": "The mate threat on g2 cost the bishop on d1."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "trappedPiece"
+      ],
+      "rating": [
+        1700,
+        2300
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Feche a saída antes de atacar.",
+        "en": "Close the exit before attacking."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "6r1/1p6/3k2n1/3p1p1p/p1pP2rP/P1P5/1P3PNK/3R2R1 w - - 0 1",
+      "moves": [
+        "f3",
+        "Nxh4",
+        "fxg4"
+      ],
+      "text": {
+        "pt": "A torre de g4 tem saída?",
+        "en": "Does the rook on g4 have an exit?"
+      },
+      "explain": {
+        "pt": "Um peão atacou a torre, e as próprias peças pretas a cercavam.",
+        "en": "A pawn attacked the rook, and Black's own pieces hemmed it in."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r2k1/Qbq2p1p/1R2p1p1/2n1P3/2P5/5N1P/P3BPP1/6K1 b - - 0 1",
+      "moves": [
+        "Ra8",
+        "Rxb7",
+        "Rxa7",
+        "Rxc7",
+        "Rxc7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca está em a7. Calcule as trocas até o fim.",
+        "en": "You play Black. The white queen is on a7. Calculate the trades to the end."
+      },
+      "explain": {
+        "pt": "A dama não tinha saída, e no fim você tem uma torre contra uma peça menor.",
+        "en": "The queen had no way out, and in the end you have a rook against a minor piece."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2k2r1r/ppp2RQ1/3p4/3n3p/3P2p1/3B1pP1/PPP5/2K5 b - - 0 1",
+      "moves": [
+        "Rfg8",
+        "Qxh8",
+        "Rxh8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama entrou em g7. Qual torre ataca?",
+        "en": "You play Black. The queen entered on g7. Which rook attacks?"
+      },
+      "explain": {
+        "pt": "Com a outra torre em h8, a dama ficou sem saída.",
+        "en": "With the other rook on h8, the queen had no way out."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Antes de entrar com a dama sozinha no campo adversário, o que conferir?",
+        "en": "Before sending the queen alone into enemy territory, what should you check?"
+      },
+      "options": [
+        {
+          "pt": "Se há um peão para comer",
+          "en": "Whether there is a pawn to eat"
+        },
+        {
+          "pt": "Se ela terá pelo menos duas saídas seguras",
+          "en": "Whether she will have at least two safe exits"
+        },
+        {
+          "pt": "Se o adversário está sem tempo",
+          "en": "Whether your opponent is short of time"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Uma saída só pode ser fechada com ganho de tempo.",
+        "en": "A single exit can be closed with gain of tempo."
+      }
+    }
+  ]
+}

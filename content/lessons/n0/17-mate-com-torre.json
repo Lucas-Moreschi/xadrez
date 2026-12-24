@@ -1,0 +1,274 @@
+{
+  "id": "n0-17-mate-com-torre",
+  "level": 0,
+  "order": 17,
+  "title": { "pt": "Mate com rei e torre", "en": "Checkmate with king and rook" },
+  "summary": {
+    "pt": "A torre corta o tabuleiro, o seu rei encara o rei adversário e a torre dá o xeque que o empurra até o mate na borda.",
+    "en": "The rook cuts the board, your king faces the enemy king, and the rook gives the check that pushes it back to mate on the edge."
+  },
+  "minutes": 12,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "R2k4/8/3K4/8/8/8/8/8 b - - 0 1",
+      "arrows": ["a8d8"],
+      "squares": ["c7", "d7", "e7"],
+      "text": {
+        "pt": "Rei e torre contra rei sozinho também ganham sempre, mas dá mais trabalho que com a dama. O mate só acontece na borda e tem sempre este desenho: os dois reis frente a frente, com uma casa vazia entre eles, e a torre dando xeque ao longo da borda. O rei branco tira c7, d7 e e7. A torre tira a fileira 8 inteira.",
+        "en": "King and rook also always beat a lone king, but it takes more work than with a queen. Mate only happens on the edge and always looks like this: the two kings face to face, with one empty square between them, and the rook giving check along the edge. The white king takes away c7, d7 and e7. The rook takes away the whole 8th rank."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5k2/8/5K2/8/8/8/8/R7 w - - 0 1",
+      "solutions": ["Ra8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Os reis estão frente a frente e o rei preto está na borda. Dê mate em um lance.",
+        "en": "The kings are face to face and the black king is on the edge. Checkmate in one move."
+      },
+      "hint": {
+        "pt": "A torre dá xeque na fileira do rei preto.",
+        "en": "The rook gives check on the black king's rank."
+      },
+      "explain": {
+        "pt": "O seu rei fecha a fileira 7 e a torre fecha a fileira 8. A torre trabalha de longe, onde o rei não a alcança.",
+        "en": "Your king closes the 7th rank and the rook closes the 8th. The rook works from far away, where the king cannot reach it."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/4k3/R7/8/8/4K3 w - - 0 1",
+      "arrows": ["a4h4"],
+      "text": {
+        "pt": "Primeiro passo: cortar o tabuleiro. A torre numa fileira ou coluna forma uma parede. Aqui ela está na fileira 4, e o rei preto não pode pisar em nenhuma casa dessa fileira. Ele ficou preso na parte de cima. O plano é diminuir essa área fileira por fileira, até a borda.",
+        "en": "Step one: cut the board. A rook on a rank or file forms a wall. Here it stands on the 4th rank, and the black king cannot step on any square of that rank. It is shut in the upper part. The plan is to shrink that area rank by rank, down to the edge."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/4k3/8/8/8/8/4K2R w - - 0 1",
+      "solutions": ["Rh5"],
+      "verify": "none",
+      "text": {
+        "pt": "Corte o tabuleiro: leve a torre para a fileira 5, logo abaixo do rei preto.",
+        "en": "Cut the board: take the rook to the 5th rank, right below the black king."
+      },
+      "hint": {
+        "pt": "A torre sobe pela coluna h até h5.",
+        "en": "The rook goes up the h-file to h5."
+      },
+      "explain": {
+        "pt": "O rei preto só tem as fileiras 6, 7 e 8. Agora o seu rei precisa subir para ajudar.",
+        "en": "The black king only has the 6th, 7th and 8th ranks. Now your king has to come up and help."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/4k3/7R/4K3/8/8/8/8 w - - 0 1",
+      "arrows": ["h6h7"],
+      "squares": ["e6"],
+      "text": {
+        "pt": "Segundo passo: a oposição. Os reis estão em oposição quando ficam frente a frente com uma casa vazia entre eles. Um rei não pode encostar no outro, então o rei preto não avança. Nesse momento o xeque da torre pelo lado é forte: o seu rei tira as casas da frente e o rei preto é obrigado a recuar uma fileira.",
+        "en": "Step two: the opposition. The kings are in opposition when they stand face to face with one empty square between them. One king cannot touch the other, so the black king cannot come forward. At that moment the rook's check from the side is strong: your king takes away the squares in front and the black king is forced back one rank."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/4k3/7R/4K3/8/8/8/8 w - - 0 1",
+      "solutions": ["Rh7+"],
+      "verify": "none",
+      "text": {
+        "pt": "Os reis estão em oposição. Dê xeque com a torre na fileira 7.",
+        "en": "The kings are in opposition. Give check with the rook on the 7th rank."
+      },
+      "wrong": {
+        "Re6+": {
+          "pt": "Esse xeque é na coluna e. O rei foge para o lado e continua na fileira 7. Dê o xeque pela fileira.",
+          "en": "That check is on the e-file. The king steps aside and stays on the 7th rank. Check along the rank."
+        }
+      },
+      "explain": {
+        "pt": "O rei preto não pode ir para d6, e6 ou f6, que o seu rei tira. Ele recua para a fileira 8, e a torre em h7 o mantém lá.",
+        "en": "The black king cannot go to d6, e6 or f6, which your king takes away. It steps back to the 8th rank, and the rook on h7 keeps it there."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/8/6K1/8/8/8/8/5R2 w - - 0 1",
+      "arrows": ["f1f8"],
+      "squares": ["h8"],
+      "text": {
+        "pt": "Terceiro passo: o lance de espera. Aqui o xeque em f8 não serve, porque o rei captura a torre. Você não tem nada de útil para fazer, mas o adversário é obrigado a jogar. Então faça um lance que não muda nada: mova a torre uma casa na coluna f. O rei preto só tem h8, e aí o xeque na fileira 8 é mate.",
+        "en": "Step three: the waiting move. Here a check on f8 is no good, because the king captures the rook. You have nothing useful to do, but your opponent has to move. So play a move that changes nothing: slide the rook one square along the f-file. The black king only has h8, and then the check on the 8th rank is mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/8/6K1/8/8/8/8/5R2 w - - 0 1",
+      "moves": ["Rf2", "Kh8", "Rf8#"],
+      "verify": "none",
+      "text": {
+        "pt": "Faça o lance de espera: torre de f1 para f2. Depois da resposta das pretas, dê o mate.",
+        "en": "Play the waiting move: rook from f1 to f2. After Black's reply, deliver mate."
+      },
+      "hint": {
+        "pt": "Primeiro a torre anda uma casa na coluna f. Depois ela vai para a fileira 8.",
+        "en": "First the rook moves one square on the f-file. Then it goes to the 8th rank."
+      },
+      "explain": {
+        "pt": "A torre continuou fechando a coluna f, e o rei preto teve que andar para o canto. Quando não houver xeque bom, espere com a torre.",
+        "en": "The rook kept the f-file closed, and the black king had to step into the corner. When there is no good check, wait with the rook."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/3k4/4R3/8/8/4K3 w - - 0 1",
+      "arrows": ["d5e4"],
+      "text": {
+        "pt": "O rei preto ataca a torre, e o seu rei está longe para defendê-la. O que fazer?",
+        "en": "The black king attacks the rook, and your king is too far away to defend it. What should you do?"
+      },
+      "options": [
+        { "pt": "[Rd4+], dando xeque", "en": "[Rd4+], giving check" },
+        { "pt": "[Ra4], levando a torre para longe na mesma fileira", "en": "[Ra4], taking the rook far away on the same rank" },
+        { "pt": "[Ke2], chegando com o rei", "en": "[Ke2], coming closer with the king" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Em a4 a torre continua fechando a fileira 4 e o rei não a alcança. Nos outros dois lances o rei captura a torre, e rei contra rei é empate.",
+        "en": "On a4 the rook still closes the 4th rank and the king cannot reach it. After the other two moves the king captures the rook, and king against king is a draw."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/8/8/k1K5/8/7R w - - 0 1",
+      "solutions": ["Ra1#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O mate também acontece na borda do lado. Os reis estão em oposição. Dê mate em um lance.",
+        "en": "Mate also happens on a side edge. The kings are in opposition. Checkmate in one move."
+      },
+      "explain": {
+        "pt": "A torre dá xeque pela coluna a, e o seu rei tira b2, b3 e b4.",
+        "en": "The rook checks along the a-file, and your king takes away b2, b3 and b4."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "3k4/8/8/8/3K4/8/8/7R w - - 0 1",
+      "goal": "mate",
+      "maxMoves": 30,
+      "text": {
+        "pt": "Agora é com você: dê mate no computador. Prenda o rei na fileira 8 com a torre na fileira 7, suba com o seu rei, e use a oposição ou um lance de espera para o xeque final.",
+        "en": "Your turn: checkmate the computer. Keep the king on the 8th rank with the rook on the 7th, bring your king up, and use the opposition or a waiting move for the final check."
+      },
+      "explain": {
+        "pt": "É isso. Cortar, encarar, dar o xeque. Quando o rei adversário estiver no meio do tabuleiro, o método é o mesmo, só leva mais lances.",
+        "en": "That is it. Cut, face, check. When the enemy king is in the middle of the board, the method is the same, it just takes more moves."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "8/8/8/8/8/5K2/R7/5k2 w - - 0 1",
+      "solutions": ["Ra1#"],
+      "verify": "mate",
+      "text": { "pt": "Dê mate em um lance.", "en": "Checkmate in one move." }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/2k5/1R6/8/8/8/3K4 w - - 0 1",
+      "arrows": ["c6b5"],
+      "text": {
+        "pt": "O rei preto ataca a torre. Qual é o lance certo?",
+        "en": "The black king attacks the rook. What is the right move?"
+      },
+      "options": [
+        { "pt": "[Rh5], longe do rei e ainda na fileira 5", "en": "[Rh5], far from the king and still on the 5th rank" },
+        { "pt": "[Rb6+], dando xeque", "en": "[Rb6+], giving check" },
+        { "pt": "[Kc2], trazendo o rei", "en": "[Kc2], bringing the king" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Nos outros dois lances o rei preto captura a torre e a partida empata.",
+        "en": "After the other two moves the black king captures the rook and the game is drawn."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "7k/8/6K1/8/8/8/8/R7 w - - 0 1",
+      "solutions": ["Ra8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto está no canto. Dê mate em um lance.",
+        "en": "The black king is in the corner. Checkmate in one move."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/2k5/8/8/8/8/8/R3K3 w - - 0 1",
+      "answer": ["a6"],
+      "text": {
+        "pt": "Toque na casa da coluna a onde a torre deve ficar para o rei preto não conseguir descer da fileira 7.",
+        "en": "Tap the square on the a-file where the rook should stand so the black king cannot come down from the 7th rank."
+      },
+      "explain": {
+        "pt": "Em a6 a torre fecha a fileira 6, logo abaixo do rei.",
+        "en": "On a6 the rook closes the 6th rank, right below the king."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/1k1K4/8/2R5/8 w - - 0 1",
+      "text": {
+        "pt": "Os reis estão em oposição, lado a lado com uma casa entre eles, e a torre fecha a coluna c. Qual lance empurra o rei preto para a borda?",
+        "en": "The kings are in opposition, side by side with one square between them, and the rook closes the c-file. Which move pushes the black king to the edge?"
+      },
+      "options": [
+        { "pt": "[Rc8]", "en": "[Rc8]" },
+        { "pt": "[Ke4]", "en": "[Ke4]" },
+        { "pt": "[Rb2+]", "en": "[Rb2+]" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O xeque pela coluna b, com os reis em oposição, obriga o rei a ir para a coluna a. A torre passa a fechar a coluna b.",
+        "en": "The check along the b-file, with the kings in opposition, forces the king onto the a-file. The rook now closes the b-file."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "1k6/8/1K6/8/8/8/8/2R5 w - - 0 1",
+      "text": {
+        "pt": "Um xeque em c8 perderia a torre. Qual lance leva ao mate mais rápido?",
+        "en": "A check on c8 would lose the rook. Which move leads to the fastest mate?"
+      },
+      "options": [
+        { "pt": "[Rc2], um lance de espera na coluna c", "en": "[Rc2], a waiting move on the c-file" },
+        { "pt": "[Kc6], avançando o rei", "en": "[Kc6], advancing the king" },
+        { "pt": "[Rh1], mudando a torre de lado", "en": "[Rh1], switching the rook to the other side" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Depois do lance de espera o rei preto só pode ir para a8, e a torre dá mate em c8. Os outros lances também ganham, mas dão mais casas ao rei e demoram mais.",
+        "en": "After the waiting move the black king can only go to a8, and the rook mates on c8. The other moves also win, but they give the king more squares and take longer."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quando o xeque da torre obriga o rei adversário a recuar uma fileira?",
+        "en": "When does the rook's check force the enemy king back one rank?"
+      },
+      "options": [
+        { "pt": "Sempre que a torre dá xeque", "en": "Whenever the rook gives check" },
+        { "pt": "Quando os reis estão em oposição, frente a frente", "en": "When the kings are in opposition, face to face" },
+        { "pt": "Quando a torre está colada no rei adversário", "en": "When the rook is right next to the enemy king" }
+      ],
+      "answer": 1
+    }
+  ]
+}

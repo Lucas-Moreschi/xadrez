@@ -1,0 +1,215 @@
+{
+  "id": "n2-24-rompimentos",
+  "level": 2,
+  "order": 24,
+  "title": {
+    "pt": "Rompimentos de peões",
+    "en": "Pawn breaks"
+  },
+  "summary": {
+    "pt": "Peões travados só se movem com um choque. Aprenda a achar o avanço que abre a posição a seu favor.",
+    "en": "Locked pawns only move with a clash. Learn to find the push that opens the position in your favor."
+  },
+  "minutes": 10,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+      "arrows": [
+        "c7c5",
+        "f7f6"
+      ],
+      "text": {
+        "pt": "Rompimento é o avanço de peão que ataca a corrente do adversário. Aqui, na Francesa, as pretas têm dois: c5, que bate na base em d4, e f6, que bate na ponta em e5. Sem romper, elas ficariam sufocadas. Em toda posição travada, a pergunta é: qual é o meu rompimento, e qual é o dele?",
+        "en": "A pawn break is a push that attacks the opponent's chain. Here, in the French, Black has two: c5, hitting the base on d4, and f6, hitting the tip on e5. Without a break, Black would suffocate. In every locked position the question is: which is my break, and which is theirs?"
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+      "answer": [
+        "c5",
+        "f6"
+      ],
+      "text": {
+        "pt": "Marque as duas casas onde um peão preto ataca a corrente branca.",
+        "en": "Mark the two squares where a black pawn attacks the white chain."
+      },
+      "explain": {
+        "pt": "A base costuma ser o melhor alvo: sem ela, a corrente inteira cai.",
+        "en": "The base is usually the best target: without it, the whole chain falls."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/ppp5/8/PPP3k1/8/8/8/7K w - - 0 1",
+      "moves": [
+        "b6",
+        "axb6",
+        "c6",
+        "bxc6",
+        "a6"
+      ],
+      "hint": {
+        "pt": "Comece pelo peão do meio.",
+        "en": "Start with the middle pawn."
+      },
+      "text": {
+        "pt": "O rompimento mais famoso dos finais: três peões contra três. Sacrifique dois para promover o terceiro.",
+        "en": "The most famous break in endings: three pawns against three. Sacrifice two to promote the third."
+      },
+      "explain": {
+        "pt": "Se as pretas tomassem com o peão c, você avançaria o peão a. Sempre sobra um peão livre, e o rei preto está longe.",
+        "en": "If Black captured with the c-pawn, you would push the a-pawn. One pawn always gets free, and the black king is far away."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 0 1",
+      "text": {
+        "pt": "O centro está fechado. A corrente branca aponta para a ala da dama. Qual é o rompimento das brancas?",
+        "en": "The center is closed. The white chain points to the queenside. Which is White's break?"
+      },
+      "options": [
+        {
+          "pt": "[f4], só isso",
+          "en": "[f4], and only that"
+        },
+        {
+          "pt": "Avançar o peão c até c5",
+          "en": "Pushing the c-pawn to c5"
+        },
+        {
+          "pt": "[h4]",
+          "en": "[h4]"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Peão em c5 ataca d6, a base da corrente preta. Jogue na ala para onde os seus peões apontam.",
+        "en": "A pawn on c5 attacks d6, the base of the black chain. Play on the side your pawns point to."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 b - - 0 1",
+      "text": {
+        "pt": "Na mesma posição, qual é o rompimento das pretas?",
+        "en": "In the same position, which is Black's break?"
+      },
+      "options": [
+        {
+          "pt": "[a5]",
+          "en": "[a5]"
+        },
+        {
+          "pt": "[h6]",
+          "en": "[h6]"
+        },
+        {
+          "pt": "Mover o cavalo de f6 e avançar o peão f até f5",
+          "en": "Moving the f6 knight and pushing the f-pawn to f5"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "f5 ataca e4, a base da corrente branca. Cada lado corre na sua ala.",
+        "en": "f5 attacks e4, the base of the white chain. Each side races on its own wing."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Antes de romper, prepare. Rompimento abre linhas, e linhas abertas ajudam quem tem mais peças prontas perto dali. Checklist: as minhas torres estão atrás do peão que vai avançar? Consigo retomar com uma peça? O meu rei fica seguro quando a coluna abrir? Se sim, avance. Se não, prepare mais um lance.",
+        "en": "Before breaking, prepare. A break opens lines, and open lines help the side with more pieces ready nearby. Checklist: are my rooks behind the pawn that will advance? Can I recapture with a piece? Is my king safe once the file opens? If so, push. If not, prepare one more move."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/8/8/ppp3K1/8/PPP5/7k b - - 0 1",
+      "moves": [
+        "b3",
+        "axb3",
+        "c3",
+        "bxc3",
+        "a3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Faça o rompimento.",
+        "en": "You play Black. Make the break."
+      },
+      "explain": {
+        "pt": "O mesmo golpe, do outro lado.",
+        "en": "The same blow, from the other side."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual ponto de uma corrente de peões costuma ser o melhor alvo?",
+        "en": "Which point of a pawn chain is usually the best target?"
+      },
+      "options": [
+        {
+          "pt": "A ponta",
+          "en": "The tip"
+        },
+        {
+          "pt": "A base",
+          "en": "The base"
+        },
+        {
+          "pt": "O meio",
+          "en": "The middle"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A base não tem peão que a defenda.",
+        "en": "The base has no pawn defending it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/2k1pp1p/P4p1P/2K5/5PP1/8 b - - 1 41",
+      "moves": [
+        "e4",
+        "f3",
+        "e3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Crie um peão passado protegido.",
+        "en": "You play Black. Create a protected passed pawn."
+      },
+      "explain": {
+        "pt": "O peão chega a e3 com apoio, e o rei branco terá que vigiá-lo para sempre.",
+        "en": "The pawn reaches e3 with support, and the white king will have to watch it forever."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As suas peças ainda não saíram, e as dele sim. É hora de romper o centro?",
+        "en": "Your pieces are undeveloped and theirs are not. Is it time to break the center?"
+      },
+      "options": [
+        {
+          "pt": "Sim, quanto antes",
+          "en": "Yes, as soon as possible"
+        },
+        {
+          "pt": "Não: linhas abertas favorecem quem está mais desenvolvido",
+          "en": "No: open lines favor the better developed side"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Desenvolva primeiro. Romper é bom quando você está pronto e ele não.",
+        "en": "Develop first. Breaking is good when you are ready and they are not."
+      }
+    }
+  ]
+}

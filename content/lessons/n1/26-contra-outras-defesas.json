@@ -1,0 +1,239 @@
+{
+  "id": "n1-26-contra-outras-defesas",
+  "level": 1,
+  "order": 26,
+  "title": {
+    "pt": "Quando não respondem 1...e5",
+    "en": "When they do not answer 1...e5"
+  },
+  "summary": {
+    "pt": "Siciliana, Francesa e Caro-Kann: um plano simples contra cada uma, para você nunca ficar perdido depois de 1.e4.",
+    "en": "Sicilian, French and Caro-Kann: one simple plan against each, so you are never lost after 1.e4."
+  },
+  "minutes": 10,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+      "arrows": [
+        "c7c5",
+        "e7e6",
+        "c7c6"
+      ],
+      "text": {
+        "pt": "Depois de 1.e4, as respostas mais comuns fora de e5 são três. Siciliana: peão a c5, que briga por d4 de lado. Francesa: peão a e6, e depois d5. Caro-Kann: peão a c6, e depois d5. Contra a Francesa e a Caro-Kann a sua receita começa igual: coloque os dois peões no centro.",
+        "en": "After 1.e4, the most common answers other than e5 are three. Sicilian: pawn to c5, fighting for d4 from the side. French: pawn to e6, then d5. Caro-Kann: pawn to c6, then d5. Against the French and the Caro-Kann your recipe starts the same way: put both pawns in the center."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "d6",
+        "d4",
+        "cxd4",
+        "Nxd4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Contra a Siciliana: desenvolva o cavalo, abra o centro com o peão d e retome com o cavalo.",
+        "en": "Against the Sicilian: develop the knight, open the center with the d-pawn and take back with the knight."
+      },
+      "explain": {
+        "pt": "Você trocou um peão lateral dele por mais espaço e desenvolvimento. O próximo passo é o cavalo em c3, para proteger e4.",
+        "en": "You got more space and faster development. The next step is the knight to c3, to protect e4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e6",
+        "d4",
+        "d5",
+        "e5",
+        "c5",
+        "c3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Contra a Francesa, avance o peão e e segure o centro. As pretas vão atacar d4: apoie-o.",
+        "en": "Against the French, push the e-pawn and hold the center. Black will attack d4: support it."
+      },
+      "explain": {
+        "pt": "A corrente de peões c3, d4 e e5 dá espaço na ala do rei e tranca o bispo de c8. A base é d4, e é nela que as pretas batem.",
+        "en": "The pawn chain c3, d4 and e5 gives you space on the kingside and locks in the c8 bishop. Black will keep hitting d4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b1kbnr/pp3ppp/4p3/3pP3/3q4/3B4/PP3PPP/RNBQK2R w KQkq - 0 9",
+      "moves": [
+        "Bb5+",
+        "Bd7",
+        "Qxd4|Bxd7+"
+      ],
+      "hint": {
+        "pt": "O bispo de d3 está entre as duas damas.",
+        "en": "The bishop on d3 stands between the two queens."
+      },
+      "text": {
+        "pt": "Uma armadilha da Francesa: as pretas capturaram em d4 com a dama, contando os peões errado. Castigue.",
+        "en": "A trap in the French: Black captured on d4 with the queen, counting wrongly. Punish it."
+      },
+      "explain": {
+        "pt": "O bispo sai da frente da sua dama dando xeque. É um ataque descoberto, e a dama preta cai.",
+        "en": "The bishop steps out of your queen's way with check. It is a discovered attack, and the black queen falls."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "c6",
+        "d4",
+        "d5",
+        "e5",
+        "Bf5",
+        "Nf3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Contra a Caro-Kann, o mesmo avanço funciona. A diferença é que aqui o bispo preto sai antes de ficar preso.",
+        "en": "Against the Caro-Kann the same advance works. The difference is that here the black bishop gets out before being locked in."
+      },
+      "explain": {
+        "pt": "Desenvolva, roque e use o espaço da ala do rei. Não tenha pressa de atacar.",
+        "en": "Develop, castle and use your kingside space. There is no rush to attack."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 4 6",
+      "solutions": [
+        "Nd6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Na outra linha da Caro-Kann existe um golpe rápido. O peão de e7 está cravado pela sua dama.",
+        "en": "The other line of the Caro-Kann has a quick knockout. The e7 pawn is pinned by your queen."
+      },
+      "explain": {
+        "pt": "O rei está cercado pelas próprias peças, e o peão não pode capturar o cavalo. Mate abafado no lance 6.",
+        "en": "The king is surrounded by its own pieces, and the pawn cannot take the knight. Smothered mate on move 6."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As pretas respondem 1.e4 com o peão a e6 ou c6. Qual é o seu segundo lance?",
+        "en": "Black answers 1.e4 with the pawn to e6 or c6. What is your second move?"
+      },
+      "options": [
+        {
+          "pt": "[d4], ocupando o centro",
+          "en": "[d4], taking the center"
+        },
+        {
+          "pt": "[Bc4], mirando f7",
+          "en": "[Bc4], aiming at f7"
+        },
+        {
+          "pt": "[Qh5]",
+          "en": "[Qh5]"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O bispo em c4 levaria um ataque logo que o peão d chegasse a d5.",
+        "en": "A bishop on c4 would be hit as soon as the d-pawn reached d5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b1kbnr/pp3ppp/4p3/3pP3/3q4/3B4/PP3PPP/RNBQK2R w KQkq - 0 9",
+      "moves": [
+        "Bb5+",
+        "Bd7",
+        "Qxd4|Bxd7+"
+      ],
+      "text": {
+        "pt": "A dama preta entrou em d4. Ganhe-a.",
+        "en": "The black queen came to d4. Win it."
+      },
+      "explain": {
+        "pt": "Xeque descobrindo o ataque da dama.",
+        "en": "A check that uncovers the queen's attack."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+      "text": {
+        "pt": "Na Francesa com o centro fechado, qual peça preta costuma ficar ruim?",
+        "en": "In the French with a closed center, which black piece is usually bad?"
+      },
+      "options": [
+        {
+          "pt": "O cavalo de b8",
+          "en": "The knight on b8"
+        },
+        {
+          "pt": "A torre de h8",
+          "en": "The rook on h8"
+        },
+        {
+          "pt": "O bispo de c8",
+          "en": "The bishop on c8"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Os peões de e6 e d5 ficam em casas claras, as mesmas dele.",
+        "en": "The pawns on e6 and d5 stand on light squares, the same as the bishop's."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "Nc6",
+        "d4",
+        "cxd4",
+        "Nxd4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue contra a Siciliana, abrindo o centro.",
+        "en": "Play against the Sicilian, opening the center."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 4 6",
+      "solutions": [
+        "Nd6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Brancas jogam e ganham na hora.",
+        "en": "White plays and wins at once."
+      },
+      "explain": {
+        "pt": "A dama em e2 crava o peão de e7.",
+        "en": "The queen on e2 pins the e7 pawn."
+      }
+    }
+  ]
+}

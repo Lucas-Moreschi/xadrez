@@ -1,0 +1,134 @@
+/*
+  Visual "Percurso na sala": uma sala de torneio. O fundo é o feltro da mesa, cada página é uma folha de papel
+  sobre ele, os tabuleiros são de madeira, e o que a pessoa já fez aparece escrito à mão, como na planilha.
+
+  Regras: vermelho só na ação principal da tela; azul de caneta para o que foi anotado e para links;
+  sem sombra nem degradê de enfeite; status sempre com texto junto da cor.
+  Valor novo de cor, canto ou tempo entra aqui; as telas só leem as variáveis.
+  O amarelo (--realce) pertence ao tabuleiro: casa atual, último lance, seleção.
+*/
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('./fonts/figtree-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zilla Slab';
+  src: url('./fonts/zilla-slab-latin-600-normal.woff2') format('woff2');
+  font-weight: 300 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zilla Slab';
+  src: url('./fonts/zilla-slab-latin-700-normal.woff2') format('woff2');
+  font-weight: 700 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Kalam';
+  src: url('./fonts/kalam-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* a mesa: o que fica fora das folhas */
+  --feltro: light-dark(#133d30, #0b1d17);
+  --feltro-2: light-dark(#1c5241, #18362b);
+  --sobre-feltro: #f4f7f0;
+  --sobre-feltro-2: #c6d8cd;
+  --madeira: #5e3a1e;
+  --madeira-escura: #2a1810;
+  --latao: #e9b44c;
+
+  /* superfícies e texto das folhas */
+  --paper: light-dark(#f4f7f0, #182820);
+  --surface: light-dark(#ffffff, #21342b);
+  --ink: light-dark(#1b2a24, #ebf1ea);
+  --ink-2: light-dark(#4c6157, #a9bbb0);
+  --line: light-dark(#b9c8be, #385046);
+  --line-2: light-dark(#8a9d92, #5d776b);
+  --leve: light-dark(#e8eee4, #20332a);
+  --leve-2: light-dark(#d9e3d6, #2c4338);
+
+  /* cartões dentro da folha */
+  --vidro: light-dark(#fbfcf8, #1e3027);
+  --vidro-forte: light-dark(#fbfcf8, #1e3027);
+  --vidro-borda: var(--line);
+
+  /* a tinta: item ativo e escolhido */
+  --tinta: light-dark(#17493a, #cfe5d8);
+  --tinta-hover: light-dark(#1f5d4a, #e4f1e9);
+  --sobre-tinta: light-dark(#ffffff, #12241c);
+
+  /* a ação principal da tela */
+  --acao: light-dark(#a92a1e, #bf3a2c);
+  --acao-hover: light-dark(#8e2118, #a92f23);
+
+  /* cor forte: telhas e dados */
+  --telha-1: #17694f;
+  --telha-2: #7d4a22;
+  --telha-3: #1d3f94;
+  --serie-1: light-dark(#1f7f5f, #43b389);
+  --serie-2: light-dark(#1d3f94, #8fa9f5);
+
+  --caneta: light-dark(#1d3f94, #a6bcff);
+  --link: light-dark(#1d3f94, #a6bcff);
+  --realce: #f4cf4a;
+  --ok: light-dark(#1a7a48, #4ade80);
+  --danger: light-dark(#a92a1e, #f58a7c);
+  --danger-cheio: #b3301f;
+
+  --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Zilla Slab', Georgia, serif;
+  --font-mao: 'Kalam', cursive;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  /* cantos de papel cortado */
+  --radius-s: 3px;
+  --radius: 4px;
+  --radius-m: 4px;
+  --radius-l: 4px;
+  --pilula: 4px;
+
+  --sombra-1: none;
+  --sombra-2: none;
+  --sombra-3: 0 18px 44px -14px rgba(0, 0, 0, 0.5);
+  --sombra-tinta: none;
+
+  --mola: cubic-bezier(0.22, 1, 0.36, 1);
+  --tempo: 0.3s;
+
+  --controle: 44px;
+  --pad: 28px;
+  --strip: 44px;
+  --topo: 72px;
+}
+[data-theme='light'] {
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* as cores das casas não mudam no escuro; a moldura acompanha a madeira escolhida */
+:root,
+[data-board='wood'] {
+  --sq-light: #e4c38e;
+  --sq-dark: #96643a;
+  --moldura: #5e3a1e;
+}
+[data-board='green'] {
+  --sq-light: #f3efdc;
+  --sq-dark: #3f7f5e;
+  --moldura: #234c38;
+}
+[data-board='indigo'] {
+  --sq-light: #e4e8f5;
+  --sq-dark: #6677b3;
+  --moldura: #333f70;
+}

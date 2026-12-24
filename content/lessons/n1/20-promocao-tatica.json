@@ -1,0 +1,257 @@
+{
+  "id": "n1-20-promocao-tatica",
+  "level": 1,
+  "order": 20,
+  "title": {
+    "pt": "A força da promoção",
+    "en": "The power of promotion"
+  },
+  "summary": {
+    "pt": "Um peão perto do fim do tabuleiro vale quase uma dama. Veja como abrir caminho para ele.",
+    "en": "A pawn near the end of the board is worth almost a queen. See how to clear the way for it."
+  },
+  "minutes": 9,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3r2k1/2P2ppp/8/8/8/8/5PPP/6K1",
+      "arrows": [
+        "c7c8",
+        "c7d8"
+      ],
+      "text": {
+        "pt": "Um peão na sétima fileira ameaça promover por dois caminhos: andando para a frente ou capturando na diagonal. Aqui a torre de d8 vigia c8, mas ela mesma pode ser capturada. Quando você tiver um peão avançado, procure lances forçados que tirem o bloqueio.",
+        "en": "A pawn on the seventh rank threatens to promote in two ways: stepping forward or capturing diagonally. Here the rook on d8 guards c8, but it can be captured itself. When you have an advanced pawn, look for forcing moves that remove the blocker."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3r2k1/2P2ppp/8/8/8/8/5PPP/6K1 w - - 0 1",
+      "solutions": [
+        "cxd8=Q#",
+        "cxd8=R#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Promova da melhor maneira.",
+        "en": "Promote in the best way."
+      },
+      "explain": {
+        "pt": "O peão captura a torre, vira dama e dá mate na última fileira. Andar para c8 só entregaria o peão.",
+        "en": "The pawn captures the rook, becomes a queen and mates on the back rank. Stepping to c8 would only give the pawn away."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/3N4/3k4/8/1K6/p5P1/7P/8 b - - 1 59",
+      "moves": [
+        "a2",
+        "Nc5",
+        "a1=Q"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Dá para capturar o cavalo, mas há algo melhor.",
+        "en": "You play Black. You can take the knight, but there is something better."
+      },
+      "explain": {
+        "pt": "Contar resolve: o peão precisa de dois lances, e nem o rei nem o cavalo chegam a tempo.",
+        "en": "Counting settles it: the pawn needs two moves, and neither the king nor the knight gets there in time."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/3k4/1P2n3/1K6/8/5N2/6p1/8 b - - 4 58",
+      "moves": [
+        "Nd4+",
+        "Nxd4",
+        "g1=Q"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo branco vigia g1. Desvie-o com um sacrifício.",
+        "en": "You play Black. The white knight guards g1. Lure it away with a sacrifice."
+      },
+      "explain": {
+        "pt": "O xeque obriga o cavalo a capturar, e a casa g1 fica livre. Uma peça por uma dama é ótimo negócio.",
+        "en": "The check forces the knight to capture, and g1 becomes free. A piece for a queen is a great deal."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/3k4/8/5R2/2p5/2r1BK2 b - - 0 75",
+      "moves": [
+        "Rxe1+",
+        "Kxe1",
+        "c1=Q+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A sua própria torre tapa o peão. Tire-a do caminho com xeque.",
+        "en": "You play Black. Your own rook blocks the pawn. Get it out of the way with check."
+      },
+      "explain": {
+        "pt": "A torre captura com xeque, o rei é obrigado a retomar, e o peão promove com outro xeque.",
+        "en": "The rook captures with check, the king has to take back, and the pawn promotes with another check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/4k1Pp/7q/4K3/8/8/6P1/8 w - - 1 62",
+      "moves": [
+        "g8=N+",
+        "Kf7",
+        "Nxh6+"
+      ],
+      "hint": {
+        "pt": "Qual peça em g8 ataca e7 e h6 ao mesmo tempo?",
+        "en": "Which piece on g8 attacks e7 and h6 at the same time?"
+      },
+      "text": {
+        "pt": "Às vezes a dama não é a melhor escolha. Promova de um jeito que ganhe a dama preta.",
+        "en": "Sometimes a queen is not the best choice. Promote in a way that wins the black queen."
+      },
+      "explain": {
+        "pt": "O cavalo é a única peça que dá xeque de g8 em e7. E ainda ataca h6: é um garfo.",
+        "en": "The knight is the only piece that checks e7 from g8. And it also attacks h6: a fork."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário tem um peão passado na sexta fileira. Qual peça bloqueia melhor?",
+        "en": "Your opponent has a passed pawn on the sixth rank. Which piece blocks it best?"
+      },
+      "options": [
+        {
+          "pt": "A dama, porque é a mais forte",
+          "en": "The queen, because it is the strongest"
+        },
+        {
+          "pt": "O cavalo, que continua ativo mesmo parado ali",
+          "en": "The knight, which stays active even standing there"
+        },
+        {
+          "pt": "Nenhuma: peão se ignora",
+          "en": "None: pawns can be ignored"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O cavalo pula por cima do peão e não perde alcance. A dama teria que sair assim que fosse atacada.",
+        "en": "The knight jumps over the pawn and loses no reach. The queen would have to leave as soon as it was attacked."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "promotion",
+        "advancedPawn"
+      ],
+      "rating": [
+        700,
+        1100
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Problemas de promoção. Pergunte sempre: o que está segurando o peão, e como tiro isso dali?",
+        "en": "Promotion puzzles. Always ask: what is holding the pawn, and how do I remove it?"
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/3P4/4KR2/1k6/8/5P1q/8/8 w - - 3 59",
+      "moves": [
+        "Rf5+",
+        "Ka4",
+        "d8=Q"
+      ],
+      "text": {
+        "pt": "A dama preta dá xeque. Responda com xeque e promova.",
+        "en": "The black queen gives check. Answer with a check and promote."
+      },
+      "explain": {
+        "pt": "A torre bloqueia dando xeque. As pretas gastam o lance com o rei, e o peão promove.",
+        "en": "The rook blocks while giving check. Black spends the move on the king, and the pawn promotes."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/8/7p/5K1k/P3Q1p1/8 b - - 1 51",
+      "moves": [
+        "g1=N+",
+        "Kf2",
+        "Nxe2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Se promover a dama, as brancas também têm dama. Existe algo melhor?",
+        "en": "You play Black. If you make a queen, White still has a queen too. Is there something better?"
+      },
+      "explain": {
+        "pt": "O cavalo em g1 dá xeque no rei de f3 e ataca a dama de e2.",
+        "en": "The knight on g1 checks the king on f3 and attacks the queen on e2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3R4/7P/2k3K1/8/8/8/8/3q3r w - - 0 65",
+      "moves": [
+        "Rxd1",
+        "Rxd1",
+        "h8=Q"
+      ],
+      "text": {
+        "pt": "A torre preta de h1 vigia o seu peão. Force-a a sair da coluna.",
+        "en": "The black rook on h1 guards your pawn. Force it off the file."
+      },
+      "explain": {
+        "pt": "Ao capturar a dama, você obriga a torre a retomar em d1. O caminho até h8 fica livre.",
+        "en": "By taking the queen you force the rook to take back on d1. The road to h8 is open."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/6Bp/6kP/1p6/4K3/8 b - - 0 70",
+      "moves": [
+        "b2",
+        "Kd3",
+        "b1=Q+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O bispo branco chega a tempo?",
+        "en": "You play Black. Does the white bishop get there in time?"
+      },
+      "explain": {
+        "pt": "O bispo de g5 anda pelas casas escuras, e a promoção é numa casa clara. Ele não para o peão.",
+        "en": "The bishop on g5 moves on dark squares, and the promotion square is light. It cannot stop the pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/6P1/3B4/3k4/2b5/3p3p/3K4 w - - 12 70",
+      "text": {
+        "pt": "As brancas jogam. O que é melhor?",
+        "en": "White to move. What is best?"
+      },
+      "options": [
+        {
+          "pt": "Salvar o bispo de d5",
+          "en": "Save the bishop on d5"
+        },
+        {
+          "pt": "Capturar em d2",
+          "en": "Capture on d2"
+        },
+        {
+          "pt": "Avançar o peão g",
+          "en": "Push the g-pawn"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Depois de [g7], o peão vira dama no lance seguinte. O bispo perdido não importa.",
+        "en": "After [g7] the pawn becomes a queen next move. The lost bishop does not matter."
+      }
+    }
+  ]
+}

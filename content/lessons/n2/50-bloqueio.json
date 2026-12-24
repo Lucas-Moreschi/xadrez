@@ -1,0 +1,182 @@
+{
+  "id": "n2-50-bloqueio",
+  "level": 2,
+  "order": 50,
+  "title": {
+    "pt": "O bloqueio",
+    "en": "The blockade"
+  },
+  "summary": {
+    "pt": "Um peão passado parado deixa de ser perigo. Saiba onde e com o que parar.",
+    "en": "A passed pawn that is stopped is no longer a danger. Learn where and with what to stop it."
+  },
+  "minutes": 9,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/5ppp/8/3p4/8/4N3/5PPP/6K1 w - - 0 1",
+      "squares": [
+        "d4"
+      ],
+      "text": {
+        "pt": "Bloquear é pôr uma peça na casa logo à frente do peão passado. O cavalo é o melhor bloqueador: parado ali, ele ainda ataca oito casas. A dama é a pior, porque qualquer peça a expulsa. O rei serve muito bem no final.",
+        "en": "To blockade is to put a piece on the square right in front of the passed pawn. The knight is the best blocker: standing there, it still attacks eight squares. The queen is the worst, because any piece chases her away. The king does it very well in the endgame."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/5ppp/8/3p4/8/4N3/5PPP/6K1 w - - 0 1",
+      "answer": [
+        "d4"
+      ],
+      "text": {
+        "pt": "Toque na casa do bloqueio do peão de d5.",
+        "en": "Tap the blockading square of the d5 pawn."
+      },
+      "explain": {
+        "pt": "A casa à frente do peão de d5 é d4.",
+        "en": "The square in front of the d5 pawn is d4."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/8/3k4/3p4/8/3K4 w - - 0 1",
+      "solutions": [
+        "Kd2"
+      ],
+      "text": {
+        "pt": "O peão está em d3 e o rei preto o apoia. Só um lance empata.",
+        "en": "The pawn is on d3 and the black king supports it. Only one move draws."
+      },
+      "explain": {
+        "pt": "O rei bloqueia logo à frente do peão. Qualquer outro lance deixa o rei preto entrar.",
+        "en": "The king blocks right in front of the pawn. Any other move lets the black king in."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/8/8/8/4k3/4p3/4K3/8 w - - 0 1",
+      "goal": "draw",
+      "maxMoves": 15,
+      "text": {
+        "pt": "Segure o empate. Volte sempre para a casa da frente do peão e, se recuar, recue em linha reta.",
+        "en": "Hold the draw. Always return to the square in front of the pawn and, if you retreat, retreat straight back."
+      },
+      "explain": {
+        "pt": "Recuar em linha reta deixa você pronto para tomar a oposição.",
+        "en": "Retreating straight back keeps you ready to take the opposition."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a pior peça para bloquear um peão passado no meio-jogo?",
+        "en": "Which is the worst piece to blockade a passed pawn in the middlegame?"
+      },
+      "options": [
+        {
+          "pt": "O cavalo",
+          "en": "The knight"
+        },
+        {
+          "pt": "O bispo",
+          "en": "The bishop"
+        },
+        {
+          "pt": "A dama",
+          "en": "The queen"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Ela vale muito e pode ser expulsa por qualquer peça menor.",
+        "en": "She is worth a lot and any minor piece can chase her away."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "6k1/p4ppp/8/8/2P5/8/5PPP/6K1 w - - 0 1",
+      "answer": [
+        "c5"
+      ],
+      "text": {
+        "pt": "As pretas querem bloquear o peão de c4. Toque na casa do bloqueio.",
+        "en": "Black wants to blockade the c4 pawn. Tap the blockading square."
+      },
+      "explain": {
+        "pt": "A casa à frente de c4 é c5.",
+        "en": "The square in front of c4 is c5."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/8/4k3/4p3/8/4K3 w - - 0 1",
+      "solutions": [
+        "Ke2"
+      ],
+      "text": {
+        "pt": "O rei preto está em e4 e o peão em e3. Bloqueie.",
+        "en": "The black king is on e4 and the pawn on e3. Block it."
+      },
+      "explain": {
+        "pt": "Qualquer outra casa deixa o rei preto chegar a d3 ou f3 e escoltar o peão.",
+        "en": "Any other square lets the black king reach d3 or f3 and escort the pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O seu peão passado foi bloqueado por um cavalo. O que tentar?",
+        "en": "Your passed pawn was blocked by a knight. What should you try?"
+      },
+      "options": [
+        {
+          "pt": "Trocar ou expulsar o bloqueador",
+          "en": "Trade or chase away the blocker"
+        },
+        {
+          "pt": "Avançar mesmo assim",
+          "en": "Push anyway"
+        },
+        {
+          "pt": "Esquecer o peão",
+          "en": "Forget the pawn"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Um bispo da cor certa ou uma torre costuma resolver.",
+        "en": "A bishop of the right color or a rook usually does the job."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que um peão passado bloqueado pode virar fraqueza?",
+        "en": "Why can a blockaded passed pawn become a weakness?"
+      },
+      "options": [
+        {
+          "pt": "Porque vale menos pontos",
+          "en": "Because it is worth fewer points"
+        },
+        {
+          "pt": "Porque para de ameaçar e precisa ser defendido",
+          "en": "Because it stops threatening and needs defending"
+        },
+        {
+          "pt": "Porque pode ser promovido",
+          "en": "Because it can be promoted"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Sem avançar, ele é só mais um alvo.",
+        "en": "If it cannot advance, it is just another target."
+      }
+    }
+  ]
+}

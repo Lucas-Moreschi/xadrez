@@ -1,0 +1,199 @@
+{
+  "id": "n1-38-mates-com-torre-no-final",
+  "level": 1,
+  "order": 38,
+  "title": {
+    "pt": "Mates de torre com poucas peças",
+    "en": "Rook mates with few pieces"
+  },
+  "summary": {
+    "pt": "Mesmo no final, uma torre com a ajuda do rei ou de um peão pode dar mate.",
+    "en": "Even in the endgame, a rook helped by a king or pawn can give mate."
+  },
+  "minutes": 8,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Em finais de torre todo mundo conta peões e esquece o mate. Procure-o quando o rei adversário está na borda e o seu rei, um peão ou outra torre cobre as casas ao lado. A torre fecha a linha inteira, os ajudantes fecham o resto.",
+        "en": "In rook endings everybody counts pawns and forgets about mate. Look for it when the enemy king is on the edge and your king, a pawn or another rook covers the squares beside it. The rook closes the whole line, the helpers close the rest."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/1pp3p1/5pK1/2p5/R7/p1P5/4r3/8 w - - 0 51",
+      "moves": [
+        "Ra8+",
+        "Re8",
+        "Rxe8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O seu rei em g6 já cobre f7 e h7.",
+        "en": "Your king on g6 already covers f7 and h7."
+      },
+      "explain": {
+        "pt": "A torre preta só conseguiu adiar por um lance.",
+        "en": "The black rook could only delay it by one move."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1r4pk/R2P3p/2R5/5P2/6P1/P2r3P/7K b - - 0 41",
+      "moves": [
+        "Rb1+",
+        "Rc1",
+        "Rxc1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Uma torre sua já domina a segunda fileira.",
+        "en": "You play Black. One of your rooks already controls the second rank."
+      },
+      "explain": {
+        "pt": "A torre de d2 prende o rei na borda e a outra dá mate na primeira fileira.",
+        "en": "The d2 rook keeps the king on the edge and the other mates on the first rank."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1R5p/6pk/p7/6PP/rp3K2/8/8 w - - 0 47",
+      "moves": [
+        "g5+",
+        "Kh5",
+        "Rxh7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Aqui os peões ajudam. Comece com um deles.",
+        "en": "Here the pawns help. Start with one of them."
+      },
+      "explain": {
+        "pt": "O peão de h4 defende g5, o rei cobre g4 e a torre fecha a coluna h.",
+        "en": "The h4 pawn defends g5, the king covers g4 and the rook closes the h-file."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que torna perigoso ficar com o rei na borda em um final de torres?",
+        "en": "What makes a king on the edge dangerous in a rook ending?"
+      },
+      "options": [
+        {
+          "pt": "Ele tem metade das saídas",
+          "en": "It has far fewer exits"
+        },
+        {
+          "pt": "Ele não pode capturar",
+          "en": "It cannot capture"
+        },
+        {
+          "pt": "Ele perde o roque",
+          "en": "It loses castling"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Na borda faltam três das oito casas em volta. No canto faltam cinco.",
+        "en": "On the edge three of the eight surrounding squares are missing. In the corner, five."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "rookEndgame"
+      ],
+      "rating": [
+        600,
+        1000
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de torre. Olhe os xeques antes de contar os peões.",
+        "en": "Rook endings. Look at the checks before counting pawns."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "R1r3k1/2r2ppp/8/3p4/8/5P1P/6P1/2R4K w - - 0 37",
+      "moves": [
+        "Rxc8+",
+        "Rxc8",
+        "Rxc8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Muito trânsito na coluna c. Mate em dois.",
+        "en": "Heavy traffic on the c-file. Mate in two."
+      },
+      "explain": {
+        "pt": "Os peões de f7, g7 e h7 prendem o próprio rei.",
+        "en": "The f7, g7 and h7 pawns trap their own king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4rk2/1R6/p6p/2P5/PP3p2/5R2/4r1PP/5K2 b - - 3 45",
+      "moves": [
+        "Re1+",
+        "Kf2",
+        "R8e2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em dois com as duas torres.",
+        "en": "You play Black. Mate in two with both rooks."
+      },
+      "explain": {
+        "pt": "A torre de e1 defende a de e2, e o peão de f4 cobre e3 e g3.",
+        "en": "The e1 rook defends the one on e2, and the f4 pawn covers e3 and g3."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r7/pp2R3/2b3p1/6k1/6N1/6K1/r7/8 w - - 4 32",
+      "solutions": [
+        "Re5#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em um no meio do tabuleiro.",
+        "en": "Mate in one, away from the back rank."
+      },
+      "explain": {
+        "pt": "O rei cobre f4, g4 e h4, o cavalo cobre f6 e h6, e a torre cobre a fileira 5.",
+        "en": "The king covers f4, g4 and h4, the knight covers f6 and h6, and the rook covers the 5th rank."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem duas torres contra um rei na borda. Qual é a divisão de trabalho?",
+        "en": "You have two rooks against a king on the edge. How do they share the work?"
+      },
+      "options": [
+        {
+          "pt": "As duas dão xeque juntas",
+          "en": "Both give check together"
+        },
+        {
+          "pt": "Uma protege o seu rei",
+          "en": "One protects your king"
+        },
+        {
+          "pt": "Uma fecha a fileira vizinha e a outra dá xeque",
+          "en": "One closes the neighboring rank and the other gives check"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "É a escadinha, que também funciona nas colunas.",
+        "en": "It is the ladder, which also works on files."
+      }
+    }
+  ]
+}

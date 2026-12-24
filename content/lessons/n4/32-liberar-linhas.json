@@ -1,0 +1,244 @@
+{
+  "id": "n4-32-liberar-linhas",
+  "level": 4,
+  "order": 32,
+  "title": {
+    "pt": "Liberar linhas e casas",
+    "en": "Clearing lines and squares"
+  },
+  "summary": {
+    "pt": "Às vezes a sua própria peça atrapalha. Entregue-a, ou tire-a com tempo, e deixe a outra passar.",
+    "en": "Sometimes your own piece is in the way. Give it up, or move it with tempo, and let the other one through."
+  },
+  "minutes": 15,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Faça a pergunta mágica: qual lance ganharia se esta minha peça não estivesse aqui? Se achar um, procure como tirá-la com ameaça: xeque, captura ou sacrifício. O golpe é difícil de ver porque o cérebro trata as próprias peças como fixas.",
+        "en": "Ask the magic question: which move would win if this piece of mine were not here? If you find one, look for a way to remove it with a threat: check, capture or sacrifice. The blow is hard to see because the brain treats its own pieces as fixed."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q2k1/PQ2n1pp/1R6/2p5/3p4/8/5PpP/6K1 w - - 0 1",
+      "moves": [
+        "Qxa8",
+        "Qxa8",
+        "Rb8+",
+        "Qxb8",
+        "axb8=Q+"
+      ],
+      "text": {
+        "pt": "O seu peão a7 quer uma coluna. Abra caminho.",
+        "en": "Your a7 pawn wants a way through. Clear the path."
+      },
+      "explain": {
+        "pt": "A dama abriu a coluna b para a torre, e o peão promoveu capturando.",
+        "en": "The queen opened the b-file for the rook, and the pawn promoted with a capture."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1Q6/P5k1/5p2/7p/K4P2/5P2/8/1r2r3 b - - 0 1",
+      "moves": [
+        "Rxb8",
+        "axb8=Q",
+        "Ra1+",
+        "Kb5",
+        "Rb1+",
+        "Kc6",
+        "Rxb8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. As brancas têm uma dama e outra a caminho. Acabe com as duas.",
+        "en": "You play Black. White has a queen and another on the way. Get rid of both."
+      },
+      "explain": {
+        "pt": "O espeto na coluna b ganhou a segunda dama.",
+        "en": "The skewer on the b-file won the second queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1N4k1/PQ2Pbp1/4q2p/8/5P1P/6B1/6K1 b - - 0 1",
+      "moves": [
+        "Qa1+",
+        "Bf1",
+        "Bd4+",
+        "Qxd4+",
+        "Qxd4+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama tapa a diagonal do seu bispo.",
+        "en": "You play Black. The queen blocks your bishop's diagonal."
+      },
+      "explain": {
+        "pt": "Com a dama em a1, o bispo entrou em d4 protegido por ela.",
+        "en": "With the queen on a1, the bishop entered d4 protected by her."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4Q3/pp4pk/8/3p3n/3R4/1PP2r1q/P6P/6RK b - - 0 1",
+      "moves": [
+        "Ng3+",
+        "Rxg3",
+        "Rf1+",
+        "Rg1",
+        "Qf3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. A dama quer f3, mas a sua torre está lá.",
+        "en": "You play Black. The queen wants f3, but your rook is there."
+      },
+      "explain": {
+        "pt": "O cavalo desviou a torre, e a sua torre liberou f3 com xeque.",
+        "en": "The knight diverted the rook, and your rook cleared f3 with check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1b2k3/6p1/p3K1P1/4p3/7B/1PP5/8 b - - 0 1",
+      "moves": [
+        "e3",
+        "Bf1",
+        "Bf3",
+        "Kd4",
+        "e2",
+        "Bxe2",
+        "Bxe2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O peão bloqueia o seu bispo. Avance-o.",
+        "en": "You play Black. The pawn blocks your bishop. Push it."
+      },
+      "explain": {
+        "pt": "O bispo preto chegou a f3 e o branco teve que se entregar pelo peão.",
+        "en": "The black bishop reached f3, and the white one had to give itself up for the pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7k/5pp1/2rQq2p/2P4P/p7/5P2/5P2/3R2K1 w - - 0 1",
+      "moves": [
+        "Qf8+",
+        "Kh7",
+        "Rd8",
+        "Qe1+",
+        "Kg2",
+        "Rg6+",
+        "hxg6+"
+      ],
+      "text": {
+        "pt": "A dama está na frente da torre. Troque a ordem.",
+        "en": "The queen stands in front of the rook. Swap the order."
+      },
+      "explain": {
+        "pt": "A coluna d foi liberada, e o contra-ataque preto terminou com xeque do peão.",
+        "en": "The d-file was cleared, and Black's counterattack ended with a pawn check."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "clearance"
+      ],
+      "rating": [
+        1750,
+        2400
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Imagine o tabuleiro sem uma das suas peças.",
+        "en": "Imagine the board without one of your pieces."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/p5pk/1p4rr/5Q1q/1P2B3/P3P1P1/5P2/2R2K2 b - - 0 1",
+      "moves": [
+        "Qxf5",
+        "Bxf5",
+        "Rh1+",
+        "Ke2",
+        "Rxc1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Troque as damas para abrir a coluna h.",
+        "en": "You play Black. Trade queens to open the h-file."
+      },
+      "explain": {
+        "pt": "A troca liberou h1, e o espeto ganhou a torre.",
+        "en": "The trade cleared the way to h1, and the skewer won the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6r1/1RP2p2/1p1p2r1/1N1Pk2n/4P3/4RK2/8/8 b - - 0 1",
+      "moves": [
+        "Rg2",
+        "c8=Q",
+        "R8g3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. As brancas vão promover. Uma torre dá lugar à outra.",
+        "en": "You play Black. White is about to promote. One rook makes room for the other."
+      },
+      "explain": {
+        "pt": "A primeira torre fechou a segunda fileira, e a outra deu mate em g3.",
+        "en": "The first rook closed the second rank, and the other mated on g3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/6p1/4Rr1p/p2p4/8/2P3QP/q5PK/4R3 w - - 0 1",
+      "moves": [
+        "Rxf6",
+        "Rxf6",
+        "Re7",
+        "Rf7",
+        "Qb8+"
+      ],
+      "text": {
+        "pt": "Tome e entre na sétima.",
+        "en": "Capture and enter the seventh rank."
+      },
+      "explain": {
+        "pt": "A coluna e abriu para a segunda torre, e a oitava ficou fraca.",
+        "en": "The e-file opened for the second rook, and the back rank became weak."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a melhor forma de tirar do caminho uma peça sua?",
+        "en": "What is the best way to get your own piece out of the way?"
+      },
+      "options": [
+        {
+          "pt": "Com xeque ou ameaça, para não perder tempo",
+          "en": "With a check or threat, so as not to lose time"
+        },
+        {
+          "pt": "Para a casa mais próxima",
+          "en": "To the nearest square"
+        },
+        {
+          "pt": "Trocando-a sempre",
+          "en": "By always trading it"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Se a peça sai sem ameaça, o adversário fecha a linha.",
+        "en": "If the piece leaves without a threat, your opponent closes the line."
+      }
+    }
+  ]
+}

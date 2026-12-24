@@ -1,0 +1,202 @@
+{
+  "id": "n1-30-garfo-de-cavalo",
+  "level": 1,
+  "order": 30,
+  "title": {
+    "pt": "O garfo de cavalo",
+    "en": "The knight fork"
+  },
+  "summary": {
+    "pt": "O cavalo ataca duas peças de uma vez, e a dama não consegue atacá-lo de volta na mesma linha.",
+    "en": "The knight attacks two pieces at once, and it cannot be hit back along the line it uses."
+  },
+  "minutes": 9,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1",
+      "text": {
+        "pt": "Para achar um garfo de cavalo, comece pelos alvos. Quais casas do salto do cavalo atacam o rei? Quais atacam a dama ou a torre? Se uma casa aparece nas duas listas, é ali. Uma pista: os dois alvos estão sempre em casas da mesma cor.",
+        "en": "To find a knight fork, start from the targets. From which knight squares is the king attacked? From which is the queen or rook attacked? If a square is on both lists, that is it. A clue: both targets always stand on squares of the same color."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1",
+      "answer": [
+        "e7"
+      ],
+      "text": {
+        "pt": "Toque na casa onde o cavalo ataca o rei de g8 e a dama de c8 ao mesmo tempo.",
+        "en": "Tap the square where the knight attacks the g8 king and the c8 queen at once."
+      },
+      "explain": {
+        "pt": "De e7 o cavalo alcança c8 e g8.",
+        "en": "From e7 the knight reaches c8 and g8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1N6/8/3p4/b2Pkp2/8/5K1P/8 w - - 2 45",
+      "moves": [
+        "Nc5+",
+        "Kxd4",
+        "Nxa4"
+      ],
+      "text": {
+        "pt": "Dê o garfo e recolha a peça.",
+        "en": "Give the fork and collect the piece."
+      },
+      "explain": {
+        "pt": "O cavalo foi para c5 com xeque e atacou o bispo de a4. O rei levou um peão, você levou uma peça.",
+        "en": "The knight went to c5 with check and hit the a4 bishop. The king took a pawn, you took a piece."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p3kppp/4p3/8/5r1n/1PN5/P4P1P/4RK2 w - - 0 26",
+      "moves": [
+        "Nd5+",
+        "Kd6",
+        "Nxf4"
+      ],
+      "text": {
+        "pt": "O peão de e6 parece vigiar d5. Vigia mesmo?",
+        "en": "The e6 pawn seems to guard d5. Does it really?"
+      },
+      "explain": {
+        "pt": "O peão está cravado: atrás dele está o rei e, na mesma coluna, a sua torre. Por isso o garfo funciona.",
+        "en": "The pawn is pinned: its king is behind it and your rook is on the same file. That is why the fork works."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r6/pp2kp2/3p1p1p/3B4/3nP3/7P/PP3PP1/2R3K1 b - - 3 20",
+      "moves": [
+        "Ne2+",
+        "Kf1",
+        "Nxc1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo está no centro. Procure a casa que ataca rei e torre.",
+        "en": "You play Black. Your knight is in the center. Find the square that hits king and rook."
+      },
+      "explain": {
+        "pt": "De e2 o cavalo ataca g1 e c1.",
+        "en": "From e2 the knight attacks g1 and c1."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O garfo que dá xeque é o mais forte. Por quê?",
+        "en": "A fork that gives check is the strongest. Why?"
+      },
+      "options": [
+        {
+          "pt": "O xeque vale um ponto",
+          "en": "Check is worth a point"
+        },
+        {
+          "pt": "O adversário tem que cuidar do rei e não salva a outra peça",
+          "en": "The opponent must deal with the king and cannot save the other piece"
+        },
+        {
+          "pt": "O cavalo não pode ser capturado",
+          "en": "The knight cannot be captured"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Mas confira antes se a casa do garfo está mesmo segura.",
+        "en": "But first check that the forking square is really safe."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "fork"
+      ],
+      "rating": [
+        600,
+        950
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Cinco garfos. Procure alvos em casas da mesma cor.",
+        "en": "Five forks. Look for targets on squares of the same color."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "3b4/p7/5p2/2pNpk1p/2P5/2K2P1P/PP4r1/4R3 w - - 6 31",
+      "moves": [
+        "Ne3+",
+        "Kf4",
+        "Nxg2+"
+      ],
+      "text": {
+        "pt": "Ganhe uma torre em dois lances.",
+        "en": "Win a rook in two moves."
+      },
+      "explain": {
+        "pt": "De e3 o cavalo dá xeque em f5 e ataca g2.",
+        "en": "From e3 the knight checks f5 and attacks g2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r3k1/4R1pp/p7/8/2pB1P2/6P1/P2n3P/6K1 b - - 2 30",
+      "moves": [
+        "Nf3+",
+        "Kf1",
+        "Nxd4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Há um bispo solto no centro. Ganhe-o com xeque.",
+        "en": "You play Black. There is a loose bishop in the center. Win it with check."
+      },
+      "explain": {
+        "pt": "De f3 o cavalo ataca g1 e d4.",
+        "en": "From f3 the knight attacks g1 and d4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/6p1/8/1pNp1p2/rPnP3P/8/5PP1/1R3K2 b - - 3 36",
+      "moves": [
+        "Nd2+",
+        "Ke1",
+        "Nxb1",
+        "Nxa4",
+        "bxa4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O garfo ganha a torre. Depois ainda há uma troca a fazer.",
+        "en": "You play Black. The fork wins the rook. Then there is one more trade to make."
+      },
+      "explain": {
+        "pt": "O cavalo ganhou a torre de b1, e depois o peão b recuperou a torre de a4.",
+        "en": "The knight won the b1 rook, and then the b-pawn took back on a4."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r5k1/8/8/1N6/8/8/8/6K1 w - - 0 1",
+      "answer": [
+        "c7"
+      ],
+      "text": {
+        "pt": "O cavalo está em b5. Toque na casa de onde ele atacaria a torre de a8.",
+        "en": "The knight is on b5. Tap the square from which it would attack the a8 rook."
+      },
+      "explain": {
+        "pt": "De c7 o cavalo alcança a8. A outra casa que ataca a8 é b6, mas de b5 ele não chega lá em um lance.",
+        "en": "From c7 the knight reaches a8. The other square that hits a8 is b6, but from b5 it cannot get there in one move."
+      }
+    }
+  ]
+}

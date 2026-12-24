@@ -1,0 +1,237 @@
+{
+  "id": "n3-41-nimzo-india",
+  "level": 3,
+  "order": 41,
+  "title": {
+    "pt": "Nimzo-Índia: peões dobrados por bispo",
+    "en": "Nimzo-Indian: doubled pawns for a bishop"
+  },
+  "summary": {
+    "pt": "As pretas controlam e4 com peças e trocam o bispo para estragar os peões.",
+    "en": "Black controls e4 with pieces and trades the bishop to damage the pawns."
+  },
+  "minutes": 12,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "Nf6",
+        "c4",
+        "e6",
+        "Nc3",
+        "Bb4",
+        "e3",
+        "O-O",
+        "Bd3",
+        "d5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Monte a Nimzo-Índia. Cavalo, peão e, bispo cravando, roque, centro.",
+        "en": "You play Black. Set up the Nimzo-Indian. Knight, e-pawn, pinning bishop, castle, center."
+      },
+      "explain": {
+        "pt": "O cavalo cravado em c3 não controla e4. É tudo sobre essa casa.",
+        "en": "The pinned knight on c3 does not control e4. It is all about that square."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 1",
+      "squares": [
+        "e4"
+      ],
+      "arrows": [
+        "b4e1",
+        "f6e4"
+      ],
+      "text": {
+        "pt": "As brancas querem o peão em e4. O cavalo de c3 apoiaria isso, então as pretas o cravam. Se trocarem em c3, as brancas ficam com o par de bispos e um centro largo, e as pretas com peões dobrados para atacar em c4 e c3. É uma troca de vantagens.",
+        "en": "White wants the pawn on e4. The c3 knight would support that, so Black pins it. If they trade on c3, White gets the bishop pair and a broad center, and Black gets doubled pawns to attack on c4 and c3. It is a trade of advantages."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqk2r/pppp1ppp/4pn2/8/1bPP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 1",
+      "text": {
+        "pt": "As brancas jogam a dama para c2. O que esse lance resolve?",
+        "en": "White plays the queen to c2. What does that move solve?"
+      },
+      "options": [
+        {
+          "pt": "Ataca h7 e dá mate",
+          "en": "It attacks h7 and mates"
+        },
+        {
+          "pt": "Ganha o bispo",
+          "en": "It wins the bishop"
+        },
+        {
+          "pt": "Evita os peões dobrados e apoia e4",
+          "en": "It avoids doubled pawns and supports e4"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Se as pretas trocarem em c3, a dama recaptura.",
+        "en": "If Black trades on c3, the queen recaptures."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As brancas ficaram com peões em c3 e c4. Qual plano preto é o mais lógico?",
+        "en": "White has pawns on c3 and c4. Which Black plan is the most logical?"
+      },
+      "options": [
+        {
+          "pt": "Fixar c4 e atacá-lo com cavalo em a5 e bispo em a6",
+          "en": "Fix c4 and attack it with a knight on a5 and bishop on a6"
+        },
+        {
+          "pt": "Abrir a posição para os bispos",
+          "en": "Open the position for the bishops"
+        },
+        {
+          "pt": "Trocar os peões do rei",
+          "en": "Trade the kingside pawns"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Peões dobrados não se defendem com outros peões. E posição fechada ajuda os cavalos.",
+        "en": "Doubled pawns cannot be defended by pawns. And closed positions help knights."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "E de brancas, com o par de bispos, o que você procura?",
+        "en": "And as White, with the bishop pair, what do you aim for?"
+      },
+      "options": [
+        {
+          "pt": "Trocar as damas logo",
+          "en": "Trade queens at once"
+        },
+        {
+          "pt": "Abrir o centro aos poucos para os bispos",
+          "en": "Gradually open the center for the bishops"
+        },
+        {
+          "pt": "Travar tudo",
+          "en": "Lock everything"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Bispos querem linhas. O avanço preparado do peão a e4 costuma ser o caminho.",
+        "en": "Bishops want lines. The prepared push of the pawn to e4 is usually the way."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "e6",
+        "Nc3",
+        "Bb4",
+        "Qc2",
+        "O-O",
+        "a3",
+        "Bxc3+"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. As brancas evitam os peões dobrados. Siga o plano e troque quando atacarem o bispo.",
+        "en": "You play Black. White avoids the doubled pawns. Follow the plan and trade when they attack the bishop."
+      },
+      "explain": {
+        "pt": "Você deu o bispo e ganhou tempo: a dama branca vai andar de novo.",
+        "en": "You gave the bishop and gained time: the white queen will move again."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual casa é o centro da estratégia da Nimzo-Índia?",
+        "en": "Which square is at the heart of Nimzo-Indian strategy?"
+      },
+      "options": [
+        {
+          "pt": "e4",
+          "en": "e4"
+        },
+        {
+          "pt": "a4",
+          "en": "a4"
+        },
+        {
+          "pt": "g4",
+          "en": "g4"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Se as brancas não conseguem e4, o centro delas não cresce.",
+        "en": "If White cannot get e4, their center does not grow."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As brancas jogam o cavalo para f3 em vez de c3, e a cravada não existe. O que as pretas costumam jogar?",
+        "en": "White plays the knight to f3 instead of c3, and the pin is not available. What does Black usually play?"
+      },
+      "options": [
+        {
+          "pt": "Peão para h5",
+          "en": "Pawn to h5"
+        },
+        {
+          "pt": "Dama para h4",
+          "en": "Queen to h4"
+        },
+        {
+          "pt": "Peão para b6 ou para d5",
+          "en": "Pawn to b6 or to d5"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Com b6, o bispo vai para b7 e continua brigando por e4.",
+        "en": "With b6, the bishop goes to b7 and keeps fighting for e4."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Trocar bispo por cavalo é bom quando:",
+        "en": "Trading bishop for knight is good when:"
+      },
+      "options": [
+        {
+          "pt": "A posição vai abrir",
+          "en": "The position will open"
+        },
+        {
+          "pt": "Você ganha algo concreto, como peões fracos e uma posição fechada",
+          "en": "You get something concrete, like weak pawns and a closed position"
+        },
+        {
+          "pt": "Sempre",
+          "en": "Always"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Sem compensação, o par de bispos pesa a favor de quem o tem.",
+        "en": "Without compensation, the bishop pair favors its owner."
+      }
+    }
+  ]
+}

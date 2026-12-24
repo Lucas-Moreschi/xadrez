@@ -1,0 +1,258 @@
+{
+  "id": "n4-23-avaliar-posicoes",
+  "level": 4,
+  "order": 23,
+  "title": {
+    "pt": "Avaliar antes de calcular",
+    "en": "Evaluate before you calculate"
+  },
+  "summary": {
+    "pt": "Cinco perguntas que viram um plano. Saber quem está melhor, e por quê, diz o que procurar.",
+    "en": "Five questions that become a plan. Knowing who is better, and why, tells you what to look for."
+  },
+  "minutes": 12,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Avalie sempre na mesma ordem: 1) segurança dos reis; 2) material; 3) atividade das peças; 4) estrutura de peões e casas fracas; 5) espaço e iniciativa. Depois resuma em uma frase: \"estou melhor porque..., portanto quero...\". Se a frase não sai, você ainda não entendeu a posição.",
+        "en": "Always evaluate in the same order: 1) king safety; 2) material; 3) piece activity; 4) pawn structure and weak squares; 5) space and initiative. Then sum up in one sentence: \"I am better because..., so I want...\". If the sentence does not come, you do not understand the position yet."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp3ppp/4p3/3pP3/3n4/3B4/PP3PPP/R1BQ1RK1",
+      "text": {
+        "pt": "Distinga vantagens que ficam das que passam. Estrutura melhor, peão a mais e casa forte ficam: não há pressa. Desenvolvimento, iniciativa e rei exposto passam: é preciso agir já, ou a vantagem some. O tipo de vantagem dita a velocidade do plano.",
+        "en": "Tell lasting advantages from passing ones. A better structure, an extra pawn or a strong square last: there is no hurry. Development, initiative and an exposed king pass: act now, or the advantage disappears. The type of advantage sets the speed of the plan."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está mais desenvolvido, mas com um peão a menos. O que a avaliação manda fazer?",
+        "en": "You are better developed but a pawn down. What does the evaluation tell you to do?"
+      },
+      "options": [
+        {
+          "pt": "Trocar as damas e esperar",
+          "en": "Trade queens and wait"
+        },
+        {
+          "pt": "Abrir linhas e criar ameaças logo",
+          "en": "Open lines and create threats soon"
+        },
+        {
+          "pt": "Recuperar o peão a qualquer custo",
+          "en": "Win the pawn back at any cost"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Vantagem de tempo se gasta rápido, ou ele termina o desenvolvimento.",
+        "en": "A time advantage must be spent quickly, or they finish developing."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem estrutura melhor e nenhum rei corre perigo. O que evitar?",
+        "en": "You have the better structure and neither king is in danger. What should you avoid?"
+      },
+      "options": [
+        {
+          "pt": "Trocas que levam a um final",
+          "en": "Trades leading to an endgame"
+        },
+        {
+          "pt": "Melhorar as peças com calma",
+          "en": "Calmly improving your pieces"
+        },
+        {
+          "pt": "Complicações que trocam a vantagem fixa por jogo incerto",
+          "en": "Complications that swap a fixed advantage for unclear play"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Quem tem a vantagem duradoura quer posições simples.",
+        "en": "The side with the lasting advantage wants simple positions."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O motor mostra +0,8 para você, mas você não vê o motivo. O que é mais útil?",
+        "en": "The engine shows +0.8 for you, but you do not see why. What is most useful?"
+      },
+      "options": [
+        {
+          "pt": "Decorar o número",
+          "en": "Memorize the number"
+        },
+        {
+          "pt": "Trocar peças hipotéticas e ver o que muda na avaliação",
+          "en": "Try hypothetical trades and see what changes in the evaluation"
+        },
+        {
+          "pt": "Jogar o primeiro lance do motor",
+          "en": "Play the engine's first move"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Quando uma troca derruba a avaliação, você achou a peça que explica a vantagem.",
+        "en": "When a trade drops the evaluation, you have found the piece that explains the advantage."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Dois lances levam a posições que você avalia como iguais. Como escolher numa partida prática?",
+        "en": "Two moves lead to positions you judge as equal. How do you choose in a practical game?"
+      },
+      "options": [
+        {
+          "pt": "O que deixa o adversário com decisões mais difíceis",
+          "en": "The one that leaves your opponent with harder decisions"
+        },
+        {
+          "pt": "O que troca mais peças",
+          "en": "The one that trades more pieces"
+        },
+        {
+          "pt": "Qualquer um",
+          "en": "Either one"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Igual para o motor não é igual para uma pessoa com relógio.",
+        "en": "Equal for the engine is not equal for a person with a clock."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "middlegame",
+        "crushing"
+      ],
+      "rating": [
+        1800,
+        2300
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Antes de resolver, faça a frase: quem está melhor e por quê?",
+        "en": "Before solving, make the sentence: who is better and why?"
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual fator vem primeiro na avaliação?",
+        "en": "Which factor comes first in the evaluation?"
+      },
+      "options": [
+        {
+          "pt": "Espaço",
+          "en": "Space"
+        },
+        {
+          "pt": "Segurança dos reis",
+          "en": "King safety"
+        },
+        {
+          "pt": "Peões dobrados",
+          "en": "Doubled pawns"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Rei em perigo anula todas as outras vantagens.",
+        "en": "A king in danger cancels every other advantage."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual destas vantagens é passageira?",
+        "en": "Which of these advantages is temporary?"
+      },
+      "options": [
+        {
+          "pt": "Peão passado protegido",
+          "en": "A protected passed pawn"
+        },
+        {
+          "pt": "Casa forte para o cavalo",
+          "en": "A strong square for the knight"
+        },
+        {
+          "pt": "Vantagem de desenvolvimento",
+          "en": "A lead in development"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Em poucos lances o adversário completa o desenvolvimento.",
+        "en": "In a few moves your opponent completes development."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está pior, mas a posição é complicada. O que procurar?",
+        "en": "You are worse, but the position is complicated. What should you look for?"
+      },
+      "options": [
+        {
+          "pt": "Trocas que simplifiquem",
+          "en": "Simplifying trades"
+        },
+        {
+          "pt": "Manter a tensão e criar problemas",
+          "en": "Keep the tension and create problems"
+        },
+        {
+          "pt": "Repetir lances",
+          "en": "Repeat moves"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Simplificar ajuda quem está melhor.",
+        "en": "Simplifying helps the side that is better."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "A frase \"estou melhor porque..., portanto...\" serve para quê?",
+        "en": "What is the sentence \"I am better because..., so...\" for?"
+      },
+      "options": [
+        {
+          "pt": "Transformar avaliação em plano",
+          "en": "Turning evaluation into a plan"
+        },
+        {
+          "pt": "Impressionar o adversário",
+          "en": "Impressing your opponent"
+        },
+        {
+          "pt": "Economizar cálculo em posições táticas",
+          "en": "Saving calculation in tactical positions"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Em posição tática, a avaliação só orienta: o cálculo continua obrigatório.",
+        "en": "In tactical positions, evaluation only guides you: calculation is still mandatory."
+      }
+    }
+  ]
+}

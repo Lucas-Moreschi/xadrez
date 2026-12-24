@@ -1,0 +1,208 @@
+{
+  "id": "n3-35-cravada-absoluta-tecnica",
+  "level": 3,
+  "order": 35,
+  "title": {
+    "pt": "Cravadas que viram material",
+    "en": "Turning pins into material"
+  },
+  "summary": {
+    "pt": "Some atacantes, use a casa que a peça cravada finge defender e troque na hora certa.",
+    "en": "Add attackers, use the square the pinned piece pretends to defend, and trade at the right moment."
+  },
+  "minutes": 12,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Uma cravada sozinha não ganha nada. Ela vira material de três jeitos: outro atacante chega antes de outro defensor, você captura numa casa que a peça cravada só parece defender, ou a troca força o rei a largar a peça. Conte atacantes e defensores a cada lance.",
+        "en": "A pin alone wins nothing. It turns into material in three ways: another attacker arrives before another defender, you capture on a square the pinned piece only seems to defend, or a trade forces the king to abandon the piece. Count attackers and defenders at each move."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r4/p7/4b2k/2Rp3p/P2Kp1p1/6P1/2B4P/8 w - - 3 40",
+      "moves": [
+        "Rc6",
+        "Re8",
+        "Ke5",
+        "Kg5",
+        "Rxe6"
+      ],
+      "text": {
+        "pt": "Crave o bispo de e6 no rei de h6 e depois traga o seu rei.",
+        "en": "Pin the e6 bishop to the h6 king, then bring your own king."
+      },
+      "explain": {
+        "pt": "A torre pressionou pela sexta fileira, e o rei branco foi o segundo atacante.",
+        "en": "The rook pressed along the sixth rank, and the white king was the second attacker."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4r1k/p1pp1pRp/1p5q/3P1R1n/4P2Q/8/P5PP/6K1 w - - 0 27",
+      "moves": [
+        "Rxh7+",
+        "Kxh7",
+        "Rxh5",
+        "Qxh5",
+        "Qxh5+"
+      ],
+      "text": {
+        "pt": "Sacrifique para alinhar a dama e o rei pretos.",
+        "en": "Sacrifice to line up the black queen and king."
+      },
+      "explain": {
+        "pt": "Com o rei em h7, a dama de h6 ficou cravada na coluna h.",
+        "en": "With the king on h7, the queen on h6 was pinned on the h-file."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "k3r3/pb1Q3p/1p6/3p4/5qN1/7P/PPP2pP1/R4B1K b - - 7 30",
+      "moves": [
+        "Re1",
+        "Nxf2",
+        "Rxa1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está em h1 e o bispo em f1. Crave.",
+        "en": "You play Black. The white king is on h1 and the bishop on f1. Pin it."
+      },
+      "explain": {
+        "pt": "A torre em e1 cravou o bispo e, do outro lado, já via a torre de a1.",
+        "en": "The rook on e1 pinned the bishop and, on the other side, already saw the a1 rook."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O peão de f2 está cravado no rei de g1 por um bispo. O que isso permite?",
+        "en": "The f2 pawn is pinned to the g1 king by a bishop. What does that allow?"
+      },
+      "options": [
+        {
+          "pt": "Capturar em g3 sem que ele recapture",
+          "en": "Capturing on g3 without it recapturing"
+        },
+        {
+          "pt": "Capturar o rei",
+          "en": "Capturing the king"
+        },
+        {
+          "pt": "Nada, é só um peão",
+          "en": "Nothing, it is just a pawn"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Peão cravado não captura fora da linha da cravada.",
+        "en": "A pinned pawn cannot capture off the line of the pin."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "pin"
+      ],
+      "rating": [
+        1450,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Explore a cravada.",
+        "en": "Exploit the pin."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r3r1k1/pppq1pp1/1b3P2/7p/2B5/P1PP2B1/2P2P1N/R2Q1K2 b - - 0 23",
+      "moves": [
+        "Qh3+",
+        "Kg1",
+        "Qxg3+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O peão de f2 vai parecer defender g3.",
+        "en": "You play Black. The f2 pawn will seem to defend g3."
+      },
+      "explain": {
+        "pt": "O bispo de b6 crava o peão de f2, então a dama capturou em g3 de graça.",
+        "en": "The b6 bishop pins the f2 pawn, so the queen took on g3 for free."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5r2/ppq4k/n2pR2p/2pPbbp1/2P5/B2B3P/P1PQ1PP1/6K1 w - - 2 23",
+      "moves": [
+        "Bxf5+",
+        "Rxf5",
+        "Qd3"
+      ],
+      "text": {
+        "pt": "Force a torre preta para a diagonal do rei.",
+        "en": "Force the black rook onto its king's diagonal."
+      },
+      "explain": {
+        "pt": "Em d3 a dama crava a torre de f5 no rei de h7.",
+        "en": "On d3 the queen pins the f5 rook to the h7 king."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você cravou uma torre com o bispo. O adversário tem um lance para defendê-la com um peão. Você ainda ganha algo?",
+        "en": "You pinned a rook with your bishop. Your opponent has one move to defend it with a pawn. Do you still gain something?"
+      },
+      "options": [
+        {
+          "pt": "Não, está defendida",
+          "en": "No, it is defended"
+        },
+        {
+          "pt": "Só se for xeque",
+          "en": "Only if it is check"
+        },
+        {
+          "pt": "Sim, a qualidade, porque a torre vale mais que o bispo",
+          "en": "Yes, the exchange, because a rook is worth more than a bishop"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Bispo por torre é lucro mesmo com a recaptura.",
+        "en": "Bishop for rook is a profit even after the recapture."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a melhor forma de aumentar a pressão sobre um cavalo cravado?",
+        "en": "What is the best way to increase pressure on a pinned knight?"
+      },
+      "options": [
+        {
+          "pt": "Trocar a peça que crava",
+          "en": "Trade the pinning piece"
+        },
+        {
+          "pt": "Atacá-lo com um peão",
+          "en": "Attack it with a pawn"
+        },
+        {
+          "pt": "Esperar",
+          "en": "Wait"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Ele não pode fugir, e o peão é o atacante mais barato.",
+        "en": "It cannot run, and the pawn is the cheapest attacker."
+      }
+    }
+  ]
+}

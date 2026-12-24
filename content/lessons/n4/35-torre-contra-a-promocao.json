@@ -1,0 +1,215 @@
+{
+  "id": "n4-35-torre-contra-a-promocao",
+  "level": 4,
+  "order": 35,
+  "title": {
+    "pt": "Torre contra promoção: os detalhes",
+    "en": "Rook versus promotion: the details"
+  },
+  "summary": {
+    "pt": "Fechar a coluna, desviar a torre e promover a cavalo: um lance exato decide.",
+    "en": "Closing the file, deflecting the rook and promoting to a knight: one exact move decides."
+  },
+  "minutes": 14,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Quando os dois lados correm, a contagem simples engana. Há três recursos para ganhar o tempo que falta: pôr a sua torre na coluna que a dele precisa, oferecer a torre para tirar a outra da defesa e promover a uma peça que dê xeque. Antes de contar lances, veja se algum deles existe.",
+        "en": "When both sides are racing, simple counting is misleading. There are three resources for gaining the missing tempo: placing your rook on the file theirs needs, offering your rook to pull theirs off defense, and promoting to a piece that gives check. Before counting moves, see whether one of them exists."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7R/4k3/P3p3/5p2/3P2p1/1P1KP3/6rp/8 w - - 0 43",
+      "moves": [
+        "a7",
+        "Ra2",
+        "Rxh2",
+        "Rxh2",
+        "a8=Q"
+      ],
+      "text": {
+        "pt": "A torre preta vai para trás do seu peão. Qual é a resposta?",
+        "en": "The black rook will get behind your pawn. What is the answer?"
+      },
+      "explain": {
+        "pt": "A torre preta deixou a coluna a para recapturar em h2, e o peão promoveu.",
+        "en": "The black rook left the a-file to recapture on h2, and the pawn queened."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p1k2p2/1p3Ppp/3R3P/8/P1P5/KP6/7r w - - 0 42",
+      "moves": [
+        "hxg6",
+        "fxg6",
+        "Rf5",
+        "Rd1",
+        "f7",
+        "gxf5",
+        "f8=Q"
+      ],
+      "text": {
+        "pt": "O peão f quer correr, mas a torre preta pode chegar à coluna. Impeça.",
+        "en": "The f-pawn wants to run, but the black rook can reach the file. Stop it."
+      },
+      "explain": {
+        "pt": "Em f5 a torre tapou a coluna f. Capturá-la não para o peão.",
+        "en": "On f5 the rook closed the f-file. Capturing it does not stop the pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r3/p1P5/8/6R1/1P5p/P4p2/6kP/3K4 b - - 2 38",
+      "moves": [
+        "Kxh2",
+        "Kd2",
+        "f2",
+        "c8=Q",
+        "f1=N+",
+        "Kd3",
+        "Rxc8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. As brancas promovem e atacam a sua torre. Com qual peça você responde?",
+        "en": "You play Black. White promotes and attacks your rook. Which piece do you answer with?"
+      },
+      "explain": {
+        "pt": "O cavalo deu xeque em f1. Com o tempo ganho, a torre capturou a dama nova.",
+        "en": "The knight gave check on f1. With the tempo gained, the rook captured the new queen."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que a promoção a cavalo costuma decidir corridas?",
+        "en": "Why does promoting to a knight often decide races?"
+      },
+      "options": [
+        {
+          "pt": "Porque o cavalo vale mais no final",
+          "en": "Because knights are worth more in endings"
+        },
+        {
+          "pt": "Porque evita o afogamento",
+          "en": "Because it avoids stalemate"
+        },
+        {
+          "pt": "Porque pode dar xeque onde a dama não daria",
+          "en": "Because it can give check where a queen would not"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O valor está no tempo, não na peça.",
+        "en": "The value is in the tempo, not in the piece."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "rookEndgame"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de torre com corrida de peões.",
+        "en": "Rook endings with a pawn race."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/8/5K2/4P3/4kpr1/8/R7 b - - 1 58",
+      "moves": [
+        "f2",
+        "Ra3+",
+        "Kd4",
+        "Rxg3",
+        "f1=Q+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A torre branca vai dar xeque e pegar g3. Conte até o fim.",
+        "en": "You play Black. The white rook will check and take g3. Count to the end."
+      },
+      "explain": {
+        "pt": "O rei saiu para d4, e a dama nasceu com xeque na coluna f.",
+        "en": "The king stepped to d4, and the queen was born with check on the f-file."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r3/p6P/4k2K/1p3pP1/8/1P6/P7/8 w - f6 0 61",
+      "moves": [
+        "g6",
+        "Kf6",
+        "g7",
+        "Re4",
+        "g8=N+",
+        "Kf7",
+        "Nf6",
+        "Kxf6",
+        "h8=Q+"
+      ],
+      "text": {
+        "pt": "A torre preta vai para e4 e ameaça xeque em h4. Prepare a promoção certa.",
+        "en": "The black rook goes to e4 and threatens a check on h4. Prepare the right promotion."
+      },
+      "explain": {
+        "pt": "O cavalo ganhou um tempo com xeque e outro atacando a torre em f6. Depois veio a dama.",
+        "en": "The knight gained one tempo with check and another by hitting the rook from f6. Then came the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5RP1/4p3/p2pP1k1/3P4/1Kpr4/8/1r6 w - - 2 48",
+      "moves": [
+        "Kc2",
+        "Rb8",
+        "Rf8",
+        "Rxf8",
+        "gxf8=Q"
+      ],
+      "text": {
+        "pt": "A torre preta está em b1, e o seu rei escolhe a casa. Qual?",
+        "en": "The black rook is on b1, and your king chooses the square. Which one?"
+      },
+      "explain": {
+        "pt": "De c2 o rei atacou as duas torres. De b8 ela vigiava a promoção, mas a sua torre em f8 fechou a fileira, e o peão promoveu em f8.",
+        "en": "From c2 the king attacked both rooks. From b8 it watched the promotion square, but your rook on f8 closed the rank, and the pawn queened on f8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "A torre defensora está atrás do seu peão passado, a um passo da promoção. O que procurar?",
+        "en": "The defending rook is behind your passed pawn, one step from queening. What do you look for?"
+      },
+      "options": [
+        {
+          "pt": "Um lance que feche a coluna ou desvie a torre",
+          "en": "A move that closes the file or deflects the rook"
+        },
+        {
+          "pt": "A troca de um peão distante",
+          "en": "Trading a distant pawn"
+        },
+        {
+          "pt": "Um lance de espera",
+          "en": "A waiting move"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Fechar e desviar são os dois meios de vencer uma torre atrás do peão.",
+        "en": "Closing and deflecting are the two ways to beat a rook behind the pawn."
+      }
+    }
+  ]
+}

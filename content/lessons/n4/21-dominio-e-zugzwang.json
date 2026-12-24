@@ -1,0 +1,227 @@
+{
+  "id": "n4-21-dominio-e-zugzwang",
+  "level": 4,
+  "order": 21,
+  "title": {
+    "pt": "Domínio e zugzwang com peças",
+    "en": "Domination and zugzwang with pieces"
+  },
+  "summary": {
+    "pt": "Tirar as casas de uma peça vale tanto quanto capturá-la. Cavalos presos, bispos sem lances e reis amarrados.",
+    "en": "Taking away a piece's squares is worth as much as capturing it. Trapped knights, bishops with no moves and tied-up kings."
+  },
+  "minutes": 14,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/n2B4/8/8/8",
+      "squares": [
+        "b2",
+        "b6",
+        "c3",
+        "c5"
+      ],
+      "text": {
+        "pt": "Dominar é controlar todas as saídas de uma peça. Com poucas peças no tabuleiro, isso ganha partidas: uma peça sem lances obriga as outras a mover, e aí aparece o zugzwang. Pergunte sempre: quantos lances seguros a peça dele tem?",
+        "en": "To dominate is to control all of a piece's exits. With few pieces on the board this wins games: a piece without moves forces the others to move, and zugzwang appears. Always ask: how many safe moves does their piece have?"
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5k2/8/K3pp1N/7P/8/8/8 b - - 0 1",
+      "moves": [
+        "f4",
+        "Ka4",
+        "Kg6",
+        "Nf6",
+        "Kxf6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O cavalo está na borda. Quantas saídas ele tem?",
+        "en": "You play Black. The knight is on the edge. How many exits does it have?"
+      },
+      "explain": {
+        "pt": "O peão em f4 e o rei em g6 fecharam tudo.",
+        "en": "The pawn on f4 and the king on g6 closed everything."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/3p4/3Pkbp1/4P1P1/4K3/8 w - - 0 1",
+      "moves": [
+        "gxf4",
+        "g3",
+        "Kf1",
+        "Kf5",
+        "Kg1",
+        "Kg4",
+        "Kg2"
+      ],
+      "text": {
+        "pt": "Tome o bispo e controle o peão passado. Só um caminho do rei serve.",
+        "en": "Take the bishop and control the passed pawn. Only one king route works."
+      },
+      "explain": {
+        "pt": "O rei branco esperou na distância certa e chegou a g2 na hora exata.",
+        "en": "The white king waited at the right distance and reached g2 at the right moment."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/8/4PP1p/4K1p1/1n4P1/7P/8/8 w - - 0 1",
+      "moves": [
+        "Kd6",
+        "Nd3",
+        "f7"
+      ],
+      "text": {
+        "pt": "Dois peões na sexta. O cavalo precisa de tempo: não dê.",
+        "en": "Two pawns on the sixth. The knight needs time: do not give it."
+      },
+      "explain": {
+        "pt": "O rei preto está preso aos peões, e o seu os acompanha.",
+        "en": "The black king is tied to the pawns, and yours escorts them."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/7p/8/nP3k2/P7/3K4/7P/8 w - - 0 1",
+      "moves": [
+        "Kc3",
+        "Nb7",
+        "Kb4",
+        "Ke4",
+        "a5"
+      ],
+      "text": {
+        "pt": "Peões ligados contra cavalo. Avance com o rei junto.",
+        "en": "Connected pawns against a knight. Advance with the king alongside."
+      },
+      "explain": {
+        "pt": "O rei tirou as casas do cavalo antes de os peões andarem.",
+        "en": "The king took the knight's squares before the pawns moved."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5N2/8/6p1/6P1/4k3/1p6/p7/K7 b - - 0 1",
+      "moves": [
+        "Kd3",
+        "Ne6",
+        "Kc3",
+        "Nc5",
+        "b2+",
+        "Kxa2",
+        "Kc2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está preso no canto. Aproxime o seu.",
+        "en": "You play Black. The white king is stuck in the corner. Bring yours closer."
+      },
+      "explain": {
+        "pt": "O seu rei chegou a c2 e o peão b promove.",
+        "en": "Your king reached c2, and the b-pawn promotes."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "zugzwang",
+        "knightEndgame"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Pense no que o adversário será obrigado a fazer.",
+        "en": "Think about what your opponent will be forced to do."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "1k6/8/1PP5/2n5/8/7K/5P2/8 w - - 0 1",
+      "moves": [
+        "f4",
+        "Na4",
+        "b7"
+      ],
+      "text": {
+        "pt": "O cavalo segura os dois peões. Dê a ele um terceiro problema.",
+        "en": "The knight holds both pawns. Give it a third problem."
+      },
+      "explain": {
+        "pt": "O cavalo não consegue estar nos dois lados.",
+        "en": "The knight cannot be on both sides."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6R1/6r1/7k/4p2p/5p1K/5P2/6P1/8 w - - 0 1",
+      "moves": [
+        "Rxg7",
+        "Kxg7",
+        "Kg5",
+        "h4",
+        "Kf5"
+      ],
+      "text": {
+        "pt": "Troque e aproveite o zugzwang.",
+        "en": "Trade and use the zugzwang."
+      },
+      "explain": {
+        "pt": "No final de peões, o seu rei é o ativo.",
+        "en": "In the pawn ending, your king is the active one."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/2kp2p1/5p2/1pK2PP1/1P6/8/8 w - - 0 1",
+      "moves": [
+        "g5",
+        "d5+",
+        "Kxb4",
+        "d4",
+        "Kc4"
+      ],
+      "text": {
+        "pt": "Feche a ala do rei e faça o rei preto escolher.",
+        "en": "Close the kingside and make the black king choose."
+      },
+      "explain": {
+        "pt": "O seu rei tomou b4 e ainda alcança o peão d.",
+        "en": "Your king took b4 and still catches the d-pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Uma peça adversária está sem lances seguros. Qual é o próximo passo?",
+        "en": "An enemy piece has no safe moves. What is the next step?"
+      },
+      "options": [
+        {
+          "pt": "Capturá-la imediatamente, a qualquer preço",
+          "en": "Capture it immediately, at any price"
+        },
+        {
+          "pt": "Dar xeques",
+          "en": "Give checks"
+        },
+        {
+          "pt": "Tirar os lances das outras, até ele ter que mover",
+          "en": "Take moves away from the others, until they must move"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Quando só restam lances ruins, a posição cai sozinha.",
+        "en": "When only bad moves remain, the position falls by itself."
+      }
+    }
+  ]
+}

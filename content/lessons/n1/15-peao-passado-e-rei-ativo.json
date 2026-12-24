@@ -1,0 +1,278 @@
+{
+  "id": "n1-15-peao-passado-e-rei-ativo",
+  "level": 1,
+  "order": 15,
+  "title": { "pt": "Peão passado e rei ativo", "en": "Passed pawn and active king" },
+  "summary": {
+    "pt": "No final, o peão passado deve avançar, o peão passado distante serve de isca e o rei vira peça de ataque.",
+    "en": "In the endgame, the passed pawn must advance, the outside passed pawn works as a decoy and the king becomes an attacking piece."
+  },
+  "minutes": 14,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/5ppp/8/4p3/P3P3/8/6PP/8",
+      "arrows": ["a4a8"],
+      "squares": ["a4"],
+      "text": {
+        "pt": "Peão passado é um peão que não tem nenhum peão adversário pela frente: nem na própria coluna, nem nas duas colunas vizinhas. Nenhum peão pode bloqueá-lo ou capturá-lo. Aqui o peão de a4 é passado. O peão de e4 não é, porque o peão preto de e5 está na frente dele. No final, com poucas peças, um peão passado é um candidato a dama.",
+        "en": "A passed pawn is a pawn with no enemy pawn ahead of it: not on its own file and not on the two neighbouring files. No pawn can block it or capture it. Here the pawn on a4 is passed. The pawn on e4 is not, because the black pawn on e5 stands in front of it. In the endgame, with few pieces left, a passed pawn is a candidate queen."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/pp3p2/8/3p4/3P3P/8/PP4P1/8",
+      "answer": ["h4"],
+      "text": {
+        "pt": "Toque no peão passado das brancas.",
+        "en": "Tap White's passed pawn."
+      },
+      "explain": {
+        "pt": "O peão de h4 não tem peão preto na coluna h nem na coluna g. O peão de d4 está travado pelo de d5, e os peões de a2 e b2 têm peões pretos pela frente.",
+        "en": "The pawn on h4 has no black pawn on the h-file or the g-file. The pawn on d4 is blocked by the one on d5, and the pawns on a2 and b2 have black pawns ahead of them."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/2p5/8/3P4/8/8/8",
+      "squares": ["d5"],
+      "text": {
+        "pt": "O peão branco de d4 não tem ninguém na frente dele na coluna d. Ele é um peão passado?",
+        "en": "The white pawn on d4 has nobody in front of it on the d-file. Is it a passed pawn?"
+      },
+      "options": [
+        { "pt": "Sim, a coluna d está livre", "en": "Yes, the d-file is clear" },
+        { "pt": "Não, o peão preto de c6 vigia a casa d5", "en": "No, the black pawn on c6 guards the d5 square" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Um peão adversário numa coluna vizinha, mais à frente, pode capturar o seu peão quando ele passar. Olhe sempre três colunas: a do peão e as duas ao lado.",
+        "en": "An enemy pawn on a neighbouring file, further ahead, can capture your pawn as it goes by. Always look at three files: the pawn's own and the two beside it."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "A regra prática é: peão passado deve avançar. Cada passo obriga uma peça adversária a largar o que estava fazendo para vigiá-lo. Só confira antes se o avanço é seguro, isto é, se o peão não vai ser capturado de graça na casa seguinte.",
+        "en": "The rule of thumb is: passed pawns must be pushed. Each step forces an enemy piece to drop what it was doing in order to watch it. Just check first that the advance is safe, that is, that the pawn will not be captured for free on the next square."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/6pp/4k3/P7/8/8/6P1/6K1 w - - 0 1",
+      "solutions": ["a6"],
+      "text": {
+        "pt": "Você tem um peão a menos, mas o seu peão de a5 é passado e o rei preto está longe. Ache o único lance que ganha.",
+        "en": "You are a pawn down, but your a5 pawn is passed and the black king is far away. Find the only move that wins."
+      },
+      "hint": {
+        "pt": "O rei preto está fora do quadrado do peão, mas a um passo de entrar.",
+        "en": "The black king is outside the pawn's square, but one step from getting in."
+      },
+      "wrong": {
+        "Kf2": {
+          "pt": "Lento demais. O rei preto vai para d6, entra no quadrado e captura o peão.",
+          "en": "Too slow. The black king goes to d6, steps into the square and captures the pawn."
+        }
+      },
+      "explain": {
+        "pt": "O peão avança e o rei preto não chega mais. Um lance de espera, e o rei entrava no quadrado. Peão passado que pode correr, corre.",
+        "en": "The pawn advances and the black king can no longer catch it. One waiting move, and the king would step into the square. A passed pawn that can run, runs."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/ppp5/8/PPP5/8/6k1/8/6K1 w - - 0 1",
+      "moves": ["b6", "axb6", "c6", "bxc6", "a6"],
+      "text": {
+        "pt": "Se não existe peão passado, às vezes dá para criar um. Três peões contra três, frente a frente. Avance o do meio. Quando ele for capturado, avance o peão do lado oposto ao do peão que capturou. No fim, um peão seu passa.",
+        "en": "If there is no passed pawn, sometimes you can create one. Three pawns against three, face to face. Advance the middle one. When it gets captured, advance the pawn on the opposite side from the pawn that captured. In the end, one of your pawns gets through."
+      },
+      "hint": {
+        "pt": "Peão do meio para b6. Depois da captura com o peão da torre, avance o peão de c5. Por último, o peão de a5.",
+        "en": "Middle pawn to b6. After the capture with the rook pawn, advance the c5 pawn. Last, the a5 pawn."
+      },
+      "explain": {
+        "pt": "Você entregou dois peões e ficou com um passado, que ninguém alcança. Dois peões por uma dama é um ótimo negócio. Se as pretas capturassem com o peão de c7, o truque seria o mesmo, do outro lado.",
+        "en": "You gave up two pawns and were left with a passed one that nobody can catch. Two pawns for a queen is a great deal. If Black had captured with the c7 pawn, the trick would be the same, on the other side."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/k5pp/P7/1K4PP/8/8/8 w - - 0 1",
+      "arrows": ["b4c5", "c5d6", "d6e6", "e6f6"],
+      "squares": ["a5"],
+      "text": {
+        "pt": "O peão passado distante é o que fica longe dos outros peões. Aqui o rei preto bloqueia o peão de a5, e esse peão sozinho não ganha. Mas ele serve de isca. Para capturá-lo, o rei preto precisa ir até a borda. Enquanto isso, o rei branco atravessa o tabuleiro e captura os peões do outro lado.",
+        "en": "The outside passed pawn is the one far away from the other pawns. Here the black king blocks the a5 pawn, and that pawn alone does not win. But it works as a decoy. To capture it, the black king has to go to the edge. Meanwhile, the white king crosses the board and captures the pawns on the other side."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/k5pp/P7/1K4PP/8/8/8 w - - 0 1",
+      "text": {
+        "pt": "Qual é o plano que ganha para as brancas?",
+        "en": "What is White's winning plan?"
+      },
+      "options": [
+        { "pt": "Ficar com o rei ao lado do peão de a5 até ele promover", "en": "Keep the king beside the a5 pawn until it promotes" },
+        { "pt": "Trocar todos os peões da ala do rei e depois promover o peão de a5", "en": "Trade all the kingside pawns and then promote the a5 pawn" },
+        { "pt": "Largar o peão de a5 e levar o rei até os peões pretos de g6 e h6", "en": "Abandon the a5 pawn and take the king to the black pawns on g6 and h6" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O peão da torre sozinho não ganha: o rei preto fica no canto. A vitória está do outro lado. O rei preto gasta lances para capturar a isca e chega atrasado para defender os peões dele.",
+        "en": "The rook pawn alone does not win: the black king sits in the corner. The win is on the other side. The black king spends moves capturing the decoy and arrives too late to defend its pawns."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/8/k5pp/P7/1K4PP/8/8/8 w - - 0 1",
+      "goal": "promote",
+      "text": {
+        "pt": "Ganhe do computador. Deixe o peão de a5 como isca, leve o rei até os peões pretos, capture-os e promova um dos seus.",
+        "en": "Beat the computer. Leave the a5 pawn as a decoy, take the king to the black pawns, capture them and promote one of yours."
+      },
+      "explain": {
+        "pt": "A isca custou um peão e rendeu dois, mais uma dama. Sempre que tiver um peão passado longe dos outros, pense nele como isca.",
+        "en": "The decoy cost one pawn and brought in two, plus a queen. Whenever you have a passed pawn far from the others, think of it as a decoy."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/8/pp4pp/3K4/PP4PP/8/8/8 w - - 0 1",
+      "arrows": ["d5c6", "c6b6"],
+      "text": {
+        "pt": "No meio-jogo o rei se esconde. No final, sem damas no tabuleiro, ninguém mais dá mate nele, e ele vira uma peça de ataque. Aqui o material é igual, mas as brancas ganham. O rei branco está no centro e vai capturar os peões da ala da dama. O rei preto, parado na última fileira, não defende nada.",
+        "en": "In the middlegame the king hides. In the endgame, with no queens on the board, nobody is going to mate it, and it becomes an attacking piece. Here material is level, but White wins. The white king is in the centre and will capture the queenside pawns. The black king, sitting on the back rank, defends nothing."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/ppp2ppp/8/8/8/8/PPP2PPP/6K1 w - - 0 1",
+      "text": {
+        "pt": "As últimas peças foram trocadas e só sobraram reis e peões. O que as brancas devem fazer primeiro?",
+        "en": "The last pieces have been traded and only kings and pawns are left. What should White do first?"
+      },
+      "options": [
+        { "pt": "Trazer o rei para o centro, por f1 e e2", "en": "Bring the king to the centre, via f1 and e2" },
+        { "pt": "Deixar o rei em g1, onde está seguro, e avançar o peão da torre", "en": "Leave the king on g1, where it is safe, and push the rook pawn" },
+        { "pt": "Levar o rei para o canto, em h1", "en": "Take the king to the corner, on h1" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O rei que chega primeiro ao centro manda no final. De lá ele ataca os peões adversários e protege os seus. Assim que as damas saírem do tabuleiro, ponha o rei para andar.",
+        "en": "The king that reaches the centre first runs the endgame. From there it attacks the enemy pawns and protects its own. As soon as the queens leave the board, get the king moving."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["pawnEndgame"],
+      "rating": [600, 1100],
+      "count": 5,
+      "text": {
+        "pt": "Cinco finais de peões. Procure o peão passado, conte quem chega primeiro e use o rei.",
+        "en": "Five pawn endgames. Look for the passed pawn, count who gets there first and use the king."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "8/6pp/4p3/2P5/4P3/8/7P/8",
+      "answer": ["c5"],
+      "text": {
+        "pt": "Toque no peão passado das brancas.",
+        "en": "Tap White's passed pawn."
+      },
+      "explain": {
+        "pt": "O peão de c5 não tem peão preto nas colunas b, c e d. O de e4 está travado pelo de e6, e o de h2 tem os peões de g7 e h7 pela frente.",
+        "en": "The pawn on c5 has no black pawn on the b-, c- and d-files. The one on e4 is blocked by the pawn on e6, and the one on h2 has the pawns on g7 and h7 ahead of it."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/pp6/3k4/7P/8/8/P7/1K6 w - - 0 1",
+      "solutions": ["h6"],
+      "text": {
+        "pt": "Ache o único lance que ganha.",
+        "en": "Find the only move that wins."
+      },
+      "explain": {
+        "pt": "O rei preto estava a um lance de entrar no quadrado do peão. Avançando já, o peão passado chega à promoção.",
+        "en": "The black king was one move from stepping into the pawn's square. By advancing now, the passed pawn reaches promotion."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5ppp/8/5PPP/8/1k6/8/1K6 w - - 0 1",
+      "moves": ["g6", "hxg6", "f6", "gxf6", "h6"],
+      "text": {
+        "pt": "Três peões contra três. Crie um peão passado.",
+        "en": "Three pawns against three. Create a passed pawn."
+      },
+      "hint": {
+        "pt": "Comece pelo peão do meio.",
+        "en": "Start with the middle pawn."
+      },
+      "explain": {
+        "pt": "Dois peões entregues, e o terceiro passa sem ninguém para detê-lo.",
+        "en": "Two pawns given up, and the third gets through with nobody to stop it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/1k3ppp/8/1P6/8/4K3/5PPP/8 w - - 0 1",
+      "arrows": ["b7b6", "b6b5"],
+      "text": {
+        "pt": "O rei preto vai buscar o seu peão de b5. Para que serve esse peão?",
+        "en": "The black king is going after your b5 pawn. What is that pawn for?"
+      },
+      "options": [
+        { "pt": "Para nada, ele já está perdido", "en": "For nothing, it is already lost" },
+        { "pt": "Para afastar o rei preto enquanto o seu rei captura os peões da ala do rei", "en": "To lure the black king away while your king captures the kingside pawns" },
+        { "pt": "Para promover: o rei branco deve ir defendê-lo e esquecer o outro lado", "en": "To promote: the white king should go and defend it and forget the other side" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "É o peão passado distante, a isca. Cada lance que o rei preto gasta com ele é um lance a mais para o seu rei do outro lado.",
+        "en": "It is the outside passed pawn, the decoy. Every move the black king spends on it is one more move for your king on the other side."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/4p3/8/5P2/8/8",
+      "text": {
+        "pt": "O peão branco de f3 é passado?",
+        "en": "Is the white pawn on f3 passed?"
+      },
+      "options": [
+        { "pt": "Sim, não há peão preto na coluna f", "en": "Yes, there is no black pawn on the f-file" },
+        { "pt": "Não, o peão preto de e5 está numa coluna vizinha, mais à frente", "en": "No, the black pawn on e5 is on a neighbouring file, further ahead" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Quando o peão chegar a f4, o peão de e5 pode capturá-lo. Para ser passado, as três colunas precisam estar livres de peões adversários à frente.",
+        "en": "When the pawn reaches f4, the pawn on e5 can capture it. To be passed, all three files must be free of enemy pawns ahead."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As damas foram trocadas e o final começou. Onde o seu rei deve ficar?",
+        "en": "The queens have been traded and the endgame has begun. Where should your king be?"
+      },
+      "options": [
+        { "pt": "Atrás dos peões do roque, como no meio-jogo", "en": "Behind the castled pawns, as in the middlegame" },
+        { "pt": "No canto, o mais longe possível das peças adversárias", "en": "In the corner, as far as possible from the enemy pieces" },
+        { "pt": "A caminho do centro, pronto para atacar peões e apoiar os seus", "en": "On its way to the centre, ready to attack pawns and support its own" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "No final o rei é uma peça de luta. Rei ativo no centro costuma valer mais do que um peão.",
+        "en": "In the endgame the king is a fighting piece. An active king in the centre is often worth more than a pawn."
+      }
+    }
+  ]
+}

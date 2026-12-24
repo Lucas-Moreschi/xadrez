@@ -1,0 +1,277 @@
+{
+  "id": "n0-13-valor-das-pecas",
+  "level": 0,
+  "order": 13,
+  "title": { "pt": "O valor das peças", "en": "The value of the pieces" },
+  "summary": {
+    "pt": "Peão 1, cavalo 3, bispo 3, torre 5, dama 9. Com esses números você sabe se uma troca é boa e quem está na frente.",
+    "en": "Pawn 1, knight 3, bishop 3, rook 5, queen 9. With these numbers you know if a trade is good and who is ahead."
+  },
+  "minutes": 9,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/8/8/8/PNBRQK2",
+      "text": {
+        "pt": "Cada peça tem um valor em pontos, e a medida é o peão. Peão vale 1. Cavalo vale 3. Bispo vale 3. Torre vale 5. Dama vale 9. O rei não tem preço: quem leva mate perde a partida, então ele nunca entra na conta. Esses pontos não aparecem no placar. Eles servem para você decidir o que capturar e o que trocar.",
+        "en": "Every piece has a value in points, measured in pawns. A pawn is worth 1. A knight is worth 3. A bishop is worth 3. A rook is worth 5. A queen is worth 9. The king has no price: if it is checkmated you lose the game, so it is never counted. These points are not a score. They help you decide what to capture and what to trade."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/2b2n2/8/8/8/5PPP/3R2K1 w - - 0 1",
+      "text": {
+        "pt": "As brancas têm uma torre. As pretas têm um bispo e um cavalo. Os peões são iguais. Quem tem mais pontos?",
+        "en": "White has a rook. Black has a bishop and a knight. The pawns are equal. Who has more points?"
+      },
+      "options": [
+        { "pt": "As brancas", "en": "White" },
+        { "pt": "As pretas", "en": "Black" },
+        { "pt": "Está igual", "en": "It is equal" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre vale 5. Bispo mais cavalo valem 3 + 3 = 6. As pretas têm um ponto a mais.",
+        "en": "The rook is worth 5. Bishop plus knight are worth 3 + 3 = 6. Black is one point ahead."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/5pp1/5r1p/8/4N3/7P/5PP1/6K1 w - - 0 1",
+      "arrows": ["e4f6", "g7f6"],
+      "text": {
+        "pt": "Troca é quando você captura uma peça e o adversário captura a sua de volta. Para saber se a troca é boa, compare o que você ganha com o que você perde. Aqui o cavalo captura a torre e o peão de g7 captura o cavalo. Você ganhou 5 e perdeu 3. Ficou com 2 pontos de lucro: troca boa.",
+        "en": "A trade is when you capture a piece and your opponent captures yours back. To know if a trade is good, compare what you win with what you lose. Here the knight captures the rook and the g7 pawn captures the knight. You won 5 and lost 3. That is a profit of 2 points: a good trade."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r5k1/5ppp/8/8/8/5B2/5PPP/6K1 w - - 0 1",
+      "solutions": ["Bxa8"],
+      "text": {
+        "pt": "Uma peça preta pode ser capturada sem que ninguém capture de volta. Ganhe material. Material é o conjunto das peças de cada lado.",
+        "en": "One black piece can be captured and nobody can capture back. Win material. Material means the pieces each side has."
+      },
+      "hint": {
+        "pt": "Siga a diagonal do bispo até o canto.",
+        "en": "Follow the bishop's diagonal to the corner."
+      },
+      "explain": {
+        "pt": "A torre de a8 não tinha defesa. Você ganhou 5 pontos de graça.",
+        "en": "The rook on a8 had no defender. You won 5 points for free."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/pp3pp1/3p1r1p/2b5/4N3/7P/PPP2PP1/R5K1 w - - 0 1",
+      "solutions": ["Nxf6+"],
+      "text": {
+        "pt": "O cavalo pode capturar o bispo ou a torre. As duas peças estão defendidas por peões, então o cavalo será capturado de volta. Qual captura dá lucro?",
+        "en": "The knight can capture the bishop or the rook. Both are defended by pawns, so the knight will be captured back. Which capture makes a profit?"
+      },
+      "hint": {
+        "pt": "Você vai perder o cavalo, que vale 3. Capture a peça que vale mais que 3.",
+        "en": "You will lose the knight, worth 3. Capture the piece that is worth more than 3."
+      },
+      "wrong": {
+        "Nxc5": {
+          "pt": "Cavalo por bispo é 3 por 3, uma troca igual. Há uma captura que dá lucro.",
+          "en": "Knight for bishop is 3 for 3, an equal trade. There is a capture that makes a profit."
+        }
+      },
+      "explain": {
+        "pt": "Torre por cavalo: você ganha 5 e perde 3. Capturar o bispo seria 3 por 3, sem lucro.",
+        "en": "Rook for knight: you win 5 and lose 3. Capturing the bishop would be 3 for 3, no profit."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/4p3/3p4/8/8/3Q1PPP/6K1 w - - 0 1",
+      "arrows": ["d2d5", "e6d5"],
+      "text": {
+        "pt": "A dama branca pode capturar o peão de d5 com [Qxd5]. É uma boa ideia?",
+        "en": "The white queen can capture the pawn on d5 with [Qxd5]. Is it a good idea?"
+      },
+      "options": [
+        { "pt": "Sim, ganha um peão", "en": "Yes, it wins a pawn" },
+        { "pt": "Não, o peão de e6 captura a dama", "en": "No, the e6 pawn captures the queen" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O peão de d5 está defendido pelo peão de e6. Você ganharia 1 ponto e perderia 9. Antes de capturar, veja sempre se a peça está defendida.",
+        "en": "The d5 pawn is defended by the e6 pawn. You would win 1 point and lose 9. Before you capture, always check whether the piece is defended."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r4rk1/5ppp/2n1b3/8/8/8/3Q1PPP/3R2K1 w - - 0 1",
+      "text": {
+        "pt": "Contar material é somar os pontos de cada lado. Quem tem mais está na frente, ou em vantagem material. Faça essa conta várias vezes durante a partida. Um jeito rápido: risque o que é igual dos dois lados e compare só o que sobra. Aqui os três peões e uma torre de cada lado se cancelam.",
+        "en": "Counting material means adding up each side's points. Whoever has more is ahead, or up material. Do this count many times during a game. A quick way: cross off what is the same on both sides and compare only what is left. Here three pawns and one rook on each side cancel out."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r4rk1/5ppp/2n1b3/8/8/8/3Q1PPP/3R2K1 w - - 0 1",
+      "text": {
+        "pt": "Conte o material. Quem está na frente?",
+        "en": "Count the material. Who is ahead?"
+      },
+      "options": [
+        { "pt": "As brancas, por 2 pontos", "en": "White, by 2 points" },
+        { "pt": "Está igual", "en": "It is equal" },
+        { "pt": "As pretas, por 2 pontos", "en": "Black, by 2 points" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Depois de cancelar peões e uma torre, sobra a dama branca, 9, contra torre, bispo e cavalo, 5 + 3 + 3 = 11. No total: 17 a 19.",
+        "en": "After cancelling the pawns and one rook, the white queen, 9, is left against rook, bishop and knight, 5 + 3 + 3 = 11. In total: 17 to 19."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2r3k1/1p3ppp/2n5/8/8/4B3/5PPP/2R3K1 w - - 0 1",
+      "arrows": ["c1c6", "b7c6"],
+      "text": {
+        "pt": "A torre branca pode capturar o cavalo com [Rxc6]. O cavalo está defendido pelo peão de b7 e pela torre de c8. Vale a pena?",
+        "en": "The white rook can capture the knight with [Rxc6]. The knight is defended by the b7 pawn and the c8 rook. Is it worth it?"
+      },
+      "options": [
+        { "pt": "Sim, cavalo e torre valem o mesmo", "en": "Yes, a knight and a rook are worth the same" },
+        { "pt": "Não, você entrega 5 pontos para ganhar 3", "en": "No, you give up 5 points to win 3" },
+        { "pt": "Sim, toda captura é boa", "en": "Yes, every capture is good" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "As pretas capturam a torre de volta. Você perde 2 pontos na troca. Capturar com uma peça mais cara só é bom quando a peça capturada não tem defesa.",
+        "en": "Black captures the rook back. You lose 2 points on the trade. Capturing with a more expensive piece is only good when the captured piece has no defender."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem uma torre a mais. O adversário oferece trocar as damas, 9 por 9. O que fazer?",
+        "en": "You are a rook up. Your opponent offers to trade queens, 9 for 9. What should you do?"
+      },
+      "options": [
+        { "pt": "Aceitar: com menos peças, a torre a mais pesa mais", "en": "Accept: with fewer pieces, the extra rook counts for more" },
+        { "pt": "Recusar: quem está na frente nunca troca", "en": "Refuse: the side that is ahead never trades" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Troca igual ajuda quem está na frente. Sem as damas, o adversário tem menos chances de atacar e a sua vantagem decide a partida.",
+        "en": "An equal trade helps the side that is ahead. Without queens, your opponent has fewer chances to attack and your advantage decides the game."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que vale mais: uma dama ou duas torres?",
+        "en": "Which is worth more: a queen or two rooks?"
+      },
+      "options": [
+        { "pt": "A dama", "en": "The queen" },
+        { "pt": "As duas torres", "en": "The two rooks" },
+        { "pt": "Valem o mesmo", "en": "They are worth the same" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Dama 9, duas torres 5 + 5 = 10.",
+        "en": "Queen 9, two rooks 5 + 5 = 10."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/2q1ppp1/5n1p/8/8/5B2/4PPPP/R4RK1 w - - 0 1",
+      "text": {
+        "pt": "Conte o material. Quem está na frente?",
+        "en": "Count the material. Who is ahead?"
+      },
+      "options": [
+        { "pt": "As brancas, por 1 ponto", "en": "White, by 1 point" },
+        { "pt": "As pretas, por 1 ponto", "en": "Black, by 1 point" },
+        { "pt": "Está igual", "en": "It is equal" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Os peões se cancelam. Brancas: 5 + 5 + 3 = 13. Pretas: 9 + 3 = 12.",
+        "en": "The pawns cancel out. White: 5 + 5 + 3 = 13. Black: 9 + 3 = 12."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r2r2k1/5ppp/8/8/1b6/7P/5PP1/1Q4K1 w - - 0 1",
+      "solutions": ["Qxb4"],
+      "text": {
+        "pt": "A dama branca tem duas capturas. Faça a que ganha material.",
+        "en": "The white queen has two captures. Play the one that wins material."
+      },
+      "wrong": {
+        "Qxh7+": {
+          "pt": "O rei captura a dama. Você trocaria 9 pontos por 1.",
+          "en": "The king captures the queen. You would trade 9 points for 1."
+        }
+      },
+      "explain": {
+        "pt": "O bispo de b4 não tinha defesa: 3 pontos de graça. O peão de h7 estava defendido pelo rei.",
+        "en": "The bishop on b4 had no defender: 3 points for free. The h7 pawn was defended by the king."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "6k1/5ppp/3p4/2n1r3/3P4/8/5PPP/3R2K1 w - - 0 1",
+      "solutions": ["dxe5"],
+      "text": {
+        "pt": "O seu peão de d4 pode capturar o cavalo ou a torre. Escolha a melhor captura.",
+        "en": "Your pawn on d4 can capture the knight or the rook. Choose the better capture."
+      },
+      "explain": {
+        "pt": "A torre vale 5 e o cavalo vale 3. Com o peão, que vale 1, qualquer uma dá lucro, mas a torre dá mais.",
+        "en": "The rook is worth 5 and the knight 3. With a pawn, worth 1, either one makes a profit, but the rook makes more."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/4p3/3b4/8/8/5PPP/3R2K1 w - - 0 1",
+      "arrows": ["d1d5", "e6d5"],
+      "text": {
+        "pt": "As brancas devem jogar [Rxd5]?",
+        "en": "Should White play [Rxd5]?"
+      },
+      "options": [
+        { "pt": "Sim, ganha um bispo", "en": "Yes, it wins a bishop" },
+        { "pt": "Não, o peão captura de volta: 5 por 3", "en": "No, the pawn captures back: 5 for 3" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você entrega um bispo e ganha um cavalo. Como ficou a conta?",
+        "en": "You give up a bishop and win a knight. How does the count stand?"
+      },
+      "options": [
+        { "pt": "Você ganhou 2 pontos", "en": "You won 2 points" },
+        { "pt": "Você perdeu 2 pontos", "en": "You lost 2 points" },
+        { "pt": "Ninguém ganhou: 3 por 3", "en": "Nobody won: 3 for 3" }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que o rei não tem um valor em pontos?",
+        "en": "Why does the king have no point value?"
+      },
+      "options": [
+        { "pt": "Porque ele é a peça mais fraca", "en": "Because it is the weakest piece" },
+        { "pt": "Porque ele nunca é trocado: se leva mate, a partida acaba", "en": "Because it is never traded: if it is checkmated, the game is over" },
+        { "pt": "Porque ele vale o mesmo que um peão", "en": "Because it is worth the same as a pawn" }
+      ],
+      "answer": 1
+    }
+  ]
+}

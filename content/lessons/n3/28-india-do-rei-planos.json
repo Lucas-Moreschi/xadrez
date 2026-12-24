@@ -1,0 +1,269 @@
+{
+  "id": "n3-28-india-do-rei-planos",
+  "level": 3,
+  "order": 28,
+  "title": {
+    "pt": "Índia do Rei: a corrida",
+    "en": "The King's Indian: the race"
+  },
+  "summary": {
+    "pt": "As pretas cedem o centro, fecham a posição e atacam o rei. As brancas invadem pela ala da dama.",
+    "en": "Black gives up the center, closes the position and attacks the king. White breaks through on the queenside."
+  },
+  "minutes": 12,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "Nf6",
+        "c4",
+        "g6",
+        "Nc3",
+        "Bg7",
+        "e4",
+        "d6",
+        "Nf3",
+        "O-O",
+        "Be2",
+        "e5",
+        "O-O",
+        "Nc6",
+        "d5",
+        "Ne7"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Monte a Índia do Rei até a posição principal.",
+        "en": "You play Black. Set up the King's Indian up to the main position."
+      },
+      "explain": {
+        "pt": "As brancas ficaram com o centro, e as pretas com um rei seguro e um plano claro.",
+        "en": "White got the center, and Black got a safe king and a clear plan."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1",
+      "arrows": [
+        "c4c5",
+        "f7f5"
+      ],
+      "text": {
+        "pt": "Centro fechado, cadeias de peões opostas. A branca aponta para a ala da dama: o plano é c5 e entrada pela coluna c. A preta aponta para a ala do rei: o plano é f5, f4, g5 e ataque. Quem chegar primeiro ganha.",
+        "en": "A closed center with opposing pawn chains. White's points to the queenside: the plan is c5 and an entry on the c-file. Black's points to the kingside: the plan is f5, f4, g5 and an attack. Whoever arrives first wins."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N5/PP2BPPP/R1BQNRK1 b - - 0 1",
+      "moves": [
+        "Nd7",
+        "Be3",
+        "f5",
+        "f3",
+        "f4",
+        "Bf2",
+        "g5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Comece o ataque: libere o peão f e avance.",
+        "en": "You play Black. Start the attack: free the f-pawn and push."
+      },
+      "explain": {
+        "pt": "Os peões ganham espaço e tempo contra o bispo. Depois entram o cavalo por g6 e a torre por f6.",
+        "en": "The pawns gain space and hit the bishop. Next come the knight via g6 and the rook via f6."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1b2rk1/pppnn1bp/3p4/3Pp1p1/2P1Pp2/2N2P2/PP2BBPP/R2QNRK1 w - - 0 13",
+      "text": {
+        "pt": "É a vez das brancas. Qual é o plano natural?",
+        "en": "It is White's move. What is the natural plan?"
+      },
+      "options": [
+        {
+          "pt": "Defender o rei com todas as peças",
+          "en": "Defend the king with every piece"
+        },
+        {
+          "pt": "Preparar e jogar c5 na ala da dama",
+          "en": "Prepare and play c5 on the queenside"
+        },
+        {
+          "pt": "Rocar de novo",
+          "en": "Castle again"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Só defender perde devagar. O contrajogo em c5 obriga as pretas a olhar para trás.",
+        "en": "Pure defense loses slowly. Counterplay with c5 forces Black to look back."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbr2k1/ppp2pbp/5np1/4N3/2P1P3/2N5/PP2BPPP/R1B1K2R b KQ - 0 1",
+      "moves": [
+        "Nxe4",
+        "Nxe4",
+        "Bxe5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. As brancas trocaram as damas e tomaram o peão de e5. Foi um erro?",
+        "en": "You play Black. White traded queens and took the e5 pawn. Was it a mistake?"
+      },
+      "explain": {
+        "pt": "O peão de e5 não se ganha assim: o bispo de g7 está por trás dele, e o peão de e4 cai.",
+        "en": "The e5 pawn cannot be won like that: the g7 bishop stands behind it, and the e4 pawn falls."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual peça preta é a alma da Índia do Rei, mesmo parecendo fechada?",
+        "en": "Which Black piece is the soul of the King's Indian, even when it looks shut in?"
+      },
+      "options": [
+        {
+          "pt": "O bispo de g7",
+          "en": "The g7 bishop"
+        },
+        {
+          "pt": "A torre de a8",
+          "en": "The a8 rook"
+        },
+        {
+          "pt": "O cavalo de b8",
+          "en": "The b8 knight"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Quando a grande diagonal abre, ele costuma decidir.",
+        "en": "When the long diagonal opens, it often decides the game."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "kingsideAttack"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Ataques na ala do rei, o assunto preferido desta abertura.",
+        "en": "Kingside attacks, this opening's favorite subject."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Com o centro fechado por d5 e e5, onde as pretas atacam?",
+        "en": "With the center closed by d5 and e5, where does Black attack?"
+      },
+      "options": [
+        {
+          "pt": "Na ala da dama",
+          "en": "On the queenside"
+        },
+        {
+          "pt": "Na ala do rei, com f5",
+          "en": "On the kingside, with f5"
+        },
+        {
+          "pt": "No centro",
+          "en": "In the center"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A cadeia preta aponta para lá.",
+        "en": "Black's chain points there."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Antes de jogar f5, o que as pretas costumam fazer?",
+        "en": "What does Black usually do before playing f5?"
+      },
+      "options": [
+        {
+          "pt": "Tirar o cavalo de f6",
+          "en": "Move the knight from f6"
+        },
+        {
+          "pt": "Trocar as damas",
+          "en": "Trade queens"
+        },
+        {
+          "pt": "Jogar a5 e a4",
+          "en": "Play a5 and a4"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O cavalo bloqueia o próprio peão.",
+        "en": "The knight blocks its own pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+      "moves": [
+        "Nf6",
+        "c4",
+        "g6",
+        "Nc3",
+        "Bg7",
+        "e4",
+        "d6"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. Jogue os quatro primeiros lances das pretas.",
+        "en": "You play Black. Play Black's first four moves."
+      },
+      "explain": {
+        "pt": "d6 vem antes do roque para impedir e5.",
+        "en": "d6 comes before castling to stop e5."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o perigo da estratégia preta?",
+        "en": "What is the danger of Black's strategy?"
+      },
+      "options": [
+        {
+          "pt": "Se o ataque não chegar, as brancas ganham na ala da dama",
+          "en": "If the attack does not arrive, White wins on the queenside"
+        },
+        {
+          "pt": "O rei preto fica no centro",
+          "en": "The black king stays in the center"
+        },
+        {
+          "pt": "As pretas ficam sem bispos",
+          "en": "Black runs out of bishops"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "É uma aposta clara: por isso cada tempo conta.",
+        "en": "It is a clear bet: that is why every tempo counts."
+      }
+    }
+  ]
+}

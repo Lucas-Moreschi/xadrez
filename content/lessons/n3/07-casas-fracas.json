@@ -1,0 +1,249 @@
+{
+  "id": "n3-07-casas-fracas",
+  "level": 3,
+  "order": 7,
+  "title": { "pt": "Casas fracas", "en": "Weak squares" },
+  "summary": {
+    "pt": "Um buraco é uma casa que os peões não defendem mais. Aprenda a reconhecê-lo, a ocupá-lo com um cavalo e a explorar um complexo de casas de uma cor.",
+    "en": "A hole is a square that pawns can no longer defend. Learn to spot it, to occupy it with a knight and to exploit a complex of squares of one colour."
+  },
+  "minutes": 13,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqk2r/pp4pp/2pbpn2/3p1p2/2PP4/5NP1/PP2PPBP/RNBQ1RK1 w kq - 2 7",
+      "squares": ["e5"],
+      "text": {
+        "pt": "Peões não andam para trás. Quando um peão avança, as casas que ele vigiava ficam para sempre sem a proteção dele. Uma casa que nenhum peão seu pode mais defender é um buraco. Nesta Holandesa Stonewall, os peões pretos de d5 e f5 passaram da casa e5 e o peão e está preso em e6: a casa e5 é um buraco. Uma peça branca ali só pode ser expulsa por outra peça, nunca por um peão.",
+        "en": "Pawns do not move backwards. When a pawn advances, the squares it used to watch lose its protection for good. A square that none of your pawns can ever defend again is a hole. In this Stonewall Dutch, Black's d5 and f5 pawns have gone past the e5 square and the e-pawn is stuck on e6: the e5 square is a hole. A white piece there can only be driven away by another piece, never by a pawn."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQK2R b KQkq - 1 7",
+      "orientation": "w",
+      "answer": ["d5"],
+      "text": {
+        "pt": "Najdorf. As pretas avançaram o peão e até e5 para ganhar espaço e expulsar o cavalo. Toque no buraco que esse avanço deixou no campo preto.",
+        "en": "Najdorf. Black pushed the e-pawn to e5 to gain space and drive the knight away. Tap the hole that advance left in Black's camp."
+      },
+      "explain": {
+        "pt": "A casa d5. O peão c foi trocado e o peão e já passou: nenhum peão preto volta a defender d5. As pretas aceitam o buraco em troca de espaço e jogo ativo, e toda a partida gira em torno dessa casa.",
+        "en": "The d5 square. The c-pawn was traded and the e-pawn has gone past: no black pawn will ever defend d5 again. Black accepts the hole in return for space and active play, and the whole game revolves around that square."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqkb1r/5ppp/p1np1n2/1p1Np1B1/4P3/N7/PPP2PPP/R2QKB1R b KQkq - 1 9",
+      "squares": ["d5"],
+      "arrows": ["g5f6"],
+      "text": {
+        "pt": "A peça ideal para um buraco é o cavalo. No centro ele ataca oito casas, não pode ser expulso por peões e não depende de linhas abertas. Nesta Sveshnikov o cavalo branco já chegou a d5. Repare no bispo de g5: ele ataca o cavalo de f6, que é a única peça menor preta capaz de disputar d5. Para dominar um buraco, você ocupa a casa e troca as peças que poderiam defendê-la.",
+        "en": "The ideal piece for a hole is the knight. In the centre it attacks eight squares, cannot be driven off by pawns and does not depend on open lines. In this Sveshnikov the white knight has already reached d5. Notice the bishop on g5: it attacks the f6 knight, the only black minor piece able to fight for d5. To own a hole, you occupy the square and trade off the pieces that could defend it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/1p1nbppp/p2p1n2/4p1B1/4P3/1NN5/PPP1BPPP/R2Q1RK1 w - - 6 10",
+      "squares": ["d5"],
+      "text": {
+        "pt": "As brancas querem a casa d5 para o cavalo de c3. Qual troca ajuda mais?",
+        "en": "White wants the d5 square for the c3 knight. Which trade helps most?"
+      },
+      "options": [
+        { "pt": "O bispo de e2 pelo bispo de c8", "en": "The e2 bishop for the c8 bishop" },
+        { "pt": "O bispo de g5 pelo cavalo de f6", "en": "The g5 bishop for the f6 knight" },
+        { "pt": "O cavalo de b3 pelo cavalo de d7", "en": "The b3 knight for the d7 knight" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O cavalo de f6 vigia d5. O bispo de g5, de casas pretas, nunca poderia lutar por d5, que é casa branca. Trocar a peça que não disputa a casa pela peça que a defende é um ótimo negócio.",
+        "en": "The f6 knight watches d5. The dark-squared bishop on g5 could never fight for d5, which is a light square. Trading the piece that cannot contest the square for the piece that defends it is excellent business."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp1n1p1p/3p1npQ/3Pp3/4P3/2N2P2/PP4PP/R3KBNR b KQ - 0 11",
+      "squares": ["f6", "h6", "g7"],
+      "text": {
+        "pt": "O fianqueto sem bispo. Quando o peão g avança uma casa, as casas f6 e h6 perdem a proteção dele, e quem passa a vigiá-las é o bispo em g7. Se esse bispo é trocado, sobra um conjunto de casas pretas fracas em volta do rei: f6, g7 e h6. Aqui as brancas trocaram os bispos em h6 e a dama já está lá. Por isso quem tem o fianqueto evita trocar esse bispo, e quem ataca procura a troca.",
+        "en": "The fianchetto without its bishop. When the g-pawn moves one square, f6 and h6 lose its protection, and the bishop on g7 takes over the job of watching them. If that bishop is traded, a set of weak dark squares is left around the king: f6, g7 and h6. Here White traded bishops on h6 and the queen is already there. That is why the side with the fianchetto avoids trading that bishop, and the attacker looks for the trade."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r4rk1/pp1q1p1p/2n1pBp1/3pP3/8/8/PPPQ1PPP/R4RK1 w - - 0 1",
+      "solutions": ["Qh6"],
+      "text": {
+        "pt": "As pretas não têm mais o bispo das casas pretas, e o seu bispo já ocupa o buraco de f6. Qual é o melhor lance?",
+        "en": "Black no longer has the dark-squared bishop, and your bishop already sits in the hole on f6. What is the best move?"
+      },
+      "hint": {
+        "pt": "O bispo controla g7. Traga a dama pelo outro buraco.",
+        "en": "The bishop controls g7. Bring the queen in through the other hole."
+      },
+      "explain": {
+        "pt": "A dama entra em h6 e o mate em g7 não tem defesa. Nenhuma peça preta consegue vigiar as casas pretas em volta do rei.",
+        "en": "The queen comes in on h6 and the mate on g7 cannot be stopped. No black piece is able to watch the dark squares around the king."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqk2r/pp2nppp/4p3/2ppP3/P2P4/2P5/2P2PPP/R1BQKBNR b KQkq - 0 7",
+      "arrows": ["c1a3"],
+      "squares": ["d6"],
+      "text": {
+        "pt": "Um complexo de casas. Nesta Francesa Winawer as pretas trocaram o bispo das casas pretas pelo cavalo de c3, e os peões delas estão em casas brancas, em e6 e d5. Resultado: quase nada defende as casas pretas do campo preto. O bispo branco de c1 não tem rival; ele vai para a3 e domina a diagonal até f8, e a casa d6 fica à espera de uma peça. Quando os peões estão numa cor e o bispo da outra cor some, todas as casas dessa outra cor ficam fracas juntas.",
+        "en": "A colour complex. In this Winawer French Black traded the dark-squared bishop for the c3 knight, and Black's pawns stand on light squares, e6 and d5. The result: almost nothing defends the dark squares in Black's camp. White's c1 bishop has no rival; it goes to a3 and rules the diagonal down to f8, and the d6 square is waiting for a piece. When the pawns are on one colour and the bishop of the other colour disappears, all the squares of that other colour become weak together."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2q1rk1/pp1b1ppp/2n1p3/3pP3/8/2N2N2/PPP2PPP/R2QR1K1 w - - 0 1",
+      "answer": ["d6"],
+      "text": {
+        "pt": "Você joga de brancas. O peão c das pretas foi trocado e o peão e está em e6. Toque no buraco do campo preto que o seu peão de e5 apoia.",
+        "en": "You are White. Black's c-pawn was traded and the e-pawn is on e6. Tap the hole in Black's camp that your e5 pawn supports."
+      },
+      "explain": {
+        "pt": "A casa d6. Um cavalo que chega lá por b5 fica apoiado pelo peão de e5, não pode ser atacado por peões e ataca b7, f7 e as casas das torres.",
+        "en": "The d6 square. A knight arriving there via b5 is supported by the e5 pawn, cannot be attacked by pawns and hits b7, f7 and the rooks' squares."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r3r1k1/pp1q1p1p/2n1p1p1/3p4/4N3/8/PPPQ1PPP/R3R1K1 w - - 0 1",
+      "solutions": ["Nf6+"],
+      "text": {
+        "pt": "O peão g preto avançou e o bispo das casas pretas não existe mais. Use o buraco.",
+        "en": "Black's g-pawn has advanced and the dark-squared bishop is gone. Use the hole."
+      },
+      "hint": {
+        "pt": "Qual casa ao lado do rei nenhum peão preto defende?",
+        "en": "Which square next to the king is defended by no black pawn?"
+      },
+      "explain": {
+        "pt": "O cavalo salta para f6 com xeque e ataca a dama e a torre. Com o bispo em g7 esse salto não existiria.",
+        "en": "The knight jumps to f6 with check and attacks the queen and the rook. With a bishop on g7 that jump would not exist."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está pensando em avançar um peão perto do seu rei. O que perguntar antes?",
+        "en": "You are thinking of pushing a pawn near your king. What should you ask first?"
+      },
+      "options": [
+        { "pt": "Quais casas esse peão deixa de defender, e se uma peça adversária pode chegar a elas", "en": "Which squares this pawn stops defending, and whether an enemy piece can reach them" },
+        { "pt": "Se o peão fica em casa da mesma cor do meu bispo", "en": "Whether the pawn ends up on a square of my bishop's colour" },
+        { "pt": "Nada: lances de peão perto do rei sempre dão espaço", "en": "Nothing: pawn moves near the king always gain space" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Todo lance de peão cria uma casa fraca atrás ou ao lado dele. Às vezes vale a pena, mas a conta precisa ser feita antes, porque o peão não volta.",
+        "en": "Every pawn move creates a weak square behind or beside it. Sometimes it is worth it, but the sum has to be done beforehand, because the pawn does not come back."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "r1bqk2r/pp1n2pp/2pbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/RNBQ1RK1 w kq - 1 8",
+      "answer": ["e5"],
+      "text": {
+        "pt": "Holandesa Stonewall. Você joga de brancas. Toque no buraco do campo preto, a casa em que o seu cavalo quer morar.",
+        "en": "Stonewall Dutch. You are White. Tap the hole in Black's camp, the square where your knight wants to live."
+      },
+      "explain": {
+        "pt": "A casa e5. Os peões de d5 e f5 já passaram por ela e não voltam.",
+        "en": "The e5 square. The d5 and f5 pawns have already gone past it and cannot come back."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2q1rk1/pp3p1p/2n1p1p1/3pP3/8/5N2/PPPQ1PPP/R4RK1 w - - 0 1",
+      "answer": ["f6", "h6"],
+      "text": {
+        "pt": "As pretas têm o peão em g6 e não têm mais o bispo das casas pretas. Toque nos dois buracos ao lado do peão de g6.",
+        "en": "Black has the pawn on g6 and no longer has the dark-squared bishop. Tap the two holes beside the g6 pawn."
+      },
+      "explain": {
+        "pt": "As casas f6 e h6. O peão e já está em e6 e o peão g em g6, então nenhum peão as defende. Dama, bispo ou cavalo brancos entram por ali.",
+        "en": "The squares f6 and h6. The e-pawn is already on e6 and the g-pawn on g6, so no pawn defends them. White's queen, bishop or knight come in that way."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r4rk1/pp1q1p1p/2n1p1pQ/3pP1B1/8/8/PPP2PPP/R4RK1 w - - 0 1",
+      "solutions": ["Bf6"],
+      "text": {
+        "pt": "A dama branca já está em h6. Qual é o melhor lance?",
+        "en": "White's queen is already on h6. What is the best move?"
+      },
+      "hint": {
+        "pt": "Falta controlar g7. Há outro buraco ao lado.",
+        "en": "You still need control of g7. There is another hole next door."
+      },
+      "explain": {
+        "pt": "O bispo ocupa f6 e o mate em g7 não pode ser evitado. Dama em h6 e bispo em f6: os dois buracos do fianqueto sem bispo.",
+        "en": "The bishop occupies f6 and the mate on g7 cannot be prevented. Queen on h6 and bishop on f6: the two holes of the fianchetto without its bishop."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r2q1rk1/pp1bppbp/2np1npB/8/3NP3/2N2P2/PPPQ2PP/2KR1B1R b - - 6 10",
+      "orientation": "w",
+      "arrows": ["h6g7"],
+      "text": {
+        "pt": "Dragão. As brancas colocaram o bispo em h6. Qual é o objetivo?",
+        "en": "Dragon. White has put the bishop on h6. What is the aim?"
+      },
+      "options": [
+        { "pt": "Ganhar a torre de f8", "en": "To win the f8 rook" },
+        { "pt": "Impedir o roque das pretas", "en": "To stop Black from castling" },
+        { "pt": "Trocar o bispo de g7 e deixar fracas as casas pretas em volta do rei", "en": "To trade off the g7 bishop and leave the dark squares around the king weak" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O bispo de g7 é o guardião de f6 e h6 e a melhor peça das pretas. Sem ele, a dama branca entra em h6 e o ataque pela coluna h fica muito mais perigoso.",
+        "en": "The g7 bishop is the guardian of f6 and h6 and Black's best piece. Without it, White's queen comes to h6 and the attack down the h-file becomes far more dangerous."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r3k2r/pp1bnppp/2n1p3/q1ppP3/P2P4/2P2N2/2PB1PPP/R2QKB1R w KQkq - 5 10",
+      "text": {
+        "pt": "Francesa Winawer. As pretas trocaram o bispo das casas pretas e têm os peões centrais em casas brancas. Qual peça branca ganha mais com isso?",
+        "en": "Winawer French. Black traded the dark-squared bishop and has the central pawns on light squares. Which white piece gains most from that?"
+      },
+      "options": [
+        { "pt": "O bispo de f1, que ataca os peões em casas brancas", "en": "The f1 bishop, which attacks the pawns on light squares" },
+        { "pt": "O bispo das casas pretas, que não tem rival nas casas que as pretas deixaram fracas", "en": "The dark-squared bishop, which has no rival on the squares Black left weak" },
+        { "pt": "A torre de a1", "en": "The a1 rook" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "As casas fracas são as pretas, como d6 e a diagonal até f8. O bispo que anda nelas não pode ser trocado por um bispo igual.",
+        "en": "The weak squares are the dark ones, such as d6 and the diagonal down to f8. The bishop that runs on them cannot be traded for a bishop of the same kind."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que o cavalo é a peça ideal para ocupar um buraco no centro?",
+        "en": "Why is the knight the ideal piece to occupy a hole in the centre?"
+      },
+      "options": [
+        { "pt": "Porque vale menos e pode ser sacrificado", "en": "Because it is worth less and can be sacrificed" },
+        { "pt": "Porque não precisa de linhas abertas e, sem peões para expulsá-lo, fica ali atacando casas dos dois lados", "en": "Because it needs no open lines and, with no pawns to drive it off, it stays there hitting squares on both sides" },
+        { "pt": "Porque o cavalo sempre vale mais que o bispo", "en": "Because a knight is always worth more than a bishop" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Bispos e torres trabalham de longe; o cavalo precisa de uma casa segura perto do adversário. Um buraco é exatamente isso.",
+        "en": "Bishops and rooks work from a distance; the knight needs a safe square close to the opponent. A hole is exactly that."
+      }
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "id": "n2-16-casas-chave",
+  "level": 2,
+  "order": 16,
+  "title": { "pt": "Casas-chave", "en": "Key squares" },
+  "summary": {
+    "pt": "Em finais de rei e peão, se o seu rei pisa numa casa-chave, o peão promove. Onde elas ficam e como chegar lá.",
+    "en": "In king and pawn endings, if your king steps on a key square, the pawn promotes. Where they are and how to get there."
+  },
+  "minutes": 14,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/4P3/8/8/8",
+      "squares": ["d6", "e6", "f6"],
+      "text": {
+        "pt": "Rei e peão contra rei: ganha ou empata? Não calcule tudo, olhe as casas-chave. Casa-chave é uma casa que, se o seu rei a ocupar, garante a promoção, não importa de quem seja a vez. Para um peão na segunda, terceira ou quarta fileira são três casas: as que ficam duas fileiras à frente do peão. Para o peão de e4: d6, e6 e f6. Peões das colunas a e h são exceção e ficam para outra lição.",
+        "en": "King and pawn against king: win or draw? Do not calculate everything, look at the key squares. A key square is one that, once your king occupies it, guarantees promotion no matter whose move it is. For a pawn on the second, third or fourth rank there are three: the squares two ranks ahead of the pawn. For the pawn on e4: d6, e6 and f6. Pawns on the a- and h-files are an exception, left for another lesson."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/2P5/8",
+      "answer": ["b4", "c4", "d4"],
+      "text": {
+        "pt": "Toque nas três casas-chave do peão de c2.",
+        "en": "Tap the three key squares of the pawn on c2."
+      },
+      "explain": {
+        "pt": "Duas fileiras à frente do peão: b4, c4 e d4. Quando o peão avança, as casas-chave avançam junto.",
+        "en": "Two ranks ahead of the pawn: b4, c4 and d4. When the pawn advances, the key squares advance with it."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/4k3/8/6K1/5P2/8 w - - 0 1",
+      "solutions": ["Kg4"],
+      "text": {
+        "pt": "As casas-chave do peão de f2 são e4, f4 e g4. Uma delas está ao alcance do seu rei. Jogue.",
+        "en": "The key squares of the f2 pawn are e4, f4 and g4. One of them is within your king's reach. Play it."
+      },
+      "wrong": {
+        "f4+": {
+          "pt": "Avançar o peão leva as casas-chave para longe do seu rei. Primeiro o rei, depois o peão.",
+          "en": "Pushing the pawn moves the key squares away from your king. King first, pawn later."
+        }
+      },
+      "explain": {
+        "pt": "O rei chegou a uma casa-chave: a posição está ganha. A regra prática de todo final de peão: o rei vai na frente e o peão vem atrás.",
+        "en": "The king has reached a key square: the position is won. The practical rule of every pawn ending: the king goes ahead and the pawn follows."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/5k2/8/8/3P4/3K4/8/8 w - - 0 1",
+      "solutions": ["Kc4"],
+      "text": {
+        "pt": "As casas-chave do peão de d4 são c6, d6 e e6. O rei preto vigia e6 e chega a d6. Por onde o seu rei deve ir?",
+        "en": "The key squares of the d4 pawn are c6, d6 and e6. The black king watches e6 and can reach d6. Which way should your king go?"
+      },
+      "hint": {
+        "pt": "Vá pelo lado mais distante do rei preto.",
+        "en": "Go round the side furthest from the black king."
+      },
+      "explain": {
+        "pt": "O rei corre para c6 pelo lado onde o rei preto não chega a tempo. Lances para o outro lado, ou o avanço do peão, deixam as pretas guardar as três casas e empatar.",
+        "en": "The king runs towards c6 on the side the black king cannot reach in time. Moves to the other side, or pushing the pawn, let Black guard all three squares and draw."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/3P4/8/8/8/8",
+      "squares": ["c6", "d6", "e6", "c7", "d7", "e7"],
+      "text": {
+        "pt": "Quando o peão chega à quinta fileira, as casas-chave passam a ser seis: as três logo à frente dele e as três seguintes. Para o peão de d5: c6, d6, e6, c7, d7 e e7. Por isso o peão avançado é mais perigoso: basta o rei chegar ao lado e um passo à frente.",
+        "en": "Once the pawn reaches the fifth rank there are six key squares: the three right in front of it and the three beyond. For the pawn on d5: c6, d6, e6, c7, d7 and e7. That is why an advanced pawn is more dangerous: the king only needs to get beside it and one step ahead."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/5k2/8/2K1P3/8/8/8/8 w - - 0 1",
+      "solutions": ["Kd6"],
+      "text": {
+        "pt": "Peão na quinta fileira. Leve o rei a uma casa-chave.",
+        "en": "A pawn on the fifth rank. Take the king to a key square."
+      },
+      "wrong": {
+        "e6+": {
+          "pt": "O rei preto se instala na frente do peão e o seu rei não tem mais como passar.",
+          "en": "The black king settles in front of the pawn and your king can no longer get past."
+        }
+      },
+      "explain": {
+        "pt": "De d6 o rei controla e7 e d7. O rei preto não consegue ficar na frente do peão, e o peão avança escoltado.",
+        "en": "From d6 the king controls e7 and d7. The black king cannot stay in front of the pawn, and the pawn advances under escort."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
+      "squares": ["d6", "e6", "f6"],
+      "text": {
+        "pt": "O rei branco está na frente do peão, mas não numa casa-chave. Jogam as brancas. Qual é o resultado?",
+        "en": "The white king is in front of the pawn, but not on a key square. White to move. What is the result?"
+      },
+      "options": [
+        { "pt": "Empate: o rei preto está em oposição e guarda d6, e6 e f6", "en": "Draw: the black king is in opposition and guards d6, e6 and f6" },
+        { "pt": "As brancas ganham: o rei está na frente do peão", "en": "White wins: the king is in front of the pawn" },
+        { "pt": "As brancas ganham avançando o peão", "en": "White wins by pushing the pawn" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Os reis estão frente a frente e quem precisa jogar cede passagem. Aqui são as brancas: para onde o rei for, o rei preto o acompanha. Se a vez fosse das pretas, elas teriam de sair e o rei branco entraria numa casa-chave. Isso é a oposição.",
+        "en": "The kings face each other and whoever has to move gives way. Here that is White: wherever the king goes, the black king follows. If it were Black's move, Black would have to step aside and the white king would enter a key square. That is the opposition."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "4k3/8/8/8/4K3/8/8/8",
+      "squares": ["e5", "e6", "e7"],
+      "text": {
+        "pt": "A oposição também funciona de longe. Se os reis estão na mesma coluna com um número ímpar de casas entre eles, um ou três ou cinco, quem acabou de jogar tem a oposição. Com três ou cinco casas de distância ela se chama oposição distante. Quando o outro rei se aproxima, você se aproxima também e mantém a oposição até ela virar oposição direta.",
+        "en": "The opposition also works from a distance. If the kings are on the same file with an odd number of squares between them, one or three or five, the side that has just moved has the opposition. With three or five squares between them it is called the distant opposition. When the other king comes closer, you come closer too and keep the opposition until it becomes direct."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4k3/8/8/8/8/3K2P1/8/8 w - - 0 1",
+      "solutions": ["Ke4"],
+      "text": {
+        "pt": "O seu rei precisa chegar na frente do peão de g3, e o rei preto vem impedir. Só um lance ganha: tome a oposição distante.",
+        "en": "Your king needs to get in front of the g3 pawn, and the black king is coming to stop it. Only one move wins: take the distant opposition."
+      },
+      "hint": {
+        "pt": "Mesma coluna do rei preto, com três casas entre os dois.",
+        "en": "Same file as the black king, with three squares between them."
+      },
+      "explain": {
+        "pt": "Reis em e4 e e8, três casas entre eles, e a vez é das pretas. Para onde o rei preto for, o seu avança pelo outro lado ou mantém a oposição, até alcançar uma casa-chave do peão: f5, g5 ou h5.",
+        "en": "Kings on e4 and e8, three squares between them, and it is Black's move. Wherever the black king goes, yours advances on the other side or keeps the opposition, until it reaches a key square of the pawn: f5, g5 or h5."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/4k3/8/3K4/P7/8/8/8 w - - 0 1",
+      "solutions": ["Kc6"],
+      "text": {
+        "pt": "A ombrada: o seu rei entra no caminho do rei adversário e o empurra para longe. O rei preto quer chegar a c8 e depois ao canto a8, onde empata contra o peão da torre. Barre o caminho dele.",
+        "en": "Shouldering: your king steps into the enemy king's path and pushes it away. The black king wants to reach c8 and then the a8 corner, where it draws against the rook pawn. Bar its way."
+      },
+      "hint": {
+        "pt": "Tire do rei preto a casa d7.",
+        "en": "Take the d7 square away from the black king."
+      },
+      "explain": {
+        "pt": "De c6 o rei tira d7 do rei preto. Se ele tentar por d8, o seu rei vai a b7 e fecha c8. O peão corre sozinho até a8. Ao escolher o caminho do rei, veja também o caminho que você fecha para o adversário.",
+        "en": "From c6 the king takes d7 away from the black king. If it tries via d8, your king goes to b7 and closes c8. The pawn runs to a8 by itself. When choosing your king's route, also look at the route you close for the opponent."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/8/8/4k3/8/8/3KP3/8 w - - 0 1",
+      "goal": "promote",
+      "maxMoves": 30,
+      "text": {
+        "pt": "Agora a partida inteira. As casas-chave do peão de e2 são d4, e4 e f4. Leve o rei na frente, use a oposição e promova.",
+        "en": "Now the whole game. The key squares of the e2 pawn are d4, e4 and f4. Lead with the king, use the opposition and promote."
+      },
+      "explain": {
+        "pt": "Rei na frente, peão atrás, oposição quando os reis se encontram. Com o rei numa casa-chave o resto é técnica.",
+        "en": "King ahead, pawn behind, opposition when the kings meet. With the king on a key square the rest is technique."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/4k3/8/8/8/4PK2/8/8 b - - 0 1",
+      "goal": "draw",
+      "maxMoves": 20,
+      "text": {
+        "pt": "Agora defenda, de pretas. As casas-chave do peão de e3 são d5, e5 e f5: não deixe o rei branco pisar nelas. Comece tomando a oposição distante e segure o empate.",
+        "en": "Now defend, as Black. The key squares of the e3 pawn are d5, e5 and f5: do not let the white king step on them. Start by taking the distant opposition and hold the draw."
+      },
+      "explain": {
+        "pt": "Enquanto o seu rei mantiver a oposição na frente do rei branco, ele não entra. Quando o peão avança, recue reto e retome a oposição.",
+        "en": "As long as your king keeps the opposition in front of the white king, it cannot get in. When the pawn advances, step straight back and take the opposition again."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/6P1/8/8",
+      "answer": ["f5", "g5", "h5"],
+      "text": {
+        "pt": "Toque nas casas-chave do peão de g3.",
+        "en": "Tap the key squares of the pawn on g3."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/2P5/8/8/8/8",
+      "answer": ["b6", "c6", "d6", "b7", "c7", "d7"],
+      "text": {
+        "pt": "O peão está na quinta fileira. Toque nas seis casas-chave.",
+        "en": "The pawn is on the fifth rank. Tap the six key squares."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/2k5/8/4K3/3P4/8/8 w - - 0 1",
+      "solutions": ["Ke5"],
+      "text": {
+        "pt": "Só um lance ganha. Leve o rei a uma casa-chave do peão de d3.",
+        "en": "Only one move wins. Take the king to a key square of the d3 pawn."
+      },
+      "explain": {
+        "pt": "As casas-chave são c5, d5 e e5. O rei preto guarda c5 e d5, mas não e5.",
+        "en": "The key squares are c5, d5 and e5. The black king guards c5 and d5, but not e5."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/5k2/8/2K1P3/8/8/8 w - - 0 1",
+      "solutions": ["Kd5"],
+      "text": {
+        "pt": "As casas-chave do peão de e4 são d6, e6 e f6. Qual lance de rei ganha?",
+        "en": "The key squares of the e4 pawn are d6, e6 and f6. Which king move wins?"
+      },
+      "explain": {
+        "pt": "O rei ameaça entrar em d6. Se o rei preto for a e7 para impedir, o seu rei toma a oposição em e5 e entra no lance seguinte.",
+        "en": "The king threatens to enter d6. If the black king goes to e7 to stop it, your king takes the opposition on e5 and gets in next move."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/3k4/8/8/8/4K1P1/8 b - - 0 1",
+      "solutions": ["Ke6"],
+      "text": {
+        "pt": "Jogam as pretas. Só um lance empata: tome a oposição distante.",
+        "en": "Black to move. Only one move draws: take the distant opposition."
+      },
+      "explain": {
+        "pt": "Reis em e2 e e6, três casas entre eles, e a vez é das brancas. O rei preto vai acompanhar o branco e chegar a tempo na frente do peão.",
+        "en": "Kings on e2 and e6, three squares between them, and it is White's move. The black king will shadow the white one and get in front of the pawn in time."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4k3/8/8/1P3K2/8/8/8/8 w - - 0 1",
+      "solutions": ["Ke6"],
+      "text": {
+        "pt": "O rei preto quer correr para a frente do peão de b5. Barre o caminho dele com o seu rei.",
+        "en": "The black king wants to run in front of the b5 pawn. Bar its way with your king."
+      },
+      "explain": {
+        "pt": "Em e6 o rei tira d7 do rei preto e o acompanha pela sexta fileira até chegar ao lado do peão, numa casa-chave.",
+        "en": "On e6 the king takes d7 away from the black king and shadows it along the sixth rank until it arrives beside the pawn, on a key square."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/3k4/8/4P1K1/8/8/8/8 w - - 0 1",
+      "solutions": ["Kf6"],
+      "text": {
+        "pt": "Peão na quinta fileira. Qual lance ganha?",
+        "en": "A pawn on the fifth rank. Which move wins?"
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3k4/8/3K4/4P3/8/8/8/8 b - - 0 1",
+      "text": {
+        "pt": "Peão em e5, rei branco em d6. Faz diferença de quem é a vez?",
+        "en": "Pawn on e5, white king on d6. Does it matter whose move it is?"
+      },
+      "options": [
+        { "pt": "Sim: só ganha se a vez for das pretas", "en": "Yes: it only wins if it is Black's move" },
+        { "pt": "Não: d6 é casa-chave e as brancas ganham de qualquer jeito", "en": "No: d6 is a key square and White wins either way" },
+        { "pt": "Sim: só ganha se a vez for das brancas", "en": "Yes: it only wins if it is White's move" }
+      ],
+      "answer": 1
+    }
+  ]
+}

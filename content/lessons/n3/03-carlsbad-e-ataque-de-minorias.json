@@ -1,0 +1,383 @@
+{
+  "id": "n3-03-carlsbad-e-ataque-de-minorias",
+  "level": 3,
+  "order": 3,
+  "title": {
+    "pt": "Carlsbad e o ataque de minorias",
+    "en": "Carlsbad and the minority attack"
+  },
+  "summary": {
+    "pt": "Na estrutura da Variante das Trocas do Gambito da Dama, as brancas avançam b4 e b5 para criar um peão fraco em c6; as pretas respondem na ala do rei.",
+    "en": "In the Exchange Queen's Gambit structure, White pushes b4 and b5 to create a weak pawn on c6; Black hits back on the kingside."
+  },
+  "minutes": 14,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/ppp2ppp/5n2/3p4/3P4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 5",
+      "squares": [
+        "d4",
+        "d5"
+      ],
+      "arrows": [
+        "c1c7",
+        "e8e2"
+      ],
+      "text": {
+        "pt": "A estrutura Carlsbad nasce quando as brancas trocam em d5 no Gambito da Dama e as pretas retomam com o peão e. Os peões de d4 e d5 ficam frente a frente e o centro não se mexe mais. As brancas ganham a coluna c semiaberta; as pretas, a coluna e. Como o centro está fixo, cada lado joga na ala em que a sua coluna aponta.",
+        "en": "The Carlsbad structure arises when White trades on d5 in the Queen's Gambit and Black recaptures with the e-pawn. The d4 and d5 pawns face each other and the centre no longer moves. White gets the half-open c-file; Black gets the e-file. With the centre fixed, each side plays on the wing its file points to."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+      "solutions": [
+        "cxd5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Faça a troca que cria a estrutura Carlsbad.",
+        "en": "Make the trade that creates the Carlsbad structure."
+      },
+      "explain": {
+        "pt": "Depois de [cxd5] as pretas retomam com o peão e, e a estrutura está definida para o resto da partida.",
+        "en": "After [cxd5] Black recaptures with the e-pawn, and the structure is set for the rest of the game."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 2 11",
+      "arrows": [
+        "a1b1",
+        "b2b4",
+        "b4b5"
+      ],
+      "squares": [
+        "c6"
+      ],
+      "text": {
+        "pt": "A posição típica. Na ala da dama as brancas têm dois peões, a e b, contra três das pretas. Parece desvantagem, mas é a base do plano: a minoria avança para atacar a maioria. A torre vai a b1, o peão b avança a b4 e depois a b5, e bate em c6. O objetivo não é ganhar espaço. É deixar as pretas com um peão fraco.",
+        "en": "The typical position. On the queenside White has two pawns, a and b, against Black's three. It looks like a disadvantage, but it is the basis of the plan: the minority advances to attack the majority. The rook goes to b1, the b-pawn goes to b4 and then b5, and hits c6. The aim is not to gain space. It is to leave Black with a weak pawn."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1b1r1k1/1p2qppp/2p3n1/1P1p4/3Pn3/2NBPN2/2Q2PPP/1R3RK1 b - - 0 16",
+      "arrows": [
+        "b5c6"
+      ],
+      "squares": [
+        "c6",
+        "d5",
+        "b7"
+      ],
+      "text": {
+        "pt": "O peão chegou a b5 e as pretas não têm resposta sem defeito. Se deixam as brancas capturar em c6 e retomam com o peão b, o peão de c6 fica atrasado na coluna semiaberta. Se capturam em b5, o peão de d5 fica isolado e o de b7 fica exposto na coluna b. Se avançam o peão c até c5, as brancas trocam em c5 e o peão de d5 fica isolado.",
+        "en": "The pawn has reached b5 and Black has no flawless reply. If Black lets White capture on c6 and recaptures with the b-pawn, the c6 pawn is backward on the half-open file. If Black captures on b5, the d5 pawn is isolated and the b7 pawn is exposed on the b-file. If Black pushes the c-pawn to c5, White trades on c5 and the d5 pawn is isolated."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1r3k1/4qppp/2p3n1/3p4/3P2b1/2QBP3/3N1PPP/1R3RK1 w - - 0 20",
+      "answer": [
+        "c6"
+      ],
+      "text": {
+        "pt": "As brancas trocaram em c6 e as pretas retomaram com o peão b. Toque no peão fraco que o ataque de minorias criou.",
+        "en": "White traded on c6 and Black recaptured with the b-pawn. Tap the weak pawn the minority attack created."
+      },
+      "explain": {
+        "pt": "O peão de c6 está atrasado: não tem peão vizinho para defendê-lo e não pode avançar sem cair. As brancas dobram na coluna c, usam a coluna b para entrar, e as peças pretas ficam presas à defesa.",
+        "en": "The c6 pawn is backward: it has no neighbouring pawn to defend it and cannot advance without falling. White doubles on the c-file, uses the b-file to invade, and Black's pieces are stuck defending."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqr1k1/p3bppp/2p2nn1/1p1p2B1/1P1P4/2NBPN2/P1Q2PPP/1R3RK1 w - - 0 13",
+      "arrows": [
+        "f6d7",
+        "d7b6",
+        "b6c4"
+      ],
+      "squares": [
+        "c4"
+      ],
+      "text": {
+        "pt": "Aqui as pretas responderam ao avanço do peão b jogando o próprio peão até b5. O peão de c6 ficou atrasado de propósito. Qual é a ideia?",
+        "en": "Here Black answered the b-pawn's advance by pushing their own pawn to b5. The c6 pawn is backward on purpose. What is the idea?"
+      },
+      "options": [
+        {
+          "pt": "Travar o peão de b4 e levar um cavalo a c4, onde ele fecha a coluna c e esconde o peão de c6",
+          "en": "Fix the b4 pawn and bring a knight to c4, where it closes the c-file and hides the c6 pawn"
+        },
+        {
+          "pt": "Preparar o avanço do peão c até c5",
+          "en": "Prepare the advance of the c-pawn to c5"
+        },
+        {
+          "pt": "Abrir a coluna b para as torres pretas",
+          "en": "Open the b-file for Black's rooks"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Um cavalo em c4 tapa a coluna e o peão fraco deixa de ser alvo. É uma defesa conhecida, e por isso as brancas costumam preparar o avanço com cuidado, controlando c4 ou jogando o peão a até a4 na hora certa.",
+        "en": "A knight on c4 plugs the file and the weak pawn stops being a target. It is a well-known defence, which is why White usually prepares the advance carefully, controlling c4 or playing the a-pawn to a4 at the right moment."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 b - - 3 11",
+      "arrows": [
+        "f6e4",
+        "f8g6",
+        "e8e6"
+      ],
+      "squares": [
+        "e4"
+      ],
+      "text": {
+        "pt": "E as pretas? Elas não ficam esperando. A coluna e semiaberta dá a casa e4 para um cavalo, apoiado pelo peão de d5. Daí o jogo vai para a ala do rei: o outro cavalo passa por g6, a dama vai a g5 ou h4, uma torre sobe por e6 até g6 ou h6. É uma corrida: as brancas criam a fraqueza em c6, as pretas criam ameaças ao rei.",
+        "en": "And Black? Black does not sit and wait. The half-open e-file gives a knight the e4 square, supported by the d5 pawn. From there play moves to the kingside: the other knight goes via g6, the queen goes to g5 or h4, a rook lifts via e6 to g6 or h6. It is a race: White creates the weakness on c6, Black creates threats against the king."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/1R3RK1 b - - 3 11",
+      "answer": [
+        "e4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Toque no posto avançado do seu cavalo na coluna semiaberta.",
+        "en": "You are Black. Tap your knight's outpost on the half-open file."
+      },
+      "explain": {
+        "pt": "A casa e4. O cavalo ali provoca trocas que aliviam a posição e abre caminho para a dama e a torre irem à ala do rei.",
+        "en": "The e4 square. The knight there provokes trades that ease the position and clears the way for the queen and a rook to reach the kingside."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b3k1/5ppp/2p1r3/3p2q1/3P3n/2N1P3/2Q2PPP/1RR2BK1 b - - 0 1",
+      "moves": [
+        "Nf3+",
+        "Kh1",
+        "Rh6"
+      ],
+      "text": {
+        "pt": "As brancas ganharam a ala da dama, mas deixaram o rei sozinho. Dama, cavalo e torre pretos já estão perto. Ataque: dois lances seus.",
+        "en": "White won the queenside but left the king alone. Black's queen, knight and rook are already close. Attack: two moves of yours."
+      },
+      "hint": {
+        "pt": "O peão de g2 está cravado pela dama. Qual casa ele deixou de defender?",
+        "en": "The g2 pawn is pinned by the queen. Which square has it stopped defending?"
+      },
+      "explain": {
+        "pt": "No primeiro lance o peão de g2 não pode capturar em f3, porque está cravado pela dama. Depois de [Rh6] a ameaça é mate em h2. Se as brancas capturam o cavalo, a dama vai para a coluna h e o mate não tem defesa. A fraqueza em c6 não importa se o rei branco cai primeiro.",
+        "en": "On the first move the g2 pawn cannot capture on f3, because it is pinned by the queen. After [Rh6] the threat is mate on h2. If White captures the knight, the queen goes to the h-file and the mate cannot be stopped. The weakness on c6 does not matter if the white king falls first."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPP2/PPQ1N1PP/R4RK1 b - - 0 11",
+      "arrows": [
+        "e3e4"
+      ],
+      "text": {
+        "pt": "Nem sempre as brancas atacam na ala da dama. Aqui o cavalo foi desenvolvido por e2 e o peão f avançou uma casa. Qual plano as brancas preparam?",
+        "en": "White does not always attack on the queenside. Here the knight was developed via e2 and the f-pawn moved up one square. Which plan is White preparing?"
+      },
+      "options": [
+        {
+          "pt": "O ataque de minorias, agora com o apoio do peão f",
+          "en": "The minority attack, now supported by the f-pawn"
+        },
+        {
+          "pt": "O avanço do peão e até e4, usando o peão a mais que têm no centro",
+          "en": "The advance of the e-pawn to e4, using their extra pawn in the centre"
+        },
+        {
+          "pt": "O roque grande e a tempestade de peões na ala do rei",
+          "en": "Queenside castling and a pawn storm on the kingside"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "No centro as brancas têm os peões d e e contra o peão d das pretas. Com o peão em f3, o avanço até e4 ganha espaço, tira a casa e4 do cavalo preto e prepara e5 com ataque ao rei. Com o cavalo em f3 esse plano não existe, porque o peão f não anda.",
+        "en": "In the centre White has the d- and e-pawns against Black's d-pawn. With the pawn on f3, the advance to e4 gains space, takes e4 away from Black's knight and prepares e5 with an attack on the king. With the knight on f3 this plan is not available, because the f-pawn cannot move."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O ataque de minorias deu certo e o peão de c6 ficou fraco. O que as brancas ganham com isso?",
+        "en": "The minority attack worked and the c6 pawn is weak. What does White gain from that?"
+      },
+      "options": [
+        {
+          "pt": "O peão cai sozinho em poucos lances",
+          "en": "The pawn drops by itself in a few moves"
+        },
+        {
+          "pt": "Um peão passado na coluna a",
+          "en": "A passed pawn on the a-file"
+        },
+        {
+          "pt": "Um alvo fixo: as peças pretas ficam presas à defesa e as brancas escolhem onde e quando atacar",
+          "en": "A fixed target: Black's pieces are tied to its defence and White chooses where and when to strike"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Uma fraqueza sozinha costuma ser defensável. O valor dela é prender as peças do adversário. O erro comum é achar que o plano acabou quando o peão ficou fraco: ali ele começa.",
+        "en": "A single weakness can usually be defended. Its value is that it ties down the opponent's pieces. The common mistake is to think the plan is over once the pawn is weak: that is where it begins."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "1r3rk1/pp3ppp/2nqpn2/3p4/3P4/1QPB1N2/PP3PPP/4RRK1 w - - 4 14",
+      "orientation": "b",
+      "answer": [
+        "c3"
+      ],
+      "text": {
+        "pt": "Caro-Kann, Variante das Trocas: é a Carlsbad com as cores trocadas, e agora o ataque de minorias é das pretas, com o peão b. Toque no peão branco que esse ataque quer enfraquecer.",
+        "en": "Caro-Kann Exchange: this is the Carlsbad with colours reversed, and now the minority attack is Black's, with the b-pawn. Tap the white pawn this attack wants to weaken."
+      },
+      "explain": {
+        "pt": "O peão b preto avança até b4 e bate em c3. Depois da troca, c3 fica atrasado na coluna c semiaberta das pretas.",
+        "en": "Black's b-pawn advances to b4 and hits c3. After the trade, c3 is backward on Black's half-open c-file."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1b1r1k1/pp3ppp/2pq1nn1/3p4/3P4/2NBPN1P/PPQ2PP1/R4RK1 w - - 0 14",
+      "text": {
+        "pt": "Estrutura Carlsbad, as brancas jogam. Qual plano combina com a estrutura?",
+        "en": "Carlsbad structure, White to move. Which plan fits the structure?"
+      },
+      "options": [
+        {
+          "pt": "Torre em b1 e peão b até b5, para criar um peão fraco em c6",
+          "en": "Rook to b1 and b-pawn to b5, to create a weak pawn on c6"
+        },
+        {
+          "pt": "Peões g e h para a frente, contra o rei preto",
+          "en": "Push the g- and h-pawns at the black king"
+        },
+        {
+          "pt": "Trocar todas as torres na coluna e",
+          "en": "Trade all the rooks on the e-file"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A coluna c semiaberta aponta para a ala da dama. O ataque de minorias usa dois peões para estragar três.",
+        "en": "The half-open c-file points at the queenside. The minority attack uses two pawns to damage three."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6",
+      "moves": [
+        "Nxd5",
+        "Bxd8",
+        "Bb4+",
+        "Qd2",
+        "Bxd2+|Kxd8"
+      ],
+      "text": {
+        "pt": "Antes de a estrutura se fixar, cuidado com a tática. As brancas capturaram o peão de d5 com o cavalo, confiando na cravada do cavalo de f6. Refute. São três lances seus.",
+        "en": "Before the structure settles, watch the tactics. White took the d5 pawn with the knight, trusting the pin on the f6 knight. Refute it. Three moves of yours."
+      },
+      "hint": {
+        "pt": "A cravada não é absoluta. Depois de perder a dama, você tem um xeque de bispo.",
+        "en": "The pin is not absolute. After losing the queen, you have a bishop check."
+      },
+      "explain": {
+        "pt": "As brancas precisam entregar a dama para sair do xeque, e as pretas ficam com uma peça a mais. É uma das armadilhas mais antigas do Gambito da Dama.",
+        "en": "White has to give the queen back to get out of check, and Black ends up a piece ahead. It is one of the oldest traps in the Queen's Gambit."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1b1r1k1/pp3ppp/2pq1nn1/3p4/3P4/2NBPN1P/PPQ2PP1/1R3RK1 b - - 1 14",
+      "answer": [
+        "e4"
+      ],
+      "text": {
+        "pt": "As brancas começaram o ataque de minorias com a torre em b1. Você joga de pretas. Toque na casa da coluna e onde quer colocar um cavalo.",
+        "en": "White has started the minority attack with the rook on b1. You are Black. Tap the square on the e-file where you want to put a knight."
+      },
+      "explain": {
+        "pt": "A casa e4, apoiada pelo peão de d5. O contrajogo das pretas na Carlsbad passa por ela.",
+        "en": "The e4 square, supported by the d5 pawn. Black's counterplay in the Carlsbad runs through it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1r3k1/3bnppp/2pq1n2/3p4/3P4/2NBPN1P/2Q2PP1/1R3RK1 w - - 0 20",
+      "squares": [
+        "c6"
+      ],
+      "text": {
+        "pt": "O ataque de minorias terminou e o peão de c6 está atrasado. Como as brancas continuam?",
+        "en": "The minority attack is over and the c6 pawn is backward. How does White continue?"
+      },
+      "options": [
+        {
+          "pt": "Avançando o peão e até e4 para abrir o centro",
+          "en": "By pushing the e-pawn to e4 to open the centre"
+        },
+        {
+          "pt": "Trocando as damas para ir logo ao final de reis",
+          "en": "By trading queens to reach a king endgame quickly"
+        },
+        {
+          "pt": "Com as torres nas colunas b e c e um cavalo indo para c5 ou e5, aumentando a pressão em c6",
+          "en": "With rooks on the b- and c-files and a knight heading for c5 or e5, piling up on c6"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A fraqueza está fixa, então as brancas trazem peças. A coluna b serve para entrar na sétima fileira, a coluna c para atacar o peão, e as casas c5 e e5 são postos para os cavalos.",
+        "en": "The weakness is fixed, so White brings pieces. The b-file is the way into the seventh rank, the c-file is for attacking the pawn, and c5 and e5 are posts for the knights."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBP3/PPQ1NPPP/R4RK1 w - - 7 11",
+      "arrows": [
+        "f2f3",
+        "e3e4"
+      ],
+      "text": {
+        "pt": "O cavalo branco do rei está em e2, e não em f3. Qual plano essa colocação permite?",
+        "en": "White's king's knight is on e2 instead of f3. Which plan does that placement allow?"
+      },
+      "options": [
+        {
+          "pt": "Peão f até f3 e peão e até e4, para dominar o centro",
+          "en": "f-pawn to f3 and e-pawn to e4, to take over the centre"
+        },
+        {
+          "pt": "Cavalo em e5 com apoio do peão f",
+          "en": "Knight to e5 supported by the f-pawn"
+        },
+        {
+          "pt": "Nenhum: o cavalo em e2 só atrapalha o bispo",
+          "en": "None: the knight on e2 only gets in the bishop's way"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Com o peão f livre, as brancas apoiam o avanço central. É o segundo grande plano da Carlsbad, ao lado do ataque de minorias.",
+        "en": "With the f-pawn free, White supports the central advance. It is the second major plan in the Carlsbad, alongside the minority attack."
+      }
+    }
+  ]
+}

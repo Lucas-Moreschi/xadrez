@@ -1,0 +1,286 @@
+{
+  "id": "n0-14-notacao",
+  "level": 0,
+  "order": 14,
+  "title": { "pt": "Como ler e escrever os lances", "en": "Reading and writing moves" },
+  "summary": {
+    "pt": "A notação é a escrita do xadrez: letra da peça, casa de chegada e alguns sinais. Com ela você lê qualquer partida.",
+    "en": "Notation is how chess is written: the piece's letter, the square it lands on and a few signs. With it you can read any game."
+  },
+  "minutes": 9,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "arrows": ["g1f3"],
+      "squares": ["f3"],
+      "text": {
+        "pt": "Toda casa tem um nome: a letra da coluna, de a até h, e o número da fileira, de 1 até 8. Cada peça tem uma letra maiúscula: R de rei, D de dama, T de torre, B de bispo e C de cavalo. Um lance se escreve com a letra da peça e a casa de chegada. [Nf3] quer dizer: cavalo vai para f3. Em livros e sites em inglês as letras são K, Q, R, B e N.",
+        "en": "Every square has a name: the file letter, from a to h, and the rank number, from 1 to 8. Every piece has a capital letter: K for king, Q for queen, R for rook, B for bishop and N for knight, because K is taken by the king. A move is written with the piece's letter and the square it lands on. [Nf3] means: knight goes to f3."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "solutions": ["Nf3"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue [Nf3].",
+        "en": "Play [Nf3]."
+      },
+      "hint": {
+        "pt": "A letra diz que é um cavalo. Ache a casa da coluna f na fileira 3.",
+        "en": "The letter says it is a knight. Find the square on the f-file and the 3rd rank."
+      },
+      "explain": {
+        "pt": "A notação não diz de onde a peça saiu. Só um cavalo branco alcança f3, então não há dúvida.",
+        "en": "Notation does not say where the piece came from. Only one white knight can reach f3, so there is no doubt."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPPPPPP/RNBQKBNR w KQkq d6 0 2",
+      "arrows": ["e4d5"],
+      "text": {
+        "pt": "O peão não tem letra. O lance de peão é só a casa de chegada: [e4]. A captura leva um x antes da casa: [Nxe5] é cavalo captura em e5. Quando um peão captura, escreva a coluna de onde ele saiu, o x e a casa: [exd5] é o peão da coluna e capturando em d5.",
+        "en": "The pawn has no letter. A pawn move is just the square it lands on: [e4]. A capture gets an x before the square: [Nxe5] is knight captures on e5. When a pawn captures, write the file it came from, the x and the square: [exd5] is the e-file pawn capturing on d5."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPPPPPP/RNBQKBNR w KQkq d6 0 2",
+      "solutions": ["exd5"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue [exd5].",
+        "en": "Play [exd5]."
+      },
+      "hint": {
+        "pt": "É o peão da coluna e capturando na casa d5.",
+        "en": "It is the e-file pawn capturing on the d5 square."
+      },
+      "wrong": {
+        "e5": {
+          "pt": "Esse lance se escreve [e5]: o peão avançou sem capturar. O x pede uma captura em d5.",
+          "en": "That move is written [e5]: the pawn advanced without capturing. The x asks for a capture on d5."
+        }
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+      "arrows": ["h5f7"],
+      "text": {
+        "pt": "Alguns sinais vêm no fim do lance. O sinal + quer dizer xeque. O sinal # quer dizer xeque-mate. O roque pequeno é [O-O] e o roque grande é [O-O-O]. A promoção leva um sinal de igual e a peça nova: [e8=Q]. Dá para juntar tudo: [Qxf7#] é dama captura em f7 com mate.",
+        "en": "Some signs come at the end of a move. The + sign means check. The # sign means checkmate. Castling short is [O-O] and castling long is [O-O-O]. A promotion gets an equals sign and the new piece: [e8=Q]. You can combine everything: [Qxf7#] is queen captures on f7 with checkmate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+      "solutions": ["Qxf7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Jogue [Qxf7#]. Leia por partes: a peça, o x, a casa e o sinal no fim.",
+        "en": "Play [Qxf7#]. Read it in parts: the piece, the x, the square and the sign at the end."
+      },
+      "wrong": {
+        "Bxf7+": {
+          "pt": "Esse lance é [Bxf7+]: bispo captura em f7 com xeque. O pedido era com a dama.",
+          "en": "That move is [Bxf7+]: bishop captures on f7 with check. You were asked to use the queen."
+        }
+      },
+      "explain": {
+        "pt": "Dama captura em f7 e é mate: o bispo de c4 defende a dama, então o rei não pode capturá-la.",
+        "en": "Queen captures on f7 and it is mate: the bishop on c4 defends the queen, so the king cannot capture it."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/3P1N2/PPP2PPP/RNBQKB1R w KQkq - 1 3",
+      "arrows": ["b1d2", "f3d2"],
+      "squares": ["d2"],
+      "text": {
+        "pt": "Às vezes duas peças iguais podem ir para a mesma casa. Aqui os dois cavalos brancos alcançam d2. Para dizer qual deles, coloque a coluna de saída depois da letra da peça: [Nbd2] é o cavalo da coluna b, e [Nfd2] é o cavalo da coluna f. Se as duas peças estão na mesma coluna, use o número da fileira: [R1e2].",
+        "en": "Sometimes two pieces of the same kind can go to the same square. Here both white knights reach d2. To say which one, put the file it starts on after the piece's letter: [Nbd2] is the knight from the b-file, and [Nfd2] is the knight from the f-file. If both pieces are on the same file, use the rank number: [R1e2]."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/3P1N2/PPP2PPP/RNBQKB1R w KQkq - 1 3",
+      "solutions": ["Nbd2"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue [Nbd2].",
+        "en": "Play [Nbd2]."
+      },
+      "wrong": {
+        "Nfd2": {
+          "pt": "Esse foi o cavalo da coluna f, que se escreve [Nfd2]. A letra b pede o cavalo de b1.",
+          "en": "That was the knight from the f-file, written [Nfd2]. The letter b asks for the knight on b1."
+        }
+      },
+      "explain": {
+        "pt": "A letra minúscula depois da peça diz de qual coluna ela saiu.",
+        "en": "The small letter after the piece tells you which file it came from."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqkbnr/ppp2ppp/2np4/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 4",
+      "arrows": ["b5c6"],
+      "text": {
+        "pt": "O bispo branco captura o cavalo de c6 e dá xeque. Como se escreve esse lance?",
+        "en": "The white bishop captures the knight on c6 and gives check. How is this move written?"
+      },
+      "options": [
+        { "pt": "[Bc6+]", "en": "[Bc6+]" },
+        { "pt": "[bxc6]", "en": "[bxc6]" },
+        { "pt": "[Bxc6+]", "en": "[Bxc6+]" },
+        { "pt": "[Bxc6#]", "en": "[Bxc6#]" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Letra do bispo, x de captura, casa c6 e + de xeque. Cuidado com a letra minúscula: [bxc6] seria um peão da coluna b capturando em c6.",
+        "en": "The bishop's letter, x for capture, the c6 square and + for check. Mind the small letter: [bxc6] would be a b-file pawn capturing on c6."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bqkb1r/1ppp1ppp/p1n2n2/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 5",
+      "solutions": ["O-O"],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue [O-O].",
+        "en": "Play [O-O]."
+      },
+      "hint": {
+        "pt": "Dois círculos são o roque pequeno: o rei vai para g1.",
+        "en": "Two circles mean castling short: the king goes to g1."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Uma partida é escrita com o número do lance, o lance das brancas e depois o das pretas: 1. [e4] [e5] 2. [Nf3] [Nc6]. Quem jogou [Nc6]?",
+        "en": "A game is written with the move number, White's move and then Black's: 1. [e4] [e5] 2. [Nf3] [Nc6]. Who played [Nc6]?"
+      },
+      "options": [
+        { "pt": "As brancas, no lance 2", "en": "White, on move 2" },
+        { "pt": "As pretas, no lance 2", "en": "Black, on move 2" },
+        { "pt": "As pretas, no lance 4", "en": "Black, on move 4" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cada número vale para um lance das brancas e a resposta das pretas. O segundo lance depois do número é sempre das pretas.",
+        "en": "Each number covers one white move and Black's reply. The second move after the number is always Black's."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "solutions": ["Bc4"],
+      "verify": "none",
+      "text": { "pt": "Jogue [Bc4].", "en": "Play [Bc4]." }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+      "solutions": ["Nxe5"],
+      "verify": "none",
+      "text": { "pt": "Jogue [Nxe5].", "en": "Play [Nxe5]." }
+    },
+    {
+      "type": "move",
+      "fen": "r4rk1/ppp2ppp/8/8/8/8/PPP2PPP/R4RK1 w - - 0 1",
+      "solutions": ["Rfd1"],
+      "verify": "none",
+      "text": { "pt": "Jogue [Rfd1].", "en": "Play [Rfd1]." },
+      "wrong": {
+        "Rad1": {
+          "pt": "Essa foi a torre da coluna a, que se escreve [Rad1].",
+          "en": "That was the rook from the a-file, written [Rad1]."
+        }
+      },
+      "explain": {
+        "pt": "As duas torres alcançam d1. A letra f diz que é a torre de f1.",
+        "en": "Both rooks can reach d1. The letter f says it is the rook on f1."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+      "arrows": ["c4d5"],
+      "text": {
+        "pt": "O peão branco de c4 captura o peão de d5. Como se escreve?",
+        "en": "The white pawn on c4 captures the pawn on d5. How is it written?"
+      },
+      "options": [
+        { "pt": "[d5]", "en": "[d5]" },
+        { "pt": "[cxd5]", "en": "[cxd5]" },
+        { "pt": "[Bxd5]", "en": "[Bxd5]" },
+        { "pt": "[dxc4]", "en": "[dxc4]" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Coluna de saída c, x de captura e casa de chegada d5.",
+        "en": "Starting file c, x for capture and the landing square d5."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+      "solutions": ["Nf6"],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga com as pretas. Jogue [Nf6].",
+        "en": "You are Black. Play [Nf6]."
+      },
+      "wrong": {
+        "Nc6": {
+          "pt": "Esse lance é [Nc6]. Procure a casa f6.",
+          "en": "That move is [Nc6]. Look for the f6 square."
+        }
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que quer dizer o sinal # no fim de um lance, como em [Qh4#]?",
+        "en": "What does the # sign at the end of a move mean, as in [Qh4#]?"
+      },
+      "options": [
+        { "pt": "Captura", "en": "Capture" },
+        { "pt": "Xeque", "en": "Check" },
+        { "pt": "Xeque-mate", "en": "Checkmate" },
+        { "pt": "Promoção", "en": "Promotion" }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "squares",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+      "answer": ["h5"],
+      "text": {
+        "pt": "Toque na casa onde a dama branca para depois de [Qh5].",
+        "en": "Tap the square where the white queen lands after [Qh5]."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que quer dizer [O-O-O]?",
+        "en": "What does [O-O-O] mean?"
+      },
+      "options": [
+        { "pt": "Roque grande, do lado da dama", "en": "Castling long, on the queen's side" },
+        { "pt": "Roque pequeno, do lado do rei", "en": "Castling short, on the king's side" },
+        { "pt": "Empate", "en": "A draw" }
+      ],
+      "answer": 0
+    }
+  ]
+}

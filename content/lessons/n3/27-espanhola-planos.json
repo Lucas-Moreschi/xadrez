@@ -1,0 +1,243 @@
+{
+  "id": "n3-27-espanhola-planos",
+  "level": 3,
+  "order": 27,
+  "title": {
+    "pt": "Espanhola: pressão paciente",
+    "en": "The Ruy Lopez: patient pressure"
+  },
+  "summary": {
+    "pt": "Bispo em b5, centro sólido e uma manobra de cavalo famosa. E duas armadilhas que todo jogador deve conhecer.",
+    "en": "Bishop on b5, a solid center and a famous knight maneuver. And two traps every player should know."
+  },
+  "minutes": 12,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6",
+        "Ba4",
+        "Nf6",
+        "O-O",
+        "Be7",
+        "Re1",
+        "b5",
+        "Bb3",
+        "d6",
+        "c3",
+        "O-O",
+        "h3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue de brancas a linha principal da Espanhola Fechada.",
+        "en": "Play White in the main line of the Closed Ruy Lopez."
+      },
+      "explain": {
+        "pt": "c3 prepara d4, e h3 evita a cravada em g4. As brancas constroem antes de abrir.",
+        "en": "c3 prepares d4, and h3 prevents the pin on g4. White builds before opening."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R",
+      "arrows": [
+        "b5c6",
+        "f3e5"
+      ],
+      "text": {
+        "pt": "O bispo ataca o cavalo que defende e5. Mas trocar e tomar o peão já não funciona, como você vai ver. A força da Espanhola é outra: o bispo recua para b3 ou c2 e aponta para o rei, enquanto as brancas preparam d4 com calma.",
+        "en": "The bishop attacks the knight that defends e5. But trading and taking the pawn at once does not work, as you will see. The real strength of the Ruy Lopez is different: the bishop drops back to b3 or c2 and points at the king, while White calmly prepares d4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkbnr/1pp2ppp/p1p5/4N3/4P3/8/PPPP1PPP/RNBQK2R b KQkq - 0 1",
+      "moves": [
+        "Qd4",
+        "Nf3",
+        "Qxe4+"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga de pretas. As brancas trocaram em c6 e tomaram em e5. Recupere o peão.",
+        "en": "You play Black. White traded on c6 and took on e5. Win the pawn back."
+      },
+      "explain": {
+        "pt": "A dama ataca o cavalo e o peão de e4 ao mesmo tempo.",
+        "en": "The queen attacks the knight and the e4 pawn at once."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 1",
+      "moves": [
+        "c5",
+        "Qd5",
+        "Be6",
+        "Qc6+",
+        "Bd7",
+        "Qd5",
+        "c4|Be6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A Arca de Noé: prenda o bispo de b3 com peões, ganhando tempo com a dama.",
+        "en": "You play Black. Noah's Ark: trap the b3 bishop with pawns, gaining time on the queen."
+      },
+      "explain": {
+        "pt": "O bispo ficou sem casas. A armadilha pega quem recaptura em d4 com a dama.",
+        "en": "The bishop has no squares. The trap catches those who recapture on d4 with the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bq1rk1/2pnbppp/p2p1n2/1p2p3/3PP3/1BP2N1P/PP3PP1/RNBQR1K1 w - - 1 11",
+      "moves": [
+        "Nbd2",
+        "Bb7",
+        "Bc2",
+        "Re8",
+        "Nf1",
+        "Bf8",
+        "Ng3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "A manobra clássica: leve o cavalo de b1 até g3.",
+        "en": "The classic maneuver: bring the knight from b1 to g3."
+      },
+      "explain": {
+        "pt": "De g3 o cavalo olha para f5 e apoia e4. A torre em e1 já tinha liberado a casa f1.",
+        "en": "From g3 the knight eyes f5 and supports e4. The rook on e1 had already freed the f1 square."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que as brancas jogam c3 na Espanhola?",
+        "en": "Why does White play c3 in the Ruy Lopez?"
+      },
+      "options": [
+        {
+          "pt": "Para apoiar d4 e dar a casa c2 ao bispo",
+          "en": "To support d4 and give the bishop the c2 square"
+        },
+        {
+          "pt": "Para rocar grande",
+          "en": "To castle queenside"
+        },
+        {
+          "pt": "Para atacar b5",
+          "en": "To attack b5"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Um lance, duas funções. É assim que se constrói pressão.",
+        "en": "One move, two jobs. That is how pressure is built."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6",
+        "Ba4",
+        "Nf6",
+        "O-O"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue até o roque.",
+        "en": "Play until you castle."
+      },
+      "explain": {
+        "pt": "As brancas não precisam defender e4 já: se as pretas tomarem, a coluna e abre contra o rei.",
+        "en": "White need not defend e4 yet: if Black takes, the e-file opens against the king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 1",
+      "moves": [
+        "c5",
+        "Qd5",
+        "Be6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Comece a Arca de Noé.",
+        "en": "You play Black. Start Noah's Ark."
+      },
+      "explain": {
+        "pt": "A dama é atacada duas vezes, e o bispo de b3 vai ficar preso.",
+        "en": "The queen is hit twice, and the b3 bishop will be trapped."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Para onde vai o cavalo de b1 na manobra clássica?",
+        "en": "Where does the b1 knight go in the classic maneuver?"
+      },
+      "options": [
+        {
+          "pt": "c3 e d5",
+          "en": "c3 and d5"
+        },
+        {
+          "pt": "d2, f1 e g3",
+          "en": "d2, f1 and g3"
+        },
+        {
+          "pt": "a3 e c2",
+          "en": "a3 and c2"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Ele chega à ala do rei sem atrapalhar o peão c.",
+        "en": "It reaches the kingside without getting in the way of the c-pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As brancas trocam em c6 e tomam em e5 logo no começo. Por que não ganham um peão?",
+        "en": "White trades on c6 and takes on e5 right away. Why do they not win a pawn?"
+      },
+      "options": [
+        {
+          "pt": "A dama preta em d4 ataca o cavalo e e4",
+          "en": "The black queen on d4 attacks the knight and e4"
+        },
+        {
+          "pt": "O cavalo fica preso em e5",
+          "en": "The knight is trapped on e5"
+        },
+        {
+          "pt": "As pretas dão mate",
+          "en": "Black gives mate"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "E as pretas ainda ficam com o par de bispos.",
+        "en": "And Black also keeps the bishop pair."
+      }
+    }
+  ]
+}

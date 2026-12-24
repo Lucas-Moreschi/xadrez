@@ -1,0 +1,299 @@
+{
+  "id": "n4-13-torneio-e-psicologia",
+  "level": 4,
+  "order": 13,
+  "title": { "pt": "Torneio e psicologia", "en": "Tournament play and psychology" },
+  "summary": {
+    "pt": "Preparação, rotina entre rodadas, propostas de empate, adversários muito mais fortes ou mais fracos, a volta depois da derrota e as regras da FIDE que você usa na mesa.",
+    "en": "Preparation, the routine between rounds, draw offers, much stronger or weaker opponents, coming back after a loss and the FIDE rules you use at the board."
+  },
+  "minutes": 15,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Um torneio não se ganha só com lances. Ao longo de várias rodadas contam a energia, a cabeça e o conhecimento das regras. Dois jogadores da mesma força terminam com um ponto de diferença porque um dormiu bem, soube quando aceitar um empate e reclamou a repetição do jeito certo. Esta lição trata dessa parte do jogo.",
+        "en": "A tournament is not won by moves alone. Over several rounds, energy, mindset and knowledge of the rules all count. Two players of equal strength finish a point apart because one slept well, knew when to take a draw and claimed the repetition correctly. This lesson is about that part of the game."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Antes do torneio: feche o repertório com semanas de antecedência, resolva tática todos os dias e jogue partidas de treino no ritmo do evento. Ajuste o sono ao horário das rodadas. Antes de cada partida, 30 a 60 minutos bastam: veja o que o adversário joga, escolha uma linha que você já conhece e reveja os planos típicos, não variantes longas decoradas. Pare a tempo de chegar descansado à mesa.",
+        "en": "Before the event: settle your repertoire weeks ahead, solve tactics every day and play training games at the event's time control. Adjust your sleep to the round times. Before each game, 30 to 60 minutes are enough: see what your opponent plays, choose a line you already know and review the typical plans, not long memorised variations. Stop in time to arrive at the board rested."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O emparceiramento saiu uma hora antes da rodada. O adversário joga uma linha aguda que você conhece mal. Como usar essa hora?",
+        "en": "The pairings come out one hour before the round. Your opponent plays a sharp line you know poorly. How do you use the hour?"
+      },
+      "options": [
+        { "pt": "Decorar a linha principal aguda até o lance 25", "en": "Memorise the sharp main line up to move 25" },
+        { "pt": "Escolher um desvio sólido que você já joga e rever os planos dele", "en": "Choose a solid sideline you already play and review its plans" },
+        { "pt": "Jogar blitz online para aquecer", "en": "Play online blitz to warm up" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Teoria decorada em uma hora some no primeiro lance diferente, e você chega cansado. Leve o adversário para um terreno que você entende.",
+        "en": "Theory crammed in an hour vanishes at the first different move, and you arrive tired. Take your opponent to ground you understand."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Entre rodadas a prioridade é recuperar energia: comer leve, beber água, caminhar, dormir. Olhe só a abertura e o momento crítico da partida que acabou, em poucos minutos, e anote uma frase. Não faça análise profunda com o motor entre rodadas: ela gasta a energia de que você precisa e prende a sua cabeça na partida anterior. A análise séria fica para depois do torneio.",
+        "en": "Between rounds the priority is to recover energy: eat light, drink water, walk, sleep. Look only at the opening and the critical moment of the game just finished, for a few minutes, and write down one sentence. Do not analyse deeply with the engine between rounds: it burns the energy you need and keeps your head in the previous game. Serious analysis waits until after the tournament."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Dia de rodada dupla. Você perdeu de manhã uma partida confusa e tem 90 minutos até a próxima. O que fazer?",
+        "en": "A double-round day. You lost a messy game in the morning and have 90 minutes until the next one. What do you do?"
+      },
+      "options": [
+        { "pt": "Passar a partida inteira no motor para achar todos os erros", "en": "Run the whole game through the engine to find every mistake" },
+        { "pt": "Jogar blitz para recuperar a confiança", "en": "Play blitz to get your confidence back" },
+        { "pt": "Comer, caminhar e dar uma olhada rápida na abertura da próxima partida", "en": "Eat, walk and take a quick look at the opening for the next game" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A partida perdida não muda mais. A próxima depende de você chegar com a cabeça limpa.",
+        "en": "The lost game cannot change any more. The next one depends on your arriving with a clear head."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Empate. Pela regra, você faz o seu lance, propõe e só então aperta o relógio. A proposta não pode ser retirada e vale até o adversário aceitar, recusar ou jogar. Repetir propostas para incomodar é proibido, e alguns torneios vetam propostas antes de certo lance. Para decidir, avalie primeiro a posição, com honestidade, e só depois a situação: pontos de que você precisa, relógio, cansaço. O rating do adversário vem por último.",
+        "en": "Draws. By the rules, you make your move, offer, and only then press the clock. The offer cannot be withdrawn and stands until your opponent accepts, declines or moves. Repeating offers to annoy is forbidden, and some events ban offers before a certain move. To decide, first assess the position, honestly, and only then the situation: the points you need, the clock, fatigue. Your opponent's rating comes last."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem um peão a mais, sadio, sem risco e com tempo no relógio. O adversário, 150 pontos acima de você, propõe empate. E agora?",
+        "en": "You are a healthy pawn up, with no risk and time on the clock. Your opponent, rated 150 points above you, offers a draw. Now what?"
+      },
+      "options": [
+        { "pt": "Recusar e jogar: a posição decide, não o rating", "en": "Decline and play on: the position decides, not the rating" },
+        { "pt": "Aceitar: meio ponto contra um jogador mais forte é sempre bom", "en": "Accept: half a point against a stronger player is always good" },
+        { "pt": "Aceitar, porque recusar seria falta de respeito", "en": "Accept, because declining would be disrespectful" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A proposta de quem está pior é uma informação: ele também acha que você está melhor. Aceitar por medo do rating é um dos erros mais caros do xadrez de torneio.",
+        "en": "A draw offer from the worse side is information: your opponent also thinks you are better. Accepting out of fear of a rating is one of the costliest mistakes in tournament chess."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Contra alguém muito mais forte, jogue as suas aberturas e os lances mais sólidos que você conhece. Não aposte em gambitos duvidosos nem troque tudo em busca do empate: a passividade é o terreno do jogador forte. Mantenha a tensão e faça-o provar. Contra alguém muito mais fraco, nada de desprezo nem de pressa: não force, acumule pequenas vantagens e deixe a pressão longa produzir o erro. E não entre em apuro de tempo, que iguala as forças.",
+        "en": "Against a much stronger player, play your own openings and the soundest moves you know. Do not gamble on dubious gambits or trade everything hoping for a draw: passivity is the strong player's ground. Keep the tension and make them prove it. Against a much weaker player, no contempt and no hurry: do not force matters, pile up small advantages and let long pressure produce the mistake. And stay out of time trouble, which levels the strengths."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário tem 300 pontos a menos e a posição saiu igual da abertura. Como conduzir a partida?",
+        "en": "Your opponent is rated 300 points lower and the position is level after the opening. How do you handle the game?"
+      },
+      "options": [
+        { "pt": "Sacrificar logo para complicar e ganhar rápido", "en": "Sacrifice at once to complicate and win quickly" },
+        { "pt": "Manter as peças, melhorar a posição e criar problemas lance após lance", "en": "Keep the pieces on, improve the position and set problems move after move" },
+        { "pt": "Propor empate para poupar energia", "en": "Offer a draw to save energy" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A diferença de força aparece ao longo de muitas decisões, não num lance só. O sacrifício incorreto dá ao mais fraco a única chance de que ele precisava.",
+        "en": "The gap in strength shows over many decisions, not in one move. An unsound sacrifice gives the weaker player the only chance they needed."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Depois de uma derrota, a partida mais perigosa é a seguinte. A vontade de recuperar o ponto leva a arriscar demais, e duas derrotas seguidas custam bem mais que uma. Tenha um ritual curto e fixo: sair da sala, caminhar, comer, escrever uma frase sobre a causa. Na rodada seguinte, o objetivo é uma partida normal: abertura conhecida, lances sólidos, sem vingança.",
+        "en": "After a loss, the most dangerous game is the next one. The urge to win the point back leads to over-risking, and two losses in a row cost far more than one. Have a short, fixed ritual: leave the hall, walk, eat, write one sentence about the cause. In the next round the goal is a normal game: a familiar opening, solid moves, no revenge."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Regras da FIDE, parte 1. Peça tocada é peça jogada: se você toca de propósito numa peça sua, tem de movê-la; numa peça do adversário, tem de capturá-la, se houver lance legal. Para ajeitar, avise antes, na sua vez. Anotação: lance a lance, nunca antes de jogar. Com menos de cinco minutos e sem acréscimo de 30 segundos você pode parar de anotar; com acréscimo de 30 segundos, anota sempre. Celular: é proibido ter um com você na área de jogo, e a pena é a derrota.",
+        "en": "FIDE rules, part 1. Touch-move: if you deliberately touch one of your pieces, you must move it; one of your opponent's, you must capture it, if a legal move exists. To adjust, say so first, on your own move. Recording: move by move, never before playing. With under five minutes and no 30-second increment you may stop recording; with a 30-second increment, you always record. Phones: having one on you in the playing area is forbidden, and the penalty is loss of the game."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/8/8/4NK1p/7k w - - 0 1",
+      "text": {
+        "pt": "Queda de seta. Você, de brancas, tem só rei e cavalo; as pretas têm rei e peão. O tempo das pretas acaba. Qual é o resultado?",
+        "en": "Flag fall. You, as White, have only king and knight; Black has king and pawn. Black's time runs out. What is the result?"
+      },
+      "options": [
+        { "pt": "Empate: um cavalo sozinho não dá mate", "en": "Draw: a lone knight cannot mate" },
+        { "pt": "Vitória das pretas, que têm o peão", "en": "Black wins, having the pawn" },
+        { "pt": "Vitória das brancas: existe uma sequência legal de lances que leva ao mate", "en": "White wins: a legal series of moves leading to mate exists" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Quem estoura o tempo perde, a menos que o adversário não possa dar mate por nenhuma sequência legal de lances. Aqui o mate é possível, porque o peão tira a casa de fuga do próprio rei. Contra o rei sozinho, o seu cavalo não bastaria e seria empate.",
+        "en": "Whoever runs out of time loses, unless the opponent cannot mate by any legal series of moves. Here mate is possible, because the pawn takes the escape square from its own king. Against a lone king, your knight would not be enough and it would be a draw."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Regras da FIDE, parte 2. Lance ilegal no xadrez clássico: o primeiro dá dois minutos ao adversário; o segundo do mesmo jogador perde a partida. Empate por repetição: a mesma posição três vezes, com o mesmo lado a jogar e os mesmos direitos, mesmo sem ser em lances seguidos. Regra dos 50 lances: 50 lances de cada lado sem captura nem lance de peão. Nos dois casos o empate não é automático: é você que reclama, na sua vez. Só com cinco repetições ou 75 lances o árbitro encerra sozinho.",
+        "en": "FIDE rules, part 2. An illegal move in classical chess: the first gives your opponent two extra minutes; the second by the same player loses the game. Draw by repetition: the same position three times, with the same side to move and the same rights, even if not on consecutive moves. The 50-move rule: 50 moves by each side with no capture and no pawn move. In both cases the draw is not automatic: you must claim it, on your move. Only at five repetitions or 75 moves does the arbiter end the game unasked."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O lance que você vai jogar repete a posição pela terceira vez. Como reclamar o empate?",
+        "en": "The move you are about to play repeats the position for the third time. How do you claim the draw?"
+      },
+      "options": [
+        { "pt": "Jogar o lance, apertar o relógio e então chamar o árbitro", "en": "Play the move, press the clock and then call the arbiter" },
+        { "pt": "Escrever o lance na planilha sem jogá-lo, parar o relógio e chamar o árbitro", "en": "Write the move on the scoresheet without playing it, stop the clock and call the arbiter" },
+        { "pt": "Avisar o adversário que é empate e parar os relógios", "en": "Tell your opponent it is a draw and stop the clocks" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Se você joga o lance e aperta o relógio, perde o direito de reclamar naquele momento. E cuidado: se a reclamação estiver errada, o adversário ganha dois minutos.",
+        "en": "If you play the move and press the clock, you lose the right to claim at that moment. And take care: if the claim is wrong, your opponent gets two extra minutes."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Na sua vez, você pega o cavalo para jogar e percebe que o lance perde uma peça. O cavalo tem outros lances legais. O que a regra manda?",
+        "en": "On your move, you pick up your knight to play it and realise the move loses a piece. The knight has other legal moves. What does the rule say?"
+      },
+      "options": [
+        { "pt": "Você pode soltar o cavalo e jogar outra peça", "en": "You may put the knight back and move another piece" },
+        { "pt": "Você tem de jogar o cavalo, para qualquer casa legal", "en": "You must move the knight, to any legal square" },
+        { "pt": "Você tem de jogar o cavalo para a casa em que pensou", "en": "You must move the knight to the square you had in mind" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Peça tocada, peça jogada. A casa só fica definida quando você solta a peça nela.",
+        "en": "Touch-move. The square is only fixed once you release the piece on it."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Ritmo de 90 minutos com acréscimo de 30 segundos por lance. Restam dois minutos no seu relógio. Você pode parar de anotar?",
+        "en": "The time control is 90 minutes with a 30-second increment per move. You have two minutes left. May you stop recording the moves?"
+      },
+      "options": [
+        { "pt": "Sim, com menos de cinco minutos ninguém anota", "en": "Yes, under five minutes nobody records" },
+        { "pt": "Sim, se o adversário concordar", "en": "Yes, if your opponent agrees" },
+        { "pt": "Não: com acréscimo de 30 segundos a anotação é sempre obrigatória", "en": "No: with a 30-second increment recording is always compulsory" }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Partida clássica. O adversário completa um lance ilegal, o primeiro dele na partida. O que acontece?",
+        "en": "A classical game. Your opponent completes an illegal move, their first in the game. What happens?"
+      },
+      "options": [
+        { "pt": "A posição volta, ele joga um lance legal e você ganha dois minutos", "en": "The position is restored, they play a legal move and you get two extra minutes" },
+        { "pt": "Ele perde a partida na hora", "en": "They lose the game at once" },
+        { "pt": "Nada: o lance fica valendo se você não reclamar na hora", "en": "Nothing: the move stands unless you complain immediately" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A derrota vem no segundo lance ilegal completado pelo mesmo jogador. Pare o relógio e chame o árbitro; não resolva sozinho. A peça tocada continua valendo para o lance que ele vai refazer.",
+        "en": "The loss comes with the second illegal move completed by the same player. Stop the clock and call the arbiter; do not settle it yourselves. Touch-move still applies to the move they replay."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o momento correto de propor empate?",
+        "en": "When is the correct moment to offer a draw?"
+      },
+      "options": [
+        { "pt": "Enquanto o adversário pensa", "en": "While your opponent is thinking" },
+        { "pt": "Antes de fazer o seu lance", "en": "Before making your move" },
+        { "pt": "Depois de fazer o seu lance e antes de apertar o relógio", "en": "After making your move and before pressing the clock" }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O seu tempo acabou. O adversário tem apenas o rei. Qual é o resultado?",
+        "en": "Your time has run out. Your opponent has only a king. What is the result?"
+      },
+      "options": [
+        { "pt": "Empate: ele não pode dar mate por nenhuma sequência de lances", "en": "Draw: they cannot mate by any series of moves" },
+        { "pt": "Derrota: a seta caiu", "en": "Loss: the flag has fallen" },
+        { "pt": "Depende de quanto material você tem", "en": "It depends on how much material you have" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que não se faz entre duas rodadas do mesmo dia?",
+        "en": "What should you not do between two rounds on the same day?"
+      },
+      "options": [
+        { "pt": "Comer leve e caminhar", "en": "Eat light and take a walk" },
+        { "pt": "Analisar a fundo, com o motor, a partida que acabou", "en": "Analyse the finished game in depth with the engine" },
+        { "pt": "Rever em minutos a abertura da próxima partida", "en": "Spend a few minutes on the opening for the next game" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A análise profunda gasta energia e mantém a cabeça na partida errada. Ela fica para depois do torneio.",
+        "en": "Deep analysis burns energy and keeps your head in the wrong game. It waits until after the tournament."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você perdeu a rodada 4. Qual é a melhor meta para a rodada 5?",
+        "en": "You lost round 4. What is the best goal for round 5?"
+      },
+      "options": [
+        { "pt": "Ganhar de qualquer jeito para recuperar o ponto", "en": "Win at any cost to get the point back" },
+        { "pt": "Empatar rápido para estancar a queda", "en": "Draw quickly to stop the slide" },
+        { "pt": "Jogar uma partida normal: abertura conhecida e lances sólidos", "en": "Play a normal game: a familiar opening and solid moves" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Forçar a vitória depois de perder é a receita da segunda derrota. A partida normal devolve o seu nível, e o resultado vem dele.",
+        "en": "Forcing a win after a loss is the recipe for a second loss. A normal game brings your level back, and the result follows from it."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "A última captura foi no lance 40 e desde então nenhum peão se moveu. Quando o empate pelos 50 lances pode ser reclamado?",
+        "en": "The last capture was on move 40 and no pawn has moved since. When can the 50-move draw be claimed?"
+      },
+      "options": [
+        { "pt": "No lance 65: são 50 lances contando os dos dois lados", "en": "On move 65: 50 moves counting both sides" },
+        { "pt": "Quando cada lado tiver feito 50 lances sem captura nem lance de peão", "en": "Once each side has made 50 moves with no capture and no pawn move" },
+        { "pt": "Nunca: o árbitro declara sozinho", "en": "Never: the arbiter declares it unasked" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "São 50 lances de cada lado, e quem reclama é o jogador, na sua vez. O árbitro só encerra sozinho aos 75 lances.",
+        "en": "It is 50 moves by each side, and the player claims, on their own move. The arbiter only ends the game unasked at 75 moves."
+      }
+    }
+  ]
+}

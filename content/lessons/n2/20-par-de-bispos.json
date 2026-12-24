@@ -1,0 +1,235 @@
+{
+  "id": "n2-20-par-de-bispos",
+  "level": 2,
+  "order": 20,
+  "title": {
+    "pt": "O par de bispos",
+    "en": "The bishop pair"
+  },
+  "summary": {
+    "pt": "Dois bispos cobrem as duas cores. Em posição aberta, essa dupla vale mais do que parece.",
+    "en": "Two bishops cover both colors. In an open position, the pair is worth more than it seems."
+  },
+  "minutes": 9,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/pp3ppp/8/8/8/1P1B4/PB3PPP/6K1",
+      "arrows": [
+        "b2g7",
+        "d3h7"
+      ],
+      "text": {
+        "pt": "Um bispo sozinho nunca toca em metade do tabuleiro. Com os dois, não sobra casa fora de alcance. Em posição aberta, sem peões travando o centro, eles varrem o tabuleiro de longe e apontam juntos para o roque. Costuma valer cerca de meio peão a mais.",
+        "en": "A single bishop never touches half of the board. With both, no square is out of reach. In an open position, with no pawns locking the center, they sweep the board from afar and aim at the castled king together. The pair is usually worth about half a pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem os dois bispos. Qual tipo de posição quer?",
+        "en": "You have the bishop pair. What kind of position do you want?"
+      },
+      "options": [
+        {
+          "pt": "Fechada, com correntes de peões travadas",
+          "en": "Closed, with locked pawn chains"
+        },
+        {
+          "pt": "Aberta, com linhas livres e peões dos dois lados",
+          "en": "Open, with free lines and pawns on both wings"
+        },
+        {
+          "pt": "Tanto faz",
+          "en": "It does not matter"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Bispo quer distância e diagonais. Troque peões do centro e evite travar a posição.",
+        "en": "Bishops want distance and diagonals. Trade central pawns and avoid locking the position."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2kr1b1r/pp1n1ppp/Q1p1p1q1/3n4/3P1B2/6N1/PPP2PPP/R3KB1R w KQ - 4 13",
+      "moves": [
+        "Qxc6+",
+        "bxc6",
+        "Ba6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O tema mais bonito da dupla é o mate de Boden: dois bispos cruzando diagonais contra o roque grande. Encontre-o.",
+        "en": "The pair's most beautiful theme is Boden's mate: two bishops crossing diagonals against the king castled long. Find it."
+      },
+      "explain": {
+        "pt": "O bispo de f4 cobre b8 e c7, e o de a6 dá o xeque. A dama abriu a porta.",
+        "en": "The bishop on f4 covers b8 and c7, and the one on a6 gives the check. The queen opened the door."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3kb1r/pbB1pppp/1p4n1/3n4/8/2N5/PP3PPP/R3KBNR w KQkq - 0 13",
+      "moves": [
+        "Bb5+",
+        "Bc6",
+        "Bxc6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Os dois bispos contra um rei no centro.",
+        "en": "The two bishops against a king in the center."
+      },
+      "explain": {
+        "pt": "O bispo de c7 tira d8, e o outro entra pela diagonal clara.",
+        "en": "The bishop on c7 takes away d8, and the other one comes in along the light diagonal."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/4p3/1bB1P3/2NP1N2/PPP2PPP/R1BQ1RK1 b - - 0 1",
+      "text": {
+        "pt": "Você joga de pretas. Vale trocar o bispo de b4 pelo cavalo de c3?",
+        "en": "You play Black. Is it worth trading the b4 bishop for the c3 knight?"
+      },
+      "options": [
+        {
+          "pt": "Sempre: cavalo vale mais",
+          "en": "Always: a knight is worth more"
+        },
+        {
+          "pt": "Nunca",
+          "en": "Never"
+        },
+        {
+          "pt": "Só com um motivo: dobrar peões, tirar um defensor ou fechar o jogo",
+          "en": "Only with a reason: doubling pawns, removing a defender or closing the game"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A troca entrega o par. Ela é boa quando você recebe algo concreto em troca, como peões dobrados em c2 e c3.",
+        "en": "The trade gives up the pair. It is good when you get something concrete back, like doubled pawns on c2 and c3."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r4rk1/pp3ppp/2n2n2/3p4/8/P1P2P2/1B2B1PP/R4RK1",
+      "arrows": [
+        "c6e5",
+        "e5c4"
+      ],
+      "text": {
+        "pt": "Como jogar contra o par? Troque um dos bispos assim que puder. Feche o centro. Ponha um cavalo numa casa central protegida, de onde ninguém o expulsa. E, de preferência, coloque seus peões na cor do bispo que sobrar para o adversário, para tapar as diagonais dele.",
+        "en": "How do you play against the pair? Trade one of the bishops as soon as you can. Close the center. Put a knight on a protected central square, where nobody can kick it. And preferably place your pawns on the color of the bishop your opponent is left with, to block its diagonals."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "doubleBishopMate",
+        "bodenMate"
+      ],
+      "rating": [
+        900,
+        1500
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Mates com os dois bispos.",
+        "en": "Mates with the two bishops."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "1k1r2nr/ppp1qppp/3b4/7b/Q2P4/4P2P/PP1N1PP1/R1B1KB1R b KQ - 0 11",
+      "moves": [
+        "Qxe3+",
+        "fxe3",
+        "Bg3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está preso no centro, e os seus bispos miram perto dele.",
+        "en": "You play Black. The white king is stuck in the center, and your bishops aim close to it."
+      },
+      "explain": {
+        "pt": "Um bispo cobre d1 e e2, o outro dá mate de g3.",
+        "en": "One bishop covers d1 and e2, the other mates from g3."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quanto vale, em média, ter o par de bispos em posição aberta?",
+        "en": "How much, on average, is the bishop pair worth in an open position?"
+      },
+      "options": [
+        {
+          "pt": "Cerca de meio peão",
+          "en": "About half a pawn"
+        },
+        {
+          "pt": "Uma torre",
+          "en": "A rook"
+        },
+        {
+          "pt": "Nada",
+          "en": "Nothing"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "É uma vantagem pequena e duradoura, que cresce quando os peões somem.",
+        "en": "It is a small, lasting advantage that grows as pawns disappear."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário tem os dois bispos. O que ajuda você?",
+        "en": "Your opponent has the bishop pair. What helps you?"
+      },
+      "options": [
+        {
+          "pt": "Abrir o centro",
+          "en": "Opening the center"
+        },
+        {
+          "pt": "Trocar os peões",
+          "en": "Trading pawns"
+        },
+        {
+          "pt": "Trocar um dos bispos ou fechar a posição",
+          "en": "Trading one of the bishops or closing the position"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Sem o par, a vantagem desaparece.",
+        "en": "Without the pair, the advantage is gone."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/8/8/8/3B4/3B4/8/6K1",
+      "answer": [
+        "g7",
+        "h7",
+        "h8"
+      ],
+      "text": {
+        "pt": "Os bispos brancos estão em d3 e d4. Marque as casas ao lado do rei preto que eles atacam.",
+        "en": "The white bishops are on d3 and d4. Mark the squares next to the black king that they attack."
+      },
+      "explain": {
+        "pt": "Lado a lado, eles cobrem diagonais vizinhas. É por isso que dois bispos conseguem dar mate sozinhos com o rei.",
+        "en": "Side by side, they cover neighboring diagonals. That is why two bishops can force mate with the king's help."
+      }
+    }
+  ]
+}

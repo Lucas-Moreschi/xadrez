@@ -1,0 +1,241 @@
+{
+  "id": "n1-04-ataque-descoberto",
+  "level": 1,
+  "order": 4,
+  "title": { "pt": "O ataque descoberto", "en": "The discovered attack" },
+  "summary": {
+    "pt": "Uma peça sai da frente e abre o ataque de outra: duas ameaças num lance só. No xeque duplo, só o rei pode responder.",
+    "en": "One piece steps aside and opens another piece's attack: two threats in one move. In a double check, only the king can answer."
+  },
+  "minutes": 10,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3q2k1/5ppp/8/8/8/3B4/5PPP/3R2K1",
+      "arrows": ["d1d8"],
+      "squares": ["d3"],
+      "text": {
+        "pt": "A torre de d1 mira a dama de d8, mas o seu próprio bispo está no caminho. Se o bispo sair, a torre passa a atacar a dama. Isso é um ataque descoberto: uma peça sai da frente e abre a linha de outra. O segredo é sair fazendo uma ameaça forte, de preferência xeque. Assim são duas ameaças ao mesmo tempo, e o adversário só responde a uma.",
+        "en": "The rook on d1 aims at the queen on d8, but your own bishop is in the way. If the bishop moves, the rook attacks the queen. That is a discovered attack: one piece steps aside and opens another piece's line. The secret is to step aside with a strong threat, ideally a check. Then there are two threats at once, and your opponent can answer only one."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3q2k1/5ppp/8/8/8/3B4/5PPP/3R2K1 w - - 0 1",
+      "moves": ["Bxh7+", "Kxh7", "Rxd8"],
+      "text": {
+        "pt": "Tire o bispo da frente da torre com xeque. Depois capture a dama.",
+        "en": "Move the bishop out of the rook's way with check. Then capture the queen."
+      },
+      "hint": {
+        "pt": "O bispo só tem um lance que dá xeque.",
+        "en": "The bishop has only one move that gives check."
+      },
+      "explain": {
+        "pt": "O rei teve de cuidar do xeque, e a dama ficou atacada pela torre. As brancas deram um bispo e ganharam a dama.",
+        "en": "The king had to deal with the check, and the queen was left attacked by the rook. White gave a bishop and won the queen."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3q2k1/5ppp/8/8/8/3B4/5PPP/3R2K1 w - - 0 1",
+      "text": {
+        "pt": "Na mesma posição, e se o bispo saísse da frente sem xeque, indo para c4?",
+        "en": "In the same position, what if the bishop stepped aside without check, going to c4?"
+      },
+      "options": [
+        { "pt": "Dá no mesmo: a dama preta cai", "en": "Same thing: the black queen falls" },
+        { "pt": "As pretas capturam a torre de d1 com a dama, com xeque", "en": "Black captures the rook on d1 with the queen, with check" },
+        { "pt": "As pretas capturam o bispo", "en": "Black captures the bishop" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A dama preta também ataca a sua torre. Sem xeque, as pretas jogam primeiro: [Qxd1+]. No ataque descoberto, a peça que sai da frente precisa criar uma ameaça que não deixe tempo ao adversário.",
+        "en": "The black queen attacks your rook too. Without a check, Black strikes first: [Qxd1+]. In a discovered attack, the piece that steps aside must create a threat that leaves the opponent no time."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "4k3/ppp2ppp/1q6/4N3/8/8/PPP2PPP/4R1K1",
+      "arrows": ["e1e8"],
+      "squares": ["e5"],
+      "text": {
+        "pt": "Quando a peça de trás mira o rei, o ataque descoberto vira xeque descoberto. É ainda mais forte: a peça que sai da frente pode ir para onde quiser, porque o adversário é obrigado a responder ao xeque da outra. Aqui a torre de e1 mira o rei, e o cavalo de e5 está na frente.",
+        "en": "When the piece behind aims at the king, the discovered attack becomes a discovered check. It is even stronger: the piece that steps aside can go wherever it likes, because the opponent has to answer the other piece's check. Here the rook on e1 aims at the king, and the knight on e5 is in front."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4k3/ppp2ppp/1q6/4N3/8/8/PPP2PPP/4R1K1 w - - 0 1",
+      "moves": ["Nc4+", "Kf8", "Nxb6"],
+      "text": {
+        "pt": "Mova o cavalo de modo que a torre dê xeque e o cavalo ataque a dama. Depois capture a dama.",
+        "en": "Move the knight so that the rook gives check and the knight attacks the queen. Then capture the queen."
+      },
+      "hint": {
+        "pt": "O cavalo deve ir para uma casa que ataque b6 e onde o rei não possa capturá-lo.",
+        "en": "The knight should go to a square that attacks b6 and where the king cannot capture it."
+      },
+      "explain": {
+        "pt": "O xeque veio da torre, e o cavalo aproveitou o lance para atacar a dama. As pretas tiveram de cuidar do rei e perderam a dama.",
+        "en": "The check came from the rook, and the knight used the move to attack the queen. Black had to look after the king and lost the queen."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "3qk3/pppp1ppp/5N2/8/8/8/PPP2PPP/4R1K1",
+      "arrows": ["e1e8", "f6e8"],
+      "text": {
+        "pt": "Xeque duplo: a peça que sai da frente também dá xeque. O rei é atacado por duas peças ao mesmo tempo. Capturar uma não resolve, porque a outra continua dando xeque. Colocar uma peça no meio também não. Contra o xeque duplo só existe uma resposta: mover o rei. Se o rei não tem casa, é mate.",
+        "en": "Double check: the piece that steps aside gives check as well. The king is attacked by two pieces at once. Capturing one does not help, because the other still gives check. Blocking does not help either. Against a double check there is only one answer: move the king. If the king has no square, it is checkmate."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3qk3/pppp1ppp/5N2/8/8/8/PPP2PPP/4R1K1 b - - 0 1",
+      "orientation": "w",
+      "arrows": ["e1e8", "f6e8"],
+      "text": {
+        "pt": "As pretas estão em xeque duplo, do cavalo e da torre. Como elas podem responder?",
+        "en": "Black is in double check, from the knight and the rook. How can Black answer?"
+      },
+      "options": [
+        { "pt": "Capturando o cavalo com o peão de g7", "en": "By capturing the knight with the g7 pawn" },
+        { "pt": "Colocando a dama em e7", "en": "By putting the queen on e7" },
+        { "pt": "Só movendo o rei, para f8", "en": "Only by moving the king, to f8" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Se o peão capturar o cavalo, a torre continua dando xeque. Se a dama tapar a coluna, o cavalo continua dando xeque. Só o rei resolve os dois de uma vez.",
+        "en": "If the pawn takes the knight, the rook still gives check. If the queen blocks the file, the knight still gives check. Only the king deals with both at once."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3qkb2/3p2pp/8/8/4B3/8/5PPP/4R1K1 w - - 0 1",
+      "solutions": ["Bg6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Dê xeque duplo com o bispo. O rei preto está cercado pelas próprias peças.",
+        "en": "Give a double check with the bishop. The black king is hemmed in by its own pieces."
+      },
+      "hint": {
+        "pt": "O bispo deve sair da coluna e e dar xeque pela diagonal ao mesmo tempo.",
+        "en": "The bishop must leave the e-file and give check along a diagonal at the same time."
+      },
+      "wrong": {
+        "Bc6+": {
+          "pt": "Aqui só a torre dá xeque: o peão de d7 fecha a diagonal do bispo. As pretas tapam a coluna com a dama ou o bispo.",
+          "en": "Here only the rook gives check: the d7 pawn closes the bishop's diagonal. Black blocks the file with the queen or the bishop."
+        }
+      },
+      "explain": {
+        "pt": "Torre e bispo dão xeque juntos. O peão de h7 poderia capturar o bispo, mas a torre continuaria dando xeque. O rei não tem casa: xeque-mate.",
+        "en": "Rook and bishop give check together. The h7 pawn could capture the bishop, but the rook would still give check. The king has no square: checkmate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/Qpp2ppp/8/4b3/8/8/PPP2PPP/4K2R b - - 0 1",
+      "moves": ["Bd4+", "Kf1", "Bxa7"],
+      "text": {
+        "pt": "Pretas jogam. A dama branca foi buscar um peão em a7 e ficou longe. A sua torre mira o rei branco. Use o xeque descoberto para ganhar a dama.",
+        "en": "Black to move. The white queen went pawn hunting on a7 and is far away. Your rook aims at the white king. Use the discovered check to win the queen."
+      },
+      "hint": {
+        "pt": "De qual casa o bispo ataca a7?",
+        "en": "From which square does the bishop attack a7?"
+      },
+      "explain": {
+        "pt": "O bispo foi a d4 atacando a dama, e a torre deu xeque. As brancas tiveram de cuidar do rei, e a dama caiu.",
+        "en": "The bishop went to d4 attacking the queen, and the rook gave check. White had to look after the king, and the queen fell."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["discoveredAttack", "doubleCheck"],
+      "rating": [600, 1100],
+      "count": 5,
+      "text": {
+        "pt": "Problemas de partidas reais com ataque descoberto e xeque duplo. Procure uma peça sua que esteja na frente de outra de longo alcance.",
+        "en": "Puzzles from real games with discovered attacks and double checks. Look for one of your pieces standing in front of a long-range piece."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "7k/ppp1qppp/8/4N3/8/8/PPP2PPP/4R1K1 w - - 0 1",
+      "moves": ["Ng6+", "hxg6", "Rxe7"],
+      "text": {
+        "pt": "A torre de e1 mira a dama preta, com o cavalo no meio. Tire o cavalo da frente com xeque e capture a dama.",
+        "en": "The rook on e1 aims at the black queen, with the knight in between. Move the knight away with check and capture the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5q1k/7p/8/8/3N4/8/1B3PPP/6K1 w - - 0 1",
+      "moves": ["Ne6+", "Kg8", "Nxf8"],
+      "text": {
+        "pt": "O bispo de b2 mira o rei preto. Dê xeque descoberto atacando a dama, e capture-a.",
+        "en": "The bishop on b2 aims at the black king. Give a discovered check that attacks the queen, then capture it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3qk3/2pp1ppp/3N4/8/8/8/5PPP/4R1K1 b - - 0 1",
+      "orientation": "w",
+      "text": {
+        "pt": "As pretas estão em xeque duplo, do cavalo de d6 e da torre de e1. O que elas podem fazer?",
+        "en": "Black is in double check, from the knight on d6 and the rook on e1. What can Black do?"
+      },
+      "options": [
+        { "pt": "Capturar o cavalo com o peão de c7", "en": "Capture the knight with the c7 pawn" },
+        { "pt": "Colocar a dama em e7", "en": "Put the queen on e7" },
+        { "pt": "Só mover o rei", "en": "Only move the king" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "No xeque duplo, capturar ou tapar resolve apenas um dos dois xeques. Só o lance de rei é legal.",
+        "en": "In a double check, capturing or blocking deals with only one of the two checks. Only a king move is legal."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3q1r1k/pp5p/8/4N3/8/8/PB3P1P/6RK w - - 0 1",
+      "solutions": ["Nf7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Dê mate com xeque duplo.",
+        "en": "Checkmate with a double check."
+      },
+      "explain": {
+        "pt": "O cavalo e o bispo dão xeque juntos. A torre de f8 poderia capturar o cavalo, mas o bispo continuaria dando xeque. A torre de g1 tira g8 e g7 do rei.",
+        "en": "Knight and bishop give check together. The f8 rook could take the knight, but the bishop would still give check. The rook on g1 takes g8 and g7 away from the king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r2k1/5ppp/3b4/8/8/8/3Q1PPP/6K1 b - - 0 1",
+      "moves": ["Bxh2+", "Kxh2", "Rxd2"],
+      "text": {
+        "pt": "Pretas jogam. A sua torre mira a dama branca. Tire o bispo da frente com xeque e capture a dama.",
+        "en": "Black to move. Your rook aims at the white queen. Move the bishop out of the way with check and capture the queen."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que o xeque descoberto é tão forte?",
+        "en": "Why is a discovered check so strong?"
+      },
+      "options": [
+        { "pt": "O adversário precisa responder ao xeque, e a peça que saiu da frente fica livre para capturar ou ameaçar", "en": "The opponent must answer the check, so the piece that stepped aside is free to capture or threaten" },
+        { "pt": "Porque o rei não pode se mover", "en": "Because the king cannot move" },
+        { "pt": "Porque vale como dois lances seguidos", "en": "Because it counts as two moves in a row" }
+      ],
+      "answer": 0
+    }
+  ]
+}

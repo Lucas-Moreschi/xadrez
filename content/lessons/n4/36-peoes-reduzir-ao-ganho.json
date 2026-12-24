@@ -1,0 +1,220 @@
+{
+  "id": "n4-36-peoes-reduzir-ao-ganho",
+  "level": 4,
+  "order": 36,
+  "title": {
+    "pt": "Finais de peões: sacrificar para passar",
+    "en": "Pawn endings: sacrificing to break through"
+  },
+  "summary": {
+    "pt": "Troque damas ou entregue um peão para ganhar tempo, desde que a corrida já esteja contada.",
+    "en": "Trade queens or give a pawn for time, as long as the race is already counted."
+  },
+  "minutes": 13,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "No final de peões, o material pesa menos que o peão passado distante e a posição do rei. Por isso aparecem lances estranhos: avançar em vez de trocar, dar um peão para criar outro, congelar uma maioria com um só peão. A regra é contar até a promoção, com os dois lados jogando.",
+        "en": "In pawn endings, material matters less than the distant passed pawn and the king's position. That is why strange moves appear: pushing instead of trading, giving a pawn to create another, freezing a majority with a single pawn. The rule is to count until promotion, with both sides moving."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2kq4/pp5p/5Qp1/6K1/2P2PP1/7P/8/8 b - - 2 45",
+      "moves": [
+        "a5",
+        "Qxd8+",
+        "Kxd8",
+        "Kh6",
+        "a4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A sua dama está atacada. Quem deve fazer a troca?",
+        "en": "You play Black. Your queen is attacked. Who should make the trade?"
+      },
+      "explain": {
+        "pt": "Você deixou as brancas trocarem e usou o tempo para correr com o peão a.",
+        "en": "You let White trade and used the time to run with the a-pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/pK2k1p1/1p2Pp2/1P3P2/P7/8/8 b - - 1 43",
+      "moves": [
+        "g5",
+        "fxg5",
+        "Kxe5",
+        "Kc5",
+        "f4",
+        "g6",
+        "Kf6",
+        "g7",
+        "Kxg7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Entregue um peão para criar outro, passado.",
+        "en": "You play Black. Give up a pawn to create another, passed one."
+      },
+      "explain": {
+        "pt": "O peão de f4 saiu da coluna, o seu rei pegou e5, e o peão f avançou. O seu rei ainda alcança o peão g.",
+        "en": "The f4 pawn left the file, your king took e5, and the f-pawn advanced. Your king still catches the g-pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/5pp1/3K4/1k5p/8/6PP/8 w - - 2 39",
+      "moves": [
+        "Ke6",
+        "f5",
+        "Kf6",
+        "f4",
+        "h3"
+      ],
+      "text": {
+        "pt": "Um rei contra três peões. Congele a ala.",
+        "en": "One king against three pawns. Freeze the wing."
+      },
+      "explain": {
+        "pt": "O rei atacou g6, e o lance h3 impediu que os peões pretos andassem livremente.",
+        "en": "The king attacked g6, and the move h3 kept the black pawns from advancing freely."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual vantagem costuma valer mais num final de peões?",
+        "en": "Which advantage is usually worth more in a pawn ending?"
+      },
+      "options": [
+        {
+          "pt": "Peões ligados na segunda fileira",
+          "en": "Connected pawns on the second rank"
+        },
+        {
+          "pt": "Um peão passado longe dos reis",
+          "en": "A passed pawn far from the kings"
+        },
+        {
+          "pt": "Um peão dobrado extra",
+          "en": "An extra doubled pawn"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Ele obriga o rei adversário a sair, e o seu come o resto.",
+        "en": "It forces the enemy king to leave, and yours eats the rest."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "pawnEndgame"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de peões. Conte até a promoção.",
+        "en": "Pawn endings. Count until promotion."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/4kpp1/7p/5KPP/5P2/8/8 w - - 1 57",
+      "moves": [
+        "gxh5",
+        "gxh5",
+        "Ke4",
+        "f5+",
+        "Kd4",
+        "Kd6",
+        "f4"
+      ],
+      "text": {
+        "pt": "Troque, recue sem perder f5 de vista e congele o peão.",
+        "en": "Trade, step back without losing sight of f5 and freeze the pawn."
+      },
+      "explain": {
+        "pt": "Reis em d4 e d6, vez das pretas: você tem a oposição.",
+        "en": "Kings on d4 and d6, Black to move: you have the opposition."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/5p1p/5Pp1/8/1B6/4K1kP/8 b - - 4 48",
+      "moves": [
+        "Kxh2",
+        "Kf3",
+        "h5",
+        "Ke4",
+        "g4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Dois peões ligados contra o bispo. O tempo é tudo.",
+        "en": "You play Black. Two connected pawns against the bishop. Tempo is everything."
+      },
+      "explain": {
+        "pt": "O rei branco ficou longe, e o bispo sozinho não segura os dois peões.",
+        "en": "The white king ended up far away, and the bishop alone cannot hold both pawns."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Antes de oferecer a troca de damas num final, você precisa saber:",
+        "en": "Before offering a queen trade in an ending, you need to know:"
+      },
+      "options": [
+        {
+          "pt": "Quem promove primeiro e se promove com xeque",
+          "en": "Who queens first and whether it comes with check"
+        },
+        {
+          "pt": "Quem tem mais tempo no relógio",
+          "en": "Who has more time on the clock"
+        },
+        {
+          "pt": "Se o adversário aceita empate",
+          "en": "Whether the opponent accepts a draw"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A troca é definitiva. A contagem vem antes dela.",
+        "en": "The trade is final. The count comes before it."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Os reis estão em d4 e d6, com peões travados. Quem tem a oposição?",
+        "en": "The kings are on d4 and d6, with locked pawns. Who has the opposition?"
+      },
+      "options": [
+        {
+          "pt": "Quem tem mais peões",
+          "en": "Whoever has more pawns"
+        },
+        {
+          "pt": "O rei mais avançado",
+          "en": "The more advanced king"
+        },
+        {
+          "pt": "Quem não precisa jogar",
+          "en": "Whoever does not have to move"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Quem joga cede uma casa ao outro rei.",
+        "en": "Whoever moves gives a square to the other king."
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "n2-52-aceitar-o-sacrificio",
+  "level": 2,
+  "order": 52,
+  "title": {
+    "pt": "Aceitar ou recusar o sacrifício",
+    "en": "Accept or decline the sacrifice"
+  },
+  "summary": {
+    "pt": "Nem todo sacrifício funciona. Conte os atacantes, veja a sua fuga e aceite sem medo quando der.",
+    "en": "Not every sacrifice works. Count the attackers, find your escape and accept calmly when you can."
+  },
+  "minutes": 9,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r3r1k1/p2q1pp1/2p2n1p/3p4/8/P3B3/1PP1NPPb/R2QR1K1 w - - 0 1",
+      "text": {
+        "pt": "O adversário entregou uma peça em h2. Antes de entrar em pânico, conte. Quantas peças dele chegam ao ataque nos próximos dois lances? O seu rei tem casa? Se só há um xeque e depois nada, aceite. Muita gente perde por não capturar uma peça de graça.",
+        "en": "Your opponent gave up a piece on h2. Before panicking, count. How many of their pieces join the attack in the next two moves? Does your king have a square? If there is only one check and then nothing, accept. Many games are lost by not taking a free piece."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r1k1/p2q1pp1/2p2n1p/3p4/8/P3B3/1PP1NPPb/R2QR1K1 w - - 0 17",
+      "moves": [
+        "Kxh2",
+        "Ng4+",
+        "Kg1"
+      ],
+      "text": {
+        "pt": "Aceite e escolha a casa segura.",
+        "en": "Accept and choose the safe square."
+      },
+      "explain": {
+        "pt": "O rei voltou para g1. A dama e o cavalo ainda não têm um xeque forte.",
+        "en": "The king went back to g1. The queen and knight do not have a strong check yet."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2k2r1/p2RnQB1/1p2p2p/8/2P1q3/8/P5PP/5R1K b - - 0 27",
+      "moves": [
+        "Kxd7",
+        "Rd1+",
+        "Kc6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A torre branca capturou em d7 com xeque. Aceite e ache a fuga.",
+        "en": "You play Black. The white rook captured on d7 with check. Accept and find the escape."
+      },
+      "explain": {
+        "pt": "Em c6 o rei escapa do xeque. As brancas deram uma torre por um cavalo.",
+        "en": "On c6 the king escapes the check. White gave a rook for a knight."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quando recusar um sacrifício é a escolha certa?",
+        "en": "When is declining a sacrifice the right choice?"
+      },
+      "options": [
+        {
+          "pt": "Quando aceitar leva a mate ou perda maior que você consegue ver",
+          "en": "When accepting leads to a mate or bigger loss that you can see"
+        },
+        {
+          "pt": "Sempre, por segurança",
+          "en": "Always, to be safe"
+        },
+        {
+          "pt": "Quando o adversário tem mais rating",
+          "en": "When the opponent has a higher rating"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Decida pelo que você calculou, não pela cara do lance.",
+        "en": "Decide by what you calculated, not by how the move looks."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "defensiveMove"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Posições em que só uma defesa funciona.",
+        "en": "Positions where only one defense works."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "5r2/1Q3pk1/4b1p1/3p2p1/2r5/2Nq4/PP4PP/R3R1K1 w - - 1 23",
+      "moves": [
+        "Rxe6",
+        "Qd4+",
+        "Kh1"
+      ],
+      "text": {
+        "pt": "A dama preta vai dar um xeque. Capture antes e saiba para onde o rei vai.",
+        "en": "The black queen will give a check. Capture first and know where your king goes."
+      },
+      "explain": {
+        "pt": "O xeque em d4 não levou a nada: em h1 o rei está seguro.",
+        "en": "The check on d4 led nowhere: the king is safe on h1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/3p1pnp/qp3Bp1/8/3pBPP1/1P3Q2/rnP4P/R3K2R w KQ - 0 26",
+      "moves": [
+        "Rxa2",
+        "Qxa2",
+        "O-O"
+      ],
+      "text": {
+        "pt": "As trocas em a2 terminam com a sua torre e o seu rei em casa. O que fazer?",
+        "en": "The trades on a2 leave your king and rook at home. What now?"
+      },
+      "explain": {
+        "pt": "O roque pôs o rei em segurança e a torre em jogo num lance só.",
+        "en": "Castling put the king in safety and the rook into play in one move."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Ele sacrificou um bispo em h2, mas só tem a dama perto. Em geral:",
+        "en": "They sacrificed a bishop on h2, but only the queen is nearby. In general:"
+      },
+      "options": [
+        {
+          "pt": "O ataque ganha",
+          "en": "The attack wins"
+        },
+        {
+          "pt": "É empate",
+          "en": "It is a draw"
+        },
+        {
+          "pt": "Falta uma peça para o ataque, e você fica com material a mais",
+          "en": "The attack is a piece short, and you keep the extra material"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Regra prática: ataque ao roque pede pelo menos três peças.",
+        "en": "Rule of thumb: an attack on the castled king needs at least three pieces."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Depois de aceitar e se defender, qual é o próximo passo?",
+        "en": "After accepting and defending, what is the next step?"
+      },
+      "options": [
+        {
+          "pt": "Contra-atacar com tudo",
+          "en": "Counterattack with everything"
+        },
+        {
+          "pt": "Trocar peças, principalmente as damas",
+          "en": "Trade pieces, especially queens"
+        },
+        {
+          "pt": "Devolver a peça",
+          "en": "Give the piece back"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cada troca aproxima o final em que a sua peça extra decide.",
+        "en": "Each trade brings closer the ending where your extra piece decides."
+      }
+    }
+  ]
+}

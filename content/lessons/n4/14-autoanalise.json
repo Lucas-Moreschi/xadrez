@@ -1,0 +1,277 @@
+{
+  "id": "n4-14-autoanalise",
+  "level": 4,
+  "order": 14,
+  "title": { "pt": "Autoanálise rigorosa", "en": "Rigorous self-analysis" },
+  "summary": {
+    "pt": "O diário de erros: classificar cada erro pela causa, achar o padrão que se repete nas suas partidas e transformar esse padrão em plano de treino.",
+    "en": "The error diary: classify each mistake by its cause, find the pattern that repeats across your games and turn that pattern into a training plan."
+  },
+  "minutes": 15,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Acima de 1800, o material de estudo mais valioso são as suas próprias partidas. Os mesmos erros voltam, partida após partida, e só a análise honesta mostra quais são. Método: logo depois de jogar, anote o que você pensou nos momentos críticos e quanto tempo gastou. Depois analise sozinho, sem motor, e escreva as suas conclusões. Só então ligue o motor e compare. A diferença entre o que você escreveu e o que ele mostra é o que há para aprender.",
+        "en": "Above 1800, your most valuable study material is your own games. The same mistakes return, game after game, and only honest analysis shows which ones. Method: right after playing, note what you thought at the critical moments and how much time you spent. Then analyse alone, without an engine, and write down your conclusions. Only then switch the engine on and compare. The gap between what you wrote and what it shows is what there is to learn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Em que momento da análise o motor deve entrar?",
+        "en": "At what point in the analysis should the engine come in?"
+      },
+      "options": [
+        { "pt": "Logo de início, para não perder tempo com ideias erradas", "en": "Right at the start, so as not to waste time on wrong ideas" },
+        { "pt": "Depois de você analisar sozinho e escrever as suas conclusões", "en": "After you have analysed alone and written down your conclusions" },
+        { "pt": "Nunca: a análise com motor não ensina nada", "en": "Never: engine analysis teaches nothing" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O motor mostra o lance certo, mas não por que você não o achou. Sem o seu registro escrito, não há com o que comparar, e a causa do erro fica escondida.",
+        "en": "The engine shows the right move, but not why you failed to find it. Without your written record there is nothing to compare with, and the cause of the mistake stays hidden."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O diário de erros. Para cada erro sério: a posição, o que você jogou, o que era melhor e, o mais importante, a causa. Seis categorias bastam. Cálculo: você viu a linha e calculou mal ou parou cedo. Tática não vista: a ideia nem passou pela cabeça. Avaliação estratégica: plano, troca ou avaliação errados. Abertura: você não conhecia a teoria ou o plano. Apuro de tempo: o erro veio do relógio. Psicologia: medo, relaxamento na posição ganha, pressa depois de um erro.",
+        "en": "The error diary. For each serious mistake: the position, what you played, what was better and, most important, the cause. Six categories are enough. Calculation: you saw the line and miscalculated or stopped early. Missed tactic: the idea never crossed your mind. Strategic misjudgement: wrong plan, trade or assessment. Opening: you did not know the theory or the plan. Time trouble: the mistake came from the clock. Psychology: fear, relaxing in a won position, haste after a mistake."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3r2k1/p5pp/b2rp3/4R3/3p1P2/1Q3BPq/PP5P/R6K w - - 4 28",
+      "solutions": ["Rh5"],
+      "text": {
+        "pt": "Diagnóstico 1. Nesta partida as brancas recuaram o rei para g1 e a luta continuou igual. Ache o que elas não viram.",
+        "en": "Diagnosis 1. In this game White stepped back with the king to g1 and the fight went on level. Find what White did not see."
+      },
+      "hint": {
+        "pt": "Conte as casas de fuga da dama preta.",
+        "en": "Count the black queen's escape squares."
+      },
+      "explain": {
+        "pt": "A dama preta em h3 não tem casas: depois de [Rh5] ela está perdida. No diário isto é tática não vista, porque a ideia de prender a dama nem foi considerada. O treino para essa categoria é reconhecimento de padrões, com problemas todos os dias.",
+        "en": "The black queen on h3 has no squares: after [Rh5] it is lost. In the diary this is a missed tactic, because the idea of trapping the queen was never considered. The training for this category is pattern recognition, with puzzles every day."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/pp2bp2/3p1n1p/2pNp1pB/2PnP3/P2P2B1/1P3PPP/1R1q1RK1 w - - 0 16",
+      "moves": ["Nxe7+", "Kg7", "Bxd1"],
+      "text": {
+        "pt": "Diagnóstico 2. As pretas acabam de capturar a dama em d1. As brancas tinham calculado a troca das damas e retomaram na hora, com igualdade. Jogue o que o cálculo deixou passar.",
+        "en": "Diagnosis 2. Black has just captured the queen on d1. White had calculated the queen trade and recaptured at once, with equality. Play what the calculation missed."
+      },
+      "hint": {
+        "pt": "Antes de retomar, veja se há um xeque que ganha material.",
+        "en": "Before recapturing, see whether there is a check that wins material."
+      },
+      "explain": {
+        "pt": "O xeque intermediário ganha um bispo antes de retomar a dama. No diário isto é cálculo: a linha foi vista, mas com um lance automático no meio. Remédio: em cada posição da linha, olhar primeiro xeques e capturas, também nas recapturas óbvias.",
+        "en": "The in-between check wins a bishop before taking the queen back. In the diary this is calculation: the line was seen, but with an automatic move in the middle. Remedy: at every position of the line, look first at checks and captures, even in obvious recaptures."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/7K/5p2/3k1P2/8/8/8 b - - 0 48",
+      "solutions": ["Ke3"],
+      "text": {
+        "pt": "Diagnóstico 3. Lance 48, vinte segundos no relógio. As pretas atacaram o peão por e4 e perderam. Ache o lance que ganhava.",
+        "en": "Diagnosis 3. Move 48, twenty seconds on the clock. Black attacked the pawn from e4 and lost. Find the move that was winning."
+      },
+      "wrong": {
+        "Ke4": {
+          "pt": "Foi o lance da partida. Depois de [Kg5] quem está em zugzwang são as pretas: o rei tem de largar o peão f5.",
+          "en": "That was the game move. After [Kg5] it is Black who is in zugzwang: the king must abandon the f5 pawn."
+        }
+      },
+      "explain": {
+        "pt": "De e3 o rei espera [Kg5] para só então jogar [Ke4], e o zugzwang é das brancas. É um cálculo de dois lances, perdido por falta de tempo. No diário a causa é apuro de tempo, e a pergunta útil é onde os minutos foram gastos antes.",
+        "en": "From e3 the king waits for [Kg5] and only then plays [Ke4], and the zugzwang is White's. It is a two-move calculation, lost for lack of time. In the diary the cause is time trouble, and the useful question is where the minutes went earlier."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você gastou 25 minutos no lance 12, numa posição que conhecia, chegou ao lance 30 com dois minutos e entregou uma peça no lance 36. O que vai para o diário?",
+        "en": "You spent 25 minutes on move 12, in a position you knew, reached move 30 with two minutes left and hung a piece on move 36. What goes in the diary?"
+      },
+      "options": [
+        { "pt": "Tática não vista no lance 36", "en": "Missed tactic on move 36" },
+        { "pt": "Azar: com mais tempo você não erraria", "en": "Bad luck: with more time you would not have erred" },
+        { "pt": "Apuro de tempo, com a causa no lance 12", "en": "Time trouble, with the cause on move 12" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O erro visível foi no lance 36, mas a decisão errada foi a do lance 12. Registre a causa, não o sintoma: é ela que o treino pode corrigir.",
+        "en": "The visible mistake was on move 36, but the wrong decision was on move 12. Record the cause, not the symptom: the cause is what training can fix."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você trocou o seu bispo bom por um cavalo para dobrar os peões do adversário, e depois ficou sem jogo nas casas claras. Nenhuma tática foi perdida. Qual é a categoria?",
+        "en": "You traded your good bishop for a knight to double your opponent's pawns, and later had no play on the light squares. No tactic was missed. Which category is it?"
+      },
+      "options": [
+        { "pt": "Avaliação estratégica", "en": "Strategic misjudgement" },
+        { "pt": "Cálculo", "en": "Calculation" },
+        { "pt": "Psicologia", "en": "Psychology" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A troca foi avaliada errado: o que você deu valia mais que o que recebeu. O treino aqui são partidas comentadas de mestres nas suas estruturas, não problemas de tática.",
+        "en": "The trade was misjudged: what you gave was worth more than what you got. The training here is annotated master games in your structures, not tactics puzzles."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Um erro isolado não diz nada. O padrão aparece depois de 20 ou 30 partidas: conte os erros por categoria e pese cada um pelo que custou. Cruze com a fase da partida, o tempo no relógio e o tipo de posição. A página Progresso deste app já faz parte desse trabalho: ela mostra as estatísticas dos seus próprios erros e monta problemas a partir das suas partidas. Use-a junto com o diário, que guarda a causa que só você conhece.",
+        "en": "A single mistake says nothing. The pattern appears after 20 or 30 games: count the mistakes by category and weigh each by what it cost. Cross that with the phase of the game, the time on the clock and the type of position. This app's Progress page already does part of this work: it shows the statistics of your own mistakes and builds puzzles from your own games. Use it together with the diary, which keeps the cause only you know."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Diário de 30 partidas: 14 erros graves depois do lance 30 com menos de cinco minutos, 6 de abertura, 4 táticas não vistas, 3 de avaliação. O que treinar primeiro?",
+        "en": "A diary of 30 games: 14 serious mistakes after move 30 with under five minutes, 6 in the opening, 4 missed tactics, 3 misjudgements. What do you train first?"
+      },
+      "options": [
+        { "pt": "Aberturas, porque os erros começam cedo", "en": "Openings, because the mistakes start early" },
+        { "pt": "Gestão do tempo: quase metade dos erros nasce no relógio", "en": "Time management: almost half the mistakes are born on the clock" },
+        { "pt": "Um pouco de cada categoria, em partes iguais", "en": "A little of each category, in equal parts" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Ataque o maior grupo primeiro. Aqui o plano é um orçamento de tempo por fase da partida, anotar o relógio a cada lance e jogar treinos com essa disciplina.",
+        "en": "Attack the biggest group first. Here the plan is a time budget for each phase of the game, writing down the clock on every move and playing training games with that discipline."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Do padrão ao plano. Escolha uma ou duas prioridades para quatro a seis semanas e dê a cada uma um exercício específico. Cálculo: posições difíceis resolvidas sem mexer nas peças, com as linhas escritas. Tática não vista: problemas diários, de preferência os das suas partidas. Estratégia: partidas comentadas nas suas estruturas. Abertura: corrigir o arquivo no ponto em que você saiu da teoria. Tempo e psicologia: rotinas e regras de relógio. Depois de 20 partidas, conte de novo e compare.",
+        "en": "From pattern to plan. Choose one or two priorities for four to six weeks and give each a specific exercise. Calculation: hard positions solved without moving the pieces, with the lines written down. Missed tactics: daily puzzles, preferably those from your own games. Strategy: annotated games in your structures. Opening: fix your file at the point where you left theory. Time and psychology: routines and clock rules. After 20 games, count again and compare."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Como saber se o plano de treino funcionou?",
+        "en": "How do you know whether the training plan worked?"
+      },
+      "options": [
+        { "pt": "Pela sensação de estar jogando melhor", "en": "By the feeling of playing better" },
+        { "pt": "Pelo rating da semana seguinte", "en": "By next week's rating" },
+        { "pt": "Contando de novo os erros da categoria treinada nas 20 partidas seguintes", "en": "By counting the mistakes of the trained category again over the next 20 games" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O rating oscila por muitos motivos. A contagem da categoria treinada mede exatamente o que você tentou mudar.",
+        "en": "Rating swings for many reasons. The count for the trained category measures exactly what you tried to change."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que não pode faltar em cada registro do diário de erros?",
+        "en": "What must never be missing from an entry in the error diary?"
+      },
+      "options": [
+        { "pt": "A avaliação do motor com duas casas decimais", "en": "The engine evaluation to two decimal places" },
+        { "pt": "A causa do erro: por que você jogou aquilo", "en": "The cause of the mistake: why you played what you played" },
+        { "pt": "O rating do adversário", "en": "Your opponent's rating" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "line",
+      "fen": "2q2rk1/2p1bppp/3p4/3Np3/4P1n1/1P1b1N2/1P1B1PPP/r2QR1K1 w - - 0 17",
+      "moves": ["Nxe7+", "Kh8", "Qxa1"],
+      "text": {
+        "pt": "As pretas acabam de capturar uma torre em a1. A recaptura automática deixa a partida igual. Jogue a sequência exata.",
+        "en": "Black has just captured a rook on a1. The automatic recapture leaves the game level. Play the exact sequence."
+      },
+      "explain": {
+        "pt": "Primeiro o xeque intermediário que ganha o bispo, depois a torre. Quem retoma no automático comete um erro de cálculo, não de visão.",
+        "en": "First the in-between check that wins the bishop, then the rook. Recapturing on autopilot is a calculation mistake, not a vision one."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você viu o sacrifício certo, calculou três lances, parou, e a refutação estava no quarto lance. Qual é a categoria?",
+        "en": "You saw the right sacrifice, calculated three moves, stopped, and the refutation was on move four. Which category is it?"
+      },
+      "options": [
+        { "pt": "Tática não vista", "en": "Missed tactic" },
+        { "pt": "Abertura", "en": "Opening" },
+        { "pt": "Cálculo", "en": "Calculation" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A ideia foi vista; a linha é que terminou cedo demais. Uma linha só acaba quando não há mais xeques nem capturas importantes.",
+        "en": "The idea was seen; the line simply ended too early. A line only ends when no important checks or captures are left."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r3r1k1/ppp2pp1/3pq2p/n2P4/2Q5/2P5/P4PPP/R1B2RK1 w - - 1 19",
+      "solutions": ["Qb5"],
+      "text": {
+        "pt": "A dama branca está atacada pelo cavalo. Na partida as brancas trocaram as damas a partir de e6 e ficaram pior. Ache o lance que ganhava uma peça.",
+        "en": "The white queen is attacked by the knight. In the game White traded queens starting on e6 and ended up worse. Find the move that was winning a piece."
+      },
+      "explain": {
+        "pt": "A dama sai do ataque do cavalo e ataca o cavalo e a torre, enquanto o peão de d5 continua atacando a dama preta. As pretas não salvam tudo. Lance candidato não considerado: tática não vista.",
+        "en": "The queen leaves the knight's attack and hits the knight and the rook, while the d5 pawn still attacks the black queen. Black cannot save everything. A candidate move never considered: a missed tactic."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Com posição ganha, você passou a jogar depressa, deixou escapar um contra-ataque e empatou. O relógio estava folgado. Qual é a categoria?",
+        "en": "In a won position you started playing fast, allowed counterplay and drew. There was plenty of time on the clock. Which category is it?"
+      },
+      "options": [
+        { "pt": "Psicologia: relaxamento na posição ganha", "en": "Psychology: relaxing in a won position" },
+        { "pt": "Apuro de tempo", "en": "Time trouble" },
+        { "pt": "Abertura", "en": "Opening" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que a página Progresso do app oferece para a sua autoanálise?",
+        "en": "What does the app's Progress page offer for your self-analysis?"
+      },
+      "options": [
+        { "pt": "Um repertório de aberturas pronto", "en": "A ready-made opening repertoire" },
+        { "pt": "As estatísticas dos seus próprios erros e problemas montados das suas partidas", "en": "The statistics of your own mistakes and puzzles built from your own games" },
+        { "pt": "A previsão do seu rating no próximo torneio", "en": "A forecast of your rating at the next tournament" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O diário mostra dois padrões fortes e três fracos. Como montar o plano das próximas semanas?",
+        "en": "The diary shows two strong patterns and three weak ones. How do you build the plan for the coming weeks?"
+      },
+      "options": [
+        { "pt": "Treinar os cinco ao mesmo tempo", "en": "Train all five at once" },
+        { "pt": "Treinar o que você mais gosta", "en": "Train what you enjoy most" },
+        { "pt": "Uma ou duas prioridades, com exercício específico, e medir de novo depois", "en": "One or two priorities, each with a specific exercise, and measure again afterwards" }
+      ],
+      "answer": 2
+    }
+  ]
+}

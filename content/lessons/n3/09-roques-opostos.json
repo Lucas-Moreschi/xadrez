@@ -1,0 +1,283 @@
+{
+  "id": "n3-09-roques-opostos",
+  "level": 3,
+  "order": 9,
+  "title": { "pt": "Roques opostos", "en": "Opposite-side castling" },
+  "summary": {
+    "pt": "Com os reis em alas diferentes a partida vira corrida: avance os peões contra o rei inimigo, abra linhas e não mexa nos peões do seu rei.",
+    "en": "With the kings on different wings the game is a race: storm the enemy king with pawns, open lines, and leave your own king's pawns alone."
+  },
+  "minutes": 14,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Quando os dois lados rocam na mesma ala, avançar os peões dessa ala enfraquece o próprio rei. Com roques opostos isso muda: os peões que você avança contra o rei inimigo não protegem o seu. Por isso a partida vira uma corrida. Ganha quem abre primeiro uma coluna ou diagonal contra o rei adversário.",
+        "en": "When both sides castle on the same wing, pushing the pawns there weakens your own king. With opposite-side castling that changes: the pawns you push at the enemy king are not guarding yours. So the game becomes a race. The winner is the one who first opens a file or diagonal against the enemy king."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "2rq1rk1/pp1bppbp/3p1np1/4n3/3NP2P/1BN1BP2/PPPQ2P1/2KR3R b - - 0 12",
+      "orientation": "w",
+      "arrows": ["h4h5", "g2g4", "b7b5", "a7a5"],
+      "text": {
+        "pt": "Siciliana Dragão. As brancas rocaram grande e jogam h4, h5 e g4 para abrir a coluna h. As pretas rocaram pequeno e atacam pela coluna c e com os peões a e b. O peão não ataca sozinho: ele serve para abrir linhas para as torres e a dama. Conte sempre quantos lances faltam para cada ataque chegar.",
+        "en": "Sicilian Dragon. White castled long and plays h4, h5 and g4 to open the h-file. Black castled short and attacks down the c-file and with the a- and b-pawns. The pawn does not attack alone: its job is to open lines for the rooks and queen. Always count how many moves each attack still needs."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "2rq1rk1/pp1bppbp/3p1np1/4n3/3NP2P/1BN1BP2/PPPQ2P1/2KR3R b - - 0 12",
+      "orientation": "w",
+      "answer": ["a2", "b2", "c2"],
+      "text": {
+        "pt": "Na mesma posição, toque nos peões brancos que devem ficar parados enquanto der.",
+        "en": "In the same position, tap the white pawns that should stay put for as long as possible."
+      },
+      "explain": {
+        "pt": "Os peões a2, b2 e c2 são o escudo do rei branco. Cada avanço deles cria um ponto de contato para os peões pretos e ajuda a abrir colunas contra o seu próprio rei.",
+        "en": "The pawns on a2, b2 and c2 are the white king's shield. Every push there gives Black's pawns a point of contact and helps open files against your own king."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w - - 5 11",
+      "arrows": ["g2g4", "h2h4"],
+      "text": {
+        "pt": "Siciliana Najdorf, Ataque Inglês. As brancas rocaram grande, as pretas pequeno. Qual é o plano das brancas?",
+        "en": "Sicilian Najdorf, English Attack. White castled long, Black castled short. What is White's plan?"
+      },
+      "options": [
+        { "pt": "Jogar a3 e b4 para ganhar espaço na ala da dama", "en": "Play a3 and b4 to gain space on the queenside" },
+        { "pt": "Avançar g4 e g5, expulsar o cavalo de f6 e seguir com h4 e h5", "en": "Push g4 and g5, kick the knight from f6 and follow with h4 and h5" },
+        { "pt": "Trocar as damas em d6 e jogar o final", "en": "Trade queens on d6 and play the endgame" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O ataque vai onde está o rei inimigo. O avanço g4 e g5 ganha tempo sobre o cavalo de f6, a peça que defende h7 e d5. Jogar a3 e b4 seria mexer no escudo do próprio rei.",
+        "en": "The attack goes where the enemy king is. The push g4 and g5 gains time on the f6 knight, the piece that guards h7 and d5. Playing a3 and b4 would be moving your own king's shield."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Velocidade vale mais que material. Numa corrida, um tempo costuma valer mais que um peão, e às vezes mais que uma peça. Não pare o ataque para capturar ou defender um peão longe do rei. Entregar um peão para abrir uma coluna é normal: o que importa é quantas peças suas olham para o rei inimigo quando a linha se abre.",
+        "en": "Speed matters more than material. In a race a tempo is usually worth more than a pawn, and sometimes more than a piece. Do not stop the attack to grab or defend a pawn far from the king. Giving up a pawn to open a file is normal: what counts is how many of your pieces look at the enemy king when the line opens."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/5p2/1qp2PpQ/4p3/p2pP2P/1p1n4/PPPB1P2/1K4RR b - - 1 29",
+      "moves": ["bxa2+", "Ka1", "Qxb2#"],
+      "verify": "mate",
+      "text": {
+        "pt": "As brancas ameaçam mate em g7 e você não tem como defender. Não precisa: chegue primeiro.",
+        "en": "White threatens mate on g7 and you cannot defend it. You do not need to: get there first."
+      },
+      "hint": {
+        "pt": "O peão de b3 captura com xeque e abre a coluna b para a dama.",
+        "en": "The b3 pawn captures with check and opens the b-file for the queen."
+      },
+      "explain": {
+        "pt": "As brancas estavam a um lance do mate. Em roques opostos, quem dá xeque primeiro decide: o adversário nunca tem tempo de executar a ameaça dele.",
+        "en": "White was one move from mate. With opposite-side castling, whoever checks first decides: the opponent never gets the time to carry out their threat."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/5pbp/6p1/8/7P/8/8/2K4R",
+      "arrows": ["h4h5", "h5g6"],
+      "squares": ["g6"],
+      "text": {
+        "pt": "Um peão avançado na frente do rei é um gancho. Aqui o peão de g6 é o gancho: as brancas jogam h5 e, depois da troca em g6, a coluna h está aberta para a torre. Sem gancho, o peão atacante precisa de mais lances para encostar. É por isso que quem se defende evita avançar os peões do roque.",
+        "en": "A pawn that has moved in front of the king is a hook. Here the g6 pawn is the hook: White plays h5 and, after the exchange on g6, the h-file is open for the rook. Without a hook, the attacking pawn needs more moves to make contact. That is why the defender avoids pushing the castled king's pawns."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4rrk1/p4bpp/3p2P1/qp3P2/7P/1P1pp3/P1P3Q1/1K1R2R1 w - - 0 28",
+      "moves": ["gxh7+", "Kxh7", "Qxg7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O seu peão chegou a g6 e toca h7 e f7. Abra a coluna g e dê mate.",
+        "en": "Your pawn has reached g6 and touches h7 and f7. Open the g-file and give mate."
+      },
+      "hint": {
+        "pt": "Capture em h7 com xeque. A dama e a torre já estão na coluna g.",
+        "en": "Capture on h7 with check. The queen and rook are already on the g-file."
+      },
+      "explain": {
+        "pt": "O peão se entrega e a coluna g fica aberta para a dama, apoiada pela torre de g1. As pretas tinham dois peões passados no centro, mas chegaram tarde.",
+        "en": "The pawn gives itself up and the g-file opens for the queen, backed by the rook on g1. Black had two passed pawns in the centre, but arrived too late."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r1k1/1p3p2/3p1PpR/2pP4/p3nQ2/P1Nq4/1P4P1/2K5 w - - 0 26",
+      "moves": ["Rh8+", "Kxh8", "Qh6+", "Kg8", "Qg7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "A coluna h já está aberta e o peão de f6 controla g7. A dama precisa chegar a h6 com tempo. Dê mate em três lances.",
+        "en": "The h-file is already open and the f6 pawn controls g7. The queen needs to reach h6 with tempo. Mate in three."
+      },
+      "hint": {
+        "pt": "A torre está na casa de que a dama precisa. Entregue a torre com xeque.",
+        "en": "The rook is on the square the queen needs. Give the rook away with check."
+      },
+      "explain": {
+        "pt": "Coluna aberta mais um peão cravado em f6 é mate quase sempre. A torre valeu menos que o tempo: o rei foi atraído para h8 e a dama entrou em h6 com xeque.",
+        "en": "An open file plus a pawn wedged on f6 is nearly always mate. The rook was worth less than the tempo: the king was dragged to h8 and the queen came to h6 with check."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 11",
+      "arrows": ["g4g5"],
+      "text": {
+        "pt": "As brancas acabam de jogar g4 e ameaçam g5. Você joga de pretas. Qual é a melhor atitude?",
+        "en": "White has just played g4 and threatens g5. You are Black. What is the best attitude?"
+      },
+      "options": [
+        { "pt": "Jogar h6 para impedir g5", "en": "Play h6 to stop g5" },
+        { "pt": "Jogar g6 para fechar a diagonal", "en": "Play g6 to close the diagonal" },
+        { "pt": "Jogar b5 e seguir com o próprio ataque na ala da dama", "en": "Play b5 and get on with your own attack on the queenside" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Os lances h6 e g6 criam ganchos: depois de h6, o avanço g5 abre a coluna g na hora. A defesa correta é não tocar nos peões do rei e responder com contra-ataque. O cavalo de f6 tem casas para recuar.",
+        "en": "The moves h6 and g6 create hooks: after h6, the push g5 opens the g-file at once. The right defence is to leave the king's pawns alone and answer with a counterattack. The f6 knight has squares to retreat to."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Roques opostos, ataques dos dois lados. Seu adversário deixa um peão sem defesa na ala em que você não está atacando. Capturar custa dois tempos. O que perguntar antes?",
+        "en": "Opposite-side castling, attacks on both wings. Your opponent leaves a pawn undefended on the wing where you are not attacking. Taking it costs two tempi. What do you ask first?"
+      },
+      "options": [
+        { "pt": "Quem abre linha contra o rei primeiro se eu gastar esses dois tempos?", "en": "Who opens a line against the king first if I spend those two tempi?" },
+        { "pt": "Com um peão a mais eu ganho o final?", "en": "Will I win the endgame a pawn up?" },
+        { "pt": "A peça que captura fica bem colocada?", "en": "Will the capturing piece be well placed?" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A conta é de tempos, não de peões. Se depois da captura o ataque dele chega antes do seu, o peão custou a partida. Se o seu ataque continua na frente, pode capturar.",
+        "en": "You count tempi, not pawns. If after the capture their attack arrives before yours, the pawn cost you the game. If your attack is still ahead, go on and take it."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["kingsideAttack", "queensideAttack"],
+      "rating": [1400, 1900],
+      "count": 5,
+      "text": {
+        "pt": "Cinco ataques ao rei, na ala do rei e na ala da dama. Em cada um, procure primeiro a linha que pode ser aberta.",
+        "en": "Five attacks on the king, on the kingside and on the queenside. In each one, look first for the line that can be opened."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "2r3rk/p3qppp/4p3/1p2P1R1/4Q2P/2P5/PP3P2/1K4R1 w - - 0 26",
+      "moves": ["Qxh7+", "Kxh7", "Rh5#"],
+      "verify": "mate",
+      "text": {
+        "pt": "As torres já estão na coluna g. Dê mate em dois lances.",
+        "en": "The rooks are already on the g-file. Mate in two."
+      },
+      "explain": {
+        "pt": "A dama abre a coluna h à força. A torre de g1 tira a casa g6, e a torre de g8 e o peão de g7 bloqueiam o próprio rei.",
+        "en": "The queen opens the h-file by force. The rook on g1 takes away g6, and the g8 rook and the g7 pawn block their own king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/p3b1pp/1p1pP3/2r2p2/q1p5/1nP1PN1P/PPQ2PPB/1K1R3R b - - 7 24",
+      "moves": ["Qxa2+", "Kxa2", "Ra5+", "Kb1", "Ra1#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei branco está no roque grande e o cavalo de b3 controla a1. Dê mate em três lances.",
+        "en": "The white king is castled long and the b3 knight controls a1. Mate in three."
+      },
+      "explain": {
+        "pt": "A dama abre a coluna a e a torre de c5 chega pela quinta fileira. Material não conta quando a linha se abre contra o rei.",
+        "en": "The queen opens the a-file and the c5 rook arrives along the fifth rank. Material does not count once the line opens against the king."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bqr1k1/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PPQ1NPPP/2KR3R b - - 1 10",
+      "orientation": "w",
+      "text": {
+        "pt": "Gambito da Dama, variante das trocas. As brancas acabam de fazer o roque grande. Qual é o plano delas?",
+        "en": "Queen's Gambit, Exchange Variation. White has just castled long. What is White's plan?"
+      },
+      "options": [
+        { "pt": "Avançar b4 e b5, o ataque das minorias", "en": "Push b4 and b5, the minority attack" },
+        { "pt": "Manter tudo fechado e manobrar os cavalos", "en": "Keep everything closed and manoeuvre the knights" },
+        { "pt": "Avançar os peões g e h contra o rei preto", "en": "Push the g- and h-pawns at the black king" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Com o rei em c1, o ataque das minorias abriria linhas contra o próprio rei. O roque grande muda o plano: g4 e h4 contra o rei em g8.",
+        "en": "With the king on c1 the minority attack would open lines against White's own king. Castling long changes the plan: g4 and h4 against the king on g8."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 11",
+      "answer": ["f7", "g7", "h7"],
+      "text": {
+        "pt": "Você joga de pretas. Toque nos peões que você não deve avançar sem necessidade.",
+        "en": "You are Black. Tap the pawns you should not push without need."
+      },
+      "explain": {
+        "pt": "São os peões na frente do seu rei. Parados em f7, g7 e h7 eles não oferecem gancho para os peões brancos.",
+        "en": "They are the pawns in front of your king. Standing on f7, g7 and h7 they offer no hook to White's pawns."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2kr2r1/pp1nbp2/2p1p2p/7q/3P2b1/P3PN2/1P2BPPB/2RQ1R1K w - - 4 17",
+      "moves": ["Rxc6+", "bxc6", "Ba6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O rei preto está no roque grande e os dois bispos brancos apontam para ele. Dê mate em dois lances.",
+        "en": "The black king is castled long and both white bishops point at it. Mate in two."
+      },
+      "explain": {
+        "pt": "A torre abre a diagonal a6-c8. O bispo de h2 já tirava b8 e c7 do rei.",
+        "en": "The rook opens the a6-c8 diagonal. The bishop on h2 was already taking b8 and c7 from the king."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que é um gancho num ataque de peões?",
+        "en": "What is a hook in a pawn storm?"
+      },
+      "options": [
+        { "pt": "Um peão do defensor que avançou e pode ser tocado pelo peão atacante, abrindo uma coluna", "en": "A defender's pawn that has moved and can be hit by the attacking pawn, opening a file" },
+        { "pt": "Um peão atacante que chegou à sexta fileira", "en": "An attacking pawn that has reached the sixth rank" },
+        { "pt": "Uma peça sacrificada na frente do rei", "en": "A piece sacrificed in front of the king" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "line",
+      "fen": "r1bq1rk1/ppp1npb1/3p2p1/2nNp1P1/4P3/3P2P1/PPPQNPB1/2KR3R w - - 7 13",
+      "moves": ["Nf6+", "Bxf6", "gxf6"],
+      "text": {
+        "pt": "A coluna h já é das brancas e o peão de g5 está encostado. Ache a sequência que deixa o rei preto sem defesa.",
+        "en": "The h-file already belongs to White and the g5 pawn has made contact. Find the sequence that leaves the black king defenceless."
+      },
+      "explain": {
+        "pt": "O cavalo elimina o bispo de g7, o defensor das casas pretas. O peão em f6 ataca o cavalo de e7 e prepara a entrada da dama em h6.",
+        "en": "The knight removes the g7 bishop, the defender of the dark squares. The pawn on f6 attacks the e7 knight and prepares the queen's entry on h6."
+      }
+    }
+  ]
+}

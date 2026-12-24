@@ -1,0 +1,267 @@
+{
+  "id": "n0-20-relogio-e-etiqueta",
+  "level": 0,
+  "order": 20,
+  "title": { "pt": "Relógio e etiqueta", "en": "The clock and etiquette" },
+  "summary": {
+    "pt": "Como funciona o relógio, os ritmos de jogo, a regra da peça tocada, como abandonar ou propor empate e como se comportar.",
+    "en": "How the clock works, the time controls, the touch-move rule, how to resign or offer a draw, and how to behave."
+  },
+  "minutes": 7,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Quase toda partida usa relógio. Cada jogador tem o seu tempo, e ele só corre na sua vez. No tabuleiro você faz o lance e aperta o botão do relógio com a mesma mão. Online o relógio troca sozinho. Se o seu tempo acabar, você perde a partida, mesmo com uma posição ganha. Isso se chama perder no tempo. Há uma exceção: se o adversário não tem como dar mate de jeito nenhum, por exemplo só com o rei, a partida empata.",
+        "en": "Almost every game uses a clock. Each player has their own time, and it only runs on your turn. Over the board you make your move and press the clock button with the same hand. Online the clock switches by itself. If your time runs out, you lose the game, even in a winning position. This is called losing on time. There is one exception: if your opponent cannot possibly checkmate, for example with only a king, the game is a draw."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O ritmo de jogo diz quanto tempo cada um tem. Ele é escrito com dois números: 10+5 quer dizer 10 minutos para cada jogador, mais 5 segundos ganhos a cada lance feito. Esse bônus é o incremento. Os ritmos têm nomes. Bullet: menos de 3 minutos. Blitz: de 3 a menos de 10 minutos. Rápido: de 10 minutos a uma hora. Clássico: mais de uma hora. Para aprender, jogue partidas de 10 minutos ou mais, com tempo para pensar.",
+        "en": "The time control says how much time each player has. It is written with two numbers: 10+5 means 10 minutes for each player, plus 5 seconds gained for every move made. That bonus is the increment. Time controls have names. Bullet: less than 3 minutes. Blitz: from 3 to less than 10 minutes. Rapid: from 10 minutes to an hour. Classical: more than an hour. To learn, play games of 10 minutes or more, with time to think."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que quer dizer uma partida 10+5?",
+        "en": "What does a 10+5 game mean?"
+      },
+      "options": [
+        { "pt": "10 minutos para as brancas e 5 para as pretas", "en": "10 minutes for White and 5 for Black" },
+        { "pt": "10 minutos para cada um, mais 5 segundos por lance", "en": "10 minutes each, plus 5 seconds per move" },
+        { "pt": "10 lances em 5 minutos", "en": "10 moves in 5 minutes" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O primeiro número são os minutos de cada jogador. O segundo é o incremento, em segundos, somado depois de cada lance.",
+        "en": "The first number is each player's minutes. The second is the increment, in seconds, added after every move."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Cada jogador tem 5 minutos, sem incremento. Qual é o nome desse ritmo?",
+        "en": "Each player has 5 minutes, with no increment. What is this time control called?"
+      },
+      "options": [
+        { "pt": "Bullet", "en": "Bullet" },
+        { "pt": "Blitz", "en": "Blitz" },
+        { "pt": "Rápido", "en": "Rapid" },
+        { "pt": "Clássico", "en": "Classical" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/3QR1K1 w - - 0 1",
+      "text": {
+        "pt": "As brancas têm uma dama e uma torre a mais, mas o tempo delas acabou antes do mate. Qual é o resultado?",
+        "en": "White is a queen and a rook up, but White's time ran out before mate. What is the result?"
+      },
+      "options": [
+        { "pt": "As brancas ganham, porque têm mais material", "en": "White wins, having more material" },
+        { "pt": "Empate", "en": "A draw" },
+        { "pt": "As pretas ganham no tempo", "en": "Black wins on time" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O relógio faz parte do jogo. As pretas ainda têm peões que poderiam virar dama e dar mate, então a vitória é delas. Cuide do tempo desde o primeiro lance.",
+        "en": "The clock is part of the game. Black still has pawns that could become queens and give mate, so Black wins. Watch your time from the very first move."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "No tabuleiro de verdade vale a regra da peça tocada. Se você tocar numa peça sua de propósito, tem que jogar com ela, se ela tiver um lance legal. Se tocar numa peça do adversário, tem que capturá-la, se for possível. E quando você solta a peça numa casa, o lance está feito. Para ajeitar uma peça torta sem jogar, diga \"arrumo\" antes de tocar. Online não existe peça tocada, mas lance feito não volta. Pense primeiro, mexa depois.",
+        "en": "Over a real board the touch-move rule applies. If you touch one of your pieces on purpose, you must move it, if it has a legal move. If you touch one of your opponent's pieces, you must capture it, if that is possible. And once you let go of a piece on a square, the move is made. To straighten a piece without moving it, say \"I adjust\" before touching it. Online there is no touch-move, but a move made cannot be taken back. Think first, move after."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Num torneio, você pega o seu cavalo para jogar e então percebe que um lance de bispo era melhor. O que acontece?",
+        "en": "In a tournament, you pick up your knight to move it and then notice that a bishop move was better. What happens?"
+      },
+      "options": [
+        { "pt": "Você pode soltar o cavalo e jogar o bispo", "en": "You may put the knight down and move the bishop" },
+        { "pt": "Você tem que jogar com o cavalo", "en": "You must move the knight" },
+        { "pt": "Você perde a partida", "en": "You lose the game" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Peça tocada, peça jogada. Você ainda escolhe para onde o cavalo vai, mas tem que ser ele.",
+        "en": "Touch a piece, move that piece. You still choose where the knight goes, but it has to be the knight."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Uma partida também pode acabar por acordo. Abandonar é desistir: você diz \"abandono\" e cumprimenta o adversário, ou clica em abandonar. Só faça isso quando a posição estiver perdida sem esperança. Entre iniciantes vale lutar, porque o adversário ainda pode errar ou afogar o seu rei. Para propor empate no tabuleiro, faça o seu lance, diga \"empate?\" e aperte o relógio. O adversário aceita ou simplesmente joga, e isso é um não. Não fique repetindo a proposta.",
+        "en": "A game can also end by agreement. To resign is to give up: you say \"I resign\" and shake hands, or click resign. Only do it when the position is hopelessly lost. Among beginners it pays to fight on, because your opponent can still blunder or stalemate your king. To offer a draw over the board, make your move, say \"draw?\" and press the clock. Your opponent accepts or simply moves, which means no. Do not keep repeating the offer."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o jeito certo de propor empate numa partida no tabuleiro?",
+        "en": "What is the right way to offer a draw in an over-the-board game?"
+      },
+      "options": [
+        { "pt": "Propor enquanto o adversário pensa no lance dele", "en": "Offer it while your opponent is thinking about their move" },
+        { "pt": "Parar o relógio e esperar a resposta", "en": "Stop the clock and wait for an answer" },
+        { "pt": "Fazer o seu lance, propor e apertar o relógio", "en": "Make your move, offer, and press the clock" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A proposta vem junto com o seu lance, e o adversário responde no tempo dele. Falar durante a vez dele atrapalha.",
+        "en": "The offer comes with your move, and your opponent answers on their own time. Talking during their turn is a distraction."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Boas maneiras. No tabuleiro: cumprimente o adversário antes e depois da partida, fique em silêncio e não o distraia. Não peça nem aceite ajuda de ninguém. Online: nada de ofensas no chat, e nada de consultar um programa durante a partida. Isso é trapaça e as contas são banidas. Se estiver perdendo, continue jogando a sério ou abandone. Sair da partida ou deixar o tempo correr até o fim é falta de respeito. Ganhando ou perdendo, um \"bom jogo\" cai bem.",
+        "en": "Good manners. Over the board: greet your opponent before and after the game, keep quiet and do not distract them. Do not ask for or accept help from anyone. Online: no insults in the chat, and no consulting a chess program during the game. That is cheating and accounts get banned. If you are losing, keep playing seriously or resign. Leaving the game or letting your time run all the way down is disrespectful. Win or lose, a \"good game\" goes a long way."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está perdendo feio uma partida online e ainda tem 8 minutos no relógio. O que é correto fazer?",
+        "en": "You are badly losing an online game and still have 8 minutes on the clock. What is the right thing to do?"
+      },
+      "options": [
+        { "pt": "Continuar jogando a sério ou abandonar", "en": "Keep playing seriously or resign" },
+        { "pt": "Fechar o aplicativo sem dizer nada", "en": "Close the app without a word" },
+        { "pt": "Deixar o tempo correr até acabar", "en": "Let the time run until it is gone" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "As duas escolhas respeitam o adversário. Fazê-lo esperar 8 minutos por uma partida decidida não.",
+        "en": "Both choices respect your opponent. Making them wait 8 minutes for a decided game does not."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que quer dizer uma partida 3+2?",
+        "en": "What does a 3+2 game mean?"
+      },
+      "options": [
+        { "pt": "3 minutos para cada um, mais 2 segundos por lance", "en": "3 minutes each, plus 2 seconds per move" },
+        { "pt": "3 minutos para um jogador e 2 para o outro", "en": "3 minutes for one player and 2 for the other" },
+        { "pt": "3 partidas de 2 minutos", "en": "3 games of 2 minutes" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Cada jogador tem 1 minuto para a partida inteira. Qual é o nome desse ritmo?",
+        "en": "Each player has 1 minute for the whole game. What is this time control called?"
+      },
+      "options": [
+        { "pt": "Clássico", "en": "Classical" },
+        { "pt": "Rápido", "en": "Rapid" },
+        { "pt": "Blitz", "en": "Blitz" },
+        { "pt": "Bullet", "en": "Bullet" }
+      ],
+      "answer": 3
+    },
+    {
+      "type": "choice",
+      "fen": "4r1k1/5ppp/8/8/8/8/1P3PPP/3Q2K1 w - - 0 1",
+      "text": {
+        "pt": "As brancas têm dama contra torre, mas o tempo delas acabou. Qual é o resultado?",
+        "en": "White has a queen against a rook, but White's time has run out. What is the result?"
+      },
+      "options": [
+        { "pt": "As pretas ganham", "en": "Black wins" },
+        { "pt": "As brancas ganham", "en": "White wins" },
+        { "pt": "A partida continua sem relógio", "en": "The game goes on without a clock" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Quem fica sem tempo perde, se o adversário ainda tem material para dar mate.",
+        "en": "The player who runs out of time loses, if the opponent still has enough material to mate."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/4k3/8/8/4PPP1/3QK3 w - - 0 1",
+      "text": {
+        "pt": "As pretas só têm o rei. O tempo das brancas acabou. Qual é o resultado?",
+        "en": "Black has only a king. White's time has run out. What is the result?"
+      },
+      "options": [
+        { "pt": "As pretas ganham no tempo", "en": "Black wins on time" },
+        { "pt": "Empate, porque um rei sozinho não dá mate", "en": "A draw, because a lone king cannot checkmate" },
+        { "pt": "As brancas ganham", "en": "White wins" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Para ganhar no tempo é preciso ter como dar mate. Com o rei sozinho isso é impossível, então a partida empata.",
+        "en": "To win on time you must be able to checkmate somehow. With a lone king that is impossible, so the game is drawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Num torneio, você toca de propósito numa peça do adversário que pode ser capturada. O que a regra manda?",
+        "en": "In a tournament, you deliberately touch one of your opponent's pieces that can be captured. What does the rule say?"
+      },
+      "options": [
+        { "pt": "Nada, só vale para as suas peças", "en": "Nothing, it only applies to your own pieces" },
+        { "pt": "Você tem que capturar essa peça", "en": "You must capture that piece" },
+        { "pt": "Você perde a vez", "en": "You lose your turn" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Uma peça sua está torta na casa e você quer ajeitá-la sem jogar com ela. O que fazer?",
+        "en": "One of your pieces is sitting crooked on its square and you want to straighten it without moving it. What do you do?"
+      },
+      "options": [
+        { "pt": "Ajeitar rápido, sem falar nada", "en": "Straighten it quickly, without saying anything" },
+        { "pt": "Dizer \"arrumo\" antes de tocar na peça", "en": "Say \"I adjust\" before touching the piece" },
+        { "pt": "Pedir para o adversário ajeitar", "en": "Ask your opponent to straighten it" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual destas atitudes é trapaça numa partida online?",
+        "en": "Which of these is cheating in an online game?"
+      },
+      "options": [
+        { "pt": "Pensar bastante antes de jogar", "en": "Thinking for a long time before moving" },
+        { "pt": "Abandonar uma posição perdida", "en": "Resigning a lost position" },
+        { "pt": "Recusar uma proposta de empate", "en": "Declining a draw offer" },
+        { "pt": "Consultar um programa de xadrez durante a partida", "en": "Consulting a chess program during the game" }
+      ],
+      "answer": 3
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário propôs empate no tabuleiro e você quer continuar jogando. Como recusar?",
+        "en": "Your opponent offered a draw over the board and you want to play on. How do you decline?"
+      },
+      "options": [
+        { "pt": "Basta fazer o seu lance", "en": "Just make your move" },
+        { "pt": "Parar o relógio e chamar o árbitro", "en": "Stop the clock and call the arbiter" },
+        { "pt": "Não dá para recusar", "en": "You cannot decline" }
+      ],
+      "answer": 0
+    }
+  ]
+}

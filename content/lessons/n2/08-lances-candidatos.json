@@ -1,0 +1,288 @@
+{
+  "id": "n2-08-lances-candidatos",
+  "level": 2,
+  "order": 8,
+  "title": { "pt": "Lances candidatos", "en": "Candidate moves" },
+  "summary": {
+    "pt": "Liste xeques, capturas e ameaças, calcule primeiro as linhas forçadas e confira a posição final antes de jogar.",
+    "en": "List checks, captures and threats, calculate the forcing lines first, and check the final position before you play."
+  },
+  "minutes": 14,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Calcular bem começa antes do cálculo: escolhendo o que calcular. Em vez de seguir o primeiro lance que aparece, faça uma lista curta de candidatos. A ordem é sempre a mesma: xeques, capturas, ameaças. Esses são os lances forçados, que deixam poucas respostas ao adversário. Só depois de olhar todos eles você escolhe. O lance que a mão quer jogar entra na lista, mas não entra sozinho.",
+        "en": "Good calculation starts before the calculation: choosing what to calculate. Instead of following the first move that comes to mind, make a short list of candidates. The order is always the same: checks, captures, threats. These are the forcing moves, which leave the opponent few answers. Only after looking at all of them do you choose. The move your hand wants to play goes on the list, but it does not go alone."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r7/1p2q2k/2np4/p3pp1p/2P5/PN6/1P2QP2/2KR2r1 w - - 0 28",
+      "arrows": ["d1g1", "e2h5"],
+      "text": {
+        "pt": "A torre preta acabou de capturar em g1. As brancas têm dois candidatos: recapturar a torre, ou dar xeque com a dama capturando em h5. Qual vem primeiro?",
+        "en": "The black rook has just captured on g1. White has two candidates: recapture the rook, or give check with the queen by capturing on h5. Which comes first?"
+      },
+      "options": [
+        { "pt": "A recaptura: a torre de g1 pode fugir", "en": "The recapture: the g1 rook might get away" },
+        { "pt": "O xeque: a torre de g1 continua atacada e depois é capturada com xeque", "en": "The check: the g1 rook stays attacked and is then captured with check" },
+        { "pt": "Tanto faz, dá no mesmo", "en": "It makes no difference" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Depois da recaptura simples, as pretas ficam com um cavalo a mais e o rei em segurança. Com o xeque primeiro, o rei vai para a coluna g e a torre recaptura com xeque: a dama preta terá de se entregar para evitar o mate.",
+        "en": "After the simple recapture, Black is a knight up with a safe king. With the check first, the king goes to the g-file and the rook recaptures with check: the black queen will have to give itself up to avoid mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r7/1p2q2k/2np4/p3pp1p/2P5/PN6/1P2QP2/2KR2r1 w - - 0 28",
+      "moves": ["Qxh5+", "Kg8", "Rxg1+"],
+      "text": {
+        "pt": "Jogue os candidatos na ordem certa: primeiro o xeque, depois a captura.",
+        "en": "Play the candidates in the right order: first the check, then the capture."
+      },
+      "explain": {
+        "pt": "Os mesmos dois lances, em outra ordem, mudam o resultado de perdido para ganho. Por isso os xeques são os primeiros da lista.",
+        "en": "The same two moves, in a different order, change the result from lost to won. That is why checks come first on the list."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Segundo passo: calcule cada candidato forçado até o fim. O fim é quando acabam os xeques e as capturas dos dois lados e a posição fica calma. Só aí você conta o material. Parar no meio é o erro mais comum: você vê que ganha uma peça e não vê a resposta que vem logo depois. Se dois candidatos parecem levar ao mesmo lugar, compare as duas ordens: muitas vezes uma delas dá ao adversário um xeque a mais.",
+        "en": "Second step: calculate each forcing candidate to the end. The end is when both sides run out of checks and captures and the position is quiet. Only then do you count material. Stopping halfway is the most common mistake: you see that you win a piece and miss the reply that comes right after. If two candidates seem to lead to the same place, compare both move orders: often one of them gives the opponent an extra check."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "7r/4pp2/2pk4/3q2N1/8/1Q4P1/PPP3P1/2K5 w - - 1 26",
+      "arrows": ["g5f7", "b3d5"],
+      "squares": ["f7"],
+      "text": {
+        "pt": "As brancas veem um garfo de cavalo em f7. Há duas ordens: trocar as damas em d5 e depois capturar em f7, ou capturar em f7 já. Qual é a diferença?",
+        "en": "White sees a knight fork on f7. There are two move orders: trade queens on d5 and then capture on f7, or capture on f7 right away. What is the difference?"
+      },
+      "options": [
+        { "pt": "Nenhuma: nas duas o cavalo ganha a torre de h8", "en": "None: in both the knight wins the rook on h8" },
+        { "pt": "Trocando antes, a torre escapa do garfo com xeque em h1; capturando já, a dama preta não pode tomar o cavalo sem ser capturada", "en": "Trading first, the rook escapes the fork with a check on h1; capturing at once, the black queen cannot take the knight without being captured" },
+        { "pt": "Capturar em f7 já perde o cavalo para a dama", "en": "Capturing on f7 at once loses the knight to the queen" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Depois da troca de damas, o cavalo ataca só a torre, e ela sai com xeque. Capturando já em f7, o cavalo ataca rei, dama e torre. Se a dama tomar o cavalo, ela larga os seus defensores e a sua dama a captura em f7.",
+        "en": "After the queen trade the knight attacks only the rook, and it leaves with check. Capturing on f7 at once, the knight attacks king, queen and rook. If the queen takes the knight, it leaves its defenders and your queen captures it on f7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7r/4pp2/2pk4/3q2N1/8/1Q4P1/PPP3P1/2K5 w - - 1 26",
+      "moves": ["Nxf7+", "Qxf7", "Qxf7", "Rh1+", "Kd2"],
+      "text": {
+        "pt": "Jogue a linha na ordem certa. No fim as pretas ainda têm um xeque: responda com calma.",
+        "en": "Play the line in the right order. At the end Black still has a check: answer it calmly."
+      },
+      "hint": {
+        "pt": "Comece pelo xeque de cavalo. Depois do xeque da torre em h1, o rei tem uma casa segura.",
+        "en": "Start with the knight check. After the rook check on h1, the king has a safe square."
+      },
+      "explain": {
+        "pt": "Você ganhou a dama por um cavalo. O xeque em h1 era o último recurso das pretas, e você já sabia que o rei tinha para onde ir.",
+        "en": "You won the queen for a knight. The check on h1 was Black's last resource, and you already knew the king had somewhere to go."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/1p1r3q/5p1p/8/3R2PP/1PP2P2/P2K4/4R3 w - - 2 34",
+      "arrows": ["d4d7", "h7d7"],
+      "text": {
+        "pt": "A torre de d4 pode capturar a torre de d7. Antes de jogar, veja a resposta das pretas. Qual é o problema dessa captura?",
+        "en": "The rook on d4 can capture the rook on d7. Before playing it, look at Black's reply. What is the problem with this capture?"
+      },
+      "options": [
+        { "pt": "A dama preta recaptura em d7 com xeque", "en": "The black queen recaptures on d7 with check" },
+        { "pt": "O rei preto recaptura em d7", "en": "The black king recaptures on d7" },
+        { "pt": "Não há problema, as brancas ganham uma torre", "en": "There is no problem, White wins a rook" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A torre de d7 é defendida pela dama, ao longo da sétima fileira, e a recaptura dá xeque no seu rei em d2. Você teria só trocado torres, ficando com torre contra dama. Procure outro candidato: há um xeque na posição.",
+        "en": "The d7 rook is defended by the queen, along the seventh rank, and the recapture checks your king on d2. You would only have traded rooks, leaving a rook against a queen. Look for another candidate: there is a check in the position."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/1p1r3q/5p1p/8/3R2PP/1PP2P2/P2K4/4R3 w - - 2 34",
+      "moves": ["Re8+", "Kf7", "Rxd7+", "Kxe8", "Rxh7"],
+      "text": {
+        "pt": "Comece pelo xeque e calcule até o fim. Você ganha a dama.",
+        "en": "Start with the check and calculate to the end. You win the queen."
+      },
+      "hint": {
+        "pt": "Depois do xeque em e8, a captura em d7 também será com xeque.",
+        "en": "After the check on e8, the capture on d7 will come with check too."
+      },
+      "explain": {
+        "pt": "O xeque em e8 obrigou o rei a ir para a sétima fileira. Aí a captura em d7 foi com xeque, e a dama de h7 ficou sem defesa atrás do rei.",
+        "en": "The check on e8 forced the king onto the seventh rank. Then the capture on d7 came with check, and the queen on h7 was left undefended behind the king."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Terceiro passo: antes de tocar na peça, veja a posição final na cabeça, como se já estivesse no tabuleiro, e faça a pergunta do adversário: que xeques, capturas e ameaças ele tem ali? Um xeque na posição final não é necessariamente um problema, mas você precisa saber a resposta antes, não depois. Se a posição final resiste a essa conferência, jogue. Se não, volte à lista de candidatos.",
+        "en": "Third step: before you touch the piece, see the final position in your head, as if it were already on the board, and ask the opponent's question: what checks, captures and threats does he have there? A check in the final position is not necessarily a problem, but you must know the answer before, not after. If the final position survives that inspection, play. If not, go back to the candidate list."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3q2k1/r4pp1/p3pb1p/1n6/Q3B3/5N1P/P4PP1/1R4K1 w - - 7 30",
+      "arrows": ["b1b5", "a4a7", "d8d1"],
+      "text": {
+        "pt": "As brancas calcularam: a torre captura o cavalo em b5, o peão recaptura, e a dama captura a torre em a7. Na posição final, as pretas têm um xeque de dama em d1. Isso estraga a combinação?",
+        "en": "White has calculated: the rook captures the knight on b5, the pawn recaptures, and the queen captures the rook on a7. In the final position Black has a queen check on d1. Does that spoil the combination?"
+      },
+      "options": [
+        { "pt": "Sim, é mate na primeira fileira", "en": "Yes, it is mate on the back rank" },
+        { "pt": "Sim, a dama preta ganha o bispo de e4", "en": "Yes, the black queen wins the bishop on e4" },
+        { "pt": "Não: o rei vai a h2, os xeques acabam e as brancas ficam com uma peça a mais", "en": "No: the king goes to h2, the checks run out and White is a piece up" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O peão de h3 já deu ao rei a casa h2, e de d1 a dama preta não ataca o bispo de e4. Você viu o xeque antes de jogar e sabia a resposta: é assim que se confere uma linha.",
+        "en": "The pawn on h3 has already given the king the h2 square, and from d1 the black queen does not attack the bishop on e4. You saw the check before playing and knew the answer: that is how a line is checked."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3q2k1/r4pp1/p3pb1p/1n6/Q3B3/5N1P/P4PP1/1R4K1 w - - 7 30",
+      "moves": ["Rxb5", "axb5", "Qxa7", "Qd1+", "Kh2"],
+      "text": {
+        "pt": "Jogue a linha inteira, incluindo a resposta ao xeque final.",
+        "en": "Play the whole line, including the answer to the final check."
+      },
+      "explain": {
+        "pt": "O peão de a6 defendia o cavalo e, ao mesmo tempo, tapava a coluna entre a sua dama e a torre de a7. Quando ele recapturou em b5, a torre ficou solta.",
+        "en": "The a6 pawn defended the knight and, at the same time, blocked the file between your queen and the rook on a7. When it recaptured on b5, the rook was left loose."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1r2rn2/2p3kp/2ppbqp1/p7/3QP1PR/1BN5/PPP5/2K4R w - - 2 24",
+      "moves": ["Rxh7+", "Nxh7", "Rxh7+", "Kxh7", "Qxf6"],
+      "text": {
+        "pt": "As damas estão frente a frente, e a dama preta é defendida só pelo rei. Liste os xeques, calcule até o fim e conte o material antes de jogar.",
+        "en": "The queens face each other, and the black queen is defended only by the king. List the checks, calculate to the end and count the material before you play."
+      },
+      "hint": {
+        "pt": "Os xeques são as capturas em h7. São duas torres para sacrificar.",
+        "en": "The checks are the captures on h7. There are two rooks to sacrifice."
+      },
+      "explain": {
+        "pt": "Conta final: você deu duas torres e levou um peão, um cavalo e a dama. Os dois sacrifícios arrastaram o rei para longe da dama. Só valia a pena porque você calculou até a captura em f6.",
+        "en": "Final count: you gave two rooks and took a pawn, a knight and the queen. The two sacrifices dragged the king away from the queen. It was only worth it because you calculated all the way to the capture on f6."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "2kr3r/1qp1bpp1/1p6/1N1pP3/Q7/2P3p1/PPPB3P/3KR3 w - - 0 20",
+      "moves": ["Na7+", "Kb8", "Nc6+", "Qxc6", "Qxc6"],
+      "text": {
+        "pt": "Liste os xeques das brancas e calcule o melhor até o fim. Você ganha a dama.",
+        "en": "List White's checks and calculate the best one to the end. You win the queen."
+      },
+      "explain": {
+        "pt": "O primeiro xeque de cavalo levou o rei para b8. No segundo, a melhor resposta era capturar o cavalo com a dama, e a sua dama recapturou.",
+        "en": "The first knight check drove the king to b8. On the second, the best reply was to capture the knight with the queen, and your queen recaptured."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "5r2/pb2k1p1/1p2p3/2np1P1q/1B1n4/P7/1PQ3P1/R4RK1 w - - 2 24",
+      "arrows": ["b4c5", "c2c5"],
+      "text": {
+        "pt": "O cavalo preto de c5 está cravado pelo bispo. As brancas podem capturá-lo com xeque de duas maneiras. Qual é a certa?",
+        "en": "The black knight on c5 is pinned by the bishop. White can capture it with check in two ways. Which is right?"
+      },
+      "options": [
+        { "pt": "Com a dama: ela fica mais ativa", "en": "With the queen: it becomes more active" },
+        { "pt": "Tanto faz", "en": "Either" },
+        { "pt": "Com o bispo: depois da recaptura do peão, a dama captura em c5 com xeque e ainda ganha o cavalo de d4", "en": "With the bishop: after the pawn recaptures, the queen takes on c5 with check and also wins the knight on d4" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Capturar primeiro com a dama entrega a dama por um cavalo e um peão. Capture primeiro com a peça que vale menos e deixe a mais forte para o fim.",
+        "en": "Capturing first with the queen gives up the queen for a knight and a pawn. Capture first with the less valuable piece and keep the stronger one for the end."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5r2/pb2k1p1/1p2p3/2np1P1q/1B1n4/P7/1PQ3P1/R4RK1 w - - 2 24",
+      "moves": ["Bxc5+", "bxc5", "Qxc5+", "Ke8", "Qxd4"],
+      "text": {
+        "pt": "Jogue a linha: ganhe os dois cavalos pretos.",
+        "en": "Play the line: win both black knights."
+      },
+      "explain": {
+        "pt": "Três lances forçados, dois deles com xeque. As pretas ameaçavam o seu rei, mas nunca tiveram tempo de jogar.",
+        "en": "Three forcing moves, two of them checks. Black was threatening your king, but never had time to move."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4rk2/1q4p1/1p4p1/8/Pp2r3/1B4PQ/5P1P/5K2 w - - 4 43",
+      "moves": ["Qh8+", "Ke7", "Qxg7+", "Kd8", "Qxb7"],
+      "text": {
+        "pt": "As brancas têm vários xeques de dama. Só um ganha a dama preta. Calcule até o fim.",
+        "en": "White has several queen checks. Only one wins the black queen. Calculate to the end."
+      },
+      "explain": {
+        "pt": "O xeque em h8 empurrou o rei para a sétima fileira, a mesma da dama preta. O segundo xeque, capturando em g7, atravessou a fileira: o rei saiu e a dama caiu.",
+        "en": "The check on h8 pushed the king onto the seventh rank, the same rank as the black queen. The second check, capturing on g7, ran along the rank: the king stepped away and the queen fell."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbqkb1r/ppp2p2/4pnp1/6N1/8/8/PPP2PPP/RNBQ1RK1 w kq - 0 8",
+      "moves": ["Qxd8+", "Kxd8", "Nxf7+", "Ke8", "Nxh8"],
+      "text": {
+        "pt": "Liste as capturas das brancas. Uma delas prepara um garfo. Calcule até ganhar material.",
+        "en": "List White's captures. One of them sets up a fork. Calculate until you win material."
+      },
+      "explain": {
+        "pt": "A troca de damas puxou o rei para d8, onde o cavalo dá xeque em f7 e ataca a torre de h8.",
+        "en": "The queen trade dragged the king to d8, where the knight checks on f7 and attacks the rook on h8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1k4r/2p1qppp/p2p4/1Q1P4/5B2/2b4P/P5P1/1R5K w - - 0 22",
+      "moves": ["Qb7+", "Kd7", "Qc6+", "Kd8", "Qxa8+"],
+      "text": {
+        "pt": "O peão preto ataca a sua dama. Em vez de recuar, liste os xeques e calcule.",
+        "en": "The black pawn attacks your queen. Instead of retreating, list the checks and calculate."
+      },
+      "explain": {
+        "pt": "Dois xeques levaram o rei para d8, e a dama capturou a torre de a8 com mais um xeque. A dama atacada nunca precisou recuar.",
+        "en": "Two checks drove the king to d8, and the queen captured the rook on a8 with yet another check. The attacked queen never had to retreat."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Em que ordem você procura os lances candidatos?",
+        "en": "In what order do you look for candidate moves?"
+      },
+      "options": [
+        { "pt": "Lances de peão, lances de rei, lances de peça", "en": "Pawn moves, king moves, piece moves" },
+        { "pt": "Xeques, capturas, ameaças", "en": "Checks, captures, threats" },
+        { "pt": "O primeiro lance que vier à cabeça, e só ele", "en": "The first move that comes to mind, and only that one" }
+      ],
+      "answer": 1
+    }
+  ]
+}

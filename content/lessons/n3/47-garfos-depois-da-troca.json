@@ -1,0 +1,210 @@
+{
+  "id": "n3-47-garfos-depois-da-troca",
+  "level": 3,
+  "order": 47,
+  "title": {
+    "pt": "Garfos que nascem de uma troca",
+    "en": "Forks born from a trade"
+  },
+  "summary": {
+    "pt": "A casa do garfo está guardada? Troque o guarda e salte.",
+    "en": "Is the forking square guarded? Trade off the guard and jump."
+  },
+  "minutes": 12,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4r1k1/2p2pbp/ppNp1np1/3P1qB1/P1P5/5PPb/1P1Q3P/4R1KB w - - 0 1",
+      "arrows": [
+        "c6e7",
+        "e8e7"
+      ],
+      "text": {
+        "pt": "O cavalo de c6 quer e7, onde ataca o rei em g8 e a dama em f5. Mas a torre de e8 guarda e7. Troque-a e a casa fica livre. Quando ver um garfo impedido, anote quem impede. Muitas vezes esse guarda pode ser trocado com xeque.",
+        "en": "The c6 knight wants e7, where it attacks the king on g8 and the queen on f5. But the e8 rook guards e7. Trade it and the square is free. When you see a fork that is prevented, note who prevents it. Often that guard can be traded with check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r1k1/2p2pbp/ppNp1np1/3P1qB1/P1P5/5PPb/1P1Q3P/4R1KB w - - 1 22",
+      "moves": [
+        "Rxe8+",
+        "Nxe8",
+        "Ne7+",
+        "Kf8",
+        "Nxf5"
+      ],
+      "text": {
+        "pt": "Troque o guarda e dê o garfo.",
+        "en": "Trade the guard and fork."
+      },
+      "explain": {
+        "pt": "A recaptura em e8 deixou e7 sem guarda.",
+        "en": "The recapture on e8 left e7 unguarded."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r6r/1p3pk1/4p1p1/P7/1p1qPN1b/5Q2/1P2KP2/R5R1 w - - 0 28",
+      "moves": [
+        "Rxg6+",
+        "fxg6",
+        "Nxe6+",
+        "Kg8",
+        "Nxd4"
+      ],
+      "text": {
+        "pt": "O peão de f7 guarda e6. Tire-o com xeque.",
+        "en": "The f7 pawn guards e6. Remove it with check."
+      },
+      "explain": {
+        "pt": "O peão capturou em g6, e o cavalo em e6 atacou g7 e d4.",
+        "en": "The pawn captured on g6, and the knight on e6 attacked g7 and d4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn1qr3/pp2bkpp/2b2n2/5Q2/8/2N2N2/PP1P1PPP/R1B1K2R w KQ - 6 12",
+      "moves": [
+        "Ng5+",
+        "Kf8",
+        "Ne6+",
+        "Kg8",
+        "Nxd8"
+      ],
+      "text": {
+        "pt": "Dois saltos com xeque até a dama.",
+        "en": "Two jumps with check to reach the queen."
+      },
+      "explain": {
+        "pt": "A sua dama em f5 protege e6, e de e6 o cavalo ataca d8.",
+        "en": "Your queen on f5 protects e6, and from e6 the knight attacks d8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O garfo está impedido por um peão que protege a casa. O que tentar?",
+        "en": "The fork is prevented by a pawn protecting the square. What should you try?"
+      },
+      "options": [
+        {
+          "pt": "Fazer o peão capturar alguma coisa",
+          "en": "Make the pawn capture something"
+        },
+        {
+          "pt": "Dar o garfo mesmo assim",
+          "en": "Fork anyway"
+        },
+        {
+          "pt": "Esperar o peão andar",
+          "en": "Wait for the pawn to move"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Peão que captura muda de coluna e deixa de guardar as mesmas casas.",
+        "en": "A pawn that captures changes file and stops guarding the same squares."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "fork"
+      ],
+      "rating": [
+        1450,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Garfos preparados.",
+        "en": "Prepared forks."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "4r1k1/2p1np2/1p2r2p/p2Qp1pq/P5N1/2PP1PR1/1P3P1P/6RK w - - 4 25",
+      "moves": [
+        "Qxe6",
+        "fxe6",
+        "Nf6+",
+        "Kf7",
+        "Nxh5"
+      ],
+      "text": {
+        "pt": "Entregue a dama e recupere com juros. O peão g preto está cravado.",
+        "en": "Give the queen and win back more. The black g-pawn is pinned."
+      },
+      "explain": {
+        "pt": "A torre de g3 crava o peão de g7, então o cavalo em f6 não pode ser capturado.",
+        "en": "The g3 rook pins the g7 pawn, so the knight on f6 cannot be captured."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r2k/p5pp/5p2/2Q1n3/3NPP2/6P1/q6P/1R2R1K1 b - - 0 32",
+      "moves": [
+        "Nd3",
+        "Qc2",
+        "Qxc2",
+        "Nxc2",
+        "Nxe1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Um cavalo no centro ataca duas peças pesadas.",
+        "en": "You play Black. A central knight attacks two heavy pieces."
+      },
+      "explain": {
+        "pt": "De d3 o cavalo atacou a dama em c5 e a torre em e1.",
+        "en": "From d3 the knight attacked the queen on c5 and the rook on e1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r1k1/ppp1qppp/8/5b2/2P1nB2/1Q1R1N2/PP3PPP/R5K1 b - - 0 17",
+      "moves": [
+        "Nc5",
+        "Re3",
+        "Nxb3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Sem xeque, mas com dois alvos.",
+        "en": "You play Black. No check, but two targets."
+      },
+      "explain": {
+        "pt": "De c5 o cavalo atacou a dama em b3 e a torre em d3.",
+        "en": "From c5 the knight attacked the queen on b3 and the rook on d3."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O garfo sem xeque é mais arriscado porque:",
+        "en": "A fork without check is riskier because:"
+      },
+      "options": [
+        {
+          "pt": "O cavalo pode ser cravado",
+          "en": "The knight may be pinned"
+        },
+        {
+          "pt": "Ele vale menos",
+          "en": "It is worth less"
+        },
+        {
+          "pt": "Uma das peças pode sair com ameaça maior",
+          "en": "One of the pieces may leave with a bigger threat"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Confira os xeques e as capturas do adversário antes de jogar.",
+        "en": "Check your opponent's checks and captures before playing it."
+      }
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "id": "n1-18-xeque-duplo",
+  "level": 1,
+  "order": 18,
+  "title": {
+    "pt": "O xeque duplo",
+    "en": "Double check"
+  },
+  "summary": {
+    "pt": "Duas peças dão xeque no mesmo lance. O rei é obrigado a andar, e nada do que está atacado consegue se salvar.",
+    "en": "Two pieces give check with a single move. The king is forced to move, and nothing else under attack can be saved."
+  },
+  "minutes": 9,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4k3/8/8/8/4N3/8/8/4R1K1",
+      "arrows": [
+        "e4f6",
+        "f6e8",
+        "e1e8"
+      ],
+      "text": {
+        "pt": "No xeque duplo, uma peça sai da frente de outra e as duas dão xeque ao mesmo tempo. Aqui o cavalo pula para f6: ele ataca o rei, e a torre de e1, que estava tapada, também. Não dá para capturar duas peças num lance só, nem bloquear dois xeques. Só resta mover o rei.",
+        "en": "In a double check, one piece steps away from in front of another and both give check at once. Here the knight jumps to f6: it attacks the king, and so does the rook on e1, which was blocked before. You cannot capture two pieces in one move, nor block two checks. The only option left is moving the king."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5r1k/4q2r/2p2R2/p7/PpPBB3/8/1P6/5K2 w - - 0 37",
+      "solutions": [
+        "Rxf8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O bispo de d4 está apontado para o rei, com a sua torre no meio do caminho. Mova a torre com xeque.",
+        "en": "The bishop on d4 points at the king, with your own rook in the way. Move the rook with check."
+      },
+      "explain": {
+        "pt": "A torre dá xeque pela fileira e abre a diagonal do bispo. A dama preta até ataca a torre, mas capturar não adianta: o xeque do bispo continua. É mate.",
+        "en": "The rook checks along the rank and opens the bishop's diagonal. The black queen does attack the rook, but capturing does not help: the bishop's check is still there. It is mate."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "5r1k/4q2r/2p2R2/p7/PpPBB3/8/1P6/5K2 w - - 0 37",
+      "text": {
+        "pt": "Quais respostas existem contra um xeque duplo?",
+        "en": "What answers are there to a double check?"
+      },
+      "options": [
+        {
+          "pt": "Capturar uma das peças que dão xeque",
+          "en": "Capture one of the checking pieces"
+        },
+        {
+          "pt": "Colocar uma peça na frente",
+          "en": "Put a piece in the way"
+        },
+        {
+          "pt": "Só mover o rei",
+          "en": "Only moving the king"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Capturar ou bloquear resolve um dos xeques, nunca os dois. Por isso o xeque duplo é o lance mais forçado que existe.",
+        "en": "Capturing or blocking deals with one check, never both. That is why a double check is the most forcing move there is."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5r2/1p1QN1k1/5pp1/p7/8/P4K2/q7/8 w - - 0 42",
+      "moves": [
+        "Nf5+",
+        "Kh8",
+        "Qg7#"
+      ],
+      "verify": "mate",
+      "hint": {
+        "pt": "O cavalo precisa sair de e7 atacando g7.",
+        "en": "The knight must leave e7 attacking g7."
+      },
+      "text": {
+        "pt": "A dama branca está na sétima fileira, com o cavalo tapando a vista do rei. Abra a fileira com xeque e dê mate.",
+        "en": "The white queen sits on the seventh rank, with the knight blocking its view of the king. Open the rank with check and give mate."
+      },
+      "explain": {
+        "pt": "O cavalo em f5 dá xeque e destapa a dama. O rei vai para o canto, e a dama entra em g7 protegida pelo cavalo.",
+        "en": "The knight on f5 gives check and uncovers the queen. The king goes to the corner, and the queen enters g7 protected by the knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/pR6/5ppk/8/2P4p/1P3P1P/P4BP1/4rn1K b - - 1 43",
+      "moves": [
+        "Ng3+",
+        "Kh2",
+        "Rh1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. A torre de e1 mira o rei em h1, mas o cavalo está no meio. Encontre o xeque duplo.",
+        "en": "You play Black. The rook on e1 aims at the king on h1, but the knight is in the way. Find the double check."
+      },
+      "explain": {
+        "pt": "O cavalo dá xeque de g3 e a torre pela primeira fileira. O rei foge para h2, e a torre chega a h1 protegida pelo cavalo.",
+        "en": "The knight checks from g3 and the rook along the first rank. The king runs to h2, and the rook lands on h1 protected by the knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+      "moves": [
+        "Qd8+",
+        "Kxd8",
+        "Bg5+",
+        "Kc7",
+        "Bd8#"
+      ],
+      "verify": "mate",
+      "hint": {
+        "pt": "Depois que o rei captura em d8, o bispo de d2 sai da frente da torre.",
+        "en": "Once the king captures on d8, the bishop on d2 steps out of the rook's way."
+      },
+      "text": {
+        "pt": "Esta é a combinação mais famosa com xeque duplo, atribuída a Réti. Sacrifique a dama para puxar o rei para a coluna da torre.",
+        "en": "This is the most famous double check combination, credited to Réti. Sacrifice the queen to drag the king onto the rook's file."
+      },
+      "explain": {
+        "pt": "O rei cai na coluna d. O bispo sai de d2 e dá xeque junto com a torre. Se o rei fosse para e8, a torre daria mate em d8.",
+        "en": "The king lands on the d-file. The bishop leaves d2 and gives check together with the rook. If the king went to e8, the rook would mate on d8."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "doubleCheck"
+      ],
+      "rating": [
+        600,
+        1100
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Agora problemas de partidas reais. Procure sempre uma peça sua tapando outra na direção do rei.",
+        "en": "Now puzzles from real games. Always look for one of your pieces blocking another in the king's direction."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r5r1/p3RN1k/2p2Pp1/3b4/6pK/8/P6P/8 w - - 0 31",
+      "moves": [
+        "Ng5+",
+        "Kh6",
+        "Rh7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Dê o xeque duplo e termine a partida.",
+        "en": "Give the double check and finish the game."
+      },
+      "explain": {
+        "pt": "O cavalo destapa a torre de e7. O rei só tem h6, e a torre dá mate em h7.",
+        "en": "The knight uncovers the rook on e7. The king only has h6, and the rook mates on h7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5b2/7k/6p1/1N6/P2RpP2/1P4PP/2r2n1K/6R1 b - - 2 36",
+      "moves": [
+        "Ng4+",
+        "Kh1",
+        "Rh2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O cavalo está na frente da torre de c2.",
+        "en": "You play Black. The knight stands in front of the rook on c2."
+      },
+      "explain": {
+        "pt": "Xeque do cavalo e da torre. O rei vai para h1 e a torre entra em h2 com o apoio do cavalo.",
+        "en": "Check from the knight and the rook. The king goes to h1 and the rook enters h2 supported by the knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/pp1k2pq/2p4r/3pPR2/3P2Q1/5P2/PP4K1/8 w - - 9 42",
+      "moves": [
+        "Rf7+",
+        "Ke8",
+        "Qd7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "A dama de g4 e o rei preto estão na mesma diagonal. O que está entre eles?",
+        "en": "The queen on g4 and the black king are on the same diagonal. What stands between them?"
+      },
+      "explain": {
+        "pt": "A torre sai de f5 dando xeque, e a dama dá xeque pela diagonal. Em e8, o rei leva mate em d7.",
+        "en": "The rook leaves f5 with check, and the queen checks along the diagonal. On e8 the king is mated on d7."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5pk1/1p4pp/pP2b3/P6P/4Q1n1/5P1K/8 b - - 3 46",
+      "moves": [
+        "Nf1+",
+        "Kh3",
+        "Nxe3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O bispo de e5 mira o rei em h2. Use isso para ganhar a dama.",
+        "en": "You play Black. The bishop on e5 aims at the king on h2. Use that to win the queen."
+      },
+      "explain": {
+        "pt": "O xeque duplo obriga o rei a andar. A dama fica onde está, e o cavalo a captura.",
+        "en": "The double check forces the king to move. The queen stays where it is, and the knight takes it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1",
+      "text": {
+        "pt": "Qual lance de cavalo é xeque duplo?",
+        "en": "Which knight move is a double check?"
+      },
+      "options": [
+        {
+          "pt": "[Ng5+]",
+          "en": "[Ng5+]"
+        },
+        {
+          "pt": "[Nd6+]",
+          "en": "[Nd6+]"
+        },
+        {
+          "pt": "[Nc5+]",
+          "en": "[Nc5+]"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "De qualquer casa, o cavalo destapa a torre. Mas só de d6 ou f6 ele também ataca o rei. Os outros são xeques descobertos simples.",
+        "en": "From any square the knight uncovers the rook. But only from d6 or f6 does it attack the king too. The others are ordinary discovered checks."
+      }
+    }
+  ]
+}

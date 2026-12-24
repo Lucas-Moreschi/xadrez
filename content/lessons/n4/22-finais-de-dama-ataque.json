@@ -1,0 +1,237 @@
+{
+  "id": "n4-22-finais-de-dama-ataque",
+  "level": 4,
+  "order": 22,
+  "title": {
+    "pt": "Finais de dama: xeques com propósito",
+    "en": "Queen endings: checks with a purpose"
+  },
+  "summary": {
+    "pt": "Cada xeque precisa melhorar a sua dama ou piorar o rei dele. Espetos, trocas forçadas e mates no tabuleiro vazio.",
+    "en": "Each check must improve your queen or worsen their king. Skewers, forced trades and mates on an empty board."
+  },
+  "minutes": 14,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Em finais de dama há xeques demais, e é fácil dá-los sem ganhar nada. Procure três prêmios: um espeto, com rei e dama na mesma linha; uma troca forçada que deixa o final de peões ganho; ou uma casa central, de onde a dama ataca e protege o próprio rei.",
+        "en": "In queen endings there are too many checks, and it is easy to give them for nothing. Look for three prizes: a skewer, with king and queen on the same line; a forced trade that leaves a winning pawn ending; or a central square from which the queen attacks and shields its own king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7Q/4K3/p7/P2k4/8/8/5q2/8 b - - 0 1",
+      "moves": [
+        "Qa7+",
+        "Kf6",
+        "Qd4+",
+        "Kf5",
+        "Qxh8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca está no canto. Alinhe o rei com ela.",
+        "en": "You play Black. The white queen is in the corner. Line the king up with her."
+      },
+      "explain": {
+        "pt": "Dois xeques, e o rei ficou na grande diagonal.",
+        "en": "Two checks, and the king ended up on the long diagonal."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6Q1/4K3/8/2k5/1p6/1Pq5/8/8 b - - 0 1",
+      "moves": [
+        "Qe5+",
+        "Kd7",
+        "Qd5+",
+        "Qxd5+",
+        "Kxd5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Force a troca. O final de peões já está ganho?",
+        "en": "You play Black. Force the trade. Is the pawn ending already won?"
+      },
+      "explain": {
+        "pt": "O seu rei está perto de b3, e o branco está longe.",
+        "en": "Your king is close to b3, and the white one is far away."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5Q2/1k6/8/2K5/1P4p1/6P1/3q4/8 b - - 0 1",
+      "moves": [
+        "Qc3+",
+        "Kd5",
+        "Qf3+",
+        "Qxf3",
+        "gxf3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. De novo uma troca, agora com um peão que corre.",
+        "en": "You play Black. Another trade, this time with a pawn that runs."
+      },
+      "explain": {
+        "pt": "A recaptura pôs o peão em f3, fora do alcance do rei branco.",
+        "en": "The recapture put the pawn on f3, out of the white king's reach."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/1PKP1p2/2P1k3/8/8/8/1q6 w - - 0 1",
+      "moves": [
+        "d7",
+        "Qd3",
+        "Kc7",
+        "Qd4",
+        "d8=Q"
+      ],
+      "text": {
+        "pt": "Três peões contra a dama. O rei sai na frente dos peões?",
+        "en": "Three pawns against the queen. Does the king go ahead of the pawns?"
+      },
+      "explain": {
+        "pt": "O rei achou abrigo ao lado dos próprios peões.",
+        "en": "The king found shelter beside its own pawns."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/2Q5/4q1pk/3p4/6P1/2P3K1/8/8 w - - 0 1",
+      "moves": [
+        "g5+",
+        "Kh5",
+        "Qh7+",
+        "Kxg5",
+        "Qh4+",
+        "Kf5",
+        "Qf4#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate no tabuleiro quase vazio.",
+        "en": "Mate on an almost empty board."
+      },
+      "explain": {
+        "pt": "A dama preta em e6 tapa a fuga do próprio rei.",
+        "en": "The black queen on e6 blocks her own king's escape."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7Q/8/8/P7/6P1/5p2/3K2kp/8 b - - 0 1",
+      "moves": [
+        "f2",
+        "Qa8+",
+        "Kg1",
+        "Qa7",
+        "h1=Q"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Dois peões na segunda fileira contra a dama. Qual avança?",
+        "en": "You play Black. Two far-advanced pawns against the queen. Which one moves?"
+      },
+      "explain": {
+        "pt": "O rei se escondeu em g1, atrás do peão f, e o outro promoveu.",
+        "en": "The king hid on g1 behind the f-pawn, and the other promoted."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "queenEndgame"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de dama. Antes de cada xeque, diga o que ele ganha.",
+        "en": "Queen endings. Before each check, say what it gains."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/5kp1/8/5K2/5P1Q/8/4q3/8 b - - 0 1",
+      "moves": [
+        "Qe6+",
+        "Kg5",
+        "Qg6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Mate em dois.",
+        "en": "You play Black. Mate in two."
+      },
+      "explain": {
+        "pt": "O peão e a dama brancos tiram as fugas do próprio rei.",
+        "en": "White's own pawn and queen take away their king's escapes."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/7Q/4q1p1/6k1/8/5PK1/8/8 w - - 0 1",
+      "moves": [
+        "Qh4+",
+        "Kf5",
+        "Qf4#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois.",
+        "en": "Mate in two."
+      },
+      "explain": {
+        "pt": "O peão de f3 controla e4 e g4.",
+        "en": "The f3 pawn controls e4 and g4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6K1/6Q1/3P4/6q1/6p1/6k1/8/8 b - - 0 1",
+      "moves": [
+        "Qd5+",
+        "Qf7",
+        "Qxd6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Ganhe o peão sem permitir a troca ruim.",
+        "en": "You play Black. Win the pawn without allowing a bad trade."
+      },
+      "explain": {
+        "pt": "O xeque forçou a dama branca a cobrir, e d6 caiu.",
+        "en": "The check forced the white queen to block, and d6 fell."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o melhor lugar para a dama num final de damas?",
+        "en": "What is the best place for the queen in a queen ending?"
+      },
+      "options": [
+        {
+          "pt": "No canto, longe dos ataques",
+          "en": "In the corner, away from attacks"
+        },
+        {
+          "pt": "Ao lado do próprio rei",
+          "en": "Next to its own king"
+        },
+        {
+          "pt": "No centro, atacando e cobrindo xeques",
+          "en": "In the center, attacking and covering checks"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Do centro ela apoia o peão e protege o rei com contraxeques.",
+        "en": "From the center she supports the pawn and protects the king with cross-checks."
+      }
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "n2-23-cavalo-contra-bispo",
+  "level": 2,
+  "order": 23,
+  "title": {
+    "pt": "Cavalo contra bispo",
+    "en": "Knight against bishop"
+  },
+  "summary": {
+    "pt": "Valem quase o mesmo, mas não na mesma posição. São os peões que dizem qual é melhor.",
+    "en": "They are worth almost the same, but not in the same position. The pawns decide which one is better."
+  },
+  "minutes": 9,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "2b3k1/pp3ppp/4p3/3pP3/3P4/2P2N2/PP3PPP/6K1",
+      "squares": [
+        "e6",
+        "d5",
+        "c8"
+      ],
+      "text": {
+        "pt": "O bispo quer posição aberta e peões nas duas alas, porque joga de longe. O cavalo quer posição travada e uma casa protegida perto do inimigo, porque joga de perto e muda de cor. Aqui os peões pretos estão nas casas claras, a cor do próprio bispo. O cavalo branco é bem melhor.",
+        "en": "The bishop wants an open position and pawns on both wings, because it plays from afar. The knight wants a locked position and a protected square near the enemy, because it plays up close and switches colors. Here the black pawns stand on light squares, the color of their own bishop. The white knight is much better."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2b3k1/pp3ppp/4p3/3pP3/3P4/2P2N2/PP3PPP/6K1 w - - 0 1",
+      "moves": [
+        "Ne1",
+        "Bd7",
+        "Nd3",
+        "Bb5",
+        "Nc5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Leve o cavalo para c5 passando por e1 e d3.",
+        "en": "Bring the knight to c5 through e1 and d3."
+      },
+      "explain": {
+        "pt": "De c5 ele ataca b7 e e6. O bispo de casas claras não pode expulsá-lo, porque c5 é casa escura.",
+        "en": "From c5 it attacks b7 and e6. The light-squared bishop cannot chase it away, because c5 is a dark square."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/8/8/8/n2B4/8/8/6K1",
+      "answer": [
+        "b2",
+        "b6",
+        "c3",
+        "c5"
+      ],
+      "text": {
+        "pt": "Agora o bispo domina. O cavalo está em a4. Marque todas as casas para onde ele pode ir. O bispo controla cada uma.",
+        "en": "Now the bishop dominates. The knight is on a4. Mark every square it can go to. The bishop controls each one."
+      },
+      "explain": {
+        "pt": "Bispo a três casas de distância de um cavalo na borda tira todos os lances dele. Vale decorar o desenho.",
+        "en": "A bishop three squares away from a knight on the edge takes away all its moves. This picture is worth memorizing."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3n4/5kp1/1P3p1p/8/P7/7P/6P1/5K2 w - - 1 46",
+      "moves": [
+        "a5",
+        "Nb7",
+        "a6"
+      ],
+      "text": {
+        "pt": "O cavalo é lento contra peões na borda. Aproveite.",
+        "en": "The knight is slow against pawns on the edge. Take advantage."
+      },
+      "explain": {
+        "pt": "Os dois peões se apoiam. O cavalo não consegue parar os dois ao mesmo tempo, e capturar um solta o outro.",
+        "en": "The two pawns support each other. The knight cannot stop both at once, and taking one frees the other."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/p4p1p/6p1/8/8/1P2B1P1/P4P1P/4n1K1 w - - 0 1",
+      "text": {
+        "pt": "Peões nas duas alas e centro vazio. Quem prefere a posição?",
+        "en": "Pawns on both wings and an empty center. Who prefers the position?"
+      },
+      "options": [
+        {
+          "pt": "O cavalo",
+          "en": "The knight"
+        },
+        {
+          "pt": "O bispo",
+          "en": "The bishop"
+        },
+        {
+          "pt": "Os dois igual",
+          "en": "Both the same"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O bispo atua nas duas alas ao mesmo tempo. O cavalo leva vários lances para atravessar.",
+        "en": "The bishop acts on both wings at once. The knight needs several moves to cross over."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "knightEndgame",
+        "bishopEndgame"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de peça leve. Veja qual das duas está no seu tipo de posição.",
+        "en": "Minor piece endings. See which piece is in its kind of position."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "k7/8/8/4B2n/8/8/8/K7",
+      "answer": [
+        "f4",
+        "f6",
+        "g3",
+        "g7"
+      ],
+      "text": {
+        "pt": "O cavalo está em h5. Marque para onde ele pode ir, e veja quem controla essas casas.",
+        "en": "The knight is on h5. Mark where it can go, and see who controls those squares."
+      },
+      "explain": {
+        "pt": "O bispo de e5 cobre as quatro.",
+        "en": "The bishop on e5 covers all four."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "A posição está travada, com peões bloqueados no centro. Qual peça você prefere ter?",
+        "en": "The position is locked, with blocked pawns in the center. Which piece do you prefer?"
+      },
+      "options": [
+        {
+          "pt": "Bispo",
+          "en": "Bishop"
+        },
+        {
+          "pt": "Cavalo",
+          "en": "Knight"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O cavalo pula os peões. O bispo bate neles.",
+        "en": "The knight jumps over the pawns. The bishop runs into them."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Como lutar contra um cavalo forte no centro?",
+        "en": "How do you fight a strong knight in the center?"
+      },
+      "options": [
+        {
+          "pt": "Atacá-lo com um peão ou trocá-lo",
+          "en": "Attack it with a pawn or trade it"
+        },
+        {
+          "pt": "Ignorá-lo",
+          "en": "Ignore it"
+        },
+        {
+          "pt": "Cercá-lo com as torres",
+          "en": "Surround it with rooks"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Tirar o apoio dele, ou trocá-lo por uma peça sua menos ativa, resolve o problema.",
+        "en": "Removing its support, or trading it for one of your less active pieces, solves the problem."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem um bispo de casas claras. Em qual cor deve pôr os seus peões, em geral?",
+        "en": "You have a light-squared bishop. On which color should you generally put your pawns?"
+      },
+      "options": [
+        {
+          "pt": "Claras, para ele defender",
+          "en": "Light, so it can defend them"
+        },
+        {
+          "pt": "Escuras, para não tapar o caminho dele",
+          "en": "Dark, so they do not block it"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Assim peões e bispo se completam: cada um cuida de uma cor.",
+        "en": "That way pawns and bishop complement each other: each takes care of one color."
+      }
+    }
+  ]
+}

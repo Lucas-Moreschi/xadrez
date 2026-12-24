@@ -1,0 +1,214 @@
+{
+  "id": "n1-22-pecas-penduradas",
+  "level": 1,
+  "order": 22,
+  "title": {
+    "pt": "Peças penduradas",
+    "en": "Hanging pieces"
+  },
+  "summary": {
+    "pt": "A maioria das partidas até 1000 é decidida por peças deixadas de graça. Treine o olho para achar as dele e proteger as suas.",
+    "en": "Most games below 1000 are decided by pieces left for free. Train your eye to spot theirs and protect yours."
+  },
+  "minutes": 9,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r2q1rk1/ppp2ppp/2n5/3p4/6b1/2N2N2/PPP2PPP/R2Q1RK1",
+      "squares": [
+        "g4"
+      ],
+      "text": {
+        "pt": "Peça solta é a que não tem nenhuma defesa. Peça pendurada é a solta que já está sendo atacada: dá para capturar de graça. Aqui o bispo de g4 está solto. Ninguém o ataca ainda, mas qualquer ataque duplo que passe por ele ganha uma peça. Peças soltas são o alvo de quase toda tática.",
+        "en": "A loose piece has no defender at all. A hanging piece is a loose one that is already under attack: you can take it for free. Here the bishop on g4 is loose. Nobody attacks it yet, but any double attack that includes it wins a piece. Loose pieces are the target of almost every tactic."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r4rk1/ppp2ppp/2n2q2/2b5/4n3/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 1",
+      "answer": [
+        "e4"
+      ],
+      "text": {
+        "pt": "Marque a peça preta que está pendurada.",
+        "en": "Mark the black piece that is hanging."
+      },
+      "explain": {
+        "pt": "O cavalo de e4 é atacado pelo bispo de d3 e ninguém o defende. As outras peças pretas têm proteção ou não estão atacadas.",
+        "en": "The knight on e4 is attacked by the bishop on d3 and nobody defends it. The other black pieces are protected or not attacked."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r4rk1/ppp2ppp/2n2q2/2b5/4n3/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 1",
+      "solutions": [
+        "Bxe4"
+      ],
+      "text": {
+        "pt": "Capture-a.",
+        "en": "Take it."
+      },
+      "explain": {
+        "pt": "Uma peça de graça. Antes de capturar, confira se não é uma isca: depois do lance, alguma coisa sua fica pendurada?",
+        "en": "A free piece. Before capturing, check it is not bait: after the move, is anything of yours left hanging?"
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1pp1k3/3b1B2/4p3/P3P3/5b1r/1PP1B3/1K1R4 b - - 0 28",
+      "moves": [
+        "Kxf6",
+        "Bxf3",
+        "Rxf3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas e está em xeque. Conte tudo o que pode ser capturado.",
+        "en": "You play Black and you are in check. Count everything that can be captured."
+      },
+      "explain": {
+        "pt": "O rei pode capturar o bispo que dá xeque, porque ele não tem defesa. Depois a troca em f3 deixa você com um bispo a mais.",
+        "en": "The king can capture the checking bishop, because it has no defender. Then the exchange on f3 leaves you a bishop ahead."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4r3/5kpp/pn3p2/1p6/1Pp2P2/P2bBPP1/3P1K1P/4R3 w - - 3 31",
+      "text": {
+        "pt": "O cavalo de b6 está solto e o seu bispo o ataca. Mas a sua torre de e1 também está atacada. O que acontece depois de [Bxb6]?",
+        "en": "The knight on b6 is loose and your bishop attacks it. But your rook on e1 is under attack too. What happens after [Bxb6]?"
+      },
+      "options": [
+        {
+          "pt": "Perco a torre de graça",
+          "en": "I lose the rook for free"
+        },
+        {
+          "pt": "As torres se trocam, porque o rei protege e1, e eu ganho o cavalo",
+          "en": "The rooks are traded, because the king protects e1, and I win the knight"
+        },
+        {
+          "pt": "Levo mate",
+          "en": "I get mated"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre de e1 é defendida pelo rei. Atacada não quer dizer pendurada: o que importa é ter defesa.",
+        "en": "The rook on e1 is defended by the king. Attacked does not mean hanging: what matters is having a defender."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Faça esta varredura a cada lance do adversário, antes de pensar no seu. Primeiro: o que o lance dele atacou, e o que ele deixou de defender? Segundo: tenho alguma peça sem defesa? Terceiro: ele tem? Leva cinco segundos e vale mais pontos de rating do que qualquer abertura.",
+        "en": "Do this scan after every move your opponent makes, before thinking about yours. First: what did that move attack, and what did it stop defending? Second: do I have an undefended piece? Third: do they? It takes five seconds and is worth more rating points than any opening."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "hangingPiece"
+      ],
+      "rating": [
+        600,
+        950
+      ],
+      "count": 6,
+      "text": {
+        "pt": "Partidas reais. Alguém deixou uma peça de graça em cada uma.",
+        "en": "Real games. Someone left a piece for free in each one."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "1r4k1/p4pbp/4p1p1/q1rp1b2/3P4/1B2B1Q1/PP3PPP/5RK1 w - - 0 21",
+      "moves": [
+        "Qxb8+",
+        "Rc8",
+        "Qxc8+"
+      ],
+      "text": {
+        "pt": "A torre preta capturou em c5. O que ela deixou para trás?",
+        "en": "The black rook captured on c5. What did it leave behind?"
+      },
+      "explain": {
+        "pt": "A torre de b8 ficou sem defesa, na diagonal da sua dama. A segunda torre bloqueia e também cai.",
+        "en": "The rook on b8 was left undefended, on your queen's diagonal. The second rook blocks and falls as well."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4r2k/p4rp1/2p4p/8/8/2P3QP/PP3RPK/4q3 w - - 5 36",
+      "moves": [
+        "Rxf7",
+        "Qxg3+",
+        "Kxg3"
+      ],
+      "text": {
+        "pt": "Há várias peças atacadas. Encontre a captura que ganha uma torre.",
+        "en": "Several pieces are under attack. Find the capture that wins a rook."
+      },
+      "explain": {
+        "pt": "A torre de f7 não tinha defesa. A sua dama tinha: o rei retoma em g3.",
+        "en": "The rook on f7 had no defender. Your queen did: the king takes back on g3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5pk1/p2P1n1p/1p2Q1p1/8/Pq5P/1P3PP1/1B1R2K1 b - - 0 31",
+      "moves": [
+        "Qxd1+",
+        "Kh2",
+        "Qxb1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca acabou de capturar em e5 e se afastou da primeira fileira.",
+        "en": "You play Black. White's queen just captured on e5 and left the first rank."
+      },
+      "explain": {
+        "pt": "Torre e bispo estavam sem defesa suficiente na primeira fileira. Caem os dois.",
+        "en": "Rook and bishop were not properly defended on the first rank. Both fall."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2q1rk1/ppp2ppp/2n5/3p4/6b1/2N2N2/PPP2PPP/R2Q1RK1 b - - 0 1",
+      "answer": [
+        "g4"
+      ],
+      "text": {
+        "pt": "Marque a única peça preta sem nenhuma defesa. Não conte os peões.",
+        "en": "Mark the only black piece with no defender at all. Do not count pawns."
+      },
+      "explain": {
+        "pt": "O bispo de g4 está sozinho. A dama, as torres e o cavalo se protegem.",
+        "en": "The bishop on g4 is on its own. The queen, the rooks and the knight are protected."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Uma peça sua está atacada, mas bem defendida, por uma peça de mesmo valor. Você precisa movê-la?",
+        "en": "One of your pieces is attacked, but well defended, by a piece of equal value. Do you have to move it?"
+      },
+      "options": [
+        {
+          "pt": "Sim, sempre",
+          "en": "Yes, always"
+        },
+        {
+          "pt": "Não: se ele capturar, eu retomo e fica igual",
+          "en": "No: if they capture, I take back and it is even"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Só há problema se o atacante valer menos do que a peça atacada, ou se houver mais atacantes do que defensores.",
+        "en": "It is only a problem if the attacker is worth less than the attacked piece, or if there are more attackers than defenders."
+      }
+    }
+  ]
+}

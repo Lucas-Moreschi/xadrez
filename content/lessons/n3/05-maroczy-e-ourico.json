@@ -1,0 +1,330 @@
+{
+  "id": "n3-05-maroczy-e-ourico",
+  "level": 3,
+  "order": 5,
+  "title": {
+    "pt": "Maroczy, Ouriço e Siciliana",
+    "en": "Maroczy, Hedgehog and Sicilian"
+  },
+  "summary": {
+    "pt": "Peões em c4 e e4 dão espaço e seguram as rupturas em b5 e d5. As pretas respondem com trocas, com o Ouriço, ou com o jogo na coluna c da Siciliana aberta.",
+    "en": "Pawns on c4 and e4 give space and hold back the b5 and d5 breaks. Black answers with trades, with the Hedgehog, or with c-file play in the open Sicilian."
+  },
+  "minutes": 14,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9",
+      "squares": [
+        "c4",
+        "e4"
+      ],
+      "arrows": [
+        "c4d5",
+        "e4d5",
+        "c4b5"
+      ],
+      "text": {
+        "pt": "A formação Maroczy são os peões brancos em c4 e e4 contra uma posição preta sem o peão c, aqui com d6 e g6. Os dois peões vigiam d5, e o de c4 vigia também b5. Essas são justamente as casas em que as pretas gostariam de romper para se libertar. As brancas têm mais espaço e nenhuma fraqueza; as pretas têm uma posição sólida, mas apertada.",
+        "en": "The Maroczy bind is White's pawns on c4 and e4 against a black position without a c-pawn, here with d6 and g6. Both pawns watch d5, and the c4 pawn also watches b5. Those are exactly the squares where Black would like to break in order to get free. White has more space and no weaknesses; Black has a solid but cramped position."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 b - - 1 9",
+      "answer": [
+        "b5",
+        "d5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Toque nas duas casas em que gostaria de fazer uma ruptura de peão e a formação Maroczy não deixa.",
+        "en": "You are Black. Tap the two squares where you would like to make a pawn break and the Maroczy bind will not let you."
+      },
+      "explain": {
+        "pt": "As casas b5 e d5. Enquanto as pretas não conseguem nenhuma das duas rupturas, as brancas manobram com calma atrás dos peões.",
+        "en": "The squares b5 and d5. As long as Black cannot get either break in, White manoeuvres calmly behind the pawns."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r2q1rk1/1p2ppbp/2bp1np1/p7/2PBP3/2N2P2/PP1QB1PP/R4RK1 w - - 0 13",
+      "arrows": [
+        "f6d7",
+        "d7c5",
+        "c3d5"
+      ],
+      "text": {
+        "pt": "Os planos. Quem tem espaço evita trocas, mantém os peões de c4 e e4 bem defendidos e usa a casa d5 para um cavalo. Quem tem menos espaço quer trocar peças: com menos peças, o aperto incomoda menos. As pretas já trocaram um par de cavalos, colocaram o bispo em c6 e o peão em a5, e agora levam o cavalo a c5. O jogo delas é nas casas pretas.",
+        "en": "The plans. The side with space avoids trades, keeps the c4 and e4 pawns well defended and uses the d5 square for a knight. The side with less space wants to trade pieces: with fewer pieces, the squeeze hurts less. Black has already traded a pair of knights, put the bishop on c6 and the pawn on a5, and is now taking the knight to c5. Black's play is on the dark squares."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r1bq1rk1/pp1pppbp/2n2np1/8/2PNP3/2N1B3/PP1Q1PPP/R3KB1R b KQ - 6 8",
+      "solutions": [
+        "Ng4"
+      ],
+      "text": {
+        "pt": "As brancas jogaram a dama para d2 antes de desenvolver o bispo de f1. Você joga de pretas e quer trocar peças. Qual é o melhor lance?",
+        "en": "White played the queen to d2 before developing the f1 bishop. You are Black and want to trade pieces. What is the best move?"
+      },
+      "hint": {
+        "pt": "O bispo de e3 defende o cavalo de d4. Ataque o bispo com uma peça que não pode ser capturada.",
+        "en": "The e3 bishop defends the d4 knight. Attack the bishop with a piece that cannot be captured."
+      },
+      "explain": {
+        "pt": "Com o bispo ainda em f1, nada captura o cavalo em g4. As pretas trocam o cavalo pelo bispo de e3, ficam com o par de bispos e o bispo de g7 manda nas casas pretas. Por isso as brancas costumam jogar primeiro o bispo para e2.",
+        "en": "With the bishop still on f1, nothing can capture the knight on g4. Black trades the knight for the e3 bishop, gets the bishop pair, and the g7 bishop rules the dark squares. That is why White usually plays the bishop to e2 first."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "2r2rk1/1bqnbppp/pp1ppn2/8/2PNP3/2N1BP2/PP1QB1PP/2RR2K1 w - - 8 14",
+      "squares": [
+        "a6",
+        "b6",
+        "d6",
+        "e6"
+      ],
+      "text": {
+        "pt": "O Ouriço. Os peões brancos são os mesmos, em c4 e e4, mas as pretas montam outra defesa: peões em a6, b6, d6 e e6, todos na sexta fileira. Eles são os espinhos: controlam b5, c5, d5 e e5, e nenhuma peça branca entra. Atrás deles as peças se arrumam em pouco espaço: bispos em b7 e e7, cavalos em d7 e f6, dama em c7 ou b8, torres em c8 e e8.",
+        "en": "The Hedgehog. White's pawns are the same, on c4 and e4, but Black builds a different defence: pawns on a6, b6, d6 and e6, all on the sixth rank. They are the spines: they control b5, c5, d5 and e5, and no white piece gets in. Behind them the pieces fit into little space: bishops on b7 and e7, knights on d7 and f6, queen on c7 or b8, rooks on c8 and e8."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "2r2rk1/1bqnbppp/pp1ppn2/8/2PNP3/2N1BP2/PP1QB1PP/2RR2K1 w - - 8 14",
+      "orientation": "b",
+      "answer": [
+        "b5",
+        "d5"
+      ],
+      "text": {
+        "pt": "O Ouriço espera, mas não para sempre. Toque nas duas casas onde as pretas preparam uma ruptura de peão.",
+        "en": "The Hedgehog waits, but not forever. Tap the two squares where Black is preparing a pawn break."
+      },
+      "explain": {
+        "pt": "As mesmas da Maroczy: b5 e d5. A diferença é que aqui as peças pretas estão todas apontadas para o centro. Quando uma das rupturas sai, a posição abre de repente a favor delas.",
+        "en": "The same as in the Maroczy: b5 and d5. The difference is that here Black's pieces are all aimed at the centre. When one of the breaks comes, the position suddenly opens in their favour."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1qr1rbk1/1b1n1ppp/pp1ppn2/8/2PNP3/2N1BP2/PPQ3PP/2RR1B1K b - - 15 17",
+      "moves": [
+        "d5",
+        "cxd5",
+        "exd5",
+        "exd5",
+        "Rxe3"
+      ],
+      "text": {
+        "pt": "As brancas acabaram de tirar a dama de f2 para c2. Ela ficou na frente da torre de c8, e o bispo de e3 perdeu a única defensora. Jogue a ruptura e colha o resultado. São três lances seus.",
+        "en": "White has just moved the queen from f2 to c2. It now stands in front of the c8 rook, and the e3 bishop has lost its only defender. Play the break and collect. Three moves of yours."
+      },
+      "hint": {
+        "pt": "Rompa no centro. Quando a coluna e abrir, veja o que a torre de e8 ataca.",
+        "en": "Break in the centre. When the e-file opens, see what the e8 rook attacks."
+      },
+      "explain": {
+        "pt": "A ruptura abriu a coluna e para a torre e a diagonal para o bispo de b7. O bispo de e3 caiu porque nada mais o defendia. No Ouriço, um lance descuidado das brancas basta para a mola soltar.",
+        "en": "The break opened the e-file for the rook and the diagonal for the b7 bishop. The e3 bishop fell because nothing else defended it. In the Hedgehog, one careless move from White is enough to release the spring."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você joga de brancas contra o Ouriço. O que deve conferir antes de cada lance?",
+        "en": "You are White against the Hedgehog. What should you check before every move?"
+      },
+      "options": [
+        {
+          "pt": "Se dá para trocar as damas",
+          "en": "Whether you can trade queens"
+        },
+        {
+          "pt": "Se o seu lance permite a ruptura em b5 ou em d5",
+          "en": "Whether your move allows the b5 or d5 break"
+        },
+        {
+          "pt": "Se o rei preto pode ser atacado com o peão h",
+          "en": "Whether the black king can be attacked with the h-pawn"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O espaço das brancas só vale enquanto as rupturas estão sob controle. O erro típico é atacar na ala do rei e esquecer o centro.",
+        "en": "White's space only counts while the breaks are under control. The typical mistake is to attack on the kingside and forget the centre."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r4rk1/1pqbbppp/p1nppn2/8/3NPP2/2N1B1Q1/PPP1B1PP/R4RK1 w - - 7 12",
+      "arrows": [
+        "a8c8",
+        "b7b5",
+        "f4f5"
+      ],
+      "squares": [
+        "c3"
+      ],
+      "text": {
+        "pt": "A Siciliana aberta, em resumo. As brancas trocaram o peão d pelo peão c das pretas. Sobra às brancas o peão e4, mais espaço e desenvolvimento rápido: elas atacam na ala do rei com os peões f e g e com as peças. Sobra às pretas a coluna c semiaberta e um peão a mais no centro: elas jogam na ala da dama, com a torre em c8, o avanço do peão b e a pressão sobre o cavalo de c3 e o peão de e4.",
+        "en": "The open Sicilian in brief. White traded the d-pawn for Black's c-pawn. White is left with the e4 pawn, more space and fast development: White attacks on the kingside with the f- and g-pawns and the pieces. Black is left with the half-open c-file and an extra centre pawn: Black plays on the queenside, with a rook on c8, the advance of the b-pawn and pressure on the c3 knight and the e4 pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2rqkb1r/1b1n1pp1/p2ppn1p/1p6/3NP1PP/2N1BP2/PPPQ4/2KR1B1R w k - 1 12",
+      "text": {
+        "pt": "Najdorf, Ataque Inglês. As brancas fizeram o roque grande. Qual descrição dos planos está certa?",
+        "en": "Najdorf, English Attack. White has castled queenside. Which description of the plans is right?"
+      },
+      "options": [
+        {
+          "pt": "As brancas avançam os peões g e h contra a ala do rei; as pretas usam a coluna c e o peão b contra o rei branco",
+          "en": "White pushes the g- and h-pawns on the kingside; Black uses the c-file and the b-pawn against the white king"
+        },
+        {
+          "pt": "As brancas jogam na coluna c; as pretas avançam os peões da ala do rei",
+          "en": "White plays on the c-file; Black pushes the kingside pawns"
+        },
+        {
+          "pt": "Os dois lados devem trocar damas e jogar o final",
+          "en": "Both sides should trade queens and play the endgame"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Cada lado ataca onde tem mais força: as brancas com a tempestade de peões, as pretas com a coluna c, o avanço do peão b até b4 contra o cavalo e, muitas vezes, o sacrifício da torre por esse cavalo em c3.",
+        "en": "Each side attacks where it is stronger: White with the pawn storm, Black with the c-file, the advance of the b-pawn to b4 against the knight and, quite often, the sacrifice of the rook for that knight on c3."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "r4rk1/pp2ppbp/3pbnp1/q7/2P1P3/2N1B3/PP1QBPPP/R4RK1 w - - 7 12",
+      "answer": [
+        "c4",
+        "e4"
+      ],
+      "text": {
+        "pt": "Toque nos dois peões brancos que formam a Maroczy.",
+        "en": "Tap the two white pawns that form the Maroczy bind."
+      },
+      "explain": {
+        "pt": "Os peões de c4 e e4. Juntos controlam d5, e o de c4 segura também b5.",
+        "en": "The pawns on c4 and e4. Together they control d5, and the c4 pawn also holds b5."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r4rk1/pp2ppbp/3pbnp1/q7/2P1P3/2N1B3/PP1QBPPP/R4RK1 w - - 7 12",
+      "text": {
+        "pt": "Na mesma posição: quem, em geral, quer trocar peças menores?",
+        "en": "In the same position: who, in general, wants to trade minor pieces?"
+      },
+      "options": [
+        {
+          "pt": "As brancas, para chegar ao final com mais espaço",
+          "en": "White, to reach the endgame with more space"
+        },
+        {
+          "pt": "As pretas, porque quem tem menos espaço sofre menos com menos peças",
+          "en": "Black, because the side with less space suffers less with fewer pieces"
+        },
+        {
+          "pt": "Ninguém: trocas não mudam nada aqui",
+          "en": "Nobody: trades change nothing here"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Espaço só é vantagem com peças para aproveitá-lo. As pretas trocam, e as brancas evitam trocas quando podem.",
+        "en": "Space is only an advantage with pieces to use it. Black trades, and White avoids trades when possible."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r3rbk1/1bqn1ppp/pp1ppn2/8/2PNP3/1PN1Q1P1/PB3PBP/R2R2K1 w - - 7 15",
+      "orientation": "b",
+      "answer": [
+        "a6",
+        "b6",
+        "d6",
+        "e6"
+      ],
+      "text": {
+        "pt": "Toque nos quatro peões pretos que formam os espinhos do Ouriço.",
+        "en": "Tap the four black pawns that form the Hedgehog's spines."
+      },
+      "explain": {
+        "pt": "Os peões de a6, b6, d6 e e6. Da sexta fileira eles controlam todas as casas da quinta entre b5 e e5.",
+        "en": "The pawns on a6, b6, d6 and e6. From the sixth rank they control every fifth-rank square from b5 to e5."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3rrbk1/1bqn1ppp/pp1ppn2/8/2PNP3/1PN1QPPP/PB4B1/R2R2K1 b - - 0 16",
+      "solutions": [
+        "d5"
+      ],
+      "text": {
+        "pt": "Ouriço. As brancas avançaram o peão f até f3 com a dama em e3, na coluna da torre preta. Qual é o melhor lance das pretas?",
+        "en": "Hedgehog. White pushed the f-pawn to f3 with the queen on e3, on the black rook's file. What is Black's best move?"
+      },
+      "hint": {
+        "pt": "É a hora de uma das duas rupturas. Qual delas abre a coluna e?",
+        "en": "It is time for one of the two breaks. Which one opens the e-file?"
+      },
+      "explain": {
+        "pt": "A ruptura [d5] abre o centro com a dama branca mal colocada: a coluna e e a diagonal até g1 ficam expostas, e o bispo de f8 ganha a casa c5. As peças pretas acordam todas ao mesmo tempo.",
+        "en": "The [d5] break opens the centre with White's queen badly placed: the e-file and the diagonal down to g1 are exposed, and the f8 bishop gets the c5 square. Black's pieces all wake up at once."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "rnbq1rk1/1p2bppp/p2ppn2/8/3NPP2/2N5/PPP1B1PP/R1BQ1RK1 w - - 1 9",
+      "text": {
+        "pt": "Siciliana aberta, roques do mesmo lado. Onde cada lado procura jogo?",
+        "en": "Open Sicilian, both sides castled short. Where does each side look for play?"
+      },
+      "options": [
+        {
+          "pt": "As brancas na ala da dama, as pretas na ala do rei",
+          "en": "White on the queenside, Black on the kingside"
+        },
+        {
+          "pt": "As brancas na coluna c, as pretas na coluna d",
+          "en": "White on the c-file, Black on the d-file"
+        },
+        {
+          "pt": "As brancas na ala do rei, com o peão f e a dama; as pretas na coluna c e na ala da dama",
+          "en": "White on the kingside, with the f-pawn and the queen; Black on the c-file and the queenside"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "As brancas têm espaço e o peão f avançado na ala do rei. As pretas têm a coluna c semiaberta e os peões a e b para avançar.",
+        "en": "White has space and the advanced f-pawn on the kingside. Black has the half-open c-file and the a- and b-pawns to advance."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3NP1P1/2N1BP2/PPPQ3P/2KR1B1R b kq - 2 10",
+      "answer": [
+        "c3"
+      ],
+      "text": {
+        "pt": "Najdorf. Você joga de pretas. Toque na peça branca que é o alvo habitual do peão b e da torre na coluna c.",
+        "en": "Najdorf. You are Black. Tap the white piece that is the usual target of the b-pawn and of the rook on the c-file."
+      },
+      "explain": {
+        "pt": "O cavalo de c3. Ele defende e4 e protege o rei. O peão b avança para expulsá-lo, e a torre em c8 muitas vezes se sacrifica por ele.",
+        "en": "The c3 knight. It defends e4 and shelters the king. The b-pawn advances to drive it away, and the rook on c8 is often sacrificed for it."
+      }
+    }
+  ]
+}

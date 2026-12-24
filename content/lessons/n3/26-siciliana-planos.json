@@ -1,0 +1,259 @@
+{
+  "id": "n3-26-siciliana-planos",
+  "level": 3,
+  "order": 26,
+  "title": {
+    "pt": "Siciliana: planos dos dois lados",
+    "en": "The Sicilian: plans for both sides"
+  },
+  "summary": {
+    "pt": "A defesa mais jogada contra e4. Menos variantes decoradas, mais planos: quem ataca onde, e por quê.",
+    "en": "The most popular defense to e4. Fewer memorized lines, more plans: who attacks where, and why."
+  },
+  "minutes": 12,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "d6",
+        "d4",
+        "cxd4",
+        "Nxd4",
+        "Nf6",
+        "Nc3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Jogue de brancas a Siciliana Aberta.",
+        "en": "Play White in the Open Sicilian."
+      },
+      "explain": {
+        "pt": "As pretas trocaram um peão de ala por um peão central. Em troca, as brancas têm desenvolvimento e espaço.",
+        "en": "Black traded a wing pawn for a center pawn. In return, White has development and space."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R",
+      "arrows": [
+        "c8c3",
+        "d1d6"
+      ],
+      "text": {
+        "pt": "Leia a estrutura. As pretas têm a coluna c semiaberta e dois peões centrais contra um: a longo prazo, isso é bom para elas. As brancas têm a coluna d e mais peças em jogo: precisam agir antes. Por isso as brancas atacam o rei, e as pretas buscam contrajogo na ala da dama.",
+        "en": "Read the structure. Black has the half-open c-file and two center pawns against one: in the long run, that is good for them. White has the d-file and more pieces in play: they need to act first. So White attacks the king, and Black looks for counterplay on the queenside."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Num final sem damas da Siciliana Aberta, com estrutura intacta, quem costuma estar mais confortável?",
+        "en": "In a queenless ending from the Open Sicilian, with the structure intact, who is usually more comfortable?"
+      },
+      "options": [
+        {
+          "pt": "As brancas",
+          "en": "White"
+        },
+        {
+          "pt": "As pretas, pela maioria central",
+          "en": "Black, because of the central majority"
+        },
+        {
+          "pt": "Ninguém",
+          "en": "Nobody"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Há um ditado antigo: as brancas têm o meio-jogo, as pretas têm o final.",
+        "en": "There is an old saying: White has the middlegame, Black has the endgame."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbq1rk1/pp2ppbp/3p1np1/8/3NP3/2N1BP2/PPP3PP/R2QKB1R w KQ - 1 8",
+      "moves": [
+        "Qd2",
+        "Nc6",
+        "O-O-O"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "No Dragão, monte o ataque Iugoslavo: dama em d2 e roque grande.",
+        "en": "In the Dragon, set up the Yugoslav Attack: queen on d2 and queenside castling."
+      },
+      "explain": {
+        "pt": "O plano segue com h4, h5 e a troca do bispo de g7 por h6.",
+        "en": "The plan continues with h4, h5 and trading the g7 bishop via h6."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r2q1rk1/pp1bppbp/3p1np1/4n3/3NP2P/1BN1BP2/PPPQ2P1/2KR3R b - - 0 12",
+      "text": {
+        "pt": "Neste Dragão, qual é a coluna do contra-ataque preto?",
+        "en": "In this Dragon, which file does Black use for the counterattack?"
+      },
+      "options": [
+        {
+          "pt": "A coluna h",
+          "en": "The h-file"
+        },
+        {
+          "pt": "A coluna c, com torre em c8 e muitas vezes sacrifício em c3",
+          "en": "The c-file, with a rook on c8 and often a sacrifice on c3"
+        },
+        {
+          "pt": "A coluna f",
+          "en": "The f-file"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre em c3 é um tema constante: destrói a proteção do rei e enfraquece e4.",
+        "en": "The rook on c3 is a constant theme: it wrecks the king's shelter and weakens e4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bqkb1r/p3pp1p/2p2np1/4p3/2B5/2N5/PPP2PPP/R1BQK2R w KQkq - 0 1",
+      "moves": [
+        "Bxf7+",
+        "Kxf7",
+        "Qxd8"
+      ],
+      "text": {
+        "pt": "As pretas acabaram de capturar em e5. A coluna d abriu.",
+        "en": "Black has just captured on e5. The d-file is open."
+      },
+      "explain": {
+        "pt": "Este golpe aparece quando as pretas tomam em e5 com a dama ainda em d8.",
+        "en": "This shot appears when Black captures on e5 with the queen still on d8."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "opening",
+        "middlegame"
+      ],
+      "rating": [
+        1400,
+        1800
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Problemas de abertura e meio-jogo. Repare nas colunas semiabertas.",
+        "en": "Opening and middlegame puzzles. Notice the half-open files."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "Nc6",
+        "d4",
+        "cxd4",
+        "Nxd4"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "De brancas, abra o centro contra a Siciliana com o cavalo em c6.",
+        "en": "As White, open the center against the Sicilian with the knight on c6."
+      },
+      "explain": {
+        "pt": "Um peão de ala por um peão central, e o cavalo no meio.",
+        "en": "A wing pawn for a center pawn, and the knight in the middle."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que as pretas ganham com a troca do peão c pelo peão d?",
+        "en": "What does Black gain by trading the c-pawn for the d-pawn?"
+      },
+      "options": [
+        {
+          "pt": "A coluna c e mais peões no centro",
+          "en": "The c-file and more pawns in the center"
+        },
+        {
+          "pt": "Desenvolvimento mais rápido",
+          "en": "Faster development"
+        },
+        {
+          "pt": "O par de bispos",
+          "en": "The bishop pair"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O preço é ficar um pouco atrás em desenvolvimento.",
+        "en": "The price is being slightly behind in development."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Roques em lados opostos. O que decide a partida?",
+        "en": "Castling on opposite sides. What decides the game?"
+      },
+      "options": [
+        {
+          "pt": "Quem tem mais peões",
+          "en": "Who has more pawns"
+        },
+        {
+          "pt": "A velocidade do ataque",
+          "en": "The speed of the attack"
+        },
+        {
+          "pt": "A cor dos bispos",
+          "en": "The color of the bishops"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Cada lance que não ataca nem defende custa caro.",
+        "en": "Every move that neither attacks nor defends is expensive."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual avanço é o sonho das pretas em muitas Sicilianas?",
+        "en": "Which push is Black's dream in many Sicilians?"
+      },
+      "options": [
+        {
+          "pt": "O peão d até d5",
+          "en": "The d-pawn to d5"
+        },
+        {
+          "pt": "O peão a até a5",
+          "en": "The a-pawn to a5"
+        },
+        {
+          "pt": "O peão h até h6",
+          "en": "The h-pawn to h6"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Se as pretas conseguem jogar d5 em boas condições, costumam igualar ou mais.",
+        "en": "If Black gets d5 in under good conditions, they usually equalize or better."
+      }
+    }
+  ]
+}

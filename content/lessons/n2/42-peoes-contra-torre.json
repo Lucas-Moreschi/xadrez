@@ -1,0 +1,207 @@
+{
+  "id": "n2-42-peoes-contra-torre",
+  "level": 2,
+  "order": 42,
+  "title": {
+    "pt": "Peões avançados contra torre",
+    "en": "Advanced pawns against a rook"
+  },
+  "summary": {
+    "pt": "Um peão na sexta ou na sétima, com ajuda, vale mais que uma torre passiva.",
+    "en": "A pawn on the sixth or seventh, with help, is worth more than a passive rook."
+  },
+  "minutes": 10,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "A torre para um peão distante sem dificuldade. Na sétima fileira é outra história, principalmente com o rei ou outra peça ajudando. Três armas: xeque que tira o rei do caminho, troca de torres que solta o peão, e o rei que cobre a casa de promoção.",
+        "en": "A rook stops a distant pawn easily. On the seventh rank it is another story, especially with a king or another piece helping. Three weapons: a check that removes the king from the path, a rook trade that frees the pawn, and a king that covers the promotion square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2R5/P4r1p/8/8/8/6K1/5p2/6k1 w - - 2 62",
+      "moves": [
+        "Rc1+",
+        "f1=Q",
+        "Rxf1+",
+        "Kxf1",
+        "a8=Q"
+      ],
+      "text": {
+        "pt": "Você está em corrida e o seu peão está em a7. Comece com xeque.",
+        "en": "You are in a race and your pawn is on a7. Start with a check."
+      },
+      "explain": {
+        "pt": "A torre deteve a promoção preta com xeques, e o seu peão promoveu primeiro.",
+        "en": "The rook dealt with the black promotion using checks, and your pawn queened."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1pkr4/1p6/5R2/1Pr2P2/P2p3R/3K1P2/8 b - - 1 44",
+      "moves": [
+        "Rc2+",
+        "Kd1",
+        "d2",
+        "Kxc2",
+        "d1=Q+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A sua torre de d7 está atrás do peão. Tire o rei da frente.",
+        "en": "You play Black. Your d7 rook is behind the pawn. Remove the king from its path."
+      },
+      "explain": {
+        "pt": "O rei capturou a torre, e o peão promoveu defendido pela torre de d7.",
+        "en": "The king took the rook, and the pawn queened defended by the d7 rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/1k3p2/pr5P/2R2KP1/8/8 b - - 0 53",
+      "moves": [
+        "Rb3",
+        "Rxb3+",
+        "axb3",
+        "h5",
+        "b2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Ofereça a troca de torres. O que sobra depois?",
+        "en": "You play Black. Offer the rook trade. What is left after it?"
+      },
+      "explain": {
+        "pt": "O peão capturou em b3 e ficou a dois passos da promoção.",
+        "en": "The pawn captured on b3 and stood two steps from queening."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é o melhor lugar para a sua torre apoiar um peão passado?",
+        "en": "What is the best place for your rook to support a passed pawn?"
+      },
+      "options": [
+        {
+          "pt": "Ao lado dele",
+          "en": "Beside it"
+        },
+        {
+          "pt": "Atrás dele",
+          "en": "Behind it"
+        },
+        {
+          "pt": "Na frente dele",
+          "en": "In front of it"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Atrás, cada avanço do peão abre mais espaço para a torre.",
+        "en": "Behind it, each push gives the rook more room."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "advancedPawn"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Peões perto da promoção.",
+        "en": "Pawns close to promotion."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/8/8/7p/3k2pK/4p3/4R3 b - - 3 64",
+      "moves": [
+        "Kd2",
+        "Ra1",
+        "e1=Q",
+        "Rxe1",
+        "Kxe1"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A torre branca ocupa e1. Traga o rei.",
+        "en": "You play Black. The white rook occupies e1. Bring the king."
+      },
+      "explain": {
+        "pt": "Você ganhou a torre pelo peão, e ainda sobraram outros dois.",
+        "en": "You won the rook for the pawn, and two others remain."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3k4/6R1/8/p1K3p1/P1p5/3r1PP1/7P/8 b - - 5 42",
+      "moves": [
+        "c3",
+        "Kc4",
+        "c2",
+        "Kxd3",
+        "c1=Q"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco vai capturar a sua torre de d3. Deixe.",
+        "en": "You play Black. The white king is about to take your d3 rook. Let it."
+      },
+      "explain": {
+        "pt": "O rei gastou lances atrás da torre, e o peão c promoveu.",
+        "en": "The king spent moves chasing the rook, and the c-pawn queened."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/7p/R3P1pk/3p4/7P/2P5/p4KP1/3r4 w - - 1 31",
+      "moves": [
+        "e7",
+        "a1=Q",
+        "Rxa1",
+        "Rxa1",
+        "e8=Q"
+      ],
+      "text": {
+        "pt": "Os dois peões estão perto. O seu chega com que vantagem?",
+        "en": "Both pawns are close. What does yours gain on arrival?"
+      },
+      "explain": {
+        "pt": "A torre branca trocou-se pela dama nova das pretas, e o peão e promoveu logo depois.",
+        "en": "The white rook traded itself for Black's new queen, and the e-pawn queened right after."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Dois peões ligados na sexta fileira contra uma torre sozinha, sem reis por perto. Quem ganha?",
+        "en": "Two connected pawns on the sixth rank against a lone rook, with no kings nearby. Who wins?"
+      },
+      "options": [
+        {
+          "pt": "A torre",
+          "en": "The rook"
+        },
+        {
+          "pt": "Empate sempre",
+          "en": "Always a draw"
+        },
+        {
+          "pt": "Os peões",
+          "en": "The pawns"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A torre captura um, e o outro promove. É uma regra que vale decorar.",
+        "en": "The rook takes one, and the other queens. It is a rule worth memorizing."
+      }
+    }
+  ]
+}

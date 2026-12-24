@@ -1,0 +1,212 @@
+{
+  "id": "n3-31-raio-x-na-ultima-fileira",
+  "level": 3,
+  "order": 31,
+  "title": {
+    "pt": "Raio-x e cravada na última fileira",
+    "en": "X-ray and pin on the back rank"
+  },
+  "summary": {
+    "pt": "A dama se entrega em f7 porque a torre que recaptura fica cravada.",
+    "en": "The queen gives herself up on f7 because the recapturing rook gets pinned."
+  },
+  "minutes": 12,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5rk1/2Q2ppp/3P4/p3p3/4n3/1B4qP/Pr2b1PN/2R3K1 w - - 0 1",
+      "arrows": [
+        "b3g8",
+        "c1c8"
+      ],
+      "text": {
+        "pt": "O bispo de b3 mira f7, e atrás de f7 está o rei em g8. Se a torre de f8 recapturar em f7, ela fica cravada nessa diagonal e não pode mais voltar para defender a última fileira. Procure esse golpe sempre que tiver bispo na diagonal a2-g8 e uma torre pronta.",
+        "en": "The b3 bishop aims at f7, and behind f7 is the king on g8. If the f8 rook recaptures on f7, it is pinned on that diagonal and can no longer go back to defend the last rank. Look for this blow whenever you have a bishop on the a2-g8 diagonal and a rook ready."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/2Q2ppp/3P4/p3p3/4n3/1B4qP/Pr2b1PN/2R3K1 w - - 0 32",
+      "moves": [
+        "Qxf7+",
+        "Rxf7",
+        "Rc8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Execute o golpe.",
+        "en": "Execute the blow."
+      },
+      "explain": {
+        "pt": "A torre em f7 está cravada pelo bispo. Ninguém defende a fileira 8.",
+        "en": "The rook on f7 is pinned by the bishop. Nobody defends the 8th rank."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b2rk1/ppQ2ppp/2p5/8/2B1q3/P7/5PPP/3R1RK1 w - - 0 18",
+      "moves": [
+        "Qxf7+",
+        "Rxf7",
+        "Rd8+",
+        "Qe8",
+        "Rxe8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "O mesmo, com a dama preta ainda podendo voltar. Mate em três.",
+        "en": "The same, with the black queen still able to return. Mate in three."
+      },
+      "explain": {
+        "pt": "A dama preta bloqueou em e8 e foi capturada com mate.",
+        "en": "The black queen blocked on e8 and was captured with mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/p5pp/1p1Q4/3P4/8/B5P1/P3qr1P/5RK1 w - - 0 30",
+      "moves": [
+        "Qxf8+",
+        "Rxf8",
+        "Rxf8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Aqui o bispo está na outra diagonal, em a3. Mate em dois.",
+        "en": "Here the bishop is on the other diagonal, on a3. Mate in two."
+      },
+      "explain": {
+        "pt": "O bispo de a3 apoia f8. Dama e torre entraram na mesma casa.",
+        "en": "The a3 bishop supports f8. Queen and rook entered on the same square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4rrk1/pp3pp1/2p4p/3p2q1/2P3b1/1P1B1QP1/P5PP/4RRK1 w - - 1 21",
+      "moves": [
+        "Qxf7+",
+        "Rxf7",
+        "Rxe8+",
+        "Rf8",
+        "Rfxf8#|Rexf8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Duas torres, dama e bispo. Mate em três.",
+        "en": "Two rooks, queen and bishop. Mate in three."
+      },
+      "explain": {
+        "pt": "O bispo de d3 cobre h7, e as duas torres dominaram a fileira 8.",
+        "en": "The d3 bishop covers h7, and the two rooks took over the 8th rank."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "xRayAttack"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 4,
+      "text": {
+        "pt": "Ataques que atravessam uma peça.",
+        "en": "Attacks that go through a piece."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "2Rr3k/5Qpp/3q1b2/5B2/4b3/P5PP/7K/5q2 w - - 0 35",
+      "moves": [
+        "Qe8+",
+        "Rxe8",
+        "Rxe8+",
+        "Qf8",
+        "Rxf8#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "As pretas acabaram de promover em f1. Seja mais rápido. Mate em três.",
+        "en": "Black just promoted on f1. Be faster. Mate in three."
+      },
+      "explain": {
+        "pt": "A dama se entregou em e8, a torre recapturou, e o bloqueio em f8 não bastou.",
+        "en": "The queen gave herself up on e8, the rook recaptured, and the block on f8 was not enough."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2kr4/p1p2p1p/2p5/Q7/2p3b1/8/PPP2P2/RNK1R2q b - - 10 22",
+      "moves": [
+        "Rd1+",
+        "Rxd1",
+        "Qxd1#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Pretas. O bispo de g4 apoia d1. Mate em dois.",
+        "en": "You play Black. Black. The g4 bishop supports d1. Mate in two."
+      },
+      "explain": {
+        "pt": "A torre branca capturou, e a dama recapturou com mate.",
+        "en": "The white rook captured, and the queen recaptured with mate."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O golpe em f7 com bispo na diagonal falha quando:",
+        "en": "The f7 blow with a bishop on the diagonal fails when:"
+      },
+      "options": [
+        {
+          "pt": "A torre preta está em f8",
+          "en": "The black rook is on f8"
+        },
+        {
+          "pt": "O rei preto está em h8, fora da diagonal",
+          "en": "The black king is on h8, off the diagonal"
+        },
+        {
+          "pt": "As pretas têm peões em g7 e h7",
+          "en": "Black has pawns on g7 and h7"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Sem o rei atrás, a torre em f7 não está cravada e pode voltar para f8.",
+        "en": "Without the king behind it, the rook on f7 is not pinned and can return to f8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que é raio-x?",
+        "en": "What is an x-ray?"
+      },
+      "options": [
+        {
+          "pt": "Uma peça que age através de outra na mesma linha",
+          "en": "A piece acting through another on the same line"
+        },
+        {
+          "pt": "Um xeque duplo",
+          "en": "A double check"
+        },
+        {
+          "pt": "Um mate do corredor",
+          "en": "A back-rank mate"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Quando a peça do meio sai ou é trocada, a de trás já está mirando.",
+        "en": "When the middle piece leaves or is traded, the one behind is already aiming."
+      }
+    }
+  ]
+}

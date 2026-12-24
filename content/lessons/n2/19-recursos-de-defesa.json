@@ -1,0 +1,245 @@
+{
+  "id": "n2-19-recursos-de-defesa",
+  "level": 2,
+  "order": 19,
+  "title": {
+    "pt": "Recursos de defesa",
+    "en": "Defensive resources"
+  },
+  "summary": {
+    "pt": "Posição ruim não é posição perdida. Xeque perpétuo, sacrifício para trocar e devolver material salvam muitos pontos.",
+    "en": "A bad position is not a lost one. Perpetual check, trading sacrifices and giving material back save many points."
+  },
+  "minutes": 10,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/6p1/5p2/7Q/8/1q6/r5PP/6K1 w - - 0 1",
+      "arrows": [
+        "h5e8",
+        "e8h5"
+      ],
+      "text": {
+        "pt": "Quem está pior deve procurar, nesta ordem: xeque perpétuo, um golpe que simplifique, uma posição que não dá para romper, e o contra-ataque. Aqui as brancas têm uma torre a menos e levam mate em breve. Mas o rei preto tem pouca proteção, e a dama sozinha pode dar xeques para sempre.",
+        "en": "When you are worse, look for these, in order: perpetual check, a blow that simplifies, a position that cannot be broken, and counterattack. Here White is a rook down and will soon be mated. But the black king has little cover, and the queen alone can give checks forever."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/6p1/5p2/7Q/8/1q6/r5PP/6K1 w - - 0 1",
+      "moves": [
+        "Qe8+",
+        "Kh7",
+        "Qh5+",
+        "Kg8",
+        "Qe8+"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Salve a partida com xeques.",
+        "en": "Save the game with checks."
+      },
+      "explain": {
+        "pt": "O rei só alterna entre g8 e h7. Repetindo a posição três vezes, é empate.",
+        "en": "The king can only switch between g8 and h7. When the position repeats three times, it is a draw."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/5p1p/4KPkP/8/8/8/8 w - - 0 72",
+      "moves": [
+        "Ke6",
+        "Kg4",
+        "Kxf6"
+      ],
+      "text": {
+        "pt": "A vez é sua e tudo parece travado. Encontre o lance que obriga o rei preto a largar os peões.",
+        "en": "It is your move and everything looks blocked. Find the move that forces the black king to let go of the pawns."
+      },
+      "explain": {
+        "pt": "O rei branco defende por dentro: as pretas ficam sem lance bom e perdem f6.",
+        "en": "The white king defends from the inside: Black runs out of good moves and loses f6."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/R7/4K2r/3N2p1/4p3/4P1n1/8/8 w - - 2 46",
+      "moves": [
+        "Nf6",
+        "Rxf6+",
+        "Kxf6"
+      ],
+      "text": {
+        "pt": "A torre preta dá xeque. Fugir com o rei perde tempo. Bloqueie criando uma ameaça.",
+        "en": "The black rook gives check. Running with the king loses time. Block while creating a threat."
+      },
+      "explain": {
+        "pt": "O cavalo bloqueia e ameaça mate junto com a torre. As pretas precisam entregar a torre.",
+        "en": "The knight blocks and threatens mate together with the rook. Black has to give up the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "1k6/1p3R1p/1P1K3r/P7/8/8/8/8 w - - 5 52",
+      "moves": [
+        "Kd7",
+        "Rc6",
+        "Rf8+",
+        "Rc8",
+        "Rxc8#"
+      ],
+      "verify": "best",
+      "hint": {
+        "pt": "Aproxime o rei do rei preto.",
+        "en": "Bring your king closer to the black king."
+      },
+      "text": {
+        "pt": "Outro xeque na horizontal. Para qual casa o rei vai, de modo que a defesa vire ataque?",
+        "en": "Another check along the rank. Where does the king go so that defense turns into attack?"
+      },
+      "explain": {
+        "pt": "O rei se protege e ao mesmo tempo cobre c8 e c7. O contra-ataque decide.",
+        "en": "The king finds shelter and at the same time covers c8 and c7. The counterattack decides."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está ganhando por uma torre, mas o seu rei está sob ataque forte. O que costuma ser melhor?",
+        "en": "You are a rook up, but your king is under heavy attack. What usually works best?"
+      },
+      "options": [
+        {
+          "pt": "Segurar todo o material",
+          "en": "Hold on to all the material"
+        },
+        {
+          "pt": "Devolver parte do material para trocar damas ou parar o ataque",
+          "en": "Give some material back to trade queens or stop the attack"
+        },
+        {
+          "pt": "Ignorar o ataque e pegar mais um peão",
+          "en": "Ignore the attack and grab another pawn"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Se você tem uma torre a mais, pode devolver uma peça e continuar ganhando. Vantagem existe para ser gasta.",
+        "en": "If you are a rook up, you can give back a piece and still be winning. An advantage exists to be spent."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "defensiveMove"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Cinco defesas de partidas reais. Pergunte qual é a ameaça antes de procurar o lance.",
+        "en": "Five defenses from real games. Ask what the threat is before looking for a move."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/2B5/8/Pk1R4/r3pK2/5b2/8/8 b - - 6 58",
+      "moves": [
+        "Kc6",
+        "Re5",
+        "Kxc7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas e está em xeque. Saia atacando duas peças.",
+        "en": "You play Black and you are in check. Step out attacking two pieces."
+      },
+      "explain": {
+        "pt": "O rei em c6 ataca a torre e o bispo. Rei também dá garfo.",
+        "en": "The king on c6 attacks the rook and the bishop. Kings can fork too."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/3KPk2/3P4/1p6/5n2/8/8 w - - 0 67",
+      "moves": [
+        "e7",
+        "Kf7",
+        "Kd7"
+      ],
+      "text": {
+        "pt": "As pretas também têm um peão correndo. Quem chega primeiro?",
+        "en": "Black has a runner too. Who gets there first?"
+      },
+      "explain": {
+        "pt": "O peão em e7 obriga o rei preto a reagir, e o seu rei garante a promoção.",
+        "en": "The pawn on e7 forces the black king to react, and your king secures the promotion."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/6p1/5p2/7Q/8/1q6/r5PP/6K1 w - - 0 1",
+      "moves": [
+        "Qe8+",
+        "Kh7",
+        "Qh5+"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Você está uma torre atrás. Force o empate.",
+        "en": "You are a rook down. Force the draw."
+      },
+      "explain": {
+        "pt": "O perpétuo começa em e8 e continua em h5.",
+        "en": "The perpetual starts on e8 and continues on h5."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está perdendo. Qual tipo de troca costuma ajudar quem defende?",
+        "en": "You are losing. Which kind of trade usually helps the defender?"
+      },
+      "options": [
+        {
+          "pt": "Trocar peões",
+          "en": "Trading pawns"
+        },
+        {
+          "pt": "Trocar todas as peças",
+          "en": "Trading all the pieces"
+        },
+        {
+          "pt": "Nenhuma troca",
+          "en": "No trades at all"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Sem peões, o adversário não tem o que promover. Muitos finais com uma peça a mais e sem peões são empate.",
+        "en": "Without pawns your opponent has nothing to promote. Many endings with an extra piece and no pawns are drawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/5kp1/1p6/1P3KP1/8/8/8 w - - 1 41",
+      "moves": [
+        "g5+",
+        "Kf7",
+        "Ke5"
+      ],
+      "text": {
+        "pt": "O rei preto quer entrar. Ganhe terreno com um lance de peão.",
+        "en": "The black king wants to come in. Gain ground with a pawn move."
+      },
+      "explain": {
+        "pt": "O xeque empurra o rei, e o seu ocupa a melhor casa.",
+        "en": "The check pushes the king back, and yours takes the best square."
+      }
+    }
+  ]
+}

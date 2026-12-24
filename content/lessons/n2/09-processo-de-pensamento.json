@@ -1,0 +1,303 @@
+{
+  "id": "n2-09-processo-de-pensamento",
+  "level": 2,
+  "order": 9,
+  "title": { "pt": "O processo de pensamento", "en": "The thinking process" },
+  "summary": {
+    "pt": "Uma rotina de quatro perguntas para cada lance, como gastar o tempo em blitz e rápidas, e como analisar as suas partidas depois.",
+    "en": "A four-question routine for every move, how to spend your time in blitz and rapid, and how to analyse your games afterwards."
+  },
+  "minutes": 14,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "A maioria das partidas neste nível não se perde por falta de conhecimento, e sim por um lance jogado sem olhar. A cura é uma rotina curta, repetida em todo lance. Um: o que o último lance dele mudou? Dois: o que ele ameaça agora? Três: quais são os meus candidatos (xeques, capturas, ameaças, e depois lances de plano)? Quatro: antes de soltar a peça, conferência contra capivarada: que xeques e capturas ele tem depois do meu lance? Com prática, isso leva poucos segundos.",
+        "en": "Most games at this level are not lost for lack of knowledge, but because of a move played without looking. The cure is a short routine, repeated on every move. One: what did his last move change? Two: what does he threaten now? Three: what are my candidates (checks, captures, threats, and then plan moves)? Four: before letting go of the piece, a blunder check: what checks and captures does he have after my move? With practice this takes a few seconds."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "2r2k1r/4bp1p/p2q2p1/1p1n4/1P1Q1P2/PB5P/2P3P1/3R1RK1 w - - 0 22",
+      "arrows": ["f6d5", "d4h8"],
+      "squares": ["f6"],
+      "text": {
+        "pt": "Pergunta um: o que mudou? O cavalo preto estava em f6 e acabou de capturar em d5. A reação automática é pensar em como recapturar. Mas todo lance larga alguma coisa: uma casa, uma linha, um defensor. O cavalo saiu de f6. O que ele fazia lá? Ele tapava a grande diagonal entre a dama branca e o canto h8.",
+        "en": "Question one: what changed? The black knight stood on f6 and has just captured on d5. The automatic reaction is to think about how to recapture. But every move lets go of something: a square, a line, a defender. The knight left f6. What was it doing there? It was blocking the long diagonal between the white queen and the corner on h8."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2r2k1r/4bp1p/p2q2p1/1p1n4/1P1Q1P2/PB5P/2P3P1/3R1RK1 w - - 0 22",
+      "solutions": ["Qxh8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "O cavalo saiu de f6. Aproveite o que ele deixou para trás.",
+        "en": "The knight left f6. Take advantage of what it left behind."
+      },
+      "wrong": {
+        "Bxd5": {
+          "pt": "Você recapturou no automático. Olhe de novo a diagonal que o cavalo abriu.",
+          "en": "You recaptured on autopilot. Look again at the diagonal the knight opened."
+        },
+        "Qxd5": {
+          "pt": "Você recapturou no automático. Olhe de novo a diagonal que o cavalo abriu.",
+          "en": "You recaptured on autopilot. Look again at the diagonal the knight opened."
+        }
+      },
+      "explain": {
+        "pt": "Mate. Quem só pensou em recapturar o cavalo nem viu. A pergunta \"o que mudou?\" acha esse tipo de lance em poucos segundos.",
+        "en": "Mate. Anyone who only thought about recapturing the knight never saw it. The question \"what changed?\" finds this kind of move in a few seconds."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4rk1/4b1q1/3ppp1Q/ppp5/4P2P/3PR2P/PPP2P2/R5K1 w - - 1 22",
+      "moves": ["Rg3", "Qxg3+", "fxg3"],
+      "text": {
+        "pt": "Perguntas dois e três. As pretas deram xeque com a dama em g7, oferecendo a troca. Não responda no automático: liste todas as maneiras de sair do xeque e escolha a melhor.",
+        "en": "Questions two and three. Black gave check with the queen on g7, offering a trade. Do not answer on autopilot: list every way out of the check and choose the best."
+      },
+      "hint": {
+        "pt": "Um xeque pode ser respondido movendo o rei, capturando ou bloqueando. Veja o bloqueio.",
+        "en": "A check can be answered by moving the king, capturing or blocking. Look at the block."
+      },
+      "explain": {
+        "pt": "A torre bloqueou o xeque e cravou a dama preta contra o rei. A dama não tinha como fugir e foi perdida por uma torre. Trocar as damas ou mover o rei deixava a partida igual ou pior.",
+        "en": "The rook blocked the check and pinned the black queen to the king. The queen could not escape and was lost for a rook. Trading queens or moving the king left the game level or worse."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "1r2r1k1/5Npb/p1p4p/2B2q2/1P1P1Q2/P6P/5PP1/4R1K1 w - - 5 29",
+      "arrows": ["f4f5", "e8e1"],
+      "text": {
+        "pt": "Pergunta quatro, a conferência. As brancas querem trocar as damas capturando em f5. Antes de jogar: que xeques e capturas as pretas têm depois disso?",
+        "en": "Question four, the blunder check. White wants to trade queens by capturing on f5. Before playing it: what checks and captures does Black have after that?"
+      },
+      "options": [
+        { "pt": "Só a recaptura do bispo em f5; a troca é segura", "en": "Only the bishop's recapture on f5; the trade is safe" },
+        { "pt": "A torre de e8 captura a torre de e1 com xeque, e só depois o bispo toma a dama", "en": "The rook on e8 captures the rook on e1 with check, and only then does the bishop take the queen" },
+        { "pt": "O rei preto captura o cavalo de f7", "en": "The black king captures the knight on f7" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre de e1 só é defendida pela dama. Quando a dama sai para capturar em f5, a torre fica solta, e as pretas a tomam com xeque antes de recapturar a dama. A conferência mostra o problema antes de ele acontecer.",
+        "en": "The rook on e1 is defended only by the queen. When the queen leaves to capture on f5, the rook is loose, and Black takes it with check before recapturing the queen. The blunder check shows the problem before it happens."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "1r2r1k1/5Npb/p1p4p/2B2q2/1P1P1Q2/P6P/5PP1/4R1K1 w - - 5 29",
+      "solutions": ["Rxe8+"],
+      "text": {
+        "pt": "A mesma posição. A sua dama e o seu cavalo estão atacados, e a troca direta de damas perde uma torre. Ache o lance que resolve o problema da torre de e1 primeiro.",
+        "en": "The same position. Your queen and your knight are attacked, and the direct queen trade loses a rook. Find the move that solves the problem of the e1 rook first."
+      },
+      "wrong": {
+        "Qxf5": {
+          "pt": "As pretas capturam a torre de e1 com xeque e só depois tomam a dama.",
+          "en": "Black captures the rook on e1 with check and only then takes the queen."
+        }
+      },
+      "explain": {
+        "pt": "Trocando as torres primeiro, e com xeque, a torre solta desaparece. Depois a troca de damas é segura e o cavalo de f7 tem tempo de sair. A rotina não achou um golpe: achou o lance que evita perder.",
+        "en": "By trading rooks first, and with check, the loose rook disappears. Then the queen trade is safe and the knight on f7 has time to get out. The routine did not find a blow: it found the move that avoids losing."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Em blitz e rápidas o relógio é uma peça. Na abertura, jogue depressa o que você conhece e guarde o tempo. No meio-jogo gaste mais, mas só nos momentos críticos: quando há tática no ar, quando uma troca muda a estrutura, quando você precisa de um plano. No final, você precisa de reserva: tente chegar lá com pelo menos um quarto do tempo. Em blitz, um lance bom jogado em cinco segundos vale mais que o lance perfeito jogado em quarenta. A rotina continua, só fica mais curta: o que ele ameaça, e a conferência.",
+        "en": "In blitz and rapid the clock is a piece. In the opening, play what you know quickly and save time. In the middlegame spend more, but only at critical moments: when tactics are in the air, when a trade changes the structure, when you need a plan. In the ending you need a reserve: try to get there with at least a quarter of your time. In blitz, a good move played in five seconds is worth more than the perfect move played in forty. The routine just gets shorter: what does he threaten, and the blunder check."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Partida rápida de 10 minutos. No lance 10, numa abertura que você conhece, você já gastou 5 minutos. O que está errado?",
+        "en": "A 10-minute rapid game. On move 10, in an opening you know, you have already used 5 minutes. What is wrong?"
+      },
+      "options": [
+        { "pt": "Nada: a abertura é a fase mais importante", "en": "Nothing: the opening is the most important phase" },
+        { "pt": "Você gastou metade do tempo onde não havia decisão difícil, e vai faltar tempo no meio-jogo e no final", "en": "You spent half your time where there was no hard decision, and will be short in the middlegame and ending" },
+        { "pt": "Você deveria ter gasto mais ainda", "en": "You should have spent even more" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Lances conhecidos se jogam rápido. O tempo deve ir para as posições em que um erro custa a partida, e elas costumam aparecer depois do lance 15.",
+        "en": "Known moves are played quickly. Time should go to the positions where a mistake costs the game, and those usually come after move 15."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Blitz, sem incremento. Você tem uma torre a mais e 20 segundos. Como jogar?",
+        "en": "Blitz, no increment. You are a rook up with 20 seconds left. How do you play?"
+      },
+      "options": [
+        { "pt": "Procurar o mate mais bonito, calculando com calma", "en": "Look for the prettiest mate, calculating calmly" },
+        { "pt": "Parar de olhar as ameaças dele para ganhar tempo", "en": "Stop looking at his threats to save time" },
+        { "pt": "Lances simples e seguros, jogados depressa: proteger tudo, trocar peças, evitar xeques contra o seu rei", "en": "Simple, safe moves played fast: protect everything, trade pieces, avoid checks against your king" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Com vantagem e pouco tempo, o objetivo é não dar chances. Posição simples se joga rápido. A pergunta sobre a ameaça dele continua valendo, mesmo com segundos no relógio.",
+        "en": "With an advantage and little time, the goal is to give no chances. A simple position is quick to play. The question about his threat still applies, even with seconds on the clock."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Analisar as próprias partidas é o treino que mais rende, se feito na ordem certa. Primeiro, sem motor: repasse a partida e anote onde você ficou em dúvida, onde gastou tempo e onde acha que a partida virou. Segundo: ache os dois ou três momentos de virada e tente descobrir sozinho o que deveria ter jogado. Terceiro: só então ligue o motor e compare com as suas anotações. Quarto: escreva uma lição da partida, uma só, em uma frase.",
+        "en": "Analysing your own games is the training that pays most, if done in the right order. First, without an engine: go through the game and note where you were in doubt, where you spent time and where you think the game turned. Second: find the two or three turning points and work out for yourself what you should have played. Third: only then switch on the engine and compare it with your notes. Fourth: write down one lesson from the game, just one, in one sentence."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que analisar primeiro sem o motor?",
+        "en": "Why analyse without the engine first?"
+      },
+      "options": [
+        { "pt": "Porque o esforço de achar o erro sozinho é o que treina o seu pensamento; o motor só dá a resposta", "en": "Because the effort of finding the mistake yourself is what trains your thinking; the engine only gives the answer" },
+        { "pt": "Porque o motor erra muito nesse nível", "en": "Because the engine makes many mistakes at this level" },
+        { "pt": "Porque é proibido usar motor depois da partida", "en": "Because using an engine after the game is forbidden" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O motor mostra o lance, mas não mostra por que você não o viu. Comparar o que você pensou durante a partida com o que acontecia de fato é o que revela os seus hábitos.",
+        "en": "The engine shows the move, but not why you missed it. Comparing what you thought during the game with what was really going on is what reveals your habits."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual destas é uma boa lição para anotar depois de uma partida?",
+        "en": "Which of these is a good lesson to write down after a game?"
+      },
+      "options": [
+        { "pt": "\"Joguei mal.\"", "en": "\"I played badly.\"" },
+        { "pt": "\"O motor dava +1,3 no lance 17.\"", "en": "\"The engine gave +1.3 on move 17.\"" },
+        { "pt": "\"Capturei um peão sem olhar o xeque dele; antes de capturar, conferir os xeques do adversário.\"", "en": "\"I grabbed a pawn without seeing his check; before capturing, check the opponent's checks.\"" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Uma boa lição diz o que aconteceu e o que fazer diferente na próxima vez. Ela precisa caber na sua rotina de pensamento.",
+        "en": "A good lesson says what happened and what to do differently next time. It has to fit into your thinking routine."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a primeira pergunta da rotina, logo depois do lance do adversário?",
+        "en": "What is the first question of the routine, right after the opponent's move?"
+      },
+      "options": [
+        { "pt": "Qual é o meu plano para os próximos dez lances?", "en": "What is my plan for the next ten moves?" },
+        { "pt": "O que o lance dele mudou e o que ele ameaça?", "en": "What did his move change and what does he threaten?" },
+        { "pt": "Quanto tempo ele tem no relógio?", "en": "How much time does he have on the clock?" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "move",
+      "fen": "5r1k/2p3p1/2pp3p/p3P1b1/2P3q1/PPN3Pn/4Q2P/5R1K b - - 0 29",
+      "solutions": ["Rxf1+"],
+      "text": {
+        "pt": "As pretas jogam. A dama branca ataca a sua dama e a torre branca ataca a sua torre. Faça a conferência antes de trocar e ache o lance certo.",
+        "en": "Black to move. The white queen attacks your queen and the white rook attacks your rook. Run the blunder check before trading and find the right move."
+      },
+      "wrong": {
+        "Qxe2": {
+          "pt": "A torre branca captura em f8 com xeque, e só depois o cavalo toma a sua dama. Você perdeu uma torre.",
+          "en": "The white rook captures on f8 with check, and only then does the knight take your queen. You lost a rook."
+        }
+      },
+      "explain": {
+        "pt": "Trocar as torres primeiro, com xeque, tira a torre solta do tabuleiro. A dama branca precisa recapturar em f1 e deixa de atacar a sua dama.",
+        "en": "Trading rooks first, with check, takes the loose rook off the board. The white queen has to recapture on f1 and no longer attacks your queen."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2r1r1k1/pp3p1p/6p1/2q5/4nB2/2P2P1P/PP5Q/R3R1K1 w - - 1 22",
+      "solutions": ["Be3"],
+      "text": {
+        "pt": "As pretas deram xeque com a dama em c5. Liste todas as respostas ao xeque e escolha a melhor.",
+        "en": "Black gave check with the queen on c5. List every answer to the check and choose the best."
+      },
+      "wrong": {
+        "Kg2": {
+          "pt": "O rei fica exposto: a dama preta entra em f2 com xeque.",
+          "en": "The king is exposed: the black queen comes in on f2 with check."
+        }
+      },
+      "explain": {
+        "pt": "O bispo bloqueia o xeque e ataca a dama. Ela precisa sair, e o cavalo de e4, atacado pelo peão e pela torre, não tem como ser salvo junto.",
+        "en": "The bishop blocks the check and attacks the queen. It has to move, and the knight on e4, attacked by the pawn and the rook, cannot be saved as well."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4r2/1p5k/p1b1p1pp/R5p1/2PB4/2Q1R2P/5PP1/1q4K1 w - - 9 30",
+      "moves": ["Re1", "Qxe1+", "Qxe1"],
+      "text": {
+        "pt": "A dama preta deu xeque em b1. Há quatro respostas legais. Ache a única que ganha.",
+        "en": "The black queen gave check on b1. There are four legal answers. Find the only one that wins."
+      },
+      "explain": {
+        "pt": "A torre bloqueou o xeque atacando a dama, que não tinha nenhuma casa segura. Mover o rei para h2 perdia o peão de f2 com um ataque forte das pretas.",
+        "en": "The rook blocked the check while attacking the queen, which had no safe square. Moving the king to h2 lost the f2 pawn with a strong attack for Black."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3r2k1/5pp1/4p2p/p7/2Nqn3/1P2Q2P/P4rP1/R2R2K1 b - - 1 31",
+      "arrows": ["d4e3", "d1d8"],
+      "text": {
+        "pt": "As pretas jogam e pensam em trocar as damas capturando em e3. O que a conferência mostra?",
+        "en": "Black to move, thinking of trading queens by capturing on e3. What does the blunder check show?"
+      },
+      "options": [
+        { "pt": "A torre branca captura em d8 com xeque, e só depois o cavalo toma a dama em e3", "en": "The white rook captures on d8 with check, and only then does the knight take the queen on e3" },
+        { "pt": "Nada: o cavalo recaptura e a troca é igual", "en": "Nothing: the knight recaptures and the trade is equal" },
+        { "pt": "As brancas dão mate em g7", "en": "White mates on g7" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A torre de d8 só era defendida pela dama. Quando a dama saiu de d4, a torre ficou solta na coluna aberta.",
+        "en": "The rook on d8 was defended only by the queen. When the queen left d4, the rook was loose on the open file."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Em que fase de uma partida rápida você deve gastar menos tempo por lance?",
+        "en": "In which phase of a rapid game should you spend the least time per move?"
+      },
+      "options": [
+        { "pt": "Na abertura que você conhece", "en": "In an opening you know" },
+        { "pt": "Nos momentos de tática no meio-jogo", "en": "At tactical moments in the middlegame" },
+        { "pt": "Quando uma troca muda a estrutura de peões", "en": "When a trade changes the pawn structure" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a ordem certa para analisar uma partida sua?",
+        "en": "What is the right order for analysing one of your games?"
+      },
+      "options": [
+        { "pt": "Motor primeiro, depois esquecer a partida", "en": "Engine first, then forget the game" },
+        { "pt": "Só olhar o resultado e jogar a próxima", "en": "Just look at the result and play the next one" },
+        { "pt": "Sozinho primeiro, achar os momentos de virada, conferir com o motor, anotar uma lição", "en": "By yourself first, find the turning points, check with the engine, write down one lesson" }
+      ],
+      "answer": 2
+    }
+  ]
+}

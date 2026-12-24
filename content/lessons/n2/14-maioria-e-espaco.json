@@ -1,0 +1,247 @@
+{
+  "id": "n2-14-maioria-e-espaco",
+  "level": 2,
+  "order": 14,
+  "title": { "pt": "Maioria de peões e espaço", "en": "Pawn majority and space" },
+  "summary": {
+    "pt": "Uma maioria de peões vira peão passado. Espaço dá casas às suas peças: com mais espaço evite trocas, apertado troque.",
+    "en": "A pawn majority becomes a passed pawn. Space gives your pieces squares: with more space avoid trades, when cramped trade."
+  },
+  "minutes": 12,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1",
+      "squares": ["a2", "b2", "c2"],
+      "text": {
+        "pt": "Maioria de peões: mais peões que o adversário num dos lados do tabuleiro. Aqui as brancas têm três contra dois na ala da dama, e as pretas têm quatro contra três na ala do rei. Uma maioria que avança direito sempre produz um peão passado: sobra um peão que ninguém consegue parar com peões.",
+        "en": "A pawn majority: more pawns than the opponent on one side of the board. Here White has three against two on the queenside, and Black has four against three on the kingside. A majority that advances properly always produces a passed pawn: one pawn is left over that no pawn can stop."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1",
+      "answer": ["c2"],
+      "text": {
+        "pt": "O candidato é o peão da maioria que não tem peão inimigo na frente, na mesma coluna. É ele que vai virar passado. Toque no candidato das brancas.",
+        "en": "The candidate is the pawn of the majority with no enemy pawn in front of it on its file. It is the one that will become passed. Tap White's candidate."
+      },
+      "explain": {
+        "pt": "Não há peão preto na coluna c. Regra: o candidato avança primeiro e os vizinhos o acompanham. Se você avançar os outros antes, o adversário pode travar a maioria com menos peões.",
+        "en": "There is no black pawn on the c-file. Rule: the candidate goes first and its neighbours follow. If you push the others first, the opponent may freeze the majority with fewer pawns."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/pp3ppp/4p3/8/8/8/PPP2PPP/6K1 w - - 0 1",
+      "text": {
+        "pt": "Os dois reis estão na ala do rei. Qual maioria vale mais no final?",
+        "en": "Both kings are on the kingside. Which majority is worth more in the endgame?"
+      },
+      "options": [
+        { "pt": "A das pretas: tem mais peões", "en": "Black's: it has more pawns" },
+        { "pt": "A das brancas: o peão passado nasce longe do rei adversário", "en": "White's: the passed pawn is born far from the enemy king" },
+        { "pt": "São iguais", "en": "They are equal" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Um peão passado na ala da dama obriga o rei preto a atravessar o tabuleiro para detê-lo. Enquanto ele viaja, o rei branco captura os peões do outro lado. É o peão passado distante.",
+        "en": "A passed pawn on the queenside forces the black king to cross the board to stop it. While it travels, the white king takes the pawns on the other side. This is the outside passed pawn."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/ppp5/8/PPP3k1/8/8/8/7K w - - 0 1",
+      "solutions": ["b6"],
+      "text": {
+        "pt": "Peões bem avançados criam um peão passado à força, mesmo sem maioria. O rei preto está longe. Qual avanço garante uma dama?",
+        "en": "Far-advanced pawns can force a passed pawn even without a majority. The black king is far away. Which advance guarantees a queen?"
+      },
+      "hint": {
+        "pt": "Comece pelo peão do meio.",
+        "en": "Start with the middle pawn."
+      },
+      "explain": {
+        "pt": "Se [axb6], vem [c6], e depois de [bxc6] o peão passa com [a6]. Se [cxb6], vem [a6], e depois de [bxa6] passa o outro com [c6]. Um dos três sempre chega à promoção.",
+        "en": "If [axb6], then [c6], and after [bxc6] the pawn gets through with [a6]. If [cxb6], then [a6], and after [bxa6] the other one gets through with [c6]. One of the three always reaches promotion."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/pp5k/8/8/8/8/PPP2K2/8 w - - 0 1",
+      "goal": "promote",
+      "maxMoves": 40,
+      "text": {
+        "pt": "Três contra dois. Traga primeiro o rei para a frente dos peões, depois avance o candidato e transforme a maioria em dama.",
+        "en": "Three against two. First bring the king in front of the pawns, then advance the candidate and turn the majority into a queen."
+      },
+      "explain": {
+        "pt": "Rei na frente, candidato primeiro, vizinhos acompanhando. A maioria virou peão passado e o peão passado virou dama.",
+        "en": "King in front, candidate first, neighbours following. The majority became a passed pawn and the passed pawn became a queen."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r2q1rk1/1b1nbppp/pp1ppn2/8/2PNP3/2N1BP2/PP1QB1PP/R4RK1 w - - 0 1",
+      "squares": ["c4", "e4"],
+      "text": {
+        "pt": "Espaço é o território atrás dos seus peões. Os peões brancos de c4 e e4 chegaram à quarta fileira; os pretos pararam na sexta. As peças brancas têm quatro fileiras para manobrar, as pretas têm três e se atrapalham umas às outras. Quem tem mais espaço leva as peças de uma ala para a outra mais depressa.",
+        "en": "Space is the territory behind your pawns. The white pawns on c4 and e4 have reached the fourth rank; Black's stopped on the sixth. White's pieces have four ranks to manoeuvre in, Black's have three and get in each other's way. The side with more space moves pieces from one wing to the other faster."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r2q1rk1/1b1nbppp/pp1ppn2/8/2PNP3/2N1BP2/PP1QB1PP/R4RK1 w - - 0 1",
+      "text": {
+        "pt": "As brancas têm mais espaço. Que política de trocas convém a elas?",
+        "en": "White has more space. Which trading policy suits White?"
+      },
+      "options": [
+        { "pt": "Evitar trocas de peças: as peças pretas continuam apertadas", "en": "Avoid piece trades: Black's pieces stay cramped" },
+        { "pt": "Trocar tudo o que for possível", "en": "Trade everything possible" },
+        { "pt": "Tanto faz", "en": "It makes no difference" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Pouco espaço só incomoda quem tem muitas peças para acomodar. Cada troca alivia o lado apertado. Com mais espaço, guarde as peças e deixe o adversário sem lances úteis.",
+        "en": "Lack of space only hurts the side with many pieces to fit in. Every trade relieves the cramped side. With more space, keep the pieces and leave the opponent without useful moves."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/pp1nbppp/2n1p3/2ppP3/3P1P2/2P2N2/PP2B1PP/RNBQ1RK1 b - - 0 1",
+      "text": {
+        "pt": "Jogam as pretas, que têm menos espaço. O que ajuda mais?",
+        "en": "Black to move, with less space. What helps most?"
+      },
+      "options": [
+        { "pt": "Esperar com lances de peças na oitava fileira", "en": "Wait with piece moves on the eighth rank" },
+        { "pt": "Fechar a posição de vez com c4", "en": "Close the position for good with c4" },
+        { "pt": "Trocar peças e atacar a cadeia de peões, com cxd4 e f6", "en": "Trade pieces and attack the pawn chain, with cxd4 and f6" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Dois remédios para a falta de espaço: trocar peças e golpear os peões que apertam você. Esperar só deixa o adversário preparar o ataque com calma.",
+        "en": "Two remedies for lack of space: trade pieces and hit the pawns that squeeze you. Waiting only lets the opponent prepare the attack at leisure."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Avançar peões ganha espaço. Qual é o risco?",
+        "en": "Pushing pawns gains space. What is the risk?"
+      },
+      "options": [
+        { "pt": "Nenhum: quanto mais avançados, melhor", "en": "None: the further advanced, the better" },
+        { "pt": "Peão não volta: as casas atrás dele ficam fracas e ele pode virar alvo", "en": "Pawns do not go back: the squares behind them become weak and the pawn can become a target" },
+        { "pt": "As peças ficam com casas demais", "en": "The pieces get too many squares" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Espaço só é vantagem se as suas peças conseguem defender o território conquistado. Avance os peões que as peças podem apoiar.",
+        "en": "Space is only an advantage if your pieces can defend the territory you took. Push the pawns your pieces can support."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "fen": "6k1/ppp2ppp/8/8/8/4P3/PP3PPP/6K1 w - - 0 1",
+      "text": {
+        "pt": "Onde está a maioria de peões das pretas?",
+        "en": "Where is Black's pawn majority?"
+      },
+      "options": [
+        { "pt": "Na ala do rei", "en": "On the kingside" },
+        { "pt": "No centro", "en": "In the centre" },
+        { "pt": "Na ala da dama", "en": "On the queenside" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Três peões pretos contra dois brancos nas colunas a, b e c. Na ala do rei são as brancas que têm quatro contra três.",
+        "en": "Three black pawns against two white ones on the a-, b- and c-files. On the kingside it is White who has four against three."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/ppp2ppp/8/8/8/4P3/PP3PPP/6K1 b - - 0 1",
+      "answer": ["c7"],
+      "text": {
+        "pt": "Toque no candidato das pretas: o peão da maioria que deve avançar primeiro.",
+        "en": "Tap Black's candidate: the pawn of the majority that should advance first."
+      },
+      "explain": {
+        "pt": "Não há peão branco na coluna c. É o peão de c7 que vai virar passado.",
+        "en": "There is no white pawn on the c-file. The c7 pawn is the one that will become passed."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "7k/8/8/8/ppp3K1/8/PPP5/8 b - - 0 1",
+      "solutions": ["b3"],
+      "text": {
+        "pt": "Jogam as pretas. O rei branco está longe. Crie um peão passado à força.",
+        "en": "Black to move. The white king is far away. Force a passed pawn."
+      },
+      "explain": {
+        "pt": "O peão do meio avança. Qualquer que seja a captura, outro peão avança ao lado e um deles passa.",
+        "en": "The middle pawn advances. Whichever way White captures, another pawn advances beside it and one gets through."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 0 9",
+      "text": {
+        "pt": "Quem tem mais espaço no centro e na ala da dama?",
+        "en": "Who has more space in the centre and on the queenside?"
+      },
+      "options": [
+        { "pt": "As brancas: os peões de c4, d5 e e4 estão mais avançados", "en": "White: the pawns on c4, d5 and e4 are further advanced" },
+        { "pt": "As pretas: têm um bispo em g7", "en": "Black: they have a bishop on g7" },
+        { "pt": "Ninguém", "en": "Nobody" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem mais espaço e o adversário oferece a troca de um par de cavalos. Em geral, o que fazer?",
+        "en": "You have more space and your opponent offers to trade a pair of knights. In general, what do you do?"
+      },
+      "options": [
+        { "pt": "Aceitar: toda troca simplifica", "en": "Accept: every trade simplifies" },
+        { "pt": "Evitar a troca e manter as peças dele apertadas", "en": "Avoid the trade and keep his pieces cramped" },
+        { "pt": "Aceitar e oferecer também as damas", "en": "Accept and offer the queens too" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Sua posição está apertada. O que mais alivia?",
+        "en": "Your position is cramped. What relieves it most?"
+      },
+      "options": [
+        { "pt": "Trocar peças", "en": "Trading pieces" },
+        { "pt": "Evitar todas as trocas", "en": "Avoiding all trades" },
+        { "pt": "Recuar as peças para a última fileira", "en": "Retreating the pieces to the back rank" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "choice",
+      "fen": "8/p4k2/8/8/8/8/PP3K2/8 w - - 0 1",
+      "text": {
+        "pt": "Dois peões contra um na ala da dama. Qual peão branco deve avançar primeiro?",
+        "en": "Two pawns against one on the queenside. Which white pawn should advance first?"
+      },
+      "options": [
+        { "pt": "O peão a", "en": "The a-pawn" },
+        { "pt": "Tanto faz", "en": "Either one" },
+        { "pt": "O peão b: é o candidato, sem peão preto na frente", "en": "The b-pawn: it is the candidate, with no black pawn in front" }
+      ],
+      "answer": 2
+    }
+  ]
+}

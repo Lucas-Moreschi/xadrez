@@ -1,0 +1,199 @@
+{
+  "id": "n2-36-cacar-a-dama-e-o-bispo",
+  "level": 2,
+  "order": 36,
+  "title": {
+    "pt": "Caçar peças que entraram demais",
+    "en": "Hunting pieces that went too deep"
+  },
+  "summary": {
+    "pt": "Dama gulosa e bispo sem saída: conte as casas de fuga e feche a última.",
+    "en": "Greedy queen, bishop with no way out: count the escape squares and close the last one."
+  },
+  "minutes": 10,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Peça presa é peça sem casa segura. Quando algo do adversário entra no seu campo, conte para onde pode voltar. Se são duas casas ou menos, procure um lance que feche uma e ataque ao mesmo tempo. Não precisa capturar logo: ela não vai a lugar nenhum.",
+        "en": "A trapped piece is one with no safe square. When something of theirs enters your camp, count where it can go back to. If there are two squares or fewer, look for a move that closes one and attacks at the same time. No need to capture right away: it is not going anywhere."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/1p1bpp1p/p2p2p1/3P4/4PP2/1PQ3PP/q7/2R2BK1 w - - 0 26",
+      "moves": [
+        "Ra1",
+        "Qxa1",
+        "Qxa1"
+      ],
+      "text": {
+        "pt": "A dama preta pegou o peão de a2. Como ela volta?",
+        "en": "The black queen took the a2 pawn. How does she get back?"
+      },
+      "explain": {
+        "pt": "A torre em a1 fechou a coluna a, e a sua dama em c3 a defende. A dama preta só pôde se trocar pela torre.",
+        "en": "The rook on a1 closed the a-file, and your queen on c3 defends it. The black queen could only trade herself for the rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q1rk1/pp3pb1/3pb2p/4n1pQ/4P3/2N5/PPBB1PPP/R4R1K b - - 4 21",
+      "moves": [
+        "Bg4",
+        "Qxg4",
+        "Nxg4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca está em h5, no meio das suas peças.",
+        "en": "You play Black. The white queen is on h5, in the middle of your pieces."
+      },
+      "explain": {
+        "pt": "O bispo a atacou e fechou o caminho de volta por g4.",
+        "en": "The bishop attacked her and closed the way back through g4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5bk1/5pp1/2N1p2p/8/1p6/2p1P1P1/5P1P/2B2K2 b - - 1 33",
+      "moves": [
+        "b3",
+        "Nd4",
+        "b2",
+        "Bxb2",
+        "cxb2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Agora a presa é um bispo na casa inicial. Avance.",
+        "en": "You play Black. Now the prey is a bishop on its starting square. Push."
+      },
+      "explain": {
+        "pt": "O peão em b2 ataca o bispo, o de c3 cobre d2 e o seu bispo de f8 cobre a3.",
+        "en": "The b2 pawn attacks the bishop, the c3 pawn covers d2 and your f8 bishop covers a3."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Antes de capturar um peão com a dama no campo dele, a pergunta é:",
+        "en": "Before taking a pawn with your queen in their camp, ask:"
+      },
+      "options": [
+        {
+          "pt": "Quanto vale o peão?",
+          "en": "How much is the pawn worth?"
+        },
+        {
+          "pt": "A dama dá xeque?",
+          "en": "Does the queen give check?"
+        },
+        {
+          "pt": "Por onde ela volta?",
+          "en": "How does she get back?"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Se há só um caminho e ele pode ser fechado, deixe o peão.",
+        "en": "If there is only one way and it can be closed, leave the pawn."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "trappedPiece"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Ache a peça sem saída.",
+        "en": "Find the piece with no way out."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "2kr3r/ppbnqpQ1/2p4p/3pP3/3P1P2/2NB2P1/PP5P/R4RK1 b - - 0 18",
+      "moves": [
+        "Rdg8",
+        "Qxh8",
+        "Rxh8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A dama branca capturou em g7. Feche a porta.",
+        "en": "You play Black. The white queen captured on g7. Shut the door."
+      },
+      "explain": {
+        "pt": "A torre em g8 atacou a dama pela coluna g. Ela levou só uma torre em troca.",
+        "en": "The rook on g8 attacked the queen along the g-file. She got only a rook in return."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r5/1p3rkp/p2p1npb/q2Pp3/P7/1Q3P2/1P2BBPP/R2R2K1 w - - 6 22",
+      "moves": [
+        "Bb6",
+        "Qxb6+",
+        "Qxb6"
+      ],
+      "text": {
+        "pt": "A dama preta está em a5, com poucas casas. Quem fecha a rede?",
+        "en": "The black queen is on a5 with few squares. Who closes the net?"
+      },
+      "explain": {
+        "pt": "O bispo atacou a dama em b6, defendido pela sua dama.",
+        "en": "The bishop attacked the queen from b6, defended by your queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5p2/5kp1/8/2p2K1P/Pb6/6P1/1B6 b - - 1 41",
+      "moves": [
+        "c3",
+        "Ke3",
+        "c2",
+        "Bxc2",
+        "Bxc2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O bispo branco está em b1. Tire as casas dele com um peão.",
+        "en": "You play Black. The white bishop is on b1. Take its squares away with a pawn."
+      },
+      "explain": {
+        "pt": "O peão entrou em c2 com apoio do bispo de b3, e o bispo branco teve que se entregar.",
+        "en": "The pawn went to c2 supported by the b3 bishop, and the white bishop had to give itself up."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você prendeu a dama dele, mas ela ainda não pode ser capturada. O que fazer?",
+        "en": "You trapped their queen, but she cannot be captured yet. What do you do?"
+      },
+      "options": [
+        {
+          "pt": "Capturar qualquer coisa",
+          "en": "Capture anything"
+        },
+        {
+          "pt": "Trazer o atacante com calma, conferindo contragolpes",
+          "en": "Bring the attacker calmly, checking for counterblows"
+        },
+        {
+          "pt": "Oferecer troca de damas",
+          "en": "Offer a queen trade"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Ela não foge, mas pode se vender caro. Confira o que ela captura antes de cair.",
+        "en": "She cannot run, but she may sell herself dearly. Check what she captures before falling."
+      }
+    }
+  ]
+}

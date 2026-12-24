@@ -1,0 +1,215 @@
+{
+  "id": "n0-04-dama",
+  "level": 0,
+  "order": 4,
+  "title": { "pt": "A dama", "en": "The queen" },
+  "summary": {
+    "pt": "A dama anda como a torre e como o bispo: em linha reta e na diagonal. É a peça mais forte.",
+    "en": "The queen moves like a rook and like a bishop: in straight lines and diagonally. She is the strongest piece."
+  },
+  "minutes": 5,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/3Q4/8/8/8",
+      "arrows": ["d4d8", "d4d1", "d4a4", "d4h4", "d4a1", "d4g1", "d4a7", "d4h8"],
+      "text": {
+        "pt": "A dama junta os movimentos da torre e do bispo: anda em linha reta e na diagonal, quantas casas quiser. São oito direções. Por isso ela é a peça mais forte do tabuleiro.",
+        "en": "The queen combines the moves of the rook and the bishop: she goes in straight lines and diagonally, as many squares as she wants. That makes eight directions. This is why she is the strongest piece on the board."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "Q",
+      "at": "d1",
+      "targets": ["d4", "g7"],
+      "maxMoves": 2,
+      "text": {
+        "pt": "Capture os dois peões em dois lances: primeiro um lance de torre, depois um lance de bispo.",
+        "en": "Capture both pawns in two moves: first a rook move, then a bishop move."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/3p4/8/P7/QN6",
+      "arrows": ["a1d4"],
+      "squares": ["a2", "b1"],
+      "text": {
+        "pt": "A dama também não pula peças. Aqui o peão de a2 e o cavalo de b1 são seus e fecham a coluna e a fileira. Sobra a diagonal, até o peão preto de d4, que ela pode capturar.",
+        "en": "The queen cannot jump over pieces either. Here the pawn on a2 and the knight on b1 are yours and close the file and the rank. That leaves the diagonal, up to the black pawn on d4, which she can capture."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/p7/2P5/8/Q3N3",
+      "answer": ["a2", "a3", "a4", "b1", "c1", "d1", "b2"],
+      "text": {
+        "pt": "Toque em todas as casas para onde esta dama pode ir.",
+        "en": "Tap every square this queen can move to."
+      },
+      "explain": {
+        "pt": "Na coluna: a2, a3 e a4, capturando o peão preto. Na fileira: b1, c1 e d1, até encostar no seu cavalo. Na diagonal só b2, porque o seu peão de c3 bloqueia.",
+        "en": "On the file: a2, a3 and a4, capturing the black pawn. On the rank: b1, c1 and d1, up to your own knight. On the diagonal only b2, because your pawn on c3 blocks."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/3p2p1/8/1p6/p2Q4/5p2/6p1/8",
+      "answer": ["a4", "d7", "g7"],
+      "text": {
+        "pt": "Toque em todos os peões pretos que a dama pode capturar neste lance.",
+        "en": "Tap every black pawn the queen can capture this move."
+      },
+      "explain": {
+        "pt": "O peão de a4 está na mesma fileira, o de d7 na mesma coluna e o de g7 na mesma diagonal. Os outros três não estão em linha reta nem na diagonal da dama, então ela não chega neles em um lance.",
+        "en": "The pawn on a4 is on the same rank, the one on d7 on the same file and the one on g7 on the same diagonal. The other three are not on a straight line or a diagonal from the queen, so she cannot reach them in one move."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "Q",
+      "at": "a1",
+      "targets": ["a6", "f6", "c3"],
+      "maxMoves": 3,
+      "text": {
+        "pt": "Três peões, três lances. Planeje o caminho antes de mover.",
+        "en": "Three pawns, three moves. Plan the route before you move."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "Q",
+      "at": "a1",
+      "targets": ["a7"],
+      "blocks": ["a3"],
+      "maxMoves": 2,
+      "text": {
+        "pt": "O seu próprio peão fecha a coluna. Chegue ao peão de a7 por outro caminho, em dois lances.",
+        "en": "Your own pawn closes the file. Reach the pawn on a7 another way, in two moves."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/8/8/8/Q7",
+      "squares": ["b3"],
+      "text": {
+        "pt": "A dama está em a1. Quantos lances ela precisa, no mínimo, para chegar a b3?",
+        "en": "The queen is on a1. What is the fewest moves she needs to reach b3?"
+      },
+      "options": [
+        { "pt": "Um", "en": "One" },
+        { "pt": "Dois", "en": "Two" },
+        { "pt": "Três", "en": "Three" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Dois. A casa b3 não está em linha reta nem na diagonal de a1, então em um lance não dá. Com dois é fácil: por exemplo, de a1 até a3 e de a3 até b3.",
+        "en": "Two. The b3 square is not on a straight line or a diagonal from a1, so one move is not enough. Two is easy: for example, a1 to a3 and then a3 to b3."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "A dama é a sua peça mais forte, então é também a que mais dói perder. Antes de movê-la, olhe a casa de chegada: se uma peça adversária puder capturar ali, escolha outra casa.",
+        "en": "The queen is your strongest piece, so she is also the one that hurts most to lose. Before you move her, look at the square she will land on: if an enemy piece can capture there, choose another square."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "8/1p2p3/5p2/6p1/4Q2p/2p5/8/8",
+      "answer": ["b7", "e7", "h4"],
+      "text": {
+        "pt": "Toque em todos os peões pretos que a dama pode capturar neste lance.",
+        "en": "Tap every black pawn the queen can capture this move."
+      },
+      "explain": {
+        "pt": "O peão de e7 está na coluna da dama, o de h4 na fileira e o de b7 na diagonal. Os peões de c3, f6 e g5 não estão em nenhuma linha da dama.",
+        "en": "The pawn on e7 is on the queen's file, the one on h4 on her rank and the one on b7 on her diagonal. The pawns on c3, f6 and g5 are not on any of the queen's lines."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/4p3/7P/8/5N1Q",
+      "answer": ["h2", "g1", "g2", "f3", "e4"],
+      "text": {
+        "pt": "Toque em todas as casas para onde esta dama pode ir.",
+        "en": "Tap every square this queen can move to."
+      },
+      "explain": {
+        "pt": "Na coluna só h2, porque o seu peão de h3 bloqueia. Na fileira só g1, porque o seu cavalo está em f1. Na diagonal: g2, f3 e e4, capturando o peão preto.",
+        "en": "On the file only h2, because your pawn on h3 blocks. On the rank only g1, because your knight is on f1. On the diagonal: g2, f3 and e4, capturing the black pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "A dama junta os movimentos de quais duas peças?",
+        "en": "The queen combines the moves of which two pieces?"
+      },
+      "options": [
+        { "pt": "Torre e cavalo", "en": "Rook and knight" },
+        { "pt": "Bispo e cavalo", "en": "Bishop and knight" },
+        { "pt": "Torre e bispo", "en": "Rook and bishop" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Linha reta como a torre, diagonal como o bispo.",
+        "en": "Straight lines like the rook, diagonals like the bishop."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/3p4/8/3P4/3Q4",
+      "text": {
+        "pt": "A dama de d1 pode capturar o peão preto de d4 neste lance?",
+        "en": "Can the queen on d1 capture the black pawn on d4 this move?"
+      },
+      "options": [
+        { "pt": "Não, o peão branco de d2 está no caminho", "en": "No, the white pawn on d2 is in the way" },
+        { "pt": "Sim, a dama passa por cima do próprio peão", "en": "Yes, the queen goes over her own pawn" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A dama não pula peças, nem as suas nem as do adversário.",
+        "en": "The queen cannot jump over pieces, neither yours nor the opponent's."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "n7/8/8/8/8/8/8/7Q",
+      "text": {
+        "pt": "A dama de h1 pode capturar o cavalo de a8?",
+        "en": "Can the queen on h1 capture the knight on a8?"
+      },
+      "options": [
+        { "pt": "Não, está longe demais", "en": "No, it is too far away" },
+        { "pt": "Sim, a diagonal está livre", "en": "Yes, the diagonal is clear" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A dama atravessa o tabuleiro inteiro pela diagonal, de h1 até a8, em um lance.",
+        "en": "The queen crosses the whole board along the diagonal, from h1 to a8, in one move."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/8/4n3/8/3Q4",
+      "text": {
+        "pt": "A dama de d1 pode capturar o cavalo de e3 neste lance?",
+        "en": "Can the queen on d1 capture the knight on e3 this move?"
+      },
+      "options": [
+        { "pt": "Sim, a dama alcança qualquer casa próxima", "en": "Yes, the queen reaches any nearby square" },
+        { "pt": "Não: e3 não está em linha reta nem na diagonal de d1", "en": "No: e3 is not on a straight line or a diagonal from d1" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A dama é forte, mas só anda em linha reta e na diagonal. A casa e3 fica fora das linhas de d1.",
+        "en": "The queen is strong, but she only moves in straight lines and diagonals. The e3 square is off the lines from d1."
+      }
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "id": "n3-48-diagonal-longa",
+  "level": 3,
+  "order": 48,
+  "title": {
+    "pt": "O mate na diagonal longa",
+    "en": "Mate on the long diagonal"
+  },
+  "summary": {
+    "pt": "Um bispo em b7 e um roque furado: limpe a diagonal até h1.",
+    "en": "A bishop on b7 and a leaky castle: clear the diagonal to h1."
+  },
+  "minutes": 11,
+  "skill": "mates",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r4qk1/pb1n3p/1p4p1/1Nb5/2P1B3/1P4P1/PB5P/R3Q2K b - - 0 1",
+      "arrows": [
+        "b7h1",
+        "c5g1"
+      ],
+      "text": {
+        "pt": "Quando o peão g do roque avança, as casas claras em volta do rei ficam sem dono. Um bispo na diagonal a8-h1 pode dar mate sozinho se outra peça cobrir g1. Falta remover quem bloqueia a diagonal. Aqui o bispo branco de e4 é o único obstáculo.",
+        "en": "When the g-pawn of the castle has moved, the light squares around the king have no owner. A bishop on the a8-h1 diagonal can mate alone if another piece covers g1. You only need to remove whatever blocks the diagonal. Here the white e4 bishop is the only obstacle."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4qk1/pb1n3p/1p4p1/1Nb5/2P1B3/1P4P1/PB5P/R3Q2K b - - 0 20",
+      "moves": [
+        "Qf3+",
+        "Bxf3",
+        "Bxf3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Force o bispo branco a sair do caminho.",
+        "en": "You play Black. Force the white bishop out of the way."
+      },
+      "explain": {
+        "pt": "O bispo capturou em f3 e foi recapturado com mate. O bispo de c5 cobre g1.",
+        "en": "The bishop captured on f3 and was recaptured with mate. The c5 bishop covers g1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/bp2R2p/p2B4/P5p1/6b1/1N4P1/1P1N3P/7K b - - 0 28",
+      "moves": [
+        "Rf1+",
+        "Nxf1",
+        "Bf3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. O cavalo de d2 defende f3. Tire-o dali.",
+        "en": "You play Black. The d2 knight defends f3. Pull it away."
+      },
+      "explain": {
+        "pt": "O cavalo teve que capturar em f1, e o bispo entrou em f3.",
+        "en": "The knight had to capture on f1, and the bishop entered on f3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/1b3rp1/pbB1Q3/8/3q1P2/1P4P1/P4R1P/2R3K1 b - - 0 40",
+      "moves": [
+        "Qxf2+",
+        "Kh1",
+        "Qf3+",
+        "Bxf3",
+        "Bxf3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Dama, dois bispos e a diagonal. Mate em três.",
+        "en": "You play Black. Queen, two bishops and the diagonal. Mate in three."
+      },
+      "explain": {
+        "pt": "A dama abriu caminho em f2 e f3, e o bispo de b7 terminou. O de b6 cobre g1.",
+        "en": "The queen cleared the way on f2 and f3, and the b7 bishop finished. The b6 bishop covers g1."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O peão g do seu roque avançou para g3. Qual peça você não deve trocar sem pensar?",
+        "en": "Your castle's g-pawn has moved to g3. Which piece should you not trade carelessly?"
+      },
+      "options": [
+        {
+          "pt": "O cavalo da ala da dama",
+          "en": "The queenside knight"
+        },
+        {
+          "pt": "O bispo que anda nas casas claras",
+          "en": "The bishop that moves on light squares"
+        },
+        {
+          "pt": "A torre de a1",
+          "en": "The a1 rook"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Sem ele, f3, g2 e h1 ficam abertas para a dama e o bispo adversários.",
+        "en": "Without it, f3, g2 and h1 are open to the enemy queen and bishop."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "2r1kb1r/Bp3ppp/5n2/1p1p1b2/7P/P1P2P2/1P1NPP2/2KR1B1R b k - 0 14",
+      "moves": [
+        "Rxc3+",
+        "bxc3",
+        "Bxa3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Outra dupla de bispos, agora contra o roque grande. Mate em dois.",
+        "en": "You play Black. Another pair of bishops, now against the long castle. Mate in two."
+      },
+      "explain": {
+        "pt": "A torre tirou o peão de b2, que defendia a3. O bispo de f5 cobre b1 e c2.",
+        "en": "The rook removed the b2 pawn, which defended a3. The f5 bishop covers b1 and c2."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2kr2r1/pbqpb2Q/np2p3/1Np1P3/2B5/P4N1P/1PP2PP1/R4RK1 b - - 2 16",
+      "moves": [
+        "Bxf3",
+        "Nxc7",
+        "Rxg2+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A sua dama está atacada. Capture em f3 e olhe a coluna g.",
+        "en": "You play Black. Your queen is attacked. Capture on f3 and look at the g-file."
+      },
+      "explain": {
+        "pt": "Com o bispo em f3, a torre entrou em g2 com xeque. A diagonal e a coluna trabalham juntas.",
+        "en": "With the bishop on f3, the rook entered on g2 with check. The diagonal and the file work together."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Para dar mate com o bispo na diagonal longa, qual casa outra peça precisa cobrir?",
+        "en": "To mate with the bishop on the long diagonal, which square must another piece cover?"
+      },
+      "options": [
+        {
+          "pt": "g1",
+          "en": "g1"
+        },
+        {
+          "pt": "a1",
+          "en": "a1"
+        },
+        {
+          "pt": "e4",
+          "en": "e4"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O bispo cobre g2 e h1. O rei só teria g1.",
+        "en": "The bishop covers g2 and h1. The king would only have g1."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a defesa mais simples contra a pressão do bispo de b7?",
+        "en": "What is the simplest defense against pressure from the b7 bishop?"
+      },
+      "options": [
+        {
+          "pt": "Avançar o peão h",
+          "en": "Push the h-pawn"
+        },
+        {
+          "pt": "Deixar a dama em d1",
+          "en": "Leave the queen on d1"
+        },
+        {
+          "pt": "Oferecer a troca com o seu bispo em g2",
+          "en": "Offer a trade with your bishop on g2"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O bispo em g2 fecha a diagonal e protege o rei.",
+        "en": "The bishop on g2 closes the diagonal and protects the king."
+      }
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "id": "n3-16-fortalezas-e-jogo-pratico",
+  "level": 3,
+  "order": 16,
+  "title": { "pt": "Fortalezas e jogo prático", "en": "Fortresses and practical play" },
+  "summary": {
+    "pt": "Duas fortalezas clássicas e os hábitos que valem pontos: administrar o relógio, converter sem complicar, criar problemas quando está perdido e parar antes do tilt.",
+    "en": "Two classic fortresses and the habits that win points: managing the clock, converting without complications, setting problems when lost and stopping before tilt."
+  },
+  "minutes": 14,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Uma fortaleza é uma posição em que o lado mais fraco se fecha de um jeito que o lado mais forte não consegue romper, por mais material que tenha. Não há zugzwang, não há entrada para o rei, não há peão que avance. Vale conhecer as clássicas de cor: quando você está perdendo, elas são o destino para onde simplificar, e quando está ganhando, são as trocas a evitar.",
+        "en": "A fortress is a position where the weaker side locks itself in so that the stronger side cannot break through, whatever its material. There is no zugzwang, no entry for the king, no pawn that can advance. The classic ones are worth knowing by heart: when you are losing they are the destination to simplify towards, and when you are winning they are the trades to avoid."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "7k/8/6K1/7P/8/3B4/8/8",
+      "squares": ["h8"],
+      "text": {
+        "pt": "Primeira fortaleza: o bispo errado. As brancas têm bispo e peão a mais e não ganham. O peão é da coluna da torre e a casa de promoção, h8, é preta, enquanto o bispo anda nas casas brancas. O rei preto fica em h8 e g8 e nunca é expulso do canto: qualquer tentativa de tirá-lo dali dá afogamento. Rei no canto, peão da torre e bispo da cor oposta à do canto: empate.",
+        "en": "First fortress: the wrong bishop. White has a bishop and a pawn extra and cannot win. The pawn is a rook's pawn and the promotion square, h8, is dark, while the bishop travels on light squares. The black king sits on h8 and g8 and can never be driven from the corner: any attempt to dislodge it gives stalemate. King in the corner, rook's pawn and a bishop of the opposite colour to the corner: a draw."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/5nk1/8/6PP/4BK2/8/8/8 b - - 0 1",
+      "solutions": ["Nxg5"],
+      "text": {
+        "pt": "As brancas têm bispo e dois peões contra o seu cavalo. Parece perdido. Ache o caminho para a fortaleza.",
+        "en": "White has a bishop and two pawns against your knight. It looks lost. Find the way to the fortress."
+      },
+      "hint": {
+        "pt": "Qual dos dois peões as brancas precisam manter para ganhar?",
+        "en": "Which of the two pawns does White need to keep in order to win?"
+      },
+      "explain": {
+        "pt": "O cavalo se entrega pelo peão g. Sobram o peão h e o bispo de casas brancas, que não controla h8. O seu rei vai para o canto e não sai mais.",
+        "en": "The knight gives itself up for the g-pawn. What remains is the h-pawn and the light-squared bishop, which does not control h8. Your king goes to the corner and never leaves."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/6p1/5r2/8/8/4Q3/8/6K1",
+      "arrows": ["f6h6", "h6f6"],
+      "squares": ["g7"],
+      "text": {
+        "pt": "Segunda fortaleza: torre e peão contra dama. O peão está na casa inicial, g7, e defende a torre em f6 ou h6. A torre vai e volta entre essas duas casas e fecha a sexta fileira: o rei branco nunca passa. A dama sozinha dá xeques, mas não dá mate nem ganha nada. As pretas só perdem se avançarem o peão ou tirarem a torre da sexta fileira.",
+        "en": "Second fortress: rook and pawn against queen. The pawn is on its starting square, g7, and defends the rook on f6 or h6. The rook shuttles between those two squares and seals the sixth rank: the white king never gets across. The queen alone can give checks, but cannot mate or win anything. Black only loses by advancing the pawn or taking the rook off the sixth rank."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/6p1/7r/8/8/4Q3/5K2/8 b - - 0 1",
+      "arrows": ["h6f6", "g7g5"],
+      "text": {
+        "pt": "Você defende esta fortaleza de pretas. Qual é o plano?",
+        "en": "You are defending this fortress as Black. What is the plan?"
+      },
+      "options": [
+        { "pt": "Avançar o peão g para ganhar espaço", "en": "Advance the g-pawn to gain space" },
+        { "pt": "Levar a torre para a primeira fileira e dar xeques", "en": "Take the rook to the first rank and give checks" },
+        { "pt": "Manter o peão em g7 e a torre entre f6 e h6, sem fazer mais nada", "en": "Keep the pawn on g7 and the rook between f6 and h6, doing nothing else" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Numa fortaleza, fazer nada é o plano. Cada lance ativo abre uma brecha: sem o peão em g7 a torre perde o apoio, e fora da sexta fileira ela deixa o rei branco entrar.",
+        "en": "In a fortress, doing nothing is the plan. Every active move opens a gap: without the pawn on g7 the rook loses its support, and away from the sixth rank it lets the white king in."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Jogo prático: o relógio é uma peça. Quem entra em apuro de tempo joga os lances decisivos sem calcular. Regra simples: gaste tempo nos momentos críticos, quando há trocas, sacrifícios ou mudança de estrutura, e jogue rápido os lances óbvios e as recapturas forçadas. Se já está com pouco tempo, escolha lances seguros e simples e pare de procurar o lance perfeito.",
+        "en": "Practical play: the clock is a piece. Whoever gets into time trouble plays the decisive moves without calculating. Simple rule: spend time at the critical moments, when there are trades, sacrifices or a change of structure, and play the obvious moves and forced recaptures quickly. If you are already short of time, choose safe, simple moves and stop hunting for the perfect one."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Faltam dois minutos no seu relógio, sem acréscimo, e a posição é igual e calma. Qual é a melhor atitude?",
+        "en": "You have two minutes left, no increment, in a level, quiet position. What is the best attitude?"
+      },
+      "options": [
+        { "pt": "Procurar uma combinação para decidir logo", "en": "Look for a combination to decide things at once" },
+        { "pt": "Fazer lances sólidos e rápidos, sem criar fraquezas, e guardar segundos para as ameaças", "en": "Play solid, quick moves, creating no weaknesses, and save seconds for the threats" },
+        { "pt": "Calcular cada lance até o fim, como antes", "en": "Calculate every move to the end, as before" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Com pouco tempo, a qualidade média dos seus lances importa mais que um lance brilhante. Lances que não criam fraquezas quase não exigem cálculo.",
+        "en": "With little time, the average quality of your moves matters more than one brilliant move. Moves that create no weaknesses need almost no calculation."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Converter uma posição ganha: mantenha simples. Com vantagem material, troque peças e não peões, tire o contrajogo antes de avançar e prefira a linha que você entende à linha mais rápida. Uma simplificação que leva a um final ganho sem risco vale mais que um ataque bonito que exige cálculo. A pergunta a fazer é: o que meu adversário ainda pode tentar?",
+        "en": "Converting a won position: keep it simple. With extra material, trade pieces and not pawns, kill the counterplay before advancing, and prefer the line you understand to the fastest line. A simplification leading to a risk-free won ending is worth more than a pretty attack that needs calculation. The question to ask is: what can my opponent still try?"
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/R4p2/4pk2/4r2P/5KP1/8/8 w - - 0 60",
+      "moves": ["Rxf6+", "Kxf6", "Kxe4"],
+      "text": {
+        "pt": "As pretas acabam de capturar em e4. Você pode recapturar e seguir num final de torres, ou simplificar de uma vez. Ache a liquidação.",
+        "en": "Black has just captured on e4. You can recapture and carry on in a rook ending, or simplify once and for all. Find the liquidation."
+      },
+      "hint": {
+        "pt": "A torre preta de e4 só está defendida pelo rei. Tire o rei dali com um xeque.",
+        "en": "The black rook on e4 is defended only by the king. Drag the king away with a check."
+      },
+      "explain": {
+        "pt": "As torres saem e fica um final de peões com dois peões passados e ligados contra um. Não há mais nada para calcular: é isso que converter quer dizer.",
+        "en": "The rooks come off and what is left is a pawn ending with two connected passed pawns against one. There is nothing left to calculate: that is what converting means."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Lutar numa posição perdida: crie problemas. Abandonar cedo não rende nada, e defender passivamente só adia. Procure o lance que obriga o adversário a achar uma resposta exata: um contra-ataque, uma armadilha de afogamento, um xeque perpétuo em potencial, a troca que leva a uma fortaleza. Quem está ganhando quer que a partida acabe logo, e é aí que erra.",
+        "en": "Fighting on in a lost position: set problems. Resigning early earns nothing, and defending passively only delays. Look for the move that forces the opponent to find an exact answer: a counterattack, a stalemate trap, a potential perpetual, the trade that leads to a fortress. The side that is winning wants the game to be over, and that is when it slips."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "7k/pp4R1/8/8/8/8/5q2/7K w - - 0 1",
+      "solutions": ["Rg8+", "Rh7+"],
+      "text": {
+        "pt": "Dama e dois peões contra a sua torre. Antes de abandonar, olhe para o seu rei: ele não tem nenhum lance. Salve a partida.",
+        "en": "A queen and two pawns against your rook. Before resigning, look at your king: it has no moves at all. Save the game."
+      },
+      "hint": {
+        "pt": "Se a torre for capturada, você fica afogado. Ofereça a torre com xeque.",
+        "en": "If the rook is captured, you are stalemated. Offer the rook with check."
+      },
+      "explain": {
+        "pt": "A torre dá xeque encostada no rei, lance após lance. Se o rei captura, é afogamento. Se foge, a torre vai atrás. Empate. O adversário só precisava ter dado uma casa ao seu rei um lance antes.",
+        "en": "The rook checks right next to the king, move after move. If the king captures, it is stalemate. If it runs, the rook follows. A draw. The opponent only had to give your king a square one move earlier."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você perdeu duas partidas seguidas online, a segunda por um erro bobo, e sente vontade de jogar outra já para recuperar os pontos. O que fazer?",
+        "en": "You have lost two online games in a row, the second to a silly blunder, and you feel the urge to play another right away to win the points back. What do you do?"
+      },
+      "options": [
+        { "pt": "Jogar outra imediatamente, mais rápido e mais agressivo", "en": "Play another immediately, faster and more aggressively" },
+        { "pt": "Trocar para um ritmo mais rápido para recuperar logo", "en": "Switch to a faster time control to recover sooner" },
+        { "pt": "Parar a sessão. Voltar depois de um intervalo, ou no dia seguinte", "en": "Stop the session. Come back after a break, or the next day" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Isso é tilt: você joga para apagar a derrota, não para jogar bem, e as derrotas se acumulam. A regra das duas derrotas seguidas é simples de cumprir e protege o seu rating e o seu prazer de jogar.",
+        "en": "That is tilt: you are playing to erase the loss, not to play well, and the losses pile up. The rule of two losses in a row is simple to follow and protects both your rating and your enjoyment of the game."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "8/1kn5/8/PP6/2KB4/8/8/8 b - - 0 1",
+      "solutions": ["Nxb5"],
+      "text": {
+        "pt": "Bispo e dois peões contra o seu cavalo. Só um lance empata.",
+        "en": "A bishop and two pawns against your knight. Only one move draws."
+      },
+      "explain": {
+        "pt": "A casa a8 é branca e o bispo é de casas pretas. Sem o peão b, o peão da torre e o bispo errado não ganham do rei no canto.",
+        "en": "The a8 square is light and the bishop is dark-squared. Without the b-pawn, the rook's pawn and the wrong bishop cannot beat the king in the corner."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/6p1/5r2/8/8/4Q3/8/6K1",
+      "text": {
+        "pt": "Torre e peão contra dama. O que mantém esta fortaleza de pé?",
+        "en": "Rook and pawn against queen. What keeps this fortress standing?"
+      },
+      "options": [
+        { "pt": "O peão em g7 defende a torre, e a torre fecha a sexta fileira para o rei branco", "en": "The pawn on g7 defends the rook, and the rook seals the sixth rank against the white king" },
+        { "pt": "A torre dá xeque perpétuo ao rei branco", "en": "The rook gives perpetual check to the white king" },
+        { "pt": "O peão g vai promover", "en": "The g-pawn is going to promote" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "line",
+      "fen": "8/5p2/3r2k1/3PKR2/8/8/8/8 b - - 2 46",
+      "moves": ["Rxd5+", "Kxd5", "Kxf5"],
+      "text": {
+        "pt": "Você tem um peão a mais num final de torres. Ache a liquidação que acaba com a partida.",
+        "en": "You are a pawn up in a rook ending. Find the liquidation that ends the game."
+      },
+      "explain": {
+        "pt": "A torre captura com xeque e tira o rei branco da defesa da torre de f5. Sobra rei e peão contra rei, com o seu rei na frente do peão.",
+        "en": "The rook captures with check and drags the white king away from defending the f5 rook. What is left is king and pawn against king, with your king in front of the pawn."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "k7/1R4pp/8/8/8/8/2q5/K7 w - - 0 1",
+      "solutions": ["Rb8+", "Ra7+"],
+      "text": {
+        "pt": "Posição perdida no material. O seu rei não tem lances. Qual é o recurso?",
+        "en": "Lost on material. Your king has no moves. What is the resource?"
+      },
+      "explain": {
+        "pt": "A torre se oferece com xeque: se for capturada, afogamento. Se o rei foge, ela continua dando xeque encostada.",
+        "en": "The rook offers itself with check: if it is captured, stalemate. If the king runs, it keeps checking from right next to it."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem uma torre a mais e o adversário ainda tem um ataque no seu rei. Qual é a prioridade?",
+        "en": "You are a rook up and the opponent still has an attack on your king. What is the priority?"
+      },
+      "options": [
+        { "pt": "Ganhar mais material", "en": "Win more material" },
+        { "pt": "Trocar as peças atacantes, mesmo devolvendo um pouco de material", "en": "Trade off the attacking pieces, even at the cost of returning a little material" },
+        { "pt": "Começar o seu próprio ataque do outro lado", "en": "Start your own attack on the other side" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Converter é tirar as chances do adversário. Sem ataque, a torre a mais ganha sozinha.",
+        "en": "Converting means taking away the opponent's chances. With the attack gone, the extra rook wins by itself."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Onde vale gastar mais tempo de relógio?",
+        "en": "Where is clock time best spent?"
+      },
+      "options": [
+        { "pt": "Nas recapturas forçadas", "en": "On forced recaptures" },
+        { "pt": "Nos lances de abertura que você já conhece", "en": "On opening moves you already know" },
+        { "pt": "Nos momentos críticos: trocas, sacrifícios e mudanças de estrutura", "en": "At the critical moments: trades, sacrifices and changes of structure" }
+      ],
+      "answer": 2
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a regra contra o tilt desta lição?",
+        "en": "What is this lesson's rule against tilt?"
+      },
+      "options": [
+        { "pt": "Jogar até recuperar os pontos perdidos", "en": "Play until you win back the lost points" },
+        { "pt": "Parar depois de duas derrotas seguidas", "en": "Stop after two losses in a row" },
+        { "pt": "Jogar mais rápido depois de cada derrota", "en": "Play faster after each loss" }
+      ],
+      "answer": 1
+    }
+  ]
+}

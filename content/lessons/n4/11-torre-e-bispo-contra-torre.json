@@ -1,0 +1,280 @@
+{
+  "id": "n4-11-torre-e-bispo-contra-torre",
+  "level": 4,
+  "order": 11,
+  "title": { "pt": "Torre e bispo contra torre", "en": "Rook and bishop against rook" },
+  "summary": {
+    "pt": "Em geral é empate, mas só para quem conhece as defesas: Cochrane e a segunda fileira. E a posição de Philidor, que você precisa evitar.",
+    "en": "Usually a draw, but only if you know the defences: Cochrane and the second rank. And the Philidor position, which you must avoid."
+  },
+  "minutes": 18,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Torre e bispo contra torre é empate teórico na grande maioria das posições. Na prática, muita gente forte perde esse final, porque a defesa exige lances únicos durante dezenas de lances. Você precisa de três coisas: reconhecer a posição perdida de Philidor para não entrar nela, e dominar as duas defesas confiáveis, a de Cochrane e a da segunda fileira. A regra dos 50 lances joga a seu favor.",
+        "en": "Rook and bishop against rook is a theoretical draw in the great majority of positions. In practice many strong players lose it, because the defence demands only-moves for dozens of moves. You need three things: to recognise the lost Philidor position so as not to enter it, and to master the two reliable defences, Cochrane and the second rank. The 50-move rule is on your side."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "3k4/8/3K4/3B4/8/8/4r3/5R2 w - - 0 1",
+      "arrows": ["f1f8", "f8f7"],
+      "squares": ["d8", "d6", "d5"],
+      "text": {
+        "pt": "A posição de Philidor: rei defensor na borda, rei atacante em oposição, e o bispo ao lado do rei, tapando os xeques. Aqui as brancas ganham à força, com qualquer um dos lados a jogar. O método começa com xeque em f8 e, depois de a torre cobrir em e8, a torre branca desce a f7 e domina a sétima com ameaças de mate. O ganho é longo, mas forçado. Guarde a imagem: é para lá que você não pode deixar seu rei ir.",
+        "en": "The Philidor position: defending king on the edge, attacking king in opposition, and the bishop next to its king, shielding it from checks. Here White wins by force, whoever is to move. The method starts with a check on f8 and, after the rook blocks on e8, the white rook drops to f7 and rules the seventh with mate threats. The win is long, but forced. Keep the picture: that is where you must not let your king go."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3k4/8/3K4/3B4/8/8/4r3/5R2 w - - 0 1",
+      "text": {
+        "pt": "O que torna a posição de Philidor perdida para o defensor?",
+        "en": "What makes the Philidor position lost for the defender?"
+      },
+      "options": [
+        { "pt": "O bispo ser de casas claras", "en": "The bishop being light-squared" },
+        { "pt": "A torre defensora estar longe do rei", "en": "The defending rook being far from its king" },
+        { "pt": "Rei na borda, rei atacante em oposição e o bispo cobrindo os xeques", "en": "King on the edge, attacking king in opposition and the bishop blocking the checks" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Os três fatores juntos. A cor do bispo não importa. Por isso as duas defesas boas fazem a mesma coisa de formas diferentes: impedem que rei e bispo atacantes se arrumem diante do seu rei.",
+        "en": "The three factors together. The bishop's colour does not matter. That is why the two good defences do the same thing in different ways: they stop the attacking king and bishop from settling in front of your king."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "3k4/7R/8/3K4/3B4/8/8/3r4 w - - 0 1",
+      "arrows": ["d1d4"],
+      "text": {
+        "pt": "Defesa de Cochrane. A torre defensora crava o bispo contra o rei, de longe, numa coluna central. Enquanto durar a cravada, o rei branco não pode avançar. Para se soltar, ele tem de sair da coluna para um dos lados. Aí vem a regra: o seu rei vai para o lado oposto ao do rei atacante. Assim os dois reis nunca ficam frente a frente, e a posição de Philidor não se forma.",
+        "en": "The Cochrane defence. The defending rook pins the bishop to the king, from a distance, on a central file. While the pin lasts, the white king cannot advance. To break free, it must step off the file to one side. Then comes the rule: your king goes to the side opposite to the attacking king. That way the kings never face each other, and the Philidor position cannot arise."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3k4/7R/8/4K3/3B4/8/8/3r4 b - - 0 1",
+      "arrows": ["d5e5"],
+      "text": {
+        "pt": "O rei branco saiu da cravada para e5. Você joga de pretas. O que fazer?",
+        "en": "The white king has stepped out of the pin to e5. You are Black. What do you play?"
+      },
+      "options": [
+        { "pt": "Rei para c8, o lado oposto ao do rei branco", "en": "King to c8, the side opposite to the white king" },
+        { "pt": "Rei para e8, para ficar de frente para o rei branco", "en": "King to e8, to face the white king" },
+        { "pt": "Capturar o bispo em d4 com a torre", "en": "Take the bishop on d4 with the rook" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A tabela de finais confirma: com o rei em c8 é empate, com o rei em e8 as brancas ganham, porque o rei entra em e6 e arma Philidor. O bispo está defendido pelo rei, então a captura só entrega a torre.",
+        "en": "The endgame tablebase confirms it: with the king on c8 it is a draw, with the king on e8 White wins, because the king enters e6 and sets up Philidor. The bishop is defended by the king, so the capture just gives away the rook."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "5k2/8/5BK1/4R3/1r6/8/8/8 b - - 0 1",
+      "solutions": ["Rb6"],
+      "text": {
+        "pt": "O rei preto está numa rede de mate na borda. Só um lance empata.",
+        "en": "The black king is in a mating net on the edge. Only one move draws."
+      },
+      "hint": {
+        "pt": "A ideia de Cochrane também funciona numa fileira: crave o bispo.",
+        "en": "The Cochrane idea also works along a rank: pin the bishop."
+      },
+      "explain": {
+        "pt": "A torre crava o bispo contra o rei pela sexta fileira e ganha o tempo de que precisava. Se a torre branca vai a d5 para dar mate em d8, [Re6] prepara a cobertura em e8. Todos os outros lances perdem. A cravada é a arma do defensor neste final.",
+        "en": "The rook pins the bishop to the king along the sixth rank and gains the tempo it needed. If the white rook goes to d5 to mate on d8, [Re6] prepares to block on e8. Every other move loses. The pin is the defender's weapon in this ending."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/3rk3/8/3BK3/8/8/8/7R w - - 0 1",
+      "arrows": ["h1h7"],
+      "squares": ["d7", "e7"],
+      "text": {
+        "pt": "Defesa da segunda fileira. Rei e torre ficam lado a lado na sua segunda fileira (para as pretas, a sétima). A torre cobre a fileira, e o rei só vai à última fileira por um instante, sempre colado na torre. A ideia central: se as torres forem trocadas, rei e bispo sozinhos não dão mate. Então toda vez que a torre atacante dá xeque ou crava a sua torre, você responde de modo a oferecer a troca.",
+        "en": "The second-rank defence. King and rook stay side by side on your second rank (for Black, the seventh). The rook covers the rank, and the king only steps to the back rank for a moment, always touching its rook. The central idea: if the rooks are traded, king and bishop alone cannot mate. So every time the attacking rook checks or pins your rook, you answer in a way that offers the trade."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/3rk2R/8/3BK3/8/8/8/8 b - - 0 1",
+      "solutions": ["Kd8"],
+      "text": {
+        "pt": "Xeque na sétima. Só uma casa do rei empata.",
+        "en": "Check on the seventh. Only one king square draws."
+      },
+      "hint": {
+        "pt": "O rei precisa continuar defendendo a torre de d7.",
+        "en": "The king must keep defending the rook on d7."
+      },
+      "wrong": {
+        "Ke8": {
+          "pt": "A torre de d7 ficou sem defesa e cravada contra o rei: [Bc6] ganha.",
+          "en": "The rook on d7 is undefended and pinned to the king: [Bc6] wins."
+        },
+        "Kf8": {
+          "pt": "A torre de d7 ficou sem defesa: [Rxd7] ganha na hora.",
+          "en": "The rook on d7 is left undefended: [Rxd7] wins at once."
+        }
+      },
+      "explain": {
+        "pt": "Em d8 o rei defende a torre. Se as brancas trocam em d7, sobra rei e bispo contra rei: empate. Se a torre branca se afasta, o rei volta para a sétima.",
+        "en": "On d8 the king defends the rook. If White trades on d7, only king and bishop against king remain: draw. If the white rook retreats, the king returns to the seventh."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/2k3R1/3r4/2B1K3/8/8/8/8 b - - 0 1",
+      "solutions": ["Rd7"],
+      "text": {
+        "pt": "Xeque em g7, e a sua torre está atacada pelo bispo e pelo rei. Só um lance empata.",
+        "en": "Check on g7, and your rook is attacked by the bishop and the king. Only one move draws."
+      },
+      "hint": {
+        "pt": "A torre volta para a segunda fileira e resolve os dois problemas.",
+        "en": "The rook returns to the second rank and solves both problems."
+      },
+      "explain": {
+        "pt": "A torre cobre o xeque na sétima, defendida pelo rei. Depois de [Rxd7+] e [Kxd7] é empate. Qualquer lance de rei perdia a torre.",
+        "en": "The rook blocks the check on the seventh, defended by the king. After [Rxd7+] and [Kxd7] it is a draw. Any king move lost the rook."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O final acabou de surgir. Seu rei está no centro e a sua torre consegue cravar o bispo de longe. Qual defesa escolher?",
+        "en": "The ending has just arisen. Your king is in the centre and your rook can pin the bishop from a distance. Which defence do you choose?"
+      },
+      "options": [
+        { "pt": "Recuar logo o rei para a última fileira, de frente para o rei atacante", "en": "Retreat the king to the back rank at once, facing the attacking king" },
+        { "pt": "Cochrane: cravar o bispo e levar o rei para o lado oposto ao do rei atacante", "en": "Cochrane: pin the bishop and take the king to the side opposite the attacking king" },
+        { "pt": "Dar xeques sem parar com a torre, de qualquer casa", "en": "Check non-stop with the rook, from any square" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Com a cravada disponível, Cochrane é a defesa mais simples. Se o seu rei já foi empurrado para perto da borda e a cravada não existe, arme a segunda fileira: rei e torre lado a lado. O que nunca se faz é esperar na última fileira diante do rei atacante.",
+        "en": "With the pin available, Cochrane is the simplest defence. If your king has already been pushed near the edge and there is no pin, set up the second rank: king and rook side by side. What you never do is wait on the back rank facing the attacking king."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Lado prático. Assim que o final surgir, anote na planilha o número do lance: a contagem dos 50 lances começa na última captura ou lance de peão, e é você quem tem de reclamar o empate. Mantenha a torre longe do rei atacante, para ter xeques e cravadas. E não confie em lances naturais: neste final, o lance que parece sólido costuma ser o que perde.",
+        "en": "The practical side. As soon as the ending arises, note the move number on your scoresheet: the 50-move count starts at the last capture or pawn move, and you are the one who must claim the draw. Keep the rook far from the attacking king, to have checks and pins. And do not trust natural moves: in this ending, the move that looks solid is often the losing one."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "3k4/7R/8/2K5/3B4/8/8/3r4 b - - 0 1",
+      "goal": "draw",
+      "maxMoves": 25,
+      "text": {
+        "pt": "Defesa de Cochrane contra o computador. O rei branco acaba de sair da cravada para c5. Leve o rei para o lado oposto, mantenha a torre longe e volte a cravar o bispo sempre que puder. Segure 25 lances.",
+        "en": "The Cochrane defence against the computer. The white king has just left the pin for c5. Take your king to the opposite side, keep the rook far away and pin the bishop again whenever you can. Hold for 25 moves."
+      },
+      "explain": {
+        "pt": "É assim que se defende: rei longe do rei atacante, torre ativa, e a troca de torres sempre bem-vinda. Numa partida, faltariam só mais 25 lances para o empate pela regra dos 50.",
+        "en": "That is how to defend: king far from the attacking king, rook active, and a rook trade always welcome. In a game, only 25 more moves would remain until the draw by the 50-move rule."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "fen": "4k3/8/4K3/4B3/8/8/3r4/2R5 w - - 0 1",
+      "text": {
+        "pt": "As brancas jogam. Qual é a avaliação correta desta posição?",
+        "en": "White is to move. What is the correct assessment of this position?"
+      },
+      "options": [
+        { "pt": "Empate, como quase todo final de torre e bispo contra torre", "en": "Draw, like almost every rook and bishop against rook ending" },
+        { "pt": "As brancas ganham: é a posição de Philidor", "en": "White wins: it is the Philidor position" },
+        { "pt": "Empate, porque a torre preta dá xeque perpétuo", "en": "Draw, because the black rook gives perpetual check" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Rei na borda, reis em oposição, bispo cobrindo os xeques. O ganho começa com xeque na oitava e a torre branca na sétima.",
+        "en": "King on the edge, kings in opposition, bishop blocking the checks. The win starts with a check on the eighth and the white rook on the seventh."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4k3/R7/8/3K4/4B3/8/8/4r3 b - - 0 1",
+      "text": {
+        "pt": "Cochrane: o rei branco saiu da coluna e para d5. Você joga de pretas. O que fazer?",
+        "en": "Cochrane: the white king has left the e-file for d5. You are Black. What do you play?"
+      },
+      "options": [
+        { "pt": "Rei para d8", "en": "King to d8" },
+        { "pt": "Torre captura o bispo em e4", "en": "Rook takes the bishop on e4" },
+        { "pt": "Rei para f8", "en": "King to f8" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O rei vai para o lado oposto ao do rei atacante. Em d8 ele ficaria na frente do rei branco e a posição de Philidor chegaria.",
+        "en": "The king goes to the side opposite the attacking king. On d8 it would stand in front of the white king and the Philidor position would follow."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4k3/8/2K5/3B2r1/8/4R3/8/8 b - - 0 1",
+      "solutions": ["Kf8"],
+      "text": {
+        "pt": "Xeque na coluna e. Para que lado vai o rei?",
+        "en": "Check on the e-file. Which way does the king go?"
+      },
+      "explain": {
+        "pt": "Para longe do rei atacante. Em d8 o rei ficaria preso na borda diante do rei branco, e as brancas dariam mate em poucos lances.",
+        "en": "Away from the attacking king. On d8 the king would be stuck on the edge in front of the white king, and White would mate in a few moves."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/R2kr3/8/3KB3/8/8/8/8 b - - 0 1",
+      "solutions": ["Ke8"],
+      "text": {
+        "pt": "Defesa da segunda fileira. Xeque em a7: só uma casa do rei empata.",
+        "en": "The second-rank defence. Check on a7: only one king square draws."
+      },
+      "explain": {
+        "pt": "O rei continua colado na torre de e7. Se as brancas trocarem as torres, rei e bispo não dão mate.",
+        "en": "The king stays in touch with the rook on e7. If White trades rooks, king and bishop cannot mate."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "2k5/8/1KB5/3R4/6r1/8/8/8 b - - 0 1",
+      "solutions": ["Rg6"],
+      "text": {
+        "pt": "O rei preto está numa rede de mate na borda. Só um lance empata.",
+        "en": "The black king is in a mating net on the edge. Only one move draws."
+      },
+      "explain": {
+        "pt": "A cravada na sexta fileira. Com o bispo imóvel, a torre preta ganha o tempo para cobrir os xeques na oitava.",
+        "en": "The pin along the sixth rank. With the bishop frozen, the black rook gains the time to block the checks on the eighth."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Na defesa da segunda fileira, a torre atacante captura a sua torre com xeque e o seu rei recaptura. O que sobra?",
+        "en": "In the second-rank defence, the attacking rook takes your rook with check and your king recaptures. What is left?"
+      },
+      "options": [
+        { "pt": "Rei e bispo contra rei: empate imediato", "en": "King and bishop against king: an immediate draw" },
+        { "pt": "Um final perdido: o bispo e o rei dão mate no canto", "en": "A lost ending: bishop and king mate in the corner" },
+        { "pt": "Um final que ainda exige 50 lances de defesa", "en": "An ending that still needs 50 moves of defence" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Rei e bispo não têm material para dar mate. Por isso o defensor oferece a troca de torres sempre que pode.",
+        "en": "King and bishop have no mating material. That is why the defender offers the rook trade whenever possible."
+      }
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "id": "n2-25-peao-passado-afastado",
+  "level": 2,
+  "order": 25,
+  "title": {
+    "pt": "O peão passado afastado",
+    "en": "The outside passed pawn"
+  },
+  "summary": {
+    "pt": "Um peão livre longe dos outros é uma isca: o rei dele vai buscá-lo, e o seu come o resto.",
+    "en": "A free pawn far from the others is a decoy: their king goes after it, and yours eats the rest."
+  },
+  "minutes": 9,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/5ppp/3k4/8/P2K4/8/5PPP/8",
+      "arrows": [
+        "a4a5",
+        "d4e5"
+      ],
+      "text": {
+        "pt": "Os peões da ala do rei estão iguais, mas as brancas têm um peão a mais lá longe, na coluna a. O rei preto é obrigado a ir buscá-lo. Enquanto ele caminha, o rei branco entra na ala do rei e captura tudo. Você entrega o peão de propósito.",
+        "en": "The kingside pawns are even, but White has an extra pawn far away on the a-file. The black king is forced to go after it. While it walks, the white king enters the kingside and takes everything. You give the pawn away on purpose."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/1p1k4/6p1/P3K1P1/8/8 b - - 6 51",
+      "moves": [
+        "Kc4",
+        "Kf4",
+        "Kb3",
+        "Kxg4",
+        "Kxa3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Cada rei vai comer um peão. Quem sai ganhando?",
+        "en": "You play Black. Each king will eat a pawn. Who comes out ahead?"
+      },
+      "explain": {
+        "pt": "O seu peão de b5 está mais perto de virar dama, e o rei já está ao lado para escoltá-lo.",
+        "en": "Your b5 pawn is closer to becoming a queen, and the king is right there to escort it."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p1k5/8/1P5p/P7/6K1/8/8 b - - 3 48",
+      "moves": [
+        "Kb6",
+        "Kh4",
+        "Ka5",
+        "Kxh5",
+        "Kxa4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O seu peão h é a isca. Deixe o rei branco ir buscá-lo.",
+        "en": "You play Black. Your h-pawn is the decoy. Let the white king go and get it."
+      },
+      "explain": {
+        "pt": "O rei branco gastou os lances na borda, e o seu comeu a ala da dama.",
+        "en": "The white king spent its moves on the edge, and yours ate the queenside."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/3k4/1p6/p2K4/3P4/1P6/8/8 w - - 1 49",
+      "moves": [
+        "Kc4",
+        "Kc6",
+        "d5+",
+        "Kd7",
+        "Kb5"
+      ],
+      "text": {
+        "pt": "Aqui a isca é o peão d. Force o rei preto a escolher um lado.",
+        "en": "Here the decoy is the d-pawn. Force the black king to choose a side."
+      },
+      "explain": {
+        "pt": "O rei preto precisa vigiar o peão passado e larga os peões da ala da dama.",
+        "en": "The black king has to watch the passed pawn and lets go of the queenside pawns."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Num final de peões, qual peão passado é mais valioso?",
+        "en": "In a pawn ending, which passed pawn is more valuable?"
+      },
+      "options": [
+        {
+          "pt": "O que está perto dos outros peões",
+          "en": "The one near the other pawns"
+        },
+        {
+          "pt": "O que está mais longe dos outros peões",
+          "en": "The one farthest from the other pawns"
+        },
+        {
+          "pt": "O que está na coluna do rei",
+          "en": "The one on the king's file"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Quanto mais longe, mais o rei adversário se afasta do que importa.",
+        "en": "The farther away it is, the farther the enemy king gets from what matters."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/5ppp/3k4/8/P2K4/8/5PPP/8 w - - 0 1",
+      "goal": "promote",
+      "maxMoves": 40,
+      "text": {
+        "pt": "Ganhe do motor: use o peão a como isca, coma os peões da ala do rei e promova um dos seus.",
+        "en": "Beat the engine: use the a-pawn as a decoy, eat the kingside pawns and promote one of yours."
+      },
+      "explain": {
+        "pt": "Avance a isca só até ela prender o rei preto. Depois, corra para o outro lado.",
+        "en": "Push the decoy only until it ties down the black king. Then run to the other side."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/8/1p1k4/6p1/P3K1P1/8/8 b - - 6 51",
+      "moves": [
+        "Kc4",
+        "Kf4",
+        "Kb3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Qual lado o seu rei deve escolher?",
+        "en": "You play Black. Which side should your king choose?"
+      },
+      "explain": {
+        "pt": "Vá buscar o peão que abre caminho para o seu.",
+        "en": "Go for the pawn that clears the way for yours."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/p7/4pK2/6P1/8/8/7P/8 b - - 2 43",
+      "moves": [
+        "a5",
+        "g6",
+        "a4",
+        "g7+",
+        "Kg8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está longe do seu peão a.",
+        "en": "You play Black. The white king is far from your a-pawn."
+      },
+      "explain": {
+        "pt": "Os peões brancos ficam parados pelo seu rei, e o peão a corre sozinho.",
+        "en": "Your king stops the white pawns, and the a-pawn runs alone."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1K3p2/5P2/P7/6p1/8/5k2/8 w - - 1 48",
+      "moves": [
+        "a6",
+        "g3",
+        "a7",
+        "g2",
+        "a8=Q"
+      ],
+      "text": {
+        "pt": "Corrida de peões. Conte antes de jogar.",
+        "en": "A pawn race. Count before playing."
+      },
+      "explain": {
+        "pt": "Você promove um lance antes, e a dama nova ainda vigia a grande diagonal.",
+        "en": "You promote one move earlier, and the new queen also watches the long diagonal."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/5ppp/3k4/8/P2K4/8/5PPP/8 w - - 0 1",
+      "text": {
+        "pt": "O rei preto vai capturar o peão a. Para onde vai o rei branco?",
+        "en": "The black king goes to capture the a-pawn. Where does the white king go?"
+      },
+      "options": [
+        {
+          "pt": "Defender o peão a",
+          "en": "To defend the a-pawn"
+        },
+        {
+          "pt": "Para e5 e f6, em direção aos peões",
+          "en": "To e5 and f6, toward the pawns"
+        },
+        {
+          "pt": "Fica em d4",
+          "en": "It stays on d4"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O peão a já cumpriu a função quando tirou o rei preto do centro.",
+        "en": "The a-pawn did its job when it pulled the black king away from the center."
+      }
+    }
+  ]
+}

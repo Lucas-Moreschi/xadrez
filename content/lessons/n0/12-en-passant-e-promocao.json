@@ -1,0 +1,277 @@
+{
+  "id": "n0-12-en-passant-e-promocao",
+  "level": 0,
+  "order": 12,
+  "title": { "pt": "En passant e promoção", "en": "En passant and promotion" },
+  "summary": {
+    "pt": "Os dois lances especiais do peão: a captura de passagem e a troca por outra peça ao chegar na última fileira.",
+    "en": "The pawn's two special moves: capturing in passing, and turning into another piece on the last rank."
+  },
+  "minutes": 9,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
+      "arrows": ["d7d5", "e5d6"],
+      "squares": ["d5"],
+      "text": {
+        "pt": "En passant quer dizer \"de passagem\" em francês. É uma captura especial de peão. O peão preto acabou de andar duas casas, de d7 para d5, e parou ao lado do seu peão de e5. Você pode capturá-lo como se ele tivesse andado só uma casa: o seu peão vai para d6, na diagonal, e o peão de d5 sai do tabuleiro.",
+        "en": "En passant means \"in passing\" in French. It is a special pawn capture. The black pawn has just moved two squares, from d7 to d5, and stopped next to your pawn on e5. You may capture it as if it had moved only one square: your pawn goes to d6, diagonally, and the pawn on d5 leaves the board."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2",
+      "solutions": ["exd6"],
+      "verify": "none",
+      "text": {
+        "pt": "O peão preto acabou de ir de d7 para d5. Capture en passant: leve o seu peão de e5 para d6.",
+        "en": "The black pawn has just gone from d7 to d5. Capture en passant: take your pawn from e5 to d6."
+      },
+      "hint": {
+        "pt": "O seu peão não vai para a casa do peão preto. Ele vai para a casa vazia atrás dele, d6.",
+        "en": "Your pawn does not go to the black pawn's square. It goes to the empty square behind it, d6."
+      },
+      "explain": {
+        "pt": "É a única captura do xadrez em que a peça capturada não está na casa para onde você vai. Na escrita fica [exd6], como qualquer captura de peão.",
+        "en": "It is the only capture in chess where the captured piece is not on the square you move to. It is written [exd6], like any pawn capture."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - - 0 5",
+      "text": {
+        "pt": "A regra tem três exigências. Só peão captura peão desse jeito. O peão adversário precisa ter acabado de andar duas casas de uma vez e parado ao lado do seu. E você precisa capturar imediatamente, no lance seguinte. Se jogar outra coisa, o direito acaba e não volta.",
+        "en": "The rule has three requirements. Only a pawn captures a pawn this way. The enemy pawn must have just moved two squares at once and stopped next to yours. And you must capture immediately, on the very next move. If you play something else, the right is gone and does not come back."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - - 0 5",
+      "text": {
+        "pt": "O peão preto andou de d7 para d5 há três lances. Desde então os dois reis se mexeram. As brancas ainda podem capturar en passant?",
+        "en": "The black pawn went from d7 to d5 three moves ago. Since then both kings have moved. Can White still capture en passant?"
+      },
+      "options": [
+        { "pt": "Não, só valia no lance logo depois do avanço", "en": "No, it was only allowed on the move right after the advance" },
+        { "pt": "Sim, os peões continuam lado a lado", "en": "Yes, the pawns are still side by side" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "En passant é agora ou nunca. Passou um lance, o peão de d5 está seguro contra essa captura.",
+        "en": "En passant is now or never. One move later, the d5 pawn is safe from this capture."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "4k3/8/8/8/4Pp2/8/8/4K3 b - e3 0 1",
+      "solutions": ["fxe3"],
+      "verify": "none",
+      "text": {
+        "pt": "Agora você joga com as pretas. O peão branco acabou de ir de e2 para e4, ao lado do seu peão de f4. Capture en passant.",
+        "en": "Now you are Black. The white pawn has just gone from e2 to e4, next to your pawn on f4. Capture en passant."
+      },
+      "hint": {
+        "pt": "O seu peão desce na diagonal para e3, a casa que o peão branco pulou.",
+        "en": "Your pawn goes down diagonally to e3, the square the white pawn jumped over."
+      },
+      "explain": {
+        "pt": "O peão preto parou em e3 e o peão branco de e4 saiu do tabuleiro.",
+        "en": "The black pawn landed on e3 and the white pawn on e4 left the board."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/4P3/8/8/8/k7/8/4K3 w - - 0 1",
+      "arrows": ["e7e8"],
+      "text": {
+        "pt": "Promoção: quando um peão chega à última fileira, ele é trocado na hora por uma dama, uma torre, um bispo ou um cavalo. Você escolhe. Ele não pode continuar peão nem virar rei. Quase sempre a escolha é a dama, a peça mais forte. Na escrita fica [e8=Q]: o peão chegou em e8 e virou dama.",
+        "en": "Promotion: when a pawn reaches the last rank, it is replaced on the spot by a queen, a rook, a bishop or a knight. You choose. It cannot stay a pawn or become a king. The choice is almost always the queen, the strongest piece. It is written [e8=Q]: the pawn reached e8 and became a queen."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/4P3/8/8/8/k7/8/4K3 w - - 0 1",
+      "solutions": ["e8=Q"],
+      "verify": "none",
+      "text": {
+        "pt": "Leve o peão até e8 e escolha a dama.",
+        "en": "Take the pawn to e8 and choose the queen."
+      },
+      "explain": {
+        "pt": "Um peão que valia pouco virou a peça mais forte do tabuleiro. Por isso um peão perto da última fileira é tão perigoso.",
+        "en": "A pawn that was worth little became the strongest piece on the board. That is why a pawn close to the last rank is so dangerous."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3r2k1/4P3/8/8/8/8/8/4K3 w - - 0 1",
+      "solutions": ["exd8=Q+"],
+      "text": {
+        "pt": "O peão também pode promover capturando. Encontre o melhor lance.",
+        "en": "A pawn can also promote by capturing. Find the best move."
+      },
+      "hint": {
+        "pt": "O peão captura na diagonal. Em d8 há uma torre.",
+        "en": "A pawn captures diagonally. There is a rook on d8."
+      },
+      "wrong": {
+        "e8=Q+": {
+          "pt": "A torre de d8 captura a dama nova. Capture a torre com o peão.",
+          "en": "The rook on d8 captures the new queen. Capture the rook with the pawn."
+        }
+      },
+      "explain": {
+        "pt": "Você ganhou uma torre e uma dama no mesmo lance, e ainda deu xeque.",
+        "en": "You won a rook and got a queen in the same move, with check too."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "7b/5Ppk/8/6K1/2B5/8/8/8 w - - 0 1",
+      "arrows": ["f7f8"],
+      "squares": ["h7"],
+      "text": {
+        "pt": "Às vezes a dama não é a melhor escolha. Promover a uma peça menor chama-se subpromoção. O caso mais comum é o cavalo, porque ele ataca casas que a dama não alcança. Aqui uma dama em f8 não dá xeque no rei de h7. Um cavalo em f8 dá.",
+        "en": "Sometimes the queen is not the best choice. Promoting to a lesser piece is called underpromotion. The usual case is the knight, because it attacks squares a queen cannot reach. Here a queen on f8 does not check the king on h7. A knight on f8 does."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "7b/5Ppk/8/6K1/2B5/8/8/8 w - - 0 1",
+      "solutions": ["f8=N#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Promova o peão e dê mate em um lance. Escolha a peça certa.",
+        "en": "Promote the pawn and checkmate in one move. Choose the right piece."
+      },
+      "hint": {
+        "pt": "Só uma peça dá xeque em h7 a partir de f8.",
+        "en": "Only one piece gives check to h7 from f8."
+      },
+      "wrong": {
+        "f8=Q": {
+          "pt": "A dama em f8 não ataca o rei de h7. Qual peça ataca h7 a partir de f8?",
+          "en": "A queen on f8 does not attack the king on h7. Which piece attacks h7 from f8?"
+        }
+      },
+      "explain": {
+        "pt": "Mate. O cavalo dá xeque e tira g6. O seu rei tira h6, o bispo de c4 tira g8, e as peças pretas ocupam g7 e h8.",
+        "en": "Checkmate. The knight checks and takes away g6. Your king takes away h6, the bishop on c4 takes away g8, and Black's own pieces fill g7 and h8."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você ainda tem a sua dama e um peão seu chega à última fileira. Pode promover a uma segunda dama?",
+        "en": "You still have your queen and one of your pawns reaches the last rank. Can you promote to a second queen?"
+      },
+      "options": [
+        { "pt": "Não, só se a primeira dama já foi capturada", "en": "No, only if the first queen has been captured" },
+        { "pt": "Sim, a promoção não depende das peças que você tem", "en": "Yes, promotion does not depend on the pieces you have" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Você pode ter duas, três ou mais damas. A escolha é livre a cada peão que chega.",
+        "en": "You can have two, three or more queens. The choice is free for every pawn that arrives."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "4k3/8/8/pP6/8/8/8/4K3 w - a6 0 2",
+      "solutions": ["bxa6"],
+      "text": {
+        "pt": "O peão preto acabou de ir de a7 para a5. Encontre o melhor lance.",
+        "en": "The black pawn has just gone from a7 to a5. Find the best move."
+      },
+      "explain": {
+        "pt": "Captura en passant. O peão para em a6 e ninguém o alcança antes da promoção.",
+        "en": "An en passant capture. The pawn lands on a6 and nobody catches it before it promotes."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "4k3/8/8/5Pp1/8/8/8/4K3 w - - 0 3",
+      "text": {
+        "pt": "O peão preto acabou de ir de g6 para g5, uma casa só. As brancas podem capturá-lo en passant?",
+        "en": "The black pawn has just gone from g6 to g5, a single square. Can White capture it en passant?"
+      },
+      "options": [
+        { "pt": "Sim, ele parou ao lado do peão branco", "en": "Yes, it stopped next to the white pawn" },
+        { "pt": "Não, só vale depois de um avanço de duas casas", "en": "No, it only works after a two-square advance" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "move",
+      "fen": "4k3/8/8/8/2pP4/8/8/4K3 b - d3 0 1",
+      "solutions": ["cxd3"],
+      "verify": "none",
+      "text": {
+        "pt": "Você joga com as pretas. O peão branco acabou de ir de d2 para d4. Capture en passant.",
+        "en": "You are Black. The white pawn has just gone from d2 to d4. Capture en passant."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "4k3/8/8/1pP5/8/8/8/4K3 w - b6 0 2",
+      "answer": ["b6"],
+      "text": {
+        "pt": "O peão preto acabou de ir de b7 para b5. Toque na casa onde o peão branco para se capturar en passant.",
+        "en": "The black pawn has just gone from b7 to b5. Tap the square where the white pawn lands if it captures en passant."
+      },
+      "explain": {
+        "pt": "Ele para em b6, a casa que o peão preto pulou.",
+        "en": "It lands on b6, the square the black pawn jumped over."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/kPK5/p7/8/8/8/8/8 w - - 0 1",
+      "solutions": ["b8=Q#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Promova o peão e dê mate em um lance.",
+        "en": "Promote the pawn and checkmate in one move."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/2q1P1k1/8/8/8/8/P5PP/7K w - - 0 1",
+      "solutions": ["e8=N+"],
+      "text": {
+        "pt": "As pretas têm uma dama. Promova o peão à peça certa.",
+        "en": "Black has a queen. Promote the pawn to the right piece."
+      },
+      "hint": {
+        "pt": "Procure a peça que, em e8, ataca o rei e a dama ao mesmo tempo.",
+        "en": "Look for the piece that, on e8, attacks the king and the queen at the same time."
+      },
+      "explain": {
+        "pt": "O cavalo em e8 dá xeque e ataca a dama de c7. O rei precisa sair e você captura a dama.",
+        "en": "The knight on e8 gives check and attacks the queen on c7. The king must move and you capture the queen."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Um peão seu chegou à última fileira. O que NÃO é permitido?",
+        "en": "One of your pawns has reached the last rank. What is NOT allowed?"
+      },
+      "options": [
+        { "pt": "Trocar por um cavalo", "en": "Turning it into a knight" },
+        { "pt": "Trocar por uma dama, mesmo já tendo uma", "en": "Turning it into a queen when you already have one" },
+        { "pt": "Deixar como peão", "en": "Leaving it as a pawn" },
+        { "pt": "Trocar por uma torre", "en": "Turning it into a rook" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "A promoção é obrigatória. O peão vira dama, torre, bispo ou cavalo.",
+        "en": "Promotion is compulsory. The pawn becomes a queen, rook, bishop or knight."
+      }
+    }
+  ]
+}

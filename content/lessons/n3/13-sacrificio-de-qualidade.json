@@ -1,0 +1,280 @@
+{
+  "id": "n3-13-sacrificio-de-qualidade",
+  "level": 3,
+  "order": 13,
+  "title": { "pt": "O sacrifício de qualidade", "en": "The exchange sacrifice" },
+  "summary": {
+    "pt": "Dar a torre por uma peça menor em troca de compensação duradoura: estrutura arruinada, cavalo em posto avançado, par de bispos ou a queda do defensor principal.",
+    "en": "Giving a rook for a minor piece in return for lasting compensation: a ruined structure, an outpost knight, the bishop pair or the fall of the key defender."
+  },
+  "minutes": 15,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "A qualidade é a diferença entre a torre (5) e o bispo ou cavalo (3). Sacrificar a qualidade é dar a torre por uma peça menor de propósito. A conta fecha porque a torre só vale 5 com colunas abertas. Numa posição em que as torres adversárias não têm por onde entrar, uma peça menor bem colocada joga tanto quanto uma torre. O que você recebe em troca se chama compensação.",
+        "en": "The exchange is the difference between a rook (5) and a bishop or knight (3). Sacrificing the exchange means giving the rook for a minor piece on purpose. It adds up because a rook is only worth 5 with open files. In a position where the enemy rooks have no way in, a well-placed minor piece plays as well as a rook. What you get in return is called compensation."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "2rq1rk1/pp1bpp2/3p1npQ/4n2p/3NP2P/1BN2P2/PPP3P1/2KR3R b - - 0 14",
+      "arrows": ["c8c3", "b2c3"],
+      "squares": ["a2", "c2", "c3"],
+      "text": {
+        "pt": "O sacrifício mais famoso é o da Siciliana: a torre preta captura o cavalo em c3. Depois da recaptura com o peão b, os peões brancos da ala da dama ficam em a2, c2 e c3, isolados e dobrados, e são eles que deveriam proteger o rei. O ataque branco perde o cavalo que ia para d5, e as pretas ganham alvos para o resto da partida. Nesta posição da Dragão, é o melhor lance.",
+        "en": "The most famous sacrifice comes from the Sicilian: the black rook captures the knight on c3. After the b-pawn recaptures, White's queenside pawns stand on a2, c2 and c3, isolated and doubled, and they are the ones meant to shelter the king. White's attack loses the knight that was heading for d5, and Black gets targets for the rest of the game. In this Dragon position it is the best move."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "3q1rk1/pp1bppbp/3p2pB/8/2rNn1P1/2N1QP2/PPP5/2KR3R b - - 1 17",
+      "solutions": ["Rxc3"],
+      "text": {
+        "pt": "Outra posição da Dragão. Seu cavalo de e4 está atacado três vezes, e o bispo de h6 quer trocar o seu bispo de g7 para abrir caminho pela coluna h. Só um lance mantém as pretas no jogo.",
+        "en": "Another Dragon position. Your e4 knight is attacked three times, and the h6 bishop wants to trade off your g7 bishop to break through on the h-file. Only one move keeps Black in the game."
+      },
+      "hint": {
+        "pt": "A torre elimina a peça que ataca o cavalo de e4.",
+        "en": "The rook removes the piece attacking the e4 knight."
+      },
+      "wrong": {
+        "Rxd4": {
+          "pt": "Depois da recaptura com a torre, o cavalo de e4 continua atacado e você perde uma peça.",
+          "en": "After the rook recaptures, the e4 knight is still attacked and you lose a piece."
+        }
+      },
+      "explain": {
+        "pt": "A torre elimina o cavalo que atacava e4 e que depois iria a d5 para tirar o defensor do seu rei. De quebra, arruína os peões do rei branco. Depois da recaptura o seu cavalo volta a f6 e segura a ala do rei.",
+        "en": "The rook removes the knight that attacked e4 and would later go to d5 to knock out your king's defender. As a bonus it wrecks the white king's pawns. After the recapture your knight returns to f6 and holds the kingside."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3q1r2/pp1bppkp/3p1np1/8/3N2P1/2P1QP2/P1P5/2KR3R w - - 0 20",
+      "squares": ["a2", "c2", "c3"],
+      "text": {
+        "pt": "A mesma partida, três lances depois. As pretas têm um bispo por uma torre. Qual é a compensação delas?",
+        "en": "The same game, three moves later. Black has a bishop for a rook. What is Black's compensation?"
+      },
+      "options": [
+        { "pt": "Nenhuma: as brancas estão ganhas", "en": "None: White is winning" },
+        { "pt": "As torres pretas dominam as colunas abertas", "en": "Black's rooks dominate the open files" },
+        { "pt": "Dois peões a mais, e o rei branco exposto atrás de peões isolados e dobrados", "en": "Two extra pawns, and the white king exposed behind isolated and doubled pawns" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Conte os peões: sete contra cinco. Somando os peões fracos de a2, c2 e c3 e o rei branco sem abrigo, a posição é equilibrada, e é mais fácil jogar de pretas. Para julgar um sacrifício de qualidade, conte peões, alvos e segurança dos reis, não só as peças.",
+        "en": "Count the pawns: seven against five. Add the weak pawns on a2, c2 and c3 and the white king with no shelter, and the position is balanced, and easier to play as Black. To judge an exchange sacrifice, count pawns, targets and king safety, not just the pieces."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Segundo motivo: eliminar o defensor principal. Às vezes uma única peça menor segura a posição adversária: o cavalo que cobre uma casa de garfo, o bispo que defende o rei, a peça que protege outra. A torre que captura esse defensor vale mais que 5, porque o que cai em seguida paga a conta, muitas vezes com juros.",
+        "en": "Second reason: removing the key defender. Sometimes a single minor piece holds the opponent's position together: the knight covering a fork square, the bishop guarding the king, the piece protecting another. A rook that captures that defender is worth more than 5, because what falls next pays the bill, often with interest."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2rq1rk1/pp2bppp/3p1n2/8/3nP3/1BN3QP/PPP2PP1/R1B2RK1 b - - 4 12",
+      "moves": ["Rxc3", "bxc3", "Ne2+", "Kh2", "Nxg3"],
+      "text": {
+        "pt": "O cavalo de c3 é a única peça que defende a casa e2. Elimine o defensor e cobre a conta.",
+        "en": "The c3 knight is the only piece guarding e2. Remove the defender and collect."
+      },
+      "hint": {
+        "pt": "Depois da captura em c3, o cavalo de d4 dá xeque em e2 e ataca a dama.",
+        "en": "After the capture on c3, the d4 knight checks on e2 and attacks the queen."
+      },
+      "explain": {
+        "pt": "Uma torre por um cavalo e, dois lances depois, a dama branca. O sacrifício em c3 serve à estratégia e à tática: olhe sempre o que o cavalo de c3 está defendendo.",
+        "en": "A rook for a knight and, two moves later, the white queen. The sacrifice on c3 serves strategy and tactics alike: always look at what the c3 knight is defending."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3rr1k1/pp3p2/5q1p/2bNpbp1/2Pn4/3P1NP1/PP3PBP/R2Q1RK1 b - - 3 15",
+      "moves": ["Rxd5", "cxd5", "Bg4"],
+      "text": {
+        "pt": "O cavalo de d5 ataca a sua dama. Recuar a dama perde o momento. Elimine o cavalo e explore a pressão sobre f3.",
+        "en": "The d5 knight attacks your queen. Retreating the queen loses the moment. Remove the knight and exploit the pressure on f3."
+      },
+      "hint": {
+        "pt": "Depois de capturar em d5, crave o cavalo de f3 com o bispo.",
+        "en": "After capturing on d5, pin the f3 knight with the bishop."
+      },
+      "explain": {
+        "pt": "Sem o cavalo de d5, as brancas não têm como aliviar f3: o cavalo está cravado e atacado pela dama, pelo cavalo de d4 e pelo bispo. A peça volta com sobra.",
+        "en": "Without the d5 knight White has no way to relieve f3: the knight is pinned and attacked by the queen, the d4 knight and the bishop. The piece comes back with interest."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "r1b2rk1/ppq3p1/2nbp1Bp/3p3n/3P3B/5N2/PPQ1NPPP/R4RK1 b - - 1 15",
+      "arrows": ["f8f3", "g2f3", "d6h2"],
+      "text": {
+        "pt": "Terceiro motivo: destruir o abrigo do rei. Nesta linha principal da Francesa, a teoria manda capturar o cavalo de f3 com a torre. O peão g recaptura, o bispo captura em h2 com xeque e o cavalo entra em f4. As pretas ficam com um peão pela qualidade, o par de bispos e um rei branco sem peões na frente. Nenhuma peça é recuperada à força: a compensação é a posição.",
+        "en": "Third reason: destroying the king's shelter. In this main line of the French, theory tells Black to capture the f3 knight with the rook. The g-pawn recaptures, the bishop takes on h2 with check and the knight comes in on f4. Black has a pawn for the exchange, the bishop pair and a white king with no pawns in front of it. No piece is won back by force: the compensation is the position."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r1k1/1b1p1ppp/pq3n2/1p1PB3/1P3P2/6Q1/2P1B1PP/3RR2K b - - 6 22",
+      "moves": ["Rxe5", "fxe5", "Ne4"],
+      "text": {
+        "pt": "Quarto motivo: dar um posto avançado ao cavalo. O bispo de e5 domina o tabuleiro e, com a dama em g3, pressiona o seu cavalo e o ponto g7. Troque a torre por ele e instale o cavalo.",
+        "en": "Fourth reason: giving the knight an outpost. The e5 bishop dominates the board and, with the queen on g3, bears down on your knight and on g7. Trade the rook for it and install the knight."
+      },
+      "hint": {
+        "pt": "Depois da recaptura com o peão f, a casa e4 fica sem nenhum peão branco para expulsar o cavalo.",
+        "en": "After the f-pawn recaptures, no white pawn is left to chase a knight from e4."
+      },
+      "explain": {
+        "pt": "O cavalo em e4 ataca a dama e ameaça o garfo em f2, com o rei branco preso no canto pela dama preta em b6. Nenhum peão branco pode expulsá-lo. Um cavalo assim vale mais que a torre que você deu.",
+        "en": "The knight on e4 attacks the queen and threatens the fork on f2, with the white king boxed in the corner by the black queen on b6. No white pawn can drive it away. A knight like that is worth more than the rook you gave."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Quando não sacrificar: se as torres adversárias têm colunas abertas para invadir, se você não ganha nem peão nem alvo, ou se a posição simplifica para um final. No final as torres ficam mais fortes e a compensação costuma sumir. Por isso quem sacrificou a qualidade evita trocas, principalmente a da peça menor que justifica o sacrifício, e quem aceitou procura trocar e abrir linhas.",
+        "en": "When not to sacrifice: if the enemy rooks have open files to invade, if you gain neither a pawn nor a target, or if the position simplifies into an endgame. In the endgame rooks grow stronger and the compensation tends to vanish. So the side that gave the exchange avoids trades, above all of the minor piece that justifies the sacrifice, and the side that took it looks to trade and open lines."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual destes fatores NÃO compensa a qualidade?",
+        "en": "Which of these factors does NOT compensate for the exchange?"
+      },
+      "options": [
+        { "pt": "Um cavalo num posto avançado que nenhum peão pode expulsar", "en": "A knight on an outpost that no pawn can drive away" },
+        { "pt": "O par de bispos numa posição aberta, mais um peão", "en": "The bishop pair in an open position, plus a pawn" },
+        { "pt": "Colunas abertas para as torres do adversário", "en": "Open files for the opponent's rooks" },
+        { "pt": "Peões adversários isolados e dobrados na frente do rei", "en": "Enemy pawns isolated and doubled in front of their king" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Colunas abertas são exatamente o que faz a torre valer 5. O sacrifício funciona quando as torres do adversário ficam sem trabalho.",
+        "en": "Open files are exactly what makes a rook worth 5. The sacrifice works when the opponent's rooks are left with no work to do."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você deu a qualidade por um cavalo dominante em d5 e um peão. Seu adversário oferece trocar o bispo ruim dele por esse cavalo. E agora?",
+        "en": "You gave the exchange for a dominant knight on d5 and a pawn. Your opponent offers to trade their bad bishop for that knight. What now?"
+      },
+      "options": [
+        { "pt": "Evitar a troca se possível: o cavalo é a compensação", "en": "Avoid the trade if possible: the knight is the compensation" },
+        { "pt": "Trocar: menos peças, menos problemas", "en": "Trade: fewer pieces, fewer problems" },
+        { "pt": "Tanto faz", "en": "It makes no difference" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Sem o cavalo sobra torre contra peão, num final que favorece as torres. Mantenha a peça que justifica o sacrifício.",
+        "en": "Without the knight what remains is rook against pawn, in an endgame that favours the rooks. Keep the piece that justifies the sacrifice."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "2rq1rk1/pp2nppp/2b1p3/8/3Pn3/P2B4/3BNPPP/2RQ1RK1 w - - 0 16",
+      "moves": ["Rxc6", "bxc6", "Bxe4"],
+      "text": {
+        "pt": "O cavalo preto acaba de capturar em e4. Qual peça o defende? Elimine-a.",
+        "en": "The black knight has just captured on e4. Which piece defends it? Remove it."
+      },
+      "explain": {
+        "pt": "O bispo de c6 era o defensor. Torre por bispo e cavalo: duas peças menores valem mais que uma torre.",
+        "en": "The c6 bishop was the defender. A rook for a bishop and a knight: two minor pieces are worth more than a rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/4ppk1/3p2p1/2pPb3/2q1P1P1/1rN1B2Q/1P2RPK1/8 b - - 4 41",
+      "moves": ["Rxc3", "bxc3", "Qxe2"],
+      "text": {
+        "pt": "O cavalo de c3 defende uma peça. Qual? Jogue o sacrifício e cobre.",
+        "en": "The c3 knight defends a piece. Which one? Play the sacrifice and collect."
+      },
+      "explain": {
+        "pt": "O cavalo defendia a torre de e2. Antes de sacrificar em c3, veja sempre o que o cavalo protege.",
+        "en": "The knight was defending the e2 rook. Before sacrificing on c3, always look at what the knight protects."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2rr2k1/pQ4pp/1n2Pp2/3P1P2/bq2P3/2N5/PP1RB1PP/2K2R2 b - - 2 21",
+      "moves": ["Rxc3+", "bxc3", "Qxc3+", "Kb1", "Qxd2"],
+      "text": {
+        "pt": "O rei branco está no roque grande e o cavalo de c3 é o escudo dele. Sacrifique a qualidade.",
+        "en": "The white king is castled long and the c3 knight is its shield. Sacrifice the exchange."
+      },
+      "explain": {
+        "pt": "Sem o cavalo, a dama entra em c3 com xeque e a torre de d2 cai. O sacrifício em c3 contra o roque grande é um padrão para ter sempre em mente.",
+        "en": "Without the knight the queen comes into c3 with check and the d2 rook falls. The sacrifice on c3 against a queenside-castled king is a pattern to keep in mind at all times."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k1r/1b3p2/4p1p1/q1p3Pp/2nbP2P/1P1R1P1N/P1P2Q2/1KB5 w - - 4 27",
+      "moves": ["Rxd4", "cxd4", "Qxd4"],
+      "text": {
+        "pt": "O bispo de d4 é a melhor peça das pretas e ataca a sua dama. O que fazer com ele?",
+        "en": "The d4 bishop is Black's best piece and it attacks your queen. What do you do about it?"
+      },
+      "explain": {
+        "pt": "A torre elimina o bispo e a dama recaptura em d4 atacando a torre de h8 e o cavalo de c4 ao mesmo tempo.",
+        "en": "The rook removes the bishop and the queen recaptures on d4, hitting the h8 rook and the c4 knight at once."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b1rk2/p1p1b1pp/5p2/1p6/3P4/B1P2N2/P4PPP/R3R1K1 w - - 3 18",
+      "moves": ["Rxe7", "Rxe7", "Re1"],
+      "text": {
+        "pt": "O bispo de a3 olha para o rei preto através de e7. Use a torre para criar uma cravada que ganha material.",
+        "en": "The a3 bishop looks at the black king through e7. Use the rook to set up a pin that wins material."
+      },
+      "explain": {
+        "pt": "A torre que recapturou em e7 fica cravada pelo bispo e é atacada de novo. A qualidade volta e sobra uma peça.",
+        "en": "The rook that recaptured on e7 is pinned by the bishop and attacked again. The exchange comes back and a piece is left over."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3q1r2/pp1bppkp/3p1np1/8/3N2P1/2P1QP2/P1P5/2KR3R w - - 0 20",
+      "text": {
+        "pt": "As brancas têm a qualidade a mais nesta posição da Dragão. Qual é o plano certo para elas?",
+        "en": "White is the exchange up in this Dragon position. What is the right plan for White?"
+      },
+      "options": [
+        { "pt": "Manter as damas e atacar com os peões da ala da dama", "en": "Keep the queens on and attack with the queenside pawns" },
+        { "pt": "Trocar as damas e abrir colunas para as torres", "en": "Trade queens and open files for the rooks" },
+        { "pt": "Devolver a qualidade na primeira chance", "en": "Return the exchange at the first chance" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Quem tem a qualidade quer final e colunas abertas. Sem damas, o rei branco deixa de correr perigo e as torres começam a valer o que valem.",
+        "en": "The side that is the exchange up wants an endgame and open files. Without queens the white king is out of danger and the rooks start to be worth what they are worth."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que uma torre pode valer menos que um cavalo em certas posições?",
+        "en": "Why can a rook be worth less than a knight in certain positions?"
+      },
+      "options": [
+        { "pt": "Porque o cavalo pula peças", "en": "Because the knight jumps over pieces" },
+        { "pt": "Porque a torre precisa de colunas abertas, e numa posição fechada um cavalo em posto avançado faz mais", "en": "Because the rook needs open files, and in a closed position an outpost knight does more" },
+        { "pt": "Porque a tabela de valores está errada", "en": "Because the table of values is wrong" }
+      ],
+      "answer": 1
+    }
+  ]
+}

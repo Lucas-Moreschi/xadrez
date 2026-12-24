@@ -1,0 +1,202 @@
+{
+  "id": "n2-27-bispo-errado",
+  "level": 2,
+  "order": 27,
+  "title": {
+    "pt": "O bispo errado e o canto",
+    "en": "The wrong bishop and the corner"
+  },
+  "summary": {
+    "pt": "Bispo e peão a mais, e mesmo assim empate. Saiba quando isso acontece, para salvar ou para evitar.",
+    "en": "A bishop and a pawn up, and still a draw. Know when it happens, to save a game or to avoid it."
+  },
+  "minutes": 8,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "7k/8/8/7P/6K1/5B2/8/8",
+      "squares": [
+        "h8"
+      ],
+      "text": {
+        "pt": "O peão da coluna h promove em h8, que é casa escura. O bispo branco anda pelas claras. Ele nunca consegue tirar o rei preto do canto, e o peão não passa. É o bispo errado: peão de torre com bispo da cor contrária à da casa de promoção é empate se o rei defensor chega ao canto.",
+        "en": "The h-pawn promotes on h8, a dark square. The white bishop moves on light squares. It can never drive the black king out of the corner, and the pawn cannot get through. This is the wrong bishop: a rook pawn with a bishop that does not control the promotion square is a draw if the defending king reaches the corner."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "6k1/8/8/7P/6K1/5B2/8/8 b - - 0 1",
+      "goal": "draw",
+      "maxMoves": 12,
+      "text": {
+        "pt": "Você joga de pretas. Fique perto do canto h8 e segure o empate.",
+        "en": "You play Black. Stay near the h8 corner and hold the draw."
+      },
+      "explain": {
+        "pt": "Bastou alternar entre h8, g8, h7 e g7. As brancas só conseguem avançar ou afogar.",
+        "en": "Switching between h8, g8, h7 and g7 was enough. White can only push the pawn or stalemate you."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "7k/8/8/7P/6K1/4B3/8/8 w - - 0 1",
+      "text": {
+        "pt": "Aqui o bispo é de casas escuras. O que muda?",
+        "en": "Here the bishop is dark-squared. What changes?"
+      },
+      "options": [
+        {
+          "pt": "Nada, continua empate",
+          "en": "Nothing, still a draw"
+        },
+        {
+          "pt": "As brancas ganham, porque o bispo controla h8",
+          "en": "White wins, because the bishop controls h8"
+        },
+        {
+          "pt": "As pretas ganham",
+          "en": "Black wins"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O bispo expulsa o rei do canto, e o peão promove.",
+        "en": "The bishop drives the king out of the corner, and the pawn promotes."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "7k/8/8/7P/6K1/4B3/8/8 w - - 0 1",
+      "goal": "promote",
+      "maxMoves": 30,
+      "text": {
+        "pt": "Agora com o bispo certo. Promova o peão.",
+        "en": "Now with the right bishop. Promote the pawn."
+      },
+      "explain": {
+        "pt": "Aproxime o rei, tire h8 do rei preto com o bispo e avance sem afogar.",
+        "en": "Bring the king closer, take h8 away from the black king with the bishop and advance without stalemating."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está perdendo, com um bispo a menos, e o adversário tem só um peão na coluna a. Qual informação é decisiva?",
+        "en": "You are losing, a bishop down, and your opponent has only an a-pawn left. Which piece of information is decisive?"
+      },
+      "options": [
+        {
+          "pt": "A cor do bispo dele e se o seu rei chega a a8",
+          "en": "The color of their bishop and whether your king reaches a8"
+        },
+        {
+          "pt": "Quantos lances já foram jogados",
+          "en": "How many moves have been played"
+        },
+        {
+          "pt": "Se é a sua vez",
+          "en": "Whether it is your move"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "a8 é casa clara. Se o bispo dele for de casas escuras e você chegar ao canto, é empate.",
+        "en": "a8 is a light square. If their bishop is dark-squared and you reach the corner, it is a draw."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/8/P6P/8",
+      "answer": [
+        "a8",
+        "h8"
+      ],
+      "text": {
+        "pt": "Marque as casas de promoção dos dois peões brancos.",
+        "en": "Mark the promotion squares of the two white pawns."
+      },
+      "explain": {
+        "pt": "a8 é clara e h8 é escura. O bispo certo é o que controla a casa de promoção.",
+        "en": "a8 is light and h8 is dark. The right bishop is the one that controls the promotion square."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "k7/8/8/P7/1K6/4B3/8/8 w - - 0 1",
+      "text": {
+        "pt": "Peão na coluna a, bispo de casas escuras, rei preto no canto. Resultado?",
+        "en": "Pawn on the a-file, dark-squared bishop, black king in the corner. Result?"
+      },
+      "options": [
+        {
+          "pt": "Vitória das brancas",
+          "en": "White wins"
+        },
+        {
+          "pt": "Empate",
+          "en": "Draw"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "a8 é casa clara. O bispo de e3 não a controla.",
+        "en": "a8 is a light square. The bishop on e3 does not control it."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está ganhando com um bispo de casas claras e tem peões nas colunas g e h. O que evitar?",
+        "en": "You are winning with a light-squared bishop and have pawns on the g and h files. What should you avoid?"
+      },
+      "options": [
+        {
+          "pt": "Perder o peão g e ficar só com o peão h",
+          "en": "Losing the g-pawn and keeping only the h-pawn"
+        },
+        {
+          "pt": "Avançar o peão g",
+          "en": "Pushing the g-pawn"
+        },
+        {
+          "pt": "Trocar peças",
+          "en": "Trading pieces"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Só com o peão h, o bispo de casas claras é o errado.",
+        "en": "With only the h-pawn, the light-squared bishop is the wrong one."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Rei no canto certo contra bispo errado. O que o defensor precisa fazer?",
+        "en": "King in the right corner against the wrong bishop. What does the defender need to do?"
+      },
+      "options": [
+        {
+          "pt": "Atacar o bispo",
+          "en": "Attack the bishop"
+        },
+        {
+          "pt": "Ficar perto do canto e não sair dele",
+          "en": "Stay near the corner and not leave it"
+        },
+        {
+          "pt": "Capturar o peão a qualquer custo",
+          "en": "Capture the pawn at any cost"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Enquanto o rei puder voltar ao canto, não há como ganhar.",
+        "en": "As long as the king can return to the corner, there is no way to win."
+      }
+    }
+  ]
+}

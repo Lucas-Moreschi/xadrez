@@ -1,0 +1,220 @@
+{
+  "id": "n4-17-finais-de-bispo-precisos",
+  "level": 4,
+  "order": 17,
+  "title": {
+    "pt": "Finais de bispo: sacrifícios e corridas",
+    "en": "Bishop endings: sacrifices and races"
+  },
+  "summary": {
+    "pt": "O bispo vale um peão que promove. Aprenda quando entregá-lo, e como dominar o bispo adversário.",
+    "en": "The bishop is worth a pawn that promotes. Learn when to give it up, and how to dominate the enemy bishop."
+  },
+  "minutes": 14,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/3b4/1Pk5/4Kpp1/8/3B2P1/8/8",
+      "arrows": [
+        "d3b5",
+        "b6b8"
+      ],
+      "text": {
+        "pt": "Em finais de bispo, o golpe decisivo costuma ser um sacrifício para desviar o rei ou o bispo que segura o peão. O material deixa de importar quando ninguém alcança a casa de promoção.",
+        "en": "In bishop endings, the decisive blow is often a sacrifice to divert the king or the bishop holding the pawn. Material stops mattering when nobody can reach the promotion square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/3b4/1Pk5/4Kpp1/8/3B2P1/8/8 w - - 0 1",
+      "moves": [
+        "Bb5+",
+        "Kxb5",
+        "b7"
+      ],
+      "text": {
+        "pt": "Desvie o rei.",
+        "en": "Divert the king."
+      },
+      "explain": {
+        "pt": "O bispo preto anda pelas claras e não controla b8, que é escura.",
+        "en": "The black bishop moves on light squares and does not control b8, which is dark."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1p6/5B2/2b3P1/pk1p4/3K4/8/8 w - - 0 1",
+      "moves": [
+        "g6",
+        "Bf8",
+        "Be7+",
+        "Bxe7",
+        "g7"
+      ],
+      "text": {
+        "pt": "Agora desvie o bispo.",
+        "en": "Now divert the bishop."
+      },
+      "explain": {
+        "pt": "De e7 o bispo já não consegue parar o peão a tempo.",
+        "en": "From e7 the bishop can no longer stop the pawn in time."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/5Pp1/6Pp/k6P/2b2K2/8/8 w - - 0 1",
+      "moves": [
+        "Ke4",
+        "Kb5",
+        "Kd5"
+      ],
+      "text": {
+        "pt": "O bispo tem que vigiar f6. Leve o rei.",
+        "en": "The bishop must watch f6. Bring the king."
+      },
+      "explain": {
+        "pt": "O seu rei corta o caminho do rei preto e vai apoiar o peão.",
+        "en": "Your king cuts off the black king and will support the pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "B7/8/5p2/2kP4/4P1p1/1K6/8/8 b - - 0 1",
+      "moves": [
+        "Kd6",
+        "Kc4",
+        "g3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Rei e dois peões contra bispo. Pare os peões e avance o seu.",
+        "en": "You play Black. King and two pawns against a bishop. Stop the pawns and push yours."
+      },
+      "explain": {
+        "pt": "O bispo de a8 está tapado pelos próprios peões em d5 e e4.",
+        "en": "The bishop on a8 is shut in by its own pawns on d5 and e4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1K6/2P5/p7/P5k1/6bp/8/6B1 b - - 0 1",
+      "moves": [
+        "Kf3",
+        "c7",
+        "Bxc7",
+        "Kxc7",
+        "Kg2",
+        "Bc5",
+        "h2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Entregue o bispo pelo peão certo.",
+        "en": "You play Black. Give the bishop for the right pawn."
+      },
+      "explain": {
+        "pt": "O seu rei chegou a g2, e o peão h não pode mais ser parado.",
+        "en": "Your king reached g2, and the h-pawn can no longer be stopped."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "bishopEndgame"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de bispo difíceis. Confira sempre a cor da casa de promoção.",
+        "en": "Hard bishop endings. Always check the color of the promotion square."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/2k2K1p/2p5/7P/pB6/8/8 b - - 0 1",
+      "moves": [
+        "Kb5",
+        "Ke5",
+        "c4",
+        "Ba2",
+        "c3"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Dois peões passados contra o bispo.",
+        "en": "You play Black. Two passed pawns against the bishop."
+      },
+      "explain": {
+        "pt": "O bispo está preso à casa a2, e o peão c anda.",
+        "en": "The bishop is tied to a2, and the c-pawn walks."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6Pb/3k4/PK1pp3/8/2P5/8/8 w - - 0 1",
+      "moves": [
+        "Kb6",
+        "d4",
+        "cxd4",
+        "e4",
+        "a6"
+      ],
+      "text": {
+        "pt": "O bispo preto segura g8. Abra a segunda frente.",
+        "en": "The black bishop holds g8. Open the second front."
+      },
+      "explain": {
+        "pt": "Com peões em a e g, o bispo não dá conta dos dois.",
+        "en": "With pawns on a and g, the bishop cannot handle both."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/3k4/7B/2bP1p2/1pPp2p1/1P1Pp1P1/4K3/8 b - - 0 1",
+      "moves": [
+        "Bd6",
+        "Bg7",
+        "Bxg3",
+        "Bxd4",
+        "f4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Ataque o peão que sustenta a ala do rei.",
+        "en": "You play Black. Attack the pawn that holds the kingside together."
+      },
+      "explain": {
+        "pt": "Três peões ligados na ala do rei valem mais do que o peão d.",
+        "en": "Three connected kingside pawns are worth more than the d-pawn."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Antes de sacrificar o bispo para promover, o que conferir?",
+        "en": "Before sacrificing the bishop to promote, what should you check?"
+      },
+      "options": [
+        {
+          "pt": "Se o rei ou uma peça dele alcança o peão",
+          "en": "Whether their king or a piece can catch the pawn"
+        },
+        {
+          "pt": "Se você ainda tem torres",
+          "en": "Whether you still have rooks"
+        },
+        {
+          "pt": "Se o rei dele está no centro",
+          "en": "Whether their king is in the center"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Conte até a casa de promoção, incluindo a cor dela para o bispo adversário.",
+        "en": "Count up to the promotion square, including its color for the enemy bishop."
+      }
+    }
+  ]
+}

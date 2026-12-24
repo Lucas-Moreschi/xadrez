@@ -1,0 +1,238 @@
+{
+  "id": "n4-24-plano-para-2000",
+  "level": 4,
+  "order": 24,
+  "title": {
+    "pt": "O plano para chegar a 2000",
+    "en": "The plan to reach 2000"
+  },
+  "summary": {
+    "pt": "Como dividir a semana, o que medir e o que cortar. Menos conteúdo novo, mais correção do que você já erra.",
+    "en": "How to split the week, what to measure and what to cut. Less new content, more fixing of what you already get wrong."
+  },
+  "minutes": 10,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Uma divisão que funciona para muita gente: um terço do tempo em tática e cálculo, um terço em partidas longas com análise, e um terço em finais, estratégia e abertura, revezando. A proporção muda conforme os seus erros: o relatório em Evoluir mostra onde você perde mais pontos.",
+        "en": "A split that works for many people: a third of the time on tactics and calculation, a third on long games with analysis, and a third on endgames, strategy and openings, taking turns. The ratio changes with your mistakes: the report under Progress shows where you lose the most points."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você tem quatro horas por semana. Qual semana ensina mais?",
+        "en": "You have four hours a week. Which week teaches more?"
+      },
+      "options": [
+        {
+          "pt": "Quatro horas de bullet",
+          "en": "Four hours of bullet"
+        },
+        {
+          "pt": "Quatro horas de vídeos de abertura",
+          "en": "Four hours of opening videos"
+        },
+        {
+          "pt": "Duas partidas longas analisadas e tática quase todo dia",
+          "en": "Two long games with analysis, and tactics almost every day"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Partida séria mostra o erro, a análise explica, e a tática diária mantém o cálculo afiado.",
+        "en": "A serious game shows the mistake, analysis explains it, and daily tactics keep your calculation sharp."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Em tática, qualidade vence quantidade. Resolva até o fim na cabeça antes de mover o primeiro lance. Se errar, não passe para o próximo: ache o lance do adversário que você não viu. Dez problemas assim valem mais do que cinquenta no chute.",
+        "en": "In tactics, quality beats quantity. Solve to the end in your head before making the first move. If you fail, do not skip to the next: find the opponent's move you missed. Ten puzzles like that are worth more than fifty guesses."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O seu rating está parado há dois meses. O primeiro passo é:",
+        "en": "Your rating has been stuck for two months. The first step is:"
+      },
+      "options": [
+        {
+          "pt": "Trocar todo o repertório",
+          "en": "Change your whole repertoire"
+        },
+        {
+          "pt": "Classificar os erros das últimas vinte partidas",
+          "en": "Classify the mistakes from your last twenty games"
+        },
+        {
+          "pt": "Jogar o dobro",
+          "en": "Play twice as much"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O padrão que se repete é o seu próximo assunto de estudo.",
+        "en": "The pattern that repeats is your next study subject."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Rating é ruído no curto prazo: subir ou cair 100 pontos em uma semana é normal. Meça o que você controla: partidas analisadas, problemas resolvidos com atenção, peças entregues por partida. Se esses números melhoram, o rating vem depois.",
+        "en": "Rating is noise in the short term: gaining or losing 100 points in a week is normal. Measure what you control: games analyzed, puzzles solved with care, pieces dropped per game. If those numbers improve, the rating follows."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Depois de três derrotas seguidas numa noite, o melhor é:",
+        "en": "After three losses in a row in one evening, the best thing is:"
+      },
+      "options": [
+        {
+          "pt": "Parar de jogar e analisar uma delas",
+          "en": "Stop playing and analyze one of them"
+        },
+        {
+          "pt": "Jogar até recuperar os pontos",
+          "en": "Play until you win the points back"
+        },
+        {
+          "pt": "Mudar para bullet",
+          "en": "Switch to bullet"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Jogar irritado piora a decisão e ensina hábitos ruins.",
+        "en": "Playing upset worsens your decisions and teaches bad habits."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "middlegame",
+        "endgame"
+      ],
+      "rating": [
+        1800,
+        2200
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Problemas variados. Só mova depois de ver a linha inteira.",
+        "en": "Mixed puzzles. Only move after seeing the whole line."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que fazer com um problema de tática que você errou?",
+        "en": "What should you do with a tactics puzzle you failed?"
+      },
+      "options": [
+        {
+          "pt": "Passar para o próximo",
+          "en": "Move on to the next"
+        },
+        {
+          "pt": "Entender qual resposta você não viu, e refazê-lo dias depois",
+          "en": "Understand which reply you missed, and redo it days later"
+        },
+        {
+          "pt": "Decorar o primeiro lance",
+          "en": "Memorize the first move"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A repetição espaçada transforma o erro em padrão conhecido.",
+        "en": "Spaced repetition turns the mistake into a known pattern."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual número diz mais sobre o seu progresso em uma semana?",
+        "en": "Which number says more about your progress over a week?"
+      },
+      "options": [
+        {
+          "pt": "O rating de hoje",
+          "en": "Today's rating"
+        },
+        {
+          "pt": "A maior sequência de vitórias",
+          "en": "Your longest winning streak"
+        },
+        {
+          "pt": "Peças entregues por partida",
+          "en": "Pieces dropped per game"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O rating oscila demais em poucos dias.",
+        "en": "Rating swings too much over a few days."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quando estudar uma abertura nova?",
+        "en": "When should you study a new opening?"
+      },
+      "options": [
+        {
+          "pt": "Quando as suas análises mostram problemas repetidos na atual",
+          "en": "When your analysis shows repeated problems in your current one"
+        },
+        {
+          "pt": "Todo mês",
+          "en": "Every month"
+        },
+        {
+          "pt": "Depois de cada derrota",
+          "en": "After every loss"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Trocar sem motivo joga fora a experiência acumulada.",
+        "en": "Switching without a reason throws away accumulated experience."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual ritmo usar como partida séria de treino?",
+        "en": "Which time control should you use for serious training games?"
+      },
+      "options": [
+        {
+          "pt": "1 minuto",
+          "en": "1 minute"
+        },
+        {
+          "pt": "3 minutos",
+          "en": "3 minutes"
+        },
+        {
+          "pt": "15 minutos ou mais, de preferência com incremento",
+          "en": "15 minutes or more, preferably with increment"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "É preciso tempo para aplicar o método de cálculo.",
+        "en": "You need time to apply the calculation method."
+      }
+    }
+  ]
+}

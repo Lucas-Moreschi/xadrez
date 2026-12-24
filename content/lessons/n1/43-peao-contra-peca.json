@@ -1,0 +1,200 @@
+{
+  "id": "n1-43-peao-contra-peca",
+  "level": 1,
+  "order": 43,
+  "title": {
+    "pt": "O peão que a peça não alcança",
+    "en": "The pawn the piece cannot catch"
+  },
+  "summary": {
+    "pt": "Uma peça tapada pelo próprio peão ou pelo próprio rei não segura um peão que corre.",
+    "en": "A piece blocked by its own pawn or king cannot stop a running pawn."
+  },
+  "minutes": 8,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "5b2/8/8/2pK4/PpP5/1P6/2k5/8 w - - 0 1",
+      "arrows": [
+        "a4a8",
+        "f8c5"
+      ],
+      "text": {
+        "pt": "O bispo preto deveria parar o peão de a4. Só que o caminho dele passa por c5, onde está um peão preto, e por d6, casa que o seu rei cobre. Uma peça só defende se consegue chegar. Antes de desistir da corrida, siga com o dedo o caminho dela.",
+        "en": "The black bishop should stop the a4 pawn. But its path goes through c5, where a black pawn stands, and d6, which your king covers. A piece only defends if it can get there. Before giving up on the race, trace its path."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5b2/8/8/2pK4/PpP5/1Pk5/8/8 w - - 1 57",
+      "moves": [
+        "a5",
+        "Kxb3",
+        "a6"
+      ],
+      "text": {
+        "pt": "Corra com o peão. O bispo chega?",
+        "en": "Run with the pawn. Does the bishop get there?"
+      },
+      "explain": {
+        "pt": "O bispo ficou preso atrás do próprio peão, e o peão a vai promover.",
+        "en": "The bishop was stuck behind its own pawn, and the a-pawn will promote."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/4B3/p5p1/P1Pkp3/4b1P1/4K3/8 w - - 2 38",
+      "moves": [
+        "c5",
+        "Bg1",
+        "c6"
+      ],
+      "text": {
+        "pt": "O rei preto está no caminho do próprio bispo.",
+        "en": "The black king is in its own bishop's way."
+      },
+      "explain": {
+        "pt": "Em g1 o bispo olha para c5 e a7, mas o rei em d4 tapa tudo.",
+        "en": "On g1 the bishop looks toward c5 and a7, but the king on d4 blocks everything."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6pp/1N2k3/8/P7/8/1n5P/6K1 w - - 0 38",
+      "moves": [
+        "a5",
+        "Nc4",
+        "Nxc4"
+      ],
+      "text": {
+        "pt": "Veja o que o avanço do peão faz pelo seu cavalo.",
+        "en": "Look at what the pawn push does for your knight."
+      },
+      "explain": {
+        "pt": "O peão em a5 passou a defender o cavalo. Quando o cavalo preto foi para c4, você simplesmente o capturou.",
+        "en": "The pawn on a5 now defends the knight. When the black knight came to c4, you simply won it."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Um bispo tenta parar o seu peão. O que você verifica?",
+        "en": "A bishop is trying to stop your pawn. What do you check?"
+      },
+      "options": [
+        {
+          "pt": "Se ele vale mais que o peão",
+          "en": "Whether it is worth more than the pawn"
+        },
+        {
+          "pt": "Se a diagonal dele até o caminho do peão está livre",
+          "en": "Whether its diagonal to the pawn's path is clear"
+        },
+        {
+          "pt": "Se ele está defendido",
+          "en": "Whether it is defended"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Um peão ou um rei no meio da diagonal tira o bispo da corrida.",
+        "en": "A pawn or a king in the middle of the diagonal takes the bishop out of the race."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "advancedPawn"
+      ],
+      "rating": [
+        600,
+        1000
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Peões que correm. Veja se alguém consegue parar o seu.",
+        "en": "Running pawns. See whether anyone can stop yours."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/7p/4kPp1/8/1Pp1p2P/2P1Kb2/8/8 w - - 1 39",
+      "moves": [
+        "b5",
+        "Kxf6",
+        "b6"
+      ],
+      "text": {
+        "pt": "O rei preto vai capturar em f6. Você se importa?",
+        "en": "The black king is about to take on f6. Do you care?"
+      },
+      "explain": {
+        "pt": "O peão de e4 tapa a diagonal do próprio bispo, e o peão b corre livre.",
+        "en": "The e4 pawn blocks its own bishop's diagonal, and the b-pawn runs free."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1K6/3k1bp1/2p4p/P1P1p2P/6P1/5P2/8 w - - 1 39",
+      "moves": [
+        "a5",
+        "Bd4",
+        "a6"
+      ],
+      "text": {
+        "pt": "Bispo preto em f6, peão preto em c5. Avance o peão certo.",
+        "en": "Black bishop on f6, black pawn on c5. Push the right pawn."
+      },
+      "explain": {
+        "pt": "Em d4 o bispo mira a7, mas o peão de c5 está na frente.",
+        "en": "On d4 the bishop aims at a7, but the c5 pawn is in the way."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2n5/pp6/4K3/2k1P3/6P1/8/8/8 w - - 0 45",
+      "moves": [
+        "g5",
+        "b5",
+        "g6"
+      ],
+      "text": {
+        "pt": "Contra um cavalo: ele chega a tempo?",
+        "en": "Against a knight: does it get there in time?"
+      },
+      "explain": {
+        "pt": "O seu rei tira do cavalo casas como d6 e e7, e o peão chega antes.",
+        "en": "Your king takes squares like d6 and e7 from the knight, and the pawn arrives first."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual peça tem mais dificuldade para parar um peão que corre longe dela?",
+        "en": "Which piece struggles most to stop a pawn running far away from it?"
+      },
+      "options": [
+        {
+          "pt": "A dama",
+          "en": "The queen"
+        },
+        {
+          "pt": "A torre",
+          "en": "The rook"
+        },
+        {
+          "pt": "O cavalo",
+          "en": "The knight"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "O cavalo anda pouco por lance. Dama, torre e bispo cruzam o tabuleiro, se o caminho estiver livre.",
+        "en": "The knight covers little ground per move. Queen, rook and bishop cross the board, if the path is clear."
+      }
+    }
+  ]
+}

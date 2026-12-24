@@ -1,0 +1,213 @@
+{
+  "id": "n2-37-garfo-preparado",
+  "level": 2,
+  "order": 37,
+  "title": {
+    "pt": "Preparar o garfo com um sacrifício",
+    "en": "Setting up the fork with a sacrifice"
+  },
+  "summary": {
+    "pt": "Puxe o rei ou a dama para a casa certa e só então dê o garfo.",
+    "en": "Pull the king or queen to the right square and only then fork."
+  },
+  "minutes": 10,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3r4/pp3kbR/6p1/8/5N2/6P1/PP3r2/1K5R w - - 0 1",
+      "arrows": [
+        "f4e6",
+        "e6d8",
+        "e6g7"
+      ],
+      "text": {
+        "pt": "O garfo existe, mas o rei está uma casa ao lado. Em vez de desistir, pergunte: dá para trazê-lo com uma captura forçada? Aqui o cavalo em e6 atacaria d8. Se o rei estivesse em g7, seria garfo com xeque.",
+        "en": "The fork exists, but the king is one square off. Instead of giving up, ask: can I bring it there with a forced capture? Here a knight on e6 would attack d8. If the king were on g7, it would be a fork with check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r4/pp3kbR/6p1/8/5N2/6P1/PP3r2/1K5R w - - 2 35",
+      "moves": [
+        "Rxg7+",
+        "Kxg7",
+        "Ne6+",
+        "Kf6",
+        "Nxd8"
+      ],
+      "text": {
+        "pt": "Traga o rei para g7 e dê o garfo.",
+        "en": "Bring the king to g7 and fork."
+      },
+      "explain": {
+        "pt": "Você deu uma torre por um bispo e ganhou a outra torre.",
+        "en": "You gave a rook for a bishop and won the other rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/6pp/p2p4/6q1/1p1Np3/2P3P1/PP4K1/5R2 w - - 2 37",
+      "moves": [
+        "Rf8+",
+        "Kxf8",
+        "Ne6+",
+        "Ke7",
+        "Nxg5"
+      ],
+      "text": {
+        "pt": "Dama solta em g5. Para onde o rei precisa ir?",
+        "en": "Loose queen on g5. Where does the king need to go?"
+      },
+      "explain": {
+        "pt": "Com o rei em f8, o cavalo em e6 ataca f8 e g5.",
+        "en": "With the king on f8, the knight on e6 attacks f8 and g5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3k4/4b3/1p5R/p1pPp3/P1P1P3/3KB2r/1P6/8 b - - 0 46",
+      "moves": [
+        "Rxe3+",
+        "Kxe3",
+        "Bg5+",
+        "Kf3",
+        "Bxh6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Aqui quem dá o golpe duplo é o bispo.",
+        "en": "You play Black. Here the bishop delivers the double blow."
+      },
+      "explain": {
+        "pt": "Com o rei em e3, o bispo em g5 dá xeque e ataca a torre de h6.",
+        "en": "With the king on e3, the bishop on g5 gives check and attacks the h6 rook."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a ordem de raciocínio nesse tipo de golpe?",
+        "en": "What is the order of thought in this kind of combination?"
+      },
+      "options": [
+        {
+          "pt": "Sacrificar e ver o que acontece",
+          "en": "Sacrifice and see what happens"
+        },
+        {
+          "pt": "Esperar o rei andar sozinho",
+          "en": "Wait for the king to move by itself"
+        },
+        {
+          "pt": "Imaginar o garfo, ver onde o rei teria que estar, achar a captura que o leva lá",
+          "en": "Imagine the fork, see where the king should be, find the capture that brings it there"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Você calcula de trás para a frente: do garfo para o sacrifício.",
+        "en": "You calculate backwards: from the fork to the sacrifice."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "attraction"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Atraia a peça para a casa do golpe.",
+        "en": "Lure the piece to the square where the blow lands."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/6p1/5pkp/r2np3/P1Q1K3/8/5PP1/8 b - - 3 37",
+      "moves": [
+        "Rxa4",
+        "Qxa4",
+        "Nc3+",
+        "Kd3",
+        "Nxa4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A sua torre pode entrar na fileira onde estão a dama e o rei. Depois vem o garfo.",
+        "en": "You play Black. Your rook can enter the rank that holds queen and king. Then comes the fork."
+      },
+      "explain": {
+        "pt": "A dama foi para a4 capturando, e o cavalo em c3 atacou e4 e a4.",
+        "en": "The queen went to a4 to capture, and the knight on c3 attacked e4 and a4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5bk1/1p3N1p/p1p1r1p1/q2n4/3P3P/5QP1/1P4K1/5RB1 w - - 0 33",
+      "moves": [
+        "Nh6+",
+        "Bxh6",
+        "Qf7+",
+        "Kh8",
+        "Qxe6"
+      ],
+      "text": {
+        "pt": "O bispo de f8 guarda h6. Tire-o de casa.",
+        "en": "The f8 bishop guards h6. Lure it out."
+      },
+      "explain": {
+        "pt": "A dama entrou em f7 com xeque e recolheu a torre de e6.",
+        "en": "The queen entered on f7 with check and collected the e6 rook."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/p5p1/Pkb2p1p/4pB2/1K3P1P/2R1P1P1/6r1/8 w - - 1 42",
+      "moves": [
+        "Rxc6+",
+        "Kxc6",
+        "Be4+",
+        "Kb6",
+        "Bxg2"
+      ],
+      "text": {
+        "pt": "Torre em g2, rei em b6. Que casa junta os dois numa diagonal?",
+        "en": "Rook on g2, king on b6. Which square puts both on one diagonal?"
+      },
+      "explain": {
+        "pt": "Com o rei em c6, o bispo em e4 dá xeque e ataca g2 do outro lado.",
+        "en": "With the king on c6, the bishop on e4 gives check and attacks g2 on the other side."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O sacrifício puxou o rei, mas a casa do garfo está coberta por um peão. O que concluir?",
+        "en": "The sacrifice pulled the king, but the fork square is covered by a pawn. What do you conclude?"
+      },
+      "options": [
+        {
+          "pt": "O golpe falha, a menos que o peão esteja cravado",
+          "en": "The idea fails, unless the pawn is pinned"
+        },
+        {
+          "pt": "Joga-se assim mesmo",
+          "en": "Play it anyway"
+        },
+        {
+          "pt": "O peão não importa",
+          "en": "The pawn does not matter"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Confira a casa final antes de entregar a primeira peça.",
+        "en": "Check the final square before giving up the first piece."
+      }
+    }
+  ]
+}

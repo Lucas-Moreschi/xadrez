@@ -1,0 +1,169 @@
+{
+  "id": "n0-02-torre",
+  "level": 0,
+  "order": 2,
+  "title": { "pt": "A torre", "en": "The rook" },
+  "summary": {
+    "pt": "A torre anda em linha reta, quantas casas quiser, e não pula ninguém.",
+    "en": "The rook moves in straight lines, as far as it wants, and never jumps."
+  },
+  "minutes": 5,
+  "skill": "rules",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/3R4/8/8/8",
+      "arrows": ["d4d8", "d4d1", "d4a4", "d4h4"],
+      "text": {
+        "pt": "A torre anda em linha reta: para a frente, para trás e para os lados. Ela vai quantas casas quiser, desde que o caminho esteja livre.",
+        "en": "The rook moves in straight lines: forward, backward and sideways. It goes as many squares as it wants, as long as the way is clear."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "R",
+      "at": "a1",
+      "targets": ["a5", "e5"],
+      "maxMoves": 2,
+      "text": {
+        "pt": "Capture os dois peões pretos com a torre em dois lances. Para capturar, é só ir até a casa do peão.",
+        "en": "Capture both black pawns with the rook in two moves. To capture, just move onto the pawn's square."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/8/1P1R2p1/8/8/8",
+      "arrows": ["d4c4", "d4g4"],
+      "text": {
+        "pt": "A torre não pula peças. O peão branco em b4 é seu e fecha a passagem: a torre só chega até c4. O peão preto em g4 pode ser capturado, e a torre para ali.",
+        "en": "The rook cannot jump over pieces. The white pawn on b4 is yours and blocks the way: the rook only reaches c4. The black pawn on g4 can be captured, and the rook stops there."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/1P1R2p1/8/8/8",
+      "answer": ["c4", "e4", "f4", "g4"],
+      "text": {
+        "pt": "Toque em todas as casas da fileira 4 para onde esta torre pode ir.",
+        "en": "Tap every square on the 4th rank this rook can move to."
+      },
+      "explain": {
+        "pt": "Para a esquerda só c4, porque o peão branco bloqueia. Para a direita e4, f4 e g4, capturando o peão preto.",
+        "en": "To the left only c4, because the white pawn blocks. To the right e4, f4 and g4, capturing the black pawn."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "R",
+      "at": "d1",
+      "targets": ["d7", "h7", "h2"],
+      "maxMoves": 3,
+      "text": {
+        "pt": "Três peões, três lances. Planeje o caminho antes de mover.",
+        "en": "Three pawns, three moves. Plan the route before you move."
+      }
+    },
+    {
+      "type": "collect",
+      "piece": "R",
+      "at": "a1",
+      "targets": ["a8"],
+      "blocks": ["a3"],
+      "maxMoves": 3,
+      "text": {
+        "pt": "O seu próprio peão está no caminho. Dê a volta e capture o peão de a8 em três lances.",
+        "en": "Your own pawn is in the way. Go around it and capture the pawn on a8 in three moves."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Com o tabuleiro vazio, quantos lances a torre precisa, no mínimo, para ir de a1 até h8?",
+        "en": "On an empty board, what is the fewest moves a rook needs to go from a1 to h8?"
+      },
+      "fen": "8/8/8/8/8/8/8/R7",
+      "squares": ["h8"],
+      "options": [
+        { "pt": "Um", "en": "One" },
+        { "pt": "Dois", "en": "Two" },
+        { "pt": "Três", "en": "Three" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Dois. Por exemplo, de a1 até a8 e depois de a8 até h8. De qualquer casa, a torre chega a qualquer outra em no máximo dois lances.",
+        "en": "Two. For example, a1 to a8 and then a8 to h8. From any square, a rook reaches any other in at most two moves."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "8/8/8/8/8/P7/8/R1P5",
+      "answer": ["a2", "b1"],
+      "text": {
+        "pt": "Toque em todas as casas para onde esta torre pode ir.",
+        "en": "Tap every square this rook can move to."
+      },
+      "explain": {
+        "pt": "Os peões brancos em a3 e c1 bloqueiam a torre. Sobram a2 e b1.",
+        "en": "The white pawns on a3 and c1 block the rook. Only a2 and b1 are left."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/R2p3p/8/8/8",
+      "text": {
+        "pt": "A torre em a4 pode capturar o peão de h4 neste lance?",
+        "en": "Can the rook on a4 capture the pawn on h4 this move?"
+      },
+      "options": [
+        { "pt": "Sim, ele está na mesma fileira", "en": "Yes, it is on the same rank" },
+        { "pt": "Não, o peão de d4 está no caminho", "en": "No, the pawn on d4 is in the way" }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre não pula peças. Ela pode capturar o peão de d4, mas não passa dele.",
+        "en": "The rook cannot jump. It can capture the pawn on d4, but it cannot go past it."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que acontece quando a torre captura uma peça?",
+        "en": "What happens when the rook captures a piece?"
+      },
+      "options": [
+        { "pt": "Ela ocupa a casa da peça capturada", "en": "It takes the captured piece's square" },
+        { "pt": "Ela pula a peça e para na casa seguinte", "en": "It jumps over the piece and lands on the next square" },
+        { "pt": "Ela volta para a casa de onde saiu", "en": "It goes back to where it started" }
+      ],
+      "answer": 0
+    },
+    {
+      "type": "squares",
+      "fen": "8/8/8/3R4/8/8/8/8",
+      "answer": ["d1", "d2", "d3", "d4", "d6", "d7", "d8"],
+      "text": {
+        "pt": "Toque em todas as casas da coluna d para onde a torre pode ir.",
+        "en": "Tap every square on the d-file the rook can move to."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/8/8/8/8/R6n",
+      "text": {
+        "pt": "A torre em a1 pode capturar o cavalo em h1?",
+        "en": "Can the rook on a1 capture the knight on h1?"
+      },
+      "options": [
+        { "pt": "Sim, o caminho está livre", "en": "Yes, the way is clear" },
+        { "pt": "Não, está longe demais", "en": "No, it is too far away" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A distância não importa. Com o caminho livre, a torre atravessa o tabuleiro inteiro.",
+        "en": "Distance does not matter. With a clear path, the rook crosses the whole board."
+      }
+    }
+  ]
+}

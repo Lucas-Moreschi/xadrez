@@ -1,0 +1,249 @@
+{
+  "id": "n4-16-finais-de-torre-precisos",
+  "level": 4,
+  "order": 16,
+  "title": {
+    "pt": "Finais de torre: precisão",
+    "en": "Rook endings: precision"
+  },
+  "summary": {
+    "pt": "Onde pôr o rei quando vem o xeque, quando largar o peão, quando avançar sem medo. Posições reais de um lance só.",
+    "en": "Where to put the king when the check comes, when to drop a pawn, when to push without fear. Real only-move positions."
+  },
+  "minutes": 15,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Três perguntas em todo final de torre. O meu rei se abriga de xeques onde? O peão mais avançado vale mais do que os outros que eu perco? A minha torre está ativa ou só defendendo? Na dúvida, prefira atividade a material.",
+        "en": "Three questions in every rook ending. Where does my king hide from checks? Is the most advanced pawn worth more than the ones I lose? Is my rook active or just defending? When in doubt, prefer activity over material."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/6P1/7p/r4K1P/6P1/8/2k5 w - - 0 1",
+      "moves": [
+        "Kg5",
+        "Ra5+",
+        "Kh6",
+        "Ra3",
+        "Kxh5"
+      ],
+      "text": {
+        "pt": "Você não tem torre, mas tem peões. Para onde vai o rei?",
+        "en": "You have no rook, but you have pawns. Where does the king go?"
+      },
+      "explain": {
+        "pt": "O rei apoia o peão g e come h5 no caminho.",
+        "en": "The king supports the g-pawn and eats h5 on the way."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5k2/7R/8/8/1P2p3/8/1r6/7K b - - 0 1",
+      "moves": [
+        "e3",
+        "Rh8+",
+        "Kf7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O seu peão corre, e o seu rei precisa de abrigo.",
+        "en": "You play Black. Your pawn runs, and your king needs shelter."
+      },
+      "explain": {
+        "pt": "O rei se aproxima da torre branca e ela fica sem bons xeques.",
+        "en": "The king approaches the white rook, and it runs out of good checks."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/R7/1P3p2/p1K1k3/1r6/8/8/8 w - - 0 1",
+      "moves": [
+        "Rxa5",
+        "Rb2",
+        "Kc6+"
+      ],
+      "text": {
+        "pt": "A torre de b4 ataca o seu peão. Descubra o ataque certo.",
+        "en": "The rook on b4 attacks your pawn. Find the right discovery."
+      },
+      "explain": {
+        "pt": "O rei sai com xeque descoberto e já escolta o peão b.",
+        "en": "The king leaves with a discovered check and escorts the b-pawn."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/6RP/8/4p3/5kP1/7r/4K3 b - - 0 1",
+      "moves": [
+        "Rh1+",
+        "Kd2",
+        "e3+",
+        "Kc2",
+        "e2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está na primeira fileira. Comece com um xeque.",
+        "en": "You play Black. The white king is on the first rank. Start with a check."
+      },
+      "explain": {
+        "pt": "O xeque empurrou o rei para longe da casa de promoção.",
+        "en": "The check pushed the king away from the promotion square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3k4/8/4K3/p4P2/r7/8/7R/8 w - - 0 1",
+      "moves": [
+        "Rh8+",
+        "Kc7",
+        "f6",
+        "Re4+",
+        "Kf5"
+      ],
+      "text": {
+        "pt": "Corte o rei preto e avance.",
+        "en": "Cut the black king off and push."
+      },
+      "explain": {
+        "pt": "O rei preto ficou longe, e o seu ataca a torre ao sair do xeque.",
+        "en": "The black king is far away, and yours attacks the rook while leaving the check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7r/P7/K1P5/8/1P4p1/8/7k/8 w - - 0 1",
+      "moves": [
+        "b5",
+        "g3",
+        "b6",
+        "g2",
+        "b7"
+      ],
+      "text": {
+        "pt": "Três peões contra a torre. Qual anda?",
+        "en": "Three pawns against the rook. Which one moves?"
+      },
+      "explain": {
+        "pt": "A torre não consegue segurar a7 e b7 ao mesmo tempo.",
+        "en": "The rook cannot hold a7 and b7 at once."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1P6/8/8/6p1/1R2pk2/4r3/6K1 w - - 0 1",
+      "moves": [
+        "Rb1",
+        "Rg2+",
+        "Kh1",
+        "g3",
+        "b8=Q"
+      ],
+      "text": {
+        "pt": "O rei e a torre pretos estão perto do seu rei. Um lance defende e ganha.",
+        "en": "The black king and rook are close to your king. One move defends and wins."
+      },
+      "explain": {
+        "pt": "A torre protege a primeira fileira por trás do peão.",
+        "en": "The rook protects the first rank from behind the pawn."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "rookEndgame"
+      ],
+      "rating": [
+        1800,
+        2500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de torre difíceis. Decida primeiro a casa do rei.",
+        "en": "Hard rook endings. Decide the king's square first."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "R7/8/8/6pk/5p1r/5K2/P7/8 w - - 0 1",
+      "moves": [
+        "Rh8+",
+        "Kg6",
+        "Rxh4",
+        "gxh4",
+        "a4"
+      ],
+      "text": {
+        "pt": "Transforme em final de peões. Conte antes.",
+        "en": "Turn it into a pawn ending. Count first."
+      },
+      "explain": {
+        "pt": "O rei preto está fora do quadrado do peão a.",
+        "en": "The black king is outside the a-pawn's square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "4R3/8/8/8/7P/3kp1P1/r7/6K1 b - - 0 1",
+      "moves": [
+        "Ra1+",
+        "Kg2",
+        "e2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Avance com ganho de tempo.",
+        "en": "You play Black. Push with gain of tempo."
+      },
+      "explain": {
+        "pt": "O peão chegou a e2 com a torre controlando e1.",
+        "en": "The pawn reached e2 with the rook controlling e1."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/r7/P7/5p1p/5Pk1/4K3/8/R7 w - - 0 1",
+      "moves": [
+        "Rg1+",
+        "Kh3",
+        "Kf3"
+      ],
+      "text": {
+        "pt": "O rei preto quer f4. Tire-o de lá.",
+        "en": "The black king wants f4. Drive it away."
+      },
+      "explain": {
+        "pt": "O seu rei protege f4 e deixa o rei preto preso na borda.",
+        "en": "Your king protects f4 and leaves the black king stuck on the edge."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está um peão a menos e a sua torre está presa à defesa de outro. O que costuma ser melhor?",
+        "en": "You are a pawn down and your rook is tied to defending another. What is usually better?"
+      },
+      "options": [
+        {
+          "pt": "Defender o segundo peão a todo custo",
+          "en": "Defend the second pawn at all costs"
+        },
+        {
+          "pt": "Largar o peão e ativar a torre",
+          "en": "Drop the pawn and activate the rook"
+        },
+        {
+          "pt": "Trocar as torres",
+          "en": "Trade rooks"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Torre passiva perde devagar. Torre ativa dá xeques e ataca peões.",
+        "en": "A passive rook loses slowly. An active rook checks and attacks pawns."
+      }
+    }
+  ]
+}

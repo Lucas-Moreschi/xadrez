@@ -1,0 +1,188 @@
+{
+  "id": "n1-48-peao-da-torre",
+  "level": 1,
+  "order": 48,
+  "title": {
+    "pt": "O peão da torre: ganha ou empata?",
+    "en": "The rook pawn: win or draw?"
+  },
+  "summary": {
+    "pt": "Rei e peão da coluna a ou h têm um truque próprio, que salva muitos finais.",
+    "en": "King and a- or h-pawn have their own trick, which saves many endings."
+  },
+  "minutes": 9,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "1k6/8/K7/P7/8/8/8/8 w - - 0 1",
+      "squares": [
+        "a8"
+      ],
+      "text": {
+        "pt": "O peão das colunas a e h é o mais difícil de promover. Ao lado dele falta uma coluna, então o rei que ataca não consegue expulsar o outro do canto. Se o defensor chega ao canto, empate. Aqui o rei preto vai para a8 e não sai mais de perto.",
+        "en": "The a- and h-pawns are the hardest to promote. There is a file missing beside them, so the attacking king cannot push the other out of the corner. If the defender reaches the corner, it is a draw. Here the black king goes to a8 and stays nearby."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/4k3/P7/1K6/8/8/8 b - - 0 1",
+      "solutions": [
+        "Kd7",
+        "Kd6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Corra na direção do canto. Um passo errado e o peão escapa.",
+        "en": "You play Black. Head for the corner. One wrong step and the pawn gets away."
+      },
+      "explain": {
+        "pt": "De d7 ou d6 você chega a c7 e depois a b8. O empate está garantido.",
+        "en": "From d7 or d6 you reach c7 and then b8. The draw is safe."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/K2k4/P7/8/8/8/8/8 b - - 0 1",
+      "solutions": [
+        "Kc7",
+        "Kc8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco entrou no canto antes. Ainda há um truque: prenda-o ali.",
+        "en": "You play Black. The white king got to the corner first. There is still a trick: lock it in."
+      },
+      "explain": {
+        "pt": "Se o rei branco não sai da coluna a, ele tapa o próprio peão. Se sai, o seu rei ocupa o canto.",
+        "en": "If the white king stays on the a-file, it blocks its own pawn. If it leaves, your king takes the corner."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/8/4k3/8/PK6/8/8/8 b - - 0 1",
+      "goal": "draw",
+      "maxMoves": 25,
+      "text": {
+        "pt": "Segure o empate contra o computador. O destino é o canto a8.",
+        "en": "Hold the draw against the computer. The destination is the a8 corner."
+      },
+      "explain": {
+        "pt": "Com o rei no canto ou preso ao lado do rei branco, o peão não passa.",
+        "en": "With the king in the corner, or shutting in the white king, the pawn does not get through."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está perdendo e pode escolher qual peão branco vai sobrar no final. Qual é o melhor para você?",
+        "en": "You are losing and can choose which white pawn will be left in the ending. Which is best for you?"
+      },
+      "options": [
+        {
+          "pt": "O peão da coluna d",
+          "en": "The d-pawn"
+        },
+        {
+          "pt": "O peão da coluna b",
+          "en": "The b-pawn"
+        },
+        {
+          "pt": "O peão da coluna h",
+          "en": "The h-pawn"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Contra o peão da torre, chegar ao canto basta para empatar.",
+        "en": "Against a rook pawn, reaching the corner is enough to draw."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "move",
+      "fen": "8/8/3k4/7P/6K1/8/8/8 b - - 0 1",
+      "solutions": [
+        "Ke7",
+        "Ke6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O mesmo desafio na coluna h. Para onde vai o rei?",
+        "en": "You play Black. The same challenge on the h-file. Where does the king go?"
+      },
+      "explain": {
+        "pt": "O rei vai para f7 e depois g8 ou h8.",
+        "en": "The king heads to f7 and then g8 or h8."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/4k2K/7P/8/8/8/8/8 b - - 0 1",
+      "solutions": [
+        "Kf7",
+        "Kf8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O rei branco está na frente do próprio peão. Empate.",
+        "en": "You play Black. The white king is in front of its own pawn. Draw it."
+      },
+      "explain": {
+        "pt": "Com o seu rei em f7 e f8, o rei branco fica preso na coluna h.",
+        "en": "With your king on f7 and f8, the white king is stuck on the h-file."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/1K6/8/P7/8/3k4/8/8 w - - 0 1",
+      "text": {
+        "pt": "As brancas ganham aqui?",
+        "en": "Does White win here?"
+      },
+      "options": [
+        {
+          "pt": "Sim, o rei branco controla o canto e o preto está longe",
+          "en": "Yes, the white king controls the corner and the black one is far away"
+        },
+        {
+          "pt": "Não, peão da torre sempre empata",
+          "en": "No, a rook pawn is always a draw"
+        },
+        {
+          "pt": "Não, falta um peão",
+          "en": "No, a pawn is missing"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O empate depende de o defensor alcançar o canto. Aqui ele não chega.",
+        "en": "The draw depends on the defender reaching the corner. Here it never gets there."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "k7/8/K7/P7/8/8/8/8 w - - 0 1",
+      "text": {
+        "pt": "O rei preto está no canto. O que acontece se o peão avançar até a7 com o rei branco em a6 e o preto em a8?",
+        "en": "The black king is in the corner. What happens if the pawn gets to a7 with the white king on a6 and the black one on a8?"
+      },
+      "options": [
+        {
+          "pt": "O peão promove",
+          "en": "The pawn promotes"
+        },
+        {
+          "pt": "É afogamento",
+          "en": "It is stalemate"
+        },
+        {
+          "pt": "É mate",
+          "en": "It is checkmate"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O rei de a8 não está em xeque: o peão de a7 ataca só b8. E as casas b7 e b8 estão cobertas.",
+        "en": "The a8 king is not in check: the a7 pawn only attacks b8. And b7 and b8 are covered."
+      }
+    }
+  ]
+}

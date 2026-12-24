@@ -1,0 +1,396 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Chess } from 'chess.js';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Board, type BoardShape, type MoveVerdict } from '../components/Board';
+import { MoveBar } from '../components/MoveBar';
+import { PromotionPicker } from '../components/PromotionPicker';
+import type { Side } from '../chess/clock';
+import { destsOf, isPromotion, replay } from '../chess/game';
+import { identifyOpening } from '../chess/openings';
+import { useI18n, type Text } from '../i18n';
+import { INTERVALS } from '../learn/progress';
+import { logActivity } from '../progress/day';
+import { playSound } from '../sound';
+import { getData, listData, putData } from '../storage/data';
+import { useSettings } from '../storage/settings';
+import { REPERTOIRES, type Repertoire, type RepertoireLine } from '../train/repertoires';
+
+const DAY = 24 * 60 * 60 * 1000;
+
+interface LineRecord {
+  stage: number;
+  due: number;
+  runs: number;
+}
+
+interface CustomLine {
+  name: string;
+  side: Side;
+  moves: string;
+}
+
+const recordKey = (repertoire: string, line: RepertoireLine) => `rep:${repertoire}:${line.moves.replace(/ /g, '_')}`;
+
+function customRepertoires(lines: readonly CustomLine[], name: (side: Side) => Text): Repertoire[] {
+  return (['w', 'b'] as const)
+    .map((side) => ({
+      id: `meu-${side}`,
+      side,
+      levels: [0, 4] as [number, number],
+      style: 'simple' as const,
+      name: name(side),
+      about: { pt: '', en: '' },
+      lines: lines.filter((line) => line.side === side).map((line) => ({ name: { pt: line.name, en: line.name }, moves: line.moves, idea: { pt: '', en: '' } })),
+    }))
+    .filter((repertoire) => repertoire.lines.length > 0);
+}
+
+function useOpeningData() {
+  const [records, setRecords] = useState<Map<string, LineRecord>>(new Map());
+  const [custom, setCustom] = useState<CustomLine[]>([]);
+  const [version, setVersion] = useState(0);
+  useEffect(() => {
+    void listData<LineRecord>('train').then((rows) => setRecords(new Map(rows.filter(([key]) => key.startsWith('rep:')))));
+    void getData<{ lines: CustomLine[] }>('train', 'myrep').then((saved) => setCustom(saved?.lines ?? []));
+  }, [version]);
+  return { records, custom, reload: () => setVersion((n) => n + 1) };
+}
+
+/** Treina uma linha: o app joga pelo adversário e você precisa lembrar o seu lance. */
+function Drill({ repertoire, line, onDone, onExit }: { repertoire: Repertoire; line: RepertoireLine; onDone: (clean: boolean) => void; onExit: () => void }) {
+  const { t, tx, san: showSan } = useI18n();
+  const { settings } = useSettings();
+  const moves = useMemo(() => line.moves.split(' '), [line]);
+  const [ply, setPly] = useState(0);
+  const [misses, setMisses] = useState(0);
+  const [hint, setHint] = useState(false);
+  const [verdict, setVerdict] = useState<MoveVerdict | null>(null);
+  const [syncKey, setSyncKey] = useState(0);
+  const [promotion, setPromotion] = useState<{ from: string; to: string } | null>(null);
+  const chess = useMemo(() => replay(moves.slice(0, ply)), [moves, ply]);
+  const done = ply >= moves.length;
+  const mine = !done && chess.turn() === repertoire.side;
+  const expected = useMemo(() => {
+    if (done) return null;
+    const test = new Chess(chess.fen());
+    return test.move(moves[ply]);
+  }, [chess, done, moves, ply]);
+
+  // O adversário responde sozinho.
+  useEffect(() => {
+    if (done || mine) return;
+    const timer = window.setTimeout(() => {
+      if (settings.sound) playSound(moves[ply].includes('x') ? 'capture' : 'move');
+      setVerdict(null);
+      setPly((n) => n + 1);
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, [done, mine, ply]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const tryMove = (from: string, to: string, promo?: string) => {
+    if (!expected) return;
+    if (expected.from === from && expected.to === to && (expected.promotion ?? undefined) === promo) {
+      if (settings.sound) playSound(expected.san.includes('x') ? 'capture' : 'move');
+      setHint(false);
+      setVerdict({ at: to, ok: true });
+      setPly((n) => n + 1);
+    } else {
+      setMisses((n) => n + 1);
+      setVerdict({ at: to, ok: false });
+      setHint(true);
+      setSyncKey((key) => key + 1);
+    }
+  };
+
+  const shapes: BoardShape[] = hint && expected ? [{ at: expected.from + expected.to, brush: 'green' }] : [];
+  const last = ply > 0 ? (() => { const before = replay(moves.slice(0, ply - 1)); const move = before.move(moves[ply - 1]); return [move.from, move.to] as [string, string]; })() : undefined;
+  const opening = useMemo(() => {
+    const walk = new Chess();
+    const fens = moves.slice(0, ply).map((san) => { walk.move(san); return walk.fen(); });
+    return identifyOpening(fens)?.opening;
+  }, [moves, ply]);
+
+  return (
+    <div className="play lesson">
+      <section className="play__stage">
+        <div className="play__board">
+          <Board
+            fen={chess.fen()}
+            orientation={repertoire.side}
+            turn={chess.turn() as Side}
+            movable={mine ? repertoire.side : undefined}
+            dests={destsOf(chess)}
+            lastMove={last}
+            coordinates={settings.coordinates}
+            syncKey={syncKey}
+            shapes={shapes}
+            verdict={verdict}
+            intro={repertoire.side}
+            onMove={(from, to) => (isPromotion(chess, from, to) ? setPromotion({ from, to }) : tryMove(from, to))}
+          />
+          {promotion && (
+            <PromotionPicker
+              side={repertoire.side}
+              onCancel={() => { setPromotion(null); setSyncKey((key) => key + 1); }}
+              onPick={(piece) => { const { from, to } = promotion; setPromotion(null); tryMove(from, to, piece); }}
+            />
+          )}
+        </div>
+        <MoveBar
+          side={repertoire.side}
+          kind={done ? (misses === 0 ? 'right' : 'info') : hint ? 'wrong' : undefined}
+          title={done ? (misses === 0 ? t('openings.clean') : t('openings.missed', { n: misses })) : undefined}
+          actions={
+            done && (
+              <button type="button" className="btn btn--primary btn--large" onClick={() => onDone(misses === 0)}>
+                {t('learn.continue')}
+              </button>
+            )
+          }
+        >
+          {!done && (hint && expected ? t('openings.wrong', { move: showSan(expected.san) }) : t('openings.yourMove'))}
+        </MoveBar>
+      </section>
+      <aside className="panel lesson__panel">
+        <header className="lesson__head">
+          <button type="button" className="backlink" onClick={onExit}>
+            ‹ {tx(repertoire.name)}
+          </button>
+          <p className="lesson__title">{tx(line.name)}</p>
+          <p className="lesson__progress">
+            {Math.min(ply, moves.length)} / {moves.length}
+          </p>
+        </header>
+        {opening && <p className="lesson__turn">{tx(opening.name)}</p>}
+        <p className="lesson__text openings__moves">{showSan(moves.slice(0, ply).map((san, i) => (i % 2 === 0 ? `${i / 2 + 1}. ${san}` : san)).join(' '))}</p>
+        {done && tx(line.idea) && <p className="lesson__text">{tx(line.idea)}</p>}
+      </aside>
+    </div>
+  );
+}
+
+/** Monta uma linha própria jogando os lances dos dois lados. */
+function Builder({ onSave, onExit }: { onSave: (line: CustomLine) => void; onExit: () => void }) {
+  const { t, san: showSan } = useI18n();
+  const { settings } = useSettings();
+  const [moves, setMoves] = useState<string[]>([]);
+  const [side, setSide] = useState<Side>('w');
+  const [name, setName] = useState('');
+  const [promotion, setPromotion] = useState<{ from: string; to: string } | null>(null);
+  const [syncKey, setSyncKey] = useState(0);
+  const chess = useMemo(() => replay(moves), [moves]);
+  const opening = useMemo(() => {
+    const walk = new Chess();
+    return identifyOpening(moves.map((san) => { walk.move(san); return walk.fen(); }))?.opening;
+  }, [moves]);
+  const add = (from: string, to: string, promo?: string) => {
+    try {
+      const made = new Chess(chess.fen()).move({ from, to, promotion: promo });
+      setMoves((list) => [...list, made.san]);
+    } catch {
+      setSyncKey((key) => key + 1);
+    }
+  };
+  // A linha tem de terminar num lance de quem estuda.
+  const endsOnMine = moves.length > 0 && (moves.length % 2 === 1) === (side === 'w');
+  return (
+    <div className="play lesson">
+      <section className="play__stage">
+        <div className="play__board">
+          <Board fen={chess.fen()} orientation={side} turn={chess.turn() as Side} movable="both" dests={destsOf(chess)} coordinates={settings.coordinates} syncKey={syncKey} onMove={(from, to) => (isPromotion(chess, from, to) ? setPromotion({ from, to }) : add(from, to))} />
+          {promotion && (
+            <PromotionPicker side={chess.turn() as Side} onCancel={() => { setPromotion(null); setSyncKey((key) => key + 1); }} onPick={(piece) => { const { from, to } = promotion; setPromotion(null); add(from, to, piece); }} />
+          )}
+        </div>
+      </section>
+      <aside className="panel lesson__panel">
+        <header className="lesson__head">
+          <button type="button" className="backlink" onClick={onExit}>
+            ‹ {t('openings.title')}
+          </button>
+          <p className="lesson__title">{t('openings.newLine')}</p>
+        </header>
+        <p className="lesson__text">{t('openings.builderHelp')}</p>
+        <fieldset className="field">
+          <legend>{t('openings.studyAs')}</legend>
+          <div className="segmented">
+            {(['w', 'b'] as const).map((value) => (
+              <label key={value} className="segmented__option">
+                <input type="radio" name="rep-side" checked={side === value} onChange={() => setSide(value)} />
+                <span>{t(`side.${value}`)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <p className="lesson__text openings__moves">{showSan(moves.map((san, i) => (i % 2 === 0 ? `${i / 2 + 1}. ${san}` : san)).join(' ')) || '…'}</p>
+        {opening && <p className="lesson__turn">{opening.name.pt === opening.name.en ? opening.name.pt : t('openings.recognized', { name: opening.name[settings.lang] })}</p>}
+        <label className="field" htmlFor="line-name">
+          <span>{t('openings.lineName')}</span>
+          <input id="line-name" className="input" value={name} placeholder={opening?.name[settings.lang] ?? ''} onChange={(event) => setName(event.target.value)} />
+        </label>
+        {moves.length >= 4 && !endsOnMine && <p className="field__note">{t('openings.endOnYours')}</p>}
+        <div className="actions">
+          <button type="button" className="btn btn--primary" disabled={moves.length < 4 || !endsOnMine} onClick={() => onSave({ name: name.trim() || opening?.name[settings.lang] || t('openings.unnamed'), side, moves: moves.join(' ') })}>
+            {t('openings.save')}
+          </button>
+          <button type="button" className="btn" disabled={moves.length === 0} onClick={() => setMoves((list) => list.slice(0, -1))}>
+            {t('play.undo')}
+          </button>
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+/** Aberturas: repertórios prontos por nível e estilo, o seu próprio, e o treino das linhas com repetição espaçada. */
+export default function OpeningsPage() {
+  const { t, tx, count } = useI18n();
+  const { id } = useParams();
+  const [params, setParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { records, custom, reload } = useOpeningData();
+  const [session, setSession] = useState(0);
+
+  const all = useMemo(
+    () => [...customRepertoires(custom, (side) => ({ pt: `Meu repertório de ${side === 'w' ? 'brancas' : 'pretas'}`, en: `My ${side === 'w' ? 'White' : 'Black'} repertoire` })), ...REPERTOIRES],
+    [custom],
+  );
+  const now = Date.now();
+  const isDue = (repertoire: Repertoire, line: RepertoireLine) => (records.get(recordKey(repertoire.id, line))?.due ?? 0) <= now;
+  const dueOf = (repertoire: Repertoire) => repertoire.lines.filter((line) => isDue(repertoire, line));
+
+  if (id === 'nova') {
+    return (
+      <Builder
+        onExit={() => navigate('/treinar/aberturas')}
+        onSave={(line) => {
+          void putData('train', 'myrep', { lines: [...custom, line] }).then(() => {
+            reload();
+            navigate(`/treinar/aberturas/meu-${line.side}`);
+          });
+        }}
+      />
+    );
+  }
+
+  const repertoire = all.find((item) => item.id === id);
+  if (repertoire) {
+    const index = params.get('linha');
+    const line = index === null ? undefined : index === 'proxima' ? (dueOf(repertoire)[0] ?? repertoire.lines[session % repertoire.lines.length]) : repertoire.lines[Number(index)];
+    if (line) {
+      return (
+        <Drill
+          key={`${line.moves}:${session}`}
+          repertoire={repertoire}
+          line={line}
+          onExit={() => setParams({})}
+          onDone={(clean) => {
+            const key = recordKey(repertoire.id, line);
+            const old = records.get(key);
+            const stage = clean ? Math.min((old?.stage ?? -1) + 1, INTERVALS.length - 1) : 0;
+            const record: LineRecord = { stage, due: clean ? Date.now() + INTERVALS[stage] * DAY : Date.now(), runs: (old?.runs ?? 0) + 1 };
+            void putData('train', key, record).then(reload);
+            void logActivity('openings');
+            setSession((n) => n + 1);
+            if (index !== 'proxima' || (clean && dueOf(repertoire).filter((item) => item !== line).length === 0)) setParams({});
+          }}
+        />
+      );
+    }
+    const due = dueOf(repertoire).length;
+    return (
+      <div className="page page--narrow">
+        <Link className="backlink" to="/treinar/aberturas">
+          ‹ {t('openings.title')}
+        </Link>
+        <header className="page__header">
+          <h1 className="page__title">{tx(repertoire.name)}</h1>
+        </header>
+        {tx(repertoire.about) && <p className="lede">{tx(repertoire.about)}</p>}
+        <div className="actions">
+          <button type="button" className="btn btn--primary btn--large" onClick={() => setParams({ linha: 'proxima' })}>
+            {due > 0 ? count('openings.trainDue', due) : t('openings.trainAgain')}
+          </button>
+          <Link className="btn btn--large" to="/jogar" state={{ opening: repertoire.id }}>
+            {t('openings.playBot')}
+          </Link>
+        </div>
+        <ul className="session openings__lines">
+          {repertoire.lines.map((item, i) => {
+            const record = records.get(recordKey(repertoire.id, item));
+            return (
+              <li key={item.moves} className={`session__row${record && record.due > now ? ' session__row--done' : ''}`}>
+                <span className="session__check" aria-hidden="true">
+                  {record && record.due > now ? '✓' : ''}
+                </span>
+                <span className="session__text">
+                  <strong>{tx(item.name)}</strong>
+                  <span>{!record ? t('openings.new') : record.due > now ? t('openings.nextIn', { n: Math.max(1, Math.round((record.due - now) / DAY)) }) : t('openings.due')}</span>
+                </span>
+                <button type="button" className="btn" onClick={() => setParams({ linha: String(i) })}>
+                  {t('openings.train')}
+                </button>
+                {repertoire.id.startsWith('meu-') && (
+                  <button
+                    type="button"
+                    className="btn btn--quiet-danger"
+                    onClick={() => void putData('train', 'myrep', { lines: custom.filter((saved) => !(saved.moves === item.moves && saved.side === repertoire.side)) }).then(reload)}
+                  >
+                    {t('openings.remove')}
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    );
+  }
+
+  return (
+    <div className="page">
+      <Link className="backlink" to="/treinar">
+        ‹ {t('nav.train')}
+      </Link>
+      <header className="page__header">
+        <h1 className="page__title">{t('openings.title')}</h1>
+        <div className="actions">
+          <Link className="btn" to="/analise" state={{ explore: true }}>
+            {t('explore.title')}
+          </Link>
+          <Link className="btn" to="/treinar/aberturas/nova">
+            {t('openings.newLine')}
+          </Link>
+        </div>
+      </header>
+      <p className="lede">{t('openings.help')}</p>
+      {(['w', 'b'] as const).map((side) => (
+        <section key={side} className="themes">
+          <h2 className="themes__title">{t(side === 'w' ? 'openings.asWhite' : 'openings.asBlack')}</h2>
+          <ul className="themes__list">
+            {all
+              .filter((item) => item.side === side)
+              .map((item) => {
+                const started = item.lines.filter((line) => records.has(recordKey(item.id, line))).length;
+                const due = started > 0 ? dueOf(item).length : 0;
+                return (
+                  <li key={item.id}>
+                    <Link className="themes__item" to={`/treinar/aberturas/${item.id}`}>
+                      <strong>
+                        {tx(item.name)} {due > 0 && <span className="tag tag--inaccuracy">{count('openings.dueCount', due)}</span>}
+                      </strong>
+                      <span>
+                        {item.id.startsWith('meu-')
+                          ? count('openings.lines', item.lines.length)
+                          : `${t(`openings.style.${item.style}`)}, ${t('openings.levels', { from: item.levels[0], to: item.levels[1] })}, ${count('openings.lines', item.lines.length)}`}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}

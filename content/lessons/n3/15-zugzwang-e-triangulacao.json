@@ -1,0 +1,282 @@
+{
+  "id": "n3-15-zugzwang-e-triangulacao",
+  "level": 3,
+  "order": 15,
+  "title": { "pt": "Zugzwang e triangulação", "en": "Zugzwang and triangulation" },
+  "summary": {
+    "pt": "No final, ser obrigado a jogar pode perder a partida. Aprenda a passar a vez com um tempo de reserva ou com o triângulo do rei.",
+    "en": "In the endgame, having to move can lose the game. Learn to pass the move with a reserve tempo or with the king's triangle."
+  },
+  "minutes": 15,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Zugzwang é a posição em que qualquer lance piora a sua situação, e você é obrigado a jogar. No meio-jogo quase nunca acontece, porque sempre há um lance útil. Nos finais de reis e peões acontece o tempo todo. A pergunta deixa de ser qual é o melhor lance e passa a ser: de quem eu quero que seja a vez?",
+        "en": "Zugzwang is a position where any move makes things worse for you, and you are forced to move. In the middlegame it hardly ever happens, because there is always a useful move. In king and pawn endings it happens all the time. The question stops being what the best move is and becomes: whose move do I want it to be?"
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/8/8/3Kp3/4Pk2/8/8/8",
+      "squares": ["d5", "f4"],
+      "text": {
+        "pt": "O zugzwang mútuo mais conhecido. Cada rei ataca o peão adversário e defende o próprio. Quem tiver a vez precisa mover o rei, larga o próprio peão e perde. As casas d5 e f4 são minadas: não pise na sua antes de o adversário pisar na dele.",
+        "en": "The best-known mutual zugzwang. Each king attacks the enemy pawn and defends its own. Whoever is to move has to move the king, lets go of their own pawn and loses. The squares d5 and f4 are mined: do not step on yours before the opponent steps on theirs."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/2K5/4p3/4P3/6k1/8/8 w - - 0 1",
+      "solutions": ["Kd6"],
+      "text": {
+        "pt": "Os dois reis correm para os peões. Chegue ao peão preto sem pisar primeiro na casa minada.",
+        "en": "Both kings are racing for the pawns. Reach the black pawn without stepping on the mined square first."
+      },
+      "hint": {
+        "pt": "Ataque o peão de e5 por d6. A casa d5 fica para depois.",
+        "en": "Attack the e5 pawn from d6. The d5 square comes later."
+      },
+      "wrong": {
+        "Kd5": {
+          "pt": "Casa minada. O rei preto vai a f4, e quem tem de jogar é você: o peão de e4 cai.",
+          "en": "Mined square. The black king goes to f4, and you are the one who has to move: the e4 pawn falls."
+        }
+      },
+      "explain": {
+        "pt": "As pretas precisam defender o peão indo a f4, a casa minada delas. Aí você entra em d5 e a vez é das pretas: zugzwang.",
+        "en": "Black has to defend the pawn by going to f4, their mined square. Then you step onto d5 and it is Black to move: zugzwang."
+      }
+    },
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O tempo de reserva. Se a posição dos reis é de zugzwang mútuo e a vez é sua, um lance de peão que não muda nada passa a vez para o adversário. Por isso não gaste lances de peão sem necessidade no final: cada um deles pode ser o tempo que decide. E conte os tempos dos dois lados, porque o adversário também pode ter um.",
+        "en": "The reserve tempo. If the kings stand in mutual zugzwang and it is your move, a pawn move that changes nothing passes the move to the opponent. So do not spend pawn moves needlessly in the endgame: each one may be the tempo that decides. And count the tempi on both sides, because the opponent may have one too."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/7p/3Kp3/4Pk2/8/7P/8 w - - 0 1",
+      "solutions": ["h3"],
+      "text": {
+        "pt": "Os reis estão nas casas minadas e a vez é sua. Você tem um peão na coluna h para passar a vez, e as pretas também. Um passo ou dois?",
+        "en": "The kings stand on the mined squares and it is your move. You have an h-pawn to pass the move, and so does Black. One step or two?"
+      },
+      "hint": {
+        "pt": "Conte: depois do seu lance e da resposta preta, quem precisa ter o último lance de peão?",
+        "en": "Count: after your move and Black's reply, who needs to have the last pawn move?"
+      },
+      "wrong": {
+        "h4": {
+          "pt": "As pretas respondem com o peão em h5. Os peões travam e a vez de mover o rei é sua.",
+          "en": "Black answers with the pawn to h5. The pawns lock and it is your turn to move the king."
+        }
+      },
+      "explain": {
+        "pt": "Com um passo, você fica com mais um tempo guardado. As pretas avançam o peão para h5, você avança para h4 e os lances de peão acabaram com a vez das pretas.",
+        "en": "With a single step you keep one more tempo in hand. Black advances the pawn to h5, you advance to h4, and the pawn moves have run out with Black to play."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5p2/5K2/4P2p/5k2/7P/8/8 b - - 1 64",
+      "moves": ["h4", "Ke7", "Kxe5"],
+      "text": {
+        "pt": "Agora de pretas. O rei branco defende e5 e ataca f7. Você ataca e5 e defende... nada ainda. Use o tempo de reserva.",
+        "en": "Now as Black. The white king defends e5 and attacks f7. You attack e5 and defend... nothing yet. Use the reserve tempo."
+      },
+      "hint": {
+        "pt": "Um lance de peão na coluna h trava os peões e passa a vez.",
+        "en": "A pawn move on the h-file locks the pawns and passes the move."
+      },
+      "explain": {
+        "pt": "Com os peões da coluna h travados, as brancas só têm lances de rei, e qualquer um deles larga o peão de e5. Avançar o peão para e6 só o entrega. Capturar em f7 também larga e5, e o seu rei chega primeiro ao peão de h3.",
+        "en": "With the h-pawns locked White only has king moves, and every one of them lets go of the e5 pawn. Pushing the pawn to e6 just gives it away. Taking on f7 lets go of e5 too, and your king gets to the h3 pawn first."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "8/2k5/p1P5/P1K5/8/8/8/8 w - - 0 1",
+      "arrows": ["c5d5", "d5d4", "d4c5"],
+      "squares": ["c7", "c8"],
+      "text": {
+        "pt": "Triangulação. Se a vez fosse das pretas, elas perderiam: o rei recua e o rei branco entra em b6 ou d6. Mas a vez é das brancas e não há peão para passar o tempo. Solução: o rei branco anda num triângulo, c5, d5, d4 e de volta, gastando três lances. O rei preto só tem c7 e c8 para ir e vir, e não consegue gastar um lance a mais. A posição se repete com a vez trocada.",
+        "en": "Triangulation. If it were Black's move, Black would lose: the king retreats and the white king enters on b6 or d6. But it is White's move and there is no pawn to burn a tempo. Solution: the white king walks a triangle, c5, d5, d4 and back, spending three moves. The black king only has c7 and c8 to shuffle between, and cannot spend an extra move. The position repeats with the move switched."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/2k5/p1P5/P1K5/8/8/8/8 w - - 0 1",
+      "solutions": ["Kd5"],
+      "text": {
+        "pt": "Comece o triângulo. Cuidado: o peão de c6 não pode ficar sem defesa agora.",
+        "en": "Start the triangle. Careful: the c6 pawn must not be left undefended right now."
+      },
+      "wrong": {
+        "Kd4": {
+          "pt": "O rei preto captura o peão de c6 e a partida empata. Primeiro d5, que ainda defende o peão.",
+          "en": "The black king captures the c6 pawn and the game is drawn. First d5, which still defends the pawn."
+        }
+      },
+      "explain": {
+        "pt": "Com o rei branco em d5, o rei preto tem de ir a c8. Em d8 ou b8 ele deixaria o rei branco entrar em d6 com ganho imediato. Diz-se que c8 é a casa correspondente a d5, assim como c7 corresponde a c5.",
+        "en": "With the white king on d5, the black king must go to c8. On d8 or b8 it would let the white king into d6 with an immediate win. We say c8 is the square corresponding to d5, just as c7 corresponds to c5."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1",
+      "arrows": ["d5d4", "d5d6"],
+      "text": {
+        "pt": "O rei preto foi para c8. Qual lance completa o plano?",
+        "en": "The black king went to c8. Which move completes the plan?"
+      },
+      "options": [
+        { "pt": "Rei em d6, entrando logo", "en": "King to d6, going in at once" },
+        { "pt": "Rei em c5, voltando", "en": "King to c5, going back" },
+        { "pt": "Rei em d4 ou c4, o terceiro canto do triângulo", "en": "King to d4 or c4, the third corner of the triangle" }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "De d4 o rei branco alcança c5 e d5. O rei preto não tem uma casa que toque c7 e c8 e de onde responda certo aos dois: se vai a c7, você joga o rei em c5; se fica em c8 depois de passar por d8 ou b8, você joga em d5. Entrar em d6 cedo demais permite o rei em d8 e, depois do avanço do peão com xeque, um afogamento.",
+        "en": "From d4 the white king reaches both c5 and d5. The black king has no square touching c7 and c8 from which it answers both correctly: if it goes to c7, you play the king to c5; if it returns to c8 via d8 or b8, you play to d5. Entering d6 too early allows the king to d8 and, after the pawn advances with check, a stalemate."
+      }
+    },
+    {
+      "type": "play",
+      "fen": "8/2k5/p1P5/P1K5/8/8/8/8 w - - 0 1",
+      "goal": "promote",
+      "maxMoves": 25,
+      "text": {
+        "pt": "Agora jogue a posição inteira contra o computador até promover um peão. Faça o triângulo, entregue a vez às pretas e entre com o rei.",
+        "en": "Now play the whole position against the computer until you promote a pawn. Walk the triangle, hand Black the move and go in with the king."
+      },
+      "explain": {
+        "pt": "O triângulo funciona sempre que o seu rei tem três casas para circular e o rei adversário só tem duas.",
+        "en": "The triangle works whenever your king has three squares to circle through and the enemy king has only two."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Reis em zugzwang mútuo e a vez é sua. Você tem um lance de peão livre e o adversário não tem nenhum. O que acontece?",
+        "en": "Kings in mutual zugzwang and it is your move. You have one free pawn move and the opponent has none. What happens?"
+      },
+      "options": [
+        { "pt": "Você joga o peão e o adversário fica em zugzwang", "en": "You play the pawn move and the opponent is in zugzwang" },
+        { "pt": "Você está em zugzwang do mesmo jeito", "en": "You are in zugzwang all the same" },
+        { "pt": "A partida empata por repetição", "en": "The game is drawn by repetition" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O lance de peão passa a vez sem mexer nos reis. É por isso que peões ainda na casa inicial valem ouro no final: eles podem andar um ou dois passos e escolher quem fica com o último tempo.",
+        "en": "The pawn move passes the turn without touching the kings. That is why pawns still on their starting squares are gold in the endgame: they can go one or two steps and choose who gets the last tempo."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["zugzwang"],
+      "rating": [1400, 1900],
+      "count": 5,
+      "text": {
+        "pt": "Cinco posições de zugzwang. Antes de calcular, pergunte: se a vez fosse do adversário, o que ele jogaria?",
+        "en": "Five zugzwang positions. Before calculating, ask: if it were the opponent's move, what would they play?"
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/1p6/8/K7/1Pk5/8/8/8 b - - 2 69",
+      "moves": ["b5", "Kb6", "Kxb4"],
+      "text": {
+        "pt": "Capturar o peão de b4 agora ou depois? Use o tempo de reserva.",
+        "en": "Capture the b4 pawn now or later? Use the reserve tempo."
+      },
+      "explain": {
+        "pt": "O avanço do peão trava a ala e deixa o rei branco em zugzwang: ele precisa largar o peão de b4, e o seu peão de b5 continua vivo.",
+        "en": "The pawn advance locks the wing and leaves the white king in zugzwang: it has to let go of the b4 pawn, and your b5 pawn stays alive."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/1p6/p1k3pp/P1P2p2/2PK1P1P/6P1/8 b - - 3 32",
+      "moves": ["h4", "Ke4", "Kxc4"],
+      "text": {
+        "pt": "O rei branco defende c4 e o seu rei o ataca. Quem tiver de mover o rei perde. Ache o lance que passa a vez.",
+        "en": "The white king defends c4 and your king attacks it. Whoever has to move the king loses. Find the move that passes the turn."
+      },
+      "explain": {
+        "pt": "Com o peão em h4 as brancas ficam sem lances de peão seguros e o rei precisa largar c4.",
+        "en": "With the pawn on h4 White runs out of safe pawn moves and the king has to let go of c4."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/5k2/5P1p/5K1P/8/8/8/8 w - - 0 1",
+      "solutions": ["Ke5"],
+      "text": {
+        "pt": "Se a vez fosse das pretas, elas estariam em zugzwang. Comece a triangulação.",
+        "en": "If it were Black's move, Black would be in zugzwang. Start the triangulation."
+      },
+      "explain": {
+        "pt": "O rei em e5 ainda defende o peão de f6. O rei preto vai a f8, você recua para e4 ou f4 e volta com a vez trocada.",
+        "en": "The king on e5 still defends the f6 pawn. The black king goes to f8, you step back to e4 or f4 and return with the move switched."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "8/8/8/8/3p1K2/1k1P4/8/8 b - - 0 1",
+      "solutions": ["Kc2"],
+      "text": {
+        "pt": "As casas minadas são c3 para você e e4 para as brancas. Ataque o peão de d3 pela casa certa.",
+        "en": "The mined squares are c3 for you and e4 for White. Attack the d3 pawn from the right square."
+      },
+      "explain": {
+        "pt": "De c2 você ataca o peão sem pisar em c3. As brancas têm de defender por e4, a casa minada delas, e só então o seu rei entra em c3.",
+        "en": "From c2 you attack the pawn without stepping on c3. White has to defend from e4, their mined square, and only then does your king step onto c3."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/p3k1p1/P5P1/5K2/8/8/8 w - - 2 47",
+      "moves": ["Ke4", "Kd6", "Kd4"],
+      "text": {
+        "pt": "Estrutura simétrica e travada. Ganha quem tiver a oposição. Jogue os dois próximos lances das brancas.",
+        "en": "A symmetrical, locked structure. Whoever holds the opposition wins. Play White's next two moves."
+      },
+      "explain": {
+        "pt": "Com os reis frente a frente e a vez das pretas, o rei preto precisa ceder um lado. Se vai para a ala da dama, o seu rei entra pela ala do rei, e vice-versa.",
+        "en": "With the kings facing each other and Black to move, the black king has to give up one side. If it heads for the queenside, your king enters on the kingside, and vice versa."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O que é zugzwang mútuo?",
+        "en": "What is mutual zugzwang?"
+      },
+      "options": [
+        { "pt": "Uma posição em que os dois lados estão em xeque", "en": "A position where both sides are in check" },
+        { "pt": "Uma posição em que quem tiver a vez sai prejudicado, seja quem for", "en": "A position where whoever is to move is worse off, whichever side it is" },
+        { "pt": "Uma posição em que nenhum lado tem lances legais", "en": "A position where neither side has legal moves" }
+      ],
+      "answer": 1
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Quando a triangulação funciona?",
+        "en": "When does triangulation work?"
+      },
+      "options": [
+        { "pt": "Quando o seu rei tem três casas para circular e o rei adversário só tem duas para responder", "en": "When your king has three squares to circle through and the enemy king has only two to answer with" },
+        { "pt": "Sempre que os reis estão em oposição", "en": "Whenever the kings are in opposition" },
+        { "pt": "Só quando há peões nas colunas a ou h", "en": "Only when there are pawns on the a- or h-files" }
+      ],
+      "answer": 0
+    }
+  ]
+}

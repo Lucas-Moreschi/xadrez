@@ -1,0 +1,198 @@
+{
+  "id": "n0-26-qual-e-a-ameaca",
+  "level": 0,
+  "order": 26,
+  "title": {
+    "pt": "Qual é a ameaça?",
+    "en": "What is the threat?"
+  },
+  "summary": {
+    "pt": "Todo lance do adversário quer alguma coisa. Descubra o quê antes de responder.",
+    "en": "Every opponent move wants something. Find out what before you answer."
+  },
+  "minutes": 7,
+  "skill": "practical",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "3r2k1/R4ppp/8/8/8/8/1P3PPP/6K1 w - - 0 1",
+      "arrows": [
+        "d8d1"
+      ],
+      "text": {
+        "pt": "Ameaça é o que o adversário faria se pudesse jogar de novo agora. Depois de cada lance dele, imagine que você passou a vez. O que ele capturaria? Que xeque daria? Aqui a torre preta quer descer até d1 e dar mate.",
+        "en": "A threat is what your opponent would do if they could move again right now. After each of their moves, imagine you passed. What would they capture? What check would they give? Here the black rook wants to drop to d1 with mate."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "3r2k1/R4ppp/8/8/8/8/1P3PPP/6K1 w - - 0 1",
+      "text": {
+        "pt": "A ameaça é mate em d1. Qual lance resolve?",
+        "en": "The threat is mate on d1. Which move solves it?"
+      },
+      "options": [
+        {
+          "pt": "Avançar o peão b",
+          "en": "Push the b-pawn"
+        },
+        {
+          "pt": "Avançar o peão h uma casa, abrindo uma saída",
+          "en": "Push the h-pawn one square, making an escape"
+        },
+        {
+          "pt": "Capturar o peão de f7 com a torre",
+          "en": "Take the f7 pawn with the rook"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Com o peão em h3, o rei foge para h2. O xeque em d1 deixa de ser mate.",
+        "en": "With the pawn on h3, the king can go to h2. The check on d1 is no longer mate."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/5ppp/8/8/1n6/8/PP3PPP/R3K2R w KQ - 0 1",
+      "answer": [
+        "c2"
+      ],
+      "text": {
+        "pt": "O cavalo preto acabou de chegar em b4. Toque na casa onde ele atacaria o rei e uma torre ao mesmo tempo.",
+        "en": "The black knight just arrived on b4. Tap the square where it would attack the king and a rook at once."
+      },
+      "explain": {
+        "pt": "De c2 ele ataca e1 e a1. Isso se chama garfo. Agora que você viu, dá para evitar.",
+        "en": "From c2 it attacks e1 and a1. That is called a fork. Now that you see it, you can avoid it."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/8/8/1n6/8/PP3PPP/R3K2R w KQ - 0 1",
+      "text": {
+        "pt": "Qual lance tira a casa c2 do cavalo?",
+        "en": "Which move takes the c2 square away from the knight?"
+      },
+      "options": [
+        {
+          "pt": "Rei para d2",
+          "en": "King to d2"
+        },
+        {
+          "pt": "Peão para h3",
+          "en": "Pawn to h3"
+        },
+        {
+          "pt": "Peão para f3",
+          "en": "Pawn to f3"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O rei em d2 cobre c2. Se o cavalo entrar, é capturado.",
+        "en": "The king on d2 covers c2. If the knight goes in, it is captured."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "4k3/8/8/8/6b1/5P2/3R4/R5K1 b - - 0 1",
+      "answer": [
+        "g4"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O peão branco avançou para f3. Toque na sua peça que ele ameaça capturar.",
+        "en": "You play Black. The white pawn moved to f3. Tap the piece of yours it threatens to capture."
+      },
+      "explain": {
+        "pt": "O peão de f3 captura na diagonal, em g4.",
+        "en": "The f3 pawn captures diagonally, on g4."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "4r1k1/5ppp/8/8/8/P7/1P3PPP/2R3K1 b - - 0 1",
+      "answer": [
+        "c8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Se a sua torre sair da última fileira, em que casa a torre branca dá mate?",
+        "en": "You play Black. If your rook leaves the back rank, on which square does the white rook give mate?"
+      },
+      "explain": {
+        "pt": "A sua torre de e8 guarda a última fileira. Ela não pode sair sem cuidado.",
+        "en": "Your e8 rook guards the back rank. It cannot leave carelessly."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "6k1/pp3ppp/8/3N4/8/8/PPr2PPP/6K1 b - - 0 1",
+      "answer": [
+        "e7",
+        "f6"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Toque nas duas casas de onde o cavalo branco daria xeque.",
+        "en": "You play Black. Tap the two squares from which the white knight would give check."
+      },
+      "explain": {
+        "pt": "De d5 o cavalo alcança e7, e de e7 ele ataca g8. Em f6 também há xeque, mas ali o peão de g7 captura.",
+        "en": "From d5 the knight reaches e7, and from e7 it attacks g8. On f6 it also gives check, but there the g7 pawn captures it."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário fez um lance que parece não querer nada. O que você faz?",
+        "en": "Your opponent made a move that seems to want nothing. What do you do?"
+      },
+      "options": [
+        {
+          "pt": "Ignoro e sigo o meu plano",
+          "en": "Ignore it and follow my plan"
+        },
+        {
+          "pt": "Procuro de novo: que linha abriu, o que essa peça ataca agora?",
+          "en": "Look again: which line opened, what does that piece attack now?"
+        },
+        {
+          "pt": "Copio o lance",
+          "en": "Copy the move"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Muitas ameaças vêm da linha que se abriu atrás da peça, não da peça que andou.",
+        "en": "Many threats come from the line that opened behind the piece, not from the piece that moved."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/5ppp/8/8/8/2q5/PP3PPP/R4RK1 w - - 0 1",
+      "text": {
+        "pt": "A dama preta está em c3, e o seu peão de b2 pode capturá-la. O que você faz?",
+        "en": "The black queen is on c3, and your b2 pawn can capture her. What do you do?"
+      },
+      "options": [
+        {
+          "pt": "Defendo o peão de b2",
+          "en": "Defend the b2 pawn"
+        },
+        {
+          "pt": "Mudo a torre de lugar",
+          "en": "Move the rook"
+        },
+        {
+          "pt": "Capturo a dama com o peão",
+          "en": "Capture the queen with the pawn"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Antes de defender, veja se você pode capturar o atacante. Aqui ele está de graça.",
+        "en": "Before defending, see if you can capture the attacker. Here it is free."
+      }
+    }
+  ]
+}

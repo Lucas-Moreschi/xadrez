@@ -1,0 +1,248 @@
+{
+  "id": "n1-29-melhore-a-pior-peca",
+  "level": 1,
+  "order": 29,
+  "title": {
+    "pt": "O que fazer quando não há tática",
+    "en": "What to do when there are no tactics"
+  },
+  "summary": {
+    "pt": "Sem captura nem ataque à vista, melhore a sua pior peça. É o plano mais simples do xadrez, e funciona sempre.",
+    "en": "With no capture or attack in sight, improve your worst piece. It is the simplest plan in chess, and it always works."
+  },
+  "minutes": 8,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r2q1rk1/ppp2ppp/2npbn2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1",
+      "squares": [
+        "c1",
+        "a1"
+      ],
+      "text": {
+        "pt": "Primeiro olhe xeques, capturas e ameaças dos dois lados. Se não houver nada, faça uma pergunta: qual das minhas peças faz menos? Aqui é o bispo de c1, que ainda não saiu, e com ele as torres sem coluna. Melhore essa peça com um lance simples. No lance seguinte, pergunte de novo.",
+        "en": "First look at checks, captures and threats for both sides. If there is nothing, ask one question: which of my pieces does the least? Here it is the bishop on c1, which has not moved yet, along with the rooks that have no file. Improve that piece with a simple move. Next move, ask again."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r4rk1/pp1q1ppp/2p2n2/8/8/2N2Q2/PPP2PPP/R4RK1 w - - 0 1",
+      "text": {
+        "pt": "Nenhuma captura boa. Qual peça branca faz menos?",
+        "en": "No good captures. Which white piece does the least?"
+      },
+      "options": [
+        {
+          "pt": "A dama de f3",
+          "en": "The queen on f3"
+        },
+        {
+          "pt": "A torre de a1",
+          "en": "The rook on a1"
+        },
+        {
+          "pt": "O cavalo de c3",
+          "en": "The knight on c3"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "A torre não tem nenhuma coluna. Há duas colunas abertas no centro esperando por ela.",
+        "en": "The rook has no file. There are two open files in the center waiting for it."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r4rk1/pp1q1ppp/2p2n2/8/8/2N2Q2/PPP2PPP/R4RK1 w - - 0 1",
+      "solutions": [
+        "Rad1"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Coloque a torre de a1 na coluna aberta, atacando a dama.",
+        "en": "Put the a1 rook on the open file, attacking the queen."
+      },
+      "explain": {
+        "pt": "Você melhorou a pior peça e ainda ganhou um tempo, porque a dama preta precisa sair.",
+        "en": "You improved your worst piece and gained a tempo too, because the black queen has to move."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "6k1/pp3ppp/2p5/3p4/3P4/2P5/PP2NPPP/6K1",
+      "arrows": [
+        "e2f4",
+        "f4d3",
+        "d3e5"
+      ],
+      "text": {
+        "pt": "Casas melhores por tipo de peça. Cavalo: no centro ou numa casa que os peões dele não atacam. Bispo: numa diagonal sem peões seus na frente. Torre: em coluna aberta ou na sétima fileira. Dama: perto do jogo, mas longe de peças que a ataquem. Rei: escondido no meio-jogo, ativo no final.",
+        "en": "Better squares by piece. Knight: in the center or on a square enemy pawns cannot attack. Bishop: on a diagonal with none of your pawns in front. Rook: on an open file or the seventh rank. Queen: near the action, but away from pieces that attack it. King: hidden in the middlegame, active in the endgame."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/pp3ppp/2p5/3p4/3P4/2P5/PP2NPPP/6K1 w - - 0 1",
+      "moves": [
+        "Nf4",
+        "Kf8",
+        "Nd3",
+        "Ke7",
+        "Ne5"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "O cavalo de e2 não faz nada. Leve-o até e5 passando por f4 e d3.",
+        "en": "The knight on e2 does nothing. Bring it to e5 through f4 and d3."
+      },
+      "explain": {
+        "pt": "Em três lances o cavalo saiu de um posto passivo para uma casa central, apoiada pelo peão de d4. Planejar é isto: escolher a casa e achar o caminho.",
+        "en": "In three moves the knight went from a passive spot to a central square, supported by the d4 pawn. That is planning: choose the square, then find the path."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r2q1rk1/ppp2ppp/2npbn2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1",
+      "text": {
+        "pt": "Qual lance melhora a pior peça sem criar problema?",
+        "en": "Which move improves the worst piece without creating a problem?"
+      },
+      "options": [
+        {
+          "pt": "[Bg5], desenvolvendo o bispo e cravando o cavalo",
+          "en": "[Bg5], developing the bishop and pinning the knight"
+        },
+        {
+          "pt": "[g4], atacando na ala do rei",
+          "en": "[g4], attacking on the kingside"
+        },
+        {
+          "pt": "[Kh1], esperando",
+          "en": "[Kh1], waiting"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "O bispo entra em jogo com uma função. Avançar o peão g só abriria o seu rei.",
+        "en": "The bishop joins the game with a job. Pushing the g-pawn would only open your king."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "choice",
+      "fen": "r3r1k1/ppp2ppp/8/8/8/2P5/PP3PPP/R5K1 w - - 0 1",
+      "text": {
+        "pt": "As pretas têm uma torre a mais e a coluna e. Mesmo assim, qual lance faz algum trabalho útil?",
+        "en": "Black has an extra rook and the e-file. Even so, which move does some useful work?"
+      },
+      "options": [
+        {
+          "pt": "[a3]",
+          "en": "[a3]"
+        },
+        {
+          "pt": "[Rd1], ocupando a outra coluna aberta",
+          "en": "[Rd1], taking the other open file"
+        },
+        {
+          "pt": "[h4]",
+          "en": "[h4]"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Torre parada em a1 não joga. Na coluna d ela pode entrar em d7.",
+        "en": "A rook sitting on a1 does not play. On the d-file it can enter on d7."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual é a primeira coisa a fazer antes de procurar a pior peça?",
+        "en": "What comes first, before looking for the worst piece?"
+      },
+      "options": [
+        {
+          "pt": "Olhar xeques, capturas e ameaças dos dois lados",
+          "en": "Look at checks, captures and threats for both sides"
+        },
+        {
+          "pt": "Contar os peões",
+          "en": "Count the pawns"
+        },
+        {
+          "pt": "Trocar as damas",
+          "en": "Trade queens"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Tática vem antes de plano. Só se melhora peça quando não há nada urgente.",
+        "en": "Tactics come before plans. You only improve pieces when nothing is urgent."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "6k1/pp3p1p/2p3p1/8/8/1P4P1/PBP2P1P/6K1 w - - 0 1",
+      "text": {
+        "pt": "O que o bispo de b2 tem de bom?",
+        "en": "What is good about the bishop on b2?"
+      },
+      "options": [
+        {
+          "pt": "Protege o rei",
+          "en": "It protects the king"
+        },
+        {
+          "pt": "Está perto dos peões pretos",
+          "en": "It is near the black pawns"
+        },
+        {
+          "pt": "Tem a grande diagonal livre",
+          "en": "It has the long diagonal open"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Nenhum peão tapa a diagonal, e ela passa por casas fracas ao lado do rei preto.",
+        "en": "No pawn blocks the diagonal, and it runs through weak squares next to the black king."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2q1rk1/pp3ppp/2p2n2/8/8/2N5/PPP2PPP/R2Q1RK1 w - - 0 1",
+      "answer": [
+        "d1",
+        "e1"
+      ],
+      "text": {
+        "pt": "Marque as duas casas da primeira fileira em que uma torre branca teria uma coluna aberta.",
+        "en": "Mark the two first rank squares where a white rook would have an open file."
+      },
+      "explain": {
+        "pt": "As colunas d e e não têm nenhum peão.",
+        "en": "The d-file and the e-file have no pawns."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "6k1/pp3ppp/2p5/3p4/3P4/2P5/PP2NPPP/6K1 w - - 0 1",
+      "moves": [
+        "Nf4",
+        "Kf8",
+        "Nd3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Comece a levar o cavalo para e5.",
+        "en": "Start bringing the knight to e5."
+      },
+      "explain": {
+        "pt": "De d3 ele também alcança c5. Uma boa casa costuma dar mais de uma opção.",
+        "en": "From d3 it also reaches c5. A good square usually gives more than one option."
+      }
+    }
+  ]
+}

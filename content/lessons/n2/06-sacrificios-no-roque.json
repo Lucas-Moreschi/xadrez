@@ -1,0 +1,262 @@
+{
+  "id": "n2-06-sacrificios-no-roque",
+  "level": 2,
+  "order": 6,
+  "title": { "pt": "Sacrifícios contra o roque", "en": "Sacrifices against the castled king" },
+  "summary": {
+    "pt": "Os sacrifícios clássicos em h7, g7 e h6, a abertura da coluna h e a eliminação do cavalo de f6 que protege o roque.",
+    "en": "The classic sacrifices on h7, g7 and h6, opening the h-file, and removing the f6 knight that guards the castled king."
+  },
+  "minutes": 14,
+  "skill": "tactics",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "O rei rocado tem quatro guardas: os peões de f7, g7 e h7 e o cavalo de f6, que vigia h7. Quando você tem mais peças perto do rei do que o adversário tem defensores, um sacrifício pode arrancar um desses guardas. Não se sacrifica na esperança: antes de entregar a peça, você precisa enxergar a continuação forçada, lance por lance, até o mate ou até recuperar o material com sobra. Para as pretas vale o mesmo, contra h2, g2, h3 e o cavalo de f3.",
+        "en": "The castled king has four guards: the pawns on f7, g7 and h7 and the knight on f6, which watches h7. When you have more pieces near the king than the opponent has defenders, a sacrifice can tear one of those guards away. You do not sacrifice on hope: before giving up the piece you must see the forced continuation, move by move, to mate or to winning the material back with interest. The same holds for Black, against h2, g2, h3 and the knight on f3."
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "3r1rk1/p1R2ppp/1p3n2/5Q1N/3q4/P4P2/1P4PP/1B3b1K w - - 0 24",
+      "arrows": ["f5h7", "b1h7", "f6h7", "h5f6"],
+      "squares": ["f6", "h7"],
+      "text": {
+        "pt": "Comece pelo guarda mais importante. A dama de f5 e o bispo de b1 estão na mesma diagonal, apontados para h7. Só o cavalo de f6 defende essa casa. O seu cavalo de h5 pode capturá-lo, e com xeque. Qualquer que seja a recaptura, h7 fica sem defesa.",
+        "en": "Start with the most important guard. The queen on f5 and the bishop on b1 stand on the same diagonal, aimed at h7. Only the knight on f6 defends that square. Your knight on h5 can capture it, and with check. Whatever the recapture, h7 is left undefended."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r1rk1/p1R2ppp/1p3n2/5Q1N/3q4/P4P2/1P4PP/1B3b1K w - - 0 24",
+      "moves": ["Nxf6+", "gxf6", "Qxh7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Elimine o defensor de h7 e dê mate.",
+        "en": "Remove the defender of h7 and give mate."
+      },
+      "explain": {
+        "pt": "Sem o cavalo de f6, a dama entra em h7 apoiada pelo bispo. Antes de atacar h7, sempre pergunte: quem defende essa casa, e posso eliminá-lo?",
+        "en": "Without the f6 knight, the queen lands on h7 backed by the bishop. Before attacking h7, always ask: who defends that square, and can I remove it?"
+      }
+    },
+    {
+      "type": "explain",
+      "fen": "rnbq1rk1/ppp1nppp/4p3/4P3/2pP4/3B1N2/P1PB1PPP/R2QK2R w KQ - 0 10",
+      "arrows": ["d3h7", "f3g5", "d1h5"],
+      "squares": ["h7"],
+      "text": {
+        "pt": "O sacrifício do bispo em h7, primeiro contato. Os sinais: o seu bispo aponta para h7, o seu cavalo chega a g5 com xeque, a sua dama chega a h5, e as pretas não têm cavalo em f6 (o peão de e5 não deixa). O bispo captura em h7 com xeque. Se o rei tomar, o cavalo dá xeque em g5 e a dama entra por h5. Você verá todas as defesas no nível 3. Por ora, aprenda o desenho e os três primeiros lances.",
+        "en": "The bishop sacrifice on h7, a first look. The signs: your bishop aims at h7, your knight can reach g5 with check, your queen can reach h5, and Black has no knight on f6 (the e5 pawn keeps it away). The bishop captures on h7 with check. If the king takes, the knight checks on g5 and the queen comes in via h5. You will study every defence in Level 3. For now, learn the picture and the first three moves."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnbq1rk1/ppp1nppp/4p3/4P3/2pP4/3B1N2/P1PB1PPP/R2QK2R w KQ - 0 10",
+      "moves": ["Bxh7+", "Kxh7", "Ng5+"],
+      "text": {
+        "pt": "As pretas acabaram de capturar um peão em c4 e atacam o seu bispo. Jogue o sacrifício em h7 e o xeque de cavalo que vem depois.",
+        "en": "Black has just captured a pawn on c4 and attacks your bishop. Play the sacrifice on h7 and the knight check that follows."
+      },
+      "explain": {
+        "pt": "Agora o rei tem de escolher. Se voltar a g8, a dama vai a h5 e ameaça mate em h7. Se for a h6, a dama vai a g4 e o rei leva mate em poucos lances. Se sair para g6, o peão h avança com ganho de tempo e o rei fica exposto no meio do tabuleiro. O ataque vale mais que o bispo.",
+        "en": "Now the king has to choose. If it goes back to g8, the queen comes to h5 and threatens mate on h7. If it goes to h6, the queen comes to g4 and the king is mated in a few moves. If it steps out to g6, the h-pawn advances with tempo and the king is caught in the open. The attack is worth more than the bishop."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r1nrk1/1b3pp1/p3pP1Q/3pN3/8/2p2PR1/PPP2qPP/4R2K w - - 3 22",
+      "moves": ["Rxg7+", "Nxg7", "Qxg7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Sacrifício em g7. A dama em h6 e o peão em f6 já cercam o rei. Só o peão de g7, defendido pelo cavalo, segura a posição. Arrombe g7.",
+        "en": "A sacrifice on g7. The queen on h6 and the pawn on f6 already surround the king. Only the g7 pawn, defended by the knight, holds the position. Break through on g7."
+      },
+      "hint": {
+        "pt": "Capture com a torre, não com a dama: a dama precisa ficar para dar o mate.",
+        "en": "Capture with the rook, not the queen: the queen has to stay to give mate."
+      },
+      "explain": {
+        "pt": "A torre se entregou em g7, o cavalo recapturou e a dama deu mate apoiada pelo peão de f6. Sacrifique a peça menos importante para o mate e guarde a que vai dar o golpe final.",
+        "en": "The rook gave itself up on g7, the knight recaptured and the queen mated with the f6 pawn's support. Sacrifice the piece that matters less for the mate and keep the one that delivers the final blow."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "3r3k/1p2n1p1/3pB1Pp/5P2/3RP3/pP2Q3/Prq5/K6R w - - 5 34",
+      "moves": ["Rxh6+", "gxh6", "Qxh6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Sacrifício em h6. As pretas ameaçam mate no seu rei, então só servem xeques. A torre de h1 e a dama de e3 apontam para h6.",
+        "en": "A sacrifice on h6. Black threatens mate against your king, so only checks will do. The rook on h1 and the queen on e3 both aim at h6."
+      },
+      "explain": {
+        "pt": "A torre arrancou o peão de h6 e a dama entrou no lugar. O bispo de e6 vigia g8 e o peão de g6 vigia h7: o rei não tem casas.",
+        "en": "The rook ripped away the h6 pawn and the queen took its place. The bishop on e6 watches g8 and the pawn on g6 watches h7: the king has no squares."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r5k1/pR5p/2nNp1pB/2r4n/3b4/2N5/PPP3PP/R6K b - - 1 22",
+      "moves": ["Ng3+", "hxg3", "Rh5#"],
+      "verify": "mate",
+      "text": {
+        "pt": "As pretas jogam. Abrir a coluna h: obrigue o peão de h2 a sair da coluna e use a torre de c5.",
+        "en": "Black to move. Opening the h-file: force the h2 pawn off the file and use the rook on c5."
+      },
+      "hint": {
+        "pt": "Um xeque de cavalo que só o peão de h2 pode capturar.",
+        "en": "A knight check that only the h2 pawn can capture."
+      },
+      "explain": {
+        "pt": "O peão capturou o cavalo e abriu a coluna h. O bispo de d4 vigia g1, e a torre deu mate em h5. Um peão arrancado da frente do rei abre uma coluna inteira para as torres.",
+        "en": "The pawn captured the knight and opened the h-file. The bishop on d4 watches g1, and the rook mated on h5. A pawn dragged away from the king opens a whole file for the rooks."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q1r1k/5pp1/3p1Nnp/4P2Q/1pPb1P2/1p1B3R/P6P/7K w - - 2 27",
+      "moves": ["Qxh6+", "gxh6", "Rxh6+", "Kg7", "Rh7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em três. A dama e a torre estão alinhadas na coluna h, e o cavalo de f6 tira g8 do rei.",
+        "en": "Mate in three. The queen and rook are lined up on the h-file, and the knight on f6 takes g8 from the king."
+      },
+      "hint": {
+        "pt": "Sacrifique a dama em h6. A torre termina o serviço.",
+        "en": "Sacrifice the queen on h6. The rook finishes the job."
+      },
+      "explain": {
+        "pt": "A dama abriu a coluna h com um sacrifício, a torre entrou com xeque e deu mate em h7, protegida pelo cavalo. O cavalo de f6 fez o trabalho silencioso: tirou g8 e defendeu h7.",
+        "en": "The queen opened the h-file with a sacrifice, the rook came in with check and mated on h7, protected by the knight. The f6 knight did the quiet work: it took away g8 and defended h7."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você está pensando em sacrificar uma peça em frente ao rei adversário. O que decide se o sacrifício é bom?",
+        "en": "You are thinking of sacrificing a piece in front of the enemy king. What decides whether the sacrifice is good?"
+      },
+      "options": [
+        { "pt": "Ter mais peças no ataque do que ele tem na defesa e uma continuação forçada que você calculou", "en": "Having more attackers than he has defenders, and a forced continuation you have calculated" },
+        { "pt": "O adversário ter menos tempo no relógio", "en": "The opponent having less time on the clock" },
+        { "pt": "O sacrifício dar xeque, não importa o que venha depois", "en": "The sacrifice giving check, no matter what comes next" }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Um xeque sozinho não basta. Conte quantas peças suas chegam ao rei nos próximos dois lances e quantas dele conseguem defender. Depois calcule os xeques até o fim.",
+        "en": "A check by itself is not enough. Count how many of your pieces reach the king in the next two moves and how many of his can defend. Then calculate the checks to the end."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": ["kingsideAttack", "sacrifice"],
+      "rating": [1000, 1500],
+      "count": 6,
+      "text": {
+        "pt": "Pratique ataques ao roque. Em cada posição, veja quais guardas o rei ainda tem e qual deles pode ser arrancado.",
+        "en": "Practise attacks on the castled king. In each position see which guards the king still has and which of them can be torn away."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "r4rk1/4bpp1/p2pbn1p/1q4N1/3pN3/4P1B1/P1Q2PPP/R4RK1 w - - 0 18",
+      "moves": ["Nxf6+", "gxf6", "Qh7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois lances. Quem defende h7?",
+        "en": "Mate in two moves. Who defends h7?"
+      },
+      "explain": {
+        "pt": "O cavalo de e4 capturou o defensor de h7 com xeque e ainda abriu a diagonal da dama. O cavalo de g5 apoia o mate.",
+        "en": "The knight on e4 captured the defender of h7 with check and also opened the queen's diagonal. The knight on g5 supports the mate."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b2rk1/pppn1ppp/4pP2/8/3B4/2PB4/P1Q2P1P/R3K1Nq w Q - 0 14",
+      "moves": ["Bxh7+", "Kh8", "fxg7#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois lances. A dama e o bispo apontam para h7, e o peão de f6 também participa.",
+        "en": "Mate in two moves. The queen and bishop aim at h7, and the f6 pawn takes part too."
+      },
+      "explain": {
+        "pt": "O rei não podia capturar o bispo, defendido pela dama. No canto, ele levou mate do peão, apoiado pelo bispo de d4.",
+        "en": "The king could not capture the bishop, which the queen defends. In the corner it was mated by the pawn, backed by the bishop on d4."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r3r1k1/5pp1/1p6/3pP2R/pBqn3P/P7/1P1R2QP/6K1 w - - 0 32",
+      "moves": ["Qxg7+", "Kxg7", "Rg2#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois lances com um sacrifício em g7.",
+        "en": "Mate in two moves with a sacrifice on g7."
+      },
+      "explain": {
+        "pt": "A dama puxou o rei para g7. A torre de h5 fecha a coluna h, o bispo de b4 vigia f8, e a outra torre dá mate na coluna g.",
+        "en": "The queen dragged the king to g7. The rook on h5 closes the h-file, the bishop on b4 watches f8, and the other rook mates on the g-file."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r4r1k/pp4b1/3Q3p/q3n3/2Bp1p2/8/PPP3P1/R4K1R w - - 8 28",
+      "moves": ["Rxh6+", "Bxh6", "Qxh6#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em dois lances com um sacrifício em h6.",
+        "en": "Mate in two moves with a sacrifice on h6."
+      },
+      "explain": {
+        "pt": "A torre tirou o peão de h6 e desviou o bispo de g7. A dama deu mate em h6, com o bispo de c4 vigiando g8.",
+        "en": "The rook removed the h6 pawn and deflected the bishop from g7. The queen mated on h6, with the bishop on c4 watching g8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "2r3k1/4B1p1/p3p3/1p1bP1Qq/1P1Pp3/P1P2r1P/6P1/2R3RK b - - 4 35",
+      "moves": ["Rxh3+", "gxh3", "Qxh3#"],
+      "verify": "mate",
+      "text": {
+        "pt": "As pretas jogam e dão mate em dois lances.",
+        "en": "Black to move and mate in two moves."
+      },
+      "explain": {
+        "pt": "A torre se sacrificou em h3 para arrancar o peão de g2. A dama recapturou com mate: a torre branca de g1 tira a casa de fuga do próprio rei.",
+        "en": "The rook sacrificed itself on h3 to drag the g2 pawn away. The queen recaptured with mate: the white rook on g1 takes the flight square from its own king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b3rk/pp4pp/2pR4/2P4q/4p2P/2Q1P1P1/PB3P2/6K1 w - - 0 31",
+      "moves": ["Qxg7+", "Rxg7", "Rd8+", "Qe8", "Rxe8#"],
+      "verify": "mate",
+      "text": {
+        "pt": "Mate em três. A dama e o bispo estão na grande diagonal, apontados para g7.",
+        "en": "Mate in three. The queen and bishop are on the long diagonal, aimed at g7."
+      },
+      "explain": {
+        "pt": "Depois do sacrifício, a torre preta ficou cravada em g7 pelo bispo de b2 e não pôde voltar para defender a última fileira.",
+        "en": "After the sacrifice, the black rook was pinned on g7 by the bishop on b2 and could not go back to defend the back rank."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que o cavalo de f6 é tão importante para o rei preto rocado?",
+        "en": "Why is the knight on f6 so important for the castled black king?"
+      },
+      "options": [
+        { "pt": "Porque ele impede o roque das brancas", "en": "Because it stops White from castling" },
+        { "pt": "Porque ele defende a casa h7 e mantém a dama branca longe de h5", "en": "Because it defends h7 and keeps the white queen away from h5" },
+        { "pt": "Porque ele defende o peão de b7", "en": "Because it defends the b7 pawn" }
+      ],
+      "answer": 1
+    }
+  ]
+}

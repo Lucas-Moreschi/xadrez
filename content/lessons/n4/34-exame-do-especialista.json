@@ -1,0 +1,226 @@
+{
+  "id": "n4-34-exame-do-especialista",
+  "level": 4,
+  "order": 34,
+  "title": {
+    "pt": "Exame do especialista",
+    "en": "The expert exam"
+  },
+  "summary": {
+    "pt": "Posições sem dica de tema, como na partida. Ninguém avisa que há um golpe, nem de que tipo.",
+    "en": "Positions without a theme hint, as in a real game. Nobody tells you there is a blow, or what kind."
+  },
+  "minutes": 18,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Aqui o enunciado não ajuda. Use a rotina inteira: o que o último lance mudou; reis, peças soltas e alinhamentos; todos os xeques e capturas; as ameaças; e só então o cálculo. Escreva a linha até a posição calma. Se errar, anote em qual etapa a rotina falhou.",
+        "en": "Here the prompt does not help. Use the full routine: what the last move changed; kings, loose pieces and alignments; all checks and captures; the threats; and only then calculation. Write the line down to a quiet position. If you fail, note which step of the routine failed."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/2k5/P2nBppp/8/3Kp3/5PPP/8 b - - 0 1",
+      "moves": [
+        "exf2",
+        "Ke2",
+        "Ne3",
+        "Kxf2",
+        "Ng4+",
+        "Ke1",
+        "Nxe5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Ache o melhor lance.",
+        "en": "You play Black. Find the best move."
+      },
+      "explain": {
+        "pt": "O peão levou o rei para a casa do garfo.",
+        "en": "The pawn dragged the king onto the forking square."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6pp/4Rpk1/1Nb1n3/3p1P2/1P4P1/r1P4P/3R2K1 b - - 0 1",
+      "moves": [
+        "d3+",
+        "Kf1",
+        "dxc2",
+        "Rc1",
+        "Nd3",
+        "Rxc2",
+        "Rxc2"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Ache o melhor lance.",
+        "en": "You play Black. Find the best move."
+      },
+      "explain": {
+        "pt": "O peão descobriu o bispo e chegou a c2 com ganho de tempo.",
+        "en": "The pawn uncovered the bishop and reached c2 with gain of tempo."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6p1/P1R2pk1/2R4p/6P1/1P5K/2Pr1r1P/8 b - - 0 1",
+      "moves": [
+        "Rf3+",
+        "Kh4",
+        "Rxh2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Ache o melhor lance.",
+        "en": "You play Black. Find the best move."
+      },
+      "explain": {
+        "pt": "O próprio peão branco de g4 tirou uma fuga do rei.",
+        "en": "White's own g4 pawn took an escape from the king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "7k/p5p1/1pp1P2p/7K/1PP5/P2P3Q/4q3/8 w - - 0 1",
+      "moves": [
+        "Kg6",
+        "Kg8",
+        "e7",
+        "Qxe7",
+        "Qc8+",
+        "Qf8",
+        "Qe6+"
+      ],
+      "text": {
+        "pt": "Ache o melhor lance.",
+        "en": "Find the best move."
+      },
+      "explain": {
+        "pt": "O rei saiu do xeque ameaçando mate, e o peão desviou a dama.",
+        "en": "The king left the check with a mating threat, and the pawn diverted the queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "5rk1/4p2p/r2p2pQ/1q1P4/6P1/Pp3P2/1P6/1KR4R b - - 0 1",
+      "moves": [
+        "Qd3+",
+        "Ka1",
+        "Rxa3+",
+        "bxa3",
+        "b2+",
+        "Ka2",
+        "bxc1=N+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Ache o melhor lance, e a melhor promoção.",
+        "en": "You play Black. Find the best move, and the best promotion."
+      },
+      "explain": {
+        "pt": "Com cavalo, a promoção dá xeque e as brancas não têm tempo para o ataque.",
+        "en": "As a knight, the pawn promotes with check, and White has no time for the attack."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "middlegame",
+        "veryLong"
+      ],
+      "rating": [
+        1900,
+        2400
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Sem dica de tema. Use a rotina.",
+        "en": "No theme hint. Use the routine."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/pK3k2/1pP5/P7/1P1n4/8/8 w - - 0 1",
+      "moves": [
+        "c6",
+        "bxa4",
+        "c7",
+        "axb3",
+        "c8=Q"
+      ],
+      "text": {
+        "pt": "Ache o melhor lance.",
+        "en": "Find the best move."
+      },
+      "explain": {
+        "pt": "O cavalo não alcança o peão c a tempo.",
+        "en": "The knight cannot catch the c-pawn in time."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "r6k/3R2R1/P4B2/8/4b3/K2p4/3Pr3/7q w - - 0 1",
+      "solutions": [
+        "Rg1#",
+        "Rg2#",
+        "Rg3#",
+        "Rg4#",
+        "Rg5#",
+        "Rg6#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Ache o melhor lance.",
+        "en": "Find the best move."
+      },
+      "explain": {
+        "pt": "A torre descobriu o xeque do bispo e continuou controlando a coluna g.",
+        "en": "The rook uncovered the bishop's check and kept control of the g-file."
+      }
+    },
+    {
+      "type": "move",
+      "fen": "rn2kb2/pp2ppp1/3p4/2p5/2P3n1/2NP2q1/PP2P3/R1B1QKNB b q - 1 12",
+      "solutions": [
+        "Nh2#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Ache o melhor lance.",
+        "en": "You play Black. Find the best move."
+      },
+      "explain": {
+        "pt": "O cavalo dá mate: a dama tira g2 e f2 do rei.",
+        "en": "The knight gives mate: the queen takes g2 and f2 from the king."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Você errou por não ver um xeque do adversário no terceiro lance da linha. O que treinar?",
+        "en": "You failed because you missed an opponent's check on move three of the line. What should you train?"
+      },
+      "options": [
+        {
+          "pt": "Mais aberturas",
+          "en": "More openings"
+        },
+        {
+          "pt": "Listar os xeques dele em cada posição da linha",
+          "en": "Listing their checks at every position in the line"
+        },
+        {
+          "pt": "Jogar mais rápido",
+          "en": "Playing faster"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "O erro foi de rotina, e a rotina se treina com problemas longos e lentos.",
+        "en": "It was a routine error, and routine is trained with long, slow puzzles."
+      }
+    }
+  ]
+}

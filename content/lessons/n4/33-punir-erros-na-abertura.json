@@ -1,0 +1,236 @@
+{
+  "id": "n4-33-punir-erros-na-abertura",
+  "level": 4,
+  "order": 33,
+  "title": {
+    "pt": "Punir erros na abertura",
+    "en": "Punishing opening mistakes"
+  },
+  "summary": {
+    "pt": "Quando o adversário sai da teoria, pare e calcule. Damas gananciosas, reis no centro e peças soltas.",
+    "en": "When your opponent leaves theory, stop and calculate. Greedy queens, kings in the center and loose pieces."
+  },
+  "minutes": 15,
+  "skill": "openings",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Fora do livro, nem todo lance estranho é erro. Verifique três sinais: a dama dele saiu cedo e pode ser atacada; o rei continua no centro com linhas abertas; há peças sem defesa. Se nenhum aparece, desenvolva. Se um aparece, gaste tempo: é o momento mais lucrativo do relógio.",
+        "en": "Out of book, not every strange move is a mistake. Check three signs: their queen came out early and can be attacked; the king is still in the center with open lines; there are undefended pieces. If none appears, develop. If one does, spend time: it is the best use of your clock."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn2kbnr/pp3ppp/4p3/8/3P4/8/PP1BBPqP/R2QK2R w KQkq - 0 1",
+      "moves": [
+        "Bf3",
+        "Qg6",
+        "Bxb7",
+        "Nd7",
+        "Bxa8"
+      ],
+      "text": {
+        "pt": "A dama preta comeu em g2. Qual é o preço?",
+        "en": "The black queen ate on g2. What is the price?"
+      },
+      "explain": {
+        "pt": "O bispo atacou a dama e abriu caminho até b7 e a8.",
+        "en": "The bishop attacked the queen and opened the way to b7 and a8."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b2rk1/pp2bp2/2p1pn1p/4R3/3q4/3B4/PPP2PPP/RN1Q2K1 w - - 0 1",
+      "moves": [
+        "Bh7+",
+        "Kxh7",
+        "Qxd4",
+        "Rd8",
+        "Qc3"
+      ],
+      "text": {
+        "pt": "A dama preta veio ao centro. Descubra o ataque.",
+        "en": "The black queen came to the center. Discover the attack."
+      },
+      "explain": {
+        "pt": "O bispo saiu com xeque, e a coluna d fez o resto.",
+        "en": "The bishop left with check, and the d-file did the rest."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rnQb1rk1/ppp3pp/8/8/1q2n3/2N1B3/PP3PPP/R3K1NR w KQ - 0 1",
+      "moves": [
+        "Qe6+",
+        "Kh8",
+        "Qxe4",
+        "Qxb2",
+        "Rc1"
+      ],
+      "text": {
+        "pt": "As pretas atacam você no centro. Defenda-se ganhando material.",
+        "en": "Black attacks you in the center. Defend while winning material."
+      },
+      "explain": {
+        "pt": "O xeque levou a dama até e4, de onde ela defende e ataca.",
+        "en": "The check brought the queen to e4, where she defends and attacks."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q2nr/ppp2kpp/5b2/3p4/2Q1P3/2N2bP1/PPP5/R1B1KR2 w Q - 0 1",
+      "moves": [
+        "Nxd5",
+        "b5",
+        "Qb3"
+      ],
+      "text": {
+        "pt": "O bispo de f3 está na coluna da sua torre, e o rei preto está em f7. Abra a diagonal.",
+        "en": "The bishop on f3 stands on your rook's file, and the black king is on f7. Open the diagonal."
+      },
+      "explain": {
+        "pt": "A dama manteve a diagonal até f7, e o bispo de f3 continua atacado.",
+        "en": "The queen kept the diagonal to f7, and the bishop on f3 is still attacked."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1b1rk2/pppp1Bpp/8/2q1nQN1/5B2/8/PP3PPP/RN2R1K1 b - - 0 1",
+      "moves": [
+        "Nf3+",
+        "Nxf3",
+        "Rxe1+",
+        "Nxe1",
+        "Qxf5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. As brancas atacam com tudo. O seu cavalo de e5 esconde algo.",
+        "en": "You play Black. White attacks with everything. Your knight on e5 hides something."
+      },
+      "explain": {
+        "pt": "O xeque do cavalo abriu linhas para a sua torre e para a sua dama.",
+        "en": "The knight check opened lines for both your rook and your queen."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn2k2r/2q2ppp/p2bp3/1N6/4bB2/P7/1PPQ2PP/2KR1B1R b kq - 0 1",
+      "moves": [
+        "Qxc2+",
+        "Qxc2",
+        "Bxf4+",
+        "Qd2",
+        "Bxd2+"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. A sua dama está atacada. Venda-a caro.",
+        "en": "You play Black. Your queen is attacked. Sell her dearly."
+      },
+      "explain": {
+        "pt": "A dama branca foi desviada, e o bispo a recuperou com xeque.",
+        "en": "The white queen was diverted, and the bishop won her back with check."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "opening"
+      ],
+      "rating": [
+        1700,
+        2300
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Posições de abertura. Procure dama, rei e peças soltas.",
+        "en": "Opening positions. Look at queen, king and loose pieces."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "2kr2nr/p3bppp/1pn5/3NN2q/3P2b1/3B4/P4PPP/R1B2RK1 w - - 0 1",
+      "moves": [
+        "Ba6+",
+        "Kb8",
+        "Nxc6+",
+        "Ka8",
+        "Nc7#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você entregou a dama por um ataque. Termine.",
+        "en": "You gave up the queen for an attack. Finish it."
+      },
+      "explain": {
+        "pt": "Três peças menores bastaram contra o rei exposto.",
+        "en": "Three minor pieces were enough against the exposed king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "rn2k2r/ppp2ppp/4p3/8/3P4/2N1PN1q/PPP1B2b/R2QR2K b kq - 0 1",
+      "moves": [
+        "Bf4+",
+        "Kg1",
+        "Bxe3#"
+      ],
+      "verify": "mate",
+      "text": {
+        "pt": "Você joga de pretas. Escolha a casa certa para o bispo.",
+        "en": "You play Black. Choose the right square for the bishop."
+      },
+      "explain": {
+        "pt": "Em e3 o bispo dá xeque e tira f2 do rei.",
+        "en": "On e3 the bishop gives check and takes f2 from the king."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r1bq1k1r/ppp2Bpp/2n5/8/4P3/2n2N2/P1PQ1PPP/R1B2RK1 b - - 0 1",
+      "moves": [
+        "Qxd2",
+        "Bxd2",
+        "Ne2+",
+        "Kh1",
+        "Kxf7"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O seu cavalo está atacado em c3, e há um bispo em f7.",
+        "en": "You play Black. Your knight is attacked on c3, and there is a bishop on f7."
+      },
+      "explain": {
+        "pt": "O xeque intermediário salvou o cavalo antes de tomar o bispo.",
+        "en": "The in-between check saved the knight before taking the bishop."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário fez um lance que você nunca viu, no lance 6. Qual é o primeiro passo?",
+        "en": "Your opponent plays a move you have never seen, on move 6. What is the first step?"
+      },
+      "options": [
+        {
+          "pt": "Atacar imediatamente",
+          "en": "Attack immediately"
+        },
+        {
+          "pt": "Jogar rápido o lance do seu repertório",
+          "en": "Quickly play your repertoire move"
+        },
+        {
+          "pt": "Ver o que ele ameaça e o que deixou de defender",
+          "en": "See what it threatens and what it stopped defending"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Todo lance muda duas coisas: o que ataca e o que abandona.",
+        "en": "Every move changes two things: what it attacks and what it abandons."
+      }
+    }
+  ]
+}

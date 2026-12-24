@@ -1,0 +1,215 @@
+{
+  "id": "n3-42-ataque-com-ne5-e-f4",
+  "level": 3,
+  "order": 42,
+  "title": {
+    "pt": "O ataque com cavalo em e5 e peão em f4",
+    "en": "The attack with a knight on e5 and pawn on f4"
+  },
+  "summary": {
+    "pt": "Um plano direto contra o roque, comum no Londres, no Colle e no Stonewall.",
+    "en": "A direct plan against the castle, common in the London, the Colle and the Stonewall."
+  },
+  "minutes": 11,
+  "skill": "strategy",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "r2q1rk1/pb1nbppp/1p2pn2/2ppN3/3P1P2/2PBP3/PP1N2PP/R1BQ1RK1 w - - 0 1",
+      "arrows": [
+        "d1f3",
+        "f3h3",
+        "d3h7"
+      ],
+      "text": {
+        "pt": "Cavalo em e5, apoiado pelos peões de d4 e f4, e bispo em d3 mirando h7. As brancas querem a dama em f3 e h3 e a torre na coluna f. As pretas têm um antídoto claro: ocupar e4 e trocar o cavalo de e5.",
+        "en": "Knight on e5, supported by the d4 and f4 pawns, and bishop on d3 aiming at h7. White wants the queen on f3 and h3 and the rook on the f-file. Black has a clear antidote: occupy e4 and trade the e5 knight."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r2q1rk1/pb1nbppp/1p2pn2/2ppN3/3P1P2/2PBP3/PP1N2PP/R1BQ1RK1 w - - 0 1",
+      "moves": [
+        "Qf3",
+        "Rc8",
+        "Qh3",
+        "g6",
+        "Ndf3"
+      ],
+      "verify": "none",
+      "text": {
+        "pt": "Leve a dama até a coluna h e traga o outro cavalo.",
+        "en": "Bring the queen to the h-file and add the other knight."
+      },
+      "explain": {
+        "pt": "As pretas tiveram que mexer em g6, e as casas f6 e h6 ficaram mais fracas.",
+        "en": "Black had to play g6, and the f6 and h6 squares got weaker."
+      }
+    },
+    {
+      "type": "squares",
+      "fen": "r2q1rk1/pb1nbppp/1p2pn2/2ppN3/3P1P2/2PBP3/PP1N2PP/R1BQ1RK1 w - - 0 1",
+      "answer": [
+        "d4",
+        "f4"
+      ],
+      "text": {
+        "pt": "Toque nos dois peões que sustentam o cavalo de e5.",
+        "en": "Tap the two pawns that support the e5 knight."
+      },
+      "explain": {
+        "pt": "Se um cavalo preto capturar em e5, um deles recaptura e abre linhas.",
+        "en": "If a black knight captures on e5, one of them recaptures and opens lines."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "r2q1rk1/pb1nbppp/1p2pn2/2ppN3/3P1P2/2PBP3/PP1N2PP/R1BQ1RK1 b - - 0 1",
+      "text": {
+        "pt": "Você está de pretas. Qual lance ataca o plano branco na raiz?",
+        "en": "You play Black. Which move hits White's plan at the root?"
+      },
+      "options": [
+        {
+          "pt": "Cavalo para e4",
+          "en": "Knight to e4"
+        },
+        {
+          "pt": "Peão para h6",
+          "en": "Pawn to h6"
+        },
+        {
+          "pt": "Peão para a5",
+          "en": "Pawn to a5"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Em e4 o cavalo tapa a diagonal do bispo de d3 e obriga uma troca.",
+        "en": "On e4 the knight blocks the d3 bishop's diagonal and forces a trade."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Qual fraqueza as brancas aceitam ao jogar o peão para f4?",
+        "en": "What weakness does White accept by playing the pawn to f4?"
+      },
+      "options": [
+        {
+          "pt": "O peão a",
+          "en": "The a-pawn"
+        },
+        {
+          "pt": "A coluna d",
+          "en": "The d-file"
+        },
+        {
+          "pt": "A casa e4, que nenhum peão mais controla",
+          "en": "The e4 square, which no pawn controls anymore"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Com peões em d4, e3 e f4, e4 vira um posto para as pretas.",
+        "en": "With pawns on d4, e3 and f4, e4 becomes an outpost for Black."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "squares",
+      "fen": "r2q1rk1/pb1nbppp/1p2pn2/2ppN3/3P1P2/2PBP3/PP1N2PP/R1BQ1RK1 b - - 0 1",
+      "answer": [
+        "e4"
+      ],
+      "orientation": "b",
+      "text": {
+        "pt": "De pretas: toque na casa central que virou posto para o seu cavalo.",
+        "en": "As Black: tap the central square that became an outpost for your knight."
+      },
+      "explain": {
+        "pt": "Nenhum peão branco pode expulsar uma peça de e4.",
+        "en": "No white pawn can drive a piece away from e4."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O ataque com Ne5 e f4 funciona melhor quando:",
+        "en": "The attack with Ne5 and f4 works best when:"
+      },
+      "options": [
+        {
+          "pt": "O centro está aberto",
+          "en": "The center is open"
+        },
+        {
+          "pt": "O centro está firme e as pretas não controlam e4",
+          "en": "The center is stable and Black does not control e4"
+        },
+        {
+          "pt": "As damas foram trocadas",
+          "en": "Queens are off"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Centro estável dá tempo para trazer as peças para o rei.",
+        "en": "A stable center gives time to bring pieces toward the king."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "As pretas trocam o cavalo em e5. Com qual peão recapturar para abrir a coluna f?",
+        "en": "Black trades the knight on e5. Which pawn should recapture to open the f-file?"
+      },
+      "options": [
+        {
+          "pt": "O peão f",
+          "en": "The f-pawn"
+        },
+        {
+          "pt": "O peão d",
+          "en": "The d-pawn"
+        },
+        {
+          "pt": "O peão e",
+          "en": "The e-pawn"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "A torre de f1 entra no ataque na hora, e o cavalo preto de f6 é expulso.",
+        "en": "The f1 rook joins the attack at once, and the black knight on f6 is chased away."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O ataque não anda e as pretas ocuparam e4. O que fazer?",
+        "en": "The attack is stuck and Black has occupied e4. What do you do?"
+      },
+      "options": [
+        {
+          "pt": "Sacrificar em h7 de qualquer jeito",
+          "en": "Sacrifice on h7 anyway"
+        },
+        {
+          "pt": "Avançar os peões da ala da dama sem plano",
+          "en": "Push queenside pawns without a plan"
+        },
+        {
+          "pt": "Trocar o cavalo de e4 e refazer o plano",
+          "en": "Trade the e4 knight and rethink the plan"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Plano bom é o que a posição ainda permite.",
+        "en": "A good plan is one the position still allows."
+      }
+    }
+  ]
+}

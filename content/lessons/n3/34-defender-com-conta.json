@@ -1,0 +1,203 @@
+{
+  "id": "n3-34-defender-com-conta",
+  "level": 3,
+  "order": 34,
+  "title": {
+    "pt": "Defender com a conta certa",
+    "en": "Defending with accurate calculation"
+  },
+  "summary": {
+    "pt": "Trocar na hora certa, voltar com o rei e contra-atacar: três defesas de final.",
+    "en": "Trade at the right time, bring the king back and counterattack: three endgame defenses."
+  },
+  "minutes": 12,
+  "skill": "calculation",
+  "steps": [
+    {
+      "type": "explain",
+      "text": {
+        "pt": "Defender não é só segurar. Em finais, três recursos aparecem sempre: trocar a última peça para um final de peões que você já calculou, pôr o rei na casa que segura os peões passados e responder a uma ameaça com outra maior. Calcule a posição depois da troca antes de trocar.",
+        "en": "Defending is not just holding on. In endings, three resources keep appearing: trading the last piece into a pawn ending you have already calculated, putting your king on the square that holds the passed pawns, and answering a threat with a bigger one. Calculate the position after the trade before trading."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/5pp1/2kNp3/2P1Pn1p/3K1P2/6P1/8/8 w - - 4 49",
+      "moves": [
+        "Nxf5",
+        "exf5",
+        "Kc4"
+      ],
+      "text": {
+        "pt": "Troque os cavalos e escolha a casa do rei.",
+        "en": "Trade knights and choose your king's square."
+      },
+      "explain": {
+        "pt": "De c4 o rei defende c5, e o peão de f4 continua defendendo e5.",
+        "en": "From c4 the king defends c5, and the f4 pawn still defends e5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1p6/p1p5/2P1kb2/PP3p2/2KB4/6P1/8 w - - 3 40",
+      "moves": [
+        "Bxf5",
+        "Kxf5",
+        "Kd4"
+      ],
+      "text": {
+        "pt": "Troque os bispos e volte a tempo.",
+        "en": "Trade bishops and get back in time."
+      },
+      "explain": {
+        "pt": "O rei em d4 ficou perto dos dois lados: segura o peão f e apoia c5.",
+        "en": "The king on d4 stayed near both sides: it can stop the f-pawn and supports c5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "r5k1/pp3p2/2p1bbpp/2P1p3/8/P1N1PBP1/1P1r1P1P/2R2RK1 w - - 2 17",
+      "moves": [
+        "Ne4",
+        "Rxb2",
+        "Nxf6+",
+        "Kg7",
+        "Ne4"
+      ],
+      "text": {
+        "pt": "A torre preta entrou na sua segunda fileira. Contra-ataque.",
+        "en": "The black rook is on your second rank. Counterattack."
+      },
+      "explain": {
+        "pt": "O cavalo atacou a torre e o bispo de f6. As pretas pegaram b2, você pegou a peça.",
+        "en": "The knight attacked the rook and the f6 bishop. Black took b2, you took the piece."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Antes de trocar a última peça e entrar num final de peões, o que é obrigatório?",
+        "en": "Before trading the last piece into a pawn ending, what is mandatory?"
+      },
+      "options": [
+        {
+          "pt": "Ter mais peões",
+          "en": "Having more pawns"
+        },
+        {
+          "pt": "Ter tempo no relógio",
+          "en": "Having time on the clock"
+        },
+        {
+          "pt": "Calcular o final de peões até um resultado claro",
+          "en": "Calculating the pawn ending to a clear result"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Final de peões não perdoa: um lance errado muda o resultado.",
+        "en": "Pawn endings are unforgiving: one wrong move changes the result."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "defensiveMove"
+      ],
+      "rating": [
+        1400,
+        1900
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Só uma defesa serve. Compare as candidatas.",
+        "en": "Only one defense works. Compare the candidates."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "2r1r1k1/3R2pp/R1n5/5pN1/1p3P1P/4PKP1/1P6/8 b - - 1 29",
+      "moves": [
+        "Nb8",
+        "Rxg7+",
+        "Kxg7",
+        "Ra7+",
+        "Kg8"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O seu cavalo está atacado pela torre. Ache o ataque duplo.",
+        "en": "You play Black. Your knight is attacked by the rook. Find the double attack."
+      },
+      "explain": {
+        "pt": "O cavalo em b8 atacou a6 e d7. As brancas salvaram o que puderam com xeque.",
+        "en": "The knight on b8 attacked a6 and d7. White saved what they could with check."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/pp2r1p1/7p/2k5/2pp1RPP/5P2/PPP2K2/8 b - - 0 32",
+      "moves": [
+        "d3",
+        "cxd3",
+        "cxd3",
+        "b4+",
+        "Kd5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. Crie um peão passado antes de cuidar do resto.",
+        "en": "You play Black. Create a passed pawn before dealing with anything else."
+      },
+      "explain": {
+        "pt": "O peão em d3 prende o rei branco, e o seu rei ficou ativo em d5.",
+        "en": "The pawn on d3 ties down the white king, and your king is active on d5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/4kp1p/p6P/1p3K2/1P3P2/P7/8 w - - 2 43",
+      "moves": [
+        "Ke4",
+        "f5+",
+        "Kd4",
+        "Kd6",
+        "f4"
+      ],
+      "text": {
+        "pt": "Fique perto dos peões. Qual casa do rei para o avanço?",
+        "en": "Stay near the pawns. Which king square stops the advance?"
+      },
+      "explain": {
+        "pt": "De d4 o rei alcança o peão f e continua no centro.",
+        "en": "From d4 the king can reach the f-pawn and stays central."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "O adversário ataca uma peça sua. Quando o contra-ataque é melhor que a defesa?",
+        "en": "Your opponent attacks a piece of yours. When is counterattack better than defense?"
+      },
+      "options": [
+        {
+          "pt": "Quando a sua ameaça vale pelo menos tanto quanto a dele",
+          "en": "When your threat is worth at least as much as theirs"
+        },
+        {
+          "pt": "Sempre",
+          "en": "Always"
+        },
+        {
+          "pt": "Quando você tem menos tempo",
+          "en": "When you have less time"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "Compare o que cada um ganha se os dois executarem a ameaça.",
+        "en": "Compare what each side gains if both threats are carried out."
+      }
+    }
+  ]
+}

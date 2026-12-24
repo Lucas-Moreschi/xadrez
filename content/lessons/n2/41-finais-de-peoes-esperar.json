@@ -1,0 +1,212 @@
+{
+  "id": "n2-41-finais-de-peoes-esperar",
+  "level": 2,
+  "order": 41,
+  "title": {
+    "pt": "Finais de peões: o lance que espera",
+    "en": "Pawn endings: the waiting move"
+  },
+  "summary": {
+    "pt": "Às vezes o melhor lance não captura nada: ele passa a vez.",
+    "en": "Sometimes the best move captures nothing: it passes the turn."
+  },
+  "minutes": 9,
+  "skill": "endgames",
+  "steps": [
+    {
+      "type": "explain",
+      "fen": "8/8/8/2k4p/p1p2P1P/P1K5/8/8 w - - 0 1",
+      "text": {
+        "pt": "Dois reis presos na defesa: quem tiver um lance de sobra ganha. Aqui o rei branco segura c4 e o preto o defende. O peão de f4 é o lance de sobra. Quando ele andar, o rei preto terá que largar alguma coisa. Guarde lances de peão para esses momentos.",
+        "en": "Two kings tied to defense: whoever has a spare move wins. Here the white king watches c4 and the black one defends it. The f4 pawn is the spare move. When it advances, the black king will have to let go of something. Save pawn moves for these moments."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/8/8/2k4p/p1p2P1P/P1K5/8/8 w - - 1 48",
+      "moves": [
+        "f5",
+        "Kd5",
+        "f6",
+        "Ke6",
+        "Kxc4"
+      ],
+      "text": {
+        "pt": "Use o peão passado para arrastar o rei preto.",
+        "en": "Use the passed pawn to drag the black king away."
+      },
+      "explain": {
+        "pt": "O rei foi atrás do peão f, e c4 ficou sem defesa.",
+        "en": "The king went after the f-pawn, and c4 was left undefended."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1p5p/p2k2pP/P4pP1/3K1P2/2P5/8/8 w - - 4 65",
+      "moves": [
+        "c4",
+        "Kc6",
+        "Ke5"
+      ],
+      "text": {
+        "pt": "Não capture nada. Que avanço tira as casas do rei preto?",
+        "en": "Do not capture anything. Which push takes squares from the black king?"
+      },
+      "explain": {
+        "pt": "O peão em c4 cobre d5 e b5. O rei preto recuou, e o seu entrou em e5.",
+        "en": "The pawn on c4 covers d5 and b5. The black king stepped back, and yours entered on e5."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/1p6/2p2k2/2P1p1p1/1KP3P1/8/1P6/8 b - - 0 46",
+      "moves": [
+        "e4",
+        "Kc3",
+        "Ke5"
+      ],
+      "text": {
+        "pt": "Você joga de pretas. O seu peão passado empurra o rei branco para longe.",
+        "en": "You play Black. Your passed pawn pushes the white king away."
+      },
+      "explain": {
+        "pt": "Com o peão em e4, o rei branco teve que voltar, e o seu ocupou e5.",
+        "en": "With the pawn on e4, the white king had to come back, and yours took e5."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Por que guardar um avanço de peão para depois?",
+        "en": "Why save a pawn push for later?"
+      },
+      "options": [
+        {
+          "pt": "Porque peão parado vale mais",
+          "en": "Because an unmoved pawn is worth more"
+        },
+        {
+          "pt": "Porque ele promove mais rápido",
+          "en": "Because it promotes faster"
+        },
+        {
+          "pt": "Porque ele pode passar a vez quando os reis estiverem travados",
+          "en": "Because it can pass the turn when the kings are locked"
+        }
+      ],
+      "answer": 2,
+      "explain": {
+        "pt": "Esses lances se chamam tempos de reserva.",
+        "en": "These moves are called reserve tempi."
+      }
+    },
+    {
+      "type": "puzzles",
+      "themes": [
+        "pawnEndgame"
+      ],
+      "rating": [
+        1000,
+        1500
+      ],
+      "count": 5,
+      "text": {
+        "pt": "Finais de peões. Conte os lances de sobra dos dois lados.",
+        "en": "Pawn endings. Count the spare moves on both sides."
+      }
+    }
+  ],
+  "test": [
+    {
+      "type": "line",
+      "fen": "8/8/p2k4/P2P1p1p/3K4/7P/8/8 w - - 0 41",
+      "moves": [
+        "h4",
+        "f4",
+        "Ke4",
+        "f3",
+        "Kxf3"
+      ],
+      "text": {
+        "pt": "O peão h preto avançou. Trave-o e pare o outro.",
+        "en": "The black h-pawn advanced. Lock it and stop the other one."
+      },
+      "explain": {
+        "pt": "O rei alcançou o peão f, e os seus peões seguem vivos.",
+        "en": "The king caught the f-pawn, and your pawns are still alive."
+      }
+    },
+    {
+      "type": "line",
+      "fen": "8/6pp/8/2K2P2/6P1/7k/8/8 w - - 0 52",
+      "moves": [
+        "g5",
+        "Kg4",
+        "f6",
+        "gxf6",
+        "gxf6"
+      ],
+      "text": {
+        "pt": "Avance na ordem certa para criar um passado.",
+        "en": "Push in the right order to create a passed pawn."
+      },
+      "explain": {
+        "pt": "A troca em f6 deixou um peão que o rei preto não alcança.",
+        "en": "The trade on f6 left a pawn the black king cannot catch."
+      }
+    },
+    {
+      "type": "choice",
+      "fen": "8/8/8/2k4p/p1p2P1P/P1K5/8/8 w - - 0 1",
+      "text": {
+        "pt": "Se fosse a vez das pretas aqui, o que aconteceria?",
+        "en": "If it were Black's turn here, what would happen?"
+      },
+      "options": [
+        {
+          "pt": "O rei preto teria que andar, porque não há lance de peão",
+          "en": "The black king would have to move, because there is no pawn move"
+        },
+        {
+          "pt": "As pretas ganhariam",
+          "en": "Black would win"
+        },
+        {
+          "pt": "Seria afogamento",
+          "en": "It would be stalemate"
+        }
+      ],
+      "answer": 0,
+      "explain": {
+        "pt": "As pretas não têm lance de peão: a4, c4 e h5 estão bloqueados. Só o rei anda.",
+        "en": "Black has no pawn moves: a4, c4 and h5 are blocked. Only the king can move."
+      }
+    },
+    {
+      "type": "choice",
+      "text": {
+        "pt": "Os dois lados têm um lance de peão de sobra e é a sua vez. Quem fica em zugzwang primeiro?",
+        "en": "Both sides have one spare pawn move and it is your turn. Who falls into zugzwang first?"
+      },
+      "options": [
+        {
+          "pt": "O adversário",
+          "en": "The opponent"
+        },
+        {
+          "pt": "Você, depois que cada um gastar o seu",
+          "en": "You, after each spends theirs"
+        },
+        {
+          "pt": "Ninguém",
+          "en": "Nobody"
+        }
+      ],
+      "answer": 1,
+      "explain": {
+        "pt": "Lances de sobra iguais se anulam. Continua valendo quem tinha a vez.",
+        "en": "Equal spare moves cancel out. What matters is still whose turn it was."
+      }
+    }
+  ]
+}
