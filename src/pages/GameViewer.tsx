@@ -1,21 +1,25 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Chess } from 'chess.js';
-import { reviewGame, MOVE_CLASSES, CLASS_GLYPH, type GameAnalysis, type GameReview } from '../analysis/review';
+import { reviewGame, type GameAnalysis, type GameReview } from '../analysis/review';
 import { analysisQueue, DEEP_DEPTH, loadAnalysis, QUICK_DEPTH, useAnalysisQueue } from '../analysis/runner';
 import { formatEval } from '../analysis/score';
 import { Board, type BoardShape } from '../components/Board';
+import { ClassIcon } from '../components/ClassIcon';
 import { CoachPanel } from '../components/CoachPanel';
 import { EvalBar } from '../components/EvalBar';
 import { EvalGraph } from '../components/EvalGraph';
+import { Gear } from '../components/Gear';
 import { More } from '../components/More';
 import { MoveList } from '../components/MoveList';
+import { ReviewCount } from '../components/ReviewCount';
 import { Tabs } from '../components/Tabs';
 import type { Side } from '../chess/clock';
 import { other, uciToMove, type Outcome, type Result } from '../chess/game';
 import { parsePgn, type ParsedGame } from '../chess/pgn';
 import { useI18n } from '../i18n';
 import { deleteGame, getGame, type SavedGame } from '../storage/games';
+import { playClass, playMove } from '../sound';
 import { useSettings } from '../storage/settings';
 import { gameDate, playerNames, resultLabel } from './Games';
 import { outcomeText } from './Play';
@@ -145,6 +149,17 @@ export function GameViewer() {
     return move && position?.lastMove ? { at: position.lastMove[1], kind: move.class } : null;
   }, [review, ply, position]);
 
+  // A posição em que a partida abre fica em silêncio; daí em diante, cada lance mostrado tem o som dele.
+  const heard = useRef<{ id: string; ply: number } | null>(null);
+  useEffect(() => {
+    if (loaded.status !== 'ok') return;
+    const before = heard.current;
+    heard.current = { id: loaded.game.id, ply };
+    if (!before || before.id !== loaded.game.id || before.ply === ply || ply === 0 || !settings.sound) return;
+    playMove(loaded.parsed.moves[ply - 1].san);
+    if (review) playClass(review.moves[ply - 1].class);
+  }, [ply, loaded]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (loaded.status === 'loading') return null;
 
   if (loaded.status !== 'ok' || !position) {
@@ -233,6 +248,7 @@ export function GameViewer() {
           ‹ {t('viewer.back')}
         </Link>
         <div className="result result--compact">
+          <Gear />
           <h1 className="result__headline">
             {resultLabel(game.result)} <span className="result__summary">{summary}</span>
           </h1>
@@ -278,7 +294,7 @@ export function GameViewer() {
                 <>
                   <p className="movecard__head">
                     <span className={`tag tag--${currentMove.class}`}>
-                      {CLASS_GLYPH[currentMove.class] ?? ''} {t(`class.${currentMove.class}`)}
+                      <ClassIcon kind={currentMove.class} /> {t(`class.${currentMove.class}`)}
                     </span>
                     <strong>
                       {moveNumber(currentMove.ply)} {san(currentMove.san)}
@@ -310,45 +326,22 @@ export function GameViewer() {
             keep
             label={t('review.tabs')}
             tabs={[
-              { id: 'moves', label: t('moves.title'), content: <MoveList moves={sans} current={ply} onSelect={setPly} marks={review?.moves.map((m) => m.class)} /> },
-              { id: 'coach', label: t('coach.title'), content: <CoachPanel game={game} parsed={parsed} analysis={analysis} review={review} ply={ply} /> },
               {
                 id: 'summary',
                 label: t('review.summary'),
                 content: (
                   <>
-                  <table className="summary__table">
-                    <thead>
-                      <tr>
-                        <th scope="col" />
-                        <th scope="col">{names.white}</th>
-                        <th scope="col">{names.black}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <th scope="row">{t('review.accuracy')}</th>
-                        <td>{review.w.accuracy.toFixed(1)}%</td>
-                        <td>{review.b.accuracy.toFixed(1)}%</td>
-                      </tr>
+                    <ReviewCount review={review} names={names} ply={ply} onSelect={setPly} />
+                    <dl className="fases">
                       {(['open', 'mid', 'end'] as const).map((phase) => (
-                        <tr key={phase}>
-                          <th scope="row">{t(`review.phase.${phase}`)}</th>
-                          <td>{review.w.phases[phase].accuracy?.toFixed(1) ?? '–'}</td>
-                          <td>{review.b.phases[phase].accuracy?.toFixed(1) ?? '–'}</td>
-                        </tr>
+                        <div key={phase}>
+                          <dt>{t(`review.phase.${phase}`)}</dt>
+                          <dd>
+                            {review.w.phases[phase].accuracy?.toFixed(0) ?? '–'} / {review.b.phases[phase].accuracy?.toFixed(0) ?? '–'}
+                          </dd>
+                        </div>
                       ))}
-                      {MOVE_CLASSES.filter((c) => review.w.counts[c] + review.b.counts[c] > 0).map((c) => (
-                        <tr key={c}>
-                          <th scope="row">
-                            <span className={`tag tag--${c}`}>{t(`class.${c}`)}</span>
-                          </th>
-                          <td>{review.w.counts[c]}</td>
-                          <td>{review.b.counts[c]}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                    </dl>
                   {pvSan.length > 0 && (
                     <p className="movecard__line">
                       <span className="movecard__label">{t('review.line')}</span> {pvSan.map(san).join(' ')}
@@ -358,6 +351,8 @@ export function GameViewer() {
                   </>
                 ),
               },
+              { id: 'moves', label: t('moves.title'), content: <MoveList moves={sans} current={ply} onSelect={setPly} marks={review?.moves.map((m) => m.class)} /> },
+              { id: 'coach', label: t('coach.title'), content: <CoachPanel game={game} parsed={parsed} analysis={analysis} review={review} ply={ply} /> },
             ]}
           />
         ) : (

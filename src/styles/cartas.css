@@ -1,0 +1,811 @@
+/*
+  Cartas, medalhas e efeitos: o que tem figura própria dentro das folhas.
+  A figura é sempre do assunto (a posição real, a peça, o símbolo do lance), nunca enfeite solto.
+*/
+
+/* ---------- Tabuleirinho ---------- */
+
+.mini {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 104px;
+  aspect-ratio: 1;
+  box-sizing: content-box;
+  border: 4px solid var(--moldura);
+  border-radius: var(--radius);
+  background: conic-gradient(var(--sq-light) 25%, var(--sq-dark) 0 50%, var(--sq-light) 0 75%, var(--sq-dark) 0) 0 0 / 25% 25%;
+  overflow: hidden;
+}
+.mini piece {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+  background-size: cover;
+}
+
+/* ---------- Carta: tabuleirinho e texto ---------- */
+
+.cartas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
+  gap: 14px;
+}
+.cartas--largas {
+  grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+}
+.carta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  height: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--vidro);
+  color: var(--ink);
+  text-decoration: none;
+}
+.carta__texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.carta__texto strong {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+.carta__texto > span:not(.gauge) {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+/* ---------- Símbolo do lance ---------- */
+
+.simbolo {
+  width: 1.4em;
+  height: 1.4em;
+  flex: none;
+  vertical-align: -0.35em;
+}
+.simbolo text {
+  font-family: var(--font-body);
+}
+
+/* ---------- Placar da análise ---------- */
+
+.placar {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.placar :is(th, td) {
+  padding: 0 4px;
+  text-align: center;
+  line-height: 21px;
+}
+.placar tr > :nth-child(2) {
+  width: 52%;
+}
+.placar__precisao th {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.placar__precisao .strip__dot {
+  display: inline-block;
+}
+.placar__precisao td {
+  color: var(--ink-2);
+}
+.placar tbody th {
+  font-weight: 550;
+  text-align: left;
+  white-space: nowrap;
+}
+.placar tbody .simbolo {
+  margin-right: 6px;
+}
+.placar tbody tr {
+  border-top: 1px solid var(--line);
+}
+.placar__vazia th {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+.placar__vazia .simbolo {
+  opacity: 0.45;
+}
+.placar__zero {
+  color: var(--ink-2);
+}
+.placar__n {
+  min-width: 44px;
+  min-height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  font: 700 1.0625rem/1 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.placar__n:hover {
+  background: var(--leve-2);
+}
+.fases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+  text-align: center;
+}
+.fases dt {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.fases dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Engrenagem ---------- */
+
+.mais--gear {
+  margin-left: auto;
+}
+.mais--gear > summary {
+  width: var(--controle);
+  padding: 0;
+  justify-content: center;
+}
+.mais--gear > summary::after {
+  content: none;
+}
+/* no alto do painel: abre para baixo */
+.panel__topo {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.result:has(> .mais--gear) {
+  position: relative;
+}
+/* na linha do "voltar", para não tirar altura do placar */
+.result > .mais--gear > summary {
+  position: absolute;
+  top: -36px;
+  right: 0;
+}
+:is(.panel__topo, .result) > .mais--gear > .mais__lista {
+  top: 50px;
+  bottom: auto;
+}
+.result > .mais--gear > .mais__lista {
+  top: 14px;
+}
+/* no Jogar o painel começa baixo e rola por dentro: preso à janela, o menu não é cortado */
+@media (min-width: 1001px) {
+  .play--jogo .panel__topo > .mais--gear > .mais__lista,
+  .panel:has(.moves--empty) .mais--gear > .mais__lista {
+    position: fixed;
+    top: auto;
+    right: auto;
+    margin-top: 6px;
+    translate: calc(44px - 100%) 0;
+  }
+}
+.panel__topo .report__title {
+  margin: 0;
+}
+.mais--gear .switch {
+  min-height: 40px;
+  padding: 0 12px;
+}
+
+/* ---------- Estouro do lance ---------- */
+
+.estouro {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  --cor: var(--c-brilliant);
+  --brilho: #7df3f0;
+}
+.estouro--great {
+  --cor: var(--c-great);
+  --brilho: #a9c6ff;
+}
+.estouro--blunder {
+  --cor: var(--c-blunder);
+  --brilho: #ff8d80;
+}
+.estouro__casa {
+  position: absolute;
+  width: 12.5%;
+  height: 12.5%;
+}
+.estouro__casa > i {
+  position: absolute;
+  inset: 0;
+}
+.estouro__clarao {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0, var(--brilho) 30%, transparent 68%);
+  animation: clarao 0.7s ease-out both;
+}
+.estouro--blunder .estouro__clarao {
+  background: radial-gradient(circle, var(--brilho) 0, transparent 68%);
+}
+.estouro__anel {
+  border: 5px solid var(--brilho);
+  border-radius: 50%;
+  animation: anel 0.8s var(--mola) both;
+}
+.estouro--brilliant .estouro__anel {
+  box-shadow: 0 0 0 3px var(--cor), 0 0 26px 6px var(--brilho);
+  animation-name: anel-grande;
+  animation-duration: 1s;
+}
+.estouro__casa > .estouro__faisca {
+  inset: 44% auto auto 44%;
+  width: 14%;
+  height: 14%;
+  border-radius: 2px;
+  background: var(--brilho);
+  animation: faisca 0.95s 0.06s var(--mola) both;
+}
+.estouro__casa > .estouro__faisca:nth-child(3n) {
+  background: #fff;
+}
+.estouro__casa > .estouro__faisca:nth-child(3n + 1) {
+  background: var(--realce);
+}
+.estouro--great .estouro__faisca {
+  scale: 0.75;
+}
+.estouro__nome {
+  position: absolute;
+  padding: 3px 14px 5px;
+  border-radius: var(--radius);
+  background: var(--cor);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 3.4vmin, 1.75rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translate(-50%, 0);
+  animation: nome 1.45s 0.1s var(--pulo) both;
+}
+@keyframes clarao {
+  from { opacity: 1; transform: scale(0.5); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+@keyframes anel {
+  from { opacity: 1; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(2.1); }
+}
+@keyframes anel-grande {
+  from { opacity: 1; transform: scale(0.4); }
+  to { opacity: 0; transform: scale(5); }
+}
+@keyframes faisca {
+  from { opacity: 1; transform: rotate(var(--giro)) translateX(0) scale(1.4); }
+  60% { opacity: 1; }
+  to { opacity: 0; transform: rotate(var(--giro)) translateX(calc(var(--longe) * 7)) scale(0.4); }
+}
+@keyframes nome {
+  0% { opacity: 0; transform: translate(-50%, 40%) scale(0.5); }
+  22%, 75% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -30%) scale(1); }
+}
+
+/* ---------- Trazer partidas ---------- */
+
+.trazer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--vidro);
+}
+.trazer .import {
+  align-items: flex-start;
+}
+.trazer .import > :is(textarea, .escolher, .import__conta) {
+  width: 100%;
+}
+.import__link {
+  max-width: 560px;
+}
+.import__conta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.import__conta .input {
+  flex: 1 1 180px;
+}
+.escolher {
+  max-height: 340px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  list-style: none;
+  overflow-y: auto;
+}
+.escolher li + li {
+  border-top: 1px solid var(--line);
+}
+.escolher label {
+  display: grid;
+  grid-template-columns: 20px 5.2em minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 46px;
+  padding: 4px 14px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.escolher label:hover,
+.escolher label:has(:checked) {
+  background: var(--leve);
+}
+.escolher input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--tinta);
+}
+.escolher strong {
+  overflow-wrap: anywhere;
+}
+.escolher small,
+.escolher__quando {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* ---------- Partidas: filtros ---------- */
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+.filtro {
+  display: flex;
+  flex: 1 1 130px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.filtro > span {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.filtro--busca {
+  flex: 3 1 260px;
+}
+.filtro :is(select, .input) {
+  width: 100%;
+  max-width: none;
+  min-height: var(--controle);
+}
+.tipos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.tipos__rotulo {
+  margin-right: 4px;
+  color: var(--ink-2);
+}
+.tipo {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 19px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 550 0.9375rem/1 var(--font-body);
+  cursor: pointer;
+}
+.tipo small {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.tipo:hover {
+  border-color: var(--ink);
+}
+.tipo[aria-pressed='true'] {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--sobre-tinta);
+}
+.tipo[aria-pressed='true'] small {
+  color: inherit;
+}
+.saldo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  align-items: baseline;
+}
+.saldo p {
+  margin-right: auto;
+}
+.saldo strong {
+  margin-right: 8px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+/* ---------- Partidas: cartões ---------- */
+
+.partidas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(370px, 100%), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.partidas__mais {
+  align-self: center;
+}
+.partida {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--vidro);
+}
+.partida .mini {
+  width: 124px;
+  align-self: flex-start;
+}
+.partida__corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.partida__topo {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.partida__fim {
+  padding: 2px 9px;
+  border-radius: var(--radius);
+  background: var(--leve-2);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+}
+.partida__fim--win {
+  background: #1f7a50;
+  color: #fff;
+}
+.partida__fim--loss {
+  background: #b3372c;
+  color: #fff;
+}
+.partida__link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: inherit;
+  text-decoration: none;
+}
+/* o cartão inteiro abre a partida; o botão de analisar fica por cima */
+.partida__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+.partida__link:focus-visible {
+  outline: none;
+}
+.partida__link:focus-visible::after {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+.partida__lado {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.partida__nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.partida__lado--eu .partida__nome {
+  font-weight: 700;
+}
+.partida__lado small {
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+.partida__precisao {
+  margin-left: auto;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.partida__sobre {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.partida__marcas {
+  display: flex;
+  gap: 12px;
+  margin: auto 0 0;
+  padding: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}
+.partida__analisar {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  min-height: 28px;
+  margin-top: auto;
+}
+
+/* ---------- Medalhas ---------- */
+
+.medalhas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 18px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.medalha {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.medalha__moeda {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  /* por ganhar: o lugar da medalha, entalhado na madeira */
+  background: var(--veio), #6b4526;
+  background-blend-mode: soft-light;
+  box-shadow: inset 0 4px 9px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.medalha__moeda .piece {
+  width: 48px;
+  height: 48px;
+  opacity: 0.4;
+}
+.medalha--ganha .medalha__moeda {
+  background: radial-gradient(circle at 34% 26%, #fff0bd 0, #f0c25c 32%, #c98d28 70%, #8f5d14 100%);
+  box-shadow: 0 5px 9px -3px rgba(0, 0, 0, 0.55), inset 0 0 0 2px #8f5d14;
+}
+/* serrilha da moeda */
+.medalha--ganha .medalha__moeda::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 2px dotted #7d5010;
+  border-radius: 50%;
+}
+.medalha--ganha .piece {
+  opacity: 1;
+  filter: drop-shadow(0 2px 1px rgba(70, 40, 0, 0.5));
+}
+.medalha__texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.medalha__texto strong {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+/* ---------- Progresso ---------- */
+
+.vde {
+  display: flex;
+  gap: 2px;
+  height: 16px;
+  margin-bottom: 8px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.vde > span {
+  flex-basis: 0;
+}
+.vde__win {
+  background: #1f7a50;
+}
+.vde__draw {
+  background: var(--line-2);
+}
+.vde__loss {
+  background: #b3372c;
+}
+.bars__nivel {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.bars__nivel:not(:hover) {
+  color: inherit;
+  text-decoration: none;
+}
+.bars__row:has(.bars__nivel) {
+  grid-template-columns: minmax(0, 13.5em) minmax(40px, 1fr) 52px;
+}
+.bars__nivel .piece {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.stat {
+  position: relative;
+}
+.stat > .piece {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 52px;
+  height: 52px;
+}
+.sequencia strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+/* a atividade é um tabuleiro: casas vazias alternam a cor, dia de treino acende */
+.heat li {
+  border-radius: 0;
+}
+.heat {
+  grid-template-columns: repeat(7, 32px);
+  gap: 0;
+  width: max-content;
+  border: 5px solid var(--moldura);
+  border-radius: var(--radius);
+}
+.heat li:nth-child(even):not(.heat__on) {
+  background: var(--leve);
+}
+.week__goals > li {
+  position: relative;
+  padding-left: 52px;
+}
+.week__goals > li > .piece {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 42px;
+  height: 42px;
+}
+.week__feita .session__count {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.filtros__botao {
+  display: none;
+}
+
+@media (hover: hover) {
+  a.carta:hover,
+  .partida:hover {
+    border-color: var(--ink);
+    background: var(--surface);
+  }
+}
+
+@media (max-width: 640px) {
+  .partida .mini {
+    width: 76px;
+  }
+  .partida__topo {
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+  .partida__fim {
+    padding-inline: 6px;
+  }
+  .carta .mini {
+    width: 92px;
+  }
+  .filtro {
+    flex-basis: calc(50% - 6px);
+  }
+  .filtro--busca {
+    flex: 1 1 60%;
+  }
+  .filtros__botao {
+    display: inline-flex;
+    align-self: flex-end;
+  }
+  .filtros:not(.filtros--abertos) > .filtro:not(.filtro--busca) {
+    display: none;
+  }
+  .page__header .btn {
+    padding-inline: 10px;
+    font-size: 0.875rem;
+  }
+  /* o placar inteiro, sem rolagem dentro da rolagem */
+  .panel--revisao > .abas__painel:has(.placar) {
+    flex: none;
+    overflow: visible;
+  }
+  .placar__n {
+    min-height: 36px;
+  }
+  .trazer {
+    padding: 14px;
+  }
+  .escolher label {
+    grid-template-columns: 20px 5em minmax(0, 1fr);
+    padding: 6px 10px;
+  }
+  .escolher__quando {
+    grid-column: 3;
+    margin-top: -10px;
+  }
+  /* os tipos de lance correm de lado: em pé, ocupariam a primeira tela inteira */
+  .tipos {
+    flex-wrap: nowrap;
+    margin: 0 calc(var(--pad) * -1);
+    padding: 0 var(--pad) 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tipos > * {
+    flex: none;
+  }
+}

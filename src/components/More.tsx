@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 
 /** Botão que guarda as ações pouco usadas num menu. Fecha ao escolher, ao clicar fora e com Esc. */
-export function More({ label, children }: { label: string; children: ReactNode }) {
+export function More({ label, name, className = '', stay = false, children }: { label: ReactNode; /** nome lido em voz alta, quando o rótulo é um ícone */ name?: string; className?: string; /** continua aberto depois de um toque: menu de chaves liga e desliga */ stay?: boolean; children: ReactNode }) {
   const menu = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -23,9 +23,9 @@ export function More({ label, children }: { label: string; children: ReactNode }
   }, []);
 
   return (
-    <details ref={menu} className="mais">
-      <summary className="btn">{label}</summary>
-      <div className="mais__lista" onClick={() => menu.current?.removeAttribute('open')}>
+    <details ref={menu} className={`mais ${className}`}>
+      <summary className="btn" aria-label={name} title={name}>{label}</summary>
+      <div className="mais__lista" onClick={() => !stay && menu.current?.removeAttribute('open')}>
         {children}
       </div>
     </details>

@@ -42,12 +42,14 @@ export function useProgress() {
 
   const mistakes = useMemo(() => pendingMistakes(insights, records), [insights, records]);
 
+  const achievements = useMemo(() => ({ profile, learn, games: games ?? [], rushBest, analyzed: insights?.analyzed ?? 0 }), [profile, learn, games, rushBest, insights]);
+
   // Conquistas novas são gravadas assim que os dados mostram que foram alcançadas.
   useEffect(() => {
     if (!learn.loaded || !games || !insights) return;
-    const fresh = newAchievements({ profile, learn, games, rushBest, analyzed: insights.analyzed });
+    const fresh = newAchievements(achievements);
     if (Object.keys(fresh).length > 0) void updateProfile((latest) => ({ achievements: { ...fresh, ...latest.achievements } }));
-  }, [profile, learn, games, rushBest, insights]);
+  }, [achievements, learn, games, insights]);
 
-  return { profile, learn, puzzles, days, insights, mistakes, games, ready: learn.loaded && days.loaded };
+  return { achievements, profile, learn, puzzles, days, insights, mistakes, games, ready: learn.loaded && days.loaded };
 }

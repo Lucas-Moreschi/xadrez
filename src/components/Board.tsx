@@ -1,12 +1,16 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Chessground } from '@lichess-org/chessground';
 import type { Api } from '@lichess-org/chessground/api';
 import { cancel as cancelDrag } from '@lichess-org/chessground/drag';
 import type { DrawShape } from '@lichess-org/chessground/draw';
 import type { Key } from '@lichess-org/chessground/types';
-import { CLASS_GLYPH, type MoveClass } from '../analysis/review';
+import type { MoveClass } from '../analysis/review';
 import type { Side } from '../chess/clock';
+import { useI18n } from '../i18n';
+import { playSound } from '../sound';
+import { useSettings } from '../storage/settings';
 import { descend, sceneKey } from './camera';
+import { classArt } from './ClassIcon';
 import { calm } from './motion';
 
 /** Seta ("e2e4") ou círculo ("e4") desenhado por cima do tabuleiro. */
@@ -76,20 +80,10 @@ const toVerdict = ({ at, ok }: MoveVerdict): DrawShape => ({
   },
 });
 
-/** Classes sem sinal de anotação ganham desenho: estrela, joinha, visto e livro. */
-const BADGE_ART: Partial<Record<MoveClass, string>> = {
-  best: '<path d="M0-11l3.2 7 7.6.8-5.7 5.1 1.7 7.5L0 5.5l-6.8 3.9 1.7-7.5-5.7-5.1 7.6-.8z" fill="#fff"/>',
-  excellent: '<path d="M-9-1h4v10h-4zM-3 9V-1l4-9c2.6 0 3.4 2 2.8 4L3-2h6c1.6 0 2.2 1.4 1.8 2.8L9 7.4C8.700 8.500 8 9 7 9z" fill="#fff"/>',
-  good: '<path d="M-8 0l5.500 6L8-6" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>',
-  book: '<path d="M-10-7c4-1.500 7-1 9 1V8c-2-2-5-2.500-9-1zM10-7c-4-1.500-7-1-9 1V8c2-2 5-2.500 9-1z" fill="#fff"/>',
-};
-
 const toBadge = ({ at, kind }: { at: string; kind: MoveClass }): DrawShape => ({
   orig: at as Key,
   customSvg: {
-    html: `<g transform="translate(80 20)"><g class="selo"><circle r="19" style="fill:var(--c-${kind})" stroke="#fff" stroke-width="3"/>${
-      BADGE_ART[kind] ?? `<text y="8.5" text-anchor="middle" fill="#fff" font-size="25" font-weight="800" letter-spacing="-1">${CLASS_GLYPH[kind] ?? ''}</text>`
-    }</g></g>`,
+    html: `<g transform="translate(80 20)"><g class="selo">${classArt(kind)}</g></g>`,
     center: 'orig',
   },
 });
@@ -104,6 +98,34 @@ function waveFrom(square: string): Map<string, string> {
     }
   }
   return wave;
+}
+
+/** Só os lances que decidem a partida ganham efeito; se todo lance brilhasse, nenhum chamaria atenção. */
+const BURSTS: Partial<Record<MoveClass, number>> = { brilliant: 18, great: 10, blunder: 0 };
+
+/** Estouro em volta da casa: clarão, anel e faíscas. Fica por cima do tabuleiro e não recebe cliques. */
+function Burst({ at, kind, orientation }: { at: string; kind: MoveClass; orientation: Side }) {
+  const { t } = useI18n();
+  const file = at.charCodeAt(0) - 97;
+  const rank = Number(at[1]) - 1;
+  const [x, y] = orientation === 'w' ? [file, 7 - rank] : [7 - file, rank];
+  const sparks = BURSTS[kind] ?? 0;
+  return (
+    <div className={`estouro estouro--${kind}`} aria-hidden="true">
+      <span className="estouro__casa" style={{ left: `${x * 12.5}%`, top: `${y * 12.5}%` }}>
+        <i className="estouro__clarao" />
+        <i className="estouro__anel" />
+        {Array.from({ length: sparks }, (_, i) => (
+          <i key={i} className="estouro__faisca" style={{ '--giro': `${(360 / sparks) * i + (i % 3) * 6}deg`, '--longe': `${150 + (i % 4) * 45}%` } as CSSProperties} />
+        ))}
+      </span>
+      {kind === 'brilliant' && (
+        <strong className="estouro__nome" style={{ left: `${Math.min(80, Math.max(20, x * 12.5 + 6.25))}%`, top: `${y < 2 ? y * 12.5 + 15 : y * 12.5 - 9}%` }}>
+          {t('class.brilliant')}!
+        </strong>
+      )}
+    </div>
+  );
 }
 
 const NO_DESTS = new Map<string, string[]>();
@@ -165,7 +187,26 @@ export function Board(props: BoardProps) {
   const frame = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => descend(frame.current!, sceneKey(fen, orientation)), []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Efeito do lance brilhante e parecidos. A posição em que a tela abre não estoura: ninguém fez o lance agora.
+  const { settings } = useSettings();
+  const [burst, setBurst] = useState<{ at: string; kind: MoveClass; key: string } | null>(null);
+  const seen = useRef(fen);
+  useEffect(() => {
+    if (seen.current === fen) return;
+    seen.current = fen;
+    setBurst(badge && badge.kind in BURSTS && settings.effects && !calm() ? { ...badge, key: fen } : null);
+  }, [fen, badge, settings.effects]);
+  useEffect(() => {
+    if (!burst) return;
+    const timer = window.setTimeout(() => setBurst(null), 1500);
+    return () => window.clearTimeout(timer);
+  }, [burst]);
+
   const [wave, setWave] = useState<string | null>(null);
+  const sound = settings.sound;
+  useEffect(() => {
+    if (verdict && sound && (!verdict.ok || verdict.end)) playSound(verdict.ok ? 'right' : 'wrong');
+  }, [verdict]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     setWave(null);
     if (!verdict || calm()) return;
@@ -221,6 +262,7 @@ export function Board(props: BoardProps) {
       onPointerDownCapture={() => api.current?.state.dom.bounds.clear()}
     >
       <div ref={element} className="board__ground" />
+      {burst && <Burst key={burst.key} at={burst.at} kind={burst.kind} orientation={orientation} />}
     </div>
   );
 }

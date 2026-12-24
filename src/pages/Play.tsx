@@ -6,6 +6,7 @@ import { BOTS, findBot, suggestBot } from '../bots/ladder';
 import { BlindPanel } from '../components/BlindPanel';
 import { Board } from '../components/Board';
 import { ClockFace } from '../components/ClockFace';
+import { Gear } from '../components/Gear';
 import { MoveList } from '../components/MoveList';
 import { Piece } from '../components/Piece';
 import { PromotionPicker } from '../components/PromotionPicker';
@@ -504,6 +505,10 @@ export function Play() {
               />
             )}
 
+            <div className="panel__topo">
+              <h2 className="report__title">{t('moves.title')}</h2>
+              <Gear />
+            </div>
             <MoveList moves={state.moves} current={state.moves.length} />
 
             {engineStatus === 'error' && (

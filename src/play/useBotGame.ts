@@ -9,7 +9,7 @@ import { buildPgn, pgnDate } from '../chess/pgn';
 import { getEngine } from '../engine/uci';
 import { translate } from '../i18n';
 import { logActivity } from '../progress/day';
-import { playSound } from '../sound';
+import { playMove, playSound } from '../sound';
 import { saveGame, type SavedGame } from '../storage/games';
 import { loadProfile, updateProfile } from '../storage/profile';
 import { useSettings } from '../storage/settings';
@@ -178,7 +178,7 @@ export function useBotGame() {
       playSound('end');
     } else if (ply > before.ply) {
       const last = state.moves[ply - 1];
-      playSound(/[+#]/.test(last) ? 'check' : last.includes('x') ? 'capture' : 'move');
+      playMove(last);
     }
   }, [ply, phase, settings.sound, state.moves]);
 

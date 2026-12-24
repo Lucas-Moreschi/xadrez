@@ -12,7 +12,7 @@ import { useI18n } from '../i18n';
 import { logActivity } from '../progress/day';
 import { useInsights } from '../progress/insights';
 import { pendingMistakes, type MistakeRecord } from '../progress/plan';
-import { playSound } from '../sound';
+import { playMove } from '../sound';
 import { listData, updateData } from '../storage/data';
 import { useSettings } from '../storage/settings';
 
@@ -117,7 +117,7 @@ export default function MistakesPage() {
       return setSyncKey((key) => key + 1);
     }
     setVerdict(null);
-    if (settings.sound) playSound(san.includes('x') ? 'capture' : 'move');
+    if (settings.sound) playMove(san);
     if (from + to + (promo ?? '') === mistake.bestUci) {
       setPlayed(san);
       setVerdict({ at: to, ok: true });

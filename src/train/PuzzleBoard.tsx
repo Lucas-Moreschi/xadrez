@@ -4,7 +4,7 @@ import { Board, type BoardShape, type MoveVerdict } from '../components/Board';
 import { PromotionPicker } from '../components/PromotionPicker';
 import type { Side } from '../chess/clock';
 import { destsOf, isPromotion, uciToMove } from '../chess/game';
-import { playSound } from '../sound';
+import { playMove, playSound } from '../sound';
 import { useSettings } from '../storage/settings';
 import type { Puzzle } from './puzzles';
 
@@ -126,7 +126,7 @@ export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0 }: 
       setSyncKey((key) => key + 1);
       return;
     }
-    if (sound) playSound(/[+#]/.test(san) ? 'check' : san.includes('x') ? 'capture' : 'move');
+    if (sound) playMove(san);
     if (given !== expected || played + 1 >= line.length) {
       // Mate alternativo ou último lance: resolvido. Para o mate alternativo, o tabuleiro mostra o lance jogado.
       if (given !== expected) setLine([...line.slice(0, played), given]);

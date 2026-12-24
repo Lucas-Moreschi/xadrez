@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Chess } from 'chess.js';
 import { formatEval, lineToEval } from '../analysis/score';
 import { Board, type BoardShape } from '../components/Board';
 import { EvalBar } from '../components/EvalBar';
 import { ExplorerPanel } from '../components/ExplorerPanel';
+import { Gear } from '../components/Gear';
 import { More } from '../components/More';
 import { MoveList } from '../components/MoveList';
 import { TablebasePanel } from '../components/TablebasePanel';
@@ -15,6 +16,7 @@ import { identifyOpening } from '../chess/openings';
 import { parsePgn } from '../chess/pgn';
 import { getEngine, type EngineLine } from '../engine/uci';
 import { useI18n } from '../i18n';
+import { playMove } from '../sound';
 import { useSettings } from '../storage/settings';
 import { inTable } from '../train/tablebase';
 import { pvToSan } from './GameViewer';
@@ -74,6 +76,13 @@ export function AnalysisBoard() {
   const over = chess.isGameOver();
   const startTurn: Side = line.startFen.split(' ')[1] === 'b' ? 'b' : 'w';
   const startPly = (Number(line.startFen.split(' ')[5] ?? 1) - 1) * 2 + (startTurn === 'b' ? 1 : 0);
+
+  const heard = useRef(fen);
+  useEffect(() => {
+    if (heard.current === fen) return;
+    heard.current = fen;
+    if (settings.sound && line.cursor > 0) playMove(line.moves[line.cursor - 1]);
+  }, [fen, line, settings.sound]);
 
   // Motor ao vivo: recomeça a cada posição nova e vai aprofundando.
   useEffect(() => {
@@ -253,7 +262,10 @@ export function AnalysisBoard() {
       </section>
 
       <aside className="panel">
-        <h1 className="panel__title">{t('board.title')}</h1>
+        <div className="panel__topo">
+          <h1 className="panel__title">{t('board.title')}</h1>
+          <Gear />
+        </div>
         {opening && <p className="fineprint">{tx(opening.opening.name)}</p>}
 
         <div className="engine">

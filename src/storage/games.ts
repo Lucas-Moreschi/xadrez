@@ -1,9 +1,20 @@
 import { createStore, del, get, set, values } from 'idb-keyval';
+import type { MoveClass } from '../analysis/review';
 import type { Side } from '../chess/clock';
 import type { EndReason } from '../chess/game';
+import type { Text } from '../i18n';
 import { deleteData, putData } from './data';
 
 export type GameSource = 'bot' | 'import' | 'chesscom' | 'lichess' | 'friend';
+
+/** O que o cartão da partida mostra sem abrir a análise. */
+export interface GameDigest {
+  /** posição final */
+  fen: string;
+  opening?: Text;
+  /** lances de cada tipo, por lado; só em partida analisada */
+  counts?: Record<Side, Record<MoveClass, number>>;
+}
 
 /** Uma partida guardada na biblioteca. Fica no banco local do navegador (IndexedDB). */
 export interface SavedGame {
@@ -36,6 +47,7 @@ export interface SavedGame {
   url?: string;
   /** resumo da análise, para a lista não precisar abrir a análise inteira */
   accuracy?: { w: number; b: number };
+  digest?: GameDigest;
 }
 
 const store = createStore('xadrez', 'partidas');

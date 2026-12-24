@@ -35,7 +35,10 @@ export function Tabs({ tabs, label, keep = false }: { tabs: readonly Tab[]; labe
             aria-selected={i === index}
             aria-controls={`${base}painel${keep ? tab.id : ''}`}
             tabIndex={i === index ? 0 : -1}
-            onClick={() => setOpen(tab.id)}
+            onClick={(event) => {
+              setOpen(tab.id);
+              event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            }}
           >
             {tab.label}
           </button>

@@ -8,7 +8,7 @@ import type { Side } from '../chess/clock';
 import { destsOf, isPromotion } from '../chess/game';
 import { getEngine } from '../engine/uci';
 import { useI18n, type Text } from '../i18n';
-import { playSound } from '../sound';
+import { playMove, playSound } from '../sound';
 import { useSettings } from '../storage/settings';
 import { useVerdictText } from '../components/TablebasePanel';
 import { PuzzleBoard, type PuzzleStatus } from '../train/PuzzleBoard';
@@ -170,7 +170,7 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
       setState(mode === 'test' ? 'failed' : 'wrong');
       return;
     }
-    if (sound) playSound(/[+#]/.test(san) ? 'check' : san.includes('x') ? 'capture' : 'move');
+    if (sound) playMove(san);
     setShowAnswer(false);
     setMessage(null);
     const next = [...played, san];
@@ -605,7 +605,7 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
             chances.current.set(ply, now);
             if (before !== undefined && isCostly(before, now)) setDrop({ ply, san: played[ply - 1], from: Math.round(before), to: Math.round(now) });
           }
-          if (sound) playSound(move.san.includes('x') ? 'capture' : 'move');
+          if (sound) playMove(move.san);
           setPlayed((list) => [...list, move.san]);
         })
         .catch(() => undefined);
@@ -621,7 +621,7 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
     try {
       const made = test.move({ from, to, promotion: promo });
       if (made.promotion) promoted.current = made.to;
-      if (sound) playSound(/[+#]/.test(made.san) ? 'check' : made.san.includes('x') ? 'capture' : 'move');
+      if (sound) playMove(made.san);
       setPlayed((list) => [...list, made.san]);
     } catch {
       setSyncKey((key) => key + 1);

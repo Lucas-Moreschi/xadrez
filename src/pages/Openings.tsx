@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Chess } from 'chess.js';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Board, type BoardShape, type MoveVerdict } from '../components/Board';
+import { MiniBoard } from '../components/MiniBoard';
 import { MoveBar } from '../components/MoveBar';
 import { PromotionPicker } from '../components/PromotionPicker';
 import type { Side } from '../chess/clock';
@@ -10,7 +11,7 @@ import { identifyOpening } from '../chess/openings';
 import { useI18n, type Text } from '../i18n';
 import { INTERVALS } from '../learn/progress';
 import { logActivity } from '../progress/day';
-import { playSound } from '../sound';
+import { playMove } from '../sound';
 import { getData, listData, putData } from '../storage/data';
 import { useSettings } from '../storage/settings';
 import { REPERTOIRES, type Repertoire, type RepertoireLine } from '../train/repertoires';
@@ -80,7 +81,7 @@ function Drill({ repertoire, line, onDone, onExit }: { repertoire: Repertoire; l
   useEffect(() => {
     if (done || mine) return;
     const timer = window.setTimeout(() => {
-      if (settings.sound) playSound(moves[ply].includes('x') ? 'capture' : 'move');
+      if (settings.sound) playMove(moves[ply]);
       setVerdict(null);
       setPly((n) => n + 1);
     }, 450);
@@ -90,7 +91,7 @@ function Drill({ repertoire, line, onDone, onExit }: { repertoire: Repertoire; l
   const tryMove = (from: string, to: string, promo?: string) => {
     if (!expected) return;
     if (expected.from === from && expected.to === to && (expected.promotion ?? undefined) === promo) {
-      if (settings.sound) playSound(expected.san.includes('x') ? 'capture' : 'move');
+      if (settings.sound) playMove(expected.san);
       setHint(false);
       setVerdict({ at: to, ok: true });
       setPly((n) => n + 1);
@@ -186,6 +187,7 @@ function Builder({ onSave, onExit }: { onSave: (line: CustomLine) => void; onExi
   const add = (from: string, to: string, promo?: string) => {
     try {
       const made = new Chess(chess.fen()).move({ from, to, promotion: promo });
+      if (settings.sound) playMove(made.san);
       setMoves((list) => [...list, made.san]);
     } catch {
       setSyncKey((key) => key + 1);
@@ -241,6 +243,9 @@ function Builder({ onSave, onExit }: { onSave: (line: CustomLine) => void; onExi
     </div>
   );
 }
+
+/** A posição que identifica o repertório: três lances de cada lado da linha principal. */
+const startOf = (repertoire: Repertoire) => replay((repertoire.lines[0]?.moves ?? '').split(' ').filter(Boolean).slice(0, 6)).fen();
 
 /** Aberturas: repertórios prontos por nível e estilo, o seu próprio, e o treino das linhas com repetição espaçada. */
 export default function OpeningsPage() {
@@ -367,7 +372,7 @@ export default function OpeningsPage() {
       {(['w', 'b'] as const).map((side) => (
         <section key={side} className="themes">
           <h2 className="themes__title">{t(side === 'w' ? 'openings.asWhite' : 'openings.asBlack')}</h2>
-          <ul className="themes__list">
+          <ul className="cartas">
             {all
               .filter((item) => item.side === side)
               .map((item) => {
@@ -375,7 +380,9 @@ export default function OpeningsPage() {
                 const due = started > 0 ? dueOf(item).length : 0;
                 return (
                   <li key={item.id}>
-                    <Link className="themes__item" to={`/treinar/aberturas/${item.id}`}>
+                    <Link className="carta" to={`/treinar/aberturas/${item.id}`}>
+                      <MiniBoard fen={startOf(item)} orientation={item.side} />
+                      <span className="carta__texto">
                       <strong>
                         {tx(item.name)} {due > 0 && <span className="tag tag--inaccuracy">{count('openings.dueCount', due)}</span>}
                       </strong>
@@ -383,6 +390,7 @@ export default function OpeningsPage() {
                         {item.id.startsWith('meu-')
                           ? count('openings.lines', item.lines.length)
                           : `${t(`openings.style.${item.style}`)}, ${t('openings.levels', { from: item.levels[0], to: item.levels[1] })}, ${count('openings.lines', item.lines.length)}`}
+                      </span>
                       </span>
                     </Link>
                   </li>

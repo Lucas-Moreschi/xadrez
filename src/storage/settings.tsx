@@ -10,6 +10,8 @@ export interface Settings {
   theme: AppTheme;
   boardTheme: BoardTheme;
   sound: boolean;
+  /** explosão do lance brilhante e parecidos */
+  effects: boolean;
   coordinates: boolean;
   /** versão do visual: quem vem do anterior passa para o tabuleiro de madeira uma vez */
   look: number;
@@ -24,7 +26,7 @@ function detectLang(): Lang {
 }
 
 function load(): Settings {
-  const defaults: Settings = { lang: detectLang(), theme: 'auto', boardTheme: 'wood', sound: true, coordinates: true, look: LOOK };
+  const defaults: Settings = { lang: detectLang(), theme: 'auto', boardTheme: 'wood', sound: true, effects: true, coordinates: true, look: LOOK };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaults;

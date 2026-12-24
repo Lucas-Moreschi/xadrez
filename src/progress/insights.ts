@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { reviewGame, type GameAnalysis, type MoveClass, type Phase } from '../analysis/review';
 import type { Side } from '../chess/clock';
+import { replay } from '../chess/game';
 import { parsePgn } from '../chess/pgn';
 import type { Text } from '../i18n';
 import { listData, onDataChange } from '../storage/data';
@@ -27,6 +28,8 @@ export interface Mistake {
 
 export interface OpeningStat {
   name: Text;
+  /** posição da abertura, para o tabuleirinho */
+  fen: string;
   games: number;
   /** pontos feitos, de 0 a 1 */
   score: number;
@@ -103,7 +106,7 @@ export function buildInsights(games: readonly SavedGame[], analyses: ReadonlyMap
 
     if (review.opening) {
       const key = review.opening.name.en;
-      const stat = openings.get(key) ?? { name: review.opening.name, games: 0, score: 0 };
+      const stat = openings.get(key) ?? { name: review.opening.name, fen: replay(review.opening.moves).fen(), games: 0, score: 0 };
       stat.games += 1;
       stat.score += points;
       openings.set(key, stat);

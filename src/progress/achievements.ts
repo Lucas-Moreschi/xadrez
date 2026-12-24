@@ -1,3 +1,5 @@
+import { countOf } from '../analysis/digest';
+import type { PieceName } from '../components/Piece';
 import { LESSONS, lessonsOf } from '../learn/catalog';
 import type { LearnState } from '../learn/progress';
 import type { SavedGame } from '../storage/games';
@@ -11,51 +13,75 @@ export interface AchievementInput {
   analyzed: number;
 }
 
-interface Achievement {
+export type AchievementGroup = 'course' | 'tactics' | 'habit' | 'games';
+
+export interface Achievement {
   id: string;
+  group: AchievementGroup;
+  piece: PieceName;
   /** parâmetro do texto (um rating, uma quantidade) */
   n?: number;
-  test: (input: AchievementInput) => boolean;
+  /** quanto a pessoa já tem, e quanto precisa */
+  progress: (input: AchievementInput) => [have: number, need: number];
 }
 
-const levelDone = (level: number) => (input: AchievementInput) => {
-  const lessons = lessonsOf(level);
-  return lessons.length > 0 && lessons.every((lesson) => input.learn.lessons.get(lesson.id)?.done);
-};
+const doneIn = (lessons: ReturnType<typeof lessonsOf>, learn: LearnState) => lessons.filter((lesson) => learn.lessons.get(lesson.id)?.done).length;
+
+const level = (n: number, piece: PieceName): Achievement => ({
+  id: `level${n}`,
+  group: 'course',
+  piece,
+  progress: ({ learn }) => {
+    const lessons = lessonsOf(n);
+    return [doneIn(lessons, learn), Math.max(1, lessons.length)];
+  },
+});
 
 const bestBotWin = (games: readonly SavedGame[]) =>
   Math.max(0, ...games.filter((game) => game.source === 'bot' && game.botRating && game.userColor && (game.result === '1-0') === (game.userColor === 'w') && game.result !== '1/2-1/2').map((game) => game.botRating!));
 
+/** Só partidas em que se sabe quem é a pessoa: um lance brilhante do adversário não conta. */
+const brilliants = (games: readonly SavedGame[]) => games.reduce((sum, game) => sum + (game.userColor ? countOf(game, 'brilliant') : 0), 0);
+
+const solved = (n: number, piece: PieceName): Achievement => ({ id: `puzzles${n}`, group: 'tactics', piece, n, progress: ({ profile }) => [profile.puzzle.n, n] });
+const tactic = (n: number, piece: PieceName): Achievement => ({ id: `tactic${n}`, group: 'tactics', piece, n, progress: ({ profile }) => [profile.puzzle.n >= 10 ? profile.puzzle.r : 0, n] });
+const streak = (n: number, piece: PieceName): Achievement => ({ id: `streak${n}`, group: 'habit', piece, n, progress: ({ profile }) => [profile.streak.best, n] });
+const bot = (n: number, piece: PieceName): Achievement => ({ id: `bot${n}`, group: 'games', piece, n, progress: ({ games }) => [bestBotWin(games), n] });
+
 /** As conquistas, na ordem em que costumam sair. O texto de cada uma fica em i18n ("achv.<id>"). */
 export const ACHIEVEMENTS: Achievement[] = [
-  { id: 'lesson1', test: ({ learn }) => LESSONS.some((lesson) => learn.lessons.get(lesson.id)?.done) },
-  { id: 'level0', test: levelDone(0) },
-  { id: 'level1', test: levelDone(1) },
-  { id: 'level2', test: levelDone(2) },
-  { id: 'level3', test: levelDone(3) },
-  { id: 'level4', test: levelDone(4) },
-  { id: 'puzzles10', n: 10, test: ({ profile }) => profile.puzzle.n >= 10 },
-  { id: 'puzzles100', n: 100, test: ({ profile }) => profile.puzzle.n >= 100 },
-  { id: 'puzzles1000', n: 1000, test: ({ profile }) => profile.puzzle.n >= 1000 },
-  { id: 'tactic1000', n: 1000, test: ({ profile }) => profile.puzzle.n >= 10 && profile.puzzle.r >= 1000 },
-  { id: 'tactic1500', n: 1500, test: ({ profile }) => profile.puzzle.n >= 10 && profile.puzzle.r >= 1500 },
-  { id: 'tactic2000', n: 2000, test: ({ profile }) => profile.puzzle.n >= 10 && profile.puzzle.r >= 2000 },
-  { id: 'streak3', n: 3, test: ({ profile }) => profile.streak.best >= 3 },
-  { id: 'streak7', n: 7, test: ({ profile }) => profile.streak.best >= 7 },
-  { id: 'streak30', n: 30, test: ({ profile }) => profile.streak.best >= 30 },
-  { id: 'botWin', test: ({ games }) => bestBotWin(games) > 0 },
-  { id: 'bot1000', n: 1000, test: ({ games }) => bestBotWin(games) >= 1000 },
-  { id: 'bot1500', n: 1500, test: ({ games }) => bestBotWin(games) >= 1500 },
-  { id: 'bot2000', n: 2000, test: ({ games }) => bestBotWin(games) >= 2000 },
-  { id: 'rush15', n: 15, test: ({ rushBest }) => rushBest >= 15 },
-  { id: 'analyzed10', n: 10, test: ({ analyzed }) => analyzed >= 10 },
+  { id: 'lesson1', group: 'course', piece: 'pawn', progress: ({ learn }) => [Math.min(1, doneIn(LESSONS, learn)), 1] },
+  level(0, 'pawn'),
+  level(1, 'knight'),
+  level(2, 'bishop'),
+  level(3, 'rook'),
+  level(4, 'queen'),
+  solved(10, 'pawn'),
+  solved(100, 'knight'),
+  solved(1000, 'queen'),
+  tactic(1000, 'bishop'),
+  tactic(1500, 'rook'),
+  tactic(2000, 'king'),
+  { id: 'rush15', group: 'tactics', piece: 'knight', n: 15, progress: ({ rushBest }) => [rushBest, 15] },
+  streak(3, 'pawn'),
+  streak(7, 'rook'),
+  streak(30, 'king'),
+  { id: 'brilliant1', group: 'games', piece: 'knight', n: 1, progress: ({ games }) => [Math.min(1, brilliants(games)), 1] },
+  { id: 'brilliant10', group: 'games', piece: 'queen', n: 10, progress: ({ games }) => [brilliants(games), 10] },
+  { id: 'botWin', group: 'games', piece: 'pawn', progress: ({ games }) => [bestBotWin(games) > 0 ? 1 : 0, 1] },
+  bot(1000, 'bishop'),
+  bot(1500, 'rook'),
+  bot(2000, 'king'),
+  { id: 'analyzed10', group: 'games', piece: 'bishop', n: 10, progress: ({ analyzed }) => [analyzed, 10] },
 ];
 
 /** Conquistas recém-obtidas (ainda sem data no perfil), para gravar. */
 export function newAchievements(input: AchievementInput): Record<string, number> {
   const fresh: Record<string, number> = {};
-  for (const achievement of ACHIEVEMENTS) {
-    if (!input.profile.achievements[achievement.id] && achievement.test(input)) fresh[achievement.id] = Date.now();
+  for (const { id, progress } of ACHIEVEMENTS) {
+    if (input.profile.achievements[id]) continue;
+    const [have, need] = progress(input);
+    if (have >= need) fresh[id] = Date.now();
   }
   return fresh;
 }

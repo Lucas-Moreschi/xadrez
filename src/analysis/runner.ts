@@ -5,6 +5,7 @@ import { parsePgn } from '../chess/pgn';
 import { getEngine } from '../engine/uci';
 import { getData, putData } from '../storage/data';
 import { getGame, saveGame, type SavedGame } from '../storage/games';
+import { digestOf } from './digest';
 import { reviewGame, type GameAnalysis } from './review';
 import { lineToEval, MATE_CP, type PositionEval } from './score';
 
@@ -100,6 +101,7 @@ async function run() {
           const updated: SavedGame = {
             ...game,
             accuracy: { w: Math.round(review.w.accuracy * 10) / 10, b: Math.round(review.b.accuracy * 10) / 10 },
+            digest: digestOf(parsed, review),
           };
           await saveGame(updated);
         }

@@ -1,10 +1,13 @@
+import { DEFAULT_POSITION } from 'chess.js';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import type { Side } from '../chess/clock';
+import { Board } from '../components/Board';
 import { MoveBar } from '../components/MoveBar';
 import { useI18n } from '../i18n';
 import { logActivity } from '../progress/day';
 import { getData, putData } from '../storage/data';
+import { useSettings } from '../storage/settings';
 import { PuzzleBoard } from '../train/PuzzleBoard';
 import { pickPuzzles, type Puzzle } from '../train/puzzles';
 
@@ -26,6 +29,7 @@ const clock = (ms: number) => {
 /** Corrida de problemas: resolver o máximo possível contra o relógio. Três erros encerram. */
 export default function PuzzleRushPage() {
   const { t, count } = useI18n();
+  const { settings } = useSettings();
   const minutes = useParams().minutes === '5' ? 5 : 3;
   const key = `rush:${minutes}`;
   const [state, setState] = useState<'ready' | 'running' | 'over' | 'error'>('ready');
@@ -116,6 +120,7 @@ export default function PuzzleRushPage() {
     <div className="play lesson">
       <section className="play__stage" data-puzzle={puzzle?.id}>
         <div className="play__board">
+          {!puzzle || state === 'ready' ? <Board fen={DEFAULT_POSITION} orientation="w" turn="w" coordinates={settings.coordinates} /> : null}
           {puzzle && state !== 'ready' && (
             <PuzzleBoard
               key={puzzle.id}

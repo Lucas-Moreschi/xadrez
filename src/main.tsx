@@ -4,6 +4,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import { registerSW } from 'virtual:pwa-register';
 import './styles/app.css';
 import './styles/sala.css';
+import './styles/cartas.css';
 import { Shell } from './components/Shell';
 import { AnalysisBoard } from './pages/AnalysisBoard';
 import { GameViewer } from './pages/GameViewer';

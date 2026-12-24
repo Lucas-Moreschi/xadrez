@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchSiteRatings } from '../account/siteRatings';
+import { Medals } from '../components/Medals';
 import { Meter } from '../components/Meter';
+import { MiniBoard } from '../components/MiniBoard';
+import { Piece, type PieceName } from '../components/Piece';
 import { Tabs } from '../components/Tabs';
 import { TimingReport } from '../components/TimingReport';
 import { WeekPlanCard } from '../components/WeekPlanCard';
 import { useI18n, type MessageKey } from '../i18n';
 import { LESSONS, LEVELS, lessonsOf } from '../learn/catalog';
 import type { Skill } from '../learn/types';
-import { ACHIEVEMENTS } from '../progress/achievements';
 import { lastDays, totalOf, type RatingSnapshot } from '../progress/day';
 import { buildAdvice } from '../progress/plan';
 import { useProgress } from '../progress/useProgress';
@@ -19,6 +21,7 @@ import { findTheme } from '../train/themes';
 
 const SKILLS: Skill[] = ['rules', 'tactics', 'mates', 'openings', 'endgames', 'strategy', 'calculation', 'practical'];
 const RHYTHMS: Rhythm[] = ['bullet', 'blitz', 'rapid', 'classical'];
+const LEVEL_PIECES: PieceName[] = ['pawn', 'knight', 'bishop', 'rook', 'queen'];
 const PHASES = ['open', 'mid', 'end'] as const;
 
 /** Linha simples da evolução de um número ao longo dos dias. */
@@ -39,7 +42,7 @@ function Sparkline({ values }: { values: number[] }) {
 export default function EvolvePage() {
   const i18n = useI18n();
   const { t, tx, count, lang } = i18n;
-  const { profile, learn, puzzles, days, insights, mistakes, ready } = useProgress();
+  const { achievements, profile, learn, puzzles, days, insights, mistakes, ready } = useProgress();
   const [username, setUsername] = useState<string | null>(null);
   const [fetching, setFetching] = useState<'idle' | 'busy' | 'notfound' | 'network'>('idle');
   // Quem acabou de chegar ainda não escolheu o nível: o plano espera por isso.
@@ -58,7 +61,6 @@ export default function EvolvePage() {
     .sort((a, b) => b.solved / b.seen - a.solved / a.seen);
   const activity = lastDays(days.days, 35);
   const busiest = Math.max(1, ...activity.map((day) => totalOf(day.log)));
-  const earned = ACHIEVEMENTS.filter((achievement) => profile.achievements[achievement.id]);
   const user = username ?? profile.chesscom;
 
   const fetchRatings = async () => {
@@ -110,7 +112,7 @@ export default function EvolvePage() {
                 <div className="duas__coluna">
                   <section className="themes">
                     <h2 className="themes__title">{t('evolve.habit')}</h2>
-                    <p>
+                    <p className="sequencia">
                       <strong>{count('home.streak', profile.streak.days)}</strong> <span className="field__note">{t('home.streakBest', { n: profile.streak.best })}</span>
                     </p>
                     <ol className="heat" aria-label={t('evolve.activity')}>
@@ -154,6 +156,7 @@ export default function EvolvePage() {
                 <div className="stats">
                   {current !== undefined && (
                     <div className="stat stat--goal stat--telha-1">
+                      <Piece name="king" />
                       <span className="today__label">{t('evolve.goal', { n: goal.rating, rhythm: t(`time.${goal.rhythm}`) })}</span>
                       <strong>{current}</strong>
                       <Meter value={(current / goal.rating) * 100} label={`${current}/${goal.rating}`} />
@@ -162,6 +165,7 @@ export default function EvolvePage() {
                     </div>
                   )}
                   <div className={current === undefined ? 'stat stat--telha-1' : 'stat'}>
+                    <Piece name="queen" />
                     <span className="today__label">{t('evolve.puzzles')}</span>
                     <strong>{profile.puzzle.r}</strong>
                     <span>{count('train.solvedCount', profile.puzzle.n)}</span>
@@ -169,6 +173,7 @@ export default function EvolvePage() {
                   </div>
                   {RHYTHMS.filter((rhythm) => profile.bots[rhythm].n > 0 || rhythm === 'blitz').map((rhythm) => (
                     <div key={rhythm} className="stat">
+                      <Piece name="knight" />
                       <span className="today__label">{t('evolve.bots', { rhythm: t(`time.${rhythm}`) })}</span>
                       <strong>{profile.bots[rhythm].n > 0 ? profile.bots[rhythm].r : '–'}</strong>
                       <span>{profile.bots[rhythm].n > 0 ? count('evolve.gamesCount', profile.bots[rhythm].n) : t('evolve.noGames')}</span>
@@ -180,6 +185,7 @@ export default function EvolvePage() {
                       rhythm !== goal.rhythm &&
                       site?.[rhythm] !== undefined && (
                         <div key={`site-${rhythm}`} className="stat">
+                          <Piece name="rook" />
                           <span className="today__label">{t('evolve.site', { rhythm: t(`time.${rhythm}`) })}</span>
                           <strong>{site[rhythm]}</strong>
                         </div>
@@ -269,29 +275,29 @@ export default function EvolvePage() {
                           ))}
                         </ul>
                         <h3 className="report__title">{t('evolve.results')}</h3>
+                        <div className="vde" aria-hidden="true">
+                          {(['win', 'draw', 'loss'] as const).map((key) => insights.results[key] > 0 && <span key={key} className={`vde__${key}`} style={{ flexGrow: insights.results[key] }} />)}
+                        </div>
                         <p>{t('evolve.results.detail', insights.results)}</p>
                       </div>
                     </div>
                     {insights.openings.length > 0 && (
-                      <table className="table">
-                        <caption>{t('evolve.openings')}</caption>
-                        <thead>
-                          <tr>
-                            <th>{t('evolve.openings.name')}</th>
-                            <th>{t('evolve.openings.games')}</th>
-                            <th>{t('evolve.openings.score')}</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {insights.openings.slice(0, 8).map((opening) => (
-                            <tr key={opening.name.en}>
-                              <td>{tx(opening.name)}</td>
-                              <td>{opening.games}</td>
-                              <td>{Math.round(opening.score * 100)}%</td>
-                            </tr>
+                      <section className="themes">
+                        <h3 className="report__title">{t('evolve.openings')}</h3>
+                        <ul className="cartas">
+                          {insights.openings.slice(0, 6).map((opening) => (
+                            <li key={opening.name.en} className="carta">
+                              <MiniBoard fen={opening.fen} />
+                              <span className="carta__texto">
+                                <strong>{tx(opening.name)}</strong>
+                                <span>{count('evolve.gamesCount', opening.games)}</span>
+                                <Meter value={opening.score * 100} label={`${Math.round(opening.score * 100)}%`} />
+                                <span>{t('evolve.openings.points', { n: Math.round(opening.score * 100) })}</span>
+                              </span>
+                            </li>
                           ))}
-                        </tbody>
-                      </table>
+                        </ul>
+                      </section>
                     )}
                   </>
                 )}
@@ -318,7 +324,9 @@ export default function EvolvePage() {
                       const done = lessons.filter((lesson) => learn.lessons.get(lesson.id)?.done).length;
                       return (
                         <li key={level} className="bars__row">
-                          <Link to="/aprender">{t(`learn.level.${level}.name` as MessageKey)}</Link>
+                          <Link className="bars__nivel" to={`/aprender?nivel=${level}`}>
+                            <Piece name={LEVEL_PIECES[level]} /> {t(`learn.level.${level}.name` as MessageKey)}
+                          </Link>
                           <Meter value={lessons.length ? (done / lessons.length) * 100 : 0} label={`${done}/${lessons.length}`} />
                           <span className="bars__value">
                             {done}/{lessons.length}
@@ -377,22 +385,7 @@ export default function EvolvePage() {
           {
             id: 'achievements',
             label: t('evolve.achievements'),
-            content: (
-              <>
-              <section className="themes">
-                <h2 className="themes__title">
-                  {t('evolve.achievements')} <span className="field__note">{t('evolve.achievementsCount', { done: earned.length, total: ACHIEVEMENTS.length })}</span>
-                </h2>
-                <ul className="achv">
-                  {ACHIEVEMENTS.map((achievement) => (
-                    <li key={achievement.id} className={profile.achievements[achievement.id] ? 'achv__item achv__item--on' : 'achv__item'}>
-                      {t(`achv.${achievement.id}` as MessageKey, { n: achievement.n ?? 0 })}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-              </>
-            ),
+            content: <Medals input={achievements} />,
           },
         ]}
       />

@@ -15,7 +15,7 @@ export function Settings() {
   const { t } = useI18n();
   const { settings, update } = useSettings();
 
-  const toggle = (name: 'sound' | 'coordinates', label: string) => (
+  const toggle = (name: 'sound' | 'effects' | 'coordinates', label: string) => (
     <fieldset className="field">
       <legend>{label}</legend>
       <div className="segmented">
@@ -83,6 +83,7 @@ export function Settings() {
       </fieldset>
 
       {toggle('sound', t('settings.sound'))}
+      {toggle('effects', t('settings.effects'))}
       {toggle('coordinates', t('settings.coordinates'))}
 
       <div className="field">

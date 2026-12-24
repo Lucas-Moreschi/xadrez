@@ -2,13 +2,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Board, type MoveVerdict } from '../components/Board';
+import { MiniBoard } from '../components/MiniBoard';
 import { MoveBar } from '../components/MoveBar';
 import { PromotionPicker } from '../components/PromotionPicker';
 import type { Side } from '../chess/clock';
 import { destsOf, isPromotion, replay } from '../chess/game';
 import { useI18n } from '../i18n';
 import { logActivity } from '../progress/day';
-import { playSound } from '../sound';
+import { playMove } from '../sound';
 import { getData, listData, putData } from '../storage/data';
 import { useSettings } from '../storage/settings';
 import { CLASSICS, type Classic } from '../train/classics';
@@ -40,7 +41,7 @@ function Game({ game, onExit }: { game: Classic; onExit: () => void }) {
   useEffect(() => {
     if (done || mine) return;
     const timer = window.setTimeout(() => {
-      if (settings.sound) playSound(moves[ply].includes('x') ? 'capture' : 'move');
+      if (settings.sound) playMove(moves[ply]);
       setMark(null);
       setPly((n) => n + 1);
     }, 700);
@@ -74,7 +75,7 @@ function Game({ game, onExit }: { game: Classic; onExit: () => void }) {
     setVerdicts((list) => [...list, verdict]);
     setLast({ verdict, played, actual });
     setMark({ at: to, ok: verdict !== 'miss' });
-    if (settings.sound) playSound(actual.includes('x') ? 'capture' : 'move');
+    if (settings.sound) playMove(actual);
     setPly((n) => n + 1);
     setSyncKey((key) => key + 1);
   };
@@ -154,6 +155,14 @@ function Game({ game, onExit }: { game: Classic; onExit: () => void }) {
   );
 }
 
+const middles = new Map<string, string>();
+/** Uma posição do meio da partida: dá para reconhecer sem entregar o final. */
+function middleOf(game: Classic): string {
+  const moves = game.moves.split(' ');
+  if (!middles.has(game.id)) middles.set(game.id, replay(moves.slice(0, Math.floor(moves.length * 0.6))).fen());
+  return middles.get(game.id)!;
+}
+
 /** Adivinhe o lance: jogue partidas clássicas no lugar do vencedor, um lance por vez. */
 export default function GuessMovePage() {
   const { t, tx } = useI18n();
@@ -176,14 +185,17 @@ export default function GuessMovePage() {
         <h1 className="page__title">{t('guess.title')}</h1>
       </header>
       <p className="lede">{t('guess.help')}</p>
-      <ul className="themes__list">
+      <ul className="cartas cartas--largas">
         {CLASSICS.map((item) => (
           <li key={item.id}>
-            <Link className="themes__item" to={`/treinar/adivinhe/${item.id}`}>
+            <Link className="carta" to={`/treinar/adivinhe/${item.id}`}>
+              <MiniBoard fen={middleOf(item)} orientation={item.hero} />
+              <span className="carta__texto">
               <strong>
                 {item.white} x {item.black}, {item.year} {best.has(item.id) && <span className="tag tag--best">{best.get(item.id)}%</span>}
               </strong>
               <span>{tx(item.about)}</span>
+              </span>
             </Link>
           </li>
         ))}

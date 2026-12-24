@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useI18n, type Text } from '../i18n';
 import { StepRunner } from '../learn/StepRunner';
 import type { PlayStep } from '../learn/types';
+import { MiniBoard } from './MiniBoard';
 import { logActivity, type Activity } from '../progress/day';
 import { listData, updateData } from '../storage/data';
 
@@ -86,16 +87,19 @@ export function PositionTrainer({ title, help, path, store, activity, groups, no
       {groups.map((group, index) => (
         <section key={index} className={group.title ? 'themes' : undefined}>
           {group.title && <h2 className="themes__title">{group.title}</h2>}
-          <ul className="themes__list">
+          <ul className="cartas">
             {group.items.map((item) => {
               const record = records.get(item.id);
               return (
                 <li key={item.id}>
-                  <Link className="themes__item" to={`${path}/${item.id}`}>
+                  <Link className="carta" to={`${path}/${item.id}`}>
+                    <MiniBoard fen={item.fen} orientation={item.fen.split(' ')[1] === 'b' ? 'b' : 'w'} />
+                    <span className="carta__texto">
                     <strong>
                       {tx(item.name)} {record && record.wins > 0 && <span className="tag tag--best">{t('endgames.done', { n: record.wins })}</span>}
                     </strong>
                     <span>{note(item)}</span>
+                    </span>
                   </Link>
                 </li>
               );
