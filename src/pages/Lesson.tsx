@@ -6,7 +6,7 @@ import { Mesa } from '../components/Mesa';
 import { findLesson, nextLesson } from '../learn/catalog';
 import { lessonScene } from '../learn/firstBoard';
 import { parked, unpark } from '../learn/parked';
-import { markStudied, PASS, recordTest, useLearnState } from '../learn/progress';
+import { dueReviews, markStudied, PASS, recordTest, useLearnState, type TestOutcome } from '../learn/progress';
 import { StepRunner } from '../learn/StepRunner';
 import { useI18n } from '../i18n';
 import { logActivity } from '../progress/day';
@@ -31,7 +31,7 @@ export default function LessonPage() {
   const { settings } = useSettings();
   const [stage, setStage] = useState<Stage>(opening);
   const [round, setRound] = useState(0);
-  const [outcome, setOutcome] = useState<{ passed: boolean; score: number; right: number } | null>(null);
+  const [outcome, setOutcome] = useState<(TestOutcome & { right: number; missed: number[] }) | null>(null);
 
   useEffect(() => {
     setStage(opening);
@@ -87,8 +87,8 @@ export default function LessonPage() {
         exitLabel={t('learn.back')}
         onFinish={async (results) => {
           const result = await recordTest(lesson.id, results);
-          void logActivity(isReview ? 'reviews' : 'lessons');
-          setOutcome({ ...result, right: results.filter(Boolean).length });
+          if (result.counts) void logActivity(result.counts);
+          setOutcome({ ...result, right: results.filter(Boolean).length, missed: results.flatMap((ok, i) => (ok ? [] : [i])) });
           if (result.passed && settings.sound) playSound('end');
           setStage('result');
         }}
@@ -97,6 +97,8 @@ export default function LessonPage() {
   }
 
   const passed = stage === 'result' && outcome?.passed;
+  // Terminou uma revisão e há outra esperando: ela vem antes de lição nova.
+  const nextReview = outcome?.counts === 'reviews' ? dueReviews(learn).find((id) => id !== lesson.id && findLesson(id)) : undefined;
   const scene = lessonScene(lesson, stage === 'ready' ? 'test' : 'steps');
   return (
     <div className="cena cena--licao">
@@ -148,13 +150,28 @@ export default function LessonPage() {
 
         {stage === 'result' && outcome && (
           <>
-            <h1 className="cena__titulo">{t(outcome.passed ? 'learn.passed' : 'learn.almost')}</h1>
+            <h1 className="cena__titulo">{t(outcome.passed ? 'learn.passed' : outcome.score >= 0.6 ? 'learn.almost' : 'learn.notYet')}</h1>
             <p className="cena__lede">
               {t('learn.scoreLine', { right: outcome.right, total: lesson.test.length })}{' '}
-              {outcome.passed ? t('learn.reviewScheduled') : t('learn.failed', { pass: Math.round(PASS * 100) })}
+              {outcome.passed ? count('learn.reviewIn', outcome.days) : t('learn.failed', { pass: Math.round(PASS * 100) })}
             </p>
+            {outcome.missed.length > 0 && (
+              <details className="cena__nota">
+                <summary>{t('learn.missed')}</summary>
+                <ul>
+                  {outcome.missed.map((i) => (
+                    <li key={i}>{tx(lesson.test[i].text)}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
             <div className="cena__acoes">
-              {outcome.passed && following && (
+              {nextReview && (
+                <Link className="btn btn--primary btn--large" to={`/aprender/${nextReview}?modo=prova`}>
+                  {t('learn.nextReview', { title: tx(findLesson(nextReview)!.title) })}
+                </Link>
+              )}
+              {outcome.passed && following && !nextReview && (
                 <Link className="btn btn--primary btn--large" to={`/aprender/${following.id}`}>
                   {t('learn.next', { title: tx(following.title) })}
                 </Link>

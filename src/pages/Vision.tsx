@@ -46,11 +46,13 @@ export default function VisionPage() {
   const [mode, setMode] = useState<Mode>('square');
   const [side, setSide] = useState<Side>('w');
   const [running, setRunning] = useState(false);
+  /** sem relógio: para aprender com calma; não entra no recorde */
+  const [calm, setCalm] = useState(false);
   const [left, setLeft] = useState(SECONDS);
   const [score, setScore] = useState(0);
   const [wrong, setWrong] = useState(0);
   const [round, setRound] = useState(0);
-  const [flash, setFlash] = useState<{ square: string; ok: boolean } | null>(null);
+  const [flash, setFlash] = useState<{ square: string; ok: boolean; /** a casa certa */ right: string; text?: string } | null>(null);
   const [best, setBest] = useState<Record<string, number>>({});
   const scoreRef = useRef(0);
   scoreRef.current = score;
@@ -63,7 +65,7 @@ export default function VisionPage() {
   const follow = useMemo(() => followTask(Math.min(2 + Math.floor(score / 2), 6)), [round, mode]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (!running) return;
+    if (!running || calm) return;
     const started = Date.now();
     const timer = window.setInterval(() => {
       const remaining = SECONDS - Math.floor((Date.now() - started) / 1000);
@@ -82,7 +84,13 @@ export default function VisionPage() {
       }
     }, 200);
     return () => window.clearInterval(timer);
-  }, [running, mode]);
+  }, [running, mode, calm]);
+
+  const finish = () => {
+    setRunning(false);
+    setLeft(0);
+    if (scoreRef.current > 0) void logActivity('drills');
+  };
 
   const start = () => {
     setScore(0);
@@ -93,15 +101,16 @@ export default function VisionPage() {
     setRunning(true);
   };
 
-  const answer = (ok: boolean, square?: string) => {
+  const answer = (ok: boolean, square: string, right: string) => {
     if (!running) return;
     if (ok) setScore((n) => n + 1);
     else setWrong((n) => n + 1);
-    if (square) setFlash({ square, ok });
+    const text = ok ? undefined : mode === 'color' ? t(isLight(right) ? 'vision.isLight' : 'vision.isDark', { square: right }) : t('vision.was', { square: right });
+    setFlash({ square, ok, right, text });
     setRound((n) => n + 1);
   };
 
-  const marks = useMemo(() => (flash ? new Map([[flash.square, flash.ok ? 'pick-ok' : 'pick-bad']]) : undefined), [flash]);
+  const marks = useMemo(() => (flash ? new Map([[flash.right, 'pick-ok'], ...(flash.ok ? [] : [[flash.square, 'pick-bad'] as const])]) : undefined), [flash]);
   const over = !running && left === 0;
   const prompt = mode === 'follow' ? null : target;
 
@@ -116,28 +125,31 @@ export default function VisionPage() {
             coordinates={false}
             marks={marks}
             onSelect={(square) => {
-              if (mode === 'square') answer(square === target, square);
-              if (mode === 'follow') answer(square === follow.end, square);
+              if (mode === 'square') answer(square === target, square, target);
+              if (mode === 'follow') answer(square === follow.end, square, follow.end);
             }}
           />
         </div>
         {running && (
           <div className="movebar movebar--vision">
             <p className="rush__stats">
-              <span>
-                {t('vision.time')} <strong>{left}s</strong>
-              </span>
+              {!calm && (
+                <span>
+                  {t('vision.time')} <strong>{left}s</strong>
+                </span>
+              )}
               <span>
                 {t('vision.score')} <strong>{score}</strong>
               </span>
+              <span role="status">{flash?.text}</span>
             </p>
             {prompt && <p className="vision__prompt">{prompt}</p>}
             {mode === 'color' && (
               <div className="actions">
-                <button type="button" className="btn btn--large" onClick={() => answer(isLight(target))}>
+                <button type="button" className="btn btn--large" onClick={() => answer(isLight(target), target, target)}>
                   {t('vision.light')}
                 </button>
-                <button type="button" className="btn btn--large vision__dark" onClick={() => answer(!isLight(target))}>
+                <button type="button" className="btn btn--large vision__dark" onClick={() => answer(!isLight(target), target, target)}>
                   {t('vision.dark')}
                 </button>
               </div>
@@ -159,6 +171,13 @@ export default function VisionPage() {
           </Link>
           <p className="lesson__title">{t('vision.title')}</p>
         </header>
+        {running && calm && (
+          <div className="actions">
+            <button type="button" className="btn" onClick={finish}>
+              {t('vision.stop')}
+            </button>
+          </div>
+        )}
         {!running && (
           <>
             <fieldset className="field">
@@ -183,7 +202,13 @@ export default function VisionPage() {
                 ))}
               </div>
             </fieldset>
-            <p className="lesson__text">{t(`vision.help.${mode}`)}</p>
+            <label className="switch">
+              <input type="checkbox" checked={calm} onChange={(event) => { setCalm(event.target.checked); setLeft(SECONDS); }} />
+              <span>{t('vision.calm')}</span>
+            </label>
+            <p className="lesson__text">
+              {t(`vision.help.${mode}`)} {t(calm ? 'vision.calmHelp' : 'vision.timed')}
+            </p>
             {over && (
               <p className="scorecard">
                 <span className="scorecard__number">{score}</span>

@@ -34,8 +34,26 @@ export async function markStudied(id: string): Promise<void> {
   await putData('lesson', id, { done: false, best: 0, attempts: 0, ...current, studied: true });
 }
 
+/** Quando a lição volta. Refazer a prova antes da data não adia a revisão: ainda não provou que lembra. */
+export function scheduleReview(review: Review | undefined, passed: boolean, now: number): Review | undefined {
+  if (!review) return passed ? { stage: 0, due: now + INTERVALS[0] * DAY } : undefined;
+  if (!passed) return { stage: Math.max(0, review.stage - 1), due: now + DAY };
+  if (review.due > now) return review;
+  const stage = Math.min(review.stage + 1, INTERVALS.length - 1);
+  return { stage, due: now + INTERVALS[stage] * DAY };
+}
+
+export interface TestOutcome {
+  passed: boolean;
+  score: number;
+  /** o que esta prova valeu no dia: lição nova concluída, revisão que estava na data, ou nada */
+  counts: 'lessons' | 'reviews' | null;
+  /** dias até a próxima revisão */
+  days: number;
+}
+
 /** Registra o resultado de uma prova (primeira vez ou revisão) e agenda a próxima revisão. */
-export async function recordTest(id: string, results: readonly boolean[], now = Date.now()): Promise<{ passed: boolean; score: number }> {
+export async function recordTest(id: string, results: readonly boolean[], now = Date.now()): Promise<TestOutcome> {
   const score = scoreOf(results);
   const passed = score >= PASS;
   const current = (await getData<LessonProgress>('lesson', id)) ?? { done: false, best: 0, attempts: 0 };
@@ -49,14 +67,10 @@ export async function recordTest(id: string, results: readonly boolean[], now = 
   } satisfies LessonProgress);
 
   const review = await getData<Review>('review', id);
-  if (passed) {
-    // Primeira aprovação começa a fila; revisão aprovada sobe um estágio.
-    const stage = review ? Math.min(review.stage + 1, INTERVALS.length - 1) : 0;
-    await putData('review', id, { stage, due: now + INTERVALS[stage] * DAY } satisfies Review);
-  } else if (review) {
-    await putData('review', id, { stage: Math.max(0, review.stage - 1), due: now + DAY } satisfies Review);
-  }
-  return { passed, score };
+  const next = scheduleReview(review, passed, now);
+  if (next && next !== review) await putData('review', id, next);
+  const counts = current.done ? (review && review.due <= now ? 'reviews' : null) : passed ? 'lessons' : null;
+  return { passed, score, counts, days: next ? Math.max(1, Math.ceil((next.due - now) / DAY)) : 1 };
 }
 
 export interface LearnState {
