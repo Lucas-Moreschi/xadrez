@@ -29,6 +29,8 @@ function Row({ level, at, start, learn }: { level: number; at: number; start: nu
     return seen === null ? at : Math.max(start - 1, Math.min(seen, start + STRETCH - 1));
   });
   const [hops, setHops] = useState(0);
+  // Casa com o balão aberto. O balão do navegador demora e não diz se a lição já foi feita.
+  const [tip, setTip] = useState<number | null>(null);
   useEffect(() => {
     try {
       localStorage.setItem(KEY, `${level}:${at}`);
@@ -43,34 +45,52 @@ function Row({ level, at, start, learn }: { level: number; at: number; start: nu
     return () => window.clearTimeout(timer);
   }, [level, at]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const status = (i: number) => t(start + i === at ? 'path.here' : learn.lessons.get(lessons[i].id)?.done ? 'path.isDone' : 'path.open');
+
   return (
-    <ol className="percurso__fila" style={{ '--n': shown - start } as CSSProperties}>
-      <li className="percurso__peao" aria-hidden="true">
-        <Piece key={hops} name="pawn" className={hops ? 'percurso__figura percurso__figura--pula' : 'percurso__figura'} />
-      </li>
-      {Array.from({ length: STRETCH }, (_, i) => {
-        const lesson = lessons[i];
-        if (!lesson) return <li key={i} className="percurso__casa" />;
-        const done = Boolean(learn.lessons.get(lesson.id)?.done);
-        const here = start + i === at;
-        return (
-          <li key={lesson.id} className="percurso__casa">
-            <Link
-              to={`/aprender/${lesson.id}`}
-              title={tx(lesson.title)}
-              aria-current={here ? 'step' : undefined}
-              aria-label={done ? t('path.done', { title: tx(lesson.title) }) : tx(lesson.title)}
-            >
-              {done && !here && (
-                <svg viewBox="0 0 24 24" aria-hidden="true" className={hops ? 'percurso__feito' : undefined}>
-                  <path d="M4 13l5 5L20 6" />
-                </svg>
-              )}
-            </Link>
-          </li>
-        );
-      })}
-    </ol>
+    <div className="percurso__trilha" onPointerLeave={() => setTip(null)}>
+      <ol className="percurso__fila" style={{ '--n': shown - start } as CSSProperties}>
+        <li className="percurso__peao" aria-hidden="true">
+          <Piece key={hops} name="pawn" className={hops ? 'percurso__figura percurso__figura--pula' : 'percurso__figura'} />
+        </li>
+        {Array.from({ length: STRETCH }, (_, i) => {
+          const lesson = lessons[i];
+          if (!lesson) return <li key={i} className="percurso__casa" />;
+          const done = Boolean(learn.lessons.get(lesson.id)?.done);
+          const here = start + i === at;
+          const close = () => setTip((open) => (open === i ? null : open));
+          return (
+            <li key={lesson.id} className={`percurso__casa${done && !here ? ' percurso__casa--feita' : ''}`}>
+              <Link
+                to={`/aprender/${lesson.id}`}
+                aria-current={here ? 'step' : undefined}
+                aria-label={`${tx(lesson.title)}. ${status(i)}`}
+                onPointerEnter={(event) => event.pointerType === 'mouse' && setTip(i)}
+                onFocus={(event) => event.currentTarget.matches(':focus-visible') && setTip(i)}
+                onBlur={close}
+                onKeyDown={(event) => event.key === 'Escape' && close()}
+              >
+                {done && !here && (
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className={hops ? 'percurso__feito' : undefined}>
+                    <path d="M4 13l5 5L20 6" />
+                  </svg>
+                )}
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+      {tip !== null && lessons[tip] && (
+        <div className="balao" style={{ '--i': tip } as CSSProperties} aria-hidden="true">
+          <div className="balao__caixa">
+            <strong>{tx(lessons[tip].title)}</strong>
+            <span>
+              {t('path.lesson', { n: start + tip + 1, minutes: lessons[tip].minutes })}. {status(tip)}
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 

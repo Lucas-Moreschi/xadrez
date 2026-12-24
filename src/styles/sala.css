@@ -797,6 +797,57 @@ body::before {
   background: var(--sq-dark);
   color: #fff6e2;
 }
+/* feita: a casa fica verde, em qualquer ordem. A trilha é um tabuleiro que se preenche, não uma linha a seguir */
+.percurso__casa--feita,
+.percurso__casa--feita:nth-child(odd) {
+  background: color-mix(in srgb, var(--telha-1) 82%, var(--sq-light));
+  color: #fff;
+}
+.percurso__trilha {
+  position: relative;
+}
+/* balão com o nome da lição: a caixa não sai da fileira; a ponta fica no meio da casa */
+.balao {
+  --meio: calc((var(--i) + 0.5) * 12.5%);
+  position: absolute;
+  inset: auto 0 calc(100% + 10px);
+  z-index: 20;
+  pointer-events: none;
+}
+.balao::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 7px);
+  left: var(--meio);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  background: var(--paper);
+  transform: rotate(45deg);
+}
+.balao__caixa {
+  position: relative;
+  left: clamp(0px, calc(var(--meio) - 130px), calc(100% - 260px));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 260px;
+  padding: 10px 14px 12px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.6);
+  color: var(--ink);
+  text-align: center;
+}
+.balao__caixa strong {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+.balao__caixa span {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
 .percurso__casa a {
   position: relative;
   z-index: 2;
