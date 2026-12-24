@@ -5,7 +5,9 @@ import { DEFAULT_PROFILE } from '../storage/profile';
 import { EMPTY_DAY, type DayLog } from './day';
 import { buildInsights, type Insights } from './insights';
 import { emptyTiming } from './timing';
-import { buildWeek, weakPhase, weekDays, weekProgress, weekStart, type GoalKind, type WeekPlan } from './week';
+import { diagnose } from './diagnosis';
+import { lessonMinutes, UNIT } from './plan';
+import { buildWeek, STUDY_DAYS, weekDays, weekProgress, weekStart, type GoalKind, type WeekPlan } from './week';
 
 const learn = { loaded: true, lessons: new Map(), reviews: new Map() } as unknown as LearnState;
 const profile = { ...DEFAULT_PROFILE, placedLevel: 1 };
@@ -35,6 +37,13 @@ describe('metas', () => {
       expect(target(base, kind)).toBeGreaterThanOrEqual(target(short, kind));
       expect(target(long, kind)).toBeGreaterThan(target(short, kind));
     }
+    for (const placedLevel of [0, 1, 2, 3, 4]) {
+      for (const minutesPerDay of [15, 30, 60]) {
+        const plan = buildWeek({ profile: { ...profile, placedLevel, minutesPerDay, knowsRules: true }, learn, insights: null, mistakes: 40 });
+        const time = plan.goals.reduce((sum, goal) => sum + goal.target * (goal.kind === 'lessons' ? lessonMinutes(plan.level) : UNIT[goal.kind]), 0);
+        expect(time, `nível ${placedLevel}, ${minutesPerDay} min`).toBeLessThanOrEqual(minutesPerDay * STUDY_DAYS * 1.1 + 5);
+      }
+    }
   });
   it('iniciante treina mais tática; avançado, mais finais e aberturas', () => {
     const expert = buildWeek({ profile: { ...profile, placedLevel: 4 }, learn, insights: null, mistakes: 0 });
@@ -45,7 +54,7 @@ describe('metas', () => {
     const plan = buildWeek({ profile, learn, insights: insights({ phases: { open: phase(85), mid: phase(80), end: phase(70) } }), mistakes: 0 });
     expect(plan.goals.find((goal) => goal.kind === 'endgames')).toMatchObject({ reason: 'phaseEnd' });
     expect(target(plan, 'endgames')).toBeGreaterThan(target(base, 'endgames'));
-    expect(weakPhase(insights({ phases: { open: phase(80), mid: phase(79), end: phase(78) } }))).toBeNull();
+    expect(diagnose(insights({ phases: { open: phase(80), mid: phase(79), end: phase(78) } })).phase).toBeNull();
   });
   it('capivaradas, erros pendentes e derrotas no tempo entram no plano', () => {
     const plan = buildWeek({
@@ -62,6 +71,21 @@ describe('metas', () => {
   it('com o curso inteiro feito, não cobra lição', () => {
     const done = { ...learn, lessons: new Map(LESSONS.map((lesson) => [lesson.id, { done: true }])) } as unknown as LearnState;
     expect(target(buildWeek({ profile: { ...profile, placedLevel: 4 }, learn: done, insights: null, mistakes: 0 }), 'lessons')).toBe(0);
+  });
+});
+
+describe('conclusões sobre as partidas', () => {
+  const weak = { phases: { open: phase(85), mid: phase(80), end: phase(60) }, perGame: { blunder: 3, mistake: 1, inaccuracy: 1 } };
+  const opening = (games: number, score: number, color: 'w' | 'b' = 'w') => ({ name: { pt: 'X', en: `X${games}${score}${color}` }, color, fen: '', games, score });
+  it('com menos de dez partidas analisadas não aponta fraqueza e diz quantas faltam', () => {
+    expect(diagnose(insights({ ...weak, analyzed: 9 }))).toMatchObject({ missing: 1, phase: null, blunders: false, openings: [] });
+    expect(diagnose(insights(weak))).toMatchObject({ missing: 0, phase: { worst: 'end', best: 'open' }, blunders: true });
+  });
+  it('abertura só é fraca com partidas suficientes, contra o que a pessoa faz com a mesma cor', () => {
+    expect(diagnose(insights({ openings: [opening(4, 0)] })).openings).toEqual([]);
+    expect(diagnose(insights({ openings: [opening(12, 0.2), opening(20, 0.6)] })).openings.map((item) => item.games)).toEqual([12]);
+    // quem perde quase tudo de brancas não tem um problema só com esta abertura
+    expect(diagnose(insights({ openings: [opening(10, 0.3), opening(20, 0.3), opening(30, 0.8, 'b')] })).openings).toEqual([]);
   });
 });
 

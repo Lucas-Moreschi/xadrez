@@ -105,3 +105,14 @@ export async function findPuzzle(id: string, rating: number): Promise<Puzzle | u
   }
   return undefined;
 }
+
+/** O rating mais próximo do pedido em que existe problema do tema. Alguns só aparecem bem mais para cima. */
+export async function nearestBand(theme: string, rating: number): Promise<number | null> {
+  const { bands } = await loadIndex();
+  const distance = (band: number) => Math.max(0, band - rating, rating - (band + BAND_SIZE));
+  const having = Object.keys(bands)
+    .map(Number)
+    .filter((band) => (bands[band].themes[theme] ?? 0) > 0)
+    .sort((a, b) => distance(a) - distance(b));
+  return having[0] ?? null;
+}

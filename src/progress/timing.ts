@@ -1,4 +1,4 @@
-import type { GameReview, Phase } from '../analysis/review';
+import { isError, type GameReview, type Phase } from '../analysis/review';
 import { winFor, type PositionEval } from '../analysis/score';
 import { categoryOf, type Side } from '../chess/clock';
 import type { ParsedGame } from '../chess/pgn';
@@ -129,7 +129,7 @@ export function addMoves(stats: TimingStats, parsed: ParsedGame, review: GameRev
   for (const { ply, before, spent } of timed) {
     const move = review.moves[ply - 1];
     if (!move) break;
-    const error = move.class === 'blunder' || move.class === 'mistake';
+    const error = isError(move.class);
     stats.phases[move.phase].seconds += spent;
     stats.phases[move.phase].moves += 1;
     if (spent >= longLimit(time)) count(stats.long, error);
@@ -139,6 +139,19 @@ export function addMoves(stats: TimingStats, parsed: ParsedGame, review: GameRev
     } else count(stats.calm, error);
   }
   if (trouble) stats.troubleGames += 1;
+}
+
+/** Soma as contas de uma partida às do ritmo dela. */
+export function mergeTiming(into: TimingStats, from: TimingStats): void {
+  for (const key of ['games', 'troubleGames', 'losses', 'timeLosses', 'timeLossesReviewed', 'timeLossesFine'] as const) into[key] += from[key];
+  for (const phase of ['open', 'mid', 'end'] as const) {
+    into.phases[phase].seconds += from.phases[phase].seconds;
+    into.phases[phase].moves += from.phases[phase].moves;
+  }
+  for (const key of ['long', 'calm', 'trouble'] as const) {
+    into[key].moves += from[key].moves;
+    into[key].errors += from[key].errors;
+  }
 }
 
 export type Timing = Partial<Record<Rhythm, TimingStats>>;
@@ -152,4 +165,4 @@ export const rateOf = ({ moves, errors }: ErrorRate): number | null => (moves > 
 /** Abaixo disto a comparação entre calma e apuro diz pouco. */
 export const MIN_TROUBLE_MOVES = 20;
 
-export const hasTimeProblem = (stats: TimingStats): boolean => stats.losses >= 5 && stats.timeLosses / stats.losses >= 0.3;
+export const hasTimeProblem = (stats: TimingStats): boolean => stats.losses >= 8 && stats.timeLosses / stats.losses >= 0.3;

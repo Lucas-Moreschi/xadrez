@@ -40,14 +40,16 @@ describe('tabela de finais', () => {
     expect(judgeMove(entry, 'Qh8')).toBeNull();
   });
 
-  it('manda só a posição, guarda a resposta e não guarda a falha', async () => {
+  it('manda só a posição com a contagem dos 50 lances, guarda a resposta e não guarda a falha', async () => {
     const fetcher = vi.fn().mockRejectedValueOnce(new Error('sem rede')).mockResolvedValue({ ok: true, json: async () => raw });
     vi.stubGlobal('fetch', fetcher);
     const fen = '8/8/4k3/8/4K3/8/4P3/8 w - - 3 40';
     expect(await probe(fen)).toBeNull();
     expect((await probe(fen))?.result).toBe('win');
-    await probe('8/8/4k3/8/4K3/8/4P3/8 w - - 0 1');
+    await probe('8/8/4k3/8/4K3/8/4P3/8 w - - 3 61'); // o número do lance não muda nada
     expect(fetcher).toHaveBeenCalledTimes(2);
-    expect(decodeURIComponent(fetcher.mock.calls[1][0])).toBe('https://tablebase.lichess.ovh/standard?fen=8/8/4k3/8/4K3/8/4P3/8_w_-_-_0_1');
+    expect(decodeURIComponent(fetcher.mock.calls[1][0])).toBe('https://tablebase.lichess.ovh/standard?fen=8/8/4k3/8/4K3/8/4P3/8_w_-_-_3_1');
+    await probe('8/8/4k3/8/4K3/8/4P3/8 w - - 90 61');
+    expect(fetcher).toHaveBeenCalledTimes(3);
   });
 });

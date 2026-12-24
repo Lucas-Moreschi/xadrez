@@ -7,6 +7,7 @@ import { destsOf, isPromotion, uciToMove } from '../chess/game';
 import { playMove, playSound } from '../sound';
 import { useSettings } from '../storage/settings';
 import type { Puzzle } from './puzzles';
+import type { Demo } from './why';
 
 export interface PuzzleResult {
   /** chegou ao fim da solução */
@@ -28,13 +29,19 @@ interface Props {
   hint?: number;
   /** depois de terminar: quantos lances da solução mostrar no tabuleiro */
   view?: number;
+  /** lance errado: a posição antes dele e o lance, em UCI. Quem recebe mostra por que falhou */
+  onWrong?: (fen: string, uci: string) => void;
+  /** posição mostrada no lugar da do problema, enquanto o castigo do lance errado é tocado */
+  demo?: Demo | null;
+  /** posição sem golpe: qualquer um destes lances serve */
+  accept?: readonly string[];
 }
 
 /**
  * Um problema no tabuleiro: o adversário faz o lance que arma a posição, e o usuário joga a solução.
  * Lance errado volta atrás e deixa tentar de novo; o resultado "limpo" só vale sem erro.
  */
-export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0, view }: Props) {
+export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0, view, onWrong, demo, accept }: Props) {
   const { settings } = useSettings();
   // Quantos lances da lista já estão no tabuleiro. Começa em 0 e o primeiro (do adversário) entra sozinho.
   const [played, setPlayed] = useState(0);
@@ -121,12 +128,16 @@ export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0, vi
     }
     setHintAt(null);
     // Qualquer lance que dê mate vale, mesmo que não seja o da lista.
-    const mates = test.isCheckmate();
+    const mates = test.isCheckmate() || (accept?.includes(given) ?? false);
     setVerdict({ at: to, ok: given === expected || mates, end: mates || (given === expected && played + 1 >= line.length) });
     if (given !== expected && !mates) {
       clean.current = false;
       setStatus('wrong');
       setSyncKey((key) => key + 1);
+      if (onWrong) {
+        setVerdict(null); // o ✗ vem com a demonstração
+        onWrong(chess.fen(), given);
+      }
       return;
     }
     if (sound) playMove(san);
@@ -142,25 +153,26 @@ export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0, vi
     setPlayed(played + 1);
   };
 
-  const myTurn = played % 2 === 1 && played < line.length && (status === 'playing' || status === 'next' || status === 'wrong');
+  const shown = useMemo(() => (demo ? new Chess(demo.fen) : chess), [demo, chess]);
+  const myTurn = !demo && played % 2 === 1 && played < line.length && (status === 'playing' || status === 'next' || status === 'wrong');
   const dests = useMemo(() => destsOf(chess), [chess]);
   const shapes = useMemo<BoardShape[]>(() => (hintAt ? [{ at: hintAt, brush: 'yellow' }] : []), [hintAt]);
 
   return (
     <>
       <Board
-        fen={chess.fen()}
+        fen={shown.fen()}
         orientation={side}
-        turn={chess.turn() as Side}
+        turn={shown.turn() as Side}
         movable={myTurn ? side : undefined}
         dests={dests}
-        lastMove={last}
-        check={chess.inCheck()}
+        lastMove={demo ? demo.last : last}
+        check={shown.inCheck()}
         coordinates={settings.coordinates}
         syncKey={syncKey}
-        shapes={shapes}
-        verdict={upTo === played ? verdict : null}
-        mate={chess.isCheckmate()}
+        shapes={demo ? undefined : shapes}
+        verdict={demo ? demo.verdict : upTo === played ? verdict : null}
+        mate={shown.isCheckmate()}
         intro={side}
         onMove={(from, to) => (isPromotion(chess, from, to) ? setPromotion({ from, to }) : tryMove(from, to))}
       />

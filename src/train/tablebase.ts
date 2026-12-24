@@ -70,10 +70,11 @@ const cache = new Map<string, Promise<TableEntry | null>>();
 /** O que a tabela diz da posição. Null quando ela não cobre a posição ou não respondeu. */
 export function probe(fen: string): Promise<TableEntry | null> {
   if (!inTable(fen)) return Promise.resolve(null);
-  const key = positionKey(fen);
+  // A contagem para o empate por 50 lances vai junto: perto do fim dela, uma vitória lenta já não é vitória.
+  const key = `${positionKey(fen)} ${Number(fen.split(' ')[4]) || 0}`;
   let promise = cache.get(key);
   if (!promise) {
-    promise = fetch(`https://tablebase.lichess.ovh/standard?fen=${encodeURIComponent(`${key} 0 1`.replace(/ /g, '_'))}`, { signal: AbortSignal.timeout(TIMEOUT) })
+    promise = fetch(`https://tablebase.lichess.ovh/standard?fen=${encodeURIComponent(`${key} 1`.replace(/ /g, '_'))}`, { signal: AbortSignal.timeout(TIMEOUT) })
       .then((response) => (response.ok ? (response.json() as Promise<RawEntry>) : Promise.reject(new Error(String(response.status)))))
       .then(readEntry);
     // uma falha não fica guardada: a próxima consulta tenta de novo

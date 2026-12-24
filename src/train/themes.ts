@@ -106,5 +106,18 @@ export const THEME_GROUPS: ThemeGroup[] = [
   },
 ];
 
+/** Poucos temas por nível, do mais útil para o menos: a lista inteira assusta quem está começando. */
+const FIRST_THEMES: Record<number, string[]> = {
+  0: ['hangingPiece', 'mateIn1', 'fork', 'pin', 'backRankMate', 'promotion'],
+  1: ['hangingPiece', 'fork', 'pin', 'skewer', 'discoveredAttack', 'mateIn1', 'mateIn2', 'backRankMate'],
+  2: ['fork', 'discoveredAttack', 'capturingDefender', 'deflection', 'trappedPiece', 'mateIn2', 'defensiveMove', 'pawnEndgame'],
+  3: ['deflection', 'attraction', 'intermezzo', 'defensiveMove', 'sacrifice', 'mateIn3', 'pawnEndgame', 'rookEndgame'],
+  4: ['quietMove', 'intermezzo', 'interference', 'clearance', 'defensiveMove', 'zugzwang', 'mateIn4', 'rookEndgame'],
+};
+
+/** Os temas que a tela mostra de cara: primeiro os fracos da pessoa, depois os do nível dela. */
+export const themesFor = (level: number, weak: readonly string[] = []): Theme[] =>
+  [...new Set([...weak.slice(0, 3), ...(FIRST_THEMES[level] ?? FIRST_THEMES[1])])].map((id) => byId.get(id)).filter((item): item is Theme => item !== undefined).slice(0, 8);
+
 const byId = new Map(THEME_GROUPS.flatMap((group) => group.themes).map((item) => [item.id, item]));
 export const findTheme = (id: string): Theme | undefined => byId.get(id);

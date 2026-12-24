@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { listData, onDataChange, putData, updateData } from '../storage/data';
 import { loadProfile } from '../storage/profile';
-import { dayKey, touchStreak } from './streak';
+import { dayKey, shiftDay, touchStreak } from './streak';
 
 /** O que o jogador fez em um dia. É disso que saem a sessão diária e o gráfico da semana. */
 export interface DayLog {
@@ -86,8 +86,8 @@ export function useDays(): { loaded: boolean; days: Map<string, DayLog>; snapsho
 /** Os últimos `count` dias, do mais antigo para hoje. */
 export function lastDays(days: ReadonlyMap<string, DayLog>, count: number, now = Date.now()): Array<{ key: string; date: Date; log: DayLog }> {
   return Array.from({ length: count }, (_, i) => {
-    const time = now - (count - 1 - i) * 24 * 60 * 60 * 1000;
-    const key = dayKey(time);
-    return { key, date: new Date(time), log: days.get(key) ?? EMPTY_DAY };
+    const date = shiftDay(now, i + 1 - count);
+    const key = dayKey(date.getTime());
+    return { key, date, log: days.get(key) ?? EMPTY_DAY };
   });
 }

@@ -86,9 +86,14 @@ export const REPERTOIRES: Repertoire[] = [
         idea: { pt: 'A pirâmide c3, d4, e3. O cavalo entra em e5 e o ataque vem com f4 e a dama em f3.', en: 'The c3–d4–e3 pyramid. The knight lands on e5 and the attack comes with f4 and the queen on f3.' },
       },
       {
-        name: { pt: 'Contra ...Qb6', en: 'Against ...Qb6' },
-        moves: 'd4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qc1 Nf6 Nd2 e6 Ngf3',
-        idea: { pt: 'Qb3 responde ao ataque em b2. Depois de ...c4, a dama recua e o centro abre com e4 ou b3.', en: 'Qb3 answers the attack on b2. After ...c4 the queen steps back and the centre opens with e4 or b3.' },
+        name: { pt: 'Contra ...[Qb6]', en: 'Against ...[Qb6]' },
+        moves: 'd4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Nf6 Nd2 g6 e4',
+        idea: { pt: '[Qb3] responde ao ataque em b2. Depois de ...c4, a dama recua para c2, de onde apoia o avanço e4.', en: '[Qb3] answers the attack on b2. After ...c4 the queen steps back to c2, where it supports the e4 push.' },
+      },
+      {
+        name: { pt: 'Contra ...[Qb6]: o erro ...[Bf5]', en: 'Against ...[Qb6]: the ...[Bf5] mistake' },
+        moves: 'd4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qxf5 Qxb2 Qxd5 Qxa1 Qb5',
+        idea: { pt: 'O bispo em f5 parece atacar a sua dama, mas ninguém o defende: capture. As pretas pegam a torre em a1, só que [Qb5] ataca b7 e c4 e você fica melhor.', en: 'The bishop on f5 seems to attack your queen, but nothing defends it: take it. Black grabs the a1 rook, but [Qb5] hits b7 and c4 and you are better.' },
       },
       {
         name: { pt: 'Contra a Índia do Rei', en: 'Against the King’s Indian set-up' },
@@ -96,7 +101,7 @@ export const REPERTOIRES: Repertoire[] = [
         idea: { pt: 'h3 guarda a casa h2 para o bispo. Contra ...e5 ele recua e continua vivo na diagonal.', en: 'h3 keeps h2 for the bishop. Against ...e5 it steps back and stays alive on the diagonal.' },
       },
       {
-        name: { pt: 'Contra ...Bf5', en: 'Against ...Bf5' },
+        name: { pt: 'Contra ...[Bf5]', en: 'Against ...[Bf5]' },
         moves: 'd4 d5 Bf4 Nf6 e3 Bf5 c4 e6 Nc3 c6 Qb3 Qb6 c5 Qxb3 axb3 Nbd7 b4',
         idea: { pt: 'Com o bispo fora de c8, b7 fica fraco: c4 e Qb3 cobram isso. No final, os peões da ala da dama avançam.', en: 'With the bishop gone from c8, b7 is weak: c4 and Qb3 go after it. In the ending the queenside pawns roll.' },
       },
