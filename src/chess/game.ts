@@ -11,7 +11,8 @@ export type EndReason =
   | 'fifty'
   | 'time'
   | 'timeInsufficient'
-  | 'resign';
+  | 'resign'
+  | 'agreement';
 
 export interface Outcome {
   result: Result;

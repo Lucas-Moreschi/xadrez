@@ -57,6 +57,7 @@ export const en: Record<MessageKey, string> = {
   'reason.time': 'on time',
   'reason.timeInsufficient': 'time ran out, but the opponent had no material to checkmate',
   'reason.resign': 'by resignation',
+  'reason.agreement': 'by agreement',
 
   'promotion.title': 'Promote the pawn to',
   'promotion.cancel': 'Cancel',
@@ -64,6 +65,7 @@ export const en: Record<MessageKey, string> = {
   'piece.r': 'Rook',
   'piece.b': 'Bishop',
   'piece.n': 'Knight',
+  'piece.p': 'Pawn',
 
   'moves.title': 'Moves',
   'moves.empty': 'Moves show up here.',

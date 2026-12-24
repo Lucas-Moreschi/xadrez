@@ -56,6 +56,7 @@ export const pt = {
   'reason.time': 'no tempo',
   'reason.timeInsufficient': 'o tempo acabou, mas o adversário não tinha material para dar mate',
   'reason.resign': 'por desistência',
+  'reason.agreement': 'por acordo',
 
   'promotion.title': 'Promover o peão a',
   'promotion.cancel': 'Cancelar',
@@ -63,6 +64,7 @@ export const pt = {
   'piece.r': 'Torre',
   'piece.b': 'Bispo',
   'piece.n': 'Cavalo',
+  'piece.p': 'Peão',
 
   'moves.title': 'Lances',
   'moves.empty': 'Os lances aparecem aqui.',

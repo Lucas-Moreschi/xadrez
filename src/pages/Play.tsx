@@ -1,25 +1,27 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DEFAULT_POSITION, validateFen } from 'chess.js';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { calibrationFor, isMeasured, MIN_ANCHORS, shownRating, useCalibrations } from '../bots/calibration';
 import { BOTS, findBot, suggestBot } from '../bots/ladder';
 import { BlindPanel } from '../components/BlindPanel';
-import { Board } from '../components/Board';
+import { Board, type BoardShape } from '../components/Board';
 import { ClockFace } from '../components/ClockFace';
 import { Gear } from '../components/Gear';
 import { MoveList } from '../components/MoveList';
-import { Piece } from '../components/Piece';
+import { Piece, type PieceName } from '../components/Piece';
 import { PromotionPicker } from '../components/PromotionPicker';
 import { TIME_CONTROLS, categoryOf, timeControlLabel, type Side, type TimeCategory } from '../chess/clock';
-import { destsOf, isPromotion, other, type Outcome } from '../chess/game';
+import { destsOf, isPromotion, other, replay, type Outcome } from '../chess/game';
 import { useI18n, type I18n } from '../i18n';
-import { againstFriend, isBlindfold, isUserTurn, undoPlies, type GameConfig } from '../play/botGame';
+import { againstFriend, canAbort, isBlindfold, isUserTurn, undoPlies, type GameConfig } from '../play/botGame';
+import { hangingPiece, materialOf } from '../play/material';
 import { entryMoves, loadOpeningPlans, plannedMoves, type OpeningGroup, type OpeningPlan } from '../play/openingPlan';
 import { isRated, rhythmOf, useBotGame, type EngineStatus } from '../play/useBotGame';
 import { useProfile } from '../storage/profile';
 import { useSettings } from '../storage/settings';
 
 const PEEK_MS = 3000;
+const PIECE_NAME: Record<string, PieceName> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' };
 /** Os ritmos que qualquer um entende sem explicação; os outros abrem num toque. */
 const isSimpleTime = (tc: (typeof TIME_CONTROLS)[number]) => tc.increment === 0 && [0, 5, 10, 30].includes(tc.minutes);
 const CATEGORIES: TimeCategory[] = ['none', 'bullet', 'blitz', 'rapid', 'classical'];
@@ -125,7 +127,9 @@ function SetupForm(props: {
 
   // Sem bot escolhido (primeira vez, ou partida antiga): começa pelo indicado para o jogador.
   useEffect(() => {
-    if (!bot) onChange({ ...config, bot: suggested.id });
+    // Quem está nas primeiras lições e nunca jogou aqui começa com a ajuda ligada.
+    const newcomer = profile.placedLevel === 0 && Object.values(profile.bots).every((item) => item.n === 0);
+    if (!bot) onChange({ ...config, bot: suggested.id, assisted: newcomer || undefined });
   }, [bot]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const colors: Array<{ value: GameConfig['color']; label: string }> = [
@@ -133,7 +137,7 @@ function SetupForm(props: {
     { value: 'b', label: t('side.b') },
     { value: 'random', label: t('setup.color.random') },
   ];
-  const unrated = friend ? null : bot?.max ? t('setup.unrated.max') : config.startFen ? t('setup.unrated.position') : config.opening ? t('setup.unrated.opening') : config.blindfold ? t('setup.unrated.blind') : null;
+  const unrated = friend ? null : bot?.max ? t('setup.unrated.max') : config.startFen ? t('setup.unrated.position') : config.opening ? t('setup.unrated.opening') : config.blindfold ? t('setup.unrated.blind') : config.assisted ? t('setup.unrated.assisted') : null;
 
   return (
     <form
@@ -201,6 +205,39 @@ function SetupForm(props: {
             ))}
           </div>
         </fieldset>
+      )}
+
+      {!friend && (
+        <div className="field">
+          <label className="switch">
+            <input type="checkbox" checked={Boolean(config.assisted)} onChange={(event) => onChange({ ...config, assisted: event.target.checked || undefined })} />
+            <span>{t('setup.assisted')}</span>
+          </label>
+          <p className="field__note">{t('setup.assistedHelp')}</p>
+        </div>
+      )}
+
+      {friend && (
+        <>
+          {(['w', 'b'] as const).map((side) => (
+            <label key={side} className="field" htmlFor={`friend-${side}`}>
+              <span>{t(`setup.friend.${side}`)}</span>
+              <input
+                id={`friend-${side}`}
+                className="input"
+                value={config.names?.[side] ?? ''}
+                maxLength={24}
+                autoComplete="off"
+                placeholder={t(`side.${side}`)}
+                onChange={(event) => onChange({ ...config, names: { w: '', b: '', ...config.names, [side]: event.target.value } })}
+              />
+            </label>
+          ))}
+          <label className="switch">
+            <input type="checkbox" checked={!config.fixedBoard} onChange={(event) => onChange({ ...config, fixedBoard: !event.target.checked || undefined })} />
+            <span>{t('setup.rotate')}</span>
+          </label>
+        </>
       )}
 
       <fieldset className="field">
@@ -307,37 +344,42 @@ export function Play() {
 
   const [flipped, setFlipped] = useState(false);
   const [promotion, setPromotion] = useState<{ from: string; to: string } | null>(null);
-  const [confirmingResign, setConfirmingResign] = useState(false);
+  const [confirming, setConfirming] = useState<'resign' | 'draw' | null>(null);
+  /** revendo um lance anterior: quantos lances estão no tabuleiro (null: posição atual) */
+  const [seen, setSeen] = useState<number | null>(null);
+  const [hint, setHint] = useState<{ ply: number; move: string; san: string } | null>(null);
+  const [asking, setAsking] = useState<'hint' | 'draw' | null>(null);
+  /** lance em que o bot recusou o empate */
+  const [refused, setRefused] = useState<number | null>(null);
   const [syncKey, setSyncKey] = useState(0);
 
   const calibrations = useCalibrations();
   const location = useLocation();
+  const navigate = useNavigate();
 
-  // Vindo do tabuleiro de análise ("jogar daqui contra um bot"): a posição já chega preenchida.
-  const { fen: incoming, opening: incomingOpening, blindfold: incomingBlind } = (location.state ?? {}) as { fen?: string; opening?: string; blindfold?: boolean };
+  // Vindo de outra tela com posição, abertura ou modo às cegas já escolhidos. Se há partida em andamento, a pessoa decide antes.
+  const arrival = location.state as { fen?: string; opening?: string; blindfold?: boolean } | null;
+  const arriving = Boolean(arrival && ((arrival.fen && validateFen(arrival.fen).ok) || arrival.opening || arrival.blindfold));
+  const dismissArrival = () => navigate('/jogar', { replace: true, state: null });
+  // Partida encerrada para dar lugar à nova: espera ela ser guardada e o rating acertado.
+  const settling = state.phase === 'over' && !state.savedId && state.moves.length > 0;
   useEffect(() => {
-    if (!incoming || state.phase === 'playing' || !validateFen(incoming).ok) return;
-    game.backToSetup();
-    game.configure({ ...state.config, opponent: 'bot', startFen: incoming, opening: undefined });
-  }, [incoming]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Vindo de um repertório ("jogar contra um bot"): a abertura já chega escolhida.
-  useEffect(() => {
-    if (!incomingOpening || state.phase === 'playing') return;
-    void loadOpeningPlans().then((groups) => {
-      const plan = groups.flatMap((group) => group.plans).find((item) => item.id === incomingOpening);
-      if (!plan) return;
+    if (!arriving || !arrival || state.phase === 'playing' || settling) return;
+    let alive = true;
+    void (async () => {
+      const plan = arrival.opening ? (await loadOpeningPlans()).flatMap((group) => group.plans).find((item) => item.id === arrival.opening) : undefined;
+      if (!alive) return;
+      const base: GameConfig = { ...state.config, opponent: 'bot', startFen: undefined, opening: undefined, blindfold: undefined };
       game.backToSetup();
-      game.configure({ ...state.config, opponent: 'bot', startFen: undefined, opening: plan, color: other(plan.side) });
-    });
-  }, [incomingOpening]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Vindo do treino "xadrez às cegas".
-  useEffect(() => {
-    if (!incomingBlind || state.phase === 'playing') return;
-    game.backToSetup();
-    game.configure({ ...state.config, opponent: 'bot', blindfold: true });
-  }, [incomingBlind]); // eslint-disable-line react-hooks/exhaustive-deps
+      if (arrival.fen) game.configure({ ...base, startFen: arrival.fen });
+      else if (plan) game.configure({ ...base, opening: plan, color: other(plan.side) });
+      else if (arrival.blindfold) game.configure({ ...base, blindfold: true });
+      dismissArrival();
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [location.key, state.phase, settling]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const playing = state.phase === 'playing';
   const blind = playing && isBlindfold(state);
@@ -349,15 +391,18 @@ export function Play() {
   }, [peeking]);
   const friend = againstFriend(state);
   const userTurn = isUserTurn(state);
-  // Antes de começar, o tabuleiro já aparece do lado escolhido. Contra amigo, ele vira para quem está na vez.
+  const rotating = friend && !state.config.fixedBoard;
+  // Antes de começar, o tabuleiro já aparece do lado escolhido. Contra amigo, ele vira para quem está na vez, se a pessoa quiser.
   const userSide: Side = friend
-    ? (chess.turn() as Side)
+    ? rotating
+      ? (chess.turn() as Side)
+      : 'w'
     : state.phase === 'setup'
       ? state.config.color === 'b'
         ? 'b'
         : 'w'
       : state.userColor;
-  const bottom = flipped && !friend ? other(userSide) : userSide;
+  const bottom = flipped && !rotating ? other(userSide) : userSide;
   const top = other(bottom);
   const bot = game.bot;
 
@@ -366,6 +411,59 @@ export function Play() {
     const last = chess.history({ verbose: true }).at(-1);
     return last ? [last.from, last.to] : undefined;
   }, [chess]);
+
+  // Rever lances: só olha, a partida continua. Um lance novo volta para a posição atual.
+  const ply = state.moves.length;
+  useEffect(() => setSeen(null), [ply, state.phase]);
+  const viewing = seen !== null && seen < ply && !blind;
+  const shown = useMemo(() => (viewing ? replay(state.moves.slice(0, seen!), state.config.startFen) : chess), [viewing, seen, chess]); // eslint-disable-line react-hooks/exhaustive-deps
+  const shownMove = shown.history({ verbose: true }).at(-1);
+  const look = useCallback((to: number) => setSeen(to >= ply ? null : Math.max(0, to)), [ply]);
+  useEffect(() => {
+    if (state.phase === 'setup' || blind) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+      const at = seen ?? ply;
+      if (event.key === 'ArrowLeft') look(at - 1);
+      else if (event.key === 'ArrowRight') look(at + 1);
+      else return;
+      event.preventDefault();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [seen, ply, look, blind, state.phase]);
+
+  const material = useMemo(() => materialOf(shown), [shown]);
+  const assisted = playing && !friend && !blind && Boolean(state.config.assisted);
+  const danger = useMemo(() => (assisted && userTurn ? hangingPiece(chess, state.userColor) : null), [assisted, userTurn, chess, state.userColor]);
+  const hinted = assisted && hint?.ply === ply ? hint : null;
+  const shapes = useMemo<BoardShape[]>(
+    () => (viewing ? [] : [...(danger ? [{ at: danger.square, brush: 'red' as const }] : []), ...(hinted ? [{ at: hinted.move, brush: 'green' as const }] : [])]),
+    [viewing, danger, hinted],
+  );
+  const askHint = async () => {
+    setAsking('hint');
+    try {
+      const line = await game.consult();
+      if (!line) return;
+      const best = replay(state.moves, state.config.startFen).move({ from: line.move.slice(0, 2), to: line.move.slice(2, 4), promotion: line.move[4] });
+      setHint({ ply, move: line.move.slice(0, 4), san: best.san });
+    } catch {
+      // sem motor não há dica; a partida segue
+    } finally {
+      setAsking(null);
+    }
+  };
+  const askDraw = async () => {
+    setAsking('draw');
+    try {
+      if (!(await game.offerDraw())) setRefused(ply);
+    } catch {
+      setRefused(ply);
+    } finally {
+      setAsking(null);
+    }
+  };
 
   const { move } = game;
   const onBoardMove = useCallback(
@@ -383,12 +481,14 @@ export function Play() {
 
   const startGame = () => {
     setFlipped(false);
-    setConfirmingResign(false);
+    setConfirming(null);
+    setRefused(null);
+    setHint(null);
     game.start();
   };
 
   const playerName = (side: Side) => {
-    if (friend) return t(`side.${side}`);
+    if (friend) return state.config.names?.[side].trim() || t(`side.${side}`);
     if (side === userSide) return profile.name || t('play.you');
     if (!bot) return '';
     return bot.max ? bot.name : `${bot.name} (${shownRating(bot.rating, calibrationFor(calibrations, rhythmOf(state.config.timeControl)))})`;
@@ -411,6 +511,14 @@ export function Play() {
           )}
         </span>
       )}
+      {state.phase !== 'setup' && !blind && (
+        <span className="strip__taken">
+          {material.taken[side].map((type, i) => (
+            <Piece key={i} name={PIECE_NAME[type]} side={other(side)} className="strip__piece" />
+          ))}
+          {(side === 'w' ? material.diff : -material.diff) > 0 && <span aria-label={t('play.ahead', { n: Math.abs(material.diff) })}>+{Math.abs(material.diff)}</span>}
+        </span>
+      )}
       {state.clock && <ClockFace clock={state.clock} side={side} />}
     </div>
   );
@@ -425,14 +533,15 @@ export function Play() {
         {strip(top)}
         <div className="play__board">
           <Board
-            fen={chess.fen()}
+            fen={shown.fen()}
             orientation={bottom}
-            turn={chess.turn()}
-            movable={playing ? (friend ? (chess.turn() as Side) : state.userColor) : undefined}
+            turn={shown.turn()}
+            movable={playing && !viewing ? (friend ? (chess.turn() as Side) : state.userColor) : undefined}
             dests={dests}
-            lastMove={lastMove}
-            check={chess.inCheck()}
-            mate={chess.isCheckmate()}
+            lastMove={viewing ? (shownMove ? [shownMove.from, shownMove.to] : undefined) : lastMove}
+            check={shown.inCheck()}
+            mate={shown.isCheckmate()}
+            shapes={shapes}
             coordinates={settings.coordinates}
             syncKey={syncKey}
             blind={blind && !peeking}
@@ -455,9 +564,21 @@ export function Play() {
 
       <aside className="panel">
         {state.phase === 'setup' ? (
-          <SetupForm config={state.config} engineStatus={engineStatus} onChange={game.configure} onStart={startGame} />
+          <SetupForm key={location.key} config={state.config} engineStatus={engineStatus} onChange={game.configure} onStart={startGame} />
         ) : (
           <>
+            {playing && arriving && (
+              <div className="callout" role="alert">
+                <p>{t('play.arrival')}</p>
+                <button type="button" className="btn btn--primary" onClick={dismissArrival}>
+                  {t('play.arrivalKeep')}
+                </button>
+                <button type="button" className="btn" onClick={canAbort(state) ? game.abort : game.resign}>
+                  {t(canAbort(state) ? 'play.arrivalAbort' : 'play.arrivalResign')}
+                </button>
+              </div>
+            )}
+
             {outcome && (
               <div className="result" role="status">
                 <h1 className="result__headline">{outcome.headline}</h1>
@@ -509,7 +630,19 @@ export function Play() {
               <h2 className="report__title">{t('moves.title')}</h2>
               <Gear />
             </div>
-            <MoveList moves={state.moves} current={state.moves.length} />
+            <MoveList moves={state.moves} current={viewing ? seen! : ply} onSelect={blind ? undefined : look} />
+            {viewing && (
+              <button type="button" className="btn" onClick={() => setSeen(null)}>
+                {t(playing ? 'play.backToNow' : 'play.backToEnd')}
+              </button>
+            )}
+
+            {assisted && userTurn && (danger || hinted) && (
+              <div role="status">
+                {danger && <p className="field__note">{t('play.danger', { piece: t(`piece.${danger.type as 'q'}`), square: danger.square })}</p>}
+                {hinted && <p className="field__note">{t('play.hintMove', { move: i18n.san(hinted.san) })}</p>}
+              </div>
+            )}
 
             {engineStatus === 'error' && (
               <p className="notice notice--error" role="alert">
@@ -518,38 +651,62 @@ export function Play() {
             )}
 
             {playing &&
-              (confirmingResign ? (
+              (confirming ? (
                 <div className="actions actions--confirm">
-                  <p>{t('play.resignQuestion')}</p>
+                  <p>{t(confirming === 'draw' ? 'play.drawQuestion' : 'play.resignQuestion')}</p>
                   <button
                     type="button"
                     className="btn btn--danger"
                     onClick={() => {
-                      setConfirmingResign(false);
-                      game.resign();
+                      setConfirming(null);
+                      if (confirming === 'draw') game.agreeDraw();
+                      else game.resign();
                     }}
                   >
-                    {t('play.resignYes')}
+                    {t(confirming === 'draw' ? 'play.drawYes' : 'play.resignYes')}
                   </button>
-                  <button type="button" className="btn" onClick={() => setConfirmingResign(false)}>
+                  <button type="button" className="btn" onClick={() => setConfirming(null)}>
                     {t('play.resignNo')}
                   </button>
                 </div>
               ) : (
                 <div className="actions">
+                  {assisted && (
+                    <button type="button" className="btn" onClick={() => void askHint()} disabled={!userTurn || viewing || asking !== null}>
+                      {t(asking === 'hint' ? 'play.hintWait' : 'play.hint')}
+                    </button>
+                  )}
                   {state.clock === null && (
-                    <button type="button" className="btn" onClick={game.undo} disabled={!canUndo} title={isRated(state, bot) ? t('play.undoNote') : undefined}>
+                    <button type="button" className="btn" onClick={game.undo} disabled={!canUndo || viewing}>
                       {t('play.undo')}
                     </button>
                   )}
-                  {!friend && (
+                  {!rotating && (
                     <button type="button" className="btn" onClick={() => setFlipped((value) => !value)}>
                       {t('play.flip')}
                     </button>
                   )}
-                  <button type="button" className="btn btn--quiet-danger" onClick={() => setConfirmingResign(true)}>
-                    {t('play.resign')}
-                  </button>
+                  {friend && (
+                    <button type="button" className="btn" onClick={() => game.fixBoard(rotating)}>
+                      {t(rotating ? 'play.rotateStop' : 'play.rotateStart')}
+                    </button>
+                  )}
+                  {ply > 0 && (
+                    <button type="button" className="btn" onClick={() => (friend ? setConfirming('draw') : void askDraw())} disabled={!friend && (!userTurn || asking !== null || (refused !== null && ply < refused + 10))}>
+                      {t(friend ? 'play.drawAgree' : 'play.drawOffer')}
+                    </button>
+                  )}
+                  {canAbort(state) ? (
+                    <button type="button" className="btn btn--quiet-danger" onClick={game.abort}>
+                      {t('play.abort')}
+                    </button>
+                  ) : (
+                    <button type="button" className="btn btn--quiet-danger" onClick={() => setConfirming('resign')}>
+                      {t('play.resign')}
+                    </button>
+                  )}
+                  {refused === ply && bot && <p className="field__note" role="status">{t('play.drawRefused', { name: bot.name })}</p>}
+                  {state.clock === null && canUndo && isRated(state, bot) && <p className="field__note">{t('play.undoNote')}</p>}
                 </div>
               ))}
           </>

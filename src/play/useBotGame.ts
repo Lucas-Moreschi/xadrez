@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { analysisQueue } from '../analysis/runner';
 import { calibrationFor, loadCalibrations, recordAnchor, shownRating } from '../bots/calibration';
+import { candidateWin } from '../bots/brain';
 import { findBot, type Bot } from '../bots/ladder';
 import { chooseBotMove, thinkTime } from '../bots/play';
 import { categoryOf, findTimeControl, timeLeft, type Side } from '../chess/clock';
@@ -27,13 +28,17 @@ import {
   type RatingChange,
 } from './botGame';
 
+/** O bot só pensa em empate depois de dez lances de cada um, e só aceita se não estiver melhor. */
+const DRAW_PLIES = 20;
+const DRAW_WIN = 45;
+
 export type EngineStatus = 'loading' | 'ready' | 'error';
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** A partida vale rating? Só contra bot com rating, da posição inicial, sem abertura combinada, com as peças à vista e sem voltar lance. */
+/** A partida vale rating? Só contra bot com rating, da posição inicial, sem abertura combinada, com as peças à vista, sem ajuda e sem voltar lance. */
 export function isRated(state: Pick<BotGameState, 'config' | 'undone'>, bot: Bot | undefined): boolean {
-  return state.config.opponent !== 'friend' && bot !== undefined && !bot.max && !state.config.startFen && !state.config.opening && !state.config.blindfold && !state.undone;
+  return state.config.opponent !== 'friend' && bot !== undefined && !bot.max && !state.config.startFen && !state.config.opening && !state.config.blindfold && !state.config.assisted && !state.undone;
 }
 
 export const rhythmOf = (timeControl: string): RatingChange['rhythm'] => {
@@ -192,7 +197,7 @@ export function useBotGame() {
     (async () => {
       const rating = isRated(state, bot) && state.moves.length >= 2 ? await applyRating(state, bot!) : null;
       const botRating = rating?.botRating ?? (bot && !bot.max ? shownRating(bot.rating, calibrationFor(await loadCalibrations(), rhythmOf(state.config.timeControl))) : undefined);
-      const names = { you: (await loadProfile()).name || translate(lang, 'play.you'), white: translate(lang, 'side.w'), black: translate(lang, 'side.b') };
+      const names = { you: (await loadProfile()).name || translate(lang, 'play.you'), white: state.config.names?.w.trim() || translate(lang, 'side.w'), black: state.config.names?.b.trim() || translate(lang, 'side.b') };
       const game = toSavedGame(state, names, bot, botRating);
       await saveGame(game);
       void logActivity('games');
@@ -218,7 +223,25 @@ export function useBotGame() {
   const undo = useCallback(() => dispatch({ type: 'undo' }), []);
   const peek = useCallback(() => dispatch({ type: 'peek' }), []);
   const resign = useCallback(() => dispatch({ type: 'resign', now: Date.now() }), []);
+  const abort = useCallback(() => dispatch({ type: 'abort' }), []);
+  const agreeDraw = useCallback(() => dispatch({ type: 'draw', ply, now: Date.now() }), [ply]);
+  const fixBoard = useCallback((fixed: boolean) => dispatch({ type: 'fixBoard', fixed }), []);
+
+  /** O melhor lance na posição atual, para a dica e para o bot julgar o pedido de empate. */
+  const consult = useCallback(async () => {
+    const result = await getEngine('play').search(chess.fen(), { depth: 12, multipv: 1 });
+    return result?.lines[0] ?? null;
+  }, [chess]);
+
+  /** Propõe empate ao bot. Devolve false se ele recusar. */
+  const offerDraw = useCallback(async () => {
+    const line = ply < DRAW_PLIES ? null : await consult();
+    if (!line || candidateWin(line) < DRAW_WIN) return false;
+    dispatch({ type: 'draw', ply, now: Date.now() });
+    return true;
+  }, [consult, ply]);
+
   const backToSetup = useCallback(() => dispatch({ type: 'setup' }), []);
 
-  return { state, chess, bot, engineStatus, thinking, configure, start, move, undo, peek, resign, backToSetup };
+  return { state, chess, bot, engineStatus, thinking, configure, start, move, undo, peek, resign, abort, agreeDraw, offerDraw, consult, fixBoard, backToSetup };
 }

@@ -9,7 +9,7 @@ import {
   type Side,
 } from '../chess/clock';
 import type { OpeningPlan } from './openingPlan';
-import { other, outcomeOf, outcomeOnTime, replay, win, type MoveInput, type Outcome } from '../chess/game';
+import { draw, other, outcomeOf, outcomeOnTime, replay, win, type MoveInput, type Outcome } from '../chess/game';
 
 export interface GameConfig {
   color: Side | 'random';
@@ -27,6 +27,12 @@ export interface GameConfig {
   opening?: OpeningPlan;
   /** xadrez às cegas: as peças ficam invisíveis para a pessoa (a partida não vale rating) */
   blindfold?: boolean;
+  /** jogar com ajuda: dica de lance e aviso de peça em perigo (a partida não vale rating) */
+  assisted?: boolean;
+  /** contra amigo: o tabuleiro fica parado em vez de virar para quem está na vez */
+  fixedBoard?: boolean;
+  /** contra amigo: nomes de quem joga de brancas e de pretas */
+  names?: Record<Side, string>;
 }
 
 /** Como a partida mexeu no rating do jogador contra bots. */
@@ -70,6 +76,11 @@ export type BotGameAction =
   | { type: 'undo' }
   | { type: 'peek' }
   | { type: 'resign'; now: number }
+  /** cancela uma partida que mal começou: não guarda nem mexe no rating */
+  | { type: 'abort' }
+  /** empate aceito pelos dois; `ply` descarta a resposta que chegou depois de outro lance */
+  | { type: 'draw'; ply: number; now: number }
+  | { type: 'fixBoard'; fixed: boolean }
   | { type: 'flag'; now: number }
   | { type: 'setup' }
   | { type: 'saved'; id: string; rating?: RatingChange | null };
@@ -100,6 +111,10 @@ export const isUserTurn = (state: BotGameState): boolean =>
   state.phase === 'playing' && (againstFriend(state) || sideToMove(state) === state.userColor);
 
 export const positionOf = (state: BotGameState) => replay(state.moves, state.config.startFen);
+
+/** Até o segundo lance de cada lado ainda dá para cancelar sem perder nada. */
+export const ABORT_PLIES = 4;
+export const canAbort = (state: BotGameState): boolean => state.phase === 'playing' && state.moves.length < ABORT_PLIES;
 
 /** Quantos lances o "voltar lance" desfaz agora (0 = não dá para voltar). Só existe em partida sem relógio. */
 export function undoPlies(state: BotGameState): number {
@@ -176,6 +191,15 @@ export function botGameReducer(state: BotGameState, action: BotGameAction): BotG
     case 'resign':
       // Contra amigo, quem desiste é quem está na vez.
       return state.phase === 'playing' ? finish(state, win(other(againstFriend(state) ? sideToMove(state) : state.userColor), 'resign'), action.now) : state;
+
+    case 'abort':
+      return canAbort(state) ? { ...initialState(state.config), userColor: state.userColor } : state;
+
+    case 'draw':
+      return state.phase === 'playing' && action.ply === state.moves.length ? finish(state, draw('agreement'), action.now) : state;
+
+    case 'fixBoard':
+      return { ...state, config: { ...state.config, fixedBoard: action.fixed || undefined } };
 
     case 'flag': {
       if (state.phase !== 'playing' || !state.clock || state.clock.active === null) return state;

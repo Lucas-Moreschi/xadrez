@@ -90,4 +90,15 @@ describe('partida contra o bot', () => {
     );
     expect(state).toMatchObject({ phase: 'setup', moves: [], outcome: null, userColor: 'b' });
   });
+  it('cancelar no começo não deixa resultado; depois disso só desistindo', () => {
+    const start = run(initialState(), { type: 'start', userColor: 'w', now: 0 }, move('e2', 'e4', 0), move('e7', 'e5', 1), move('g1', 'f3', 2));
+    expect(botGameReducer(start, { type: 'abort' })).toMatchObject({ phase: 'setup', moves: [], outcome: null });
+    const later = run(start, move('b8', 'c6', 3));
+    expect(botGameReducer(later, { type: 'abort' })).toBe(later);
+  });
+  it('empate por acordo só vale para a posição em que foi proposto', () => {
+    const start = run(initialState(), { type: 'start', userColor: 'w', now: 0 }, move('e2', 'e4', 0));
+    expect(botGameReducer(start, { type: 'draw', ply: 0, now: 1 })).toBe(start);
+    expect(botGameReducer(start, { type: 'draw', ply: 1, now: 1 }).outcome).toEqual({ result: '1/2-1/2', reason: 'agreement', winner: null });
+  });
 });
