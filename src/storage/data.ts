@@ -88,6 +88,13 @@ export function listChanges(): Promise<Array<[string, Change]>> {
   });
 }
 
+/** Esvazia tudo neste aparelho, inclusive o registro de alterações: nada disto é mandado como apagado para a conta. */
+export const wipeData = (): Promise<void> =>
+  db()('readwrite', (s) => {
+    s.clear();
+    return promisifyRequest(s.transaction);
+  });
+
 /** Lê, altera e grava um registro numa tacada só. */
 export async function updateData<T>(ns: Namespace, key: string, initial: T, change: (current: T) => T): Promise<T> {
   const next = change((await getData<T>(ns, key)) ?? initial);

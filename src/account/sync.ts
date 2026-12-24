@@ -1,7 +1,7 @@
-import { deleteData, getData, listChanges, onDataChange, putData, type Namespace } from '../storage/data';
-import { deleteGame, getGame, saveGame, type SavedGame } from '../storage/games';
+import { deleteData, getData, listChanges, onDataChange, putData, wipeData, type Namespace } from '../storage/data';
+import { deleteGame, getGame, saveGame, wipeGames, type SavedGame } from '../storage/games';
 import { reloadProfile } from '../storage/profile';
-import { apiJson, getSession, onSessionChange } from './api';
+import { apiJson, getSession, onSessionChange, setSession } from './api';
 
 // Sincronização entre aparelhos: manda o que mudou aqui desde a última vez e recebe o que mudou nos outros.
 // Em conflito vale a alteração mais recente (o servidor decide pelo horário).
@@ -29,14 +29,48 @@ interface WireChange {
   del?: boolean;
 }
 
-function loadState(user: string): SyncState {
+function readState(): SyncState | null {
   try {
     const saved = JSON.parse(localStorage.getItem(STATE_KEY) ?? 'null') as SyncState | null;
-    if (saved && saved.user === user) return saved;
+    return saved && typeof saved.user === 'string' ? saved : null;
   } catch {
-    // estado ilegível: começa do zero
+    return null; // estado ilegível: começa do zero
   }
-  return { user, cursor: 0, pushed: 0, at: 0 };
+}
+
+const fresh = (user: string): SyncState => ({ user, cursor: 0, pushed: 0, at: 0 });
+
+function loadState(user: string): SyncState {
+  const saved = readState();
+  return saved?.user === user ? saved : fresh(user);
+}
+
+/** De que outra conta são os dados deste aparelho, se forem de alguma. A última conta sincronizada aqui é a dona. */
+export function otherOwner(user: string): string | null {
+  const owner = readState()?.user;
+  return owner && owner !== user ? owner : null;
+}
+
+/** Quantas mudanças deste aparelho ainda não chegaram à conta dona dele. */
+export async function unsent(): Promise<number> {
+  const pushed = readState()?.pushed ?? 0;
+  return (await listChanges()).filter(([, change]) => change.t > pushed).length;
+}
+
+/** A pessoa escolheu juntar os dados daqui com esta conta: ela passa a ser a dona. */
+export const adoptDevice = (user: string) => localStorage.setItem(STATE_KEY, JSON.stringify(fresh(user)));
+
+/** O que não é da pessoa, e sim do aparelho. */
+const DEVICE_KEYS = new Set(['xadrez.ajustes', 'xadrez.barra', 'xadrez.ajudas']);
+
+/** Apaga daqui os dados da conta, sem apagar nada no servidor. Depois é preciso recarregar a página. */
+export async function wipeDevice(): Promise<void> {
+  setSession(null);
+  // Uma sincronização pela metade gravaria de novo o que acabou de ser apagado.
+  await running?.catch(() => undefined);
+  await wipeData();
+  await wipeGames();
+  for (const key of Object.keys(localStorage)) if (key.startsWith('xadrez.') && !DEVICE_KEYS.has(key)) localStorage.removeItem(key);
 }
 
 export const lastSync = (): number => {
@@ -72,6 +106,8 @@ export function onSync(listener: () => void): () => void {
 async function run(): Promise<{ sent: number; received: number }> {
   const session = getSession();
   if (!session) return { sent: 0, received: 0 };
+  // Dados de outra conta: nada sai daqui até a pessoa dizer o que fazer com eles.
+  if (otherOwner(session.name)) return { sent: 0, received: 0 };
   let state = loadState(session.name);
   const local = await listChanges();
   const localTime = new Map(local.map(([k, change]) => [k, change.t]));

@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { api, ApiError, apiJson, getSession, getStatus, onSessionChange, setSession, signIn, type ServerStatus, type Session } from '../account/api';
-import { lastSync, onSync, syncNow } from '../account/sync';
+import { adoptDevice, lastSync, onSync, otherOwner, syncNow, unsent, wipeDevice } from '../account/sync';
 import { useI18n, type MessageKey } from '../i18n';
 import type { Rating } from '../storage/profile';
 
@@ -33,6 +33,10 @@ export default function AccountPage() {
   const [syncState, setSyncState] = useState<'idle' | 'busy' | { sent: number; received: number } | 'error'>('idle');
   const [players, setPlayers] = useState<Player[] | null>(null);
   const [rounds, setRounds] = useState(0);
+  /** entrou, mas o aparelho tem dados de outra conta: falta decidir o que fazer com eles */
+  const [conflict, setConflict] = useState<{ session: Session; owner: string; unsent: number } | null>(null);
+  /** saindo: quantas mudanças não chegaram à conta (null: ainda não pediu para sair) */
+  const [leaving, setLeaving] = useState<{ unsent: number } | null>(null);
 
   useEffect(() => onSync(() => setRounds((n) => n + 1)), []);
 
@@ -50,7 +54,9 @@ export default function AccountPage() {
     setError(null);
     try {
       const reply = await signIn(mode, form);
-      setSession(reply);
+      const owner = otherOwner(reply.name);
+      if (owner) setConflict({ session: reply, owner, unsent: await unsent() });
+      else setSession(reply);
       setForm({ name: '', password: '', invite: '' });
     } catch (failure) {
       const code = failure instanceof ApiError ? failure.code : 'server';
@@ -69,6 +75,35 @@ export default function AccountPage() {
     }
   };
 
+  // Entrada de quem já estava com a sessão aberta antes de o app separar as contas.
+  useEffect(() => {
+    const owner = session && otherOwner(session.name);
+    if (session && owner) void unsent().then((n) => setConflict({ session, owner, unsent: n }));
+  }, [session]);
+
+  const leave = async () => {
+    setBusy(true);
+    // Última chance de mandar o que falta antes de perguntar.
+    // Duas rodadas: o que chega de outro aparelho na primeira só é dado como entregue na segunda.
+    for (let i = 0; i < 2; i++) await syncNow().catch(() => undefined);
+    setLeaving({ unsent: await unsent() });
+    setBusy(false);
+  };
+  const logout = () => void api('logout', { method: 'POST' }).catch(() => undefined);
+  /** Limpa o aparelho e abre a conta escolhida (ou nenhuma). Recarrega para nada antigo ficar na memória. */
+  const clean = async (next: Session | null) => {
+    setBusy(true);
+    try {
+      await wipeDevice();
+      if (next) setSession(next);
+      window.location.hash = '#/conta';
+      window.location.reload();
+    } catch {
+      setError('server');
+      setBusy(false);
+    }
+  };
+
   const synced = lastSync();
   const sorted = [...(players ?? [])].sort((a, b) => (b.puzzle?.r ?? 0) - (a.puzzle?.r ?? 0));
 
@@ -83,7 +118,34 @@ export default function AccountPage() {
 
       {status === 'offline' && <p className="notice">{t('account.offline')}</p>}
 
-      {status !== 'offline' && !session && (
+      {conflict && (
+        <div className="notice" role="alert">
+          <p>{t('account.conflict', { owner: conflict.owner, name: conflict.session.name })}</p>
+          {conflict.unsent > 0 && <p>{t('account.unsentOf', { n: conflict.unsent, owner: conflict.owner })}</p>}
+          <div className="actions">
+            <button type="button" className="btn btn--primary" disabled={busy} onClick={() => void clean(conflict.session)}>
+              {t('account.conflictClean', { owner: conflict.owner })}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              disabled={busy}
+              onClick={() => {
+                adoptDevice(conflict.session.name);
+                setSession(conflict.session);
+                setConflict(null);
+              }}
+            >
+              {t('account.conflictMerge')}
+            </button>
+            <button type="button" className="btn btn--quiet" disabled={busy} onClick={() => (setSession(null), setConflict(null))}>
+              {t('account.cancel')}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {status !== 'offline' && !session && !conflict && (
         <form
           className="setup account__form"
           onSubmit={(event) => {
@@ -136,7 +198,7 @@ export default function AccountPage() {
         </form>
       )}
 
-      {session && (
+      {session && !conflict && (
         <>
           <p className="lede">{t('account.hello', { name: session.name })}</p>
           <div className="actions">
@@ -146,14 +208,29 @@ export default function AccountPage() {
             <button
               type="button"
               className="btn"
-              onClick={() => {
-                void api('logout', { method: 'POST' }).catch(() => undefined);
-                setSession(null);
-              }}
+              disabled={busy}
+              onClick={() => void leave()}
             >
               {t('account.logout')}
             </button>
           </div>
+          {leaving && (
+            <div className="notice" role="alert">
+              <p>{t('account.leave')}</p>
+              {leaving.unsent > 0 && <p>{t('account.unsent', { n: leaving.unsent })}</p>}
+              <div className="actions">
+                <button type="button" className="btn btn--primary" disabled={busy} onClick={() => (logout(), setSession(null), setLeaving(null))}>
+                  {t('account.leaveKeep')}
+                </button>
+                <button type="button" className="btn btn--danger" disabled={busy} onClick={() => (logout(), void clean(null))}>
+                  {t('account.leaveClean')}
+                </button>
+                <button type="button" className="btn btn--quiet" disabled={busy} onClick={() => setLeaving(null)}>
+                  {t('account.cancel')}
+                </button>
+              </div>
+            </div>
+          )}
           <p className="field__note" role="status">
             {syncState === 'error'
               ? t('account.error.offline')

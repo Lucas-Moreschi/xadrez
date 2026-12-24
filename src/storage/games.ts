@@ -1,4 +1,4 @@
-import { createStore, del, get, set, values } from 'idb-keyval';
+import { clear, createStore, del, get, set, values } from 'idb-keyval';
 import type { MoveClass } from '../analysis/review';
 import type { Side } from '../chess/clock';
 import type { EndReason } from '../chess/game';
@@ -64,6 +64,9 @@ export async function deleteGame(id: string, stamp?: number): Promise<void> {
   await deleteData('analysis', id, stamp);
   await deleteData('game', id, stamp);
 }
+
+/** Esvazia a lista só neste aparelho. */
+export const wipeGames = () => clear(store);
 
 export async function listGames(): Promise<SavedGame[]> {
   const games = await values<SavedGame>(store);
