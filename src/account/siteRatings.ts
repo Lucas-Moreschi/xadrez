@@ -11,7 +11,7 @@ export async function fetchSiteRatings(username: string, signal?: AbortSignal): 
   } catch {
     throw new Error('network');
   }
-  if (response.status === 404) throw new Error('notfound');
+  if (response.status === 404 || response.status === 410) throw new Error('notfound');
   if (!response.ok) throw new Error('network');
   const stats = (await response.json()) as Record<string, { last?: { rating?: number } } | undefined>;
   const pick = (key: string) => stats[key]?.last?.rating;

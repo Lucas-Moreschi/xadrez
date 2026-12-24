@@ -5,8 +5,10 @@ import { Avatar } from '../components/Avatar';
 import { Tabs } from '../components/Tabs';
 import { useI18n, type MessageKey } from '../i18n';
 import { LEVELS } from '../learn/catalog';
-import { createBackup, resetProgress, restoreBackup } from '../storage/backup';
+import { getSession } from '../account/api';
+import { downloadBackup, parseBackup, resetProgress, restoreBackup, type Backup } from '../storage/backup';
 import { AVATAR_COLORS, AVATAR_PIECES, updateProfile, useProfile, type GoalRhythm } from '../storage/profile';
+import '../styles/conta.css';
 
 const RHYTHMS: GoalRhythm[] = ['bullet', 'blitz', 'rapid'];
 const MINUTES = [15, 30, 60];
@@ -24,7 +26,7 @@ function StatusLine({ status }: { status: Status }) {
 
 /** Perfil: quem é o jogador, a meta e o ponto de partida, contas de outros sites e os dados guardados. */
 export default function ProfilePage() {
-  const { t } = useI18n();
+  const { t, lang, count } = useI18n();
   const profile = useProfile();
   // O que está sendo digitado; null: ainda não mexeu, mostra o que está guardado.
   const [name, setName] = useState<string | null>(null);
@@ -35,8 +37,11 @@ export default function ProfilePage() {
   const [dataStatus, setDataStatus] = useState<Status>(null);
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  /** cópia lida e conferida, esperando a pessoa confirmar */
+  const [chosen, setChosen] = useState<Backup | null>(null);
   const file = useRef<HTMLInputElement>(null);
 
+  const session = getSession();
   const target = goal ?? profile.goal.rating;
 
   const saveSites = async () => {
@@ -65,12 +70,7 @@ export default function ProfilePage() {
     setBusy(true);
     setDataStatus(null);
     try {
-      const url = URL.createObjectURL(new Blob([await createBackup()], { type: 'application/json' }));
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `xadrez-${new Date().toISOString().slice(0, 10)}.json`;
-      link.click();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      await downloadBackup();
     } catch {
       setDataStatus({ kind: 'error', text: t('profile.failed') });
     } finally {
@@ -78,15 +78,27 @@ export default function ProfilePage() {
     }
   };
 
+  const choose = async (picked: File) => {
+    setDataStatus(null);
+    setConfirming(false);
+    try {
+      setChosen(parseBackup(await picked.text()));
+    } catch {
+      setChosen(null);
+      setDataStatus({ kind: 'error', text: t('profile.invalid') });
+    }
+  };
+
   // As telas guardam progresso em memória; recarregar garante que todas leiam os dados novos.
-  const restore = async (chosen: File) => {
+  const restore = async (backup: Backup) => {
     setBusy(true);
     try {
-      await restoreBackup(await chosen.text());
+      await restoreBackup(backup);
       setDataStatus({ kind: 'ok', text: t('profile.restored') });
       window.location.reload();
-    } catch (error) {
-      setDataStatus({ kind: 'error', text: t((error as Error).message === 'invalid' ? 'profile.invalid' : 'profile.failed') });
+    } catch {
+      setChosen(null);
+      setDataStatus({ kind: 'error', text: t('profile.restoreFailed') });
       setBusy(false);
     }
   };
@@ -289,9 +301,9 @@ export default function ProfilePage() {
                   accept="application/json,.json"
                   hidden
                   onChange={(event) => {
-                    const chosen = event.target.files?.[0];
+                    const picked = event.target.files?.[0];
                     event.target.value = '';
-                    if (chosen) void restore(chosen);
+                    if (picked) void choose(picked);
                   }}
                 />
                 <div className="actions">
@@ -302,12 +314,30 @@ export default function ProfilePage() {
                     {t('profile.import')}
                   </button>
                   {!confirming && (
-                    <button type="button" className="btn btn--quiet-danger" disabled={busy} onClick={() => setConfirming(true)}>
+                    <button type="button" className="btn btn--quiet-danger" disabled={busy} onClick={() => (setConfirming(true), setChosen(null))}>
                       {t('profile.reset')}
                     </button>
                   )}
                 </div>
                 <StatusLine status={dataStatus} />
+                {chosen && (
+                  <div className="notice profile__confirm" role="alertdialog" aria-label={t('profile.import')}>
+                    <p>
+                      <strong>{t('profile.restoreFrom', { date: chosen.createdAt ? new Date(chosen.createdAt).toLocaleString(lang) : '?' })}</strong> {count('profile.restoreGames', chosen.games.length)}
+                    </p>
+                    <p>{t('profile.restoreEffect')}</p>
+                    {session && <p>{t('profile.restoreAccount', { name: session.name })}</p>}
+                    {chosen.ignored > 0 && <p>{count('profile.restoreIgnored', chosen.ignored)}</p>}
+                    <div className="actions">
+                      <button type="button" className="btn btn--primary" disabled={busy} onClick={() => void restore(chosen)}>
+                        {t('profile.restoreDo')}
+                      </button>
+                      <button type="button" className="btn" disabled={busy} autoFocus onClick={() => setChosen(null)}>
+                        {t('profile.cancel')}
+                      </button>
+                    </div>
+                  </div>
+                )}
                 {confirming && (
                   <div className="notice notice--error profile__confirm" role="alertdialog" aria-label={t('profile.reset')}>
                     <p>{t('profile.resetConfirm')}</p>
@@ -321,6 +351,16 @@ export default function ProfilePage() {
                     </div>
                   </div>
                 )}
+              </section>
+
+              <section className="themes profile__section">
+                <h2 className="themes__title">{t('profile.privacy')}</h2>
+                <p className="field__note">{t('profile.privacyHere')}</p>
+                <ul className="field__note profile__privacy">
+                  <li>{t('profile.privacyAccount')}</li>
+                  <li>{t('profile.privacySites')}</li>
+                  <li>{t('profile.privacyCoach')}</li>
+                </ul>
               </section>
               </>
             ),

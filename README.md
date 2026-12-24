@@ -50,27 +50,41 @@ As opções podem ir num arquivo `.env` na raiz (já ignorado pelo git):
 | `ANTHROPIC_API_KEY` | | Chave da API, quando não se usa o `ant auth login` |
 | `INVITE_CODE` | vazio | Com ele o servidor aceita conexões de fora, e criar conta exige o código. Sem ele, só atende esta máquina |
 | `COACH_DAILY_LIMIT` | 40 | Pedidos ao treinador por pessoa por dia |
-| `COACH_MONTHLY_USD` | 60 | Teto de gasto do treinador por mês, em dólares |
+| `COACH_MONTHLY_USD` | 60 | Teto de gasto do treinador por mês, em dólares. Cada pedido reserva o custo máximo antes de começar, então ele para um pouco antes do teto |
 | `COACH_MOCK` | | `1` usa respostas de teste, sem gastar API |
 | `PORT`, `HOST`, `DATA_DIR` | 8787, automático, `server/data` | Porta, endereço e pasta do banco de dados |
 | `ALLOW_ORIGIN` | vazio | Endereço do app, se ele ficar hospedado separado do servidor |
 
-`node tools/check-server.mjs <endereço local> <convite>` confere todas as rotas, neste servidor ou no da Cloudflare.
+`node tools/check-server.mjs <endereço local> <convite>` confere todas as rotas, neste servidor ou no da Cloudflare. Rode com `COACH_MOCK=1` e um banco novo: ele cria contas, e a trava de tentativas soma as rodadas.
+
+### Contas
+
+- **Senha:** é derivada no navegador antes de sair; o servidor nunca vê a original.
+- **Código de recuperação:** aparece uma vez, ao criar a conta. Quem já tinha conta cria o seu em Conta e amigos. Sem senha e sem código não há como recuperar o acesso.
+- **Sessão:** vale 90 dias depois do último uso. Trocar a senha encerra as dos outros aparelhos.
+- **Sincronização:** o servidor recusa mudança feita em cima de uma versão que o aparelho ainda não viu; o aparelho junta as duas (`src/storage/merge.ts`) e manda de novo.
+- **Ranking:** os números vêm de cada aparelho. O servidor confere o formato e as faixas, mas não impede trapaça.
 
 ### Na Cloudflare
 
-`server/worker.mjs` tem as mesmas rotas, para Cloudflare Workers com banco D1. A configuração está em `wrangler.jsonc`.
+O servidor é um só, `server/worker.mjs`, para Cloudflare Workers com banco D1; `server/index.mjs` roda o mesmo código em Node, com SQLite. A configuração está em `wrangler.jsonc`.
 
 1. `npx wrangler login` abre o navegador para entrar na conta.
 2. `npx wrangler d1 create xadrez` cria o banco. Em `wrangler.jsonc`, troque o `database_id` e o endereço em `routes` pelos seus.
 3. `npm run publicar` confere se o último commit está no GitHub, testa, compila, prepara o banco e publica.
 4. `npx wrangler secret put INVITE_CODE` e `npx wrangler secret put ANTHROPIC_API_KEY` guardam o convite e a chave da API. Sem o convite ninguém consegue criar conta; sem a chave só o treinador fica desligado.
 
-`npm run worker` roda essa versão nesta máquina. A senha chega ao servidor já derivada pelo navegador, nos dois servidores.
+`npm run worker` roda essa versão nesta máquina.
+
+Mudanças no banco vão em `server/migrations` e só acrescentam: `npm run publicar` aplica a migração antes de trocar o servidor, e o anterior precisa continuar funcionando nesse intervalo.
+
+No painel da Cloudflare, ligue "Always Use HTTPS". Use um convite longo e aleatório, e ponha um limite de gasto também na conta da Anthropic.
+
+`public/_headers` traz a política de segurança do site (CSP). Um serviço externo novo precisa entrar em `connect-src`, senão o navegador bloqueia o pedido.
 
 ### Em outro lugar
 
-Para amigos usarem de fora, o servidor em Node precisa estar atrás de HTTPS: sem isso a senha trafega aberta e o celular não instala o app.
+Para amigos usarem de fora, o servidor em Node precisa estar atrás de HTTPS: sem isso a sessão trafega aberta e o celular não instala o app. Atrás de um proxy todos chegam com o mesmo endereço, e a trava de tentativas por rede vale para o grupo inteiro.
 
 ## Serviços externos
 

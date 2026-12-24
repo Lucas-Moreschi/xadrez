@@ -1,0 +1,32 @@
+/* Conta: avisos com botões e o código de recuperação. */
+.account__card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.page .account__card,
+.page .profile__confirm {
+  align-items: stretch;
+  text-align: start;
+}
+.page :is(.account__card, .profile__confirm) .actions {
+  justify-content: flex-start;
+}
+.account__code {
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  font-size: clamp(1.05rem, 4.6vw, 1.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.profile__privacy {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.2em;
+}

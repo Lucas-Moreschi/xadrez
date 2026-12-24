@@ -1,16 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { fetchByLink, fetchChessCom, fetchLichess, ImportError, keepGames, parseGameLink, toSavedGame, type ImportSummary, type Site } from '../analysis/importers';
+import { fetchByLink, fetchChessCom, fetchLichess, findSame, ImportError, keepGames, parseGameLink, toSavedGame, type ImportSummary, type Site } from '../analysis/importers';
 import { outcomeOf } from '../analysis/digest';
 import { analysisQueue } from '../analysis/runner';
 import { useI18n } from '../i18n';
 import { gameDate, resultLabel } from '../pages/Games';
-import type { SavedGame } from '../storage/games';
+import { listGames, type SavedGame } from '../storage/games';
 import { updateProfile, useProfile } from '../storage/profile';
 import { Tabs } from './Tabs';
 
 const SITE_NAME: Record<Site, string> = { chesscom: 'Chess.com', lichess: 'Lichess' };
 const PAGE = 25;
+
+/** Programas de xadrez antigos gravam PGN na codificação do Windows: lido como UTF-8, "José" viraria outra coisa. */
+async function readText(file: File): Promise<string> {
+  const bytes = await file.arrayBuffer();
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return new TextDecoder('windows-1252').decode(bytes);
+  }
+}
 
 interface Props {
   /** partidas que já estão na lista */
@@ -31,7 +41,7 @@ export function ImportPanel({ known, onDone, onPgn, onClose }: Props) {
   const [owner, setOwner] = useState<string | null>(null);
   const [site, setSite] = useState<Site>('chesscom');
   const [username, setUsername] = useState<string | null>(null);
-  const [found, setFound] = useState<{ games: SavedGame[]; asked: number } | null>(null);
+  const [found, setFound] = useState<{ games: SavedGame[]; asked: number; more: boolean; owned: ReadonlySet<string> } | null>(null);
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
   const [text, setText] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
@@ -65,22 +75,24 @@ export function ImportPanel({ known, onDone, onPgn, onClose }: Props) {
       const game = toSavedGame(remote, target.site, profile[target.site]);
       if (!game) throw new ImportError('unsupported');
       signal.throwIfAborted();
-      const { added } = await keepGames([game]);
+      const { added, ids } = await keepGames([game]);
       if (added.length > 0 && game.plies > 0) analysisQueue.enqueue(added);
-      navigate(`/partidas/${game.id}`);
+      navigate(`/partidas/${ids[0]}`);
     }, target.site);
 
   const search = (max: number) =>
     run(async (signal) => {
-      const remote = await (site === 'chesscom' ? fetchChessCom : fetchLichess)(user, max, signal);
-      if (remote.length === 0) throw new ImportError('empty');
+      const { games: remote, more } = await (site === 'chesscom' ? fetchChessCom : fetchLichess)(user, max, signal);
+      if (remote.length === 0 && !more) throw new ImportError('empty');
       const games = remote.map((item) => toSavedGame(item, site, user)).filter((game): game is SavedGame => game !== null);
+      const library = await listGames();
+      const owned = new Set(games.filter((game) => findSame(library, game)).map((game) => game.id));
       signal.throwIfAborted();
       await updateProfile({ [site]: user.trim() });
-      setFound({ games, asked: max });
+      setFound({ games, asked: max, more, owned });
     }, site);
 
-  const fresh = (found?.games ?? []).filter((game) => !known.has(game.id));
+  const fresh = (found?.games ?? []).filter((game) => !known.has(game.id) && !found?.owned.has(game.id));
   const toggle = (id: string) =>
     setPicked((current) => {
       const next = new Set(current);
@@ -165,7 +177,7 @@ export function ImportPanel({ known, onDone, onPgn, onClose }: Props) {
                   <>
                     <ul className="escolher">
                       {found.games.map((game) => {
-                        const had = known.has(game.id);
+                        const had = known.has(game.id) || found.owned.has(game.id);
                         const outcome = outcomeOf(game);
                         const rival = game.userColor === 'b' ? 'w' : 'b';
                         const elo = rival === 'w' ? game.whiteElo : game.blackElo;
@@ -192,8 +204,8 @@ export function ImportPanel({ known, onDone, onPgn, onClose }: Props) {
                       <button type="button" className="btn" disabled={fresh.length === 0} onClick={() => setPicked(picked.size === fresh.length ? new Set() : new Set(fresh.map((game) => game.id)))}>
                         {t(fresh.length > 0 && picked.size === fresh.length ? 'import.none' : 'import.all')}
                       </button>
-                      <button type="button" className="btn" disabled={busy || found.games.length < found.asked} onClick={() => void search(found.asked + PAGE)}>
-                        {t('import.older')}
+                      <button type="button" className="btn" disabled={busy || !found.more} onClick={() => void search(found.asked + PAGE)}>
+                        {t(found.more ? 'import.older' : 'import.noOlder')}
                       </button>
                     </div>
                   </>
@@ -235,7 +247,7 @@ export function ImportPanel({ known, onDone, onPgn, onClose }: Props) {
                     onChange={async (event) => {
                       const file = event.target.files?.[0];
                       event.target.value = '';
-                      if (file) await onPgn(await file.text());
+                      if (file) await onPgn(await readText(file));
                     }}
                   />
                 </div>

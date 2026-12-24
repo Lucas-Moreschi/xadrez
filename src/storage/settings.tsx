@@ -57,8 +57,14 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.board = settings.boardTheme;
     document.documentElement.dataset.theme = settings.theme;
     // a barra do navegador acompanha o fundo da página
-    const dark = settings.theme === 'dark' || (settings.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b1d17' : '#133d30');
+    const device = window.matchMedia('(prefers-color-scheme: dark)');
+    const paint = () => {
+      const dark = settings.theme === 'dark' || (settings.theme === 'auto' && device.matches);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b1d17' : '#133d30');
+    };
+    paint();
+    device.addEventListener('change', paint);
+    return () => device.removeEventListener('change', paint);
   }, [settings]);
 
   const update = useCallback((patch: Partial<Settings>) => setSettings((current) => ({ ...current, ...patch })), []);
