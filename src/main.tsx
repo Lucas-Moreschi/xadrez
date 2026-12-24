@@ -1,21 +1,23 @@
 import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Route, Routes } from 'react-router-dom';
-import { registerSW } from 'virtual:pwa-register';
 import './styles/app.css';
 import './styles/sala.css';
 import './styles/cartas.css';
+import { Loading } from './components/Loading';
 import { Rescue } from './components/Rescue';
 import { Shell } from './components/Shell';
-import { AnalysisBoard } from './pages/AnalysisBoard';
-import { GameViewer } from './pages/GameViewer';
-import { Games } from './pages/Games';
-import { Play } from './pages/Play';
-import { Settings } from './pages/Settings';
+import { Lost } from './pages/Lost';
 import { startAutoSync } from './account/sync';
 import { SettingsProvider } from './storage/settings';
+import { startUpdates } from './update';
 
-// As áreas grandes (lições, treinos) só são baixadas quando o usuário entra nelas.
+// Cada tela só é baixada quando a pessoa entra nela: a primeira abertura traz só a moldura.
+const AnalysisBoard = lazy(() => import('./pages/AnalysisBoard').then((page) => ({ default: page.AnalysisBoard })));
+const GameViewer = lazy(() => import('./pages/GameViewer').then((page) => ({ default: page.GameViewer })));
+const Games = lazy(() => import('./pages/Games').then((page) => ({ default: page.Games })));
+const Play = lazy(() => import('./pages/Play').then((page) => ({ default: page.Play })));
+const Settings = lazy(() => import('./pages/Settings').then((page) => ({ default: page.Settings })));
 const Learn = lazy(() => import('./pages/Learn'));
 const Lesson = lazy(() => import('./pages/Lesson'));
 const Placement = lazy(() => import('./pages/Placement'));
@@ -28,6 +30,7 @@ const Positions = lazy(() => import('./pages/Positions'));
 const Openings = lazy(() => import('./pages/Openings'));
 const Vision = lazy(() => import('./pages/Vision'));
 const Calculation = lazy(() => import('./pages/Calculation'));
+const Drill = lazy(() => import('./pages/Drill'));
 const GuessMove = lazy(() => import('./pages/GuessMove'));
 const Account = lazy(() => import('./pages/Account'));
 const Onboarding = lazy(() => import('./pages/Onboarding'));
@@ -35,8 +38,7 @@ const Home = lazy(() => import('./pages/Home'));
 const Profile = lazy(() => import('./pages/Profile'));
 const Evolve = lazy(() => import('./pages/Evolve'));
 
-// Instala o service worker: é ele que deixa o app abrir e jogar sem internet.
-registerSW({ immediate: true });
+startUpdates();
 
 // Com conta, o progresso vai e volta do servidor sozinho.
 startAutoSync();
@@ -47,13 +49,16 @@ if (window.location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1|\[::1\]|.
   window.location.replace(window.location.href.replace(/^http:/, 'https:'));
 }
 
-// Saiu versão nova com o app aberto: a tela pedida não existe mais com o nome antigo. Recarrega uma vez, em vez de mostrar nada.
-window.addEventListener('vite:preloadError', (event) => {
+// A tela pedida não chegou. Se o servidor responde, é que saiu versão nova e o arquivo mudou de nome: recarrega, uma vez só.
+// Sem internet, recarregar só pioraria: fica o aviso com o botão de tentar de novo.
+window.addEventListener('vite:preloadError', () => {
   const last = Number(sessionStorage.getItem('xadrez.recarga') ?? 0);
   if (Date.now() - last < 30_000) return;
-  event.preventDefault();
-  sessionStorage.setItem('xadrez.recarga', String(Date.now()));
-  window.location.reload();
+  fetch('./manifest.webmanifest', { cache: 'no-store' }).then((answer) => {
+    if (!answer.ok) return;
+    sessionStorage.setItem('xadrez.recarga', String(Date.now()));
+    window.location.reload();
+  }, () => undefined);
 });
 
 createRoot(document.getElementById('root')!).render(
@@ -62,7 +67,7 @@ createRoot(document.getElementById('root')!).render(
       <HashRouter>
         <Shell>
           <Rescue>
-          <Suspense fallback={null}>
+          <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/bem-vindo" element={<Onboarding />} />
@@ -78,6 +83,9 @@ createRoot(document.getElementById('root')!).render(
             <Route path="/treinar/aberturas/:id" element={<Openings />} />
             <Route path="/treinar/visao" element={<Vision />} />
             <Route path="/treinar/calculo" element={<Calculation />} />
+            <Route path="/treinar/solto" element={<Drill kind="solto" />} />
+            <Route path="/treinar/capturar" element={<Drill kind="capturar" />} />
+            <Route path="/treinar/ameaca" element={<Drill kind="ameaca" />} />
             <Route path="/treinar/adivinhe" element={<GuessMove />} />
             <Route path="/treinar/adivinhe/:id" element={<GuessMove />} />
             <Route path="/aprender" element={<Learn />} />
@@ -91,6 +99,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="/partidas" element={<Games />} />
             <Route path="/partidas/:id" element={<GameViewer />} />
             <Route path="/ajustes" element={<Settings />} />
+            <Route path="*" element={<Lost />} />
           </Routes>
           </Suspense>
           </Rescue>

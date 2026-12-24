@@ -42,7 +42,7 @@ function followTask(length: number): { piece: string; start: string; moves: stri
 
 /** Visão de tabuleiro: achar casas pelo nome, saber a cor delas e seguir uma peça de cabeça. */
 export default function VisionPage() {
-  const { t, san } = useI18n();
+  const { t, san, count } = useI18n();
   const [mode, setMode] = useState<Mode>('square');
   const [side, setSide] = useState<Side>('w');
   const [running, setRunning] = useState(false);
@@ -55,7 +55,9 @@ export default function VisionPage() {
   const [flash, setFlash] = useState<{ square: string; ok: boolean; /** a casa certa */ right: string; text?: string } | null>(null);
   const [best, setBest] = useState<Record<string, number>>({});
   const scoreRef = useRef(0);
-  scoreRef.current = score;
+  // Em "Clara ou escura" quem chuta acerta metade: cada erro desconta um acerto do recorde.
+  const net = Math.max(0, score - wrong);
+  scoreRef.current = net;
 
   useEffect(() => {
     void getData<Record<string, number>>('train', 'vision').then((saved) => setBest(saved ?? {}));
@@ -89,7 +91,7 @@ export default function VisionPage() {
   const finish = () => {
     setRunning(false);
     setLeft(0);
-    if (scoreRef.current > 0) void logActivity('drills');
+    if (score > 0) void logActivity('drills');
   };
 
   const start = () => {
@@ -169,7 +171,7 @@ export default function VisionPage() {
           <Link className="backlink" to="/treinar">
             ‹ {t('nav.train')}
           </Link>
-          <p className="lesson__title">{t('vision.title')}</p>
+          <h1 className="lesson__title">{t('vision.title')}</h1>
         </header>
         {running && calm && (
           <div className="actions">
@@ -211,8 +213,9 @@ export default function VisionPage() {
             </p>
             {over && (
               <p className="scorecard">
-                <span className="scorecard__number">{score}</span>
-                {t('vision.result', { wrong })}
+                <span className="scorecard__number">{net}</span>
+                {count('vision.result', wrong, { score })}
+                {wrong > 0 && <span>{t('vision.net', { n: net })}</span>}
               </p>
             )}
             <p className="field__note">{t('vision.best', { n: best[mode] ?? 0 })}</p>

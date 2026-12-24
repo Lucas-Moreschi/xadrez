@@ -13,7 +13,8 @@ interface Props {
 
 /** O placar da análise: quantos lances de cada tipo cada lado fez. Tocar num número leva até o lance. */
 export function ReviewCount({ review, names, ply, onSelect }: Props) {
-  const { t, count } = useI18n();
+  const { t, count, lang } = useI18n();
+  const decimal = new Intl.NumberFormat(lang === 'pt' ? 'pt-BR' : 'en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const jump = (side: Side, kind: MoveClass) => {
     const plies = review.moves.filter((move) => move.side === side && move.class === kind).map((move) => move.ply);
     onSelect(plies.find((value) => value > ply) ?? plies[0]);
@@ -36,8 +37,8 @@ export function ReviewCount({ review, names, ply, onSelect }: Props) {
     const name = side === 'w' ? names.white : names.black;
     return (
       <th scope="col" title={name}>
-        <span className={`strip__dot strip__dot--${side}`} aria-hidden="true" /> {review[side].accuracy.toFixed(1)}
-        <span className="visually-hidden">% {name}</span>
+        <span className={`strip__dot strip__dot--${side}`} aria-hidden="true" /> {review[side].accuracy === null ? '–' : decimal.format(review[side].accuracy)}
+        <span className="visually-hidden">{review[side].accuracy === null ? '' : '%'} {name}</span>
       </th>
     );
   };

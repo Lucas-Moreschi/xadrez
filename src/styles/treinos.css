@@ -1,0 +1,65 @@
+/* Telas de treino: só o que é delas. O resto vem de app.css e sala.css. */
+
+/* escolha única que muda de endereço: links com a cara dos botões de Ajustes */
+.segmented--links {
+  align-self: start;
+}
+.segmented--links a.segmented__option {
+  color: inherit;
+  text-decoration: none;
+}
+.segmented--links [aria-current] span {
+  background: var(--tinta);
+  color: var(--sobre-tinta);
+}
+.segmented--links a:focus-visible {
+  border-radius: var(--pilula);
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.themes__fraco {
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 650;
+}
+
+/* calendário de atividade: o dia treinado leva o número da data */
+.heat__on {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.bars__nota {
+  grid-column: 1 / -1;
+}
+
+/* na coluna estreita, o botão do conselho desce em vez de espremer o texto */
+.duas__coluna .advice__item {
+  flex-wrap: wrap;
+}
+.duas__coluna .advice__item .session__text {
+  flex: 1 1 260px;
+}
+
+/* onde a pessoa saiu do repertório */
+.openings__habit {
+  flex-wrap: wrap;
+}
+.openings__habit .mini {
+  width: 96px;
+  flex: none;
+}
+
+/* no celular a explicação de cada treino continua à vista: um por linha */
+@media (max-width: 640px) {
+  .treinos {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .treinos__grupo--see {
+    grid-row: auto;
+  }
+}

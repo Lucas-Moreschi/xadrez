@@ -4,7 +4,7 @@ import { fetchSiteRatings } from '../account/siteRatings';
 import { PathStrip } from '../components/PathStrip';
 import { Piece, type PieceName } from '../components/Piece';
 import { useI18n } from '../i18n';
-import { LESSONS, lessonsOf } from '../learn/catalog';
+import { LESSONS } from '../learn/catalog';
 import { updateProfile, useProfile, type Profile } from '../storage/profile';
 import { useSettings } from '../storage/settings';
 
@@ -27,6 +27,15 @@ const QUESTIONS = 4;
 
 /** De onde partem os ratings de quem ainda não tem nenhum, conforme a resposta. */
 const FIRST_RATING: Record<Level, { puzzle: number; bots: number } | null> = { never: { puzzle: 400, bots: 250 }, rules: { puzzle: 500, bots: 400 }, plays: null };
+
+/** Quem sabe as regras, mas perde peças, começa pelo valor delas. */
+const KEEP_PIECES_LESSON = 'n0-13-valor-das-pecas';
+
+/** Ratings iniciais, sem mexer nos que já se apoiam em alguma partida ou problema. */
+const startRatings = (base: { puzzle: number; bots: number }, latest: Profile): Partial<Profile> => ({
+  ...(latest.puzzle.n === 0 ? { puzzle: { r: base.puzzle, n: 0 } } : {}),
+  bots: Object.fromEntries(Object.entries(latest.bots).map(([rhythm, rating]) => [rhythm, rating.n === 0 ? { r: base.bots, n: 0 } : rating])) as Profile['bots'],
+});
 
 /** Boas-vindas: quatro perguntas e a primeira ação. `?passeio=1` mostra o passeio pelas áreas, que fica em Ajustes. */
 export default function OnboardingPage() {
@@ -58,22 +67,23 @@ export default function OnboardingPage() {
   const last = step === total - 1;
 
   const finish = async () => {
-    const placed = level === 'never' ? 0 : level === 'rules' ? 1 : undefined;
     const base = level && FIRST_RATING[level];
     await updateProfile((latest) => ({
       onboarded: true,
-      ...(placed === undefined ? {} : { placedLevel: placed }),
-      ...(base && latest.puzzle.n === 0 ? { puzzle: { r: base.puzzle, n: 0 } } : {}),
-      ...(base ? { bots: Object.fromEntries(Object.entries(latest.bots).map(([rhythm, rating]) => [rhythm, rating.n === 0 ? { r: base.bots, n: 0 } : rating])) as Profile['bots'] } : {}),
+      ...(base ? { placedLevel: 0, knowsRules: level === 'rules', ...startRatings(base, latest) } : {}),
     }));
     if (level === 'never') navigate(`/aprender/${LESSONS[0].id}`);
-    else if (level === 'rules') navigate(`/aprender/${lessonsOf(1)[0].id}`);
+    else if (level === 'rules') navigate(`/aprender/${KEEP_PIECES_LESSON}`);
     else if (level === 'plays') navigate('/aprender/nivelamento');
     else navigate('/');
   };
 
   const skip = async () => {
-    await updateProfile({ onboarded: true });
+    // Sem resposta, trata como quem nunca jogou: só lições, até saber mover as peças. Quem já tem história fica como está.
+    await updateProfile((latest) => ({
+      onboarded: true,
+      ...(latest.placedLevel === null && latest.puzzle.n === 0 && !latest.siteRatings ? { placedLevel: 0, ...startRatings(FIRST_RATING.never!, latest) } : {}),
+    }));
     navigate('/');
   };
 

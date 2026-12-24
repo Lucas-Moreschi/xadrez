@@ -1,73 +1,42 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Chess } from 'chess.js';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Board, type BoardShape, type MoveVerdict } from '../components/Board';
-import type { Side } from '../chess/clock';
 import { ChallengePicker, SolutionStepper } from '../components/ChallengePicker';
+import { LoadError } from '../components/LoadError';
+import { Loading } from '../components/Loading';
 import { MoveBar } from '../components/MoveBar';
+import { WhyButton, WhyText } from '../components/Why';
 import { useI18n } from '../i18n';
 import { logActivity } from '../progress/day';
-import { getData, putData } from '../storage/data';
+import { getData, putData, updateData } from '../storage/data';
 import { useProfile } from '../storage/profile';
 import { useSettings } from '../storage/settings';
 import { SHIFT, useChallenge } from '../train/challenge';
-import { pickPuzzles, type Puzzle } from '../train/puzzles';
+import { pointed, toTask, type CalcTask } from '../train/calculation';
+import { loadHistory } from '../train/history';
+import { pickPuzzles } from '../train/puzzles';
+import { useRefutation } from '../train/why';
 
-interface Task {
-  puzzle: Puzzle;
-  /** posição mostrada (depois do lance que arma o problema) */
-  fen: string;
-  side: Side;
-  /** lances a imaginar, em SAN, numerados */
-  shown: string;
-  /** o lance pedido, em UCI e SAN */
-  answer: string;
-  answerSan: string;
-  /** posição real no momento da pergunta */
-  finalFen: string;
-  /** todas as posições, da mostrada até depois do lance pedido */
-  fens: string[];
-}
-
-function toTask(puzzle: Puzzle): Task | null {
-  const chess = new Chess(puzzle.fen);
-  const play = (uci: string) => chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
-  try {
-    play(puzzle.moves[0]);
-    const fen = chess.fen();
-    const side = chess.turn() as Side;
-    const line = puzzle.moves.slice(1);
-    if (line.length < 3 || line.length % 2 === 0) return null;
-    const fens = [fen];
-    const parts: string[] = [];
-    let number = Number(fen.split(' ')[5]);
-    for (const uci of line.slice(0, -1)) {
-      const white = chess.turn() === 'w';
-      const move = play(uci);
-      fens.push(chess.fen());
-      parts.push(white ? `${number}. ${move.san}` : parts.length === 0 ? `${number}... ${move.san}` : move.san);
-      if (!white) number += 1;
-    }
-    const finalFen = chess.fen();
-    const last = play(line[line.length - 1]);
-    fens.push(chess.fen());
-    return { puzzle, fen, side, shown: parts.join(' '), answer: line[line.length - 1].slice(0, 4), answerSan: last.san, finalFen, fens };
-  } catch {
-    return null;
-  }
-}
+/** Os últimos problemas usados aqui, para não repetir. */
+const SEEN = 'calcseen';
 
 /** Cálculo: a posição fica parada, você imagina os lances e aponta o lance final. */
 export default function CalculationPage() {
-  const { t, san } = useI18n();
+  const i18n = useI18n();
+  const { t, san } = i18n;
   const { settings } = useSettings();
   const profile = useProfile();
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasks, setTasks] = useState<CalcTask[]>([]);
   const [index, setIndex] = useState(0);
   const [from, setFrom] = useState<string | null>(null);
   const [state, setState] = useState<'asking' | 'right' | 'wrong'>('asking');
+  /** o lance apontado não existe na posição a que os lances levam */
+  const [impossible, setImpossible] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const why = useRefutation(i18n);
   const [verdict, setVerdict] = useState<MoveVerdict | null>(null);
   const [streak, setStreak] = useState(0);
+  const answered = useRef(0);
   const [best, setBest] = useState(0);
   const [batch, setBatch] = useState(0);
   const [challenge, setChallenge] = useChallenge();
@@ -81,11 +50,18 @@ export default function CalculationPage() {
   const rating = Math.max(400, profile.puzzle.r + SHIFT[challenge]);
   useEffect(() => {
     let alive = true;
-    void pickPuzzles({ rating: [Math.max(400, rating - 350), rating + 50], themes: ['long', 'veryLong', 'mateIn2', 'mateIn3'], count: 30 }).then((list) => {
+    setFailed(false);
+    setTasks([]);
+    (async () => {
+      // Nada que a pessoa já tenha visto em Problemas ou aqui.
+      const seen = new Set([...(await loadHistory()).keys(), ...((await getData<string[]>('train', SEEN)) ?? [])]);
+      const list = await pickPuzzles({ rating: [Math.max(400, rating - 350), rating + 50], themes: ['long', 'veryLong', 'mateIn2', 'mateIn3'], count: 30, exclude: seen });
       if (!alive) return;
-      setTasks(list.map(toTask).filter((task): task is Task => task !== null).sort(() => Math.random() - 0.5));
+      const found = list.map(toTask).filter((task) => task !== null).sort(() => Math.random() - 0.5);
+      setTasks(found);
+      setFailed(found.length === 0);
       setIndex(0);
-    });
+    })().catch(() => alive && setFailed(true));
     return () => {
       alive = false;
     };
@@ -93,27 +69,44 @@ export default function CalculationPage() {
 
   const task = tasks[index];
   const marks = useMemo(() => (from ? new Map([[from, 'pick']]) : undefined), [from]);
-  if (!task) return <div className="page">{t('train.loading')}</div>;
+  if (failed) {
+    return (
+      <div className="page page--narrow">
+        <h1 className="page__title">{t('calc.title')}</h1>
+        <LoadError onRetry={() => setBatch((n) => n + 1)} />
+      </div>
+    );
+  }
+  if (!task) return <Loading />;
 
   const select = (square: string) => {
     if (state !== 'asking') return;
     if (!from) return setFrom(square);
     if (square === from) return setFrom(null);
-    const right = from + square === task.answer;
+    const move = pointed(task, from, square);
+    const right = move?.right ?? false;
     setFrom(null);
-    setVerdict({ at: square, ok: right });
+    setImpossible(!move);
     setState(right ? 'right' : 'wrong');
+    // O ✗ de um lance que existe vem com a demonstração, que mostra por que ele falha.
+    if (move && !right) why.show(task.finalFen, move.uci);
+    else setVerdict({ at: square, ok: right });
     const next = right ? streak + 1 : 0;
     setStreak(next);
     if (next > best) {
       setBest(next);
       void putData('train', 'calc', next);
     }
-    void logActivity('drills');
+    void updateData<string[]>('train', SEEN, [], (old) => [...old, task.puzzle.id].slice(-300));
+    // Um treino rápido são quatro posições, uns três minutos.
+    answered.current += 1;
+    if (answered.current % 4 === 0) void logActivity('drills');
   };
 
   const next = () => {
     setVerdict(null);
+    setImpossible(false);
+    why.clear();
     setView(null);
     setFrom(null);
     setState('asking');
@@ -123,13 +116,13 @@ export default function CalculationPage() {
 
   const lastBefore = task.fens.length - 2;
   const at = view ?? lastBefore;
-  const shapes: BoardShape[] = state === 'asking' || at !== lastBefore ? [] : [{ at: task.answer, brush: 'green' }];
+  const shapes: BoardShape[] = state === 'asking' || at !== lastBefore || why.demo ? [] : [{ at: task.answer.slice(0, 4), brush: 'green' }];
 
   return (
     <div className="play lesson">
       <section className="play__stage">
         <div className="play__board">
-          <Board key={task.puzzle.id} intro={task.side} verdict={at === lastBefore ? verdict : null} fen={state === 'asking' ? task.fen : task.fens[at]} orientation={task.side} turn={task.side} coordinates={settings.coordinates} marks={marks} shapes={shapes} onSelect={select} />
+          <Board key={task.puzzle.id} intro={task.side} verdict={why.demo ? why.demo.verdict : at === lastBefore ? verdict : null} lastMove={why.demo?.last} fen={state === 'asking' ? task.fen : (why.demo?.fen ?? task.fens[at])} orientation={task.side} turn={task.side} coordinates={settings.coordinates} marks={marks} shapes={shapes} onSelect={select} />
         </div>
         <MoveBar
           task={
@@ -147,13 +140,18 @@ export default function CalculationPage() {
                 {t('train.skip')}
               </button>
             ) : (
-              <button type="button" className="btn btn--primary btn--large" onClick={next}>
-                {t('learn.continue')}
-              </button>
+              <>
+                <button type="button" className="btn btn--primary btn--large" onClick={next}>
+                  {t('learn.continue')}
+                </button>
+                <WhyButton why={why} over />
+              </>
             )
           }
         >
           {state === 'asking' ? t(from ? 'calc.pickTo' : 'calc.pickFrom', { side: t(`side.${task.side}`) }) : t(`calc.${state}`, { move: san(task.answerSan) })}
+          {state === 'wrong' && ' '}
+          {state === 'wrong' && (impossible ? t('calc.impossible') : why.thinking || why.text(true) ? <WhyText why={why} over /> : null)}
         </MoveBar>
       </section>
       <aside className="panel lesson__panel">
@@ -161,7 +159,7 @@ export default function CalculationPage() {
           <Link className="backlink" to="/treinar">
             ‹ {t('nav.train')}
           </Link>
-          <p className="lesson__title">{t('calc.title')}</p>
+          <h1 className="lesson__title">{t('calc.title')}</h1>
           <p className="lesson__progress">{t('calc.streak', { n: streak, best })}</p>
         </header>
         <p className="lesson__text">{t('calc.imagine')}</p>

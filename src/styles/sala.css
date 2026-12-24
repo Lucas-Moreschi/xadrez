@@ -1881,12 +1881,6 @@ body::before {
   .lessons__item {
     min-height: 58px;
   }
-  /* os quatro de cima se explicam; na lista completa, dois por linha e só o nome */
-  .treinos__grupo > ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 14px;
-  }
   .treinos__base {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1902,13 +1896,6 @@ body::before {
   }
   .treino--main .piece {
     grid-row: span 2;
-  }
-  .treinos__grupo :is(.treino__texto span, .mao) {
-    position: absolute;
-    overflow: hidden;
-    width: 1px;
-    height: 1px;
-    clip-path: inset(50%);
   }
   .treino:not(.treino--main) strong {
     font-size: 1rem;

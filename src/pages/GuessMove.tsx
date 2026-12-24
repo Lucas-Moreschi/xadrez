@@ -5,6 +5,7 @@ import { Board, type MoveVerdict } from '../components/Board';
 import { MiniBoard } from '../components/MiniBoard';
 import { MoveBar } from '../components/MoveBar';
 import { PromotionPicker } from '../components/PromotionPicker';
+import { WhyButton, WhyText } from '../components/Why';
 import type { Side } from '../chess/clock';
 import { destsOf, isPromotion, replay } from '../chess/game';
 import { useI18n } from '../i18n';
@@ -14,18 +15,24 @@ import { getData, listData, putData } from '../storage/data';
 import { useSettings } from '../storage/settings';
 import { CLASSICS, type Classic } from '../train/classics';
 import { lossOf } from '../train/judge';
+import { useRefutation } from '../train/why';
 
-type Verdict = 'same' | 'good' | 'miss';
-const POINTS: Record<Verdict, number> = { same: 3, good: 2, miss: 0 };
+/** 'unknown': o motor não respondeu, e o lance fica fora da conta */
+type Verdict = 'same' | 'good' | 'miss' | 'unknown';
+const POINTS: Record<Verdict, number> = { same: 3, good: 2, miss: 0, unknown: 0 };
 
 function Game({ game, onExit }: { game: Classic; onExit: () => void }) {
-  const { t, tx, san: showSan } = useI18n();
+  const i18n = useI18n();
+  const { t, tx, san: showSan } = i18n;
   const { settings } = useSettings();
   const moves = useMemo(() => game.moves.split(' '), [game]);
   const first = (game.from - 1) * 2 + (game.hero === 'w' ? 0 : 1);
   const [ply, setPly] = useState(first);
   const [verdicts, setVerdicts] = useState<Verdict[]>([]);
   const [last, setLast] = useState<{ verdict: Verdict; played: string; actual: string } | null>(null);
+  /** errou: a partida espera a pessoa ver por quê */
+  const [paused, setPaused] = useState(false);
+  const why = useRefutation(i18n);
   const [mark, setMark] = useState<MoveVerdict | null>(null);
   const [checking, setChecking] = useState(false);
   const [syncKey, setSyncKey] = useState(0);
@@ -33,25 +40,29 @@ function Game({ game, onExit }: { game: Classic; onExit: () => void }) {
   const saved = useRef(false);
   const chess = useMemo(() => replay(moves.slice(0, ply)), [moves, ply]);
   const done = ply >= moves.length;
-  const mine = !done && chess.turn() === game.hero;
+  const mine = !done && !paused && chess.turn() === game.hero;
   const total = Math.ceil((moves.length - first) / 2);
+  const counted = verdicts.filter((verdict) => verdict !== 'unknown').length;
+  /** de quantos pontos a partida vale, sem os lances que não deu para conferir */
+  const max = (total - verdicts.length + counted) * 3;
   const score = verdicts.reduce((sum, verdict) => sum + POINTS[verdict], 0);
 
   // A resposta do adversário entra sozinha, depois de um instante para ler o veredito.
   useEffect(() => {
-    if (done || mine) return;
+    if (done || mine || paused) return;
     const timer = window.setTimeout(() => {
       if (settings.sound) playMove(moves[ply]);
       setMark(null);
       setPly((n) => n + 1);
     }, 700);
     return () => window.clearTimeout(timer);
-  }, [done, mine, ply]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [done, mine, paused, ply]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!done || saved.current) return;
     saved.current = true;
-    const percent = Math.round((score / (total * 3)) * 100);
+    if (max === 0) return;
+    const percent = Math.round((score / max) * 100);
     void getData<number>('train', `guess:${game.id}`).then((old) => { if (percent > (old ?? -1)) void putData('train', `guess:${game.id}`, percent); });
     void logActivity('drills');
   }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -70,11 +81,26 @@ function Game({ game, onExit }: { game: Classic; onExit: () => void }) {
       setChecking(true);
       const loss = await lossOf(fen, played).catch(() => null);
       setChecking(false);
-      verdict = loss !== null && loss <= 3 ? 'good' : 'miss';
+      verdict = loss === null ? 'unknown' : loss <= 3 ? 'good' : 'miss';
     }
     setVerdicts((list) => [...list, verdict]);
     setLast({ verdict, played, actual });
-    setMark({ at: to, ok: verdict !== 'miss' });
+    if (verdict === 'miss') {
+      setPaused(true);
+      setMark(null);
+      setSyncKey((key) => key + 1);
+      const move = new Chess(fen).move(played);
+      return why.show(fen, move.from + move.to + (move.promotion ?? ''));
+    }
+    advance(to);
+  };
+
+  /** O lance da partida entra no tabuleiro. */
+  const advance = (to?: string) => {
+    const actual = moves[ply];
+    why.clear();
+    setPaused(false);
+    setMark(to ? { at: to, ok: true } : null);
     if (settings.sound) playMove(actual);
     setPly((n) => n + 1);
     setSyncKey((key) => key + 1);
@@ -92,16 +118,16 @@ function Game({ game, onExit }: { game: Classic; onExit: () => void }) {
       <section className="play__stage">
         <div className="play__board">
           <Board
-            fen={chess.fen()}
+            fen={why.demo?.fen ?? chess.fen()}
             orientation={game.hero}
-            turn={chess.turn() as Side}
+            turn={(why.demo?.fen ?? chess.fen()).split(' ')[1] as Side}
             movable={mine && !checking ? game.hero : undefined}
             dests={destsOf(chess)}
-            lastMove={lastMove}
-            check={chess.inCheck()}
+            lastMove={why.demo?.last ?? lastMove}
+            check={why.demo ? undefined : chess.inCheck()}
             coordinates={settings.coordinates}
             syncKey={syncKey}
-            verdict={mark}
+            verdict={why.demo ? why.demo.verdict : mark}
             intro={game.hero}
             onMove={(from, to) => (isPromotion(chess, from, to) ? setPromotion({ from, to }) : void guess(from, to))}
           />
@@ -115,17 +141,26 @@ function Game({ game, onExit }: { game: Classic; onExit: () => void }) {
         </div>
         <MoveBar
           side={game.hero}
-          kind={last && !checking ? (last.verdict === 'miss' ? 'wrong' : last.verdict === 'good' ? 'info' : 'right') : undefined}
+          kind={last && !checking ? (last.verdict === 'miss' ? 'wrong' : last.verdict === 'same' ? 'right' : 'info') : undefined}
           title={last && !checking ? t(`guess.${last.verdict}`, { played: showSan(last.played), actual: showSan(last.actual) }) : undefined}
           actions={
-            done && (
-              <button type="button" className="btn btn--primary btn--large" onClick={onExit}>
-                {t('learn.continue')}
-              </button>
+            paused ? (
+              <>
+                <button type="button" className="btn btn--primary btn--large" onClick={() => advance()}>
+                  {t('learn.continue')}
+                </button>
+                <WhyButton why={why} over />
+              </>
+            ) : (
+              done && (
+                <button type="button" className="btn btn--primary btn--large" onClick={onExit}>
+                  {t('learn.continue')}
+                </button>
+              )
             )
           }
         >
-          {checking ? t('mistakes.checking') : mine ? t('guess.yourMove', { n: verdicts.length + 1, total }) : !done && t('bar.wait')}
+          {checking ? t('mistakes.checking') : paused ? <WhyText why={why} over /> : mine ? t('guess.yourMove', { n: verdicts.length + 1, total }) : !done && t('bar.wait')}
         </MoveBar>
       </section>
       <aside className="panel lesson__panel">
@@ -133,12 +168,10 @@ function Game({ game, onExit }: { game: Classic; onExit: () => void }) {
           <button type="button" className="backlink" onClick={onExit}>
             ‹ {t('guess.title')}
           </button>
-          <p className="lesson__title">
+          <h1 className="lesson__title">
             {game.white} x {game.black}
-          </p>
-          <p className="lesson__progress">
-            {t('guess.score', { score, max: verdicts.length * 3 })}
-          </p>
+          </h1>
+          {counted > 0 && <p className="lesson__progress">{t('guess.score', { score, max: counted * 3 })}</p>}
         </header>
         <p className="lesson__turn">
           {game.place}, {game.year}. {t('guess.youAre', { name: game.hero === 'w' ? game.white : game.black })}
@@ -146,7 +179,7 @@ function Game({ game, onExit }: { game: Classic; onExit: () => void }) {
         <p className="lesson__text">{tx(game.about)}</p>
         {done && (
           <p className="scorecard">
-            <span className="scorecard__number">{Math.round((score / (total * 3)) * 100)}%</span>
+            <span className="scorecard__number">{max > 0 ? Math.round((score / max) * 100) : 0}%</span>
             {t('guess.final', { same: verdicts.filter((verdict) => verdict === 'same').length, total })}
           </p>
         )}

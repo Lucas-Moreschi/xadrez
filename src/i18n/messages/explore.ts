@@ -1,5 +1,5 @@
 export const pt = {
-  'explore.title': 'Explorador',
+  'explore.title': 'O que as pessoas jogam',
   'explore.source': 'De quem são as partidas',
   'explore.masters': 'Mestres',
   'explore.level': 'Seu nível',
@@ -33,7 +33,7 @@ export const pt = {
 };
 
 export const en: Record<keyof typeof pt, string> = {
-  'explore.title': 'Explorer',
+  'explore.title': 'What people play',
   'explore.source': 'Whose games',
   'explore.masters': 'Masters',
   'explore.level': 'Your level',

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { STRETCH } from '../components/CoursePath';
+import { Loading } from '../components/Loading';
 import { Piece, type PieceName } from '../components/Piece';
 import { LEVELS, lessonsOf } from '../learn/catalog';
 import { dueReviews, useLearnState } from '../learn/progress';
@@ -17,7 +18,7 @@ export default function LearnPage() {
   const learn = useLearnState();
   const [params, setParams] = useSearchParams();
   const [picked, setPicked] = useState<{ level: number; stretch: number } | null>(null);
-  if (!learn.loaded) return null;
+  if (!learn.loaded) return <Loading />;
 
   const isDone = (id: string) => Boolean(learn.lessons.get(id)?.done);
   const due = dueReviews(learn);
@@ -51,15 +52,17 @@ export default function LearnPage() {
           </Link>
         )}
         {due.length > 0 && (
-          <Link className="agora__item" to={`/aprender/${due[0]}?modo=prova`} title={t('learn.reviewsHelp')}>
+          <Link className="agora__item" to={`/aprender/${due[0]}?modo=prova`}>
             <span>{t('learn.reviews')}</span>
             <strong>{count('learn.reviewsDue', due.length)}</strong>
+            <span>{t('learn.reviewsHelp')}</span>
           </Link>
         )}
-        {profile.placedLevel === null && (
-          <Link className="agora__item" to="/aprender/nivelamento" title={t('learn.placementHelp')}>
+        {(profile.placedLevel === null || nothingDone) && (
+          <Link className="agora__item" to="/aprender/nivelamento">
             <span>{t('learn.placement')}</span>
             <strong>{t('learn.placementTitle')}</strong>
+            <span>{t('learn.placementHelp')}</span>
           </Link>
         )}
       </div>
@@ -69,7 +72,7 @@ export default function LearnPage() {
           const all = lessonsOf(value);
           const done = all.filter((lesson) => isDone(lesson.id)).length;
           return (
-            <button key={value} type="button" className="niveis__nivel" aria-pressed={value === level} title={t(`learn.level.${value}.goal`)} onClick={() => setParams({ nivel: String(value) }, { replace: true })}>
+            <button key={value} type="button" className="niveis__nivel" aria-pressed={value === level} onClick={() => setParams({ nivel: String(value) }, { replace: true })}>
               <Piece name={LEVEL_PIECE[value]} />
               <strong>{t(`map.level.${value}`)}</strong>
               <span>
@@ -100,7 +103,7 @@ export default function LearnPage() {
           const done = isDone(lesson.id);
           return (
             <li key={lesson.id}>
-              <Link className={`lessons__item${done ? ' lessons__item--done' : ''}${lesson === next ? ' lessons__item--here' : ''}`} to={`/aprender/${lesson.id}`} title={tx(lesson.summary)}>
+              <Link className={`lessons__item${done ? ' lessons__item--done' : ''}${lesson === next ? ' lessons__item--here' : ''}`} to={`/aprender/${lesson.id}`}>
                 <span className="lessons__mark" aria-hidden="true">
                   {done ? '✓' : lesson.order}
                 </span>

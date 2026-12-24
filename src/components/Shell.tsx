@@ -4,8 +4,13 @@ import { useI18n, type MessageKey } from '../i18n';
 import { useProfile } from '../storage/profile';
 import { AreaHelp, areaOf } from './AreaHelp';
 import { Avatar } from './Avatar';
+import { DataNotice } from './DataNotice';
 import { arrive } from './motion';
 import { Boundary } from './Rescue';
+import { gamesPath } from './gamesReturn';
+import { usePageTitle } from './title';
+import { UpdateNotice } from './UpdateNotice';
+import '../styles/casca.css';
 
 const icons: Record<string, ReactNode> = {
   play: (
@@ -78,6 +83,58 @@ const links: NavItem[] = [
   { to: '/evoluir', label: 'nav.progress', icon: 'progress' },
 ];
 
+/** O nome da tela na aba do navegador: vale o primeiro endereço que combinar. A lição põe o título dela mesma. */
+const TITLES: Array<[RegExp, MessageKey | undefined]> = [
+  [/^\/$/, 'nav.home'],
+  [/^\/bem-vindo/, 'title.onboarding'],
+  [/^\/aprender\/nivelamento/, 'learn.placement'],
+  [/^\/aprender\/./, undefined],
+  [/^\/aprender/, 'nav.learn'],
+  [/^\/treinar\/erros/, 'mistakes.title'],
+  [/^\/treinar\/finais/, 'endgames.title'],
+  [/^\/treinar\/posicoes/, 'positions.title'],
+  [/^\/treinar\/aberturas/, 'openings.title'],
+  [/^\/treinar\/visao/, 'vision.title'],
+  [/^\/treinar\/calculo/, 'calc.title'],
+  [/^\/treinar\/adivinhe/, 'guess.title'],
+  [/^\/treinar\/solto/, 'drill.solto.title'],
+  [/^\/treinar\/capturar/, 'drill.capturar.title'],
+  [/^\/treinar\/ameaca/, 'drill.ameaca.title'],
+  [/^\/treinar\/solto/, 'drill.solto.title'],
+  [/^\/treinar\/capturar/, 'drill.capturar.title'],
+  [/^\/treinar\/ameaca/, 'drill.ameaca.title'],
+  [/^\/treinar\/problemas/, 'train.puzzles'],
+  [/^\/treinar\/corrida/, 'title.rush'],
+  [/^\/treinar/, 'nav.train'],
+  [/^\/jogar/, 'nav.play'],
+  [/^\/analise/, 'board.title'],
+  [/^\/partidas\/./, 'title.game'],
+  [/^\/partidas/, 'games.title'],
+  [/^\/evoluir/, 'nav.progress'],
+  [/^\/perfil/, 'profile.title'],
+  [/^\/conta/, 'account.title'],
+  [/^\/ajustes/, 'nav.settings'],
+];
+
+/** Leva o foco ao título da tela nova, quando ela chegar: o leitor de tela diz onde a pessoa está, e o Tab segue dali. */
+function focusTitle(main: HTMLElement): () => void {
+  const from = document.activeElement;
+  const settle = () => {
+    const now = document.activeElement;
+    // A tela já escolheu onde pôr o foco, ou a pessoa seguiu com o Tab.
+    if (now !== from && now !== document.body) return true;
+    const title = main.querySelector('h1');
+    if (!title) return false;
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+    return true;
+  };
+  if (settle()) return () => undefined;
+  const watcher = new MutationObserver(() => settle() && watcher.disconnect());
+  watcher.observe(main, { childList: true, subtree: true });
+  return () => watcher.disconnect();
+}
+
 const PIN_KEY = 'xadrez.barra';
 /** áreas cuja ajuda já foi oferecida */
 const SEEN_KEY = 'xadrez.ajudas';
@@ -89,8 +146,7 @@ const readSeen = (): string[] => {
     return [];
   }
 };
-// Traz o curso inteiro junto: carrega depois, sem atrasar a primeira tela.
-
+// Carrega depois, sem atrasar a primeira tela.
 const AchievementToast = lazy(() => import('./AchievementToast'));
 
 /** Sem escolha feita, começa fixa quando a janela tem largura para ela e para o tabuleiro. */
@@ -118,9 +174,8 @@ export function Shell({ children }: { children: ReactNode }) {
   const name = t('app.name');
   const area = areaOf(pathname);
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    document.title = name;
-  }, [name]);
+  const [, title] = TITLES.find(([path]) => path.test(pathname)) ?? [null, 'lost.title' as const];
+  usePageTitle(title && t(title));
   useEffect(() => setOpen(false), [pathname]);
   // Na primeira visita a cada área, o botão de ajuda se apresenta. Sair da tela já conta como visto.
   const [fresh, setFresh] = useState(false);
@@ -166,6 +221,12 @@ export function Shell({ children }: { children: ReactNode }) {
     if (main.current) arrive(main.current);
   }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current && main.current) return focusTitle(main.current);
+    started.current = true;
+  }, [pathname]);
+
   if (pathname === '/bem-vindo') return <main>{children}</main>;
 
   const focus = FOCUS.test(pathname);
@@ -177,7 +238,7 @@ export function Shell({ children }: { children: ReactNode }) {
     >
       <header className="lado">
         {parent && (
-          <Link className="lado__volta" to={parent.to}>
+          <Link className="lado__volta" to={parent.to === '/partidas' ? gamesPath() : parent.to}>
             {icons.back}
             {t(parent.label)}
           </Link>
@@ -215,11 +276,18 @@ export function Shell({ children }: { children: ReactNode }) {
       {area && (
         <button type="button" className="duvida" aria-haspopup="dialog" aria-label={t('help.button')} title={t('help.button')} onClick={() => (setOpen(true), setFresh(false))}>
           ?
-          {fresh && <span className="duvida__nova">{t('help.first')}</span>}
+          {fresh && (
+            <span className="duvida__nova">
+              <span className="duvida__longa">{t('help.first')}</span>
+              <span className="duvida__curta">{t('help.short')}</span>
+            </span>
+          )}
         </button>
       )}
       <main ref={main} className="shell__main">
         {area && open && <AreaHelp area={area} onClose={() => setOpen(false)} />}
+        {!focus && <UpdateNotice />}
+        <DataNotice quiet={focus} />
         {children}
       </main>
       <Boundary fallback={null}>

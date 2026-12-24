@@ -15,8 +15,9 @@ export function EnterZone({ className, children }: { className: string; children
       const button = primary();
       const focused = document.activeElement;
       if (!button || focused === button) return;
+      // Título ou enunciado (tabindex -1) só recebe o foco para ser lido: ali a tecla continua valendo para o botão.
       // Quem está escrevendo ou andando com Tab por outro botão continua no controle da tecla.
-      if (focused && focused !== document.body && focused.matches('input, textarea, select, [contenteditable], :focus-visible')) return;
+      if (focused && focused !== document.body && focused.getAttribute('tabindex') !== '-1' && focused.matches('input, textarea, select, [contenteditable], :focus-visible')) return;
       event.preventDefault();
       button.click();
     };

@@ -7,9 +7,10 @@ import { botName } from '../bots/names';
 import { gameKey, parsePgn, splitPgn } from '../chess/pgn';
 import { ClassIcon } from '../components/ClassIcon';
 import { GameCard } from '../components/GameCard';
+import { keepGamesFilter } from '../components/gamesReturn';
 import { ImportPanel } from '../components/ImportPanel';
 import { useI18n, type I18n } from '../i18n';
-import { listGames, saveGame, type SavedGame } from '../storage/games';
+import { listGames, saveGame, updateGame, type SavedGame } from '../storage/games';
 import { useProfile } from '../storage/profile';
 
 export function resultLabel(result: string): string {
@@ -36,6 +37,14 @@ export function gameDate(game: SavedGame, lang: string): string {
   return game.date?.replace(/[.?]+$/, '') || format.format(game.createdAt);
 }
 
+/** Quando a partida importada foi jogada (cabeçalho "AAAA.MM.DD"), para ela entrar no lugar certo da lista. */
+export function playedAt(date: string | undefined): number | null {
+  const parts = /^(\d{4})\.(\d{2})\.(\d{2})$/.exec(date ?? '');
+  if (!parts) return null;
+  const at = new Date(Number(parts[1]), Number(parts[2]) - 1, Number(parts[3]), 12).getTime();
+  return at <= Date.now() ? at : null;
+}
+
 /** Lê um texto com uma ou mais partidas e guarda as válidas. */
 async function importPgn(text: string, mine: ReadonlySet<string>): Promise<{ added: SavedGame[]; existing: number; failed: number }> {
   const added: SavedGame[] = [];
@@ -60,6 +69,8 @@ async function importPgn(text: string, mine: ReadonlySet<string>): Promise<{ add
         const value = game.headers[key];
         return value && value !== '?' ? value : undefined;
       };
+      // Chess960, Atomic e outras variantes têm outras regras: a análise sairia errada.
+      if (!/^(standard|chess|normal|from position)?$/i.test(header('Variant') ?? '')) throw new Error('variant');
       const [white, black] = [header('White') ?? '?', header('Black') ?? '?'];
       if (known(gameKey(game), white, black, game.moves.length)) {
         existing++;
@@ -68,8 +79,8 @@ async function importPgn(text: string, mine: ReadonlySet<string>): Promise<{ add
       const [isWhite, isBlack] = [mine.has(white.toLowerCase()), mine.has(black.toLowerCase())];
       const saved: SavedGame = {
         id: `import-${now}-${index}`,
-        // Mantém a ordem do arquivo: a primeira partida fica no topo da lista.
-        createdAt: now - index,
+        // Vale o dia em que foi jogada. No mesmo dia, ou sem data, a primeira do arquivo fica em cima.
+        createdAt: (playedAt(header('Date')) ?? now) - index,
         source: 'import',
         white,
         black,
@@ -106,6 +117,8 @@ export function Games() {
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string; analyze?: string[]; /** partidas em que falta saber quem é a pessoa, e os nomes que aparecem nelas */ who?: { ids: string[]; names: string[] } } | null>(null);
   // Os filtros ficam no endereço: abrir uma partida e voltar mantém a lista como estava.
   const [params, setParams] = useSearchParams();
+  const search = params.toString();
+  useEffect(() => keepGamesFilter(search && `?${search}`), [search]);
   const get = (key: string) => params.get(key) ?? '';
   const filter: GameFilter = { text: get('busca'), outcome: get('fim'), source: get('de'), rhythm: get('ritmo'), kind: get('lance'), sort: get('ordem') };
   const filtering = Boolean(filter.text || filter.outcome || filter.source || filter.rhythm || filter.kind);
@@ -161,7 +174,7 @@ export function Games() {
     const { ids } = message.who;
     setMessage({ ...message, who: undefined });
     for (const game of games ?? []) {
-      if (name && ids.includes(game.id) && (game.white === name) !== (game.black === name)) await saveGame({ ...game, userColor: game.white === name ? 'w' : 'b' });
+      if (name && ids.includes(game.id) && (game.white === name) !== (game.black === name)) await updateGame(game.id, (latest) => ({ ...latest, userColor: game.white === name ? 'w' : 'b' }));
     }
     refresh();
   };
@@ -259,6 +272,15 @@ export function Games() {
           <progress className="meter" value={queue.current?.done ?? 0} max={queue.current?.total || 1} />
           <button type="button" className="btn btn--quiet" onClick={() => analysisQueue.cancel()}>
             {t('review.cancel')}
+          </button>
+        </div>
+      )}
+
+      {queued === 0 && Object.values(queue.failed).includes('engine') && (
+        <div className="callout" role="alert">
+          <p>{t('games.failed')}</p>
+          <button type="button" className="btn" onClick={() => analysisQueue.retry()}>
+            {t('retry.again')}
           </button>
         </div>
       )}

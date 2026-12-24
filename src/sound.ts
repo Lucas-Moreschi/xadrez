@@ -93,6 +93,7 @@ export function playClass(kind: MoveClass) {
     tone(at + 0.1, 165, 0.8, 0.12, 'triangle');
   }
   if (kind === 'great') [784, 1175].forEach((note, i) => bell(at + 0.1 + i * 0.1, note, 0.5, 0.09));
+  if (kind === 'miss') tone(at + 0.09, 294, 0.3, 0.1, 'triangle', 247);
   if (kind === 'mistake') tone(at + 0.09, 208, 0.24, 0.11, 'triangle', 175);
   if (kind === 'blunder') {
     tone(at + 0.09, 208, 0.2, 0.14, 'triangle', 185);

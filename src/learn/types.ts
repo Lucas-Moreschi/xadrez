@@ -104,7 +104,7 @@ export type Step = ExplainStep | MoveStep | LineStep | SquaresStep | ChoiceStep 
 /** No teste só entram passos com resposta certa ou errada. */
 export type TestStep = MoveStep | LineStep | SquaresStep | ChoiceStep;
 
-export interface Lesson {
+interface LessonHead {
   id: string;
   level: 0 | 1 | 2 | 3 | 4;
   order: number;
@@ -112,6 +112,15 @@ export interface Lesson {
   summary: Text;
   minutes: number;
   skill: Skill;
+}
+
+/** O que as listas precisam saber de uma lição, sem o texto dela. */
+export interface LessonInfo extends LessonHead {
+  stepCount: number;
+  testCount: number;
+}
+
+export interface Lesson extends LessonHead {
   steps: Step[];
   test: TestStep[];
 }

@@ -12,7 +12,7 @@
     "icons": "node scripts/make-icons.mjs",
     "engine": "node scripts/copy-engine.mjs",
     "server": "node server/index.mjs",
-    "worker": "wrangler d1 migrations apply xadrez --local && wrangler dev --port 8787 --ip 127.0.0.1 --var LOCAL:1",
+    "worker": "wrangler d1 migrations apply xadrez --local && wrangler dev --port 8787 --ip 127.0.0.1 --host localhost --var LOCAL:1",
     "publicar": "node scripts/check-pushed.mjs && npm test && npm run build && wrangler d1 migrations apply xadrez --remote && wrangler deploy",
     "content:check": "node tools/check-content.mjs"
   },

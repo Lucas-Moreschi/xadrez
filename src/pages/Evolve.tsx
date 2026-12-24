@@ -12,12 +12,15 @@ import { useI18n, type MessageKey } from '../i18n';
 import { LESSONS, LEVELS, lessonsOf } from '../learn/catalog';
 import type { Skill } from '../learn/types';
 import { lastDays, totalOf, type RatingSnapshot } from '../progress/day';
+import { MIN_GAMES } from '../progress/diagnosis';
 import { buildAdvice } from '../progress/plan';
+import { streakAlive } from '../progress/streak';
 import { useProgress } from '../progress/useProgress';
 import { useWeekPlan } from '../progress/week';
 import { updateProfile, type Rhythm } from '../storage/profile';
-import { themeStats } from '../train/history';
+import { strongThemes, THEME_MIN, themeStats, weakThemes } from '../train/history';
 import { findTheme } from '../train/themes';
+import '../styles/treinos.css';
 
 const SKILLS: Skill[] = ['rules', 'tactics', 'mates', 'openings', 'endgames', 'strategy', 'calculation', 'practical'];
 const RHYTHMS: Rhythm[] = ['bullet', 'blitz', 'rapid', 'classical'];
@@ -42,7 +45,7 @@ function Sparkline({ values }: { values: number[] }) {
 export default function EvolvePage() {
   const i18n = useI18n();
   const { t, tx, count, lang } = i18n;
-  const { achievements, profile, learn, puzzles, days, insights, mistakes, ready } = useProgress();
+  const { achievements, profile, learn, puzzles, days, insights, mistakes, solved, ready } = useProgress();
   const [username, setUsername] = useState<string | null>(null);
   const [fetching, setFetching] = useState<'idle' | 'busy' | 'notfound' | 'network'>('idle');
   // Quem acabou de chegar ainda não escolheu o nível: o plano espera por isso.
@@ -56,10 +59,13 @@ export default function EvolvePage() {
   const { goal } = profile;
   const current = site?.[goal.rhythm];
   const advice = buildAdvice({ i18n, insights, puzzles: puzzles.records, mistakes, learn, profile });
-  const themes = themeStats(puzzles.records)
-    .filter((stat) => stat.seen >= 5 && findTheme(stat.theme))
-    .sort((a, b) => b.solved / b.seen - a.solved / a.seen);
+  // Ordenar por porcentagem elegeria "fracos" até por sorteio: só entra o que se afasta do esperado para o rating.
+  const themes = themeStats(puzzles.records).filter((stat) => findTheme(stat.theme));
+  const [strong, weak] = [strongThemes(themes), weakThemes(themes)];
+  const measured = themes.filter((stat) => stat.seen >= THEME_MIN).length;
+  const decimal = (value: number) => value.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const activity = lastDays(days.days, 35);
+  const activeDays = activity.filter((day) => totalOf(day.log) > 0).length;
   const busiest = Math.max(1, ...activity.map((day) => totalOf(day.log)));
   const user = username ?? profile.chesscom;
 
@@ -83,6 +89,7 @@ export default function EvolvePage() {
       <span className="bars__value">
         {stat.solved}/{stat.seen}
       </span>
+      <span className="field__note bars__nota">{t('evolve.themeExpected', { n: Math.round(stat.expected) })}</span>
     </li>
   );
 
@@ -113,15 +120,25 @@ export default function EvolvePage() {
                   <section className="themes">
                     <h2 className="themes__title">{t('evolve.habit')}</h2>
                     <p className="sequencia">
-                      <strong>{count('home.streak', profile.streak.days)}</strong> <span className="field__note">{t('home.streakBest', { n: profile.streak.best })}</span>
+                      <strong>{streakAlive(profile.streak) ? count('home.streak', profile.streak.days) : t('home.streakNone')}</strong> <span className="field__note">{t('home.streakBest', { n: profile.streak.best })}</span>
                     </p>
                     <ol className="heat" aria-label={t('evolve.activity')}>
                       {activity.map((day) => {
                         const total = totalOf(day.log);
-                        return <li key={day.key} title={`${day.key}: ${total}`} style={{ opacity: total === 0 ? undefined : 0.35 + 0.65 * (total / busiest) }} className={total > 0 ? 'heat__on' : undefined} />;
+                        const [year, month, date] = day.key.split('-').map(Number);
+                        const label = `${new Date(year, month - 1, date).toLocaleDateString(lang, { day: 'numeric', month: 'long' })}: ${count('evolve.dayCount', total)}`;
+                        return (
+                          <li key={day.key} title={label} style={{ opacity: total === 0 ? undefined : 0.45 + 0.55 * (total / busiest) }} className={total > 0 ? 'heat__on' : undefined}>
+                            <span className="visually-hidden">{label}</span>
+                            {/* o dia de treino também tem número: não depende só da cor */}
+                            {total > 0 && <span aria-hidden="true">{date}</span>}
+                          </li>
+                        );
                       })}
                     </ol>
-                    <p className="fineprint">{t('evolve.activity')}</p>
+                    <p className="fineprint">
+                      {t('evolve.activity')}. {activeDays > 0 && t('evolve.activeDays', { n: activeDays })}
+                    </p>
                   </section>
                   {advice.length > 0 && (
                     <section className="themes">
@@ -168,7 +185,7 @@ export default function EvolvePage() {
                     <Piece name="queen" />
                     <span className="today__label">{t('evolve.puzzles')}</span>
                     <strong>{profile.puzzle.r}</strong>
-                    <span>{count('train.solvedCount', profile.puzzle.n)}</span>
+                    <span>{count('train.solvedCount', solved)}</span>
                     <Sparkline values={series((snapshot) => snapshot.puzzle)} />
                   </div>
                   {RHYTHMS.filter((rhythm) => profile.bots[rhythm].n > 0 || rhythm === 'blitz').map((rhythm) => (
@@ -240,11 +257,13 @@ export default function EvolvePage() {
                   <p className="field__note">{t('evolve.gameEmpty')}</p>
                 ) : (
                   <>
-                    <p className="fineprint">{count('evolve.gameHelp', insights.analyzed)}</p>
+                    <p className="fineprint">
+                      {count('evolve.gameHelp', insights.analyzed)} {insights.analyzed < MIN_GAMES && t('evolve.gameEarly', { n: MIN_GAMES })}
+                    </p>
                     <div className="report">
                       <div>
                         <h3 className="report__title">{t('review.accuracy')}</h3>
-                        <p className="report__big">{insights.accuracy!.toFixed(1)}%</p>
+                        <p className="report__big">{decimal(insights.accuracy!)}%</p>
                         <ul className="bars">
                           {PHASES.map((phase) => (
                             <li key={phase} className="bars__row">
@@ -260,9 +279,9 @@ export default function EvolvePage() {
                       <div>
                         <h3 className="report__title">{t('evolve.perGame')}</h3>
                         <p className="report__counts">
-                          <span className="tag tag--blunder">{insights.perGame.blunder.toFixed(1)}</span> {t('evolve.blunders')}
-                          <span className="tag tag--mistake">{insights.perGame.mistake.toFixed(1)}</span> {t('evolve.mistakes')}
-                          <span className="tag tag--inaccuracy">{insights.perGame.inaccuracy.toFixed(1)}</span> {t('evolve.inaccuracies')}
+                          <span className="tag tag--blunder">{decimal(insights.perGame.blunder)}</span> {t('evolve.blunders')}
+                          <span className="tag tag--mistake">{decimal(insights.perGame.mistake)}</span> {t('evolve.mistakes')}
+                          <span className="tag tag--inaccuracy">{decimal(insights.perGame.inaccuracy)}</span> {t('evolve.inaccuracies')}
                         </p>
                         <h3 className="report__title">{t('evolve.errorPhases')}</h3>
                         <ul className="bars">
@@ -286,11 +305,13 @@ export default function EvolvePage() {
                         <h3 className="report__title">{t('evolve.openings')}</h3>
                         <ul className="cartas">
                           {insights.openings.slice(0, 6).map((opening) => (
-                            <li key={opening.name.en} className="carta">
-                              <MiniBoard fen={opening.fen} />
+                            <li key={opening.name.en + opening.color} className="carta">
+                              <MiniBoard fen={opening.fen} orientation={opening.color} />
                               <span className="carta__texto">
                                 <strong>{tx(opening.name)}</strong>
-                                <span>{count('evolve.gamesCount', opening.games)}</span>
+                                <span>
+                                  {t(opening.color === 'w' ? 'openings.asWhite' : 'openings.asBlack')}, {count('evolve.gamesCount', opening.games)}
+                                </span>
                                 <Meter value={opening.score * 100} label={`${Math.round(opening.score * 100)}%`} />
                                 <span>{t('evolve.openings.points', { n: Math.round(opening.score * 100) })}</span>
                               </span>
@@ -363,16 +384,19 @@ export default function EvolvePage() {
                   <p className="field__note">{t('evolve.themesEmpty')}</p>
                 ) : (
                   <>
-                    <p className="fineprint">{t('evolve.themesHelp')}</p>
+                    <p className="fineprint">{t('evolve.themesHelp', { n: THEME_MIN })}</p>
+                    {strong.length + weak.length === 0 && <p className="field__note">{t(measured < 3 ? 'evolve.themesEarly' : 'evolve.themesEven')}</p>}
                     <div className="report">
-                      <div>
-                        <h3 className="report__title">{t('evolve.themesBest')}</h3>
-                        <ul className="bars">{themes.slice(0, 5).map(themeRow)}</ul>
-                      </div>
-                      {themes.length > 5 && (
+                      {strong.length > 0 && (
+                        <div>
+                          <h3 className="report__title">{t('evolve.themesBest')}</h3>
+                          <ul className="bars">{strong.slice(0, 5).map(themeRow)}</ul>
+                        </div>
+                      )}
+                      {weak.length > 0 && (
                         <div>
                           <h3 className="report__title">{t('evolve.themesWorst')}</h3>
-                          <ul className="bars">{themes.slice(-Math.min(5, themes.length - 5)).reverse().map(themeRow)}</ul>
+                          <ul className="bars">{weak.slice(0, 5).map(themeRow)}</ul>
                         </div>
                       )}
                     </div>

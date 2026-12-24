@@ -1,0 +1,289 @@
+/* Casca do app (avisos, ajuda, foco) e o motor das lições. */
+
+/* título e enunciado recebem o foco só para serem lidos: não são botões, não precisam de anel */
+:is(h1, .lesson__text, .scorecard)[tabindex='-1']:focus {
+  outline: none;
+}
+
+.carregando {
+  display: grid;
+  min-height: 40dvh;
+  place-items: center;
+  color: var(--sobre-feltro);
+  font-size: 1.125rem;
+  animation: surge 0.2s 0.35s backwards;
+}
+@keyframes surge {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Versão nova ---------- */
+
+.versao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px auto 0;
+  padding: 6px 8px 6px 18px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.5);
+  color: var(--ink);
+}
+
+/* ---------- Convite da ajuda ---------- */
+
+.duvida__curta {
+  display: none;
+}
+@media (min-width: 1001px) {
+  /* cabe na coluna do botão, que é só dele: não cobre nada da tela */
+  .duvida__nova {
+    right: 50%;
+    bottom: calc(100% + 10px);
+    width: 68px;
+    padding: 7px 4px;
+    border-radius: var(--radius);
+    font-size: 0.8125rem;
+    text-align: center;
+    transform: translateX(50%);
+    white-space: normal;
+  }
+  .lado__fixar {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 1000px) {
+  /* na barra de cima, entre o nome e o botão, só cabe uma palavra */
+  .duvida__nova {
+    top: 0;
+    right: calc(100% + 4px);
+    display: grid;
+    height: 36px;
+    padding: 0 10px;
+    place-items: center;
+  }
+  .duvida__longa {
+    display: none;
+  }
+  .duvida__curta {
+    display: inline;
+  }
+}
+
+/* ---------- Lição ---------- */
+
+.lesson__passos {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 -10px -6px;
+}
+.lesson__passos .btn {
+  gap: 6px;
+  padding: 0 10px;
+}
+.lesson__virou {
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  background: var(--realce);
+  color: #2a1810;
+  font-weight: 600;
+  text-align: center;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.choice__marca {
+  flex: none;
+  font-weight: 800;
+}
+.erradas summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--sobre-feltro);
+  cursor: pointer;
+}
+.erradas ul {
+  display: grid;
+  gap: 14px;
+  max-height: 46dvh;
+  padding: 0 14px 0 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.erradas__item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.erradas__item > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+.erradas__item p {
+  margin: 0 0 4px;
+}
+.erradas__item strong {
+  color: var(--sobre-feltro);
+}
+/* certo e errado também pela marca, não só pela cor da casa */
+cg-board square:is(.pick-ok, .pick-bad)::after {
+  content: '✓';
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #14653b;
+  color: #fff;
+  font: 700 0.875rem/1 var(--font-body);
+}
+cg-board square.pick-bad::after {
+  content: '✗';
+  background: var(--danger-cheio);
+}
+
+/* ---------- Leitura e toque ---------- */
+
+.cena__lede,
+.cena__nota,
+.percurso > span {
+  color: var(--sobre-feltro);
+}
+.planilha__linha > span {
+  white-space: normal;
+}
+.planilha__linha > small {
+  grid-column: 1;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.planilha__pe .segmented__option span {
+  min-height: 44px;
+}
+/* anel de foco que aparece tanto na casa clara quanto na escura e na verde */
+.percurso__casa a:focus-visible {
+  outline: 3px solid #14233f;
+  box-shadow: inset 0 0 0 6px #fff;
+}
+.backlink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.segmented__option span {
+  min-height: var(--controle);
+}
+
+@media (max-width: 1000px) {
+  /* o enunciado aparece na barra embaixo do tabuleiro; aqui fica só para o leitor de tela, que recebe o foco nele */
+  .lesson__text--task {
+    position: absolute;
+    display: block;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .percurso__casa {
+    height: 44px;
+  }
+  .brand {
+    min-height: 44px;
+    align-content: center;
+  }
+}
+@media (max-width: 640px) {
+  /* os botões de passo ao lado da trilha, só com a seta: o texto do passo sobe */
+  .lesson__head {
+    flex-flow: row wrap;
+    align-items: center;
+  }
+  .lesson__title {
+    flex: 1 1 100%;
+  }
+  .lesson__progress {
+    flex: 1 1 0;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+  .lesson__progress .path {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .lesson__passos {
+    display: contents;
+  }
+  .lesson__title {
+    order: -2;
+  }
+  .lesson__passos .btn:first-child {
+    order: -1;
+    margin-left: -12px;
+  }
+  .lesson__passos .btn {
+    min-width: 44px;
+    font-size: 1.5rem;
+  }
+  .lesson__passos span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  .cena--inicio .cena__acoes {
+    display: grid;
+    gap: 14px;
+  }
+  /* nome do nível inteiro: três em cima e dois embaixo */
+  .niveis {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .niveis__nivel {
+    grid-column: span 2;
+    font-size: 0.8125rem;
+  }
+  .niveis__nivel:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+/* explicação da lição em até duas linhas, em vez de cortada na primeira */
+.lessons__title span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+}
+@media (min-width: 641px) and (max-width: 1400px) {
+  .niveis__nivel {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 0 8px;
+    padding-inline: 8px;
+    font-size: 0.9375rem;
+  }
+  .niveis__nivel .piece {
+    width: 34px;
+  }
+}
+@media (max-width: 350px) {
+  .nav .lado__item {
+    font-size: 0.6875rem;
+    letter-spacing: -0.02em;
+  }
+}

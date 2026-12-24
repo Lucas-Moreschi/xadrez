@@ -7,7 +7,7 @@ import { gameDate, playerNames, resultLabel } from '../pages/Games';
 import { ClassIcon } from './ClassIcon';
 import { MiniBoard } from './MiniBoard';
 
-const HIGHLIGHTS: MoveClass[] = ['brilliant', 'great', 'mistake', 'blunder'];
+const HIGHLIGHTS: MoveClass[] = ['brilliant', 'great', 'miss', 'mistake', 'blunder'];
 
 /** Uma partida na lista: a posição final, quem jogou, como acabou e os lances que marcaram. */
 export function GameCard({ game, waiting, onAnalyze }: { game: SavedGame; waiting: boolean; onAnalyze: () => void }) {
@@ -23,7 +23,7 @@ export function GameCard({ game, waiting, onAnalyze }: { game: SavedGame; waitin
         <span className={`strip__dot strip__dot--${side}`} aria-hidden="true" />
         <span className="partida__nome">{side === 'w' ? names.white : names.black}</span>
         {elo && <small>{elo}</small>}
-        {game.accuracy && <span className="partida__precisao" title={t('review.accuracy')}>{game.accuracy[side].toFixed(0)}%</span>}
+        {typeof game.accuracy?.[side] === 'number' && <span className="partida__precisao" title={t('review.accuracy')}>{game.accuracy[side].toFixed(0)}%</span>}
       </span>
     );
   };

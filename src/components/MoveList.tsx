@@ -50,15 +50,26 @@ export function MoveList({ moves, current, onSelect, marks, startPly = 0 }: Prop
     const setActive = (node: HTMLElement | null) => {
       if (isCurrent) active.current = node;
     };
-    return onSelect ? (
-      <button type="button" ref={setActive} className={className} onClick={() => onSelect(ply)}>
+    const content = (
+      <>
         {san(text)}
-        {glyph && <span className="moves__glyph">{glyph}</span>}
+        {glyph && (
+          <>
+            <span className="moves__glyph" aria-hidden="true">
+              {glyph}
+            </span>
+            <span className="visually-hidden">, {t(`class.${mark!}`)}</span>
+          </>
+        )}
+      </>
+    );
+    return onSelect ? (
+      <button type="button" ref={setActive} className={className} aria-current={isCurrent ? 'true' : undefined} onClick={() => onSelect(ply)}>
+        {content}
       </button>
     ) : (
-      <span ref={setActive} className={className}>
-        {san(text)}
-        {glyph && <span className="moves__glyph">{glyph}</span>}
+      <span ref={setActive} className={className} aria-current={isCurrent ? 'true' : undefined}>
+        {content}
       </span>
     );
   };

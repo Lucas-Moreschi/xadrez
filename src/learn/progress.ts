@@ -21,7 +21,8 @@ export interface Review {
   due: number;
 }
 
-export const PASS = 0.8;
+/** Acertos que concluem a lição: 80%, mas numa prova de quatro perguntas um erro também passa. */
+export const needed = (total: number): number => (total < 4 ? total : Math.min(total - 1, Math.ceil(total * 0.8)));
 const DAY = 24 * 60 * 60 * 1000;
 /** dias até a próxima revisão, por estágio */
 export const INTERVALS = [1, 3, 7, 16, 35, 90];
@@ -55,7 +56,7 @@ export interface TestOutcome {
 /** Registra o resultado de uma prova (primeira vez ou revisão) e agenda a próxima revisão. */
 export async function recordTest(id: string, results: readonly boolean[], now = Date.now()): Promise<TestOutcome> {
   const score = scoreOf(results);
-  const passed = score >= PASS;
+  const passed = results.length > 0 && results.filter(Boolean).length >= needed(results.length);
   const current = (await getData<LessonProgress>('lesson', id)) ?? { done: false, best: 0, attempts: 0 };
   await putData('lesson', id, {
     ...current,

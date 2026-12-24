@@ -13,9 +13,11 @@ import * as profile from './messages/profile';
 import * as progress from './messages/progress';
 import * as drills from './messages/drills';
 import * as week from './messages/week';
+import * as explain from './messages/explain';
 import * as explore from './messages/explore';
 import * as tablebase from './messages/tablebase';
 import * as blind from './messages/blind';
+import * as play from './messages/play';
 import * as positions from './messages/positions';
 import * as timing from './messages/timing';
 import * as train from './messages/train';
@@ -36,10 +38,12 @@ const ptAll = {
   ...account.pt,
   ...timing.pt,
   ...week.pt,
+  ...explain.pt,
   ...explore.pt,
   ...tablebase.pt,
   ...blind.pt,
   ...positions.pt,
+  ...play.pt,
 };
 
 export type MessageKey = keyof typeof ptAll;
@@ -58,10 +62,12 @@ const enAll: Record<MessageKey, string> = {
   ...account.en,
   ...timing.en,
   ...week.en,
+  ...explain.en,
   ...explore.en,
   ...tablebase.en,
   ...blind.en,
   ...positions.en,
+  ...play.en,
 };
 
 const dictionaries: Record<Lang, Record<MessageKey, string>> = { pt: ptAll, en: enAll };

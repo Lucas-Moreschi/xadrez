@@ -1,0 +1,222 @@
+/* Partida, revisão e análise: o que é só destas telas. O tabuleiro também mora aqui, e aparece no app inteiro. */
+
+/* ---------- Tabuleiro ---------- */
+
+/* o que se mede em casas (peças, efeitos, casas do teclado) fica nesta área; a moldura fica fora dela */
+.board__area {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* o chessground arredonda o tabuleiro para casas de tamanho inteiro: a área acompanha, senão as casas do teclado ficariam tortas */
+  width: round(down, 100%, 8px);
+  height: round(down, 100%, 8px);
+}
+/* Letras e números na madeira da moldura, como num tabuleiro de verdade: dentro das casas as peças os cobriam. */
+.board--coords {
+  --coord: clamp(16px, 1.5vw, 20px);
+  border-bottom-width: 0;
+  border-left-width: 0;
+  padding: 0 0 var(--coord) var(--coord);
+}
+.board__coords {
+  position: absolute;
+  display: flex;
+  color: var(--sq-light);
+  font-size: clamp(0.75rem, 1.1vw, 0.875rem);
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.board__coords > span {
+  display: grid;
+  flex: 1;
+  place-items: center;
+}
+.board__coords--ranks {
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: var(--coord);
+  flex-direction: column;
+}
+.board__coords--files {
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: var(--coord);
+}
+
+/* as casas do teclado e do leitor de tela: mouse e toque atravessam */
+.casas {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.casas__fila {
+  display: flex;
+  height: 12.5%;
+}
+.casas__casa {
+  width: 12.5%;
+  outline: none;
+}
+.casas__casa:focus-visible {
+  box-shadow: inset 0 0 0 3px #1d3f94, inset 0 0 0 6px #fff;
+}
+
+/* ---------- Escolha da promoção ---------- */
+
+dialog.promotion[open] {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+}
+dialog.promotion::backdrop {
+  background: none;
+}
+
+/* ---------- Jogar: recados ao lado do tabuleiro ---------- */
+
+/* orientação, aviso e dica ocupam o mesmo lugar, um de cada vez */
+.recado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--realce) 20%, var(--surface));
+  line-height: 1.4;
+}
+.recado--cuidado {
+  scroll-margin-bottom: calc(var(--bottom-nav, 0px) + 12px);
+  background: color-mix(in srgb, var(--danger-cheio) 14%, var(--surface));
+}
+.recado .actions .btn {
+  padding-inline: 14px;
+}
+.recado__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+.recado__botoes .linkbtn {
+  min-height: var(--controle);
+}
+.recado__erro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.result__nota {
+  flex: 1 0 100%;
+  order: 1;
+}
+
+/* ---------- Revisão ---------- */
+
+/* de quem é cada seta do tabuleiro */
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 0;
+  padding: 0;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  list-style: none;
+}
+.legenda li::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 5px;
+  margin-right: 6px;
+  border-radius: 3px;
+  background: var(--seta);
+  vertical-align: middle;
+}
+.legenda__green {
+  --seta: #15781b;
+}
+.legenda__red {
+  --seta: #b02a2a;
+}
+.legenda__yellow {
+  --seta: #d39a10;
+}
+.panel--revisao .erros {
+  grid-template-columns: var(--controle) minmax(0, 1fr);
+}
+.panel--revisao .erros .btn--primary {
+  padding-inline: 18px;
+}
+.movecard__conta {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.erros__fim {
+  grid-column: 1 / -1;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.movecard__best {
+  font-weight: 600;
+}
+.movecard .linkbtn {
+  min-height: 32px;
+}
+.detalhes > summary {
+  min-height: 32px;
+  align-content: center;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+/* ---------- Toque: alvo de 44 px no dedo, sem inchar a tela do mouse ---------- */
+
+@media (pointer: coarse) {
+  button.moves__cell {
+    min-width: 64px;
+    min-height: 44px;
+    text-align: left;
+  }
+  .placar__n,
+  .partida__analisar,
+  .engine__line,
+  .engine__lines select,
+  .movecard .linkbtn,
+  .detalhes > summary,
+  .setup summary,
+  .tipo,
+  .timegrid__options .linkbtn {
+    min-height: 44px;
+  }
+  .setup summary {
+    align-content: center;
+  }
+  .play--jogo .segmented__option span,
+  .panel--revisao .segmented__option span {
+    min-height: 40px;
+  }
+}
+
+/* no celular o próximo erro vem logo depois do lance, sem procurar */
+@media (max-width: 1000px) {
+  .shell--clara .panel--revisao > .erros {
+    order: -1;
+  }
+}

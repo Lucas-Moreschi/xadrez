@@ -15,29 +15,38 @@ interface Props {
   onCancel: () => void;
 }
 
-/** Escolha da peça quando um peão chega à última fileira. */
+/** Escolha da peça quando um peão chega à última fileira. É um <dialog>: o foco fica preso nele e depois volta para o tabuleiro. */
 export function PromotionPicker({ side, onPick, onCancel }: Props) {
   const { t } = useI18n();
-  const first = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    first.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onCancel();
+    const before = document.activeElement;
+    const node = dialog.current!;
+    node.showModal();
+    return () => {
+      node.close();
+      if (before instanceof HTMLElement && before.isConnected) before.focus({ preventScroll: true });
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onCancel]);
+  }, []);
 
   return (
-    <div className="promotion" role="dialog" aria-modal="true" aria-label={t('promotion.title')} onClick={onCancel} onContextMenu={(event) => (event.preventDefault(), onCancel())}>
-      <div className="promotion__box" onClick={(event) => event.stopPropagation()}>
+    <dialog
+      ref={dialog}
+      className="promotion"
+      aria-label={t('promotion.title')}
+      onCancel={(event) => (event.preventDefault(), onCancel())}
+      onClick={(event) => event.target === event.currentTarget && onCancel()}
+      onContextMenu={(event) => (event.preventDefault(), onCancel())}
+      // as teclas da tela de trás (setas, Enter) não valem com a escolha aberta
+      onKeyDown={(event) => event.stopPropagation()}
+    >
+      <div className="promotion__box">
         <p className="promotion__title">{t('promotion.title')}</p>
         <div className="promotion__choices cg-wrap">
-          {CHOICES.map(({ piece, css }, index) => (
+          {CHOICES.map(({ piece, css }) => (
             <button
               key={piece}
-              ref={index === 0 ? first : undefined}
               type="button"
               className="promotion__choice"
               onClick={() => onPick(piece)}
@@ -55,6 +64,6 @@ export function PromotionPicker({ side, onPick, onCancel }: Props) {
           {t('promotion.cancel')}
         </button>
       </div>
-    </div>
+    </dialog>
   );
 }

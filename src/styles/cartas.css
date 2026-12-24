@@ -821,7 +821,7 @@
     bottom: -20px;
     z-index: 2;
     padding: 8px 0 20px;
-    background: var(--surface);
+    background: inherit;
   }
   .panel--revisao .placar__precisao th {
     font-size: 1.0625rem;

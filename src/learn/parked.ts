@@ -7,6 +7,8 @@ export interface Parked {
   /** quantos passos havia; se o conteúdo mudou de tamanho, o ponto guardado não vale mais */
   total: number;
   at: number;
+  /** semente do sorteio das perguntas; quem parou antes de haver sorteio não tem */
+  seed?: number;
 }
 
 const KEY = 'xadrez.parada';
@@ -29,8 +31,8 @@ function store(all: Record<string, Parked>): void {
   }
 }
 
-export function park(id: string, index: number, results: readonly boolean[], total: number): void {
-  store({ ...load(), [id]: { index, results: [...results], total, at: Date.now() } });
+export function park(id: string, index: number, results: readonly boolean[], total: number, seed?: number): void {
+  store({ ...load(), [id]: { index, results: [...results], total, at: Date.now(), ...(seed ? { seed } : {}) } });
 }
 
 export function parked(id: string, total: number): Parked | null {
@@ -42,4 +44,15 @@ export function unpark(...ids: string[]): void {
   const all = load();
   for (const id of ids) delete all[id];
   store(all);
+}
+
+/** A aula ou prova deixada pela metade mais recente. */
+export function halfway(): { lesson: string; part: 'aula' | 'prova'; index: number; total: number } | undefined {
+  const [id, last] =
+    Object.entries(load())
+      .filter(([name, value]) => /^(aula|prova):/.test(name) && value.index > 0 && value.index < value.total)
+      .sort((a, b) => b[1].at - a[1].at)[0] ?? [];
+  if (!id || !last) return undefined;
+  const [part, lesson] = id.split(':');
+  return { lesson, part: part as 'aula' | 'prova', index: last.index, total: last.total };
 }

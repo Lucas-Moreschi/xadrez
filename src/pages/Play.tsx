@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { DEFAULT_POSITION, validateFen } from 'chess.js';
+import { DEFAULT_POSITION } from 'chess.js';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { isError, MOVE_CLASSES } from '../analysis/review';
+import { useAnalysisQueue } from '../analysis/runner';
 import { calibrationFor, isMeasured, MIN_ANCHORS, shownRating, useCalibrations } from '../bots/calibration';
 import { BOTS, findBot, suggestBot } from '../bots/ladder';
 import { BlindPanel } from '../components/BlindPanel';
@@ -11,12 +13,16 @@ import { MoveList } from '../components/MoveList';
 import { Piece, type PieceName } from '../components/Piece';
 import { PromotionPicker } from '../components/PromotionPicker';
 import { TIME_CONTROLS, categoryOf, timeControlLabel, type Side, type TimeCategory } from '../chess/clock';
-import { destsOf, isPromotion, other, replay, type Outcome } from '../chess/game';
+import { destsOf, isPromotion, other, replay, uciToMove, type Outcome } from '../chess/game';
+import { positionProblem } from '../chess/position';
 import { useI18n, type I18n } from '../i18n';
 import { againstFriend, canAbort, isBlindfold, isUserTurn, undoPlies, type GameConfig } from '../play/botGame';
-import { hangingPiece, materialOf } from '../play/material';
+import { GUIDED_GAME, tipFor } from '../play/guide';
+import { dangerOf, sayText, whyMove, type Say } from '../play/hint';
+import { allowsMate, givesAway, materialOf } from '../play/material';
 import { entryMoves, loadOpeningPlans, plannedMoves, type OpeningGroup, type OpeningPlan } from '../play/openingPlan';
-import { isRated, rhythmOf, useBotGame, type EngineStatus } from '../play/useBotGame';
+import { botRatingOf, isRated, rhythmOf, useBotGame, type EngineStatus } from '../play/useBotGame';
+import { getGame, listGames, type SavedGame } from '../storage/games';
 import { useProfile } from '../storage/profile';
 import { useSettings } from '../storage/settings';
 
@@ -94,15 +100,18 @@ function SetupForm(props: {
   engineStatus: EngineStatus;
   onChange: (config: GameConfig) => void;
   onStart: () => void;
+  onGuided: () => void;
+  onRetry: () => void;
 }) {
   const { t, tx } = useI18n();
-  const { config, engineStatus, onChange, onStart } = props;
+  const { config, engineStatus, onChange, onStart, onGuided, onRetry } = props;
   const profile = useProfile();
   const calibrations = useCalibrations();
   const friend = config.opponent === 'friend';
   const rhythm = rhythmOf(config.timeControl);
   const calibration = calibrationFor(calibrations, rhythm);
-  const mine = profile.bots[rhythm].n > 0 ? profile.bots[rhythm].r : ((rhythm !== 'classical' && profile.siteRatings?.[rhythm]) || profile.bots[rhythm].r);
+  const untimed = config.timeControl === 'none';
+  const mine = botRatingOf(profile, config.timeControl).r;
   const suggested = suggestBot(mine - calibration.offset);
   const bot = findBot(config.bot);
   const [fen, setFen] = useState(config.startFen ?? '');
@@ -123,12 +132,22 @@ function SetupForm(props: {
   useEffect(() => {
     if (config.startFen || config.opening || config.blindfold) setMore(true);
   }, [config.startFen, config.opening, config.blindfold]);
-  const fenError = fen.trim() !== '' && !validateFen(fen.trim()).ok;
+  const fenError = fen.trim() === '' ? null : positionProblem(fen);
+  // Quem nunca jogou aqui vê o convite para a partida guiada.
+  const [first, setFirst] = useState(false);
+  useEffect(() => {
+    if ((profile.placedLevel ?? 0) > 0 || profile.siteRatings) return setFirst(false);
+    let alive = true;
+    void listGames().then((games) => alive && setFirst(!games.some((game) => game.source === 'bot')), () => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [profile.placedLevel, profile.siteRatings]);
 
   // Sem bot escolhido (primeira vez, ou partida antiga): começa pelo indicado para o jogador.
   useEffect(() => {
     // Quem está nas primeiras lições e nunca jogou aqui começa com a ajuda ligada.
-    const newcomer = profile.placedLevel === 0 && Object.values(profile.bots).every((item) => item.n === 0);
+    const newcomer = profile.placedLevel === 0 && !profile.untimed?.n && Object.values(profile.bots).every((item) => item.n === 0);
     if (!bot) onChange({ ...config, bot: suggested.id, assisted: newcomer || undefined });
   }, [bot]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -148,6 +167,14 @@ function SetupForm(props: {
       }}
     >
       <h1 className="panel__title">{t('setup.title')}</h1>
+      {first && !friend && (
+        <div className="recado">
+          <p>{t('guide.startHelp')}</p>
+          <button type="button" className="btn" onClick={onGuided}>
+            {t('guide.start')}
+          </button>
+        </div>
+      )}
 
       <fieldset className="field">
         <legend>{t('setup.opponent')}</legend>
@@ -261,7 +288,7 @@ function SetupForm(props: {
             </button>
           </div>
         )}
-        <p className="field__note">{t(config.timeControl === 'none' ? 'setup.timeNone' : 'setup.timeHelp')}</p>
+        <p className="field__note">{untimed ? t('setup.timeNone') : `${t('setup.timeHelp')} ${t('setup.clockRuns')}`}</p>
       </fieldset>
 
       <details className="field setup__mais" open={more} onToggle={(event) => setMore(event.currentTarget.open)}>
@@ -292,12 +319,12 @@ function SetupForm(props: {
                 const value = event.target.value;
                 setFen(value);
                 const clean = value.trim();
-                onChange({ ...config, startFen: clean !== '' && validateFen(clean).ok && clean !== DEFAULT_POSITION ? clean : undefined });
+                onChange({ ...config, startFen: clean !== '' && positionProblem(clean) === null && clean !== DEFAULT_POSITION ? clean : undefined });
               }}
             />
             {fenError && (
               <p className="notice notice--error" role="alert">
-                {t('setup.positionInvalid')}
+                {t(`setup.position.${fenError}`)}
               </p>
             )}
           </div>
@@ -315,22 +342,86 @@ function SetupForm(props: {
 
       {!friend && (
         <p className="field__note">
-          {unrated ?? t('setup.rated', { rhythm: t(`time.${rhythm}`), n: mine })}
+          {unrated ?? (untimed ? t('setup.ratedUntimed', { n: mine }) : t('setup.rated', { rhythm: t(`time.${rhythm}`), n: mine }))}
         </p>
       )}
 
       <div className="setup__start">
-        <button type="submit" className="btn btn--primary btn--large" disabled={(!friend && engineStatus !== 'ready') || fenError}>
+        <button type="submit" className="btn btn--primary btn--large" disabled={(!friend && engineStatus !== 'ready') || fenError !== null}>
           {t('setup.start')}
         </button>
       </div>
-      {!friend && engineStatus === 'loading' && <p className="field__note">{t('play.engineLoading')}</p>}
-      {!friend && engineStatus === 'error' && (
-        <p className="notice notice--error" role="alert">
-          {t('play.engineError')}
+      {!friend && engineStatus === 'loading' && <p className="field__note">{t('play.engineWait')}</p>}
+      {!friend && engineStatus === 'error' && <EngineFailed onRetry={onRetry} />}
+    </form>
+  );
+}
+
+/** No celular baixo o aviso nasce abaixo da dobra: rola só o que falta para ele e os botões aparecerem. */
+const reveal = (node: HTMLElement | null) => node?.scrollIntoView({ block: 'nearest' });
+
+function EngineFailed({ onRetry }: { onRetry: () => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="notice notice--error recado__erro" role="alert">
+      <p>{t('play.engineFailed')}</p>
+      <button type="button" className="btn" onClick={onRetry}>
+        {t('retry.again')}
+      </button>
+    </div>
+  );
+}
+
+/** Não coube no aparelho: dá para tentar de novo ou levar a partida em texto. */
+function Unsaved({ game, onRetry }: { game: SavedGame; onRetry: () => void }) {
+  const { t } = useI18n();
+  const [copied, setCopied] = useState<boolean | null>(null);
+  return (
+    <div className="notice notice--error recado__erro" role="alert">
+      <p>{t('play.unsaved')}</p>
+      <div className="actions">
+        <button type="button" className="btn" onClick={onRetry}>
+          {t('retry.again')}
+        </button>
+        <button type="button" className="btn" onClick={() => void navigator.clipboard.writeText(game.pgn).then(() => setCopied(true), () => setCopied(false))}>
+          {t(copied ? 'viewer.copied' : 'play.copyPgn')}
+        </button>
+      </div>
+      {copied === false && <p>{t('copy.failed')}</p>}
+    </div>
+  );
+}
+
+/** Fim da partida: o botão principal leva aos erros, que é onde se aprende. Só aparece o número depois da análise. */
+function ReviewLink({ id }: { id: string }) {
+  const { t, count } = useI18n();
+  const queue = useAnalysisQueue();
+  const [errors, setErrors] = useState<number | null>(null);
+  useEffect(() => {
+    let alive = true;
+    getGame(id).then(
+      (game) => {
+        const counts = game?.userColor && game.digest?.counts?.[game.userColor];
+        if (alive) setErrors(counts ? MOVE_CLASSES.reduce((sum, kind) => sum + (isError(kind) ? (counts[kind] ?? 0) : 0), 0) : null);
+      },
+      () => undefined,
+    );
+    return () => {
+      alive = false;
+    };
+  }, [id, queue.version]);
+  const working = errors === null && (queue.current?.gameId === id || queue.pending.includes(id));
+  return (
+    <>
+      <Link className="btn btn--primary" to={`/partidas/${id}`}>
+        {errors ? count('over.mistakes', errors) : t('over.review')}
+      </Link>
+      {(working || errors === 0) && (
+        <p className="field__note result__nota" role="status">
+          {t(working ? 'over.analyzing' : 'over.clean')}
         </p>
       )}
-    </form>
+    </>
   );
 }
 
@@ -347,7 +438,10 @@ export function Play() {
   const [confirming, setConfirming] = useState<'resign' | 'draw' | null>(null);
   /** revendo um lance anterior: quantos lances estão no tabuleiro (null: posição atual) */
   const [seen, setSeen] = useState<number | null>(null);
-  const [hint, setHint] = useState<{ ply: number; move: string; san: string } | null>(null);
+  /** a dica vem em duas etapas: primeiro qual peça olhar, depois o lance e o motivo */
+  const [hint, setHint] = useState<{ ply: number; from: string; to: string; san: string; piece: string; why: Say; open: boolean } | 'failed' | null>(null);
+  /** lance que entrega uma peça, esperando a pessoa confirmar */
+  const [careful, setCareful] = useState<{ ply: number; from: string; to: string; promotion?: string; fen: string; why: Say; at?: string } | null>(null);
   const [asking, setAsking] = useState<'hint' | 'draw' | null>(null);
   /** lance em que o bot recusou o empate */
   const [refused, setRefused] = useState<number | null>(null);
@@ -357,29 +451,43 @@ export function Play() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Vindo de outra tela com posição, abertura ou modo às cegas já escolhidos. Se há partida em andamento, a pessoa decide antes.
+  // Vindo de outra tela com posição, abertura ou modo às cegas já escolhidos, ou com a partida guiada pedida.
+  // Se há partida em andamento, a pessoa decide antes.
   const arrival = location.state as { fen?: string; opening?: string; blindfold?: boolean } | null;
-  const arriving = Boolean(arrival && ((arrival.fen && validateFen(arrival.fen).ok) || arrival.opening || arrival.blindfold));
+  const guided = new URLSearchParams(location.search).get('guiada') === '1';
+  const arriving = guided || Boolean(arrival && ((arrival.fen && positionProblem(arrival.fen) === null) || arrival.opening || arrival.blindfold));
   const dismissArrival = () => navigate('/jogar', { replace: true, state: null });
+  const guidedNow = state.phase === 'playing' && Boolean(state.config.guided);
   // Partida encerrada para dar lugar à nova: espera ela ser guardada e o rating acertado.
-  const settling = state.phase === 'over' && !state.savedId && state.moves.length > 0;
+  const settling = state.phase === 'over' && !state.savedId && state.moves.length > 0 && !game.unsaved;
+  const mine = game.owner === 'me';
   useEffect(() => {
-    if (!arriving || !arrival || state.phase === 'playing' || settling) return;
+    if (!arriving || !mine) return;
+    if (guided && guidedNow) {
+      dismissArrival(); // voltou pelo atalho: a partida guiada continua de onde estava
+      return;
+    }
+    if (state.phase === 'playing' || settling) return;
+    if (guided) {
+      startGame(GUIDED_GAME);
+      dismissArrival();
+      return;
+    }
     let alive = true;
     void (async () => {
-      const plan = arrival.opening ? (await loadOpeningPlans()).flatMap((group) => group.plans).find((item) => item.id === arrival.opening) : undefined;
+      const plan = arrival?.opening ? (await loadOpeningPlans()).flatMap((group) => group.plans).find((item) => item.id === arrival.opening) : undefined;
       if (!alive) return;
-      const base: GameConfig = { ...state.config, opponent: 'bot', startFen: undefined, opening: undefined, blindfold: undefined };
+      const base: GameConfig = { ...state.config, guided: undefined, opponent: 'bot', startFen: undefined, opening: undefined, blindfold: undefined };
       game.backToSetup();
-      if (arrival.fen) game.configure({ ...base, startFen: arrival.fen });
+      if (arrival?.fen) game.configure({ ...base, startFen: arrival.fen });
       else if (plan) game.configure({ ...base, opening: plan, color: other(plan.side) });
-      else if (arrival.blindfold) game.configure({ ...base, blindfold: true });
+      else if (arrival?.blindfold) game.configure({ ...base, blindfold: true });
       dismissArrival();
     })();
     return () => {
       alive = false;
     };
-  }, [location.key, state.phase, settling]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [location.key, location.search, state.phase, settling, mine]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const playing = state.phase === 'playing';
   const blind = playing && isBlindfold(state);
@@ -390,7 +498,7 @@ export function Play() {
     return () => window.clearTimeout(timer);
   }, [peeking]);
   const friend = againstFriend(state);
-  const userTurn = isUserTurn(state);
+  const userTurn = isUserTurn(state) && mine;
   const rotating = friend && !state.config.fixedBoard;
   // Antes de começar, o tabuleiro já aparece do lado escolhido. Contra amigo, ele vira para quem está na vez, se a pessoa quiser.
   const userSide: Side = friend
@@ -414,7 +522,12 @@ export function Play() {
 
   // Rever lances: só olha, a partida continua. Um lance novo volta para a posição atual.
   const ply = state.moves.length;
-  useEffect(() => setSeen(null), [ply, state.phase]);
+  useEffect(() => {
+    setSeen(null);
+    // O tempo acabou ou a posição mudou: a escolha que estava aberta não vale mais.
+    setPromotion(null);
+    setCareful(null);
+  }, [ply, state.phase]);
   const viewing = seen !== null && seen < ply && !blind;
   const shown = useMemo(() => (viewing ? replay(state.moves.slice(0, seen!), state.config.startFen) : chess), [viewing, seen, chess]); // eslint-disable-line react-hooks/exhaustive-deps
   const shownMove = shown.history({ verbose: true }).at(-1);
@@ -435,21 +548,34 @@ export function Play() {
 
   const material = useMemo(() => materialOf(shown), [shown]);
   const assisted = playing && !friend && !blind && Boolean(state.config.assisted);
-  const danger = useMemo(() => (assisted && userTurn ? hangingPiece(chess, state.userColor) : null), [assisted, userTurn, chess, state.userColor]);
-  const hinted = assisted && hint?.ply === ply ? hint : null;
-  const shapes = useMemo<BoardShape[]>(
-    () => (viewing ? [] : [...(danger ? [{ at: danger.square, brush: 'red' as const }] : []), ...(hinted ? [{ at: hinted.move, brush: 'green' as const }] : [])]),
-    [viewing, danger, hinted],
-  );
+  const watch = assisted && userTurn && !viewing && !careful;
+  const danger = useMemo(() => (assisted && userTurn ? dangerOf(chess, state.userColor) : null), [assisted, userTurn, chess, state.userColor]);
+  const hinted = assisted && hint !== 'failed' && hint?.ply === ply ? hint : null;
+  const tip = useMemo(() => {
+    const found = state.config.guided && userTurn ? tipFor(chess, state.userColor, state.closedTips) : null;
+    // Peça em perigo passa na frente de quase tudo.
+    return danger && found && found.id !== 'mate' && found.id !== 'check' ? null : found;
+  }, [state.config.guided, userTurn, chess, state.userColor, state.closedTips, danger]);
+  const shapes = useMemo<BoardShape[]>(() => {
+    if (careful) return careful.at ? [{ at: careful.at, brush: 'red' }] : [];
+    if (!watch) return [];
+    return [
+      ...(danger ? [{ at: danger.from + danger.square, brush: 'red' as const }] : []),
+      ...(hinted ? [{ at: hinted.open ? hinted.from + hinted.to : hinted.from, brush: 'green' as const }] : tip?.at ? [{ at: tip.at, brush: 'green' as const }] : []),
+    ];
+  }, [careful, watch, danger, hinted, tip]);
   const askHint = async () => {
+    if (hinted) return setHint({ ...hinted, open: true });
     setAsking('hint');
     try {
       const line = await game.consult();
       if (!line) return;
-      const best = replay(state.moves, state.config.startFen).move({ from: line.move.slice(0, 2), to: line.move.slice(2, 4), promotion: line.move[4] });
-      setHint({ ply, move: line.move.slice(0, 4), san: best.san });
+      const now = replay(state.moves, state.config.startFen);
+      const why = whyMove(now, line.move, line.mate);
+      const best = now.move(uciToMove(line.move));
+      setHint({ ply, from: best.from, to: best.to, san: best.san, piece: best.piece, why, open: false });
     } catch {
-      // sem motor não há dica; a partida segue
+      setHint('failed');
     } finally {
       setAsking(null);
     }
@@ -466,25 +592,45 @@ export function Play() {
   };
 
   const { move } = game;
+  /** Com ajuda, um lance que entrega uma peça (ou deixa levar mate) pede confirmação antes de valer. */
+  const tryMove = useCallback(
+    (from: string, to: string, promotion?: string) => {
+      const input = { from, to, promotion };
+      const mated = assisted && allowsMate(chess, input);
+      const given = assisted && !mated ? givesAway(chess, input) : null;
+      if (!mated && !given) return move(from, to, promotion);
+      const after = replay(state.moves, state.config.startFen);
+      const made = i18n.san(after.move(input).san);
+      const why: Say = given
+        ? { key: 'careful.piece', data: { move: made, by: `the:${given.by}`, from: given.from, piece: `your:${given.type}`, square: given.square } }
+        : { key: 'careful.mate', data: { move: made } };
+      setCareful({ ply, from, to, promotion, fen: after.fen(), why, at: given ? given.from + given.square : undefined });
+    },
+    [assisted, chess, move, state.moves, state.config.startFen, i18n, ply],
+  );
   const onBoardMove = useCallback(
     (from: string, to: string) => {
       if (isPromotion(chess, from, to)) setPromotion({ from, to });
-      else move(from, to);
+      else tryMove(from, to);
     },
-    [chess, move],
+    [chess, tryMove],
   );
+  const takeBack = () => {
+    setCareful(null);
+    setSyncKey((key) => key + 1);
+  };
 
   const cancelPromotion = useCallback(() => {
     setPromotion(null);
     setSyncKey((key) => key + 1); // devolve o peão para a casa de origem
   }, []);
 
-  const startGame = () => {
+  const startGame = (config?: GameConfig) => {
     setFlipped(false);
     setConfirming(null);
     setRefused(null);
     setHint(null);
-    game.start();
+    game.start(config);
   };
 
   const playerName = (side: Side) => {
@@ -526,6 +672,8 @@ export function Play() {
   const outcome = state.outcome ? outcomeText(i18n, state.outcome, friend ? undefined : state.userColor) : null;
   const rating = state.rating;
   const canUndo = undoPlies(state) > 0;
+  const elsewhere = playing && game.owner === 'other';
+  const waitingBot = playing && !friend && !userTurn && mine;
 
   return (
     <div className={`play play--jogo${state.phase === 'setup' ? ' play--setup' : ''}`}>
@@ -533,13 +681,13 @@ export function Play() {
         {strip(top)}
         <div className="play__board">
           <Board
-            fen={shown.fen()}
+            fen={careful?.fen ?? shown.fen()}
             orientation={bottom}
-            turn={shown.turn()}
-            movable={playing && !viewing ? (friend ? (chess.turn() as Side) : state.userColor) : undefined}
+            turn={careful ? other(state.userColor) : shown.turn()}
+            movable={playing && mine && !viewing && !careful ? (friend ? (chess.turn() as Side) : state.userColor) : undefined}
             dests={dests}
-            lastMove={viewing ? (shownMove ? [shownMove.from, shownMove.to] : undefined) : lastMove}
-            check={shown.inCheck()}
+            lastMove={careful ? [careful.from, careful.to] : viewing ? (shownMove ? [shownMove.from, shownMove.to] : undefined) : lastMove}
+            check={!careful && shown.inCheck()}
             mate={shown.isCheckmate()}
             shapes={shapes}
             coordinates={settings.coordinates}
@@ -554,7 +702,7 @@ export function Play() {
               onCancel={cancelPromotion}
               onPick={(piece) => {
                 setPromotion(null);
-                move(promotion.from, promotion.to, piece);
+                tryMove(promotion.from, promotion.to, piece);
               }}
             />
           )}
@@ -564,10 +712,21 @@ export function Play() {
 
       <aside className="panel">
         {state.phase === 'setup' ? (
-          <SetupForm key={location.key} config={state.config} engineStatus={engineStatus} onChange={game.configure} onStart={startGame} />
+          <SetupForm key={location.key} config={state.config} engineStatus={engineStatus} onChange={game.configure} onStart={() => startGame()} onGuided={() => startGame(GUIDED_GAME)} onRetry={game.retryEngine} />
         ) : (
           <>
-            {playing && arriving && (
+            {elsewhere && (
+              <div className="recado" role="alert">
+                <p>
+                  <strong>{t('play.elsewhere')}</strong> {t('play.elsewhereHelp')}
+                </p>
+                <button type="button" className="btn btn--primary" onClick={game.takeOver}>
+                  {t('play.takeOver')}
+                </button>
+              </div>
+            )}
+
+            {playing && arriving && mine && !(guided && guidedNow) && (
               <div className="callout" role="alert">
                 <p>{t('play.arrival')}</p>
                 <button type="button" className="btn btn--primary" onClick={dismissArrival}>
@@ -579,13 +738,59 @@ export function Play() {
               </div>
             )}
 
+            {careful && (
+              <div className="recado recado--cuidado" role="alert" ref={reveal}>
+                <p>
+                  <strong>{t('careful.title')}</strong> {sayText(i18n, careful.why)}
+                </p>
+                <div className="actions">
+                  <button type="button" className="btn btn--primary" onClick={takeBack}>
+                    {t('careful.back')}
+                  </button>
+                  <button type="button" className="btn" onClick={() => move(careful.from, careful.to, careful.promotion)}>
+                    {t('careful.go')}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {watch && (tip || danger || hinted || hint === 'failed') && (
+              <div className={`recado${danger && !hinted ? ' recado--cuidado' : ''}`} role="status">
+                {hinted ? (
+                  <p>
+                    {hinted.open
+                      ? t('hint.move', { move: i18n.san(hinted.san), why: sayText(i18n, hinted.why) })
+                      : sayText(i18n, { key: 'hint.look', data: { piece: `your:${hinted.piece}`, square: hinted.from } })}
+                  </p>
+                ) : danger && !tip ? (
+                  <p>
+                    {sayText(i18n, danger.warn)} {sayText(i18n, danger.advice)}
+                  </p>
+                ) : tip ? (
+                  <p>{t(`guide.${tip.id}`)}</p>
+                ) : (
+                  <p>{t('hint.failed')}</p>
+                )}
+                {tip && !hinted && (
+                  <div className="recado__botoes">
+                    <button type="button" className="btn" onClick={() => game.closeTip(tip.id)}>
+                      {t('guide.close')}
+                    </button>
+                    <button type="button" className="linkbtn" onClick={() => game.closeTip('all')}>
+                      {t('guide.off')}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
             {outcome && (
               <div className="result" role="status">
                 <h1 className="result__headline">{outcome.headline}</h1>
                 <p className="result__reason">{outcome.reason}</p>
                 {rating && (
                   <p className="result__rating">
-                    {t('play.ratingChange', { rhythm: t(`time.${rating.rhythm}`), before: rating.before, after: rating.after })}{' '}
+                    {rating.rhythm === 'none' ? t('play.ratingUntimed', { before: rating.before, after: rating.after }) : t('play.ratingChange', { rhythm: t(`time.${rating.rhythm}`), before: rating.before, after: rating.after })}{' '}
                     <strong className={`delta delta--${rating.after >= rating.before ? 'up' : 'down'}`}>
                       {rating.after >= rating.before ? '+' : '−'}
                       {Math.abs(rating.after - rating.before)}
@@ -593,16 +798,13 @@ export function Play() {
                   </p>
                 )}
                 {isBlindfold(state) && state.moves.length > 0 && <p className="field__note">{state.peeks ? `${i18n.count('blind.peeks', state.peeks)}.` : t('blind.noPeeks')}</p>}
-                {!rating && !friend && state.savedId && <p className="field__note">{t('play.unrated')}</p>}
+                {state.config.guided ? <p>{t('guide.over')}</p> : !rating && !friend && state.savedId && <p className="field__note">{t('play.unrated')}</p>}
+                {game.unsaved && <Unsaved game={game.unsaved} onRetry={game.retrySave} />}
                 <div className="result__actions">
-                  <button type="button" className="btn btn--primary" onClick={startGame}>
+                  {state.savedId && <ReviewLink id={state.savedId} />}
+                  <button type="button" className={`btn${state.savedId ? '' : ' btn--primary'}`} onClick={() => startGame()} disabled={!mine || settling}>
                     {t('play.again')}
                   </button>
-                  {state.savedId && (
-                    <Link className="btn" to={`/partidas/${state.savedId}`}>
-                      {t('play.review')}
-                    </Link>
-                  )}
                   <button type="button" className="btn btn--quiet" onClick={game.backToSetup}>
                     {t('play.change')}
                   </button>
@@ -637,20 +839,11 @@ export function Play() {
               </button>
             )}
 
-            {assisted && userTurn && (danger || hinted) && (
-              <div role="status">
-                {danger && <p className="field__note">{t('play.danger', { piece: t(`piece.${danger.type as 'q'}`), square: danger.square })}</p>}
-                {hinted && <p className="field__note">{t('play.hintMove', { move: i18n.san(hinted.san) })}</p>}
-              </div>
-            )}
-
-            {engineStatus === 'error' && (
-              <p className="notice notice--error" role="alert">
-                {t('play.engineError')}
-              </p>
-            )}
+            {waitingBot && engineStatus === 'loading' && <p className="field__note">{t('play.engineWait')}</p>}
+            {!friend && engineStatus === 'error' && playing && <EngineFailed onRetry={game.retryEngine} />}
 
             {playing &&
+              mine &&
               (confirming ? (
                 <div className="actions actions--confirm">
                   <p>{t(confirming === 'draw' ? 'play.drawQuestion' : 'play.resignQuestion')}</p>
@@ -672,12 +865,12 @@ export function Play() {
               ) : (
                 <div className="actions">
                   {assisted && (
-                    <button type="button" className="btn" onClick={() => void askHint()} disabled={!userTurn || viewing || asking !== null}>
-                      {t(asking === 'hint' ? 'play.hintWait' : 'play.hint')}
+                    <button type="button" className="btn" onClick={() => void askHint()} disabled={!watch || asking !== null || hinted?.open}>
+                      {t(asking === 'hint' ? 'play.hintWait' : hinted && !hinted.open ? 'hint.show' : 'play.hint')}
                     </button>
                   )}
                   {state.clock === null && (
-                    <button type="button" className="btn" onClick={game.undo} disabled={!canUndo || viewing}>
+                    <button type="button" className="btn" onClick={game.undo} disabled={!canUndo || viewing || careful !== null}>
                       {t('play.undo')}
                     </button>
                   )}

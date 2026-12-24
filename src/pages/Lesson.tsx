@@ -1,60 +1,116 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { CoursePath } from '../components/CoursePath';
 import { EnterZone } from '../components/EnterZone';
+import { LoadFailed, Loading } from '../components/Loading';
 import { Mesa } from '../components/Mesa';
+import { MiniBoard } from '../components/MiniBoard';
+import { usePageTitle } from '../components/title';
 import { findLesson, nextLesson } from '../learn/catalog';
-import { lessonScene } from '../learn/firstBoard';
+import { facing, sceneOf, testOf } from '../learn/firstBoard';
 import { parked, unpark } from '../learn/parked';
-import { dueReviews, markStudied, PASS, recordTest, useLearnState, type TestOutcome } from '../learn/progress';
+import { dueReviews, markStudied, needed, recordTest, useLearnState, type LearnState, type TestOutcome } from '../learn/progress';
 import { StepRunner } from '../learn/StepRunner';
+import type { Lesson, TestStep } from '../learn/types';
+import { useLesson } from '../learn/useLesson';
 import { useI18n } from '../i18n';
 import { logActivity } from '../progress/day';
+import { upNext } from '../progress/plan';
 import { playSound } from '../sound';
 import { useProfile } from '../storage/profile';
 import { useSettings } from '../storage/settings';
 
 type Stage = 'intro' | 'steps' | 'ready' | 'test' | 'result';
 
-/** Uma lição: a aula passo a passo, depois a prova. Com ?modo=prova vai direto à prova (testar e pular, ou revisão). */
+/** Ao mudar de etapa sem mudar de tela, o foco vai para o título novo. */
+const takeFocus = (title: HTMLElement | null) => title?.focus({ preventScroll: true });
+
+/** A lição que ensina a primeira partida inteira: dali a pessoa vai jogar uma, com ajuda. */
+const FIRST_GAME_LESSON = 'n0-25-primeira-partida-completa';
+
+/** A resposta de uma pergunta, em texto, para rever no resultado. */
+function Answer({ step }: { step: TestStep }) {
+  const { t, tx, san } = useI18n();
+  const answer =
+    step.type === 'choice'
+      ? tx(step.options[step.answer])
+      : step.type === 'squares'
+        ? step.answer.join(', ')
+        : step.type === 'move'
+          ? san(step.solutions[0])
+          : step.moves.map((move) => san(move.split('|')[0])).join(' ');
+  return (
+    <li className="erradas__item">
+      {step.fen && <MiniBoard fen={step.fen} orientation={facing(step)} />}
+      <div>
+        <p>{tx(step.text)}</p>
+        <p>
+          <strong>{t('learn.answerIs', { answer })}</strong>
+        </p>
+        {step.explain && <p>{tx(step.explain)}</p>}
+      </div>
+    </li>
+  );
+}
+
+/** Baixa a lição pedida no endereço e a entrega pronta para a tela. */
 export default function LessonPage() {
   const { lessonId = '' } = useParams();
   const [params] = useSearchParams();
-  const navigate = useNavigate();
-  const { t, tx, count } = useI18n();
-  const lesson = findLesson(lessonId);
+  const { t, tx } = useI18n();
+  const info = findLesson(lessonId);
+  const { lesson, failed, retry } = useLesson(info?.id);
   const learn = useLearnState();
   const direct = params.get('modo') === 'prova';
-  const start = Boolean((useLocation().state as { start?: boolean } | null)?.start);
-  const opening: Stage = direct ? 'test' : start ? 'steps' : 'intro';
-  const profile = useProfile();
-  const { settings } = useSettings();
-  const [stage, setStage] = useState<Stage>(opening);
-  const [round, setRound] = useState(0);
-  const [outcome, setOutcome] = useState<(TestOutcome & { right: number; missed: number[] }) | null>(null);
+  usePageTitle(info ? tx(info.title) : t('learn.back'));
 
-  useEffect(() => {
-    setStage(opening);
-    setOutcome(null);
-  }, [lessonId, opening]);
-
-  if (!lesson) {
+  if (!info) {
     return (
       <div className="page">
-        <p className="empty">{t('learn.notFound')}</p>
+        <h1 className="page__title">{t('learn.notFound')}</h1>
         <Link className="btn" to="/aprender">
           {t('learn.back')}
         </Link>
       </div>
     );
   }
+  if (failed) return <LoadFailed onRetry={retry} />;
+  if (!lesson || !learn.loaded) return <Loading />;
+  // a chave faz cada lição começar do zero, sem sobras da anterior
+  return <LessonView key={`${lesson.id}:${direct}`} lesson={lesson} learn={learn} direct={direct} />;
+}
+
+/** Uma lição: a aula passo a passo, depois a prova. Com ?modo=prova vai direto à prova (testar e pular, ou revisão). */
+function LessonView({ lesson, learn, direct }: { lesson: Lesson; learn: LearnState; direct: boolean }) {
+  const navigate = useNavigate();
+  const { t, tx, count } = useI18n();
+  const start = Boolean((useLocation().state as { start?: boolean } | null)?.start);
+  const profile = useProfile();
+  const { settings } = useSettings();
+  const [stage, setStage] = useState<Stage>(() => {
+    if (direct) return 'test';
+    if (!start) return 'intro';
+    // Já viu a aula até o fim e não a deixou no meio: falta só a prova.
+    const seen = learn.lessons.get(lesson.id);
+    return seen?.studied && !seen.done && !parked(`aula:${lesson.id}`, lesson.steps.length) ? 'ready' : 'steps';
+  });
+  const [round, setRound] = useState(0);
+  const [outcome, setOutcome] = useState<(TestOutcome & { right: number; missed: TestStep[] }) | null>(null);
+  // A prova é sorteada uma vez por tentativa; gravar o resultado não pode trocá-la no meio.
+  const [test, setTest] = useState(() => testOf(lesson, learn.lessons.get(lesson.id)));
 
   const progress = learn.lessons.get(lesson.id);
   const isReview = direct && Boolean(progress?.done);
   const exit = () => navigate('/aprender');
-  const following = nextLesson(lesson);
+  // Quem já sabe as regras segue a ordem dele no nível 0; os outros, a ordem do curso.
+  const following = profile.knowsRules && lesson.level === 0 ? upNext(profile, { ...learn, lessons: new Map(learn.lessons).set(lesson.id, { done: true, best: 1, attempts: 1 }) }) : nextLesson(lesson);
   const pausedStudy = parked(`aula:${lesson.id}`, lesson.steps.length);
   const pausedTest = parked(`prova:${lesson.id}`, lesson.test.length);
+  const again = (next: 'steps' | 'test') => {
+    setTest(testOf(lesson, progress));
+    setRound((n) => n + 1);
+    setStage(next);
+  };
 
   if (stage === 'steps') {
     return (
@@ -79,7 +135,8 @@ export default function LessonPage() {
       <StepRunner
         key={`prova-${round}`}
         saveAs={`prova:${lesson.id}`}
-        steps={lesson.test}
+        steps={test.steps}
+        seed={test.seed}
         mode="test"
         title={tx(lesson.title)}
         label={t(isReview ? 'learn.reviewLabel' : 'learn.testLabel')}
@@ -88,7 +145,7 @@ export default function LessonPage() {
         onFinish={async (results) => {
           const result = await recordTest(lesson.id, results);
           if (result.counts) void logActivity(result.counts);
-          setOutcome({ ...result, right: results.filter(Boolean).length, missed: results.flatMap((ok, i) => (ok ? [] : [i])) });
+          setOutcome({ ...result, right: results.filter(Boolean).length, missed: test.steps.filter((_, i) => !results[i]) });
           if (result.passed && settings.sound) playSound('end');
           setStage('result');
         }}
@@ -99,7 +156,8 @@ export default function LessonPage() {
   const passed = stage === 'result' && outcome?.passed;
   // Terminou uma revisão e há outra esperando: ela vem antes de lição nova.
   const nextReview = outcome?.counts === 'reviews' ? dueReviews(learn).find((id) => id !== lesson.id && findLesson(id)) : undefined;
-  const scene = lessonScene(lesson, stage === 'ready' ? 'test' : 'steps');
+  const firstGame = lesson.id === FIRST_GAME_LESSON && !nextReview;
+  const scene = stage === 'ready' ? sceneOf(test.steps, `prova:${lesson.id}`) : sceneOf(lesson.steps, `aula:${lesson.id}`);
   return (
     <div className="cena cena--licao">
       {/* a chave muda com a etapa: cada uma entra como tela nova */}
@@ -135,13 +193,15 @@ export default function LessonPage() {
 
         {stage === 'ready' && (
           <>
-            <h1 className="cena__titulo">{t('learn.ready')}</h1>
-            <p className="cena__lede">{t('learn.readyForTest', { n: lesson.test.length, pass: Math.round(PASS * 100) })}</p>
+            <h1 ref={takeFocus} tabIndex={-1} className="cena__titulo">
+              {t('learn.ready')}
+            </h1>
+            <p className="cena__lede">{t('learn.readyForTest', { n: lesson.test.length, need: needed(lesson.test.length) })}</p>
             <div className="cena__acoes">
               <button type="button" className="btn btn--primary btn--large" onClick={() => setStage('test')}>
                 {t('learn.startTest')}
               </button>
-              <button type="button" className="btn" onClick={() => (setRound((n) => n + 1), setStage('steps'))}>
+              <button type="button" className="btn" onClick={() => again('steps')}>
                 {t('learn.again')}
               </button>
             </div>
@@ -150,17 +210,19 @@ export default function LessonPage() {
 
         {stage === 'result' && outcome && (
           <>
-            <h1 className="cena__titulo">{t(outcome.passed ? 'learn.passed' : outcome.score >= 0.6 ? 'learn.almost' : 'learn.notYet')}</h1>
+            <h1 ref={takeFocus} tabIndex={-1} className="cena__titulo">
+              {t(outcome.passed ? 'learn.passed' : outcome.right === needed(lesson.test.length) - 1 ? 'learn.almost' : 'learn.notYet')}
+            </h1>
             <p className="cena__lede">
               {t('learn.scoreLine', { right: outcome.right, total: lesson.test.length })}{' '}
-              {outcome.passed ? count('learn.reviewIn', outcome.days) : t('learn.failed', { pass: Math.round(PASS * 100) })}
+              {outcome.passed ? count('learn.reviewIn', outcome.days) : t('learn.failed', { need: needed(lesson.test.length) })}
             </p>
             {outcome.missed.length > 0 && (
-              <details className="cena__nota">
+              <details className="cena__nota erradas">
                 <summary>{t('learn.missed')}</summary>
                 <ul>
-                  {outcome.missed.map((i) => (
-                    <li key={i}>{tx(lesson.test[i].text)}</li>
+                  {outcome.missed.map((step, i) => (
+                    <Answer key={i} step={step} />
                   ))}
                 </ul>
               </details>
@@ -171,17 +233,22 @@ export default function LessonPage() {
                   {t('learn.nextReview', { title: tx(findLesson(nextReview)!.title) })}
                 </Link>
               )}
+              {outcome.passed && firstGame && (
+                <Link className="btn btn--primary btn--large" to="/jogar?guiada=1">
+                  {t('learn.firstGame')}
+                </Link>
+              )}
               {outcome.passed && following && !nextReview && (
-                <Link className="btn btn--primary btn--large" to={`/aprender/${following.id}`}>
+                <Link className={`btn${firstGame ? '' : ' btn--primary btn--large'}`} to={`/aprender/${following.id}`}>
                   {t('learn.next', { title: tx(following.title) })}
                 </Link>
               )}
               {!outcome.passed && (
-                <button type="button" className="btn btn--primary btn--large" onClick={() => (setRound((n) => n + 1), setStage('steps'))}>
+                <button type="button" className="btn btn--primary btn--large" onClick={() => again('steps')}>
                   {t('learn.studyAgain')}
                 </button>
               )}
-              <button type="button" className="btn" onClick={() => (setRound((n) => n + 1), setStage('test'))}>
+              <button type="button" className="btn" onClick={() => again('test')}>
                 {t('learn.retest')}
               </button>
               <Link className="btn" to="/aprender">

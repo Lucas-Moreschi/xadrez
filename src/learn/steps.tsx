@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Chess } from 'chess.js';
+import { Chess, type PieceSymbol } from 'chess.js';
 import { Board, type BoardShape, type MoveVerdict } from '../components/Board';
 import { EnterZone } from '../components/EnterZone';
 import { MoveBar } from '../components/MoveBar';
@@ -7,15 +7,16 @@ import { PromotionPicker } from '../components/PromotionPicker';
 import type { Side } from '../chess/clock';
 import { destsOf, isPromotion } from '../chess/game';
 import { getEngine } from '../engine/uci';
-import { useI18n, type Text } from '../i18n';
+import { useI18n, type I18n, type Text } from '../i18n';
 import { playMove, playSound } from '../sound';
 import { useSettings } from '../storage/settings';
 import { useVerdictText } from '../components/TablebasePanel';
 import { PuzzleBoard, type PuzzleStatus } from '../train/PuzzleBoard';
 import { pickPuzzles, type Puzzle } from '../train/puzzles';
-import { CONVERTED, HELD, isCostly, winOf, winOfLine } from '../train/judge';
+import { CONVERTED, HELD, winOf, winOfLine } from '../train/judge';
 import { probe, useVerdicts } from '../train/tablebase';
 import { collectFen, collectMoves } from './collect';
+import { ruined, undoLast } from './spoil';
 import type { ChoiceStep, CollectStep, ExplainStep, LineStep, MoveStep, PlayStep, PuzzlesStep, SquaresStep, Step } from './types';
 
 export type Mode = 'learn' | 'test';
@@ -27,19 +28,37 @@ interface ViewProps<S> {
   onDone: (correct: boolean) => void;
 }
 
-/** Cabeçalho comum (voltar, título, progresso), fornecido por quem conduz os passos. */
-export const StepChrome = createContext<ReactNode>(null);
+/** O que é comum a todos os passos, fornecido por quem os conduz. */
+export const StepChrome = createContext<{
+  /** cabeçalho: voltar, título, progresso */
+  head: ReactNode;
+  /** "Passo 3 de 9", para o leitor de tela */
+  place: string;
+  /** o tabuleiro virou em relação ao passo anterior: quem está embaixo agora */
+  turned?: Side;
+  /** oferece "Não sei" */
+  canPass: boolean;
+}>({ head: null, place: '', canPass: false });
 
-function Frame({ board, bar, children }: { board: ReactNode; bar?: ReactNode; children: ReactNode }) {
-  const chrome = useContext(StepChrome);
+/** `task`: o enunciado. O foco vai para ele a cada passo, para o teclado e o leitor de tela seguirem dali. `barTask`: no celular a barra o repete. */
+function Frame({ board, bar, task, barTask = false, children }: { board: ReactNode; bar?: ReactNode; task: ReactNode; barTask?: boolean; children?: ReactNode }) {
+  const { t } = useI18n();
+  const { head, place, turned } = useContext(StepChrome);
+  const text = useRef<HTMLParagraphElement>(null);
+  useEffect(() => text.current?.focus({ preventScroll: true }), []);
   return (
     <div className="play lesson">
       <section className="play__stage">
         <div className="play__board">{board}</div>
+        {turned && <p className="lesson__virou">{t(`learn.turned.${turned}`)}</p>}
         {bar}
       </section>
       <aside className="panel lesson__panel">
-        {chrome}
+        {head}
+        <p ref={text} tabIndex={-1} className={`lesson__text${barTask ? ' lesson__text--task' : ''}`}>
+          <span className="visually-hidden">{place}. </span>
+          {task}
+        </p>
         {children}
       </aside>
     </div>
@@ -47,12 +66,22 @@ function Frame({ board, bar, children }: { board: ReactNode; bar?: ReactNode; ch
 }
 
 function Feedback({ kind, children }: { kind: 'right' | 'wrong' | 'info'; children: ReactNode }) {
+  return <p className={`feedback feedback--${kind}`}>{children}</p>;
+}
+
+/** "Não sei": conta como erro e segue, para ninguém precisar chutar no nivelamento. */
+function DontKnow({ onDone }: { onDone: (correct: boolean) => void }) {
+  const { t } = useI18n();
+  if (!useContext(StepChrome).canPass) return null;
   return (
-    <p className={`feedback feedback--${kind}`} role="status">
-      {children}
-    </p>
+    <button type="button" className="btn" onClick={() => onDone(false)}>
+      {t('learn.dontKnow')}
+    </button>
   );
 }
+
+/** A dica quando a lição não traz uma: que peça mover. */
+const pieceHint = (move: { from: string; piece: PieceSymbol } | undefined, t: I18n['t']) => (move ? { square: move.from, text: t(`learn.look.${move.piece}`, { square: move.from }) } : null);
 
 const shapesOf = (step: { arrows?: string[]; squares?: string[] }): BoardShape[] => [
   ...(step.arrows ?? []).map((at) => ({ at, brush: 'green' as const })),
@@ -79,8 +108,8 @@ export function ExplainView({ step, onDone }: ViewProps<ExplainStep>) {
           shapes={shapes}
         />
       }
+      task={tx(step.text)}
     >
-      <p className="lesson__text">{tx(step.text)}</p>
       <EnterZone className="actions">
         <button type="button" className="btn btn--primary btn--large" onClick={() => onDone(true)}>
           {t('learn.continue')}
@@ -112,7 +141,8 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
   const [state, setState] = useState<'idle' | 'wrong' | 'right' | 'failed'>('idle');
   const [message, setMessage] = useState<string | null>(null);
   const [mistakes, setMistakes] = useState(0);
-  const [showHint, setShowHint] = useState(false);
+  /** em que ponto da linha a dica foi pedida */
+  const [hintAt, setHintAt] = useState<number | null>(null);
   const [showAnswer, setShowAnswer] = useState(false);
   const [syncKey, setSyncKey] = useState(0);
   const [promotion, setPromotion] = useState<{ from: string; to: string } | null>(null);
@@ -145,12 +175,19 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
     return () => window.clearTimeout(timer);
   }, [played, finished, moves, sound]);
 
+  const expected = useMemo(
+    () => (finished || played.length % 2 === 1 ? undefined : chess.moves({ verbose: true }).find((m) => m.san === moves[played.length][0])),
+    [finished, played, moves, chess],
+  );
+  // A dica escrita vale para a linha inteira. Sem ela, a dica é que peça mover, e vale só para este lance.
+  const asked = hintAt !== null && (hint !== undefined || hintAt === played.length);
+  const auto = asked && !hint ? pieceHint(expected, t) : null;
+  const tip = asked ? (hint ? tx(hint) : (auto?.text ?? null)) : null;
+
   const answerShape = useMemo<BoardShape[]>(() => {
-    if (!(showAnswer || state === 'failed') || finished || played.length % 2 === 1) return [];
-    const expected = moves[played.length][0];
-    const move = chess.moves({ verbose: true }).find((m) => m.san === expected);
-    return move ? [{ at: move.from + move.to, brush: 'green' }] : [];
-  }, [showAnswer, state, finished, played, moves, chess]);
+    if ((showAnswer || state === 'failed') && expected) return [{ at: expected.from + expected.to, brush: 'green' }];
+    return auto ? [{ at: auto.square, brush: 'yellow' }] : [];
+  }, [showAnswer, state, expected, auto?.square]);
 
   const tryMove = (from: string, to: string, promo?: string) => {
     const test = new Chess(chess.fen());
@@ -178,9 +215,8 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
     setState(next.length >= moves.length ? 'right' : 'idle');
   };
 
-  const shapes = played.length === 0 && state === 'idle' ? shapesOf(shown) : answerShape;
+  const shapes = played.length === 0 && state === 'idle' && !auto && !showAnswer ? shapesOf(shown) : answerShape;
   const dests = useMemo(() => destsOf(chess), [chess]);
-  const expectedSan = !finished && played.length % 2 === 0 ? moves[played.length][0] : null;
 
   return (
     <Frame
@@ -222,8 +258,8 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
         <MoveBar
           task={state === 'right' || state === 'failed' ? undefined : tx(text)}
           side={side}
-          kind={state === 'right' ? 'right' : state === 'wrong' || state === 'failed' ? 'wrong' : showHint && hint ? 'info' : played.length > 0 ? 'right' : undefined}
-          title={showHint && hint && state === 'idle' ? t('learn.hint') : undefined}
+          kind={state === 'right' ? 'right' : state === 'wrong' || state === 'failed' ? 'wrong' : tip ? 'info' : played.length > 0 ? 'right' : undefined}
+          title={tip && state === 'idle' ? t('learn.hint') : undefined}
           actions={
             <>
               {(state === 'right' || state === 'failed') && (
@@ -231,8 +267,9 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
                   {t('learn.continue')}
                 </button>
               )}
-              {mode === 'learn' && state !== 'right' && hint && !showHint && (
-                <button type="button" className="btn" onClick={() => (setShowHint(true), (clean.current = false))}>
+              {state === 'idle' && <DontKnow onDone={onDone} />}
+              {mode === 'learn' && state !== 'right' && expected && !tip && (
+                <button type="button" className="btn" onClick={() => (setHintAt(played.length), (clean.current = false))}>
                   {t('learn.hint')}
                 </button>
               )}
@@ -245,14 +282,14 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
           }
         >
           {state === 'right' && explain && tx(explain)}
-          {state === 'failed' && `${message ?? ''} ${expectedSan ? t('learn.answerWas', { move: showSan(expectedSan) }) : ''}`}
-          {state === 'wrong' && `${message ?? t('bar.again')}${showHint && hint ? ` ${tx(hint)}` : ''}`}
-          {state === 'idle' && (showHint && hint ? tx(hint) : t(played.length > 0 ? 'bar.next' : 'bar.yourTurn'))}
+          {state === 'failed' && `${message ?? ''} ${expected ? t('learn.answerWas', { move: showSan(expected.san) }) : ''}`}
+          {state === 'wrong' && `${message ?? t('bar.again')}${tip ? ` ${tip}` : ''}`}
+          {state === 'idle' && (tip ?? t(played.length > 0 ? 'bar.next' : 'bar.yourTurn'))}
         </MoveBar>
       }
-    >
-      <p className="lesson__text lesson__text--task">{tx(text)}</p>
-    </Frame>
+      task={tx(text)}
+      barTask
+    />
   );
 }
 
@@ -328,6 +365,7 @@ export function SquaresView({ step, mode, onDone }: ViewProps<SquaresStep>) {
           title={state === 'idle' ? t('bar.squares') : state === 'right' ? undefined : t('bar.notYet')}
           actions={
             <>
+              {!locked && <DontKnow onDone={onDone} />}
               {!locked && picked.size > 0 && (
                 <button type="button" className="btn btn--quiet" onClick={() => (setPicked(new Set()), setState('idle'))}>
                   {t('learn.clear')}
@@ -351,9 +389,9 @@ export function SquaresView({ step, mode, onDone }: ViewProps<SquaresStep>) {
           {state === 'right' && step.explain && tx(step.explain)}
         </MoveBar>
       }
-    >
-      <p className="lesson__text lesson__text--task">{tx(step.text)}</p>
-    </Frame>
+      task={tx(step.text)}
+      barTask
+    />
   );
 }
 
@@ -378,8 +416,8 @@ export function ChoiceView({ step, mode, onDone }: ViewProps<ChoiceStep>) {
           shapes={shapes}
         />
       }
+      task={tx(step.text)}
     >
-      <p className="lesson__text">{tx(step.text)}</p>
       <div className="choices" role="group">
         {step.options.map((option, index) => {
           const state = !tried.includes(index) ? (over && index === step.answer ? 'right' : '') : index === step.answer ? 'right' : 'wrong';
@@ -392,13 +430,29 @@ export function ChoiceView({ step, mode, onDone }: ViewProps<ChoiceStep>) {
               onClick={() => setTried((list) => [...list, index])}
             >
               {tx(option)}
+              {state && (
+                <span className="choice__marca" aria-hidden="true">
+                  {state === 'right' ? '✓' : '✗'}
+                </span>
+              )}
             </button>
           );
         })}
       </div>
-      {!over && tried.length > 0 && <Feedback kind="wrong">{t('learn.tryAgain')}</Feedback>}
-      {over && (
-        <Feedback kind={solved ? 'right' : 'wrong'}>{step.explain ? tx(step.explain) : t(solved ? 'learn.correct' : 'learn.wrongChoice')}</Feedback>
+      {/* a caixa existe antes do texto: leitor de tela só anuncia o que muda dentro dela */}
+      <div role="status">
+        {!over && tried.length > 0 && <Feedback kind="wrong">{t('learn.tryAgain')}</Feedback>}
+        {over && (
+          <Feedback kind={solved ? 'right' : 'wrong'}>
+            <span className="visually-hidden">{t(solved ? 'bar.right' : 'bar.wrong')} </span>
+            {step.explain ? tx(step.explain) : t(solved ? 'learn.correct' : 'learn.wrongChoice')}
+          </Feedback>
+        )}
+      </div>
+      {!over && (
+        <div className="actions">
+          <DontKnow onDone={onDone} />
+        </div>
       )}
       {over && (
         <EnterZone className="actions">
@@ -480,8 +534,9 @@ export function CollectView({ step, onDone }: ViewProps<CollectStep>) {
           {stuck ? t('learn.collectFailed') : !done && t('bar.yourTurn')}
         </MoveBar>
       }
+      task={tx(step.text)}
+      barTask
     >
-      <p className="lesson__text lesson__text--task">{tx(step.text)}</p>
       <p className="lesson__turn">
         {step.maxMoves !== undefined ? t('learn.movesOf', { n: moves, max: step.maxMoves }) : t('learn.moves', { n: moves })}
       </p>
@@ -498,6 +553,11 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
   const [played, setPlayed] = useState<string[]>([]);
   const [state, setState] = useState<'playing' | 'won' | 'failed'>('playing');
   const [failures, setFailures] = useState(0);
+  /** o motor não carregou: não há quem responda */
+  const [offline, setOffline] = useState(false);
+  const [round, setRound] = useState(0);
+  /** a peça que a dica manda mover, e em que ponto da partida ela foi pedida */
+  const [tip, setTip] = useState<{ ply: number; square: string; text: string } | null>(null);
   const [syncKey, setSyncKey] = useState(0);
   const [promotion, setPromotion] = useState<{ from: string; to: string } | null>(null);
   /** casa da peça promovida, enquanto esperamos para ver se ela sobrevive à resposta */
@@ -521,26 +581,29 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
   /** o aviso fica na tela até a pessoa jogar o lance seguinte */
   const slip = lastSlip && played.length - lastSlip[0] <= 2 ? lastSlip : null;
 
-  // Converter vantagem e jogar um plano: o motor acompanha a chance de vitória e avisa quando um lance custa caro.
-  const watched = step.goal === 'convert' || step.goal === 'hold';
+  /** no fim destes, é a avaliação que diz se deu certo */
+  const judged = step.goal === 'convert' || step.goal === 'hold';
+  // O motor roda no aparelho e acompanha a chance de vitória: avisa quando um lance estraga a posição, mesmo sem internet.
   /** chance de vitória da pessoa depois de cada lance dela; a chave é quantos lances a partida tinha */
   const chances = useRef(new Map<number, number>());
   const [drop, setDrop] = useState<{ ply: number; san: string; from: number; to: number } | null>(null);
   useEffect(() => {
-    if (!watched) return;
     const controller = new AbortController();
     winOf(step.fen, controller.signal, 14).then((chance) => chance !== null && chances.current.set(0, chance), () => undefined);
     return () => controller.abort();
-  }, [watched, step.fen]);
+  }, [step.fen]);
   const costly = drop && !slip && played.length - drop.ply <= 1 ? drop : null;
-  const undoTo = slip ? slip[0] : costly ? costly.ply - 1 : null;
+  /** a partida acabou por causa do último lance: afogou, levou mate ou perdeu o peão promovido */
+  const [lost, setLost] = useState(false);
+  const undoTo = slip ? slip[0] : costly ? costly.ply - 1 : state === 'failed' && lost ? undoLast(played.length, chess.turn() === side) : null;
 
   const mine = Math.ceil(played.length / 2);
   const myTurn = state === 'playing' && chess.turn() === side && !chess.isGameOver();
   const sound = settings.sound;
 
-  const fail = useCallback(() => {
+  const fail = useCallback((byLastMove = false) => {
     setState('failed');
+    setLost(byLastMove);
     setFailures((n) => n + 1);
   }, []);
 
@@ -549,18 +612,18 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
     if (state !== 'playing' || played.length === 0) return;
     const engineToMove = chess.turn() !== side;
 
-    if (chess.isCheckmate()) return engineToMove ? setState('won') : fail();
-    if (chess.isGameOver()) return step.goal === 'draw' || step.goal === 'hold' ? setState('won') : fail();
+    if (chess.isCheckmate()) return engineToMove ? setState('won') : fail(true);
+    if (chess.isGameOver()) return step.goal === 'draw' || step.goal === 'hold' ? setState('won') : fail(true);
 
     if (!engineToMove) {
       // O motor acabou de responder.
       if (step.goal === 'promote' && promoted.current) {
         const survived = last?.[1] !== promoted.current;
         promoted.current = null;
-        return survived ? setState('won') : fail();
+        return survived ? setState('won') : fail(true);
       }
       if (mine >= limit) {
-        if (step.goal !== 'draw' && !watched) return fail();
+        if (step.goal !== 'draw' && !judged) return fail();
         // Segurou até o fim: a tabela diz se a posição ainda é empate; sem ela, o motor diz se continua defensável.
         const controller = new AbortController();
         (step.tablebase ? probe(chess.fen()) : Promise.resolve(null))
@@ -574,7 +637,7 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
           .then((result) => {
             if (!result) return;
             const line = result.lines[0];
-            if (watched) {
+            if (judged) {
               const chance = line ? winOfLine(line) : 50;
               if (chance >= (step.goal === 'convert' ? CONVERTED : HELD)) setState('won');
               else fail();
@@ -584,7 +647,8 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
             if (cp >= -200) setState('won');
             else fail();
           })
-          .catch(() => setState('won'));
+          // sem conferência não há vitória: avisa e deixa tentar de novo
+          .catch(() => setOffline(true));
         return () => controller.abort();
       }
       return;
@@ -598,23 +662,35 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
           if (!result) return;
           const move = chess.moves({ verbose: true }).find((m) => m.from + m.to + (m.promotion ?? '') === result.bestmove);
           if (!move) return;
-          if (watched && result.lines[0]) {
+          if (result.lines[0]) {
             const ply = played.length;
             const now = 100 - winOfLine(result.lines[0]);
             const before = chances.current.get(ply === 1 ? 0 : ply - 2);
             chances.current.set(ply, now);
-            if (before !== undefined && isCostly(before, now)) setDrop({ ply, san: played[ply - 1], from: Math.round(before), to: Math.round(now) });
+            if (before !== undefined && ruined(step.goal, before, now)) setDrop({ ply, san: played[ply - 1], from: Math.round(before), to: Math.round(now) });
           }
           if (sound) playMove(move.san);
           setPlayed((list) => [...list, move.san]);
         })
-        .catch(() => undefined);
+        .catch(() => setOffline(true));
     }, 350);
     return () => {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [played]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [played, round]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const askTip = () => {
+    const ply = played.length;
+    getEngine('play')
+      .search(chess.fen(), { depth: 14 })
+      .then((result) => {
+        const best = pieceHint(chess.moves({ verbose: true }).find((m) => result?.bestmove.startsWith(m.from + m.to)), t);
+        if (best) setTip({ ply, ...best });
+      })
+      .catch(() => setOffline(true));
+  };
+  const shownTip = tip?.ply === played.length && state === 'playing' ? tip : null;
 
   const move = (from: string, to: string, promo?: string) => {
     const test = new Chess(chess.fen());
@@ -631,12 +707,15 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
   const restart = (moves: string[] = []) => {
     promoted.current = null;
     setDrop(null);
+    setTip(null);
     setPlayed(moves);
     setState('playing');
     setSyncKey((key) => key + 1);
   };
 
   const dests = useMemo(() => destsOf(chess), [chess]);
+  const tipSquare = shownTip?.square;
+  const tipShape = useMemo<BoardShape[]>(() => (tipSquare ? [{ at: tipSquare, brush: 'yellow' }] : []), [tipSquare]);
 
   return (
     <Frame
@@ -654,6 +733,7 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
             syncKey={syncKey}
             mate={chess.isCheckmate()}
             intro={side}
+            shapes={tipShape}
             onMove={(from, to) => (isPromotion(chess, from, to) ? setPromotion({ from, to }) : move(from, to))}
           />
           {promotion && (
@@ -676,8 +756,8 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
         <MoveBar
           task={state === 'won' ? undefined : tx(step.text)}
           side={side}
-          kind={state === 'won' ? 'right' : state === 'failed' || slip || costly ? 'wrong' : undefined}
-          title={state !== 'won' && (state === 'failed' || slip || costly) ? t(state === 'failed' ? 'bar.notYet' : 'bar.careful') : undefined}
+          kind={state === 'won' ? 'right' : state === 'failed' || slip || costly ? 'wrong' : shownTip ? 'info' : undefined}
+          title={state !== 'won' && (state === 'failed' || slip || costly) ? t(state === 'failed' ? 'bar.notYet' : 'bar.careful') : shownTip ? t('learn.hint') : undefined}
           actions={
             <>
               {state === 'won' && (
@@ -695,7 +775,17 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
                   {t('learn.restart')}
                 </button>
               )}
-              {state === 'failed' && failures >= 2 && (
+              {myTurn && !shownTip && !offline && undoTo === null && (
+                <button type="button" className="btn" onClick={askTip}>
+                  {t('learn.hint')}
+                </button>
+              )}
+              {offline && (
+                <button type="button" className="btn" onClick={() => (setOffline(false), setRound((n) => n + 1))}>
+                  {t('common.retry')}
+                </button>
+              )}
+              {((state === 'failed' && failures >= 2) || offline) && (
                 <button type="button" className="btn btn--quiet" onClick={() => onDone(false)}>
                   {t('learn.skip')}
                 </button>
@@ -707,11 +797,13 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
           {state !== 'won' && slip && `${describe(slip[1])} `}
           {state !== 'won' && costly && `${t('learn.costly', { move: showSan(costly.san), from: costly.from, to: costly.to })} `}
           {state === 'failed' && t(chess.isStalemate() && step.goal !== 'draw' ? 'learn.playStalemate' : `learn.playFailed.${step.goal}`)}
-          {state === 'playing' && !slip && !costly && t(myTurn ? 'bar.yourTurn' : 'bar.wait')}
+          {offline && t('learn.engineOffline')}
+          {state === 'playing' && !slip && !costly && !offline && (shownTip?.text ?? t(myTurn ? 'bar.yourTurn' : 'bar.wait'))}
         </MoveBar>
       }
+      task={tx(step.text)}
+      barTask
     >
-      <p className="lesson__text lesson__text--task">{tx(step.text)}</p>
       <p className="lesson__turn">
         {t(`learn.goal.${step.goal}`)} {t('learn.movesOf', { n: mine, max: limit })}
       </p>
@@ -748,13 +840,13 @@ export function PuzzlesView({ step, onDone }: ViewProps<PuzzlesStep>) {
     };
   }, [step]);
 
-  const chrome = useContext(StepChrome);
+  const { head } = useContext(StepChrome);
   if (puzzles === null || puzzles === 'error') {
     return (
       <div className="play lesson">
         <section className="play__stage" />
         <aside className="panel lesson__panel">
-          {chrome}
+          {head}
           <p className="lesson__text">{tx(step.text)}</p>
           {puzzles === 'error' && (
             <>
@@ -825,8 +917,9 @@ export function PuzzlesView({ step, onDone }: ViewProps<PuzzlesStep>) {
           {status === 'wrong' && !over && t('bar.again')}
         </MoveBar>
       }
+      task={tx(step.text)}
+      barTask
     >
-      <p className="lesson__text lesson__text--task">{tx(step.text)}</p>
       <p className="lesson__turn">
         {t('learn.puzzleOf', { n: index + 1, total: puzzles.length })}
       </p>

@@ -23,6 +23,9 @@ const AREAS: Area[] = [
   { path: '/treinar/calculo', id: 'calc' },
   { path: '/treinar/visao', id: 'vision', terms: ['coordinate'] },
   { path: '/treinar/adivinhe', id: 'guess' },
+  { path: '/treinar/solto', id: 'solto' },
+  { path: '/treinar/capturar', id: 'capturar' },
+  { path: '/treinar/ameaca', id: 'ameaca' },
   { path: '/jogar', id: 'play', terms: ['rating', 'rhythm', 'increment'] },
   { path: '/partidas', id: 'games', terms: ['blunder', 'accuracy', 'pgn'] },
   { path: '/analise', id: 'analysis', terms: ['engine', 'evaluation'] },
@@ -36,6 +39,8 @@ const INSIDE: Record<string, Area> = {
 
 /** A ajuda da tela aberta: vale o endereço mais específico. Lição e revisão de partida têm ajuda própria. */
 export function areaOf(pathname: string): Area | undefined {
+  // O teste de nível é uma tela só de perguntas, que já se explica.
+  if (pathname === '/aprender/nivelamento') return undefined;
   const inside = /^\/(aprender|partidas)\/./.exec(pathname);
   if (inside) return INSIDE[inside[1]];
   return AREAS.filter((area) => pathname === area.path || pathname.startsWith(`${area.path}/`)).sort((a, b) => b.path.length - a.path.length)[0];

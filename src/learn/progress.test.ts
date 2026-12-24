@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { scheduleReview } from './progress';
+import { needed, scheduleReview } from './progress';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -13,5 +13,11 @@ describe('revisão espaçada', () => {
   it('reprovar traz de volta no dia seguinte; quem nunca passou não entra na fila', () => {
     expect(scheduleReview({ stage: 3, due: 50 * DAY }, false, 0)).toEqual({ stage: 2, due: DAY });
     expect(scheduleReview(undefined, false, 0)).toBeUndefined();
+  });
+});
+
+describe('nota da prova', () => {
+  it('com quatro ou cinco perguntas um erro ainda passa; nas maiores valem os 80%', () => {
+    expect([1, 3, 4, 5, 6, 7, 8, 10].map(needed)).toEqual([1, 3, 3, 4, 5, 6, 7, 8]);
   });
 });

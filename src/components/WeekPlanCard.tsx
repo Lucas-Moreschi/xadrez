@@ -10,12 +10,13 @@ const TO: Record<GoalKind, string> = {
   games: '/jogar',
   puzzles: '/treinar/problemas',
   mistakes: '/treinar/erros',
+  drills: '/treinar/solto',
   endgames: '/treinar/finais',
   openings: '/treinar/aberturas',
 };
 
 /** As mesmas peças que marcam cada treino na tela Treinar. */
-const PIECE: Record<GoalKind, PieceName> = { lessons: 'pawn', games: 'rook', puzzles: 'queen', mistakes: 'king', endgames: 'king', openings: 'pawn' };
+const PIECE: Record<GoalKind, PieceName> = { lessons: 'pawn', games: 'rook', puzzles: 'queen', mistakes: 'king', drills: 'bishop', endgames: 'king', openings: 'pawn' };
 
 /** As metas de segunda a domingo e quanto já foi feito. */
 export function WeekPlanCard({ plan, days, onRebuild }: { plan: WeekPlan; days: ReadonlyMap<string, DayLog>; onRebuild: () => void }) {

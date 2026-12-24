@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Chessground } from '@lichess-org/chessground';
 import type { Api } from '@lichess-org/chessground/api';
 import { cancel as cancelDrag } from '@lichess-org/chessground/drag';
@@ -9,6 +9,8 @@ import type { Side } from '../chess/clock';
 import { useI18n } from '../i18n';
 import { playSound } from '../sound';
 import { useSettings } from '../storage/settings';
+import '../styles/partida.css';
+import { BoardGrid, describeChange } from './BoardGrid';
 import { descend, sceneKey } from './camera';
 import { classArt } from './ClassIcon';
 import { calm } from './motion';
@@ -143,6 +145,7 @@ export function Board(props: BoardProps) {
     const ground = Chessground(element.current!, {
       animation: { enabled: !calm(), duration: 180 },
       highlight: { lastMove: true, check: true },
+      coordinates: false, // as letras e os números ficam na moldura
       movable: {
         free: false,
         showDests: true,
@@ -238,7 +241,6 @@ export function Board(props: BoardProps) {
       turnColor: color(turn),
       check: check ?? false,
       lastMove: lastMove as Key[] | undefined,
-      coordinates: coordinates ?? true,
       movable: {
         free: free ?? false,
         color: movable === 'both' ? 'both' : movable ? color(movable) : undefined,
@@ -251,18 +253,59 @@ export function Board(props: BoardProps) {
     ground.setAutoShapes([...(shapes ?? []).map(toShape), ...(verdict ? [toVerdict(verdict)] : []), ...(badge ? [toBadge(badge)] : [])]);
     if ((movable === 'w' || movable === 'b') && movable === turn) ground.playPremove();
     else if (movable === undefined) ground.cancelPremove();
-  }, [fen, orientation, turn, movable, dests, lastMove, check, coordinates, syncKey, shapes, custom, free, verdict, badge]);
+  }, [fen, orientation, turn, movable, dests, lastMove, check, syncKey, shapes, custom, free, verdict, badge]);
+
+  // Quem não vê o tabuleiro fica sabendo do lance aqui. Às cegas quem conta é o painel, com o lance escrito.
+  const { t } = useI18n();
+  const [spoken, setSpoken] = useState('');
+  const told = useRef(fen);
+  useEffect(() => {
+    const before = told.current;
+    if (before === fen) return;
+    told.current = fen;
+    setSpoken(props.blind ? '' : describeChange({ t }, before, { fen, lastMove, check, mate, yourTurn: movable === turn }));
+  }, [fen]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const pick = useCallback((square: string) => {
+    const ground = api.current;
+    if (!ground) return undefined;
+    ground.selectSquare(ground.state.selected === square ? null : (square as Key));
+    return ground.state.selected;
+  }, []);
+  const unpick = useCallback(() => api.current?.cancelMove(), []);
+  const files = orientation === 'w' ? 'abcdefgh' : 'hgfedcba';
+  const ranks = orientation === 'w' ? '87654321' : '12345678';
 
   return (
     <div
       ref={frame}
-      className={`board${props.blind ? ' board--blind' : presenting ? ` board--intro-${presenting}` : ''}${mate ? ` board--mate-${turn}` : ''}`}
+      className={`board${coordinates === false ? '' : ' board--coords'}${props.blind ? ' board--blind' : presenting ? ` board--intro-${presenting}` : ''}${mate ? ` board--mate-${turn}` : ''}`}
       onContextMenu={(event) => event.preventDefault()}
       // O chessground guarda onde o tabuleiro está na tela; se algo acima dele sumiu, a medida antiga erraria a casa tocada.
       onPointerDownCapture={() => api.current?.state.dom.bounds.clear()}
     >
-      <div ref={element} className="board__ground" />
-      {burst && <Burst key={burst.key} at={burst.at} kind={burst.kind} orientation={orientation} />}
+      <div className="board__area">
+        <div ref={element} className="board__ground" aria-hidden="true" />
+        {burst && <Burst key={burst.key} at={burst.at} kind={burst.kind} orientation={orientation} />}
+        <BoardGrid fen={fen} orientation={orientation} blind={props.blind} dests={dests} onPick={pick} onCancel={unpick} />
+        {coordinates !== false && (
+          <>
+            <div className="board__coords board__coords--ranks" aria-hidden="true">
+              {[...ranks].map((name) => (
+                <span key={name}>{name}</span>
+              ))}
+            </div>
+            <div className="board__coords board__coords--files" aria-hidden="true">
+              {[...files].map((name) => (
+                <span key={name}>{name}</span>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+      <p className="visually-hidden" role="status">
+        {spoken}
+      </p>
     </div>
   );
 }
