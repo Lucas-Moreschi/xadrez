@@ -1479,8 +1479,9 @@ select {
 }
 .lesson__progress {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 2px 10px;
   color: var(--ink-2);
   font-size: 0.875rem;
   font-variant-numeric: tabular-nums;

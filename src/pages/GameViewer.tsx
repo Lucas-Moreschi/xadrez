@@ -288,6 +288,20 @@ export function GameViewer() {
     );
   };
 
+  const sideChooser = game.source !== 'bot' && game.source !== 'friend' && (
+    <fieldset className="field">
+      <legend>{t('viewer.mySide')}</legend>
+      <div className="segmented">
+        {([['w', t('side.w')], ['b', t('side.b')], [undefined, t('viewer.notMine')]] as const).map(([value, label]) => (
+          <label key={label} className="segmented__option">
+            <input type="radio" name="my-side" checked={game.userColor === value} onChange={() => void setSide(value)} />
+            <span>{label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+
   return (
     <div className="play">
       <section className="play__stage">
@@ -340,19 +354,8 @@ export function GameViewer() {
           </p>
         </div>
 
-        {game.source !== 'bot' && game.source !== 'friend' && (
-          <fieldset className="field">
-            <legend>{t('viewer.mySide')}</legend>
-            <div className="segmented">
-              {([['w', t('side.w')], ['b', t('side.b')], [undefined, t('viewer.notMine')]] as const).map(([value, label]) => (
-                <label key={label} className="segmented__option">
-                  <input type="radio" name="my-side" checked={game.userColor === value} onChange={() => void setSide(value)} />
-                  <span>{label}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        )}
+        {/* Falta saber: pergunta à vista. Já respondido: fica no menu, para corrigir. */}
+        {!game.userColor && sideChooser}
 
         {!review && !analyzing && !waiting && (
           <div className="callout">
@@ -413,7 +416,7 @@ export function GameViewer() {
                           {t('retry.start')}
                         </button>
                       )}
-                      <button type="button" className="btn btn--quiet" onClick={() => (setRetry(null), setAnswerAt(ply))}>
+                      <button type="button" className="linkbtn" onClick={() => (setRetry(null), setAnswerAt(ply))}>
                         {t('learn.showAnswer')}
                       </button>
                     </div>
@@ -434,6 +437,16 @@ export function GameViewer() {
               )}
               {currentMove && <p className="movecard__line">{t(`class.${currentMove.class}.help`)}</p>}
             </div>
+            {errors.length > 0 && (
+              <div className="erros">
+                <button type="button" className="btn" onClick={() => setPly(previousError!)} disabled={previousError === undefined} aria-label={t('review.prevError')}>
+                  ‹ {t('review.error')}
+                </button>
+                <button type="button" className="btn" onClick={() => setPly(nextError!)} disabled={nextError === undefined} aria-label={t('review.nextError')}>
+                  {t('review.error')} ›
+                </button>
+              </div>
+            )}
           </>
         )}
 
@@ -473,17 +486,6 @@ export function GameViewer() {
           />
         ) : (
           <MoveList moves={sans} current={ply} onSelect={setPly} marks={review?.moves.map((m) => m.class)} />
-        )}
-
-        {errors.length > 0 && (
-          <div className="actions">
-            <button type="button" className="btn" onClick={() => setPly(previousError!)} disabled={previousError === undefined}>
-              ‹ {t('review.prevError')}
-            </button>
-            <button type="button" className="btn" onClick={() => setPly(nextError!)} disabled={nextError === undefined}>
-              {t('review.nextError')} ›
-            </button>
-          </div>
         )}
 
         <div className="stepper">
@@ -544,6 +546,7 @@ export function GameViewer() {
                   {t('review.deeper')}
                 </button>
               )}
+              {game.userColor && sideChooser}
               <button type="button" className="btn" onClick={copy}>
                 {t(copied ? 'viewer.copied' : 'viewer.copy')}
               </button>

@@ -1378,6 +1378,21 @@ body::before {
 .panel--revisao .movecard {
   min-height: 102px;
 }
+.erros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.erros .btn {
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+.panel--revisao .movecard .btn {
+  padding-inline: 12px;
+}
+.panel--revisao .segmented__option span {
+  padding-inline: 10px;
+}
 .panel--revisao > .abas {
   gap: 4px 20px;
 }

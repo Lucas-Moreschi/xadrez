@@ -132,6 +132,8 @@ export function Shell({ children }: { children: ReactNode }) {
     } catch {
       // sem armazenamento: só aparece de novo
     }
+    const timer = window.setTimeout(() => setFresh(false), 6000);
+    return () => window.clearTimeout(timer);
   }, [areaId]);
 
   // Fixa, a barra ocupa o lugar dela em todas as telas. Solta, fica só a faixa de ícones, que abre por cima com o mouse.

@@ -809,3 +809,28 @@
     flex: none;
   }
 }
+
+/* painel estreito da revisão: a tabela rola com o painel e os botões de passar lances ficam sempre à mão */
+@media (min-width: 1001px) {
+  .panel--revisao > .abas__painel:has(.placar) {
+    flex: none;
+    overflow: visible;
+  }
+  .panel--revisao > .stepper {
+    position: sticky;
+    bottom: -20px;
+    z-index: 2;
+    padding: 8px 0 20px;
+    background: var(--surface);
+  }
+  .panel--revisao .placar__precisao th {
+    font-size: 1.0625rem;
+  }
+}
+/* no celular o convite da ajuda desce, para não cobrir o nome do app */
+@media (max-width: 1000px) {
+  .duvida__nova {
+    top: calc(100% + 8px);
+    right: 0;
+  }
+}
