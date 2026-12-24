@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { fetchSiteRatings } from '../account/siteRatings';
 import { PathStrip } from '../components/PathStrip';
 import { Piece, type PieceName } from '../components/Piece';
@@ -25,7 +25,10 @@ const TOUR = [
 
 const QUESTIONS = 4;
 
-/** Boas-vindas: quatro perguntas, um passeio pelas áreas e a primeira ação. `?passeio=1` mostra só o passeio. */
+/** De onde partem os ratings de quem ainda não tem nenhum, conforme a resposta. */
+const FIRST_RATING: Record<Level, { puzzle: number; bots: number } | null> = { never: { puzzle: 400, bots: 250 }, rules: { puzzle: 500, bots: 400 }, plays: null };
+
+/** Boas-vindas: quatro perguntas e a primeira ação. `?passeio=1` mostra o passeio pelas áreas, que fica em Ajustes. */
 export default function OnboardingPage() {
   const { t } = useI18n();
   const { settings, update } = useSettings();
@@ -34,7 +37,7 @@ export default function OnboardingPage() {
   const [params] = useSearchParams();
   const tourOnly = params.has('passeio');
   const first = tourOnly ? QUESTIONS : 0;
-  const total = QUESTIONS + TOUR.length;
+  const total = tourOnly ? QUESTIONS + TOUR.length : QUESTIONS;
   const [step, setStep] = useState(first);
   const [level, setLevel] = useState<Level | null>(null);
   const [motive, setMotive] = useState<Motive | null>(null);
@@ -56,7 +59,13 @@ export default function OnboardingPage() {
 
   const finish = async () => {
     const placed = level === 'never' ? 0 : level === 'rules' ? 1 : undefined;
-    await updateProfile({ onboarded: true, ...(placed === undefined ? {} : { placedLevel: placed }) });
+    const base = level && FIRST_RATING[level];
+    await updateProfile((latest) => ({
+      onboarded: true,
+      ...(placed === undefined ? {} : { placedLevel: placed }),
+      ...(base && latest.puzzle.n === 0 ? { puzzle: { r: base.puzzle, n: 0 } } : {}),
+      ...(base ? { bots: Object.fromEntries(Object.entries(latest.bots).map(([rhythm, rating]) => [rhythm, rating.n === 0 ? { r: base.bots, n: 0 } : rating])) as Profile['bots'] } : {}),
+    }));
     if (level === 'never') navigate(`/aprender/${LESSONS[0].id}`);
     else if (level === 'rules') navigate(`/aprender/${lessonsOf(1)[0].id}`);
     else if (level === 'plays') navigate('/aprender/nivelamento');
@@ -204,6 +213,11 @@ export default function OnboardingPage() {
             </div>
           </>
         )}
+        {step === 0 && !tourOnly && (
+          <p className="sheet__lede">
+            <Link to="/conta">{t('onb.haveAccount')}</Link>
+          </p>
+        )}
         <div className="onb__actions">
           {step > first && (
             <button type="button" className="btn" onClick={() => setStep(step - 1)}>
@@ -211,7 +225,7 @@ export default function OnboardingPage() {
             </button>
           )}
           <button type="submit" className="btn btn--primary" disabled={blocked || busy}>
-            {last ? t(level ? `onb.finish.${level}` : 'onb.finish.home') : t(step === QUESTIONS - 1 ? 'onb.toTour' : 'onb.next')}
+            {last ? t(level ? `onb.finish.${level}` : 'onb.finish.home') : t('onb.next')}
           </button>
         </div>
       </form>

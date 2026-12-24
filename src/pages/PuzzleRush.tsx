@@ -8,6 +8,7 @@ import { useI18n } from '../i18n';
 import { logActivity } from '../progress/day';
 import { getData, putData } from '../storage/data';
 import { useSettings } from '../storage/settings';
+import { recordAttempt } from '../train/history';
 import { PuzzleBoard } from '../train/PuzzleBoard';
 import { pickPuzzles, type Puzzle } from '../train/puzzles';
 
@@ -41,7 +42,11 @@ export default function PuzzleRushPage() {
   const [best, setBest] = useState<RushBest | null>(null);
   const [record, setRecord] = useState(false);
   const used = useRef(new Set<string>());
-  const index = useRef(0);
+  const [missed, setMissed] = useState<Puzzle[]>([]);
+  /** a corrida parou porque os problemas não carregaram */
+  const [cut, setCut] = useState(false);
+  const running = useRef(false);
+  const lost = useRef(0);
   const deadline = useRef(0);
   const scoreRef = useRef(0);
 
@@ -58,22 +63,33 @@ export default function PuzzleRushPage() {
   }, [flash, puzzle]);
 
   const next = () => {
-    const target = ratingAt(index.current);
-    index.current += 1;
+    const target = ratingAt(scoreRef.current);
+    // Falhou no meio: o que já foi resolvido vale.
+    const fail = () => {
+      if (scoreRef.current === 0) {
+        running.current = false;
+        return setState('error');
+      }
+      setCut(true);
+      end();
+    };
     pickPuzzles({ rating: [target - 60, target + 60], count: 1, exclude: used.current }).then(
       ([found]) => {
-        if (!found) return setState('error');
+        if (!found) return fail();
         used.current.add(found.id);
         setPuzzle(found);
       },
-      () => setState('error'),
+      fail,
     );
   };
 
   const start = () => {
     used.current = new Set();
-    index.current = 0;
     scoreRef.current = 0;
+    lost.current = 0;
+    running.current = true;
+    setMissed([]);
+    setCut(false);
     setScore(0);
     setMisses(0);
     setRecord(false);
@@ -85,6 +101,8 @@ export default function PuzzleRushPage() {
   };
 
   const end = () => {
+    if (!running.current) return;
+    running.current = false;
     setState('over');
     if (scoreRef.current > 0) void logActivity('puzzles', scoreRef.current);
     const result = scoreRef.current;
@@ -108,12 +126,14 @@ export default function PuzzleRushPage() {
 
   const miss = () => {
     setFlash('wrong');
-    setMisses((n) => {
-      const total = n + 1;
-      if (total >= LIVES) end();
-      else next();
-      return total;
-    });
+    if (puzzle) {
+      setMissed((list) => [...list, puzzle]);
+      void recordAttempt(puzzle, false);
+    }
+    lost.current += 1;
+    setMisses(lost.current);
+    if (lost.current >= LIVES) end();
+    else next();
   };
 
   return (
@@ -193,6 +213,17 @@ export default function PuzzleRushPage() {
               </span>
             </p>
             {best && !record && <p className="lesson__turn">{t('train.rushBest', { n: best.best })}</p>}
+            {cut && <p className="feedback feedback--wrong">{t('train.rushCut')}</p>}
+            {missed.length > 0 && (
+              <>
+                <p className="lesson__text">{count('train.rushMissed', missed.length)}</p>
+                <div className="actions">
+                  <Link className="btn" to="/treinar/problemas?modo=revisao" state={{ retry: missed }}>
+                    {t('train.rushRetry')}
+                  </Link>
+                </div>
+              </>
+            )}
             <div className="actions">
               <button type="button" className="btn btn--primary btn--large" onClick={start} autoFocus>
                 {t('train.rushAgain')}

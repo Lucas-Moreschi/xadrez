@@ -157,6 +157,10 @@ export function ImportPanel({ known, onDone, onPgn, onClose }: Props) {
                   </button>
                 </div>
                 <p className="import__help">{t('import.help')}</p>
+                <label className="switch">
+                  <input type="checkbox" checked={profile.autoImport !== false} onChange={(event) => void updateProfile({ autoImport: event.target.checked })} />
+                  <span>{t('import.auto')}</span>
+                </label>
                 {found && (
                   <>
                     <ul className="escolher">

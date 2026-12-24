@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, NavigationType, useLocation, useNavigationType } from 'react-router-dom';
 import { useI18n, type MessageKey } from '../i18n';
 import { useProfile } from '../storage/profile';
@@ -78,6 +78,18 @@ const links: NavItem[] = [
 ];
 
 const PIN_KEY = 'xadrez.barra';
+/** áreas cuja ajuda já foi oferecida */
+const SEEN_KEY = 'xadrez.ajudas';
+const readSeen = (): string[] => {
+  try {
+    const seen = JSON.parse(localStorage.getItem(SEEN_KEY) ?? '[]') as unknown;
+    return Array.isArray(seen) ? seen : [];
+  } catch {
+    return [];
+  }
+};
+// Traz o curso inteiro junto: carrega depois, sem atrasar a primeira tela.
+const AchievementToast = lazy(() => import('./AchievementToast'));
 
 /** Sem escolha feita, começa fixa quando a janela tem largura para ela e para o tabuleiro. */
 function readPinned(): boolean {
@@ -108,6 +120,19 @@ export function Shell({ children }: { children: ReactNode }) {
     document.title = name;
   }, [name]);
   useEffect(() => setOpen(false), [pathname]);
+  // Na primeira visita a cada área, o botão de ajuda se apresenta. Sair da tela já conta como visto.
+  const [fresh, setFresh] = useState(false);
+  const areaId = area?.id;
+  useEffect(() => {
+    const seen = readSeen();
+    setFresh(Boolean(areaId) && !seen.includes(areaId!));
+    if (!areaId || seen.includes(areaId)) return;
+    try {
+      localStorage.setItem(SEEN_KEY, JSON.stringify([...seen, areaId]));
+    } catch {
+      // sem armazenamento: só aparece de novo
+    }
+  }, [areaId]);
 
   // Fixa, a barra ocupa o lugar dela em todas as telas. Solta, fica só a faixa de ícones, que abre por cima com o mouse.
   const [pinned, setPinned] = useState(readPinned);
@@ -184,14 +209,18 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
       {area && (
-        <button type="button" className="duvida" aria-haspopup="dialog" aria-label={t('help.button')} title={t('help.button')} onClick={() => setOpen(true)}>
+        <button type="button" className="duvida" aria-haspopup="dialog" aria-label={t('help.button')} title={t('help.button')} onClick={() => (setOpen(true), setFresh(false))}>
           ?
+          {fresh && <span className="duvida__nova">{t('help.first')}</span>}
         </button>
       )}
       <main ref={main} className="shell__main">
         {area && open && <AreaHelp area={area} onClose={() => setOpen(false)} />}
         {children}
       </main>
+      <Suspense>
+        <AchievementToast />
+      </Suspense>
     </div>
   );
 }

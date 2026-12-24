@@ -28,6 +28,8 @@ export interface Profile {
   /** usuário no Chess.com e no Lichess, para importar partidas e ancorar o rating dos bots */
   chesscom: string;
   lichess: string;
+  /** false: não buscar partidas novas desses sites sozinho */
+  autoImport?: boolean;
   /** ratings no Chess.com lidos pela API pública, e quando foram lidos */
   siteRatings?: { bullet?: number; blitz?: number; rapid?: number; at: number };
   /** rating de problemas táticos */

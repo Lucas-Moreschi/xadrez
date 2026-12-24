@@ -1,4 +1,5 @@
 import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { useNewGames } from '../analysis/autoImport';
 import { useAnalysisQueue } from '../analysis/runner';
 import { CoursePath } from '../components/CoursePath';
 import { EnterZone } from '../components/EnterZone';
@@ -25,6 +26,7 @@ export default function HomePage() {
   const navigate = useNavigate();
   const { profile, learn, puzzles, days, mistakes, ready } = useProgress();
   const queue = useAnalysisQueue();
+  const arrived = useNewGames();
   const isNew = profile.placedLevel === null && profile.puzzle.n === 0 && ![...learn.lessons.values()].some((lesson) => lesson.done);
   if (!ready) return null;
   if (isNew && !profile.onboarded) return <Navigate to="/bem-vindo" replace />;
@@ -117,6 +119,22 @@ export default function HomePage() {
           {streakAlive ? count('home.streak', profile.streak.days) : t('home.streakNone')} <Link to="/evoluir">{t('home.weekPlan')}</Link>
         </p>
       </div>
+
+      {arrived.fresh.length > 0 && (
+        <section className="cena__aviso" role="status">
+          <p>
+            <strong>{count('import.fresh', arrived.fresh.length)}</strong>
+          </p>
+          <div className="actions">
+            <Link className="btn" to="/partidas" onClick={arrived.seen}>
+              {t('import.freshSee')}
+            </Link>
+            <button type="button" className="btn btn--quiet" onClick={arrived.seen}>
+              {t('import.freshHide')}
+            </button>
+          </div>
+        </section>
+      )}
 
       {!profile.onboarded && (
         <section className="cena__aviso">

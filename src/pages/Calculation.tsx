@@ -3,12 +3,14 @@ import { Chess } from 'chess.js';
 import { Link } from 'react-router-dom';
 import { Board, type BoardShape, type MoveVerdict } from '../components/Board';
 import type { Side } from '../chess/clock';
+import { ChallengePicker, SolutionStepper } from '../components/ChallengePicker';
 import { MoveBar } from '../components/MoveBar';
 import { useI18n } from '../i18n';
 import { logActivity } from '../progress/day';
 import { getData, putData } from '../storage/data';
 import { useProfile } from '../storage/profile';
 import { useSettings } from '../storage/settings';
+import { SHIFT, useChallenge } from '../train/challenge';
 import { pickPuzzles, type Puzzle } from '../train/puzzles';
 
 interface Task {
@@ -23,6 +25,8 @@ interface Task {
   answerSan: string;
   /** posição real no momento da pergunta */
   finalFen: string;
+  /** todas as posições, da mostrada até depois do lance pedido */
+  fens: string[];
 }
 
 function toTask(puzzle: Puzzle): Task | null {
@@ -34,17 +38,20 @@ function toTask(puzzle: Puzzle): Task | null {
     const side = chess.turn() as Side;
     const line = puzzle.moves.slice(1);
     if (line.length < 3 || line.length % 2 === 0) return null;
+    const fens = [fen];
     const parts: string[] = [];
     let number = Number(fen.split(' ')[5]);
     for (const uci of line.slice(0, -1)) {
       const white = chess.turn() === 'w';
       const move = play(uci);
+      fens.push(chess.fen());
       parts.push(white ? `${number}. ${move.san}` : parts.length === 0 ? `${number}... ${move.san}` : move.san);
       if (!white) number += 1;
     }
     const finalFen = chess.fen();
     const last = play(line[line.length - 1]);
-    return { puzzle, fen, side, shown: parts.join(' '), answer: line[line.length - 1].slice(0, 4), answerSan: last.san, finalFen };
+    fens.push(chess.fen());
+    return { puzzle, fen, side, shown: parts.join(' '), answer: line[line.length - 1].slice(0, 4), answerSan: last.san, finalFen, fens };
   } catch {
     return null;
   }
@@ -63,12 +70,15 @@ export default function CalculationPage() {
   const [streak, setStreak] = useState(0);
   const [best, setBest] = useState(0);
   const [batch, setBatch] = useState(0);
+  const [challenge, setChallenge] = useChallenge();
+  /** depois de responder: qual posição da linha está no tabuleiro */
+  const [view, setView] = useState<number | null>(null);
 
   useEffect(() => {
     void getData<number>('train', 'calc').then((saved) => setBest(saved ?? 0));
   }, []);
 
-  const rating = profile.puzzle.r;
+  const rating = Math.max(400, profile.puzzle.r + SHIFT[challenge]);
   useEffect(() => {
     let alive = true;
     void pickPuzzles({ rating: [Math.max(400, rating - 350), rating + 50], themes: ['long', 'veryLong', 'mateIn2', 'mateIn3'], count: 30 }).then((list) => {
@@ -79,7 +89,7 @@ export default function CalculationPage() {
     return () => {
       alive = false;
     };
-  }, [batch]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [batch, challenge]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const task = tasks[index];
   const marks = useMemo(() => (from ? new Map([[from, 'pick']]) : undefined), [from]);
@@ -104,18 +114,22 @@ export default function CalculationPage() {
 
   const next = () => {
     setVerdict(null);
+    setView(null);
+    setFrom(null);
     setState('asking');
     if (index + 1 >= tasks.length) setBatch((n) => n + 1);
     else setIndex((n) => n + 1);
   };
 
-  const shapes: BoardShape[] = state === 'asking' ? [] : [{ at: task.answer, brush: 'green' }];
+  const lastBefore = task.fens.length - 2;
+  const at = view ?? lastBefore;
+  const shapes: BoardShape[] = state === 'asking' || at !== lastBefore ? [] : [{ at: task.answer, brush: 'green' }];
 
   return (
     <div className="play lesson">
       <section className="play__stage">
         <div className="play__board">
-          <Board key={task.puzzle.id} intro={task.side} verdict={verdict} fen={state === 'asking' ? task.fen : task.finalFen} orientation={task.side} turn={task.side} coordinates={settings.coordinates} marks={marks} shapes={shapes} onSelect={select} />
+          <Board key={task.puzzle.id} intro={task.side} verdict={at === lastBefore ? verdict : null} fen={state === 'asking' ? task.fen : task.fens[at]} orientation={task.side} turn={task.side} coordinates={settings.coordinates} marks={marks} shapes={shapes} onSelect={select} />
         </div>
         <MoveBar
           task={
@@ -128,7 +142,11 @@ export default function CalculationPage() {
           side={task.side}
           kind={state === 'asking' ? undefined : state}
           actions={
-            state !== 'asking' && (
+            state === 'asking' ? (
+              <button type="button" className="btn" onClick={next}>
+                {t('train.skip')}
+              </button>
+            ) : (
               <button type="button" className="btn btn--primary btn--large" onClick={next}>
                 {t('learn.continue')}
               </button>
@@ -148,7 +166,9 @@ export default function CalculationPage() {
         </header>
         <p className="lesson__text">{t('calc.imagine')}</p>
         <p className="vision__line">{san(task.shown)}</p>
+        {state !== 'asking' && <SolutionStepper at={at} total={task.fens.length - 1} onChange={setView} />}
         <p className="fineprint">{t('calc.help')}</p>
+        {state === 'asking' && <ChallengePicker value={challenge} onChange={(value) => (setFrom(null), setChallenge(value))} />}
       </aside>
     </div>
   );

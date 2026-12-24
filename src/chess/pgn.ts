@@ -57,6 +57,10 @@ export interface ParsedGame {
   pgn: string;
 }
 
+/** O que identifica uma partida: mesmos jogadores, data, resultado e lances. */
+export const gameKey = ({ headers, startFen, moves }: ParsedGame): string =>
+  JSON.stringify([headers.White, headers.Black, headers.Date, headers.Result, startFen, moves.map((move) => move.san)]);
+
 /** Lê um PGN. Lança erro se o texto não for uma partida válida. */
 export function parsePgn(text: string): ParsedGame {
   const chess = new Chess();

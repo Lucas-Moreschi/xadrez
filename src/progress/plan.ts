@@ -17,6 +17,13 @@ export function currentLevel(profile: Profile, learn: LearnState): number {
   return open ?? placed;
 }
 
+/** Lições que ensinam a mover as peças, até o xeque-mate. */
+const MOVES_LESSONS = lessonsOf(0).filter((lesson) => lesson.order <= 9);
+
+/** Ainda está aprendendo a mover as peças: problema e partida só atrapalham. */
+export const learningMoves = (profile: Profile, learn: LearnState): boolean =>
+  profile.placedLevel === 0 && profile.puzzle.n === 0 && MOVES_LESSONS.some((lesson) => !learn.lessons.get(lesson.id)?.done);
+
 /** A próxima lição a fazer. */
 export function upNext(profile: Profile, learn: LearnState): Lesson | undefined {
   const level = currentLevel(profile, learn);
@@ -71,16 +78,19 @@ export function buildTasks({ i18n, profile, learn, today, puzzles, mistakes }: P
   }
 
   const next = upNext(profile, learn);
+  const novice = learningMoves(profile, learn);
   if (next || today.lessons > 0) {
+    const target = novice ? Math.max(1, Math.round(minutes / 15)) : 1;
     tasks.push({
       kind: 'lessons',
       title: t('plan.lesson'),
       detail: next ? `${tx(next.title)}, ${t('learn.minutes', { n: next.minutes })}` : t('plan.done'),
       to: next ? `/aprender/${next.id}` : '/aprender',
-      done: Math.min(today.lessons, 1),
-      target: 1,
+      done: Math.min(today.lessons, target),
+      target,
     });
   }
+  if (novice) return tasks;
 
   const puzzleTarget = Math.max(5, Math.round(minutes / 3));
   tasks.push({

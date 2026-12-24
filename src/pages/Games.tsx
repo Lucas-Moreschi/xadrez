@@ -4,12 +4,13 @@ import { countOf, fillDigests, filterGames, outcomeOf, rhythmOfGame, type GameFi
 import { MOVE_CLASSES } from '../analysis/review';
 import { analysisQueue, useAnalysisQueue } from '../analysis/runner';
 import { botName } from '../bots/names';
-import { parsePgn, splitPgn } from '../chess/pgn';
+import { gameKey, parsePgn, splitPgn } from '../chess/pgn';
 import { ClassIcon } from '../components/ClassIcon';
 import { GameCard } from '../components/GameCard';
 import { ImportPanel } from '../components/ImportPanel';
 import { useI18n, type I18n } from '../i18n';
 import { listGames, saveGame, type SavedGame } from '../storage/games';
+import { useProfile } from '../storage/profile';
 
 export function resultLabel(result: string): string {
   if (result === '1-0') return '1–0';
@@ -36,9 +37,21 @@ export function gameDate(game: SavedGame, lang: string): string {
 }
 
 /** Lê um texto com uma ou mais partidas e guarda as válidas. */
-async function importPgn(text: string): Promise<{ imported: number; failed: number }> {
-  let imported = 0;
+async function importPgn(text: string, mine: ReadonlySet<string>): Promise<{ added: SavedGame[]; existing: number; failed: number }> {
+  const added: SavedGame[] = [];
+  let existing = 0;
   let failed = 0;
+  const library = await listGames();
+  const known = (key: string, white: string, black: string, plies: number) =>
+    [...added, ...library].some((game) => {
+      // Ler um PGN custa caro: só confere os lances de quem já bate no resto.
+      if (game.plies !== plies || game.white !== white || game.black !== black) return false;
+      try {
+        return gameKey(parsePgn(game.pgn)) === key;
+      } catch {
+        return false;
+      }
+    });
   const now = Date.now();
   for (const [index, part] of splitPgn(text).entries()) {
     try {
@@ -47,25 +60,33 @@ async function importPgn(text: string): Promise<{ imported: number; failed: numb
         const value = game.headers[key];
         return value && value !== '?' ? value : undefined;
       };
-      await saveGame({
+      const [white, black] = [header('White') ?? '?', header('Black') ?? '?'];
+      if (known(gameKey(game), white, black, game.moves.length)) {
+        existing++;
+        continue;
+      }
+      const [isWhite, isBlack] = [mine.has(white.toLowerCase()), mine.has(black.toLowerCase())];
+      const saved: SavedGame = {
         id: `import-${now}-${index}`,
         // Mantém a ordem do arquivo: a primeira partida fica no topo da lista.
         createdAt: now - index,
         source: 'import',
-        white: header('White') ?? '?',
-        black: header('Black') ?? '?',
+        white,
+        black,
+        userColor: isWhite === isBlack ? undefined : isWhite ? 'w' : 'b',
         result: header('Result') ?? '*',
         pgn: game.pgn,
         plies: game.moves.length,
         date: header('Date'),
         event: header('Event'),
-      });
-      imported++;
+      };
+      await saveGame(saved);
+      added.push(saved);
     } catch {
       failed++;
     }
   }
-  return { imported, failed };
+  return { added, existing, failed };
 }
 
 const PAGE = 24;
@@ -75,13 +96,14 @@ const RHYTHMS = ['bullet', 'blitz', 'rapid', 'classical', 'daily'] as const;
 export function Games() {
   const i18n = useI18n();
   const { t, tx, count } = i18n;
+  const profile = useProfile();
   const queue = useAnalysisQueue();
   const [games, setGames] = useState<SavedGame[] | null>(null);
   const [importing, setImporting] = useState(false);
   // Só no celular: lá os filtros ficam recolhidos para a lista aparecer logo.
   const [open, setOpen] = useState(false);
   const [limit, setLimit] = useState(PAGE);
-  const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string; analyze?: string[] } | null>(null);
+  const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string; analyze?: string[]; /** partidas em que falta saber quem é a pessoa, e os nomes que aparecem nelas */ who?: { ids: string[]; names: string[] } } | null>(null);
   // Os filtros ficam no endereço: abrir uma partida e voltar mantém a lista como estava.
   const [params, setParams] = useSearchParams();
   const get = (key: string) => params.get(key) ?? '';
@@ -115,17 +137,33 @@ export function Games() {
   }, [loaded, queue.version, refresh, message]);
 
   const runPgnImport = async (source: string) => {
-    const { imported, failed } = await importPgn(source);
-    if (imported === 0) {
+    const mine = new Set([profile.name, profile.chesscom, profile.lichess].map((name) => name.trim().toLowerCase()).filter(Boolean));
+    const { added, existing, failed } = await importPgn(source, mine);
+    if (added.length === 0 && existing === 0) {
       setMessage({ kind: 'error', text: t('games.importNothing') });
       return false;
     }
-    const parts = [count('games.imported', imported)];
+    const parts = added.length > 0 ? [count('games.imported', added.length)] : [];
+    if (existing > 0) parts.push(count('import.existing', existing));
     if (failed > 0) parts.push(count('games.importFailed', failed));
-    setMessage({ kind: 'ok', text: parts.join(' ') });
+    const unknown = added.filter((game) => !game.userColor);
+    const seen = new Map<string, number>();
+    for (const name of unknown.flatMap((game) => [game.white, game.black])) if (name !== '?') seen.set(name, (seen.get(name) ?? 0) + 1);
+    const names = [...seen].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([name]) => name);
+    setMessage({ kind: 'ok', text: parts.join(' '), analyze: added.map((game) => game.id), who: names.length > 0 ? { ids: unknown.map((game) => game.id), names } : undefined });
     setImporting(false);
     refresh();
     return true;
+  };
+
+  const claim = async (name: string | null) => {
+    if (!message?.who) return;
+    const { ids } = message.who;
+    setMessage({ ...message, who: undefined });
+    for (const game of games ?? []) {
+      if (name && ids.includes(game.id) && (game.white === name) !== (game.black === name)) await saveGame({ ...game, userColor: game.white === name ? 'w' : 'b' });
+    }
+    refresh();
   };
 
   const list = games ?? [];
@@ -187,7 +225,20 @@ export function Games() {
       {message && (
         <div className={`notice notice--${message.kind}`} role="status">
           <p>{message.text}</p>
-          {message.analyze && message.analyze.length > 0 && queued === 0 && (
+          {message.who && (
+            <div className="actions">
+              <p>{t('games.who')}</p>
+              {message.who.names.map((name) => (
+                <button key={name} type="button" className="btn" onClick={() => void claim(name)}>
+                  {name}
+                </button>
+              ))}
+              <button type="button" className="btn btn--quiet" onClick={() => void claim(null)}>
+                {t('games.whoNone')}
+              </button>
+            </div>
+          )}
+          {!message.who && message.analyze && message.analyze.length > 0 && queued === 0 && (
             <button
               type="button"
               className="btn"

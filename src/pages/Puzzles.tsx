@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import type { Side } from '../chess/clock';
 import { uciToMove } from '../chess/game';
+import { ChallengePicker, SolutionStepper } from '../components/ChallengePicker';
 import { MoveBar } from '../components/MoveBar';
 import { useI18n } from '../i18n';
 import { logActivity } from '../progress/day';
 import { loadProfile, updateProfile, useProfile } from '../storage/profile';
+import { SHIFT, useChallenge } from '../train/challenge';
 import { dueFailed, loadHistory, recordAttempt } from '../train/history';
 import { PuzzleBoard, type PuzzleStatus } from '../train/PuzzleBoard';
 import { findPuzzle, pickPuzzles, type Puzzle } from '../train/puzzles';
@@ -21,7 +23,8 @@ interface Outcome {
 }
 
 /** Escolhe o próximo problema: perto do rating do jogador (modo normal) ou o próximo errado da fila (revisão). */
-async function nextPuzzle(mode: Mode, themeId: string | null, skip: ReadonlySet<string>): Promise<Puzzle | null> {
+async function nextPuzzle(mode: Mode, themeId: string | null, skip: ReadonlySet<string>, shift: number, retry: readonly Puzzle[]): Promise<Puzzle | null> {
+  if (retry.length > 0) return retry.find((puzzle) => !skip.has(puzzle.id)) ?? null;
   const history = await loadHistory();
   if (mode === 'review') {
     for (const [id, record] of dueFailed(history)) {
@@ -31,7 +34,7 @@ async function nextPuzzle(mode: Mode, themeId: string | null, skip: ReadonlySet<
     }
     return null;
   }
-  const { r } = (await loadProfile()).puzzle;
+  const r = Math.max(400, (await loadProfile()).puzzle.r + shift);
   const seen = new Set([...history.keys(), ...skip]);
   const [puzzle] = await pickPuzzles({ rating: [r - 120, r + 120], themes: themeId ? [themeId] : undefined, count: 1, exclude: seen });
   if (puzzle) return puzzle;
@@ -49,6 +52,10 @@ export default function PuzzlesPage() {
   const themeId = params.get('tema');
   const theme = themeId ? findTheme(themeId) : undefined;
   const profile = useProfile();
+  // Vindo de uma corrida: os problemas que a pessoa acabou de errar.
+  const [retry] = useState((useLocation().state as { retry?: Puzzle[] } | null)?.retry ?? []);
+  const [challenge, setChallenge] = useChallenge();
+  const shift = useRef(SHIFT[challenge]);
 
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [state, setState] = useState<'loading' | 'solving' | 'done' | 'empty' | 'error'>('loading');
@@ -57,6 +64,7 @@ export default function PuzzlesPage() {
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [reveal, setReveal] = useState(0);
   const [hint, setHint] = useState(0);
+  const [view, setView] = useState<number | null>(null);
   const [tally, setTally] = useState({ solved: 0, total: 0 });
   const done = useRef(new Set<string>());
 
@@ -66,14 +74,15 @@ export default function PuzzlesPage() {
     setReveal(0);
     setHint(0);
     setStatus('playing');
-    nextPuzzle(mode, themeId, done.current).then(
+    setView(null);
+    nextPuzzle(mode, themeId, done.current, shift.current, mode === 'review' ? retry : []).then(
       (next) => {
         setPuzzle(next);
         setState(next ? 'solving' : 'empty');
       },
       () => setState('error'),
     );
-  }, [mode, themeId]);
+  }, [mode, themeId, retry]);
 
   useEffect(() => {
     done.current = new Set();
@@ -101,6 +110,13 @@ export default function PuzzlesPage() {
     setState('done');
   };
 
+  // Pular e trocar a dificuldade não custam nada enquanto a pessoa não errou nem pediu ajuda.
+  const untouched = state === 'solving' && status === 'playing' && hint === 0 && reveal === 0;
+  const skip = () => {
+    if (puzzle) done.current.add(puzzle.id);
+    load();
+  };
+
   const analyse = () => {
     if (!puzzle) return;
     const chess = new Chess(puzzle.fen);
@@ -120,6 +136,7 @@ export default function PuzzlesPage() {
               puzzle={puzzle}
               reveal={reveal}
               hint={hint}
+              view={view ?? undefined}
               onStatus={(value, who) => (setStatus(value), setSide(who))}
               onDone={(result) => void finish(result)}
             />
@@ -161,6 +178,11 @@ export default function PuzzlesPage() {
                   <button type="button" className="btn" onClick={() => setReveal((n) => n + 1)}>
                     {t('learn.showAnswer')}
                   </button>
+                  {untouched && (
+                    <button type="button" className="btn" onClick={skip}>
+                      {t('train.skip')}
+                    </button>
+                  )}
                 </>
               )
             }
@@ -197,9 +219,20 @@ export default function PuzzlesPage() {
         )}
 
         {state === 'solving' && <p className="fineprint">{t('train.rule')}</p>}
+        {mode === 'rated' && (
+          <ChallengePicker
+            value={challenge}
+            onChange={(value) => {
+              setChallenge(value);
+              shift.current = SHIFT[value];
+              if (untouched) skip();
+            }}
+          />
+        )}
 
         {state === 'done' && outcome && puzzle && (
           <>
+            <SolutionStepper at={view ?? puzzle.moves.length} total={puzzle.moves.length} onChange={setView} />
             <p className="fineprint">
               {t('train.puzzleRating', { n: puzzle.rating })}
             </p>

@@ -1,9 +1,10 @@
 import { countOf } from '../analysis/digest';
 import type { PieceName } from '../components/Piece';
 import { LESSONS, lessonsOf } from '../learn/catalog';
-import type { LearnState } from '../learn/progress';
-import type { SavedGame } from '../storage/games';
-import type { Profile } from '../storage/profile';
+import type { LearnState, LessonProgress } from '../learn/progress';
+import { getData, listData } from '../storage/data';
+import { listGames, type SavedGame } from '../storage/games';
+import { loadProfile, updateProfile, type Profile } from '../storage/profile';
 
 export interface AchievementInput {
   profile: Profile;
@@ -84,4 +85,25 @@ export function newAchievements(input: AchievementInput): Record<string, number>
     if (have >= need) fresh[id] = Date.now();
   }
   return fresh;
+}
+
+/** Confere tudo de novo, grava as conquistas que acabaram de sair e devolve quais são. */
+export async function collectAchievements(): Promise<string[]> {
+  const [profile, lessons, games, three, five] = await Promise.all([
+    loadProfile(),
+    listData<LessonProgress>('lesson'),
+    listGames(),
+    getData<{ best: number }>('train', 'rush:3'),
+    getData<{ best: number }>('train', 'rush:5'),
+  ]);
+  const fresh = newAchievements({
+    profile,
+    learn: { loaded: true, lessons: new Map(lessons), reviews: new Map() },
+    games,
+    rushBest: Math.max(three?.best ?? 0, five?.best ?? 0),
+    analyzed: games.filter((game) => game.userColor && game.result !== '*' && game.accuracy).length,
+  });
+  const ids = Object.keys(fresh);
+  if (ids.length > 0) await updateProfile((latest) => ({ achievements: { ...fresh, ...latest.achievements } }));
+  return ids;
 }

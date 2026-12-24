@@ -5,7 +5,7 @@ import { getData, onDataChange, putData } from '../storage/data';
 import type { Profile } from '../storage/profile';
 import { EMPTY_DAY, totalOf, type Activity, type DayLog } from './day';
 import type { Insights } from './insights';
-import { currentLevel } from './plan';
+import { currentLevel, learningMoves } from './plan';
 import { dayKey } from './streak';
 import { hasTimeProblem, mainRhythm } from './timing';
 
@@ -30,6 +30,8 @@ export interface WeekPlan {
   level: number;
   minutes: number;
   goals: WeekGoal[];
+  /** só lições: a pessoa ainda aprende a mover as peças */
+  novice?: boolean;
 }
 
 /** dias de estudo por semana que o plano supõe: sobram dois de folga */
@@ -43,6 +45,12 @@ const SHARES = [
   { tactics: 0.3, games: 0.25, endgames: 0.15, strategy: 0.2, openings: 0.1 },
   { tactics: 0.25, games: 0.25, endgames: 0.15, strategy: 0.2, openings: 0.15 },
 ];
+/** O motivo dito nas boas-vindas puxa o tempo: quem quer subir de rating faz mais tática; os outros jogam mais. */
+function tilt(share: (typeof SHARES)[number], motive: Profile['motive']): (typeof SHARES)[number] {
+  if (!motive) return share;
+  const move = motive === 'rating' ? 0.05 : -0.1;
+  return { ...share, tactics: share.tactics + move, games: share.games - move };
+}
 /** parte do tempo reservada para as lições do curso, enquanto houver lição em aberto */
 const LESSON_SHARE = 0.25;
 /** minutos que cada coisa costuma levar */
@@ -84,7 +92,7 @@ export function buildWeek({ profile, learn, insights, mistakes, now = Date.now()
   const level = currentLevel(profile, learn);
   const minutes = profile.minutesPerDay;
   const total = minutes * STUDY_DAYS;
-  const share = SHARES[level] ?? SHARES[0];
+  const share = tilt(SHARES[level] ?? SHARES[0], profile.motive);
   const open = LESSONS.filter((lesson) => lesson.level >= level && !learn.lessons.get(lesson.id)?.done);
   const rest = total * (open.length > 0 ? 1 - LESSON_SHARE : 1);
 
@@ -102,10 +110,13 @@ export function buildWeek({ profile, learn, insights, mistakes, now = Date.now()
     const each = next.reduce((sum, lesson) => sum + lesson.minutes, 0) / next.length;
     add('lessons', Math.min(open.length, Math.max(1, Math.round((total * LESSON_SHARE + rest * share.strategy) / each))));
   }
+  if (learningMoves(profile, learn)) return { start: dayKey(weekStart(now).getTime()), level, minutes, goals, novice: true };
   add('games', Math.max(1, Math.round((rest * share.games) / COST.games)), late ? 'time' : undefined);
   const tactics = (rest * share.tactics * (weak === 'mid' || blunders ? 1.2 : 1)) / COST.puzzles;
   add('puzzles', Math.max(10, Math.round(tactics / 5) * 5), blunders ? 'blunders' : weak === 'mid' ? 'phaseMid' : undefined);
   if (mistakes > 0) add('mistakes', Math.min(mistakes, Math.max(3, Math.round(minutes / 5))));
+  // No primeiro nível, finais e aberturas vêm dentro das próprias lições.
+  if (level === 0) return { start: dayKey(weekStart(now).getTime()), level, minutes, goals };
   add('endgames', Math.max(1, Math.round((rest * share.endgames * (weak === 'end' ? 2 : 1)) / COST.endgames)), weak === 'end' ? 'phaseEnd' : undefined);
   add('openings', Math.max(1, Math.round((rest * share.openings * (weak === 'open' ? 2 : 1)) / COST.openings)), weak === 'open' ? 'phaseOpen' : undefined);
 
@@ -147,13 +158,13 @@ export function useWeekPlan(input: Omit<WeekInput, 'now'>, ready: boolean): { pl
   }, [start]);
 
   const { profile } = input;
-  const usable = saved && saved.minutes === profile.minutesPerDay ? saved : null;
+  const usable = saved && saved.minutes === profile.minutesPerDay && Boolean(saved.novice) === learningMoves(profile, input.learn) ? saved : null;
   const rebuild = () => void putData('train', `week:${start}`, buildWeek(input));
 
   useEffect(() => {
     // Espera o relatório carregar: sem ele o plano nasceria sem as fraquezas.
     if (ready && input.insights && saved !== undefined && !usable) rebuild();
-  }, [ready, input.insights, saved, usable, profile.minutesPerDay]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ready, input.insights, saved, usable]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return useMemo(() => ({ plan: usable, rebuild }), [usable, input.insights, input.mistakes, profile, input.learn]); // eslint-disable-line react-hooks/exhaustive-deps
 }

@@ -26,13 +26,15 @@ interface Props {
   reveal?: number;
   /** mude para mostrar o próximo lance como dica */
   hint?: number;
+  /** depois de terminar: quantos lances da solução mostrar no tabuleiro */
+  view?: number;
 }
 
 /**
  * Um problema no tabuleiro: o adversário faz o lance que arma a posição, e o usuário joga a solução.
  * Lance errado volta atrás e deixa tentar de novo; o resultado "limpo" só vale sem erro.
  */
-export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0 }: Props) {
+export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0, view }: Props) {
   const { settings } = useSettings();
   // Quantos lances da lista já estão no tabuleiro. Começa em 0 e o primeiro (do adversário) entra sozinho.
   const [played, setPlayed] = useState(0);
@@ -48,15 +50,16 @@ export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0 }: 
   const callbacks = useRef({ onStatus, onDone });
   callbacks.current = { onStatus, onDone };
 
+  const upTo = finished.current && view !== undefined ? Math.min(view, line.length) : played;
   const { chess, last } = useMemo(() => {
     const position = new Chess(puzzle.fen);
     let lastMove: [string, string] | undefined;
-    for (const uci of line.slice(0, played)) {
+    for (const uci of line.slice(0, upTo)) {
       const move = position.move(uciToMove(uci));
       lastMove = [move.from, move.to];
     }
     return { chess: position, last: lastMove };
-  }, [puzzle, line, played]);
+  }, [puzzle, line, upTo]);
 
   // Quem resolve é o lado que joga depois do primeiro lance.
   const side: Side = puzzle.fen.split(' ')[1] === 'w' ? 'b' : 'w';
@@ -156,7 +159,7 @@ export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0 }: 
         coordinates={settings.coordinates}
         syncKey={syncKey}
         shapes={shapes}
-        verdict={verdict}
+        verdict={upTo === played ? verdict : null}
         mate={chess.isCheckmate()}
         intro={side}
         onMove={(from, to) => (isPromotion(chess, from, to) ? setPromotion({ from, to }) : tryMove(from, to))}
