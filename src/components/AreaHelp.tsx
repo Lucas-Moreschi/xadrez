@@ -29,9 +29,15 @@ const AREAS: Area[] = [
   { path: '/evoluir', id: 'progress', terms: ['rating', 'accuracy'] },
 ];
 
-/** A ajuda da tela aberta: vale o endereço mais específico. Dentro de uma lição ou partida não há ajuda. */
+const INSIDE: Record<string, Area> = {
+  aprender: { path: '/aprender/', id: 'lesson', terms: ['review'] },
+  partidas: { path: '/partidas/', id: 'review', terms: ['accuracy', 'evaluation', 'blunder'] },
+};
+
+/** A ajuda da tela aberta: vale o endereço mais específico. Lição e revisão de partida têm ajuda própria. */
 export function areaOf(pathname: string): Area | undefined {
-  if (/^\/(aprender|partidas)\/./.test(pathname)) return undefined;
+  const inside = /^\/(aprender|partidas)\/./.exec(pathname);
+  if (inside) return INSIDE[inside[1]];
   return AREAS.filter((area) => pathname === area.path || pathname.startsWith(`${area.path}/`)).sort((a, b) => b.path.length - a.path.length)[0];
 }
 

@@ -105,7 +105,7 @@ export default function PuzzlesPage() {
     if (!puzzle) return;
     const chess = new Chess(puzzle.fen);
     const first = chess.move(uciToMove(puzzle.moves[0])).san;
-    navigate('/analise', { state: { startFen: puzzle.fen, moves: [first] } });
+    navigate('/analise', { state: { startFen: puzzle.fen, moves: [first], side: puzzle.fen.split(' ')[1] === 'w' ? 'b' : 'w' } });
   };
 
   const title = mode === 'review' ? t('train.review') : theme ? tx(theme.name) : t('train.puzzles');

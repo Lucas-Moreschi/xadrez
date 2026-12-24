@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
 import { Link } from 'react-router-dom';
-import { candidateWin } from '../bots/brain';
+import { TOLERANCE, winAfter } from '../analysis/retry';
 import { Board, type BoardShape, type MoveVerdict } from '../components/Board';
 import { MoveBar } from '../components/MoveBar';
 import { PromotionPicker } from '../components/PromotionPicker';
 import type { Side } from '../chess/clock';
 import { destsOf, isPromotion } from '../chess/game';
-import { getEngine } from '../engine/uci';
 import { useI18n } from '../i18n';
 import { logActivity } from '../progress/day';
 import { useInsights } from '../progress/insights';
@@ -15,16 +14,6 @@ import { pendingMistakes, type MistakeRecord } from '../progress/plan';
 import { playMove } from '../sound';
 import { listData, updateData } from '../storage/data';
 import { useSettings } from '../storage/settings';
-
-/** Quanto um lance pode perder, em pontos de chance de vitória, e ainda contar como bom. */
-const TOLERANCE = 4;
-const DEPTH = 12;
-
-async function winAfter(fen: string, signal: AbortSignal): Promise<number | null> {
-  const result = await getEngine('play').search(fen, { depth: DEPTH, multipv: 1 }, signal);
-  const line = result?.lines[0];
-  return line ? candidateWin(line) : null;
-}
 
 /** "Seus erros": as posições das suas partidas em que você errou feio, para achar agora o lance certo. */
 export default function MistakesPage() {

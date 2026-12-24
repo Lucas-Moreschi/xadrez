@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Chess } from 'chess.js';
 import { formatEval, lineToEval } from '../analysis/score';
+import { dropLine, forkOf, loadStudy, newStudy, openLine, playInStudy, previousStudy, saveStudy, setAside, START, type Study } from '../analysis/study';
 import { Board, type BoardShape } from '../components/Board';
 import { EvalBar } from '../components/EvalBar';
 import { ExplorerPanel } from '../components/ExplorerPanel';
@@ -13,23 +14,27 @@ import { PromotionPicker } from '../components/PromotionPicker';
 import type { Side } from '../chess/clock';
 import { destsOf, isPromotion, other, uciToMove } from '../chess/game';
 import { identifyOpening } from '../chess/openings';
-import { parsePgn } from '../chess/pgn';
+import { buildPgn, parsePgn, pgnDate } from '../chess/pgn';
 import { getEngine, type EngineLine } from '../engine/uci';
 import { useI18n } from '../i18n';
 import { playMove } from '../sound';
+import { saveGame } from '../storage/games';
 import { useSettings } from '../storage/settings';
 import { inTable } from '../train/tablebase';
 import { pvToSan } from './GameViewer';
 
-const START = new Chess().fen();
 const MAX_DEPTH = 22;
 
-interface Line {
-  /** posição inicial e lances (SAN) da linha em estudo */
-  startFen: string;
-  moves: string[];
-  /** quantos lances da linha estão no tabuleiro */
-  cursor: number;
+/** O que outra tela manda para cá. */
+export interface AnalysisRequest {
+  startFen?: string;
+  moves?: string[];
+  /** em que lance abrir; sem isso, no último */
+  cursor?: number;
+  side?: Side;
+  /** partida de onde veio, para poder voltar a ela */
+  gameId?: string;
+  explore?: boolean;
 }
 
 function build(startFen: string, moves: readonly string[], cursor: number) {
@@ -50,14 +55,37 @@ export function AnalysisBoard() {
   const { settings } = useSettings();
   const location = useLocation();
   const navigate = useNavigate();
-  const initial = (location.state ?? null) as { startFen?: string; moves?: string[]; explore?: boolean } | null;
+  const initial = (location.state ?? null) as AnalysisRequest | null;
 
-  const [line, setLine] = useState<Line>(() => ({
-    startFen: initial?.startFen ?? START,
-    moves: initial?.moves ?? [],
-    cursor: initial?.moves?.length ?? 0,
-  }));
-  const [flipped, setFlipped] = useState(false);
+  // Sem pedido de outra tela, a análise continua de onde parou. Com um, a que estava aberta fica guardada.
+  const [study, setStudy] = useState<Study>(() => {
+    const saved = loadStudy();
+    if (!initial?.startFen && !initial?.moves) return saved ?? newStudy();
+    const moves = initial.moves ?? [];
+    return newStudy({ startFen: initial.startFen ?? START, lines: [moves], cursor: initial.cursor ?? moves.length, side: initial.side ?? 'w', gameId: initial.gameId });
+  });
+  const line = useMemo(() => ({ startFen: study.startFen, moves: study.lines[study.active], cursor: study.cursor }), [study]);
+  const [previousOne, setPreviousOne] = useState(previousStudy);
+  const [savedId, setSavedId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!initial) return;
+    if (initial.startFen || initial.moves) {
+      setAside(loadStudy());
+      setPreviousOne(previousStudy());
+    }
+    // O pedido vale uma vez só: recarregar a página não pode apagar o que foi feito depois.
+    navigate('/analise', { replace: true, state: null });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    saveStudy(study);
+    setSavedId(null);
+  }, [study]);
+  /** Troca a análise inteira e guarda a atual, para poder voltar. */
+  const replaceStudy = (next: Study) => {
+    setAside(study);
+    setPreviousOne(previousStudy());
+    setStudy(next);
+  };
   const [engineOn, setEngineOn] = useState(!initial?.explore);
   const [exploring, setExploring] = useState(Boolean(initial?.explore));
   const [multipv, setMultipv] = useState(3);
@@ -124,17 +152,7 @@ export function AnalysisBoard() {
 
   const play = useCallback(
     (from: string, to: string, promo?: string) => {
-      setLine((current) => {
-        const position = build(current.startFen, current.moves, current.cursor).chess;
-        try {
-          const move = position.move({ from, to, promotion: promo });
-          // Jogar um lance no meio da linha descarta o que vinha depois, a não ser que seja o mesmo lance.
-          if (current.moves[current.cursor] === move.san) return { ...current, cursor: current.cursor + 1 };
-          return { ...current, moves: [...current.moves.slice(0, current.cursor), move.san], cursor: current.cursor + 1 };
-        } catch {
-          return current;
-        }
-      });
+      setStudy((current) => playInStudy(current, { from, to, promotion: promo }));
     },
     [],
   );
@@ -148,14 +166,14 @@ export function AnalysisBoard() {
   );
 
   const go = useCallback((cursor: number) => {
-    setLine((current) => ({ ...current, cursor: Math.max(0, Math.min(current.moves.length, cursor)) }));
+    setStudy((current) => ({ ...current, cursor: Math.max(0, Math.min(current.lines[current.active].length, cursor)) }));
   }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
-      if (event.key === 'ArrowLeft') setLine((c) => ({ ...c, cursor: Math.max(0, c.cursor - 1) }));
-      else if (event.key === 'ArrowRight') setLine((c) => ({ ...c, cursor: Math.min(c.moves.length, c.cursor + 1) }));
+      if (event.key === 'ArrowLeft') setStudy((c) => ({ ...c, cursor: Math.max(0, c.cursor - 1) }));
+      else if (event.key === 'ArrowRight') setStudy((c) => ({ ...c, cursor: Math.min(c.lines[c.active].length, c.cursor + 1) }));
       else return;
       event.preventDefault();
     };
@@ -167,11 +185,11 @@ export function AnalysisBoard() {
     const text = loadText.trim();
     try {
       const position = new Chess(text);
-      setLine({ startFen: position.fen(), moves: [], cursor: 0 });
+      replaceStudy(newStudy({ startFen: position.fen(), side: position.turn() }));
     } catch {
       try {
         const parsed = parsePgn(text);
-        setLine({ startFen: parsed.startFen, moves: parsed.moves.map((m) => m.san), cursor: parsed.moves.length });
+        replaceStudy(newStudy({ startFen: parsed.startFen, lines: [parsed.moves.map((m) => m.san)], cursor: parsed.moves.length }));
       } catch {
         setLoadError(true);
         return;
@@ -194,13 +212,29 @@ export function AnalysisBoard() {
     window.setTimeout(() => setCopied(null), 2000);
   };
 
+  // Vai para a lista de partidas com o caminho aberto; os outros caminhos continuam aqui.
+  const save = async () => {
+    const now = Date.now();
+    const date = pgnDate(now);
+    const [white, black] = [t('side.w'), t('side.b')];
+    const pgn = buildPgn(line.moves, { ...(line.startFen === START ? {} : { FEN: line.startFen }), Event: t('board.title'), Date: date, White: white, Black: black, Result: '*' });
+    const id = `import-${now}-0`;
+    await saveGame({ id, createdAt: now, source: 'import', white, black, result: '*', pgn, plies: line.moves.length, date, event: t('board.title') });
+    setSavedId(id);
+  };
+  const forkLabel = (index: number) => {
+    const at = forkOf(study, index);
+    const absolute = startPly + at;
+    return `${Math.floor(absolute / 2) + 1}${absolute % 2 === 0 ? '.' : '…'} ${san(study.lines[index][at] ?? '')}`;
+  };
+
   const playSan = (move: string) => {
     const made = new Chess(fen).move(move);
     play(made.from, made.to, made.promotion);
   };
   const previous = line.cursor > 0 ? { fen: fens[line.cursor - 2] ?? line.startFen, san: line.moves[line.cursor - 1] } : null;
 
-  const bottom: Side = flipped ? 'b' : 'w';
+  const bottom = study.side;
   const best = lines[0];
   const evaluation = best ? lineToEval(best, turn) : null;
   const shapes = useMemo<BoardShape[]>(
@@ -262,6 +296,11 @@ export function AnalysisBoard() {
       </section>
 
       <aside className="panel">
+        {study.gameId && (
+          <Link className="backlink" to={`/partidas/${study.gameId}`} state={study.active === 0 ? { ply: study.cursor } : undefined}>
+            ‹ {t('board.backToGame')}
+          </Link>
+        )}
         <div className="panel__topo">
           <h1 className="panel__title">{t('board.title')}</h1>
           <Gear />
@@ -335,7 +374,28 @@ export function AnalysisBoard() {
           )}
         </div>
 
+        {study.lines.length > 1 && (
+          <fieldset className="field">
+            <legend>{t('board.paths')}</legend>
+            <div className="timegrid__options">
+              {study.lines.map((_, index) => (
+                <label key={index} className="chip">
+                  <input type="radio" name="path" checked={index === study.active} onChange={() => setStudy(openLine(study, index))} />
+                  <span>{index === 0 ? t('board.mainPath') : forkLabel(index)}</span>
+                </label>
+              ))}
+              <button type="button" className="linkbtn" onClick={() => setStudy(dropLine(study, study.active))}>
+                {t('board.dropPath')}
+              </button>
+            </div>
+          </fieldset>
+        )}
         <MoveList moves={line.moves} current={line.cursor} onSelect={go} startPly={startPly} />
+        {savedId && (
+          <p className="notice" role="status">
+            {t('board.saved')} <Link to={`/partidas/${savedId}`}>{t('board.openSaved')}</Link>
+          </p>
+        )}
 
         <div className="stepper">
           <button type="button" className="btn" onClick={() => go(0)} disabled={line.cursor === 0} aria-label={t('viewer.first')}>
@@ -396,10 +456,10 @@ export function AnalysisBoard() {
           </form>
         ) : (
           <div className="actions">
-            <button type="button" className="btn" onClick={() => setFlipped((value) => !value)}>
+            <button type="button" className="btn" onClick={() => setStudy({ ...study, side: other(study.side) })}>
               {t('play.flip')}
             </button>
-            <button type="button" className="btn" onClick={() => setLine({ startFen: START, moves: [], cursor: 0 })}>
+            <button type="button" className="btn" onClick={() => replaceStudy(newStudy({ side: study.side }))}>
               {t('board.reset')}
             </button>
             <More label={t('actions.more')}>
@@ -408,6 +468,14 @@ export function AnalysisBoard() {
                   {t('board.playFromHere')}
                 </button>
               )}
+              {previousOne && (
+                <button type="button" className="btn" onClick={() => replaceStudy(previousOne)}>
+                  {t('board.previous')}
+                </button>
+              )}
+              <button type="button" className="btn" onClick={() => void save()} disabled={line.moves.length === 0}>
+                {t('board.save')}
+              </button>
               <button type="button" className="btn" onClick={() => setLoading(true)}>
                 {t('board.load')}
               </button>
