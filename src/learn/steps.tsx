@@ -1,7 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Chess, type PieceSymbol } from 'chess.js';
 import { APPLAUSE, Board, LitSquares, type BoardShape, type MoveVerdict } from '../components/Board';
+import { buzz } from '../components/aparelho';
 import { EnterZone } from '../components/EnterZone';
+import { glide } from '../components/motion';
+import { useKeys } from '../components/teclas';
 import { Coach, CoachContext, useCoach } from '../components/Coach';
 import { MoveBar } from '../components/MoveBar';
 import { PromotionPicker } from '../components/PromotionPicker';
@@ -55,12 +58,14 @@ function Frame({ board, bar, task, barTask = false, speech, reply, children }: {
   const { head, place } = useContext(StepChrome);
   const text = useRef<HTMLParagraphElement>(null);
   useEffect(() => text.current?.focus({ preventScroll: true }), []);
+  const spot = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => glide(spot.current!), []);
   const { lit, mouth, recorded } = useVoice(speech.text, speech.fen === undefined ? null : { fen: speech.fen, squares: speech.squares, side: speech.side ?? 'w' });
   const { setSlot, value } = useCoach(mouth);
   return (
     <div className="play lesson">
       <section className="play__stage">
-        <div className="play__board">
+        <div ref={spot} className="play__board">
           <LitSquares.Provider value={lit}>{board}</LitSquares.Provider>
         </div>
         <CoachContext.Provider value={value}>{bar}</CoachContext.Provider>
@@ -445,6 +450,18 @@ export function ChoiceView({ step, mode, onDone }: ViewProps<ChoiceStep>) {
   const over = solved || (mode === 'test' && tried.length > 0);
   const shapes = useMemo(() => shapesOf(step), [step]);
   const lesson = step.explain ? tx(step.explain) : t(solved ? 'learn.correct' : 'learn.wrongChoice');
+  const choose = (index: number) => {
+    const right = index === step.answer;
+    if (settings.sound) playSound(right ? 'right' : 'wrong');
+    if (settings.effects) buzz(right ? 25 : [40, 50, 40]);
+    setTried((list) => [...list, index]);
+  };
+  useKeys((key) => {
+    const index = Number(key) - 1;
+    if (over || !step.options[index] || tried.includes(index)) return false;
+    choose(index);
+    return true;
+  });
 
   return (
     <Frame
@@ -470,7 +487,7 @@ export function ChoiceView({ step, mode, onDone }: ViewProps<ChoiceStep>) {
               type="button"
               className={`choice${state ? ` choice--${state}` : ''}`}
               disabled={over || tried.includes(index)}
-              onClick={() => setTried((list) => [...list, index])}
+              onClick={() => choose(index)}
             >
               {tx(option)}
               {state && (

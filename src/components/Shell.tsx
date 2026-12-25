@@ -5,6 +5,7 @@ import { openTheWay } from '../learn/player';
 import { useSettings } from '../storage/settings';
 import { useProfile } from '../storage/profile';
 import { AreaHelp, areaOf } from './AreaHelp';
+import { keepAwake } from './aparelho';
 import { Avatar } from './Avatar';
 import { DataNotice } from './DataNotice';
 import { arrive } from './motion';
@@ -232,9 +233,10 @@ export function Shell({ children }: { children: ReactNode }) {
     started.current = true;
   }, [pathname]);
 
+  const focus = FOCUS.test(pathname);
+  useEffect(() => (focus ? keepAwake() : undefined), [focus]);
   if (pathname === '/bem-vindo') return <main>{children}</main>;
 
-  const focus = FOCUS.test(pathname);
   const parent = /^\/(aprender|treinar|partidas)\/./.test(pathname) ? links[index] : undefined;
   return (
     <div

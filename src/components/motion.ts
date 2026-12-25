@@ -21,3 +21,20 @@ export function arrive(main: Element): void {
   play.querySelector('.play__stage')?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
   slideIn(play);
 }
+
+let spot: { rect: DOMRect; at: number } | null = null;
+
+/** No celular a pergunta com respostas embaixo pede o tabuleiro em outro lugar: em vez de pular, ele desliza de onde estava no passo anterior. */
+export function glide(board: HTMLElement): () => void {
+  const from = spot;
+  const to = board.getBoundingClientRect();
+  if (from && performance.now() - from.at < 400 && from.rect.width > 0 && to.width > 0 && !calm()) {
+    const [x, y, scale] = [from.rect.left - to.left, from.rect.top - to.top, from.rect.width / to.width];
+    if (Math.abs(x) + Math.abs(y) > 2) {
+      board.animate([{ transform: `translate(${x}px, ${y}px) scale(${scale})`, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], { duration: 260, easing: EASE });
+    }
+  }
+  return () => {
+    spot = { rect: board.getBoundingClientRect(), at: performance.now() };
+  };
+}

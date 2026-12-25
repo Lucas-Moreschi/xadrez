@@ -11,6 +11,7 @@ import { useI18n } from '../i18n';
 import { playClass, playSound } from '../sound';
 import { useSettings } from '../storage/settings';
 import '../styles/partida.css';
+import { buzz } from './aparelho';
 import { BoardGrid, describeChange } from './BoardGrid';
 import { descend, sceneKey } from './camera';
 import { classArt } from './ClassIcon';
@@ -289,6 +290,10 @@ export function Board(props: BoardProps) {
     if (verdict?.brilliant && sound) playClass('brilliant');
     else if (verdict && sound && (!verdict.ok || verdict.end)) playSound(verdict.ok ? 'right' : 'wrong');
   }, [verdict]); // eslint-disable-line react-hooks/exhaustive-deps
+  const feel = settings.effects;
+  useEffect(() => {
+    if (feel && verdict && (!verdict.ok || verdict.end)) buzz(verdict.brilliant ? [20, 40, 20, 40, 60] : verdict.ok ? 25 : [40, 50, 40]);
+  }, [verdict]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     setWave(null);
     if (!verdict || calm()) return;
@@ -348,6 +353,8 @@ export function Board(props: BoardProps) {
     const before = told.current;
     if (before === fen) return;
     told.current = fen;
+    // O adversário respondeu: um toque leve chama quem olhou para o lado; xeque chama mais.
+    if (feel && movable === turn && lastMove) buzz(check ? [20, 30, 20] : 12);
     setSpoken(props.blind ? '' : describeChange({ t }, before, { fen, lastMove, check, mate, yourTurn: movable === turn }));
   }, [fen]); // eslint-disable-line react-hooks/exhaustive-deps
 
