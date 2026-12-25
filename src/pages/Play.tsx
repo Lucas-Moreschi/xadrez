@@ -9,6 +9,7 @@ import { BlindPanel } from '../components/BlindPanel';
 import { Board, type BoardShape } from '../components/Board';
 import { ClockFace } from '../components/ClockFace';
 import { Gear } from '../components/Gear';
+import { More } from '../components/More';
 import { MoveList } from '../components/MoveList';
 import { Piece, type PieceName } from '../components/Piece';
 import { PromotionPicker } from '../components/PromotionPicker';
@@ -675,12 +676,45 @@ export function Play() {
   const elsewhere = playing && game.owner === 'other';
   const waitingBot = playing && !friend && !userTurn && mine;
 
+  /** o que se usa pouco: no computador fica junto dos outros botões, no celular dentro de "Opções" */
+  const extras = (
+    <>
+      {!rotating && (
+        <button type="button" className="btn" onClick={() => setFlipped((value) => !value)}>
+          {t('play.flip')}
+        </button>
+      )}
+      {friend && (
+        <button type="button" className="btn" onClick={() => game.fixBoard(rotating)}>
+          {t(rotating ? 'play.rotateStop' : 'play.rotateStart')}
+        </button>
+      )}
+      {ply > 0 && (
+        <button type="button" className="btn" onClick={() => (friend ? setConfirming('draw') : void askDraw())} disabled={!friend && (!userTurn || asking !== null || (refused !== null && ply < refused + 10))}>
+          {t(friend ? 'play.drawAgree' : 'play.drawOffer')}
+        </button>
+      )}
+      {canAbort(state) ? (
+        <button type="button" className="btn btn--quiet-danger" onClick={game.abort}>
+          {t('play.abort')}
+        </button>
+      ) : (
+        <button type="button" className="btn btn--quiet-danger" onClick={() => setConfirming('resign')}>
+          {t('play.resign')}
+        </button>
+      )}
+    </>
+  );
+  const at = viewing ? seen! : ply;
+
   return (
     <div className={`play play--jogo${state.phase === 'setup' ? ' play--setup' : ''}`}>
       <section className="play__stage">
         {strip(top)}
         <div className="play__board">
           <Board
+            // no celular ele fica escondido na escolha da partida: nasce de novo ao começar, já com o tamanho certo para as setas
+            key={state.phase === 'setup' ? 'setup' : 'game'}
             fen={careful?.fen ?? shown.fen()}
             orientation={bottom}
             turn={careful ? other(state.userColor) : shown.turn()}
@@ -832,7 +866,7 @@ export function Play() {
               <h2 className="report__title">{t('moves.title')}</h2>
               <Gear />
             </div>
-            <MoveList moves={state.moves} current={viewing ? seen! : ply} onSelect={blind ? undefined : look} />
+            <MoveList moves={state.moves} current={at} onSelect={blind ? undefined : look} />
             {viewing && (
               <button type="button" className="btn" onClick={() => setSeen(null)}>
                 {t(playing ? 'play.backToNow' : 'play.backToEnd')}
@@ -863,7 +897,7 @@ export function Play() {
                   </button>
                 </div>
               ) : (
-                <div className="actions">
+                <div className="actions jogo__acoes">
                   {assisted && (
                     <button type="button" className="btn" onClick={() => void askHint()} disabled={!watch || asking !== null || hinted?.open}>
                       {t(asking === 'hint' ? 'play.hintWait' : hinted && !hinted.open ? 'hint.show' : 'play.hint')}
@@ -874,34 +908,41 @@ export function Play() {
                       {t('play.undo')}
                     </button>
                   )}
-                  {!rotating && (
-                    <button type="button" className="btn" onClick={() => setFlipped((value) => !value)}>
-                      {t('play.flip')}
-                    </button>
-                  )}
-                  {friend && (
-                    <button type="button" className="btn" onClick={() => game.fixBoard(rotating)}>
-                      {t(rotating ? 'play.rotateStop' : 'play.rotateStart')}
-                    </button>
-                  )}
-                  {ply > 0 && (
-                    <button type="button" className="btn" onClick={() => (friend ? setConfirming('draw') : void askDraw())} disabled={!friend && (!userTurn || asking !== null || (refused !== null && ply < refused + 10))}>
-                      {t(friend ? 'play.drawAgree' : 'play.drawOffer')}
-                    </button>
-                  )}
-                  {canAbort(state) ? (
-                    <button type="button" className="btn btn--quiet-danger" onClick={game.abort}>
-                      {t('play.abort')}
-                    </button>
-                  ) : (
-                    <button type="button" className="btn btn--quiet-danger" onClick={() => setConfirming('resign')}>
-                      {t('play.resign')}
-                    </button>
-                  )}
+                  {extras}
                   {refused === ply && bot && <p className="field__note" role="status">{t('play.drawRefused', { name: bot.name })}</p>}
                   {state.clock === null && canUndo && isRated(state, bot) && <p className="field__note">{t('play.undoNote')}</p>}
                 </div>
               ))}
+            {/* no celular, presa embaixo da tela */}
+            {!outcome && !careful && !confirming && !elsewhere && (
+              <div className="jogo__barra">
+                {playing && mine && (
+                  <More label={t('painel.open')}>
+                    {state.clock === null && (
+                      <button type="button" className="btn" onClick={game.undo} disabled={!canUndo || viewing}>
+                        {t('play.undo')}
+                      </button>
+                    )}
+                    {extras}
+                  </More>
+                )}
+                {assisted && (
+                  <button type="button" className="btn" onClick={() => void askHint()} disabled={!watch || asking !== null || hinted?.open}>
+                    {t(asking === 'hint' ? 'play.hintWait' : hinted && !hinted.open ? 'hint.show' : 'play.hint')}
+                  </button>
+                )}
+                {!blind && (
+                  <>
+                    <button type="button" className="btn jogo__seta" onClick={() => look(at - 1)} disabled={at === 0} aria-label={t('viewer.prev')}>
+                      ‹
+                    </button>
+                    <button type="button" className="btn jogo__seta" onClick={() => look(at + 1)} disabled={at >= ply} aria-label={t('viewer.next')}>
+                      ›
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
           </>
         )}
       </aside>

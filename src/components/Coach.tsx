@@ -1,4 +1,4 @@
-import { createContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { createContext, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { mouthAt } from '../learn/mouth';
 import { narrator } from '../learn/player';
 import '../styles/mestre.css';
@@ -57,12 +57,39 @@ export function CoachFace({ mouth }: { mouth: string | null }) {
   );
 }
 
+/** No celular a fala longa não cabe inteira no balão: ele rola sozinho junto com a voz, até a pessoa mexer nele. Fala nova começa do alto. */
+export function useFollow(box: RefObject<HTMLElement | null>, mouth: string | null, said?: unknown) {
+  useEffect(() => {
+    box.current?.scrollTo(0, 0); // sem devolver nada: no Chrome novo isto devolve uma promessa, e o React a tomaria pela limpeza do efeito
+  }, [box, said]);
+  useEffect(() => {
+    const element = box.current;
+    if (!mouth || !element) return;
+    const audio = narrator();
+    const follow = () => {
+      if (element.scrollHeight - element.clientHeight < 4 || !audio.duration) return;
+      element.scrollTo({ top: (audio.currentTime / audio.duration) * element.scrollHeight - element.clientHeight / 2, behavior: 'smooth' });
+    };
+    const timer = window.setInterval(follow, 400);
+    const stop = () => window.clearInterval(timer);
+    element.addEventListener('pointerdown', stop);
+    element.addEventListener('wheel', stop, { passive: true });
+    return () => {
+      stop();
+      element.removeEventListener('pointerdown', stop);
+      element.removeEventListener('wheel', stop);
+    };
+  }, [box, mouth]);
+}
+
 /** O treinador e o balão com o que ele diz agora. A resposta de cada lance chega pela barra do tabuleiro. */
 export function Coach({ setSlot, mouth = null, bar = false, children }: { setSlot?: (slot: HTMLElement | null) => void; mouth?: string | null; /** no celular a barra fala por ele */ bar?: boolean; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  useFollow(box, mouth);
   return (
     <div className={`fala${bar ? ' fala--barra' : ''}`}>
       <CoachFace mouth={mouth} />
-      <div className="fala__balao">
+      <div ref={box} className="fala__balao">
         {children}
         {setSlot && <div ref={setSlot} className="fala__vaga" />}
       </div>

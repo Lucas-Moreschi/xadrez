@@ -6,6 +6,9 @@ export const pt = {
   'nav.games': 'Partidas',
   'nav.settings': 'Ajustes',
 
+  'painel.open': 'Opções',
+  'painel.close': 'Fechar',
+
   'side.w': 'Brancas',
   'side.b': 'Pretas',
 

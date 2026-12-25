@@ -4,6 +4,7 @@ import { Board, type BoardShape, type MoveVerdict } from '../components/Board';
 import { ChallengePicker, SolutionStepper } from '../components/ChallengePicker';
 import { LoadError } from '../components/LoadError';
 import { Loading } from '../components/Loading';
+import { Painel } from '../components/Painel';
 import { MoveBar } from '../components/MoveBar';
 import { WhyButton, WhyText } from '../components/Why';
 import { useI18n } from '../i18n';
@@ -154,20 +155,23 @@ export default function CalculationPage() {
           {state === 'wrong' && (impossible ? t('calc.impossible') : why.thinking || why.text(true) ? <WhyText why={why} over /> : null)}
         </MoveBar>
       </section>
-      <aside className="panel lesson__panel">
-        <header className="lesson__head">
-          <Link className="backlink" to="/treinar">
-            ‹ {t('nav.train')}
-          </Link>
-          <h1 className="lesson__title">{t('calc.title')}</h1>
-          <p className="lesson__progress">{t('calc.streak', { n: streak, best })}</p>
-        </header>
+      <Painel
+        extra={state !== 'asking' && <SolutionStepper at={at} total={task.fens.length - 1} onChange={setView} />}
+        head={
+            <header className="lesson__head">
+              <Link className="backlink" to="/treinar">
+                ‹ {t('nav.train')}
+              </Link>
+              <h1 className="lesson__title">{t('calc.title')}</h1>
+              <p className="lesson__progress">{t('calc.streak', { n: streak, best })}</p>
+            </header>
+        }
+      >
         <p className="lesson__text">{t('calc.imagine')}</p>
         <p className="vision__line">{san(task.shown)}</p>
-        {state !== 'asking' && <SolutionStepper at={at} total={task.fens.length - 1} onChange={setView} />}
         <p className="fineprint">{t('calc.help')}</p>
         {state === 'asking' && <ChallengePicker value={challenge} onChange={(value) => (setFrom(null), setChallenge(value))} />}
-      </aside>
+      </Painel>
     </div>
   );
 }

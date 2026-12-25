@@ -1,0 +1,668 @@
+/* No celular e no tablet, tela com tabuleiro não rola. De cima para baixo: cabeçalho, fala do treinador, tabuleiro, botões.
+   Quem cede espaço é a fala (ou, na partida e na análise, o painel): o tabuleiro fica sempre no mesmo lugar e do mesmo tamanho. */
+
+/* ---------- Peças que só existem num dos dois tamanhos ---------- */
+
+.painel__folha,
+.painel__extra,
+.movebar__fala,
+.movebar__balao,
+.movebar__vez {
+  display: contents;
+}
+.painel__topo,
+.painel__abre,
+.jogo__barra,
+.fala__celular {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  .shell:has(.play__stage):not(:has(.play--setup)) {
+    --topo: 48px;
+    --bottom-nav: 0px;
+    /* o que sobra para o resto da tela; numa pergunta com respostas embaixo, mais */
+    --resto: 250px;
+    --tab: min(100vw - 2 * var(--pad), 100dvh - var(--topo) - var(--resto));
+
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding-bottom: 0;
+
+    &:has(.choices) {
+      --resto: 340px;
+    }
+    .nav,
+    .lado__pe .lado__item:last-child {
+      display: none;
+    }
+    .lado {
+      flex: none;
+    }
+    .duvida {
+      top: 6px;
+      right: 56px;
+    }
+    /* embaixo do botão, para não cobrir o título */
+    .duvida__nova {
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 6;
+    }
+    /* só a seta: o nome da tela vem ao lado dela */
+    .lado__volta {
+      width: 44px;
+      padding-left: 10px;
+      font-size: 0;
+    }
+    .shell__main {
+      position: relative;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+    .play {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      min-height: 0;
+    }
+    .play__stage,
+    .movebar {
+      display: contents;
+    }
+    .play__board {
+      flex: none;
+      order: 3;
+      align-self: center;
+      width: var(--tab);
+    }
+    /* entre um problema e outro o lugar do tabuleiro continua guardado */
+    .play__board:empty {
+      aspect-ratio: 1;
+    }
+    .btn {
+      min-height: 44px;
+    }
+
+    /* ---------- Lição e treinos ---------- */
+
+    .lesson__panel {
+      display: contents;
+    }
+    .lesson__head {
+      display: flex;
+      flex: none;
+      flex-flow: row nowrap;
+      order: 0;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      padding: 0;
+      border: 0;
+    }
+    .lesson__head:not(:has(> :not(.lesson__title, .backlink))) {
+      min-height: 0;
+    }
+    .lesson__title {
+      position: absolute;
+      top: calc(-1 * var(--topo));
+      right: 100px;
+      left: 46px;
+      height: var(--topo);
+      padding: 0;
+      overflow: hidden;
+      font-size: 1.125rem;
+      line-height: var(--topo);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--sobre-feltro);
+    }
+    .lesson__label {
+      display: none;
+    }
+    .lesson__progress {
+      flex: 1;
+      flex-wrap: nowrap;
+      min-width: 0;
+      overflow: hidden;
+      color: var(--sobre-feltro);
+    }
+    .lesson__progress .path {
+      flex: 1;
+      min-width: 0;
+    }
+    .lesson__panel:has(> .som) > .lesson__head {
+      padding-right: 44px;
+    }
+    .som {
+      top: -6px;
+      right: calc(var(--pad) - 8px);
+      z-index: 2;
+      color: var(--sobre-feltro);
+    }
+    .lesson__passos {
+      display: contents;
+    }
+    .lesson__passos .btn {
+      min-width: 36px;
+      min-height: 32px;
+      margin: 0;
+      padding: 0;
+      color: var(--sobre-feltro);
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    .lesson__passos .btn:first-child {
+      order: -1;
+    }
+    .lesson__passos span {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+
+    /* a fala: ocupa o que sobra e encosta no tabuleiro */
+    .fala,
+    .movebar__fala {
+      position: relative;
+      display: grid;
+      flex: 1 1 0;
+      grid-template-columns: 50px minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      gap: 0 12px;
+      order: 1;
+      align-items: end;
+      min-height: 0;
+    }
+    .fala--barra,
+    .movebar::before {
+      display: none;
+    }
+    .mestre {
+      display: block;
+      width: 50px;
+    }
+    :is(.fala, .movebar__fala)::after {
+      content: '';
+      position: absolute;
+      bottom: 18px;
+      left: 53px;
+      width: 10px;
+      height: 18px;
+      background: light-dark(#ffffff, #f3ecdb);
+      clip-path: polygon(100% 0, 0 60%, 100% 100%);
+    }
+    .fala__balao,
+    .movebar__balao {
+      display: block;
+      min-height: 46px;
+      max-height: 100%;
+      padding: 9px 12px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      /* sombra na beira de baixo enquanto houver mais texto */
+      background:
+        linear-gradient(transparent, var(--balao) 70%) 0 100% / 100% 34px no-repeat local,
+        linear-gradient(transparent, rgb(27 42 36 / 0.32)) 0 100% / 100% 14px no-repeat scroll,
+        var(--balao);
+      box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.35);
+      scrollbar-width: none;
+    }
+    :is(.fala__balao, .movebar__balao)::before {
+      display: none;
+    }
+    .fala .lesson__text,
+    .movebar__balao {
+      font-size: 0.9375rem;
+      line-height: 1.4;
+    }
+    .movebar__balao {
+      font-size: 1rem;
+    }
+    .movebar__task {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .movebar__vez {
+      display: block;
+    }
+    .movebar__text {
+      display: inline;
+      line-height: inherit;
+    }
+    .movebar__text > span {
+      margin-left: 5px;
+    }
+    .movebar__title {
+      font-size: inherit;
+    }
+    .movebar__king {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      margin-right: 6px;
+      border-radius: 3px;
+      vertical-align: -4px;
+    }
+    /* o pedido já está escrito: basta dizer com que cor se joga */
+    .movebar:not(.movebar--right, .movebar--wrong, .movebar--info) .movebar__balao--tarefa:has(.movebar__king) .movebar__text > span,
+    :is(.movebar--right, .movebar--wrong) .movebar__king {
+      display: none;
+    }
+    .movebar--right .movebar__title {
+      color: #14624a;
+    }
+    .movebar--wrong .movebar__title {
+      color: #a3281c;
+    }
+    .fala__celular {
+      display: block;
+      margin-top: 6px;
+    }
+    .fala__celular--right strong {
+      color: #14624a;
+    }
+    .fala__celular--wrong strong {
+      color: #a3281c;
+    }
+    .fala__celular--fim {
+      margin: 0;
+    }
+    /* respondida, a explicação toma o lugar da pergunta; o leitor de tela já a ouviu pela caixa do resultado */
+    .fala:has(.fala__celular--fim) .lesson__text,
+    .feedback {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+
+    /* os botões, sempre no pé da tela */
+    .movebar__actions,
+    .lesson__panel > .actions,
+    .choices {
+      flex: none;
+      order: 5;
+    }
+    .movebar__actions,
+    .lesson__panel > .actions {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      min-height: 52px;
+      align-items: stretch;
+    }
+    /* sem botões, o lugar deles continua guardado: o tabuleiro não desce */
+    .play:has(.movebar__fala):not(:has(.movebar__actions, .painel--tela)) {
+      padding-bottom: 60px;
+    }
+    .movebar__actions .btn,
+    .lesson__panel > .actions .btn {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 4px 8px;
+      font-size: 0.9375rem;
+      line-height: 1.15;
+      white-space: normal;
+    }
+    .movebar__actions .btn--primary,
+    .lesson__panel > .actions .btn--primary {
+      flex: 2 1 auto;
+      font-size: 1.0625rem;
+    }
+    .play:has(.painel__abre) .movebar__actions {
+      margin-left: 74px;
+    }
+    .painel__abre {
+      position: absolute;
+      bottom: max(8px, env(safe-area-inset-bottom));
+      left: var(--pad);
+      display: grid;
+      width: 68px;
+      height: 52px;
+      padding: 4px 0;
+      gap: 0;
+      font-size: 0.8125rem;
+      line-height: 1.1;
+      place-items: center;
+    }
+    .painel__abre svg {
+      width: 22px;
+      height: 22px;
+    }
+    .lesson__turn,
+    .lesson__panel > :is(.field__note, .fineprint) {
+      flex: none;
+      order: 0;
+      color: var(--sobre-feltro);
+      font-size: 0.875rem;
+      line-height: 1.2;
+    }
+    .painel__extra {
+      display: block;
+      flex: none;
+      order: 2;
+    }
+
+    /* respostas de múltipla escolha: depois de responder, o Continuar aparece no lugar das que sobraram e nada muda de altura */
+    .choices {
+      display: grid;
+      gap: 6px;
+      min-height: 150px;
+      align-content: end;
+    }
+    .choice {
+      min-height: 44px;
+      padding: 5px 12px;
+      font-size: 0.9375rem;
+      line-height: 1.25;
+    }
+    /* a marca não pode empurrar o texto para mais uma linha */
+    .choice {
+      position: relative;
+      padding-right: 34px;
+    }
+    .choice__marca {
+      position: absolute;
+      right: 12px;
+    }
+    /* pergunta sem posição: o tabuleiro vazio só tomaria o lugar do texto */
+    .play:has(.choices--solta) .play__board {
+      display: none;
+    }
+    .choices--fim {
+      align-content: start;
+    }
+    .choices--fim .choice:not(.choice--right) {
+      order: 1;
+      visibility: hidden;
+    }
+    .play:has(.choices--fim) .lesson__panel > .actions {
+      position: absolute;
+      right: var(--pad);
+      bottom: max(8px, env(safe-area-inset-bottom));
+      left: var(--pad);
+    }
+
+    /* ---------- A folha de opções ---------- */
+
+    .painel__folha {
+      display: none;
+    }
+    .painel__fundo {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgb(0 0 0 / 0.5);
+    }
+    .painel__folha--aberta {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 41;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 75dvh;
+      padding: 10px 16px max(16px, env(safe-area-inset-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-radius: 14px 14px 0 0;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .painel__folha :is(.lesson__turn, .field__note, .fineprint) {
+      color: var(--ink-2);
+    }
+    .painel__topo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.125rem;
+    }
+    /* escolhas antes de começar e resultado no fim: aqui o painel é a tela */
+    .play:has(.painel--tela) :is(.play__board, .movebar__fala),
+    .painel--tela .painel__topo {
+      display: none;
+    }
+    .painel--tela .painel__folha,
+    .panel--embaixo {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      order: 4;
+      gap: 14px;
+      min-height: 0;
+      padding: 16px;
+      overflow-y: auto;
+      border: 1px solid var(--vidro-borda);
+      border-radius: var(--radius-l);
+      background: var(--paper);
+    }
+    .painel--tela .painel__folha {
+      flex: 0 1 auto;
+    }
+    .panel--embaixo {
+      position: static;
+      padding: 10px 12px;
+      gap: 10px;
+    }
+
+    /* corrida e conhecer o tabuleiro */
+    .rush {
+      flex: 1;
+      color: var(--sobre-feltro);
+    }
+    .rush__clock {
+      font-size: 1.625rem;
+    }
+    .movebar--vision {
+      display: flex;
+      flex: 1 1 0;
+      flex-flow: column;
+      order: 4;
+      justify-content: flex-start;
+      gap: 6px;
+      min-height: 0;
+      padding: 10px 14px;
+      overflow-y: auto;
+    }
+    .movebar--vision .vision__prompt {
+      margin: 0;
+      font-size: 3.5rem;
+    }
+
+    /* ---------- Partida, análise e revisão ---------- */
+
+    .play:not(.lesson) {
+      gap: 6px;
+    }
+    .play:not(.lesson) .play__board {
+      order: 1;
+    }
+    .strip {
+      flex: none;
+      order: 2;
+      height: 40px;
+    }
+    .strip:first-child {
+      order: 0;
+    }
+    .panel:not(.lesson__panel) {
+      flex: 1 1 0;
+      order: 3;
+      gap: 10px;
+      min-height: 0;
+      max-height: none;
+      padding: 10px 12px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    &:has(.play--jogo) {
+      --resto: 270px;
+    }
+    &.shell--clara {
+      --resto: 230px;
+    }
+    .play--jogo > .panel {
+      gap: 6px;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .play--jogo > .panel > * {
+      flex: none;
+    }
+    /* os avisos rolam por dentro se passarem do espaço; os lances e a barra não cedem */
+    .play--jogo > .panel > :is(.recado, .callout, .result, .blind, .openstatus) {
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 8px 12px;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+    /* aviso com botões, ou o resultado: ele toma o lugar dos lances e da barra */
+    .play--jogo > .panel:has(.recado .btn, > .result) > :is(.moves, .jogo__barra) {
+      display: none;
+    }
+    .play--jogo .recado {
+      gap: 8px;
+    }
+    .play--jogo .recado .actions {
+      flex-wrap: nowrap;
+      gap: 6px;
+    }
+    .play--jogo .recado .actions .btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 4px 8px;
+      line-height: 1.15;
+      white-space: normal;
+    }
+    .play--jogo .result__headline {
+      font-size: 1.375rem;
+    }
+    .play--jogo .result__actions {
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .play--jogo .result {
+      gap: 2px;
+      background: var(--paper);
+      border-radius: var(--radius-l);
+    }
+    .play--jogo .panel__topo,
+    .jogo__acoes {
+      display: none;
+    }
+    .play--jogo .moves {
+      display: flex;
+      order: -1;
+      gap: 2px 10px;
+      height: 40px;
+      min-height: 0;
+      max-height: none;
+      padding: 0 8px;
+      overflow: auto hidden;
+      align-items: center;
+      border-radius: var(--radius);
+      background: var(--paper);
+      scrollbar-width: none;
+      white-space: nowrap;
+    }
+    .play--jogo .moves__row {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: 2px;
+      padding: 0;
+    }
+    .play--jogo .moves__cell {
+      width: auto;
+      min-width: 0;
+      min-height: 36px;
+      padding: 4px 6px;
+      align-content: center;
+    }
+    .jogo__barra {
+      display: flex;
+      gap: 6px;
+      height: 52px;
+      margin-top: auto;
+    }
+    .jogo__barra > .btn,
+    .jogo__barra > .mais > summary {
+      height: 100%;
+      padding: 0 12px;
+    }
+    .jogo__barra > .btn {
+      flex: 1;
+    }
+    .jogo__barra > .mais {
+      flex: 1.3;
+      position: relative;
+    }
+    .jogo__barra > .mais > summary {
+      justify-content: center;
+    }
+    .jogo__barra .mais__lista {
+      position: fixed;
+      right: auto;
+      bottom: calc(66px + env(safe-area-inset-bottom));
+      left: var(--pad);
+      z-index: 20;
+    }
+    .jogo__barra .jogo__seta {
+      flex: 0 0 56px;
+      font-size: 1.5rem;
+    }
+    &.shell--clara .panel > .stepper {
+      bottom: -10px;
+      margin: 0 -12px;
+      padding: 6px 12px;
+    }
+    &.shell--clara .strip {
+      height: 30px;
+    }
+    /* na análise as cores já se veem no tabuleiro, e a engrenagem repete os Ajustes da barra de cima */
+    .play--analise :is(.strip, .panel__topo) {
+      display: none;
+    }
+  }
+}
+
+/* Celular deitado: o tabuleiro à esquerda, o resto na coluna ao lado. */
+@media (max-width: 1000px) and (orientation: landscape) and (max-height: 560px) {
+  .shell:has(.play__stage):not(:has(.play--setup)) {
+    --tab: min(52vw, 100dvh - var(--topo) - 8px);
+
+    .play:not(:has(.painel--tela)) {
+      padding-left: calc(var(--tab) + 12px);
+    }
+    .play__board {
+      position: absolute;
+      top: 0;
+      left: var(--pad);
+    }
+    .painel__abre {
+      left: calc(var(--pad) + var(--tab) + 12px);
+    }
+    .play:has(.choices--fim) .lesson__panel > .actions {
+      left: calc(var(--pad) + var(--tab) + 12px);
+    }
+    .choices {
+      min-height: 0;
+    }
+  }
+}

@@ -27,6 +27,8 @@ export function MoveList({ moves, current, onSelect, marks, startPly = 0 }: Prop
     const [cell, box] = [active.current.getBoundingClientRect(), list.getBoundingClientRect()];
     if (cell.top < box.top) list.scrollTop -= box.top - cell.top + 8;
     else if (cell.bottom > box.bottom) list.scrollTop += cell.bottom - box.bottom + 8;
+    // No celular a partida mostra os lances numa linha só.
+    if (cell.left < box.left || cell.right > box.right) list.scrollLeft += cell.left - box.left - box.width / 2;
   }, [current, moves.length]);
 
   if (moves.length === 0) {

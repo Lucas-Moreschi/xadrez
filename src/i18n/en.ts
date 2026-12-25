@@ -7,6 +7,9 @@ export const en: Record<MessageKey, string> = {
   'nav.games': 'Games',
   'nav.settings': 'Settings',
 
+  'painel.open': 'Options',
+  'painel.close': 'Close',
+
   'side.w': 'White',
   'side.b': 'Black',
 

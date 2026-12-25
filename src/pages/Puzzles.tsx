@@ -6,6 +6,7 @@ import { uciToMove } from '../chess/game';
 import { ChallengePicker, SolutionStepper } from '../components/ChallengePicker';
 import { LoadError } from '../components/LoadError';
 import { Coach, CoachContext, useCoach } from '../components/Coach';
+import { Painel } from '../components/Painel';
 import { MoveBar } from '../components/MoveBar';
 import { WhyButton, WhyText } from '../components/Why';
 import { useI18n } from '../i18n';
@@ -279,18 +280,22 @@ export default function PuzzlesPage() {
           </CoachContext.Provider>
         )}
       </section>
-      <aside className="panel lesson__panel">
-        <header className="lesson__head">
-          <Link className="backlink" to="/treinar">
-            ‹ {t('nav.train')}
-          </Link>
-          <h1 className="lesson__title">{title}</h1>
-          <p className="lesson__progress">
-            {mode === 'rated' ? t('train.yourRating', { n: profile.puzzle.r }) : t('train.reviewNote')}
-            {tally.total > 0 && <span>{t('train.tally', tally)}</span>}
-          </p>
-        </header>
-
+      <Painel
+        main={state === 'error' || state === 'empty'}
+        extra={state === 'done' && puzzle && <SolutionStepper at={view ?? puzzle.moves.length} total={puzzle.moves.length} onChange={setView} />}
+        head={
+            <header className="lesson__head">
+              <Link className="backlink" to="/treinar">
+                ‹ {t('nav.train')}
+              </Link>
+              <h1 className="lesson__title">{title}</h1>
+              <p className="lesson__progress">
+                {mode === 'rated' ? t('train.yourRating', { n: profile.puzzle.r }) : t('train.reviewNote')}
+                {tally.total > 0 && <span>{t('train.tally', tally)}</span>}
+              </p>
+            </header>
+        }
+      >
         {!themeId && retry.length === 0 && (
           <nav className="segmented segmented--links" aria-label={t('train.puzzles')}>
             <Link className="segmented__option" to="/treinar/problemas" aria-current={mode === 'rated' ? 'page' : undefined} replace>
@@ -336,7 +341,6 @@ export default function PuzzlesPage() {
 
         {state === 'done' && outcome && puzzle && (
           <>
-            <SolutionStepper at={view ?? puzzle.moves.length} total={puzzle.moves.length} onChange={setView} />
             {!quiet && <p className="fineprint">{t('train.puzzleRating', { n: puzzle.rating })}</p>}
             <p className="chips">
               {puzzle.themes
@@ -352,7 +356,7 @@ export default function PuzzlesPage() {
             {tally.total > 0 && tally.total % 10 === 0 && <p className="fineprint">{count('train.sessionCount', tally.total)}</p>}
           </>
         )}
-      </aside>
+      </Painel>
     </div>
   );
 }

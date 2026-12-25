@@ -3,6 +3,7 @@ import { Chess } from 'chess.js';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Board, type MoveVerdict } from '../components/Board';
 import { MiniBoard } from '../components/MiniBoard';
+import { Painel } from '../components/Painel';
 import { MoveBar } from '../components/MoveBar';
 import { PromotionPicker } from '../components/PromotionPicker';
 import { WhyButton, WhyText } from '../components/Why';
@@ -163,16 +164,20 @@ function Game({ game, onExit }: { game: Classic; onExit: () => void }) {
           {checking ? t('mistakes.checking') : paused ? <WhyText why={why} over /> : mine ? t('guess.yourMove', { n: verdicts.length + 1, total }) : !done && t('bar.wait')}
         </MoveBar>
       </section>
-      <aside className="panel lesson__panel">
-        <header className="lesson__head">
-          <button type="button" className="backlink" onClick={onExit}>
-            ‹ {t('guess.title')}
-          </button>
-          <h1 className="lesson__title">
-            {game.white} x {game.black}
-          </h1>
-          {counted > 0 && <p className="lesson__progress">{t('guess.score', { score, max: counted * 3 })}</p>}
-        </header>
+      <Painel
+        main={done}
+        head={
+            <header className="lesson__head">
+              <button type="button" className="backlink" onClick={onExit}>
+                ‹ {t('guess.title')}
+              </button>
+              <h1 className="lesson__title">
+                {game.white} x {game.black}
+              </h1>
+              {counted > 0 && <p className="lesson__progress">{t('guess.score', { score, max: counted * 3 })}</p>}
+            </header>
+        }
+      >
         <p className="lesson__turn">
           {game.place}, {game.year}. {t('guess.youAre', { name: game.hero === 'w' ? game.white : game.black })}
         </p>
@@ -183,7 +188,7 @@ function Game({ game, onExit }: { game: Classic; onExit: () => void }) {
             {t('guess.final', { same: verdicts.filter((verdict) => verdict === 'same').length, total })}
           </p>
         )}
-      </aside>
+      </Painel>
     </div>
   );
 }

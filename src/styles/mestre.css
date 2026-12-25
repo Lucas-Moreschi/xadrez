@@ -170,12 +170,10 @@
   .play.lesson {
     grid-template-columns: minmax(0, var(--palco)) clamp(300px, 36%, 440px);
   }
-  .movebar__text.movebar__balao {
-    padding: 0;
-    background: none;
+  .movebar__balao {
     color: inherit;
   }
-  .movebar__text.movebar__balao::before {
+  .movebar__balao::before {
     display: none;
   }
   .movebar .delta--up {
@@ -190,60 +188,5 @@
     width: 1px;
     height: 1px;
     clip-path: inset(50%);
-  }
-}
-/* No celular ele fala na barra, encostado no tabuleiro. */
-@media (max-width: 1000px) {
-  .fala {
-    grid-template-columns: 50px minmax(0, 1fr);
-    gap: 0 12px;
-  }
-  .mestre,
-  .movebar .mestre {
-    display: block;
-    width: 50px;
-  }
-  .fala__balao,
-  .movebar__balao {
-    padding: 10px 12px;
-  }
-  .fala .lesson__text {
-    font-size: 1rem;
-    line-height: 1.45;
-  }
-  .lesson__panel:has(> .fala) > .lesson__head {
-    padding-bottom: 0;
-    border-bottom: 0;
-  }
-  .fala--barra .mestre {
-    display: none;
-  }
-  .fala--barra .fala__balao {
-    padding: 0;
-    background: none;
-    box-shadow: none;
-  }
-  .fala--barra .fala__balao::before,
-  .fala--barra .fala__vaga {
-    display: none;
-  }
-  .movebar--mestre {
-    align-items: flex-start;
-  }
-  .movebar--mestre .movebar__task {
-    flex: 1 1 0;
-    min-width: calc(100% - 62px);
-  }
-  .movebar--mestre .movebar__king,
-  .movebar--mestre .movebar__actions {
-    align-self: center;
-  }
-  /* depois da resposta quem fala é ele, e o rei sai */
-  .movebar--fim .movebar__king {
-    display: none;
-  }
-  .movebar--fim .movebar__text {
-    flex: 1 1 0;
-    min-width: calc(100% - 62px);
   }
 }

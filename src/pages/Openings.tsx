@@ -3,6 +3,7 @@ import { Chess } from 'chess.js';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Board, type BoardShape, type MoveVerdict } from '../components/Board';
 import { MiniBoard } from '../components/MiniBoard';
+import { Painel } from '../components/Painel';
 import { MoveBar } from '../components/MoveBar';
 import { PromotionPicker } from '../components/PromotionPicker';
 import type { Side } from '../chess/clock';
@@ -167,23 +168,27 @@ function Drill({ repertoire, line, onDone, onExit }: { repertoire: Repertoire; l
         >
           {checking
             ? t('mistakes.checking')
-            : !done && (hint && expected ? `${other?.why ? `${other.why} ` : ''}${t('openings.wrong', { move: showSan(expected.san) })}` : t('openings.yourMove'))}
+            : done
+              ? tx(line.idea)
+              : hint && expected ? `${other?.why ? `${other.why} ` : ''}${t('openings.wrong', { move: showSan(expected.san) })}` : t('openings.yourMove')}
         </MoveBar>
       </section>
-      <aside className="panel lesson__panel">
-        <header className="lesson__head">
-          <button type="button" className="backlink" onClick={onExit}>
-            ‹ {tx(repertoire.name)}
-          </button>
-          <h1 className="lesson__title">{tx(line.name)}</h1>
-          <p className="lesson__progress">
-            {Math.min(ply, moves.length)} / {moves.length}
-          </p>
-        </header>
+      <Painel
+        head={
+            <header className="lesson__head">
+              <button type="button" className="backlink" onClick={onExit}>
+                ‹ {tx(repertoire.name)}
+              </button>
+              <h1 className="lesson__title">{tx(line.name)}</h1>
+              <p className="lesson__progress">
+                {Math.min(ply, moves.length)} / {moves.length}
+              </p>
+            </header>
+        }
+      >
         {opening && <p className="lesson__turn">{tx(opening.name)}</p>}
         <p className="lesson__text openings__moves">{showSan(moves.slice(0, ply).map((san, i) => (i % 2 === 0 ? `${i / 2 + 1}. ${san}` : san)).join(' '))}</p>
-        {done && tx(line.idea) && <p className="lesson__text">{tx(line.idea)}</p>}
-      </aside>
+      </Painel>
     </div>
   );
 }
@@ -223,7 +228,7 @@ function Builder({ onSave, onExit }: { onSave: (line: CustomLine) => void; onExi
           )}
         </div>
       </section>
-      <aside className="panel lesson__panel">
+      <aside className="panel lesson__panel panel--embaixo">
         <header className="lesson__head">
           <button type="button" className="backlink" onClick={onExit}>
             ‹ {t('openings.title')}

@@ -6,6 +6,7 @@ import { destsOf, uciToMove } from '../chess/game';
 import { Board, type BoardShape } from '../components/Board';
 import { LoadError } from '../components/LoadError';
 import { Loading } from '../components/Loading';
+import { Painel } from '../components/Painel';
 import { MoveBar } from '../components/MoveBar';
 import { useI18n, type MessageKey } from '../i18n';
 import { logActivity } from '../progress/day';
@@ -138,17 +139,20 @@ export default function DrillPage({ kind }: { kind: DrillKind }) {
         {kind === 'capturar' && <Safe key={drill.fen} drill={drill as SafeDrill} {...props} />}
         {kind === 'ameaca' && <Threat key={drill.fen} drill={drill as ThreatDrill} {...props} />}
       </section>
-      <aside className="panel lesson__panel">
-        <header className="lesson__head">
-          <Link className="backlink" to="/treinar">
-            ‹ {t('nav.train')}
-          </Link>
-          <h1 className="lesson__title">{t(`drill.${kind}.title`)}</h1>
-          <p className="lesson__progress">{t('drill.at', { n: index + 1, total: list.length })}</p>
-        </header>
+      <Painel
+        head={
+            <header className="lesson__head">
+              <Link className="backlink" to="/treinar">
+                ‹ {t('nav.train')}
+              </Link>
+              <h1 className="lesson__title">{t(`drill.${kind}.title`)}</h1>
+              <p className="lesson__progress">{t('drill.at', { n: index + 1, total: list.length })}</p>
+            </header>
+        }
+      >
         <p className="lesson__text">{t(`drill.${kind}.how`)}</p>
         {best > 0 && <p className="field__note">{t('drill.best', { n: best, total: ROUND })}</p>}
-      </aside>
+      </Painel>
     </div>
   );
 }

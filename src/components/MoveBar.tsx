@@ -1,8 +1,8 @@
-import { useContext, type ReactNode } from 'react';
+import { useContext, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { Side } from '../chess/clock';
 import { useI18n } from '../i18n';
-import { CoachContext, CoachFace } from './Coach';
+import { CoachContext, CoachFace, useFollow } from './Coach';
 import { EnterZone } from './EnterZone';
 import { Piece } from './Piece';
 
@@ -16,7 +16,7 @@ interface Props {
   /** no lugar de "Você joga com as pretas", "Certo!" ou "Não é esse." */
   title?: ReactNode;
   children?: ReactNode;
-  /** enunciado, repetido aqui só no celular, onde o painel fica abaixo da dobra; deixe vazio depois do resultado final */
+  /** enunciado, repetido aqui só no celular, onde a fala fica em cima do tabuleiro; deixe vazio depois do resultado final */
   task?: ReactNode;
   /** botões */
   actions?: ReactNode;
@@ -25,6 +25,7 @@ interface Props {
 /**
  * Barra colada embaixo do tabuleiro: diz com que cor a pessoa joga e de quem é a vez, e depois do lance
  * mostra ali mesmo o resultado e o botão de seguir, para ninguém precisar procurar isso longe das peças.
+ * No celular ela se divide: a fala sobe, com o treinador, para cima do tabuleiro, e os botões ficam presos embaixo (celular.css).
  */
 export function MoveBar({ side, kind, title, children, task, actions }: Props) {
   const { t } = useI18n();
@@ -32,25 +33,33 @@ export function MoveBar({ side, kind, title, children, task, actions }: Props) {
   /** o treinador já diz isto no balão do painel */
   const said = Boolean(coach && kind);
   const over = said && !task;
+  const box = useRef<HTMLDivElement>(null);
+  useFollow(box, coach?.mouth ?? null, `${kind}${over}`);
 
   const heading = title ?? (kind === 'right' ? t('bar.right') : kind === 'wrong' ? t('bar.wrong') : side ? t(`bar.you.${side}`) : null);
   return (
-    <EnterZone className={`movebar${kind ? ` movebar--${kind}` : ''}${coach ? ' movebar--mestre' : ''}${said ? ' movebar--dito' : ''}${over ? ' movebar--fim' : ''}`}>
-      {coach && (task || over) && <CoachFace mouth={coach.mouth} />}
-      {task && <p className={`movebar__task${coach ? ' movebar__balao' : ''}`}>{task}</p>}
-      {side && <Piece name="king" side={side} className="movebar__king" />}
-      <div className={`movebar__text${over ? ' movebar__balao' : ''}`} role="status">
-        {heading && (
-          <strong className="movebar__title">
-            {(kind === 'right' || kind === 'wrong') && (
-              <span className="movebar__mark" aria-hidden="true">
-                {kind === 'right' ? '✓' : '✗'}
-              </span>
-            )}
-            {heading}
-          </strong>
-        )}
-        {children && <span>{children}</span>}
+    <EnterZone className={`movebar${kind ? ` movebar--${kind}` : ''}${said ? ' movebar--dito' : ''}`}>
+      <div className="movebar__fala">
+        <CoachFace mouth={coach?.mouth ?? null} />
+        <div ref={box} className={`movebar__balao${task ? ' movebar__balao--tarefa' : ''}`}>
+          {task && <p className="movebar__task">{task}</p>}
+          <div className="movebar__vez">
+            {side && <Piece name="king" side={side} className="movebar__king" />}
+            <div className="movebar__text" role="status">
+              {heading && (
+                <strong className="movebar__title">
+                  {(kind === 'right' || kind === 'wrong') && (
+                    <span className="movebar__mark" aria-hidden="true">
+                      {kind === 'right' ? '✓' : '✗'}
+                    </span>
+                  )}
+                  {heading}
+                </strong>
+              )}
+              {children && <span>{children}</span>}
+            </div>
+          </div>
+        </div>
       </div>
       {coach?.slot &&
         kind &&

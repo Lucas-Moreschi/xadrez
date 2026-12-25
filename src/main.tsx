@@ -4,6 +4,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import './styles/app.css';
 import './styles/sala.css';
 import './styles/cartas.css';
+import './styles/celular.css';
 import { Loading } from './components/Loading';
 import { Rescue } from './components/Rescue';
 import { Shell } from './components/Shell';

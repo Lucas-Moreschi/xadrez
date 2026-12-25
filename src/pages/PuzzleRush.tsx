@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import type { Side } from '../chess/clock';
 import { Board, type BoardShape } from '../components/Board';
 import { LoadError } from '../components/LoadError';
+import { Painel } from '../components/Painel';
 import { MoveBar } from '../components/MoveBar';
 import { WhyButton, WhyText } from '../components/Why';
 import { uciToMove } from '../chess/game';
@@ -229,19 +230,45 @@ export default function PuzzleRushPage() {
           </MoveBar>
         )}
         {seen && solution && (
-          <MoveBar side={seen.fen.split(' ')[1] as Side} kind="info" title={t('train.rushWas', { moves: san(solution.sans.join(' ')) })} actions={<WhyButton why={why} over />}>
+          <MoveBar side={seen.fen.split(' ')[1] as Side} kind="info" title={t('train.rushWas', { moves: san(solution.sans.join(' ')) })} actions={
+              <>
+                <button type="button" className="btn" onClick={() => setLook(null)}>
+                  {t('train.rushBack')}
+                </button>
+                <WhyButton why={why} over />
+              </>
+            }>
             <WhyText why={why} over />
           </MoveBar>
         )}
       </section>
-      <aside className="panel lesson__panel">
-        <header className="lesson__head">
-          <Link className="backlink" to="/treinar">
-            ‹ {t('nav.train')}
-          </Link>
-          <h1 className="lesson__title">{t('title.rush')}</h1>
-        </header>
-
+      <Painel
+        main={state !== 'running' && !seen}
+        options={state !== 'running'}
+        head={
+            <header className="lesson__head">
+              <Link className="backlink" to="/treinar">
+                ‹ {t('nav.train')}
+              </Link>
+              <h1 className="lesson__title">{t('title.rush')}</h1>
+            {state === 'running' && (
+              <div className="rush">
+                <p className="rush__clock" aria-label={t('train.rushTime')}>
+                  {clock(left)}
+                </p>
+                <p className="rush__score">
+                  <strong>{score}</strong> {count('train.rushSolved', score)}
+                </p>
+                <p className="rush__lives" aria-label={t('train.rushLives', { n: LIVES - misses })}>
+                  {Array.from({ length: LIVES }, (_, i) => (
+                    <span key={i} className={i < misses ? 'rush__life rush__life--lost' : 'rush__life'} />
+                  ))}
+                </p>
+              </div>
+            )}
+            </header>
+        }
+      >
         {state !== 'running' && (
           <nav className="segmented segmented--links" aria-label={t('train.rushLength')}>
             {RUSH_MINUTES.map((n) => (
@@ -260,24 +287,6 @@ export default function PuzzleRushPage() {
               <button type="button" className="btn btn--primary btn--large" onClick={start} autoFocus>
                 {t('train.rushStart')}
               </button>
-            </div>
-          </>
-        )}
-
-        {state === 'running' && (
-          <>
-            <div className="rush">
-              <p className="rush__clock" aria-label={t('train.rushTime')}>
-                {clock(left)}
-              </p>
-              <p className="rush__score">
-                <strong>{score}</strong> {count('train.rushSolved', score)}
-              </p>
-              <p className="rush__lives" aria-label={t('train.rushLives', { n: LIVES - misses })}>
-                {Array.from({ length: LIVES }, (_, i) => (
-                  <span key={i} className={i < misses ? 'rush__life rush__life--lost' : 'rush__life'} />
-                ))}
-              </p>
             </div>
           </>
         )}
@@ -321,7 +330,7 @@ export default function PuzzleRushPage() {
         )}
 
         {state === 'error' && <LoadError onRetry={start} />}
-      </aside>
+      </Painel>
     </div>
   );
 }

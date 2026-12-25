@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { TOLERANCE, winAfter } from '../analysis/retry';
 import { Board, type BoardShape, type MoveVerdict } from '../components/Board';
 import { Loading } from '../components/Loading';
+import { Painel } from '../components/Painel';
 import { MoveBar } from '../components/MoveBar';
 import { PromotionPicker } from '../components/PromotionPicker';
 import { WhyButton, WhyText } from '../components/Why';
@@ -273,18 +274,20 @@ export default function MistakesPage() {
           {(state === 'right' || state === 'good') && t(`mistakes.${state}`, { move: showSan(mistake.bestSan) })}
         </MoveBar>
       </section>
-      <aside className="panel lesson__panel">
-        <header className="lesson__head">
-          <Link className="backlink" to="/treinar">
-            ‹ {t('nav.train')}
-          </Link>
-          <h1 className="lesson__title">{t(gameId ? 'mistakes.ofGame' : 'mistakes.title')}</h1>
-          <p className="lesson__progress">{count('plan.mistakesLeft', queue.length)}</p>
-        </header>
-
+      <Painel
+        head={
+            <header className="lesson__head">
+              <Link className="backlink" to="/treinar">
+                ‹ {t('nav.train')}
+              </Link>
+              <h1 className="lesson__title">{t(gameId ? 'mistakes.ofGame' : 'mistakes.title')}</h1>
+              <p className="lesson__progress">{count('plan.mistakesLeft', queue.length)}</p>
+            </header>
+        }
+      >
         <p className="lesson__text lesson__text--task">{t('mistakes.find', { move: `${moveNumber} ${showSan(mistake.played)}`, loss: Math.round(mistake.loss) })}</p>
         <p className="fineprint">{t('mistakes.rule')}</p>
-      </aside>
+      </Painel>
     </div>
   );
 }

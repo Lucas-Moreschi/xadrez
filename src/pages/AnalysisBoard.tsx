@@ -262,7 +262,7 @@ export function AnalysisBoard() {
             : null;
 
   return (
-    <div className="play">
+    <div className="play play--analise">
       <section className="play__stage">
         <div className="strip">
           <span className={`strip__dot strip__dot--${other(bottom)}`} aria-hidden="true" />

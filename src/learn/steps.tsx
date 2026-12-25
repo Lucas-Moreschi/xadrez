@@ -50,7 +50,8 @@ interface Speech {
 }
 
 /** `task`: o enunciado. O foco vai para ele a cada passo, para o teclado e o leitor de tela seguirem dali. `barTask`: no celular a barra o repete. */
-function Frame({ board, bar, task, barTask = false, speech, children }: { board: ReactNode; bar?: ReactNode; task: ReactNode; barTask?: boolean; speech: Speech; children?: ReactNode }) {
+function Frame({ board, bar, task, barTask = false, speech, reply, children }: { board: ReactNode; bar?: ReactNode; task: ReactNode; barTask?: boolean; speech: Speech; /** resposta que no celular vai para o balão */ reply?: { right: boolean; over: boolean; text: string }; children?: ReactNode }) {
+  const { t } = useI18n();
   const { head, place } = useContext(StepChrome);
   const text = useRef<HTMLParagraphElement>(null);
   useEffect(() => text.current?.focus({ preventScroll: true }), []);
@@ -72,6 +73,11 @@ function Frame({ board, bar, task, barTask = false, speech, children }: { board:
             <span className="visually-hidden">{place}. </span>
             {task}
           </p>
+          {reply && (
+            <p className={`fala__celular fala__celular--${reply.right ? 'right' : 'wrong'}${reply.over ? ' fala__celular--fim' : ''}`} aria-hidden="true">
+              <strong>{t(reply.right ? 'bar.right' : 'bar.wrong')}</strong> {reply.text}
+            </p>
+          )}
         </Coach>
         {children}
       </aside>
@@ -433,13 +439,16 @@ export function SquaresView({ step, mode, onDone }: ViewProps<SquaresStep>) {
 export function ChoiceView({ step, mode, onDone }: ViewProps<ChoiceStep>) {
   const { t, tx } = useI18n();
   const { settings } = useSettings();
+  const { canPass } = useContext(StepChrome);
   const [tried, setTried] = useState<number[]>([]);
   const solved = tried.includes(step.answer);
   const over = solved || (mode === 'test' && tried.length > 0);
   const shapes = useMemo(() => shapesOf(step), [step]);
+  const lesson = step.explain ? tx(step.explain) : t(solved ? 'learn.correct' : 'learn.wrongChoice');
 
   return (
     <Frame
+      reply={over ? { right: solved, over, text: lesson } : tried.length > 0 ? { right: false, over, text: t('learn.tryAgain') } : undefined}
       board={
         <Board
           fen={step.fen ?? START_PLACEMENT}
@@ -452,7 +461,7 @@ export function ChoiceView({ step, mode, onDone }: ViewProps<ChoiceStep>) {
       task={tx(step.text)}
       speech={answerOf(step, over, step.fen ?? START_PLACEMENT)}
     >
-      <div className="choices" role="group">
+      <div className={`choices${over ? ' choices--fim' : ''}${step.fen ? '' : ' choices--solta'}`} role="group">
         {step.options.map((option, index) => {
           const state = !tried.includes(index) ? (over && index === step.answer ? 'right' : '') : index === step.answer ? 'right' : 'wrong';
           return (
@@ -479,11 +488,11 @@ export function ChoiceView({ step, mode, onDone }: ViewProps<ChoiceStep>) {
         {over && (
           <Feedback kind={solved ? 'right' : 'wrong'}>
             <span className="visually-hidden">{t(solved ? 'bar.right' : 'bar.wrong')} </span>
-            {step.explain ? tx(step.explain) : t(solved ? 'learn.correct' : 'learn.wrongChoice')}
+            {lesson}
           </Feedback>
         )}
       </div>
-      {!over && (
+      {!over && canPass && (
         <div className="actions">
           <DontKnow onDone={onDone} />
         </div>

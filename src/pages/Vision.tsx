@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Painel } from '../components/Painel';
 import { Link } from 'react-router-dom';
 import { Board } from '../components/Board';
 import type { Side } from '../chess/clock';
@@ -163,23 +164,26 @@ export default function VisionPage() {
                 {t('vision.where')}
               </p>
             )}
+            {calm && (
+              <button type="button" className="btn" onClick={finish}>
+                {t('vision.stop')}
+              </button>
+            )}
           </div>
         )}
       </section>
-      <aside className="panel lesson__panel">
-        <header className="lesson__head">
-          <Link className="backlink" to="/treinar">
-            ‹ {t('nav.train')}
-          </Link>
-          <h1 className="lesson__title">{t('vision.title')}</h1>
-        </header>
-        {running && calm && (
-          <div className="actions">
-            <button type="button" className="btn" onClick={finish}>
-              {t('vision.stop')}
-            </button>
-          </div>
-        )}
+      <Painel
+        main={!running}
+        options={!running}
+        head={
+            <header className="lesson__head">
+              <Link className="backlink" to="/treinar">
+                ‹ {t('nav.train')}
+              </Link>
+              <h1 className="lesson__title">{t('vision.title')}</h1>
+            </header>
+        }
+      >
         {!running && (
           <>
             <fieldset className="field">
@@ -226,7 +230,7 @@ export default function VisionPage() {
             </div>
           </>
         )}
-      </aside>
+      </Painel>
     </div>
   );
 }
