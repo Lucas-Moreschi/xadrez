@@ -89,15 +89,6 @@
   gap: 6px;
   padding: 0 10px;
 }
-.lesson__virou {
-  width: 100%;
-  padding: 8px 14px;
-  border-radius: var(--radius);
-  background: var(--realce);
-  color: #2a1810;
-  font-weight: 600;
-  text-align: center;
-}
 .choice {
   display: flex;
   align-items: center;

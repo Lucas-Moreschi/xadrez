@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
-import { Board, type BoardShape, type MoveVerdict } from '../components/Board';
+import { APPLAUSE, Board, type BoardShape, type MoveVerdict } from '../components/Board';
 import { PromotionPicker } from '../components/PromotionPicker';
 import type { Side } from '../chess/clock';
 import { destsOf, isPromotion, uciToMove } from '../chess/game';
+import { isSacrifice } from '../analysis/sacrifice';
 import { playMove, playSound } from '../sound';
 import { useSettings } from '../storage/settings';
 import type { Puzzle } from './puzzles';
@@ -35,13 +36,15 @@ interface Props {
   demo?: Demo | null;
   /** posição sem golpe: qualquer um destes lances serve */
   accept?: readonly string[];
+  /** corrida contra o relógio: sem parar para o estouro do lance brilhante */
+  hurry?: boolean;
 }
 
 /**
  * Um problema no tabuleiro: o adversário faz o lance que arma a posição, e o usuário joga a solução.
  * Lance errado volta atrás e deixa tentar de novo; o resultado "limpo" só vale sem erro.
  */
-export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0, view, onWrong, demo, accept }: Props) {
+export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0, view, onWrong, demo, accept, hurry = false }: Props) {
   const { settings } = useSettings();
   // Quantos lances da lista já estão no tabuleiro. Começa em 0 e o primeiro (do adversário) entra sozinho.
   const [played, setPlayed] = useState(0);
@@ -87,9 +90,9 @@ export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0, vi
       setVerdict(null);
       setPlayed((n) => n + 1);
       if (sound) playSound('move');
-    }, played === 0 ? 500 : 350);
+    }, played === 0 ? 500 : verdict?.brilliant ? APPLAUSE : 350);
     return () => window.clearTimeout(timer);
-  }, [played, line, status, sound]);
+  }, [played, line, status, sound]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     callbacks.current.onStatus?.(status, side);
@@ -129,7 +132,8 @@ export function PuzzleBoard({ puzzle, onStatus, onDone, reveal = 0, hint = 0, vi
     setHintAt(null);
     // Qualquer lance que dê mate vale, mesmo que não seja o da lista.
     const mates = test.isCheckmate() || (accept?.includes(given) ?? false);
-    setVerdict({ at: to, ok: given === expected || mates, end: mates || (given === expected && played + 1 >= line.length) });
+    const right = given === expected || mates;
+    setVerdict({ at: to, ok: right, end: mates || (right && played + 1 >= line.length), brilliant: right && !hurry && isSacrifice(chess.fen(), from, to, promo) });
     if (given !== expected && !mates) {
       clean.current = false;
       setStatus('wrong');

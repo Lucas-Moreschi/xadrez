@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { PathStrip } from '../components/PathStrip';
 import { useI18n } from '../i18n';
-import { facing } from './firstBoard';
 import { park, parked, unpark } from './parked';
 import { StepChrome, StepView, type Mode } from './steps';
 import type { Step } from './types';
@@ -38,10 +37,6 @@ export function StepRunner({ steps, mode, title, label, onExit, exitLabel, onFin
   const results = useRef<boolean[]>(saved?.results ?? []);
 
   const step = steps[view];
-  // O tabuleiro virou em relação ao último passo que tinha posição.
-  const side = step && facing(step);
-  const before = steps.slice(0, view).map(facing).findLast(Boolean) ?? 'w';
-  const turned = steps.length > 1 && side && side !== before ? side : undefined;
 
   const finish = (correct: boolean) => {
     // Reler um passo não muda o que já valeu.
@@ -61,7 +56,6 @@ export function StepRunner({ steps, mode, title, label, onExit, exitLabel, onFin
   const chrome = useMemo(
     () => ({
       place: t('learn.stepOf', { n: view + 1, total: steps.length }),
-      turned,
       canPass,
       head: (
         <header className="lesson__head">
@@ -94,7 +88,7 @@ export function StepRunner({ steps, mode, title, label, onExit, exitLabel, onFin
         </header>
       ),
     }),
-    [view, index, steps.length, title, label, exitLabel, onExit, extra, mode, turned, canPass, t],
+    [view, index, steps.length, title, label, exitLabel, onExit, extra, mode, canPass, t],
   );
 
   if (!step) return null;

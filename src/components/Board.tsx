@@ -1,19 +1,21 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type SyntheticEvent } from 'react';
 import { Chessground } from '@lichess-org/chessground';
 import type { Api } from '@lichess-org/chessground/api';
+import { isDraggable } from '@lichess-org/chessground/board';
 import { cancel as cancelDrag } from '@lichess-org/chessground/drag';
 import type { DrawShape } from '@lichess-org/chessground/draw';
 import type { Key } from '@lichess-org/chessground/types';
 import type { MoveClass } from '../analysis/review';
 import type { Side } from '../chess/clock';
 import { useI18n } from '../i18n';
-import { playSound } from '../sound';
+import { playClass, playSound } from '../sound';
 import { useSettings } from '../storage/settings';
 import '../styles/partida.css';
 import { BoardGrid, describeChange } from './BoardGrid';
 import { descend, sceneKey } from './camera';
 import { classArt } from './ClassIcon';
 import { calm } from './motion';
+import { swing, type Swing } from './sway';
 import { squareAt, squaresAlong } from './sweep';
 
 /** Seta ("e2e4") ou círculo ("e4") desenhado por cima do tabuleiro. */
@@ -28,7 +30,12 @@ export interface MoveVerdict {
   ok: boolean;
   /** foi o último lance do exercício: as casas acendem em onda a partir dele */
   end?: boolean;
+  /** o lance certo entregou uma peça: em vez do ✓, o selo de brilhante e o estouro */
+  brilliant?: boolean;
 }
+
+/** Quanto o adversário espera para responder a um lance brilhante, para o estouro ser visto. */
+export const APPLAUSE = 1300;
 
 export interface BoardProps {
   fen: string;
@@ -141,6 +148,63 @@ function Burst({ at, kind, orientation }: { at: string; kind: MoveClass; orienta
 
 const NO_DESTS = new Map<string, string[]>();
 
+/** O ponteiro vira mão em cima de peça que se pode pegar, fecha enquanto segura, e a peça segura balança com o movimento. */
+function holdPieces(ground: Api, board: HTMLElement): () => void {
+  const root = document.documentElement;
+  const { state } = ground;
+  let frame = 0;
+  const hover = (event: MouseEvent) => {
+    if (frame) return;
+    const key = state.movable.color ? ground.getKeyAtDomPos([event.clientX, event.clientY]) : undefined;
+    // sem peças para mover (marcar casas, só olhar), vale o ponteiro de sempre
+    if (!state.movable.color) delete board.dataset.mao;
+    else if (key && isDraggable(state, key)) board.dataset.mao = 'pega';
+    else board.dataset.mao = key && state.selected && state.movable.dests?.get(state.selected)?.includes(key) ? 'vai' : 'nada';
+  };
+  const release = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    delete root.dataset.segura;
+  };
+  const grab = () => {
+    const held = state.draggable.current;
+    if (!held || frame) return;
+    root.dataset.segura = '';
+    const still = calm();
+    let sway: Swing = { angle: 0, speed: 0 };
+    let x = held.pos[0];
+    let before = performance.now();
+    const follow = (now: number) => {
+      const current = state.draggable.current;
+      const piece = held.element;
+      if (current !== held) {
+        if (typeof piece !== 'function') piece.style.removeProperty('--balanco');
+        release();
+        return;
+      }
+      const seconds = (now - before) / 1000;
+      if (!still && seconds > 0 && typeof piece !== 'function') {
+        sway = swing(sway, (held.pos[0] - x) / (state.dom.bounds().width / 8) / seconds, seconds);
+        piece.style.setProperty('--balanco', `${sway.angle.toFixed(2)}deg`);
+      }
+      x = held.pos[0];
+      before = now;
+      frame = requestAnimationFrame(follow);
+    };
+    frame = requestAnimationFrame(follow);
+  };
+  // o chessground escuta no tabuleiro, que fica dentro deste elemento: quando o evento chega aqui, a peça já está na mão
+  board.addEventListener('mousemove', hover);
+  board.addEventListener('mousedown', grab);
+  board.addEventListener('touchstart', grab, { passive: true });
+  return () => {
+    release();
+    board.removeEventListener('mousemove', hover);
+    board.removeEventListener('mousedown', grab);
+    board.removeEventListener('touchstart', grab);
+  };
+}
+
 /** O tabuleiro do Lichess (chessground) embrulhado para o React. Ele só desenha; as regras ficam fora. */
 export function Board(props: BoardProps) {
   const element = useRef<HTMLDivElement>(null);
@@ -187,9 +251,11 @@ export function Board(props: BoardProps) {
       if (cancelled || ground.state.draggable.current) event.preventDefault();
       cancelled = false;
     };
+    const letGo = holdPieces(ground, element.current!);
     window.addEventListener('mousedown', onDown, true);
     window.addEventListener('contextmenu', onMenu, true);
     return () => {
+      letGo();
       window.removeEventListener('mousedown', onDown, true);
       window.removeEventListener('contextmenu', onMenu, true);
       ground.destroy();
@@ -197,7 +263,8 @@ export function Board(props: BoardProps) {
     };
   }, []);
 
-  const { fen, orientation, turn, movable, dests, lastMove, check, coordinates, syncKey, shapes, marks, free, verdict, intro, mate, badge } = props;
+  const { fen, orientation, turn, movable, dests, lastMove, check, coordinates, syncKey, shapes, marks, free, verdict, intro, mate } = props;
+  const badge = useMemo(() => props.badge ?? (verdict?.brilliant ? { at: verdict.at, kind: 'brilliant' as const } : null), [props.badge, verdict]);
   const frame = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => descend(frame.current!, sceneKey(fen, orientation)), []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -219,7 +286,8 @@ export function Board(props: BoardProps) {
   const [wave, setWave] = useState<string | null>(null);
   const sound = settings.sound;
   useEffect(() => {
-    if (verdict && sound && (!verdict.ok || verdict.end)) playSound(verdict.ok ? 'right' : 'wrong');
+    if (verdict?.brilliant && sound) playClass('brilliant');
+    else if (verdict && sound && (!verdict.ok || verdict.end)) playSound(verdict.ok ? 'right' : 'wrong');
   }, [verdict]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     setWave(null);
@@ -267,7 +335,7 @@ export function Board(props: BoardProps) {
       premovable: { enabled: movable === 'w' || movable === 'b' },
       highlight: { lastMove: true, check: true, custom: custom as Map<Key, string> | undefined },
     });
-    ground.setAutoShapes([...(shapes ?? []).map(toShape), ...(verdict ? [toVerdict(verdict)] : []), ...(badge ? [toBadge(badge)] : [])]);
+    ground.setAutoShapes([...(shapes ?? []).map(toShape), ...(verdict && !verdict.brilliant ? [toVerdict(verdict)] : []), ...(badge ? [toBadge(badge)] : [])]);
     if ((movable === 'w' || movable === 'b') && movable === turn) ground.playPremove();
     else if (movable === undefined) ground.cancelPremove();
   }, [fen, orientation, turn, movable, dests, lastMove, check, syncKey, shapes, custom, free, verdict, badge]);

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Chess, type PieceSymbol } from 'chess.js';
-import { Board, LitSquares, type BoardShape, type MoveVerdict } from '../components/Board';
+import { APPLAUSE, Board, LitSquares, type BoardShape, type MoveVerdict } from '../components/Board';
 import { EnterZone } from '../components/EnterZone';
 import { MoveBar } from '../components/MoveBar';
 import { PromotionPicker } from '../components/PromotionPicker';
@@ -8,6 +8,7 @@ import type { Side } from '../chess/clock';
 import { destsOf, isPromotion } from '../chess/game';
 import { getEngine } from '../engine/uci';
 import { useI18n, type I18n, type Text } from '../i18n';
+import { isSacrifice } from '../analysis/sacrifice';
 import { playMove, playSound } from '../sound';
 import { useSettings } from '../storage/settings';
 import { useVerdictText } from '../components/TablebasePanel';
@@ -35,8 +36,6 @@ export const StepChrome = createContext<{
   head: ReactNode;
   /** "Passo 3 de 9", para o leitor de tela */
   place: string;
-  /** o tabuleiro virou em relação ao passo anterior: quem está embaixo agora */
-  turned?: Side;
   /** oferece "Não sei" */
   canPass: boolean;
 }>({ head: null, place: '', canPass: false });
@@ -53,8 +52,7 @@ interface Speech {
 
 /** `task`: o enunciado. O foco vai para ele a cada passo, para o teclado e o leitor de tela seguirem dali. `barTask`: no celular a barra o repete. */
 function Frame({ board, bar, task, barTask = false, speech, children }: { board: ReactNode; bar?: ReactNode; task: ReactNode; barTask?: boolean; speech: Speech; children?: ReactNode }) {
-  const { t } = useI18n();
-  const { head, place, turned } = useContext(StepChrome);
+  const { head, place } = useContext(StepChrome);
   const text = useRef<HTMLParagraphElement>(null);
   useEffect(() => text.current?.focus({ preventScroll: true }), []);
   const { voice, lit } = useVoice(speech.text, speech.fen === undefined ? null : { fen: speech.fen, squares: speech.squares, side: speech.side ?? 'w' }, speech.answer ?? false);
@@ -65,7 +63,6 @@ function Frame({ board, bar, task, barTask = false, speech, children }: { board:
           <div className="play__board">
             <LitSquares.Provider value={lit}>{board}</LitSquares.Provider>
           </div>
-          {turned && <p className="lesson__virou">{t(`learn.turned.${turned}`)}</p>}
           {bar}
         </section>
         <aside className="panel lesson__panel">
@@ -196,9 +193,9 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
       setVerdict(null);
       setPlayed((list) => [...list, moves[list.length][0]]);
       if (sound) playSound('move');
-    }, 500);
+    }, verdict?.brilliant ? APPLAUSE : 500);
     return () => window.clearTimeout(timer);
-  }, [played, finished, moves, sound]);
+  }, [played, finished, moves, sound]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const expected = useMemo(
     () => (finished || played.length % 2 === 1 ? undefined : chess.moves({ verbose: true }).find((m) => m.san === moves[played.length][0])),
@@ -223,7 +220,7 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
       return setSyncKey((key) => key + 1);
     }
     const accepted = moves[played.length].includes(san);
-    setVerdict({ at: to, ok: accepted, end: accepted && played.length + 1 >= moves.length });
+    setVerdict({ at: to, ok: accepted, end: accepted && played.length + 1 >= moves.length, brilliant: accepted && isSacrifice(chess.fen(), from, to, promo) });
     if (!accepted) {
       clean.current = false;
       setMistakes((n) => n + 1);

@@ -208,6 +208,7 @@ export default function PuzzleRushPage() {
             <PuzzleBoard
               key={puzzle.id}
               puzzle={puzzle}
+              hurry
               onStatus={(_, who) => setSide(who)}
               // Na corrida não há segunda chance: lance errado custa uma vida e vem o próximo.
               onWrong={(fen, uci) => state === 'running' && miss(fen, uci)}

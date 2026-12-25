@@ -925,7 +925,36 @@ body::before {
 .cg-wrap piece.dragging {
   filter: drop-shadow(4px 11px 6px rgba(0, 0, 0, 0.45));
 }
+.board .cg-wrap[data-mao='pega'] cg-board {
+  cursor: grab;
+}
+.board .cg-wrap[data-mao='nada'] cg-board {
+  cursor: default;
+}
+/* às cegas, a mão mostraria onde as peças estão */
+.board--blind .cg-wrap[data-mao] cg-board {
+  cursor: pointer;
+}
+/* a mão continua fechada mesmo quando sai do tabuleiro com a peça */
+:root[data-segura],
+:root[data-segura] * {
+  cursor: grabbing !important;
+}
 /* a imagem passa para o ::after, que pode girar: o transform da peça é do chessground */
+.board piece.dragging {
+  background-size: 0 0;
+  background-repeat: no-repeat;
+}
+.board piece.dragging::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-size: cover;
+  transform: rotate(var(--balanco, 0deg));
+  /* pende de onde a mão segura, perto da cabeça da peça */
+  transform-origin: 50% 25%;
+}
 .board--mate-w piece.king.white,
 .board--mate-b piece.king.black {
   background-size: 0 0;
