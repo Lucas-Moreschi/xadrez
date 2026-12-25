@@ -41,7 +41,7 @@ export const VoiceProvider = VoiceContext.Provider;
  */
 export function useVoice(text: Text, scene: Scene | null, answer: boolean): { voice: Voice | null; lit: readonly string[] } {
   const { lang } = useI18n();
-  const { settings } = useSettings();
+  const { settings, update } = useSettings();
   const [known, setKnown] = useState<Clips | null>(null);
   const [playing, setPlaying] = useState(false);
   const [lit, setLit] = useState<readonly string[]>([]);
@@ -88,7 +88,7 @@ export function useVoice(text: Text, scene: Scene | null, answer: boolean): { vo
   useEffect(() => {
     if (!src) return;
     loaded.current = false;
-    const timer = settings.voiceAuto ? window.setTimeout(play, BREATH) : undefined;
+    const timer = settings.voiceAuto && settings.heard ? window.setTimeout(play, BREATH) : undefined;
     return () => {
       window.clearTimeout(timer);
       player?.pause();
@@ -126,7 +126,11 @@ export function useVoice(text: Text, scene: Scene | null, answer: boolean): { vo
     };
   }, [playing, cues]);
 
-  const toggle = useCallback(() => (playing ? player?.pause() : play()), [playing, play]);
+  const toggle = useCallback(() => {
+    if (playing) return player?.pause();
+    update({ heard: true });
+    play();
+  }, [playing, play, update]);
   const voice = useMemo(() => (src ? { playing, toggle, answer } : null), [src, playing, toggle, answer]);
   return { voice, lit };
 }
