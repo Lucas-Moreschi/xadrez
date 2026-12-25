@@ -133,12 +133,23 @@
 :is(.fala:has(.fala__resposta--wrong), .fala:has(~ div > .feedback--wrong), .movebar--wrong) .mestre__sobrancelha {
   transform: translateY(-4px);
 }
+/* falando: o quanto abre vem da gravação, 12 vezes por segundo */
+.mestre[data-boca] .mestre__boca.mestre__boca {
+  transform: scale(1, 0.22);
+  transition: transform 0.08s linear;
+}
+.mestre[data-boca='1'] .mestre__boca.mestre__boca {
+  transform: scale(0.85, 0.6);
+}
+.mestre[data-boca='2'] .mestre__boca.mestre__boca {
+  transform: scale(1, 1.05);
+}
+.mestre[data-boca='3'] .mestre__boca.mestre__boca {
+  transform: scale(1.08, 1.6);
+}
 @media (prefers-reduced-motion: no-preference) {
   .mestre__olhos {
     animation: piscar 5s infinite;
-  }
-  .mestre.mestre--falando .mestre__boca {
-    animation: falar 0.42s infinite alternate;
   }
 }
 @keyframes piscar {
@@ -151,21 +162,6 @@
     transform: scaleY(0.1);
   }
 }
-@keyframes falar {
-  0% {
-    transform: scaleY(0.3);
-  }
-  45% {
-    transform: scaleY(1.15);
-  }
-  70% {
-    transform: scaleY(0.55);
-  }
-  100% {
-    transform: scaleY(1.35);
-  }
-}
-
 /* No computador ele fala no painel, e a barra do tabuleiro fica só com o resultado e os botões. */
 .movebar .mestre {
   display: none;

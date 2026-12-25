@@ -36,7 +36,7 @@ export function MoveBar({ side, kind, title, children, task, actions }: Props) {
   const heading = title ?? (kind === 'right' ? t('bar.right') : kind === 'wrong' ? t('bar.wrong') : side ? t(`bar.you.${side}`) : null);
   return (
     <EnterZone className={`movebar${kind ? ` movebar--${kind}` : ''}${coach ? ' movebar--mestre' : ''}${said ? ' movebar--dito' : ''}${over ? ' movebar--fim' : ''}`}>
-      {coach && (task || over) && <CoachFace talking={coach.talking} />}
+      {coach && (task || over) && <CoachFace mouth={coach.mouth} />}
       {task && <p className={`movebar__task${coach ? ' movebar__balao' : ''}`}>{task}</p>}
       {side && <Piece name="king" side={side} className="movebar__king" />}
       <div className={`movebar__text${over ? ' movebar__balao' : ''}`} role="status">

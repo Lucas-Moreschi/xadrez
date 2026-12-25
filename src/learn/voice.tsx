@@ -24,10 +24,10 @@ const loadClips = () =>
 const BREATH = 500;
 
 /**
- * Lê em voz alta o texto que está na tela e devolve as casas que a voz está citando, se está tocando e se este texto tem gravação (outra língua ou nível ainda não gravado: não tem).
+ * Lê em voz alta o texto que está na tela e devolve as casas que a voz está citando, o movimento da boca enquanto toca e se este texto tem gravação (outra língua ou nível ainda não gravado: não tem).
  * `scene`: o tabuleiro, para acender as casas citadas; sem ele nada acende (no enunciado de uma pergunta, acender entregaria a resposta).
  */
-export function useVoice(text: Text, scene: Scene | null): { lit: readonly string[]; playing: boolean; recorded: boolean } {
+export function useVoice(text: Text, scene: Scene | null): { lit: readonly string[]; mouth: string | null; recorded: boolean } {
   const { lang } = useI18n();
   const { settings } = useSettings();
   const [known, setKnown] = useState(ready);
@@ -110,7 +110,7 @@ export function useVoice(text: Text, scene: Scene | null): { lit: readonly strin
     };
   }, [playing, cues]);
 
-  return { lit, playing, recorded: clip !== undefined };
+  return { lit, mouth: playing ? (clip?.m ?? null) : null, recorded: clip !== undefined };
 }
 
 /** O alto-falante no canto da lição. Ligar de novo faz a voz repetir o passo. */

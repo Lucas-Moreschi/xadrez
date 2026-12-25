@@ -54,8 +54,8 @@ function Frame({ board, bar, task, barTask = false, speech, children }: { board:
   const { head, place } = useContext(StepChrome);
   const text = useRef<HTMLParagraphElement>(null);
   useEffect(() => text.current?.focus({ preventScroll: true }), []);
-  const { lit, playing, recorded } = useVoice(speech.text, speech.fen === undefined ? null : { fen: speech.fen, squares: speech.squares, side: speech.side ?? 'w' });
-  const { setSlot, value } = useCoach(playing);
+  const { lit, mouth, recorded } = useVoice(speech.text, speech.fen === undefined ? null : { fen: speech.fen, squares: speech.squares, side: speech.side ?? 'w' });
+  const { setSlot, value } = useCoach(mouth);
   return (
     <div className="play lesson">
       <section className="play__stage">
@@ -67,7 +67,7 @@ function Frame({ board, bar, task, barTask = false, speech, children }: { board:
       <aside className="panel lesson__panel">
         {head}
         {recorded && <VoiceSwitch />}
-        <Coach setSlot={setSlot} talking={playing} bar={barTask}>
+        <Coach setSlot={setSlot} mouth={mouth} bar={barTask}>
           <p ref={text} tabIndex={-1} className={`lesson__text${barTask ? ' lesson__text--task' : ''}`}>
             <span className="visually-hidden">{place}. </span>
             {task}

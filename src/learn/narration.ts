@@ -17,10 +17,11 @@ export function clipKey(text: string): string {
   return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36).padStart(11, '0');
 }
 
-/** O que se sabe de uma gravação: segundo em que cada frase começa (null: não deu para medir) e duração. */
+/** O que se sabe de uma gravação: segundo em que cada frase começa (null: não deu para medir), duração e o movimento da boca (mouth.ts). */
 export interface Clip {
   t: (number | null)[];
   d: number;
+  m?: string;
 }
 
 /** O tabuleiro enquanto a voz fala. */

@@ -1,13 +1,32 @@
-import { createContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { mouthAt } from '../learn/mouth';
+import { narrator } from '../learn/player';
 import '../styles/mestre.css';
 
-/** Onde a barra do tabuleiro escreve a resposta (dentro do balão) e se a voz está tocando. Null: a tela não tem treinador. */
-export const CoachContext = createContext<{ slot: HTMLElement | null; talking: boolean } | null>(null);
+/** Onde a barra do tabuleiro escreve a resposta (dentro do balão) e o movimento da boca, se a voz está tocando. Null: a tela não tem treinador. */
+export const CoachContext = createContext<{ slot: HTMLElement | null; mouth: string | null } | null>(null);
 
-/** O mestre da praça: boina, bigode e colete. A boca mexe enquanto a voz toca; a cara muda com o resultado (mestre.css). */
-export function CoachFace({ talking }: { talking: boolean }) {
+/** O mestre da praça: boina, bigode e colete. A boca segue a força da voz e para nas pausas; a cara muda com o resultado (mestre.css). */
+export function CoachFace({ mouth }: { mouth: string | null }) {
+  const face = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const svg = face.current;
+    if (!mouth || !svg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let request = 0;
+    const follow = () => {
+      // um tico adiantado, porque a boca leva esse tempo para chegar lá
+      const open = String(mouthAt(mouth, narrator().currentTime + 0.05));
+      if (svg.dataset.boca !== open) svg.dataset.boca = open;
+      request = requestAnimationFrame(follow);
+    };
+    follow();
+    return () => {
+      cancelAnimationFrame(request);
+      delete svg.dataset.boca;
+    };
+  }, [mouth]);
   return (
-    <svg className={`mestre${talking ? ' mestre--falando' : ''}`} viewBox="0 0 96 100" aria-hidden="true">
+    <svg ref={face} className="mestre" viewBox="0 0 96 100" aria-hidden="true">
       <path d="M6 100c0-17 14-26 42-26s42 9 42 26z" fill="#1f6b50" />
       <path d="M33 75l15 25 15-25-15-4z" fill="#f3ecdb" />
       <path d="M33 74l-7 5 14 21h8zM63 74l7 5-14 21h-8z" fill="#174f3c" />
@@ -39,10 +58,10 @@ export function CoachFace({ talking }: { talking: boolean }) {
 }
 
 /** O treinador e o balão com o que ele diz agora. A resposta de cada lance chega pela barra do tabuleiro. */
-export function Coach({ setSlot, talking = false, bar = false, children }: { setSlot?: (slot: HTMLElement | null) => void; talking?: boolean; /** no celular a barra fala por ele */ bar?: boolean; children: ReactNode }) {
+export function Coach({ setSlot, mouth = null, bar = false, children }: { setSlot?: (slot: HTMLElement | null) => void; mouth?: string | null; /** no celular a barra fala por ele */ bar?: boolean; children: ReactNode }) {
   return (
     <div className={`fala${bar ? ' fala--barra' : ''}`}>
-      <CoachFace talking={talking} />
+      <CoachFace mouth={mouth} />
       <div className="fala__balao">
         {children}
         {setSlot && <div ref={setSlot} className="fala__vaga" />}
@@ -52,7 +71,7 @@ export function Coach({ setSlot, talking = false, bar = false, children }: { set
 }
 
 /** Liga a barra do tabuleiro ao balão do painel. */
-export function useCoach(talking = false) {
+export function useCoach(mouth: string | null = null) {
   const [slot, setSlot] = useState<HTMLElement | null>(null);
-  return { setSlot, value: useMemo(() => ({ slot, talking }), [slot, talking]) };
+  return { setSlot, value: useMemo(() => ({ slot, mouth }), [slot, mouth]) };
 }
