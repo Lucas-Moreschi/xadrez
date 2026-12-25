@@ -1455,46 +1455,6 @@ select {
   font-size: 1.0625rem;
   line-height: 1.55;
 }
-.voz {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
-}
-.voz__ouvir {
-  gap: 8px;
-  min-width: 124px;
-}
-.voz__icone {
-  width: 20px;
-  height: 20px;
-  flex: none;
-}
-.voz__auto {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  cursor: pointer;
-}
-.voz__auto input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--tinta);
-}
-.voz__ritmo {
-  min-width: 56px;
-  font-variant-numeric: tabular-nums;
-}
-/* Na barra embaixo do tabuleiro: no computador só depois da resposta, porque o enunciado tem o botão dele ao lado. */
-.voz__mini {
-  display: none;
-  min-width: 44px;
-  padding-inline: 10px;
-}
-.voz__mini--resposta {
-  display: inline-flex;
-}
 .lesson__turn {
   color: var(--ink-2);
   font-weight: 600;

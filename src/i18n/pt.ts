@@ -111,6 +111,8 @@ export const pt = {
   'settings.board.green': 'Verde',
   'settings.board.wood': 'Madeira',
   'settings.sound': 'Sons dos lances',
+  'settings.voice': 'Narração das lições',
+  'settings.voiceSpeed': 'Velocidade da narração',
   'settings.coordinates': 'Coordenadas no tabuleiro',
   'settings.on': 'Ligado',
   'settings.off': 'Desligado',

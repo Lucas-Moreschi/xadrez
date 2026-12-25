@@ -13,10 +13,8 @@ export interface Settings {
   /** explosão do lance brilhante e parecidos */
   effects: boolean;
   coordinates: boolean;
-  /** a voz das lições segue sozinha a cada passo, depois do primeiro "Ouvir" */
-  voiceAuto: boolean;
-  /** já tocou em "Ouvir" alguma vez: antes disso a voz nunca começa sozinha */
-  heard: boolean;
+  /** as lições são lidas em voz alta */
+  voice: boolean;
   /** 1 é a velocidade em que foi gravada */
   voiceSpeed: number;
   /** já marcou casas arrastando: a dica some */
@@ -34,14 +32,14 @@ function detectLang(): Lang {
 }
 
 function load(): Settings {
-  const defaults: Settings = { lang: detectLang(), theme: 'auto', boardTheme: 'wood', sound: true, effects: true, coordinates: true, voiceAuto: true, heard: false, voiceSpeed: 1, swept: false, look: LOOK };
+  const defaults: Settings = { lang: detectLang(), theme: 'auto', boardTheme: 'wood', sound: true, effects: true, coordinates: true, voice: true, voiceSpeed: 1, swept: false, look: LOOK };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaults;
-    const saved = JSON.parse(raw) as Partial<Settings>;
-    // Antes de `heard`, o toque automático vinha desligado para todo mundo: aquele "desligado" não foi escolha de ninguém.
-    const voice = saved.heard === undefined ? { voiceAuto: true, heard: saved.voiceAuto === true } : {};
-    return { ...defaults, ...saved, ...voice, ...(saved.look === LOOK ? {} : { boardTheme: 'wood', look: LOOK }) };
+    const saved = JSON.parse(raw) as Partial<Settings> & { voiceAuto?: boolean; heard?: boolean };
+    // Quem já ouvia e desmarcou o antigo "Tocar sozinho" escolheu ficar sem a voz.
+    const voice = saved.voice ?? !(saved.heard && saved.voiceAuto === false);
+    return { ...defaults, ...saved, voice, ...(saved.look === LOOK ? {} : { boardTheme: 'wood', look: LOOK }) };
   } catch {
     return defaults;
   }

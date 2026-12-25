@@ -9,13 +9,14 @@ const LANGUAGES: Array<{ value: Lang; label: string }> = [
 ];
 
 const APP_THEMES: AppTheme[] = ['auto', 'light', 'dark'];
+const VOICE_SPEEDS = [0.9, 1, 1.15, 1.3];
 const THEMES: BoardTheme[] = ['wood', 'green', 'indigo'];
 
 export function Settings() {
   const { t } = useI18n();
   const { settings, update } = useSettings();
 
-  const toggle = (name: 'sound' | 'effects' | 'coordinates', label: string) => (
+  const toggle = (name: 'sound' | 'voice' | 'effects' | 'coordinates', label: string) => (
     <fieldset className="field">
       <legend>{label}</legend>
       <div className="segmented">
@@ -83,6 +84,21 @@ export function Settings() {
       </fieldset>
 
       {toggle('sound', t('settings.sound'))}
+      {/* só há gravação em português */}
+      {settings.lang === 'pt' && toggle('voice', t('settings.voice'))}
+      {settings.lang === 'pt' && settings.voice && (
+        <fieldset className="field">
+          <legend>{t('settings.voiceSpeed')}</legend>
+          <div className="segmented">
+            {VOICE_SPEEDS.map((speed) => (
+              <label key={speed} className="segmented__option">
+                <input type="radio" name="voiceSpeed" checked={settings.voiceSpeed === speed} onChange={() => update({ voiceSpeed: speed })} />
+                <span>{String(speed).replace('.', ',')}×</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       {toggle('effects', t('settings.effects'))}
       {toggle('coordinates', t('settings.coordinates'))}
 

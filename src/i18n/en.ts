@@ -112,6 +112,8 @@ export const en: Record<MessageKey, string> = {
   'settings.board.green': 'Green',
   'settings.board.wood': 'Wood',
   'settings.sound': 'Move sounds',
+  'settings.voice': 'Lesson narration',
+  'settings.voiceSpeed': 'Narration speed',
   'settings.coordinates': 'Board coordinates',
   'settings.on': 'On',
   'settings.off': 'Off',

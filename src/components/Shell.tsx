@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, NavigationType, useLocation, useNavigationType } from 'react-router-dom';
 import { useI18n, type MessageKey } from '../i18n';
+import { openTheWay } from '../learn/player';
+import { useSettings } from '../storage/settings';
 import { useProfile } from '../storage/profile';
 import { AreaHelp, areaOf } from './AreaHelp';
 import { Avatar } from './Avatar';
@@ -168,6 +170,7 @@ const indexOf = (pathname: string) => links.findIndex((link) => (link.end ? path
 /** Moldura do app: barra de madeira à esquerda com as áreas; no celular ela desce para a base da tela. */
 export function Shell({ children }: { children: ReactNode }) {
   const { t } = useI18n();
+  const { settings } = useSettings();
   const { pathname } = useLocation();
   const type = useNavigationType();
   const { avatar, name: person } = useProfile();
@@ -177,6 +180,8 @@ export function Shell({ children }: { children: ReactNode }) {
   const [, title] = TITLES.find(([path]) => path.test(pathname)) ?? [null, 'lost.title' as const];
   usePageTitle(title && t(title));
   useEffect(() => setOpen(false), [pathname]);
+  const speaks = settings.voice && settings.lang === 'pt';
+  useEffect(() => (speaks ? openTheWay() : undefined), [speaks]);
   // Na primeira visita a cada área, o botão de ajuda se apresenta. Sair da tela já conta como visto.
   const [fresh, setFresh] = useState(false);
   const areaId = area?.id;

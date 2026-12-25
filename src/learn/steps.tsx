@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { Chess, type PieceSymbol } from 'chess.js';
 import { APPLAUSE, Board, LitSquares, type BoardShape, type MoveVerdict } from '../components/Board';
 import { EnterZone } from '../components/EnterZone';
+import { Coach, CoachContext, useCoach } from '../components/Coach';
 import { MoveBar } from '../components/MoveBar';
 import { PromotionPicker } from '../components/PromotionPicker';
 import type { Side } from '../chess/clock';
@@ -18,7 +19,7 @@ import { CONVERTED, HELD, winOf, winOfLine } from '../train/judge';
 import { probe, useVerdicts } from '../train/tablebase';
 import { collectFen, collectMoves } from './collect';
 import { ruined, undoLast } from './spoil';
-import { useVoice, VoiceBar, VoiceProvider } from './voice';
+import { useVoice, VoiceSwitch } from './voice';
 import type { ChoiceStep, CollectStep, ExplainStep, LineStep, MoveStep, PlayStep, PuzzlesStep, SquaresStep, Step } from './types';
 
 export type Mode = 'learn' | 'test';
@@ -46,8 +47,6 @@ interface Speech {
   fen?: string;
   squares?: readonly string[];
   side?: Side;
-  /** é a explicação da resposta, não o enunciado */
-  answer?: boolean;
 }
 
 /** `task`: o enunciado. O foco vai para ele a cada passo, para o teclado e o leitor de tela seguirem dali. `barTask`: no celular a barra o repete. */
@@ -55,27 +54,28 @@ function Frame({ board, bar, task, barTask = false, speech, children }: { board:
   const { head, place } = useContext(StepChrome);
   const text = useRef<HTMLParagraphElement>(null);
   useEffect(() => text.current?.focus({ preventScroll: true }), []);
-  const { voice, lit } = useVoice(speech.text, speech.fen === undefined ? null : { fen: speech.fen, squares: speech.squares, side: speech.side ?? 'w' }, speech.answer ?? false);
+  const { lit, playing, recorded } = useVoice(speech.text, speech.fen === undefined ? null : { fen: speech.fen, squares: speech.squares, side: speech.side ?? 'w' });
+  const { setSlot, value } = useCoach(playing);
   return (
-    <VoiceProvider value={voice}>
-      <div className="play lesson">
-        <section className="play__stage">
-          <div className="play__board">
-            <LitSquares.Provider value={lit}>{board}</LitSquares.Provider>
-          </div>
-          {bar}
-        </section>
-        <aside className="panel lesson__panel">
-          {head}
+    <div className="play lesson">
+      <section className="play__stage">
+        <div className="play__board">
+          <LitSquares.Provider value={lit}>{board}</LitSquares.Provider>
+        </div>
+        <CoachContext.Provider value={value}>{bar}</CoachContext.Provider>
+      </section>
+      <aside className="panel lesson__panel">
+        {head}
+        {recorded && <VoiceSwitch />}
+        <Coach setSlot={setSlot} talking={playing} bar={barTask}>
           <p ref={text} tabIndex={-1} className={`lesson__text${barTask ? ' lesson__text--task' : ''}`}>
             <span className="visually-hidden">{place}. </span>
             {task}
           </p>
-          <VoiceBar />
-          {children}
-        </aside>
-      </div>
-    </VoiceProvider>
+        </Coach>
+        {children}
+      </aside>
+    </div>
   );
 }
 
@@ -108,7 +108,7 @@ const START_PLACEMENT = '8/8/8/8/8/8/8/8';
 /** Antes da resposta a voz lê o enunciado; depois, a explicação. */
 const answerOf = (step: { text: Text; explain?: Text; answer?: unknown; fen?: string; orientation?: Side }, done: boolean, fen: string): Speech =>
   done && step.explain
-    ? { text: step.explain, fen, squares: Array.isArray(step.answer) ? step.answer : undefined, side: step.orientation ?? turnOf(step.fen), answer: true }
+    ? { text: step.explain, fen, squares: Array.isArray(step.answer) ? step.answer : undefined, side: step.orientation ?? turnOf(step.fen) }
     : { text: step.text };
 
 // ---------- explicação ----------
@@ -312,7 +312,7 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
       }
       task={tx(text)}
       barTask
-      speech={spoken ? { text: spoken, fen: chess.fen(), side, answer: true } : { text }}
+      speech={spoken ? { text: spoken, fen: chess.fen(), side } : { text }}
     />
   );
 }

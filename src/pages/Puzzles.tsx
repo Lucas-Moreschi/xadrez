@@ -5,6 +5,7 @@ import type { Side } from '../chess/clock';
 import { uciToMove } from '../chess/game';
 import { ChallengePicker, SolutionStepper } from '../components/ChallengePicker';
 import { LoadError } from '../components/LoadError';
+import { Coach, CoachContext, useCoach } from '../components/Coach';
 import { MoveBar } from '../components/MoveBar';
 import { WhyButton, WhyText } from '../components/Why';
 import { useI18n } from '../i18n';
@@ -86,6 +87,8 @@ export default function PuzzlesPage() {
   const [item, setItem] = useState<Item | null>(null);
   const puzzle = item?.puzzle ?? null;
   const quiet = item?.accept !== undefined;
+  /** quantas vezes este problema foi recomeçado */
+  const [redo, setRedo] = useState(0);
   const [state, setState] = useState<'loading' | 'solving' | 'done' | 'empty' | 'error'>('loading');
   const [status, setStatus] = useState<PuzzleStatus>('playing');
   const [side, setSide] = useState<Side>('w');
@@ -101,6 +104,7 @@ export default function PuzzlesPage() {
   const settled = useRef(false);
   const why = useRefutation(i18n);
   const { clear } = why;
+  const { setSlot, value: coach } = useCoach();
 
   const load = useCallback(() => {
     setState('loading');
@@ -111,6 +115,7 @@ export default function PuzzlesPage() {
     setView(null);
     setDelta(null);
     settled.current = false;
+    setRedo(0);
     clear();
     nextPuzzle(mode, themeId, done.current, shift.current, mode === 'review' ? retry : []).then(
       (next) => {
@@ -144,9 +149,22 @@ export default function PuzzlesPage() {
     await updateProfile((latest) => ({ puzzle: nextRating(latest.puzzle, puzzle.rating, clean ? 1 : 0).rating }));
   };
 
+  /** Só para treinar de novo: o resultado que vale é o da primeira vez. */
+  const again = () => {
+    clear();
+    setOutcome(null);
+    setReveal(0);
+    setHint(0);
+    setStatus('playing');
+    setView(null);
+    setDelta(null);
+    setRedo((n) => n + 1);
+    setState('solving');
+  };
+
   const finish = (result: { solved: boolean; clean: boolean }) => {
     void settle(result.clean);
-    void logActivity(mode === 'review' ? 'redone' : 'puzzles');
+    if (redo === 0) void logActivity(mode === 'review' ? 'redone' : 'puzzles');
     setOutcome(result);
     setState('done');
   };
@@ -182,7 +200,7 @@ export default function PuzzlesPage() {
         <div className="play__board">
           {puzzle && (state === 'solving' || state === 'done') && (
             <PuzzleBoard
-              key={puzzle.id}
+              key={`${puzzle.id}-${redo}`}
               puzzle={puzzle}
               reveal={reveal}
               hint={hint}
@@ -199,60 +217,66 @@ export default function PuzzlesPage() {
           )}
         </div>
         {(state === 'solving' || state === 'done') && (
-          <MoveBar
-            side={side}
-            kind={state === 'done' && outcome ? (outcome.clean ? 'right' : 'info') : status === 'wrong' ? 'wrong' : status === 'next' ? 'right' : undefined}
-            title={
-              state === 'done' && outcome ? (
-                <>
-                  {t(outcome.clean ? 'train.solvedClean' : outcome.solved ? 'train.solvedLate' : 'train.shown')}
-                  {delta !== null && (
-                    <span className={`delta delta--${delta >= 0 ? 'up' : 'down'}`}>
-                      {' '}
-                      {delta >= 0 ? '+' : '−'}
-                      {Math.abs(delta)}
-                    </span>
-                  )}
-                </>
-              ) : undefined
-            }
-            actions={
-              state === 'done' ? (
-                <>
-                  <button type="button" className="btn btn--primary btn--large" onClick={load}>
-                    {t('learn.nextPuzzle')}
-                  </button>
-                  <button type="button" className="btn" onClick={analyse}>
-                    {t('train.analyse')}
-                  </button>
-                </>
-              ) : (
-                <>
-                  <WhyButton why={why} />
-                  <button type="button" className="btn" onClick={() => help(setHint)}>
-                    {t('learn.hint')}
-                  </button>
-                  <button type="button" className="btn" onClick={() => help(setReveal)}>
-                    {t('learn.showAnswer')}
-                  </button>
-                  {untouched && (
-                    <button type="button" className="btn" onClick={skip}>
-                      {t('train.skip')}
+          <CoachContext.Provider value={coach}>
+            <MoveBar
+              task={state === 'solving' ? t('train.look') : undefined}
+              side={side}
+              kind={state === 'done' && outcome ? (outcome.clean ? 'right' : 'info') : status === 'wrong' ? 'wrong' : status === 'next' ? 'right' : undefined}
+              title={
+                state === 'done' && outcome ? (
+                  <>
+                    {t(redo > 0 && outcome.solved ? 'bar.right' : outcome.clean ? 'train.solvedClean' : outcome.solved ? 'train.solvedLate' : 'train.shown')}
+                    {delta !== null && (
+                      <span className={`delta delta--${delta >= 0 ? 'up' : 'down'}`}>
+                        {' '}
+                        {delta >= 0 ? '+' : '−'}
+                        {Math.abs(delta)}
+                      </span>
+                    )}
+                  </>
+                ) : undefined
+              }
+              actions={
+                state === 'done' ? (
+                  <>
+                    <button type="button" className="btn" onClick={again}>
+                      {t('train.redo')}
                     </button>
-                  )}
+                    <button type="button" className="btn" onClick={analyse}>
+                      {t('train.analyse')}
+                    </button>
+                    <button type="button" className="btn btn--primary btn--large" onClick={load}>
+                      {t('learn.nextPuzzle')}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <WhyButton why={why} />
+                    <button type="button" className="btn" onClick={() => help(setHint)}>
+                      {t('learn.hint')}
+                    </button>
+                    <button type="button" className="btn" onClick={() => help(setReveal)}>
+                      {t('learn.showAnswer')}
+                    </button>
+                    {untouched && (
+                      <button type="button" className="btn" onClick={skip}>
+                        {t('train.skip')}
+                      </button>
+                    )}
+                  </>
+                )
+              }
+            >
+              {state === 'solving' && (status === 'wrong' ? <WhyText why={why} /> : t(status === 'next' ? 'bar.next' : 'bar.best'))}
+              {state === 'done' && quiet && t('train.quiet')}
+              {state === 'done' && outcome && !outcome.clean && !quiet && (
+                <>
+                  {why.text(true) && `${why.text(true)} `}
+                  {t('train.willReturn')}
                 </>
-              )
-            }
-          >
-            {state === 'solving' && (status === 'wrong' ? <WhyText why={why} /> : t(status === 'next' ? 'bar.next' : 'bar.best'))}
-            {state === 'done' && quiet && t('train.quiet')}
-            {state === 'done' && outcome && !outcome.clean && !quiet && (
-              <>
-                {why.text(true) && `${why.text(true)} `}
-                {t('train.willReturn')}
-              </>
-            )}
-          </MoveBar>
+              )}
+            </MoveBar>
+          </CoachContext.Provider>
         )}
       </section>
       <aside className="panel lesson__panel">
@@ -276,6 +300,11 @@ export default function PuzzlesPage() {
               <span>{t('train.tab.redo', { n: due })}</span>
             </Link>
           </nav>
+        )}
+        {(state === 'solving' || state === 'done') && (
+          <Coach setSlot={setSlot} bar>
+            <p className="lesson__text">{t('train.look')}</p>
+          </Coach>
         )}
         {theme && state === 'solving' && <p className="fineprint">{tx(theme.about)}</p>}
         {state === 'loading' && <p className="lesson__turn">{t('train.loading')}</p>}

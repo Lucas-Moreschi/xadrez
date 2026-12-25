@@ -1,0 +1,253 @@
+/* ---------- O treinador ---------- */
+
+.fala {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 0 14px;
+  align-items: start;
+}
+.mestre {
+  flex: none;
+  width: 68px;
+  height: auto;
+  overflow: visible;
+}
+/* papel claro nos dois temas: é o que separa a fala dele do resto do painel */
+.fala__balao,
+.movebar__balao {
+  --balao: light-dark(#ffffff, #f3ecdb);
+  position: relative;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-l);
+  background: var(--balao);
+  color: #1b2a24;
+}
+.fala__balao {
+  box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.35);
+}
+.fala__balao::before,
+.movebar__balao::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  left: -9px;
+  width: 10px;
+  height: 18px;
+  background: var(--balao);
+  clip-path: polygon(100% 0, 0 60%, 100% 100%);
+}
+.fala .lesson__text {
+  color: inherit;
+}
+.fala__resposta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.5;
+}
+.lesson__text + .fala__vaga > .fala__resposta {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgb(27 42 36 / 0.18);
+}
+/* acabou o passo: ele troca o pedido pela explicação */
+.fala__balao:has(.fala__resposta--fim) > .lesson__text {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.lesson__text + .fala__vaga > .fala__resposta--fim {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.fala__titulo {
+  font-size: 1.0625rem;
+}
+:is(.fala, .movebar__balao) .delta--up,
+.fala__resposta--right .fala__titulo {
+  color: #14624a;
+}
+:is(.fala, .movebar__balao) .delta--down,
+.fala__resposta--wrong .fala__titulo {
+  color: #a3281c;
+}
+.som {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+  place-items: center;
+}
+.som:hover {
+  background: var(--leve);
+  color: var(--ink);
+}
+.som svg {
+  width: 22px;
+  height: 22px;
+}
+.lesson__panel {
+  position: relative;
+}
+.lesson__panel:has(> .som) .lesson__title {
+  padding-right: 40px;
+}
+
+/* a cara dele */
+.mestre__sorriso {
+  opacity: 0;
+}
+.mestre__boca {
+  transform: scaleY(0.35);
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.mestre__olhos {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.mestre__sobrancelha {
+  transition: transform 0.2s;
+}
+:is(.fala:has(.fala__resposta--right), .fala:has(~ div > .feedback--right), .movebar--right) .mestre__olhos {
+  opacity: 0;
+}
+:is(.fala:has(.fala__resposta--right), .fala:has(~ div > .feedback--right), .movebar--right) .mestre__sorriso {
+  opacity: 1;
+}
+:is(.fala:has(.fala__resposta--right), .fala:has(~ div > .feedback--right), .movebar--right) .mestre__boca {
+  transform: scaleY(1);
+}
+:is(.fala:has(.fala__resposta--wrong), .fala:has(~ div > .feedback--wrong), .movebar--wrong) .mestre__sobrancelha {
+  transform: translateY(-4px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mestre__olhos {
+    animation: piscar 5s infinite;
+  }
+  .mestre.mestre--falando .mestre__boca {
+    animation: falar 0.42s infinite alternate;
+  }
+}
+@keyframes piscar {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+  97.5% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes falar {
+  0% {
+    transform: scaleY(0.3);
+  }
+  45% {
+    transform: scaleY(1.15);
+  }
+  70% {
+    transform: scaleY(0.55);
+  }
+  100% {
+    transform: scaleY(1.35);
+  }
+}
+
+/* No computador ele fala no painel, e a barra do tabuleiro fica só com o resultado e os botões. */
+.movebar .mestre {
+  display: none;
+}
+@media (min-width: 1001px) {
+  .play.lesson {
+    grid-template-columns: minmax(0, var(--palco)) clamp(300px, 36%, 440px);
+  }
+  .movebar__text.movebar__balao {
+    padding: 0;
+    background: none;
+    color: inherit;
+  }
+  .movebar__text.movebar__balao::before {
+    display: none;
+  }
+  .movebar .delta--up {
+    color: var(--serie-1);
+  }
+  .movebar .delta--down {
+    color: var(--danger);
+  }
+  .movebar--dito .movebar__text > span {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+/* No celular ele fala na barra, encostado no tabuleiro. */
+@media (max-width: 1000px) {
+  .fala {
+    grid-template-columns: 50px minmax(0, 1fr);
+    gap: 0 12px;
+  }
+  .mestre,
+  .movebar .mestre {
+    display: block;
+    width: 50px;
+  }
+  .fala__balao,
+  .movebar__balao {
+    padding: 10px 12px;
+  }
+  .fala .lesson__text {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .lesson__panel:has(> .fala) > .lesson__head {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .fala--barra .mestre {
+    display: none;
+  }
+  .fala--barra .fala__balao {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .fala--barra .fala__balao::before,
+  .fala--barra .fala__vaga {
+    display: none;
+  }
+  .movebar--mestre {
+    align-items: flex-start;
+  }
+  .movebar--mestre .movebar__task {
+    flex: 1 1 0;
+    min-width: calc(100% - 62px);
+  }
+  .movebar--mestre .movebar__king,
+  .movebar--mestre .movebar__actions {
+    align-self: center;
+  }
+  /* depois da resposta quem fala é ele, e o rei sai */
+  .movebar--fim .movebar__king {
+    display: none;
+  }
+  .movebar--fim .movebar__text {
+    flex: 1 1 0;
+    min-width: calc(100% - 62px);
+  }
+}
