@@ -122,5 +122,5 @@ export const en: Record<MessageKey, string> = {
   'rescue.text': 'Reload the page to try again. If it keeps happening, check your internet connection. Everything already saved is still there.',
   'rescue.reload': 'Reload',
   'settings.credits':
-    'Chess engine: Stockfish. Board: chessground, by Lichess. Both are free software under the GPL license. Fonts: Figtree, Zilla Slab and Kalam, under the OFL license.',
+    'Chess engine: Stockfish. Board: chessground, by Lichess. Both are free software under the GPL license. Fonts: Figtree, Zilla Slab and Kalam, under the OFL license. The voice in the Portuguese lessons is not a person: it was generated with Chatterbox, by Resemble AI, under the MIT license.',
 };

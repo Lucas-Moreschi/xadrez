@@ -1,3 +1,4 @@
+import { VoiceButton } from '../learn/voice';
 import type { ReactNode } from 'react';
 import type { Side } from '../chess/clock';
 import { useI18n } from '../i18n';
@@ -45,6 +46,7 @@ export function MoveBar({ side, kind, title, children, task, actions }: Props) {
         )}
         {children && <span>{children}</span>}
       </div>
+      <VoiceButton />
       {actions && <div className="movebar__actions">{actions}</div>}
     </EnterZone>
   );

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type SyntheticEvent } from 'react';
 import { Chessground } from '@lichess-org/chessground';
 import type { Api } from '@lichess-org/chessground/api';
 import { cancel as cancelDrag } from '@lichess-org/chessground/drag';
@@ -14,6 +14,7 @@ import { BoardGrid, describeChange } from './BoardGrid';
 import { descend, sceneKey } from './camera';
 import { classArt } from './ClassIcon';
 import { calm } from './motion';
+import { squareAt, squaresAlong } from './sweep';
 
 /** Seta ("e2e4") ou círculo ("e4") desenhado por cima do tabuleiro. */
 export interface BoardShape {
@@ -51,6 +52,11 @@ export interface BoardProps {
   marks?: ReadonlyMap<string, string>;
   /** chamado quando o usuário toca numa casa */
   onSelect?: (square: string) => void;
+  /**
+   * Marcar casas: tocar numa, ou segurar e arrastar por várias. `start` vem na primeira de cada gesto.
+   * Enquanto existe, o tabuleiro é só para marcar: as peças não se movem e arrastar o dedo nele não rola a página.
+   */
+  onPaint?: (square: string, start: boolean) => void;
   /** sem regras: qualquer peça vai para qualquer casa (usado nas lições de movimento) */
   free?: boolean;
   /** xadrez às cegas: esconde as peças e tudo que denunciaria onde elas estão */
@@ -64,6 +70,9 @@ export interface BoardProps {
   /** ao abrir (ou ao mudar), as peças deste lado brilham uma vez: são as da pessoa */
   intro?: Side;
 }
+
+/** Casas que a voz da lição está citando agora. */
+export const LitSquares = createContext<readonly string[]>([]);
 
 const color = (side: Side) => (side === 'w' ? 'white' : 'black');
 
@@ -140,6 +149,8 @@ export function Board(props: BoardProps) {
   onMove.current = props.onMove;
   const onSelect = useRef(props.onSelect);
   onSelect.current = props.onSelect;
+  const onPaint = useRef(props.onPaint);
+  onPaint.current = props.onPaint;
 
   useEffect(() => {
     const ground = Chessground(element.current!, {
@@ -152,7 +163,7 @@ export function Board(props: BoardProps) {
         events: { after: (from, to) => onMove.current?.(from, to) },
       },
       draggable: { showGhost: true },
-      events: { select: (key) => onSelect.current?.(key) },
+      events: { select: (key) => (onPaint.current ? onPaint.current(key, true) : onSelect.current?.(key)) },
       drawable: { enabled: true, visible: true },
     });
     api.current = ground;
@@ -222,7 +233,13 @@ export function Board(props: BoardProps) {
       return () => window.clearTimeout(timer);
     }
   }, [verdict]);
-  const custom = useMemo(() => (wave ? new Map([...waveFrom(wave), ...(marks ?? [])]) : marks ? new Map(marks) : undefined), [wave, marks]);
+  const lit = useContext(LitSquares);
+  const custom = useMemo(() => {
+    if (!wave && !marks && lit.length === 0) return undefined;
+    const classes = new Map([...(wave ? waveFrom(wave) : []), ...(marks ?? [])]);
+    for (const square of lit) classes.set(square, `${classes.get(square) ?? ''} citada`.trim());
+    return classes;
+  }, [wave, marks, lit]);
 
   const [presenting, setPresenting] = useState<Side | null>(null);
   useEffect(() => {
@@ -273,16 +290,58 @@ export function Board(props: BoardProps) {
     return ground.state.selected;
   }, []);
   const unpick = useCallback(() => api.current?.cancelMove(), []);
+  const painting = props.onPaint !== undefined;
+  const stopPainting = useRef<(() => void) | null>(null);
+  useEffect(() => () => stopPainting.current?.(), [painting]);
+  const startPainting = (event: PointerEvent) => {
+    if (!painting || event.button !== 0 || !event.isPrimary) return;
+    const box = element.current!.querySelector('cg-board')!.getBoundingClientRect();
+    const place = (at: { clientX: number; clientY: number }): [number, number] => [((at.clientX - box.left) / box.width) * 8, ((at.clientY - box.top) / box.height) * 8];
+    let last = place(event);
+    const first = squareAt(...last, orientation);
+    if (!first) return;
+    let square = first;
+    onPaint.current?.(first, true);
+    const move = (next: globalThis.PointerEvent) => {
+      if (next.pointerId !== event.pointerId) return;
+      const now = place(next);
+      for (const entered of squaresAlong(last, now, orientation)) {
+        if (entered !== square) onPaint.current?.(entered, false);
+        square = entered;
+      }
+      last = now;
+    };
+    const stop = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', stop);
+      window.removeEventListener('pointercancel', stop);
+      stopPainting.current = null;
+    };
+    stopPainting.current?.();
+    stopPainting.current = stop;
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', stop);
+    window.addEventListener('pointercancel', stop);
+  };
+  /** Quem marca casas é o gesto acima; o tabuleiro não pode contar o mesmo toque de novo. */
+  const keepFromBoard = (event: SyntheticEvent) => {
+    if (!painting || ('button' in event && event.button !== 0)) return;
+    event.stopPropagation();
+  };
+
   const files = orientation === 'w' ? 'abcdefgh' : 'hgfedcba';
   const ranks = orientation === 'w' ? '87654321' : '12345678';
 
   return (
     <div
       ref={frame}
-      className={`board${coordinates === false ? '' : ' board--coords'}${props.blind ? ' board--blind' : presenting ? ` board--intro-${presenting}` : ''}${mate ? ` board--mate-${turn}` : ''}`}
+      className={`board${coordinates === false ? '' : ' board--coords'}${painting ? ' board--marcar' : ''}${props.blind ? ' board--blind' : presenting ? ` board--intro-${presenting}` : ''}${mate ? ` board--mate-${turn}` : ''}`}
       onContextMenu={(event) => event.preventDefault()}
       // O chessground guarda onde o tabuleiro está na tela; se algo acima dele sumiu, a medida antiga erraria a casa tocada.
       onPointerDownCapture={() => api.current?.state.dom.bounds.clear()}
+      onPointerDown={startPainting}
+      onMouseDownCapture={keepFromBoard}
+      onTouchStartCapture={keepFromBoard}
     >
       <div className="board__area">
         <div ref={element} className="board__ground" aria-hidden="true" />

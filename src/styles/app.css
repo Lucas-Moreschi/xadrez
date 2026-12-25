@@ -365,6 +365,16 @@ cg-board {
 cg-board square.last-move {
   background-color: rgba(244, 207, 74, 0.55);
 }
+/* Casa que a voz da lição está citando: o mesmo amarelo do último lance. Dobrado para valer também sobre o verde do acerto. */
+cg-board square.citada.citada {
+  animation: citada 0.18s ease-out;
+  background-color: rgba(244, 207, 74, 0.55);
+}
+@keyframes citada {
+  from {
+    opacity: 0;
+  }
+}
 cg-board square.selected {
   background-color: rgba(244, 207, 74, 0.85);
 }
@@ -1445,6 +1455,46 @@ select {
   font-size: 1.0625rem;
   line-height: 1.55;
 }
+.voz {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.voz__ouvir {
+  gap: 8px;
+  min-width: 124px;
+}
+.voz__icone {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.voz__auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.voz__auto input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--tinta);
+}
+.voz__ritmo {
+  min-width: 56px;
+  font-variant-numeric: tabular-nums;
+}
+/* Na barra embaixo do tabuleiro: no computador só depois da resposta, porque o enunciado tem o botão dele ao lado. */
+.voz__mini {
+  display: none;
+  min-width: 44px;
+  padding-inline: 10px;
+}
+.voz__mini--resposta {
+  display: inline-flex;
+}
 .lesson__turn {
   color: var(--ink-2);
   font-weight: 600;
@@ -1499,6 +1549,13 @@ select {
   text-decoration: line-through;
 }
 
+/* Arrastar o dedo aqui marca casas; para rolar a página, fora do tabuleiro. */
+.board--marcar .board__area {
+  touch-action: none;
+}
+.board--marcar cg-board {
+  cursor: pointer;
+}
 cg-board square.pick {
   background: color-mix(in srgb, var(--realce) 62%, transparent);
 }

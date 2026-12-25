@@ -200,6 +200,9 @@ cg-board square.pick-bad::after {
     height: 1px;
     clip-path: inset(50%);
   }
+  .voz__mini {
+    display: inline-flex;
+  }
   .percurso__casa {
     height: 44px;
   }

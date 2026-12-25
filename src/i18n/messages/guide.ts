@@ -20,6 +20,7 @@ export const pt = {
   'bar.lifeLost': 'Você perdeu uma vida. Siga no próximo.',
   'bar.squares': 'Toque nas casas do tabuleiro',
   'bar.squaresAgain': 'Confira as casas marcadas e tente de novo.',
+  'bar.sweep': 'Dica: segure e arraste para marcar várias de uma vez.',
   'bar.picked': 'Casas marcadas: {n}',
 
   'common.loading': 'Carregando…',
@@ -274,6 +275,7 @@ export const en: Record<keyof typeof pt, string> = {
   'bar.lifeLost': 'You lost a life. On to the next one.',
   'bar.squares': 'Tap the squares on the board',
   'bar.squaresAgain': 'Check the marked squares and try again.',
+  'bar.sweep': 'Tip: hold and drag to mark several at once.',
   'bar.picked': 'Squares marked: {n}',
 
   'common.loading': 'Loading…',

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Chess, type PieceSymbol } from 'chess.js';
-import { Board, type BoardShape, type MoveVerdict } from '../components/Board';
+import { Board, LitSquares, type BoardShape, type MoveVerdict } from '../components/Board';
 import { EnterZone } from '../components/EnterZone';
 import { MoveBar } from '../components/MoveBar';
 import { PromotionPicker } from '../components/PromotionPicker';
@@ -17,6 +17,7 @@ import { CONVERTED, HELD, winOf, winOfLine } from '../train/judge';
 import { probe, useVerdicts } from '../train/tablebase';
 import { collectFen, collectMoves } from './collect';
 import { ruined, undoLast } from './spoil';
+import { useVoice, VoiceBar, VoiceProvider } from './voice';
 import type { ChoiceStep, CollectStep, ExplainStep, LineStep, MoveStep, PlayStep, PuzzlesStep, SquaresStep, Step } from './types';
 
 export type Mode = 'learn' | 'test';
@@ -40,28 +41,44 @@ export const StepChrome = createContext<{
   canPass: boolean;
 }>({ head: null, place: '', canPass: false });
 
+/** O que a voz lê agora. `fen`: a posição na tela; sem ela nada acende no tabuleiro. */
+interface Speech {
+  text: Text;
+  fen?: string;
+  squares?: readonly string[];
+  side?: Side;
+  /** é a explicação da resposta, não o enunciado */
+  answer?: boolean;
+}
+
 /** `task`: o enunciado. O foco vai para ele a cada passo, para o teclado e o leitor de tela seguirem dali. `barTask`: no celular a barra o repete. */
-function Frame({ board, bar, task, barTask = false, children }: { board: ReactNode; bar?: ReactNode; task: ReactNode; barTask?: boolean; children?: ReactNode }) {
+function Frame({ board, bar, task, barTask = false, speech, children }: { board: ReactNode; bar?: ReactNode; task: ReactNode; barTask?: boolean; speech: Speech; children?: ReactNode }) {
   const { t } = useI18n();
   const { head, place, turned } = useContext(StepChrome);
   const text = useRef<HTMLParagraphElement>(null);
   useEffect(() => text.current?.focus({ preventScroll: true }), []);
+  const { voice, lit } = useVoice(speech.text, speech.fen === undefined ? null : { fen: speech.fen, squares: speech.squares, side: speech.side ?? 'w' }, speech.answer ?? false);
   return (
-    <div className="play lesson">
-      <section className="play__stage">
-        <div className="play__board">{board}</div>
-        {turned && <p className="lesson__virou">{t(`learn.turned.${turned}`)}</p>}
-        {bar}
-      </section>
-      <aside className="panel lesson__panel">
-        {head}
-        <p ref={text} tabIndex={-1} className={`lesson__text${barTask ? ' lesson__text--task' : ''}`}>
-          <span className="visually-hidden">{place}. </span>
-          {task}
-        </p>
-        {children}
-      </aside>
-    </div>
+    <VoiceProvider value={voice}>
+      <div className="play lesson">
+        <section className="play__stage">
+          <div className="play__board">
+            <LitSquares.Provider value={lit}>{board}</LitSquares.Provider>
+          </div>
+          {turned && <p className="lesson__virou">{t(`learn.turned.${turned}`)}</p>}
+          {bar}
+        </section>
+        <aside className="panel lesson__panel">
+          {head}
+          <p ref={text} tabIndex={-1} className={`lesson__text${barTask ? ' lesson__text--task' : ''}`}>
+            <span className="visually-hidden">{place}. </span>
+            {task}
+          </p>
+          <VoiceBar />
+          {children}
+        </aside>
+      </div>
+    </VoiceProvider>
   );
 }
 
@@ -91,6 +108,12 @@ const shapesOf = (step: { arrows?: string[]; squares?: string[] }): BoardShape[]
 const turnOf = (fen: string | undefined): Side => (fen?.split(' ')[1] === 'b' ? 'b' : 'w');
 const START_PLACEMENT = '8/8/8/8/8/8/8/8';
 
+/** Antes da resposta a voz lê o enunciado; depois, a explicação. */
+const answerOf = (step: { text: Text; explain?: Text; answer?: unknown; fen?: string; orientation?: Side }, done: boolean, fen: string): Speech =>
+  done && step.explain
+    ? { text: step.explain, fen, squares: Array.isArray(step.answer) ? step.answer : undefined, side: step.orientation ?? turnOf(step.fen), answer: true }
+    : { text: step.text };
+
 // ---------- explicação ----------
 
 export function ExplainView({ step, onDone }: ViewProps<ExplainStep>) {
@@ -109,6 +132,7 @@ export function ExplainView({ step, onDone }: ViewProps<ExplainStep>) {
         />
       }
       task={tx(step.text)}
+      speech={{ text: step.text, fen: step.fen ?? START_PLACEMENT, squares: step.squares, side: step.orientation ?? turnOf(step.fen) }}
     >
       <EnterZone className="actions">
         <button type="button" className="btn btn--primary btn--large" onClick={() => onDone(true)}>
@@ -139,7 +163,8 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
   const { settings } = useSettings();
   const [played, setPlayed] = useState<string[]>([]);
   const [state, setState] = useState<'idle' | 'wrong' | 'right' | 'failed'>('idle');
-  const [message, setMessage] = useState<string | null>(null);
+  /** por que o lance errado não serve, quando a lição explica */
+  const [message, setMessage] = useState<Text | null>(null);
   const [mistakes, setMistakes] = useState(0);
   /** em que ponto da linha a dica foi pedida */
   const [hintAt, setHintAt] = useState<number | null>(null);
@@ -203,7 +228,7 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
       clean.current = false;
       setMistakes((n) => n + 1);
       setSyncKey((key) => key + 1);
-      setMessage(wrong?.[san] ? tx(wrong[san]) : null);
+      setMessage(wrong?.[san] ?? null);
       setState(mode === 'test' ? 'failed' : 'wrong');
       return;
     }
@@ -217,6 +242,7 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
 
   const shapes = played.length === 0 && state === 'idle' && !auto && !showAnswer ? shapesOf(shown) : answerShape;
   const dests = useMemo(() => destsOf(chess), [chess]);
+  const spoken = state === 'right' ? explain : state === 'idle' ? (asked ? hint : undefined) : (message ?? (asked ? hint : undefined));
 
   return (
     <Frame
@@ -282,13 +308,14 @@ function SequenceView({ fen, moves, text, hint, explain, wrong, shown, mode, onD
           }
         >
           {state === 'right' && explain && tx(explain)}
-          {state === 'failed' && `${message ?? ''} ${expected ? t('learn.answerWas', { move: showSan(expected.san) }) : ''}`}
-          {state === 'wrong' && `${message ?? t('bar.again')}${tip ? ` ${tip}` : ''}`}
+          {state === 'failed' && `${tx(message ?? undefined)} ${expected ? t('learn.answerWas', { move: showSan(expected.san) }) : ''}`}
+          {state === 'wrong' && `${message ? tx(message) : t('bar.again')}${tip ? ` ${tip}` : ''}`}
           {state === 'idle' && (tip ?? t(played.length > 0 ? 'bar.next' : 'bar.yourTurn'))}
         </MoveBar>
       }
       task={tx(text)}
       barTask
+      speech={spoken ? { text: spoken, fen: chess.fen(), side, answer: true } : { text }}
     />
   );
 }
@@ -309,7 +336,7 @@ export function LineView({ step, mode, onDone }: ViewProps<LineStep>) {
 
 export function SquaresView({ step, mode, onDone }: ViewProps<SquaresStep>) {
   const { t, tx } = useI18n();
-  const { settings } = useSettings();
+  const { settings, update } = useSettings();
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
   const [state, setState] = useState<'idle' | 'wrong' | 'right' | 'failed'>('idle');
   const [tries, setTries] = useState(0);
@@ -317,15 +344,23 @@ export function SquaresView({ step, mode, onDone }: ViewProps<SquaresStep>) {
   const lockedRef = useRef(locked);
   lockedRef.current = locked;
 
-  const toggle = useCallback((square: string) => {
+  const pickedRef = useRef(picked);
+  pickedRef.current = picked;
+  /** o gesto começou numa casa marcada: ele desmarca por onde passa */
+  const erasing = useRef(false);
+
+  const paint = (square: string, start: boolean) => {
     if (lockedRef.current) return;
+    if (start) erasing.current = pickedRef.current.has(square);
+    else if (!settings.swept) update({ swept: true });
     setState('idle');
     setPicked((current) => {
       const next = new Set(current);
-      if (!next.delete(square)) next.add(square);
+      if (erasing.current) next.delete(square);
+      else next.add(square);
       return next;
     });
-  }, []);
+  };
 
   const check = () => {
     const right = picked.size === step.answer.length && step.answer.every((square) => picked.has(square));
@@ -355,7 +390,7 @@ export function SquaresView({ step, mode, onDone }: ViewProps<SquaresStep>) {
           coordinates={settings.coordinates}
           shapes={shapes}
           marks={marks}
-          onSelect={toggle}
+          onPaint={locked ? undefined : paint}
         />
       }
       bar={
@@ -383,7 +418,7 @@ export function SquaresView({ step, mode, onDone }: ViewProps<SquaresStep>) {
             </>
           }
         >
-          {state === 'idle' && t('bar.picked', { n: picked.size })}
+          {state === 'idle' && (picked.size === 0 && !settings.swept ? t('bar.sweep') : t('bar.picked', { n: picked.size }))}
           {state === 'wrong' && t(reveal ? 'learn.squaresReveal' : 'bar.squaresAgain')}
           {state === 'failed' && (step.explain ? tx(step.explain) : t('learn.squaresReveal'))}
           {state === 'right' && step.explain && tx(step.explain)}
@@ -391,6 +426,7 @@ export function SquaresView({ step, mode, onDone }: ViewProps<SquaresStep>) {
       }
       task={tx(step.text)}
       barTask
+      speech={answerOf(step, locked, step.fen)}
     />
   );
 }
@@ -417,6 +453,7 @@ export function ChoiceView({ step, mode, onDone }: ViewProps<ChoiceStep>) {
         />
       }
       task={tx(step.text)}
+      speech={answerOf(step, over, step.fen ?? START_PLACEMENT)}
     >
       <div className="choices" role="group">
         {step.options.map((option, index) => {
@@ -536,6 +573,7 @@ export function CollectView({ step, onDone }: ViewProps<CollectStep>) {
       }
       task={tx(step.text)}
       barTask
+      speech={{ text: step.text }}
     >
       <p className="lesson__turn">
         {step.maxMoves !== undefined ? t('learn.movesOf', { n: moves, max: step.maxMoves }) : t('learn.moves', { n: moves })}
@@ -803,6 +841,7 @@ export function PlayView({ step, onDone }: ViewProps<PlayStep>) {
       }
       task={tx(step.text)}
       barTask
+      speech={answerOf(step, state === 'won', chess.fen())}
     >
       <p className="lesson__turn">
         {t(`learn.goal.${step.goal}`)} {t('learn.movesOf', { n: mine, max: limit })}
@@ -919,6 +958,7 @@ export function PuzzlesView({ step, onDone }: ViewProps<PuzzlesStep>) {
       }
       task={tx(step.text)}
       barTask
+      speech={{ text: step.text }}
     >
       <p className="lesson__turn">
         {t('learn.puzzleOf', { n: index + 1, total: puzzles.length })}

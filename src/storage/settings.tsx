@@ -13,6 +13,12 @@ export interface Settings {
   /** explosão do lance brilhante e parecidos */
   effects: boolean;
   coordinates: boolean;
+  /** a voz das lições começa sozinha a cada passo */
+  voiceAuto: boolean;
+  /** 1 é a velocidade em que foi gravada */
+  voiceSpeed: number;
+  /** já marcou casas arrastando: a dica some */
+  swept: boolean;
   /** versão do visual: quem vem do anterior passa para o tabuleiro de madeira uma vez */
   look: number;
 }
@@ -26,7 +32,7 @@ function detectLang(): Lang {
 }
 
 function load(): Settings {
-  const defaults: Settings = { lang: detectLang(), theme: 'auto', boardTheme: 'wood', sound: true, effects: true, coordinates: true, look: LOOK };
+  const defaults: Settings = { lang: detectLang(), theme: 'auto', boardTheme: 'wood', sound: true, effects: true, coordinates: true, voiceAuto: false, voiceSpeed: 1, swept: false, look: LOOK };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return defaults;

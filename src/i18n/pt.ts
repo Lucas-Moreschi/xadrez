@@ -121,7 +121,7 @@ export const pt = {
   'rescue.text': 'Recarregue a página para tentar de novo. Se continuar, veja se há internet. O que já foi salvo continua guardado.',
   'rescue.reload': 'Recarregar',
   'settings.credits':
-    'Motor de xadrez: Stockfish. Tabuleiro: chessground, do Lichess. Os dois são software livre sob a licença GPL. Fontes: Figtree, Zilla Slab e Kalam, sob a licença OFL.',
+    'Motor de xadrez: Stockfish. Tabuleiro: chessground, do Lichess. Os dois são software livre sob a licença GPL. Fontes: Figtree, Zilla Slab e Kalam, sob a licença OFL. A voz das lições não é de uma pessoa: foi gerada com o Chatterbox, da Resemble AI, sob a licença MIT.',
 } as const;
 
 export type MessageKey = keyof typeof pt;

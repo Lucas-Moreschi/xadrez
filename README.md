@@ -118,6 +118,7 @@ O bot enxerga poucos lances à frente e sorteia entre os lances que parecem bons
 | `src/explore` | Explorador de aberturas: mestres, jogadores do nível e suas partidas |
 | `src/account` | Conta, sincronização e ratings do Chess.com |
 | `content/lessons` | As lições, um arquivo por lição |
+| `content/voz` | Quando começa cada frase da narração, um arquivo por nível |
 | `server` | Servidor pequeno, sem dependências além do SDK da Anthropic |
 | `tools` | Programas que geram e conferem conteúdo e bots |
 | `src/play` | Estado de uma partida contra o bot e abertura combinada |
@@ -126,6 +127,7 @@ O bot enxerga poucos lances à frente e sorteia entre os lances que parecem bons
 | `src/i18n` | Textos em português e inglês |
 | `src/storage` | Ajustes, partidas e progresso, guardados no próprio aparelho |
 | `public/engine` | Stockfish em WebAssembly |
+| `public/voz` | Áudios da narração em português, um por texto. Se o texto da lição muda, o áudio antigo deixa de tocar |
 
 ## Licenças
 
@@ -140,6 +142,7 @@ Também usa:
 
 - Problemas e estatísticas de partidas do [banco aberto do Lichess](https://database.lichess.org) (CC0).
 - Fontes [Figtree](https://github.com/erikdkennedy/figtree), [Zilla Slab](https://github.com/mozilla/zilla-slab) e [Kalam](https://github.com/itfoundry/kalam), sob a [SIL Open Font License 1.1](https://openfontlicense.org).
+- A narração das lições foi gerada com o [Chatterbox](https://github.com/resemble-ai/chatterbox) (MIT). A voz não é de uma pessoa.
 
 ## Commits
 
