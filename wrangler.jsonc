@@ -8,8 +8,8 @@
   "routes": [{ "pattern": "supersitemonstro.com.br", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
-  // O app pronto sai direto da Cloudflare; só /api passa pelo servidor.
-  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
+  // O app pronto sai direto da Cloudflare; só /api e os áudios passam pelo servidor.
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*", "/voz/*"] },
   "d1_databases": [{ "binding": "DB", "database_name": "xadrez", "database_id": "1136bd49-d6cd-4be5-8642-d224b8a4b260", "migrations_dir": "server/migrations" }],
   "vars": { "COACH_DAILY_LIMIT": "40", "COACH_MONTHLY_USD": "60" },
   "observability": { "enabled": true }

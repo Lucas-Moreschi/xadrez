@@ -1,5 +1,5 @@
 // O servidor do Xadrez: contas, sincronização, ranking e treinador, com banco SQLite (D1 na Cloudflare).
-// Na Cloudflare os arquivos do app (dist/) são entregues direto; só /api/* passa por aqui.
+// Na Cloudflare os arquivos do app (dist/) são entregues direto; só /api/* e os áudios de /voz/* passam por aqui.
 // Em Node, index.mjs roda este mesmo arquivo com um banco local.
 //
 // O plano grátis da Cloudflare dá 10 ms de processamento por pedido. Por isso a senha já chega derivada pelo navegador
@@ -7,6 +7,7 @@
 //
 // LOCAL=1 (`npm run worker`, ou Node sem convite): sem código de convite e treinador sem login, só para esta máquina.
 import { cleanRequest, costOf, END, estimateCost, explain, explainMock, isApiError, isAuthError, MODEL } from './coach.mjs';
+import { slice } from './slice.mjs';
 
 const MAX_BODY = 1_900_000; // o D1 aceita textos de até 2 MB
 const MAX_VALUE = 400_000;
@@ -455,8 +456,17 @@ async function coach(request, env, ctx) {
 
 // ---------- rotas ----------
 
+/** Os áudios da narração, em pedaços quando o tocador pede. */
+async function voice(request, env) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return json(405, { error: 'method' });
+  const headers = new Headers(request.headers);
+  headers.delete('Range');
+  return slice(await env.ASSETS.fetch(new Request(request.url, { method: request.method, headers })), request.method === 'GET' ? request.headers.get('Range') : null);
+}
+
 async function route(request, env, ctx) {
   const { pathname } = new URL(request.url);
+  if (env.ASSETS && pathname.startsWith('/voz/')) return voice(request, env);
   checkOrigin(request, env);
   switch (`${request.method} ${pathname}`) {
     case 'GET /api/status': {
