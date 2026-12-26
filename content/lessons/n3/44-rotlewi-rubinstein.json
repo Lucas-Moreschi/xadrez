@@ -87,6 +87,7 @@
     },
     {
       "type": "line",
+      "depth": 18,
       "fen": "3r2k1/1b3ppp/pb2p3/1p2P3/1P2BPnP/P1r5/1B2Q2P/R4R1K b - - 0 1",
       "moves": [
         "Rd2",

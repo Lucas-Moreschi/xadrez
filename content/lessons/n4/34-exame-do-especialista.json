@@ -142,6 +142,7 @@
   "test": [
     {
       "type": "line",
+      "depth": 18,
       "fen": "8/8/pK3k2/1pP5/P7/1P1n4/8/8 w - - 0 1",
       "moves": [
         "c6",

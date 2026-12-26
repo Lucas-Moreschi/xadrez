@@ -39,6 +39,7 @@
     },
     {
       "type": "line",
+      "depth": 18,
       "fen": "8/1p6/p1p5/2P1kb2/PP3p2/2KB4/6P1/8 w - - 3 40",
       "moves": [
         "Bxf5",
