@@ -1,5 +1,5 @@
-import { Chess, type Color, type Move } from 'chess.js';
-import { bestGain, captures, PIECE_VALUE } from '../chess/exchange';
+import { Chess, type Color, type Move, type Square } from 'chess.js';
+import { bestGain, captures, fullWorth, gainOf, PIECE_VALUE, threatsTo, type Worth } from '../chess/exchange';
 
 /** Material mínimo entregue: uma torre por bispo ou cavalo. */
 const SACRIFICE = 2;
@@ -68,10 +68,38 @@ function kicks(chess: Chess, move: Move): boolean {
  */
 export function isSacrifice(fenBefore: string, from: string, to: string, promotion?: string): boolean {
   const chess = new Chess(fenBefore);
-  const moves = chess.moves({ verbose: true });
-  const played = moves.find((move) => move.from === from && move.to === to && (move.promotion ?? '') === (promotion ?? move.promotion ?? ''));
+  const played = find(chess, from, to, promotion);
   // Rei fugindo de xeque não escolheu nada: a peça ficou porque ele precisou sair.
   if (!played || (played.piece === 'k' && chess.inCheck())) return false;
   if (kicks(chess, played) || !givesUp(chess, played)) return false;
-  return moves.some((move) => move !== played && !givesUp(chess, move));
+  return chess.moves({ verbose: true }).some((move) => move.san !== played.san && !givesUp(chess, move));
+}
+
+/** Quanto se perde na casa de chegada se o adversário tomar ali, já descontado o que o lance capturou. */
+function lostAt(chess: Chess, move: Move, value: Worth): number {
+  chess.move(move);
+  const lost = Math.max(0, ...captures(chess).filter((taking) => taking.to === move.to).map((taking) => gainOf(chess, taking, value)));
+  chess.undo();
+  return lost - (move.captured ? value(move.captured) : 0);
+}
+
+const find = (chess: Chess, from: string, to: string, promotion?: string) =>
+  chess.moves({ verbose: true }).find((move) => move.from === from && move.to === to && (move.promotion ?? '') === (promotion ?? move.promotion ?? ''));
+
+/**
+ * O lance põe uma peça que estava a salvo onde ela pode ser tomada com prejuízo, porque o material volta em outra casa?
+ * É a combinação: na conta da casa parece um erro, e só quem viu o resto joga. Peça que já ia se perder não foi oferecida.
+ */
+export function isCombination(fenBefore: string, from: string, to: string, promotion?: string): boolean {
+  const chess = new Chess(fenBefore);
+  const move = find(chess, from, to, promotion);
+  if (!move || move.piece === 'p' || move.piece === 'k' || threatsTo(chess, move.color).has(move.from as Square)) return false;
+  return lostAt(chess, move, worth) >= SACRIFICE;
+}
+
+/** À primeira vista o lance perde material na casa em que a peça chega. */
+export function looksLosing(fenBefore: string, from: string, to: string, promotion?: string): boolean {
+  const chess = new Chess(fenBefore);
+  const move = find(chess, from, to, promotion);
+  return Boolean(move) && lostAt(chess, move!, fullWorth) >= 1;
 }

@@ -69,6 +69,23 @@ describe('brilhante', () => {
   });
 });
 
+describe('combinação', () => {
+  // De partidas reais: a torre toma em e2 e pode ser tomada, mas a torre de g2 sai da coluna e a dama de f6 cai.
+  const fen = '4r1k1/ppq2ppp/2p2Q2/8/2Ppr3/1P5P/3BN1Rb/R3K3 b - - 0 21';
+  it('oferecer uma peça que estava a salvo, para ganhar em outra casa, é brilhante', () => {
+    expect(judge(fen, 'Rxe2+', { cp: -721, best: 'e4e2', secondCp: -529 }, { cp: -809 }).class).toBe('brilliant');
+    expect(judge(fen, 'Rxe2+', { cp: -721, best: 'e4e2', secondCp: -715 }, { cp: -809 }).class).toBe('best');
+  });
+  it('peça que já estava atacada não foi oferecida: o único bom lance é ótimo, não brilhante', () => {
+    const attacked = 'r3r1k1/2p2ppp/1pn1p3/p1BpPb2/3P4/P7/1P3PPP/2R1NRK1 w - - 0 18';
+    expect(judge(attacked, 'Bxb6', { cp: -100, best: 'c5b6', secondCp: -205 }, { cp: -142 }).class).toBe('great');
+    expect(judge(attacked, 'Bxb6', { cp: -100, best: 'c5b6', secondCp: -130 }, { cp: -142 }).class).toBe('best');
+  });
+  it('troca simples de peças não é combinação', () => {
+    expect(judge('3r2k1/5ppp/8/8/8/8/5PPP/3RR1K1 w - - 0 1', 'Rxd8+', { cp: 500, best: 'd1d8', secondCp: 0 }, { cp: 500 }).class).toBe('best');
+  });
+});
+
 describe('promoção', () => {
   const fen = '8/k1P5/8/K7/8/8/8/8 w - - 0 1';
   it('virar dama e afogar não é o "melhor lance" de quem devia virar torre', () => {

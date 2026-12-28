@@ -5,7 +5,7 @@ import { bookPlies, identifyOpening, type Opening } from '../chess/openings';
 import { uciOf, type ParsedGame, type ParsedMove } from '../chess/pgn';
 import { PIECE_VALUE, threatsTo } from '../chess/exchange';
 import { explainMove } from './explain';
-import { isSacrifice } from './sacrifice';
+import { isCombination, isSacrifice, looksLosing } from './sacrifice';
 import { moveAccuracy, winFor, type PositionEval } from './score';
 
 export type MoveClass =
@@ -36,6 +36,10 @@ export const MOVE_CLASSES: MoveClass[] = [
 /** As classes que valem treinar de novo e pular de uma em uma na revisão. */
 export const isError = (kind: MoveClass): boolean => kind === 'miss' || kind === 'mistake' || kind === 'blunder';
 
+/** Lance que pede uma parada na revisão: os fortes e os erros dos dois lados, e a imprecisão só de quem está revendo. */
+export const isMoment = (move: { class: MoveClass; side: Side }, mine?: Side): boolean =>
+  isError(move.class) || move.class === 'brilliant' || move.class === 'great' || (move.class === 'inaccuracy' && move.side === mine);
+
 /** Sinal de anotação tradicional de cada classe ("??" para erro grave, "!" para lance forte). */
 export const CLASS_GLYPH: Partial<Record<MoveClass, string>> = {
   brilliant: '!!',
@@ -47,7 +51,7 @@ export const CLASS_GLYPH: Partial<Record<MoveClass, string>> = {
 };
 
 /** Muda quando as regras de classificação mudam: contagens guardadas com número menor são refeitas. */
-export const REVIEW_RULES = 3;
+export const REVIEW_RULES = 4;
 
 export type Phase = 'open' | 'mid' | 'end';
 
@@ -129,16 +133,16 @@ function accuracyOf(values: number[]): number | null {
 /** Explicações em que o lance perdeu algo próprio: aí é erro, e não só chance perdida. */
 const GAVE_AWAY = new Set(['enPrise', 'enPriseTrade', 'badTrade', 'ignored', 'undefended', 'nowTaken', 'fork', 'thenLoses', 'losesMaterial', 'promotes', 'allowsMate1', 'allowsMate', 'stalemate']);
 
-/** Lance que qualquer um acharia: captura, dama nova, saída de xeque, fuga de peça atacada, posição repetida ou quase sem opções. */
-function obvious(chess: Chess, move: ParsedMove, repeated: boolean): boolean {
-  return (
-    repeated ||
-    move.promotion === 'q' ||
-    chess.inCheck() ||
-    chess.get(move.to as Square) !== undefined ||
-    chess.moves().length <= 3 ||
-    threatsTo(chess, chess.turn()).has(move.from as Square)
-  );
+/** Lance que não teve escolha: dama nova, saída de xeque, posição repetida ou quase sem opções. */
+const forced = (chess: Chess, move: ParsedMove, repeated: boolean): boolean => repeated || move.promotion === 'q' || chess.inCheck() || chess.moves().length <= 3;
+
+/** Lance que qualquer um acharia: captura ou fuga de peça atacada. */
+const obvious = (chess: Chess, move: ParsedMove): boolean => chess.get(move.to as Square) !== undefined || threatsTo(chess, chess.turn()).has(move.from as Square);
+
+/** O único lance que segura a posição, e que não era óbvio. Captura também conta, se à primeira vista ela perde material. */
+function onlyMove(chess: Chess, move: ParsedMove, repeated: boolean, edge: number): boolean {
+  if (edge < ONLY_MOVE_RISKY || forced(chess, move, repeated)) return false;
+  return (edge >= ONLY_MOVE && !obvious(chess, move)) || looksLosing(chess.fen(), move.from, move.to, move.promotion);
 }
 
 /** Só tabuleiro, vez, roque e en passant: o que conta para dizer que uma posição se repetiu. */
@@ -162,6 +166,9 @@ function settle(parsed: ParsedGame, positions: readonly PositionEval[]): Positio
 const SACRIFICE_EDGE = 3;
 /** Se até a outra opção já ganhava com esta folga, o sacrifício foi só enfeite. */
 const ALREADY_WON = 90;
+/** Quanto o único bom lance precisa ser melhor que a segunda opção. Se ele parece perder material, basta menos: poucos o jogariam. */
+const ONLY_MOVE = 12;
+const ONLY_MOVE_RISKY = 8;
 
 /** Junta os lances da partida com a análise do motor e classifica cada lance. */
 export function reviewGame(parsed: ParsedGame, analysis: GameAnalysis): GameReview {
@@ -218,18 +225,18 @@ export function reviewGame(parsed: ParsedGame, analysis: GameAnalysis): GameRevi
       winAfter >= 50 &&
       winOther <= ALREADY_WON &&
       winAfter - winOther >= SACRIFICE_EDGE &&
-      isSacrifice(fenBefore, move.from, move.to, move.promotion)
+      // Ou põe à venda uma peça que estava a salvo, porque viu que o material volta em outra casa.
+      (isSacrifice(fenBefore, move.from, move.to, move.promotion) || (isBest && isCombination(fenBefore, move.from, move.to, move.promotion)))
     ) {
       cls = 'brilliant';
     } else if (
-      // Ótimo: o único lance que segura a posição, e que não era óbvio.
+      // Ótimo: ver onlyMove.
       isBest &&
       drop < 5 &&
       before.secondCp !== undefined &&
-      winBefore - winFor(before.secondCp, side) >= 12 &&
       winBefore >= 25 &&
       winBefore <= 97 &&
-      !obvious(chess, move, repeated)
+      onlyMove(chess, move, repeated, winBefore - winFor(before.secondCp, side))
     ) {
       cls = 'great';
     } else if (!isBest && !isMate) {
