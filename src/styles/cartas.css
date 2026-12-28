@@ -779,7 +779,7 @@
     font-size: 0.875rem;
   }
   /* o placar inteiro, sem rolagem dentro da rolagem */
-  .panel--revisao > .abas__painel:has(.placar) {
+  .panel--revisao .abas__painel:has(.placar) {
     flex: none;
     overflow: visible;
   }
@@ -812,16 +812,9 @@
 
 /* painel estreito da revisão: a tabela rola com o painel e os botões de passar lances ficam sempre à mão */
 @media (min-width: 1001px) {
-  .panel--revisao > .abas__painel:has(.placar) {
+  .panel--revisao .abas__painel:has(.placar) {
     flex: none;
     overflow: visible;
-  }
-  .panel--revisao > .stepper {
-    position: sticky;
-    bottom: -20px;
-    z-index: 2;
-    padding: 8px 0 20px;
-    background: inherit;
   }
   .panel--revisao .placar__precisao th {
     font-size: 1.0625rem;

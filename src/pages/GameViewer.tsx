@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Chess } from 'chess.js';
-import { isError, reviewGame, type GameAnalysis, type GameReview } from '../analysis/review';
+import { isError, isMoment, reviewGame, type GameAnalysis, type GameReview } from '../analysis/review';
 import { explainMove, explainText } from '../analysis/explain';
 import { judgeRetry } from '../analysis/retry';
+import { formatEval } from '../analysis/score';
 import { studyFromPgn } from '../analysis/study';
 import { analysisQueue, DEEP_DEPTH, loadAnalysis, QUICK_DEPTH, useAnalysisQueue } from '../analysis/runner';
 import { Board, type BoardShape } from '../components/Board';
 import { ClassIcon } from '../components/ClassIcon';
+import { CoachFace } from '../components/Coach';
 import { CoachPanel } from '../components/CoachPanel';
 import { EvalBar } from '../components/EvalBar';
 import { EvalGraph } from '../components/EvalGraph';
@@ -32,6 +34,17 @@ import { useSettings } from '../storage/settings';
 import type { AnalysisRequest } from './AnalysisBoard';
 import { gameDate, playerNames, resultLabel } from './Games';
 import { outcomeText } from './Play';
+
+const icon = (path: string) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d={path} />
+  </svg>
+);
+const ICONS = {
+  more: icon('M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'),
+  best: icon('M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1.100 5.900-5.300-2.900-5.300 2.900 1.100-5.900-4.300-4.100 5.900-.8z'),
+  retry: icon('M4 5v5h5M4.500 10a8 8 0 1 1-.4 4'),
+};
 
 type Loaded =
   | { status: 'loading' }
@@ -100,6 +113,8 @@ export function GameViewer() {
   const [view, setView] = useState<'answer' | number | null>(null);
   const [promotion, setPromotion] = useState<{ from: string; to: string } | null>(null);
   const [syncKey, setSyncKey] = useState(0);
+  /** a folha com o resumo e as opções */
+  const [sheet, setSheet] = useState(false);
   const judging = useRef<AbortController | null>(null);
   useEffect(() => {
     judging.current?.abort();
@@ -107,6 +122,7 @@ export function GameViewer() {
     setAnswered(false);
     setView(null);
     setPromotion(null);
+    setSheet(false);
   }, [ply, id]);
   useEffect(() => () => judging.current?.abort(), []);
 
@@ -152,7 +168,8 @@ export function GameViewer() {
     const onKey = (event: KeyboardEvent) => {
       if (event.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
       // Com a sequência aberta, as setas andam nela.
-      if (steps.current > 0 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) setView((at) => (typeof at === 'number' ? Math.max(1, Math.min(steps.current, at + (event.key === 'ArrowLeft' ? -1 : 1))) : at));
+      if (event.key === 'Escape') setSheet(false);
+      else if (steps.current > 0 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) setView((at) => (typeof at === 'number' ? Math.max(1, Math.min(steps.current, at + (event.key === 'ArrowLeft' ? -1 : 1))) : at));
       else if (event.key === 'ArrowLeft') setPly((value) => Math.max(0, value - 1));
       else if (event.key === 'ArrowRight') setPly((value) => Math.min(total, value + 1));
       else if (event.key === 'Home') setPly(0);
@@ -175,12 +192,17 @@ export function GameViewer() {
     const mine = loaded.status === 'ok' ? loaded.game.userColor : undefined;
     return (review?.moves ?? []).filter((move) => isError(move.class) && (!mine || move.side === mine)).map((move) => move.ply);
   }, [review, loaded]);
-  // Partida já analisada abre no primeiro erro, que é o que há para aprender ali.
+  // Os lances que pedem parada: é por eles que o botão "Seguinte" passa.
+  const moments = useMemo(() => {
+    const mine = loaded.status === 'ok' ? loaded.game.userColor : undefined;
+    return (review?.moves ?? []).filter((move) => isMoment(move, mine)).map((move) => move.ply);
+  }, [review, loaded]);
+  // Partida já analisada abre no primeiro deles, que é o que há para ver ali.
   const opened = useRef<string | null>(null);
   useEffect(() => {
     if (!review || opened.current === id) return;
     opened.current = id;
-    if (wanted === undefined && errors.length > 0) setPly((value) => (value === total ? errors[0] : value));
+    if (wanted === undefined && moments.length > 0) setPly((value) => (value === total ? moments[0] : value));
   }, [review]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const position = useMemo(() => {
@@ -322,8 +344,7 @@ export function GameViewer() {
     const next = await updateGame(game.id, (latest) => ({ ...latest, userColor: color }));
     setLoaded(next ? { status: 'ok', game: next, parsed } : { status: 'missing' });
   };
-  const previousError = [...errors].reverse().find((value) => value < ply);
-  const nextError = errors.find((value) => value > ply);
+  const nextMoment = moments.find((value) => value > ply);
 
   const analyzing = queue.current?.gameId === game.id ? queue.current : null;
   const waiting = queue.pending.includes(game.id);
@@ -341,13 +362,36 @@ export function GameViewer() {
       : why
         ? explainText(why, i18n)
         : t(`class.${currentMove.class}.help`);
-  const errorAt = errors.filter((value) => value <= ply).length;
   const showAnswer = () => {
     setRetry(null);
     setAnswered(true);
     setView('answer');
   };
-  const seen = ply > 0 && errors.length > 0 && nextError === undefined;
+  const canTrain = ply > 0 && errors.length > 0 && nextMoment === undefined && game.userColor !== undefined;
+  const better = Boolean(currentMove?.bestSan && currentMove.loss >= 2 && currentMove.bestSan !== currentMove.san);
+  // A cara do treinador acompanha o lance ou, na nova tentativa, a resposta da pessoa.
+  const happy = retry ? retry.state === 'best' || retry.state === 'good' : currentMove?.class === 'brilliant' || currentMove?.class === 'great' || currentMove?.class === 'best';
+  const worried = retry ? retry.state === 'worse' : Boolean(currentMove && isError(currentMove.class));
+  const mood = happy ? ' movecard--forte' : worried ? ' movecard--erro' : '';
+  const nextButton = canTrain ? (
+    <Link className="btn btn--primary" to={`/treinar/erros?partida=${encodeURIComponent(game.id)}`}>
+      {t('review.train')}
+    </Link>
+  ) : (
+    <button type="button" className="btn btn--primary" onClick={() => setPly(nextMoment!)} disabled={nextMoment === undefined}>
+      {t('review.next')}
+    </button>
+  );
+
+  // Vistos todos, e sem erro para treinar: o que falta ver é o resumo.
+  const barButton =
+    nextMoment === undefined && !canTrain ? (
+      <button type="button" className="btn btn--primary" onClick={() => setSheet(true)}>
+        {t('review.summary')}
+      </button>
+    ) : (
+      nextButton
+    );
 
   const side = (color: Side) => {
     const elo = color === 'w' ? game.whiteElo : game.blackElo;
@@ -367,6 +411,21 @@ export function GameViewer() {
     );
   };
 
+  const graph = review && (
+    <EvalGraph
+      positions={review.positions}
+      moves={review.moves}
+      current={ply}
+      onSelect={setPly}
+      label={t('review.graph')}
+      describe={(at) => {
+        if (at === 0) return t('graph.start');
+        const move = review.moves[at - 1];
+        return `${t('graph.value', { n: moveNumberOf(parsed.startFen, at).number, move: san(move.san) })}, ${t(`class.${move.class}`)}`;
+      }}
+    />
+  );
+
   const sideChooser = game.source !== 'bot' && game.source !== 'friend' && (
     <fieldset className="field">
       <legend>{t('viewer.mySide')}</legend>
@@ -382,7 +441,7 @@ export function GameViewer() {
   );
 
   return (
-    <div className="play">
+    <div className="play play--revisao">
       <section className="play__stage">
         {side(other(bottom))}
         <div className={`play__board${review ? ' play__board--bar' : ''}`}>
@@ -423,19 +482,17 @@ export function GameViewer() {
         <Link className="backlink" to={gamesPath()}>
           ‹ {t('viewer.back')}
         </Link>
+        <h1 className="revisao__titulo">{t('review.title')}</h1>
         <div className="result result--compact">
           <Gear />
-          <h1 className="result__headline">
+          <h2 className="result__headline">
             {resultLabel(game.result)} <span className="result__summary">{summary}</span>
-          </h1>
+          </h2>
           <p className="result__reason">
             {gameDate(game, lang)}
             {review?.opening ? `, ${tx(review.opening.name)}` : game.event && game.source === 'import' ? `, ${game.event}` : ''}
           </p>
         </div>
-
-        {/* Falta saber: pergunta à vista. Já respondido: fica no menu, para corrigir. */}
-        {!game.userColor && sideChooser}
 
         {!review && !analyzing && !waiting && (
           <div className="callout">
@@ -461,19 +518,9 @@ export function GameViewer() {
 
         {review && analysis && (
           <>
-            <EvalGraph
-              positions={review.positions}
-              moves={review.moves}
-              current={ply}
-              onSelect={setPly}
-              label={t('review.graph')}
-              describe={(at) => {
-                if (at === 0) return t('graph.start');
-                const move = review.moves[at - 1];
-                return `${t('graph.value', { n: moveNumberOf(parsed.startFen, at).number, move: san(move.san) })}, ${t(`class.${move.class}`)}`;
-              }}
-            />
-            <div className="movecard" aria-live="polite">
+            <div className={`movecard${mood}`}>
+              <CoachFace mouth={null} />
+              <div className="movecard__balao" aria-live="polite">
               {!currentMove ? (
                 <p className="movecard__head">
                   <strong>{t('review.start')}</strong>
@@ -484,17 +531,6 @@ export function GameViewer() {
                     <strong>{t('review.punishTitle', { move: san(currentMove.san) })}</strong>
                   </p>
                   <p>{t('review.punishStep', { at: view as number, total: punish.length, move: san(step.san) })}</p>
-                  <div className="actions">
-                    <button type="button" className="btn" onClick={() => setView((view as number) - 1)} disabled={view === 1} aria-label={t('viewer.prev')}>
-                      ‹
-                    </button>
-                    <button type="button" className="btn" onClick={() => setView((view as number) + 1)} disabled={view === punish.length} aria-label={t('viewer.next')}>
-                      ›
-                    </button>
-                    <button type="button" className="btn" onClick={() => setView(null)}>
-                      {t('review.punishBack')}
-                    </button>
-                  </div>
                 </>
               ) : retry ? (
                 <>
@@ -502,16 +538,6 @@ export function GameViewer() {
                     <strong>{t(`retry.${retry.state}`, { move: san(retry.san ?? '') })}</strong>
                   </p>
                   {retry.counted && <p className="movecard__line">{t('retry.counted')}</p>}
-                  <div className="actions">
-                    <button type="button" className="btn" onClick={() => setRetry(null)}>
-                      {t('retry.back')}
-                    </button>
-                    {solving && (
-                      <button type="button" className="linkbtn" onClick={showAnswer}>
-                        {t('learn.showAnswer')}
-                      </button>
-                    )}
-                  </div>
                 </>
               ) : (
                 <>
@@ -522,42 +548,18 @@ export function GameViewer() {
                     <strong>
                       {moveNumber(currentMove.ply)} {san(currentMove.san)}
                     </strong>
-                    {errors.includes(ply) && (
-                      <span className="movecard__conta">
-                        <span aria-hidden="true">
-                          {errorAt}/{errors.length}
-                        </span>
-                        <span className="visually-hidden">{t('review.errorOf', { at: errorAt, total: errors.length })}</span>
-                      </span>
-                    )}
+                    {evaluation && <span className="movecard__nota">{formatEval(evaluation)}</span>}
                   </p>
                   <p>{reason}</p>
-                  {!searching && currentMove.bestSan && currentMove.loss >= 2 && currentMove.bestSan !== currentMove.san && (
+                  {!searching && better && (
                     <p className="movecard__best">
-                      {t('review.answer', { best: san(currentMove.bestSan), played: san(currentMove.san) })}{' '}
-                      <button type="button" className="linkbtn" onClick={() => setView(view === 'answer' ? null : 'answer')}>
-                        {t(view === 'answer' ? 'review.punishBack' : 'review.show')}
-                      </button>
+                      {t('review.answer', { best: san(currentMove.bestSan!), played: san(currentMove.san) })}
                     </p>
                   )}
-                  {view === null && (searching || punish.length > 0) && (
-                    <div className="actions">
-                      {searching && (
-                        <button type="button" className="btn" onClick={() => setRetry({ ply, state: 'solving' })}>
-                          {t('retry.start')}
-                        </button>
-                      )}
-                      {punish.length > 0 && (
-                        <button type="button" className="btn" onClick={() => setView(1)}>
-                          {t('review.punish')}
-                        </button>
-                      )}
-                      {searching && (
-                        <button type="button" className="linkbtn" onClick={showAnswer}>
-                          {t('learn.showAnswer')}
-                        </button>
-                      )}
-                    </div>
+                  {view === null && punish.length > 0 && (
+                    <button type="button" className="linkbtn movecard__ver" onClick={() => setView(1)}>
+                      {t('review.punish')}
+                    </button>
                   )}
                 </>
               )}
@@ -570,27 +572,27 @@ export function GameViewer() {
                   ))}
                 </ul>
               )}
-            </div>
-            {errors.length > 0 && (
-              <div className="erros">
-                <button type="button" className="btn" onClick={() => setPly(previousError!)} disabled={previousError === undefined} aria-label={t('review.prevError')}>
-                  ‹
-                </button>
-                {seen && game.userColor ? (
-                  <Link className="btn btn--primary" to={`/treinar/erros?partida=${encodeURIComponent(game.id)}`}>
-                    {t('review.train')}
-                  </Link>
-                ) : (
-                  <button type="button" className="btn" onClick={() => setPly(nextError!)} disabled={nextError === undefined}>
-                    {t('review.nextError')} ›
-                  </button>
-                )}
-                {seen && game.userColor && <p className="erros__fim">{i18n.count('review.trainHelp', errors.length)}</p>}
               </div>
-            )}
+            </div>
           </>
         )}
 
+        {/* a partida inteira num olhar, quando a tela tem altura para isso */}
+        <div className="revisao__grafico">{graph}</div>
+        {sheet && <div className="painel__fundo" onClick={() => setSheet(false)} />}
+        <div id="revisao-folha" className={`painel__folha${sheet ? ' painel__folha--aberta' : ''}`}>
+        <div className="painel__topo">
+          <p>
+            <strong>{summary}</strong>
+            {review?.opening && <span>{tx(review.opening.name)}</span>}
+          </p>
+          <button type="button" className="btn btn--quiet" onClick={() => setSheet(false)}>
+            {t('painel.close')}
+          </button>
+        </div>
+        {/* Falta saber: pergunta à vista. Já respondido: fica no menu, para corrigir. */}
+        {!game.userColor && sideChooser}
+        {graph}
         {review && analysis ? (
           <Tabs
             keep
@@ -631,33 +633,6 @@ export function GameViewer() {
         ) : (
           <MoveList moves={sans} current={ply} onSelect={setPly} marks={review?.moves.map((m) => m.class)} startPly={pliesBefore(parsed.startFen)} />
         )}
-
-        <div className="stepper">
-          <button type="button" className="btn" onClick={() => setPly(0)} disabled={ply === 0} aria-label={t('viewer.first')}>
-            «
-          </button>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => setPly(Math.max(0, ply - 1))}
-            disabled={ply === 0}
-            aria-label={t('viewer.prev')}
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => setPly(Math.min(total, ply + 1))}
-            disabled={ply === total}
-            aria-label={t('viewer.next')}
-          >
-            ›
-          </button>
-          <button type="button" className="btn" onClick={() => setPly(total)} disabled={ply === total} aria-label={t('viewer.last')}>
-            »
-          </button>
-        </div>
 
         {confirmingDelete ? (
           <div className="actions actions--confirm">
@@ -703,6 +678,66 @@ export function GameViewer() {
             </More>
           </div>
         )}
+        </div>
+
+        {/* Os lances e os botões, sempre no pé. No celular os lances ficam numa linha só. */}
+        <div className="revisao__lances">
+          <button type="button" className="btn" onClick={() => setPly(Math.max(0, ply - 1))} disabled={ply === 0} aria-label={t('viewer.prev')}>
+            ‹
+          </button>
+          <MoveList moves={sans} current={ply} onSelect={setPly} marks={review?.moves.map((m) => m.class)} startPly={pliesBefore(parsed.startFen)} />
+          <button type="button" className="btn" onClick={() => setPly(Math.min(total, ply + 1))} disabled={ply === total} aria-label={t('viewer.next')}>
+            ›
+          </button>
+        </div>
+        <div className="revisao__barra">
+          {step ? (
+            <>
+              <button type="button" className="btn" onClick={() => setView((view as number) - 1)} disabled={view === 1} aria-label={t('viewer.prev')}>
+                ‹
+              </button>
+              <button type="button" className="btn" onClick={() => setView((view as number) + 1)} disabled={view === punish.length} aria-label={t('viewer.next')}>
+                ›
+              </button>
+              <button type="button" className="btn btn--primary" onClick={() => setView(null)}>
+                {t('review.punishBack')}
+              </button>
+            </>
+          ) : retry ? (
+            <>
+              <button type="button" className="btn" onClick={() => setRetry(null)}>
+                {t('retry.back')}
+              </button>
+              {solving ? (
+                <button type="button" className="btn" onClick={showAnswer}>
+                  {t('learn.showAnswer')}
+                </button>
+              ) : (
+                barButton
+              )}
+            </>
+          ) : (
+            <>
+              <button type="button" className="btn revisao__icone" aria-expanded={sheet} aria-controls="revisao-folha" onClick={() => setSheet(true)}>
+                {ICONS.more}
+                {t('actions.more')}
+              </button>
+              {review && (
+                <>
+                  <button type="button" className="btn revisao__icone" aria-pressed={view === 'answer'} disabled={!better} onClick={() => (view === 'answer' ? setView(null) : showAnswer())}>
+                    {ICONS.best}
+                    {t('review.best')}
+                  </button>
+                  <button type="button" className="btn revisao__icone" disabled={!errors.includes(ply)} onClick={() => (setView(null), setRetry({ ply, state: 'solving' }))}>
+                    {ICONS.retry}
+                    {t('review.try')}
+                  </button>
+                  {barButton}
+                </>
+              )}
+            </>
+          )}
+        </div>
       </aside>
     </div>
   );

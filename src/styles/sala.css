@@ -1458,25 +1458,13 @@ body::before {
 .panel--revisao .movecard {
   min-height: 102px;
 }
-.erros {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.erros .btn {
-  padding-inline: 8px;
-  white-space: nowrap;
-}
-.panel--revisao .movecard .btn {
-  padding-inline: 12px;
-}
 .panel--revisao .segmented__option span {
   padding-inline: 10px;
 }
-.panel--revisao > .abas {
+.panel--revisao .abas {
   gap: 4px 20px;
 }
-.panel--revisao > .abas__painel {
+.panel--revisao .abas__painel {
   flex: 1 1 160px;
   min-height: 160px;
   overflow-y: auto;

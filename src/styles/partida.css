@@ -157,21 +157,141 @@ dialog.promotion::backdrop {
 .legenda__yellow {
   --seta: #d39a10;
 }
-.panel--revisao .erros {
-  grid-template-columns: var(--controle) minmax(0, 1fr);
+.revisao__titulo {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
 }
-.panel--revisao .erros .btn--primary {
-  padding-inline: 18px;
+.movecard__balao {
+  display: contents;
 }
-.movecard__conta {
+.movecard__nota {
+  display: block;
   margin-left: auto;
-  color: var(--ink-2);
+  padding: 1px 7px;
+  border-radius: var(--radius-s);
+  background: #2b2b31;
+  color: #f6f6f4;
+  font-size: 0.875rem;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.erros__fim {
-  grid-column: 1 / -1;
+.movecard__ver {
+  align-self: flex-start;
+}
+.panel--revisao .painel__folha > :not(.moves, .abas__painel) {
+  flex-shrink: 0;
+}
+.panel--revisao .painel__topo span {
+  display: block;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
+}
+.revisao__barra {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  height: 56px;
+}
+.revisao__barra > .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 4px 6px;
+  line-height: 1.15;
+  white-space: normal;
+}
+.revisao__barra > .btn--primary {
+  flex: 0 0 41%;
+  font-size: 1.1875rem;
+}
+.revisao__barra > .revisao__icone.btn {
+  flex-direction: column;
+  gap: 2px;
+  border-color: transparent;
+  background: none;
+  font-size: 0.8125rem;
+}
+.revisao__icone svg {
+  width: 24px;
+  height: 24px;
+}
+.revisao__barra > .revisao__icone[aria-pressed='true'],
+.revisao__barra > .revisao__icone:hover:not(:disabled) {
+  background: var(--leve-2);
+}
+
+/* No computador nada rola além da lista de lances; o resumo abre por cima do painel. */
+@media (min-width: 1001px) {
+  .play--revisao {
+    grid-template-columns: minmax(0, var(--palco)) clamp(320px, 32%, 400px);
+  }
+  .play--revisao > .panel--revisao {
+    position: relative;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .play--revisao > .panel:has(.mais--gear[open]) {
+    overflow: visible;
+  }
+  .movecard > .mestre,
+  .play--revisao .painel__fundo,
+  .play--revisao .painel__folha {
+    display: none;
+  }
+  .revisao__lances {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    min-height: 0;
+  }
+  .revisao__lances .moves {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    min-height: 0;
+    scrollbar-width: none;
+  }
+  .revisao__lances > .btn {
+    font-size: 1.375rem;
+    line-height: 1;
+  }
+  .play--revisao .painel__folha--aberta {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0 20px 20px;
+    overflow-y: auto;
+    border-radius: inherit;
+    background: var(--paper);
+    scrollbar-width: thin;
+  }
+  .play--revisao .painel__folha > .abas__painel {
+    flex: none;
+    overflow: visible;
+  }
+  .play--revisao .painel__topo {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -20px;
+    padding: 12px 20px;
+    background: var(--paper);
+  }
+}
+@media (min-width: 1001px) and (max-height: 800px) {
+  .revisao__grafico {
+    display: none;
+  }
 }
 .movecard__best {
   font-weight: 600;
@@ -214,9 +334,3 @@ dialog.promotion::backdrop {
   }
 }
 
-/* no celular o próximo erro vem logo depois do lance, sem procurar */
-@media (max-width: 1000px) {
-  .shell--clara .panel--revisao > .erros {
-    order: -1;
-  }
-}

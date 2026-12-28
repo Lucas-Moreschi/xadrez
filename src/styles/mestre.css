@@ -121,16 +121,16 @@
 .mestre__sobrancelha {
   transition: transform 0.2s;
 }
-:is(.fala:has(.fala__resposta--right), .fala:has(~ div > .feedback--right), .movebar--right) .mestre__olhos {
+:is(.fala:has(.fala__resposta--right), .fala:has(~ div > .feedback--right), .movebar--right, .movecard--forte) .mestre__olhos {
   opacity: 0;
 }
-:is(.fala:has(.fala__resposta--right), .fala:has(~ div > .feedback--right), .movebar--right) .mestre__sorriso {
+:is(.fala:has(.fala__resposta--right), .fala:has(~ div > .feedback--right), .movebar--right, .movecard--forte) .mestre__sorriso {
   opacity: 1;
 }
-:is(.fala:has(.fala__resposta--right), .fala:has(~ div > .feedback--right), .movebar--right) .mestre__boca {
+:is(.fala:has(.fala__resposta--right), .fala:has(~ div > .feedback--right), .movebar--right, .movecard--forte) .mestre__boca {
   transform: scaleY(1);
 }
-:is(.fala:has(.fala__resposta--wrong), .fala:has(~ div > .feedback--wrong), .movebar--wrong) .mestre__sobrancelha {
+:is(.fala:has(.fala__resposta--wrong), .fala:has(~ div > .feedback--wrong), .movebar--wrong, .movecard--erro) .mestre__sobrancelha {
   transform: translateY(-4px);
 }
 /* falando: o quanto abre vem da gravação, 12 vezes por segundo */
